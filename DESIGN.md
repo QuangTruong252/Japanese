@@ -141,7 +141,9 @@ Thành phần dùng chung khác:
 - Chỉ dùng tranh gắn với đúng một bài, từ, mẫu câu, tình huống hội thoại hoặc trạng thái. Không dùng tranh cảnh để
   lấp ô (bàn học, chồng sách, đồng hồ, phố trong từng thẻ).
 - Mỗi màn tối đa **một tranh lớn**, chỉ ở màn của một bài (Bảng tin, Học bài, Chi tiết bài, Ngữ pháp, Hội thoại).
-  Tranh lặp trong danh sách là ảnh nhỏ 48–64 px (thẻ từ vựng tối đa ~120 px).
+  Tranh lặp trong danh sách là ảnh nhỏ 48–64 px (thẻ từ vựng tối đa ~120 px). Riêng mặt sau flashcard:
+  ảnh gợi nghĩa rộng 208 px trên mobile (cao 160–208 px theo chiều cao màn), tối đa 280 px trên PC;
+  giữ toàn bộ hình, không crop.
 - Màn công cụ (tra cứu, kanji, kana, động từ, bảng, luyện viết, thống kê, cài đặt) lấy chữ làm hình: Mincho cỡ lớn,
   số serif, biểu đồ. Không tranh.
 - Màn phiên: không tranh ngoài gợi ý của câu hỏi (mặt sau thẻ từ, câu có ảnh trong dữ liệu).
@@ -177,7 +179,7 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | Hôm nay `/`, AppNav | **v3** — nav G1 đã duyệt 2026-10-27, chờ review G2 đợt nav | `design/navigation/`, tham chiếu trước: `design/home/` |
 | `/hoc` | **v3** — G2 đã duyệt 2026-10-20 (lộ trình thẻ tranh so le, không có mockup ảnh) | `design/hoc/sketch-lo-trinh.png`, `as-built-*` |
 | `/hoc/[so]` | **v3** — G2 đã duyệt 2026-10-19 (tab Từ vựng · Ngữ pháp, lưới/danh sách) | `design/bai/mockup-v2-*` |
-| `/hoc/[so]/tu-vung` | **v3** — G2 đã duyệt | `design/tu-vung/` |
+| `/hoc/[so]/tu-vung` | **v3** — G2 trước đã duyệt; cập nhật mặt sau flashcard 2026-11-04 theo G1: ảnh lớn, câu kana riêng hàng, bản dịch nền nhẹ không nhãn, ẩn thanh cuộn nhưng vẫn cuộn được; chờ G2 cho thay đổi này | `design/tu-vung/` |
 | Tab Ngữ pháp (mục lục), `/hoc/[so]/ngu-phap/[id]` | **v3** — G2 đã duyệt 2026-10-22 (giải thích mở sẵn dưới mẫu câu, mẫu câu chia ô màu `chart-1/3/4/5`, ví dụ gạch chân cùng màu) | `design/ngu-phap/` |
 | `/luyen-tap`, `/luyen-tap/bai-tap`, `/luyen-tap/hoi-thoai` | **v3** — nav và tách màn mobile G1 đã duyệt 2026-10-27, chờ review G2 | `design/navigation/` |
 | `/on-tap`, `/on-tap/diem-yeu` | **v3** — G2 đã duyệt | `design/on-tap/` |

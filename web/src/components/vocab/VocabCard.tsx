@@ -153,29 +153,30 @@ export function VocabCard({
             <SpeakButton text={word.kana} label={surface} className="bg-secondary text-primary" />
           </div>
           {word.verbForms && <VerbFormsDialog forms={word.verbForms} />}
-          <div className="pointer-events-none flex flex-1 flex-col px-5 pb-5 pt-16 sm:px-7 sm:pb-7 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-x-8 lg:px-8 lg:pt-12">
+          <div className="pointer-events-none flex flex-1 flex-col px-5 py-5 sm:px-7 sm:py-7 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-x-8 lg:px-8 lg:pt-12">
             {word.illustration && (
-              <div className="flex justify-center pb-2 lg:row-span-2 lg:pb-0">
+              <div className="mb-2 flex min-h-[clamp(10rem,26dvh,13rem)] justify-center lg:row-span-2 lg:mb-0 lg:aspect-square lg:min-h-0 lg:items-center">
                 <Illustration
                   asset={word.illustration}
-                  sizes="(min-width: 1024px) 280px, (min-width: 640px) 112px, 96px"
-                  className="size-24 object-contain sm:size-28 lg:size-auto lg:aspect-square lg:w-full lg:max-w-[17.5rem] lg:rounded-xl lg:border lg:border-border lg:bg-background lg:p-4"
+                  sizes="(min-width: 1024px) 280px, 208px"
+                  className="h-[clamp(10rem,26dvh,13rem)] w-52 max-w-full object-contain lg:aspect-square lg:size-auto lg:w-full lg:max-w-[17.5rem]"
                 />
               </div>
             )}
-            <div className="flex flex-col items-center gap-2 pb-5 text-center lg:items-start lg:text-left">
+            <div className={cn('flex flex-col items-center gap-2 pb-5 text-center lg:items-start lg:text-left', !word.illustration && 'pt-10 lg:pt-0')}>
               <div className={cn('max-w-full font-bold', wordSizeClass(surface, BACK_TIERS, 'text-xl'), 'lg:text-5xl')}>
                 <Furigana text={surface} zoomable={false} className="jp-display justify-center lg:justify-start" />
               </div>
-              <Furigana text={word.kana} zoomable={false} className="jp-example justify-center text-sm text-muted-foreground lg:justify-start" />
+              <Furigana text={word.kana} zoomable={false} className="justify-center text-base text-muted-foreground lg:justify-start" />
               {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} prefix="Động từ " />}
-              <p className="mt-1 text-2xl font-semibold leading-relaxed text-foreground sm:text-3xl">
+              <p className="mt-1 text-2xl font-semibold leading-relaxed text-foreground">
                 {word.meaning.vi}
               </p>
+              <span aria-hidden="true" className="h-0.5 w-12 rounded-full bg-primary" />
             </div>
 
-            <section className="space-y-3 border-t border-border pt-5" aria-labelledby="example-title">
-              <div className="flex items-center gap-1.5">
+            <section className="flex min-w-0 flex-col gap-3 border-t border-border pt-3" aria-labelledby="example-title">
+              <div className="flex items-center justify-between gap-3">
                 <h2 id="example-title" className="text-sm font-semibold">Câu ví dụ</h2>
                 {example && (
                   <span className="pointer-events-auto relative z-20">
@@ -189,17 +190,17 @@ export function VocabCard({
                 )}
               </div>
               {example ? (
-                <div className="space-y-2">
+                <div className="flex min-w-0 flex-col gap-2">
                   <Furigana
                     text={example.jp}
-                    className="jp jp-example block text-base font-medium sm:text-lg"
+                    className="jp-display w-full text-lg font-medium"
                     zoomable={false}
                   />
                   {example.kana && example.kana !== stripFurigana(example.jp) && (
-                    <Furigana text={example.kana} zoomable={false} className="jp-example text-sm text-muted-foreground" />
+                    <Furigana text={example.kana} zoomable={false} className="w-full text-base text-muted-foreground" />
                   )}
                   {example.translation.vi.trim() && (
-                    <p className="text-sm leading-relaxed text-muted-foreground">{example.translation.vi}</p>
+                    <p className="mt-1 rounded-lg border-l-2 border-primary bg-accent/60 px-3 py-2.5 text-base leading-relaxed text-foreground">{example.translation.vi}</p>
                   )}
                 </div>
               ) : (
