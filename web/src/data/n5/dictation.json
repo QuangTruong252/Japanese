@@ -1,5 +1,5 @@
 {
-  "version": "2026-10-27-v1",
+  "version": "2026-11-05-v2",
   "vocabulary": {
     "1:watashi": {
       "lesson": 1,
@@ -956,6 +956,2088 @@
         "ta": "あげた",
         "taKana": "あげた"
       }
+    },
+    "1:ano-hito": {
+      "lesson": 1,
+      "id": "ano-hito",
+      "word": "あの 人[ひと]",
+      "kana": "あのひと",
+      "verbForms": null
+    },
+    "1:ano-kata": {
+      "lesson": 1,
+      "id": "ano-kata",
+      "word": "あの 方[かた]",
+      "kana": "あのかた",
+      "verbForms": null
+    },
+    "1:donata": {
+      "lesson": 1,
+      "id": "donata",
+      "word": "どなた",
+      "kana": "どなた",
+      "verbForms": null
+    },
+    "1:kenkyuusha": {
+      "lesson": 1,
+      "id": "kenkyuusha",
+      "word": "研究者[けんきゅうしゃ]",
+      "kana": "けんきゅうしゃ",
+      "verbForms": null
+    },
+    "1:sensei": {
+      "lesson": 1,
+      "id": "sensei",
+      "word": "先生[せんせい]",
+      "kana": "せんせい",
+      "verbForms": null
+    },
+    "1:oikutsu": {
+      "lesson": 1,
+      "id": "oikutsu",
+      "word": "おいくつ",
+      "kana": "おいくつ",
+      "verbForms": null
+    },
+    "1:indo": {
+      "lesson": 1,
+      "id": "indo",
+      "word": "インド",
+      "kana": "インド",
+      "verbForms": null
+    },
+    "1:doitsu": {
+      "lesson": 1,
+      "id": "doitsu",
+      "word": "ドイツ",
+      "kana": "ドイツ",
+      "verbForms": null
+    },
+    "1:ginkouin": {
+      "lesson": 1,
+      "id": "ginkouin",
+      "word": "銀行員[ぎんこういん]",
+      "kana": "ぎんこういん",
+      "verbForms": null
+    },
+    "2:zasshi": {
+      "lesson": 2,
+      "id": "zasshi",
+      "word": "雑誌[ざっし]",
+      "kana": "ざっし",
+      "verbForms": null
+    },
+    "2:nooto": {
+      "lesson": 2,
+      "id": "nooto",
+      "word": "ノート",
+      "kana": "ノート",
+      "verbForms": null
+    },
+    "2:shaapupenshiru": {
+      "lesson": 2,
+      "id": "shaapupenshiru",
+      "word": "シャープペンシル",
+      "kana": "シャープペンシル",
+      "verbForms": null
+    },
+    "3:jidouhanbaiki": {
+      "lesson": 3,
+      "id": "jidouhanbaiki",
+      "word": "自動販売機[じどうはんばいき]",
+      "kana": "じどうはんばいき",
+      "verbForms": null
+    },
+    "3:asoko": {
+      "lesson": 3,
+      "id": "asoko",
+      "word": "あそこ",
+      "kana": "あそこ",
+      "verbForms": null
+    },
+    "1:furansu": {
+      "lesson": 1,
+      "id": "furansu",
+      "word": "フランス",
+      "kana": "フランス",
+      "verbForms": null
+    },
+    "3:wain": {
+      "lesson": 3,
+      "id": "wain",
+      "word": "ワイン",
+      "kana": "ワイン",
+      "verbForms": null
+    },
+    "3:dochira": {
+      "lesson": 3,
+      "id": "dochira",
+      "word": "どちら",
+      "kana": "どちら",
+      "verbForms": null
+    },
+    "3:ja": {
+      "lesson": 3,
+      "id": "ja",
+      "word": "じゃ",
+      "kana": "じゃ",
+      "verbForms": null
+    },
+    "3:misete-kudasai": {
+      "lesson": 3,
+      "id": "misete-kudasai",
+      "word": "[〜を] 見[み]せてください",
+      "kana": "みせてください",
+      "verbForms": null
+    },
+    "3:sochira": {
+      "lesson": 3,
+      "id": "sochira",
+      "word": "そちら",
+      "kana": "そちら",
+      "verbForms": null
+    },
+    "3:achira": {
+      "lesson": 3,
+      "id": "achira",
+      "word": "あちら",
+      "kana": "あちら",
+      "verbForms": null
+    },
+    "4:asatte": {
+      "lesson": 4,
+      "id": "asatte",
+      "word": "あさって",
+      "kana": "あさって",
+      "verbForms": null
+    },
+    "4:yasumi": {
+      "lesson": 4,
+      "id": "yasumi",
+      "word": "休[やす]み",
+      "kana": "やすみ",
+      "verbForms": null
+    },
+    "4:doyoubi": {
+      "lesson": 4,
+      "id": "doyoubi",
+      "word": "土曜日[どようび]",
+      "kana": "どようび",
+      "verbForms": null
+    },
+    "4:bijutsukan": {
+      "lesson": 4,
+      "id": "bijutsukan",
+      "word": "美術館[びじゅつかん]",
+      "kana": "びじゅつかん",
+      "verbForms": null
+    },
+    "4:ima": {
+      "lesson": 4,
+      "id": "ima",
+      "word": "今[いま]",
+      "kana": "いま",
+      "verbForms": null
+    },
+    "4:kayoubi": {
+      "lesson": 4,
+      "id": "kayoubi",
+      "word": "火曜日[かようび]",
+      "kana": "かようび",
+      "verbForms": null
+    },
+    "4:suiyoubi": {
+      "lesson": 4,
+      "id": "suiyoubi",
+      "word": "水曜日[すいようび]",
+      "kana": "すいようび",
+      "verbForms": null
+    },
+    "5:basu": {
+      "lesson": 5,
+      "id": "basu",
+      "word": "バス",
+      "kana": "バス",
+      "verbForms": null
+    },
+    "5:gakkou": {
+      "lesson": 5,
+      "id": "gakkou",
+      "word": "学校[がっこう]",
+      "kana": "がっこう",
+      "verbForms": null
+    },
+    "3:doumo": {
+      "lesson": 3,
+      "id": "doumo",
+      "word": "どうも",
+      "kana": "どうも",
+      "verbForms": null
+    },
+    "5:suupaa": {
+      "lesson": 5,
+      "id": "suupaa",
+      "word": "スーパー",
+      "kana": "スーパー",
+      "verbForms": null
+    },
+    "5:takushii": {
+      "lesson": 5,
+      "id": "takushii",
+      "word": "タクシー",
+      "kana": "タクシー",
+      "verbForms": null
+    },
+    "5:senshuu": {
+      "lesson": 5,
+      "id": "senshuu",
+      "word": "先週[せんしゅう]",
+      "kana": "せんしゅう",
+      "verbForms": null
+    },
+    "6:biiru": {
+      "lesson": 6,
+      "id": "biiru",
+      "word": "ビール",
+      "kana": "ビール",
+      "verbForms": null
+    },
+    "6:repooto": {
+      "lesson": 6,
+      "id": "repooto",
+      "word": "レポート",
+      "kana": "レポート",
+      "verbForms": null
+    },
+    "4:yasumimasu": {
+      "lesson": 4,
+      "id": "yasumimasu",
+      "word": "休[やす]む",
+      "kana": "やすむ",
+      "verbForms": {
+        "dictionary": "休[やす]む",
+        "dictionaryKana": "やすむ",
+        "masu": "休[やす]みます",
+        "masuKana": "やすみます",
+        "te": "休[やす]んで",
+        "teKana": "やすんで",
+        "nai": "休[やす]まない",
+        "naiKana": "やすまない",
+        "ta": "休[やす]んだ",
+        "taKana": "やすんだ"
+      }
+    },
+    "6:itsumo": {
+      "lesson": 6,
+      "id": "itsumo",
+      "word": "いつも",
+      "kana": "いつも",
+      "verbForms": null
+    },
+    "7:pasokon": {
+      "lesson": 7,
+      "id": "pasokon",
+      "word": "パソコン",
+      "kana": "パソコン",
+      "verbForms": null
+    },
+    "7:meeru": {
+      "lesson": 7,
+      "id": "meeru",
+      "word": "メール",
+      "kana": "メール",
+      "verbForms": null
+    },
+    "7:nengajou": {
+      "lesson": 7,
+      "id": "nengajou",
+      "word": "年賀状[ねんがじょう]",
+      "kana": "ねんがじょう",
+      "verbForms": null
+    },
+    "7:okurimasu": {
+      "lesson": 7,
+      "id": "okurimasu",
+      "word": "送[おく]る",
+      "kana": "おくる",
+      "verbForms": {
+        "dictionary": "送[おく]る",
+        "dictionaryKana": "おくる",
+        "masu": "送[おく]ります",
+        "masuKana": "おくります",
+        "te": "送[おく]って",
+        "teKana": "おくって",
+        "nai": "送[おく]らない",
+        "naiKana": "おくらない",
+        "ta": "送[おく]った",
+        "taKana": "おくった"
+      }
+    },
+    "7:mou": {
+      "lesson": 7,
+      "id": "mou",
+      "word": "もう",
+      "kana": "もう",
+      "verbForms": null
+    },
+    "7:douzo-oagari": {
+      "lesson": 7,
+      "id": "douzo-oagari",
+      "word": "どうぞお 上[あ]がりください",
+      "kana": "どうぞおあがりください",
+      "verbForms": null
+    },
+    "7:ikaga-desu-ka": {
+      "lesson": 7,
+      "id": "ikaga-desu-ka",
+      "word": "[〜は]いかがですか",
+      "kana": "いかがですか",
+      "verbForms": null
+    },
+    "7:hasami": {
+      "lesson": 7,
+      "id": "hasami",
+      "word": "はさみ",
+      "kana": "はさみ",
+      "verbForms": null
+    },
+    "7:kami": {
+      "lesson": 7,
+      "id": "kami",
+      "word": "紙[かみ]",
+      "kana": "かみ",
+      "verbForms": null
+    },
+    "7:kirimasu": {
+      "lesson": 7,
+      "id": "kirimasu",
+      "word": "切[き]る",
+      "kana": "きる",
+      "verbForms": {
+        "dictionary": "切[き]る",
+        "dictionaryKana": "きる",
+        "masu": "切[き]ります",
+        "masuKana": "きります",
+        "te": "切[き]って",
+        "teKana": "きって",
+        "nai": "切[き]らない",
+        "naiKana": "きらない",
+        "ta": "切[き]った",
+        "taKana": "きった"
+      }
+    },
+    "8:tabemono": {
+      "lesson": 8,
+      "id": "tabemono",
+      "word": "食[た]べ 物[もの]",
+      "kana": "たべもの",
+      "verbForms": null
+    },
+    "8:oishii": {
+      "lesson": 8,
+      "id": "oishii",
+      "word": "おいしい",
+      "kana": "おいしい",
+      "verbForms": null
+    },
+    "8:seikatsu": {
+      "lesson": 8,
+      "id": "seikatsu",
+      "word": "生活[せいかつ]",
+      "kana": "せいかつ",
+      "verbForms": null
+    },
+    "8:dou": {
+      "lesson": 8,
+      "id": "dou",
+      "word": "どう",
+      "kana": "どう",
+      "verbForms": null
+    },
+    "8:hansamu": {
+      "lesson": 8,
+      "id": "hansamu",
+      "word": "ハンサム[な]",
+      "kana": "ハンサム",
+      "verbForms": null
+    },
+    "8:kirei": {
+      "lesson": 8,
+      "id": "kirei",
+      "word": "きれい[な]",
+      "kana": "きれい",
+      "verbForms": null
+    },
+    "8:chiisai": {
+      "lesson": 8,
+      "id": "chiisai",
+      "word": "小[ちい]さい",
+      "kana": "ちいさい",
+      "verbForms": null
+    },
+    "8:yasui": {
+      "lesson": 8,
+      "id": "yasui",
+      "word": "安[やす]い",
+      "kana": "やすい",
+      "verbForms": null
+    },
+    "8:resutoran": {
+      "lesson": 8,
+      "id": "resutoran",
+      "word": "レストラン",
+      "kana": "レストラン",
+      "verbForms": null
+    },
+    "1:kankoku": {
+      "lesson": 1,
+      "id": "kankoku",
+      "word": "韓国[かんこく]",
+      "kana": "かんこく",
+      "verbForms": null
+    },
+    "2:go": {
+      "lesson": 2,
+      "id": "go",
+      "word": "〜語[ご]",
+      "kana": "ご",
+      "verbForms": null
+    },
+    "9:zenzen": {
+      "lesson": 9,
+      "id": "zenzen",
+      "word": "全然[ぜんぜん]",
+      "kana": "ぜんぜん",
+      "verbForms": null
+    },
+    "9:komakai-okane": {
+      "lesson": 9,
+      "id": "komakai-okane",
+      "word": "細[こま]かいお 金[かね]",
+      "kana": "こまかいおかね",
+      "verbForms": null
+    },
+    "7:okane": {
+      "lesson": 7,
+      "id": "okane",
+      "word": "お 金[かね]",
+      "kana": "おかね",
+      "verbForms": null
+    },
+    "9:takusan": {
+      "lesson": 9,
+      "id": "takusan",
+      "word": "たくさん",
+      "kana": "たくさん",
+      "verbForms": null
+    },
+    "9:sukoshi": {
+      "lesson": 9,
+      "id": "sukoshi",
+      "word": "少[すこ]し",
+      "kana": "すこし",
+      "verbForms": null
+    },
+    "9:doushite": {
+      "lesson": 9,
+      "id": "doushite",
+      "word": "どうして",
+      "kana": "どうして",
+      "verbForms": null
+    },
+    "6:yomimasu": {
+      "lesson": 6,
+      "id": "yomimasu",
+      "word": "読[よ]む",
+      "kana": "よむ",
+      "verbForms": {
+        "dictionary": "読[よ]む",
+        "dictionaryKana": "よむ",
+        "masu": "読[よ]みます",
+        "masuKana": "よみます",
+        "te": "読[よ]んで",
+        "teKana": "よんで",
+        "nai": "読[よ]まない",
+        "naiKana": "よまない",
+        "ta": "読[よ]んだ",
+        "taKana": "よんだ"
+      }
+    },
+    "6:isshoni": {
+      "lesson": 6,
+      "id": "isshoni",
+      "word": "いっしょに",
+      "kana": "いっしょに",
+      "verbForms": null
+    },
+    "9:dansu": {
+      "lesson": 9,
+      "id": "dansu",
+      "word": "ダンス",
+      "kana": "ダンス",
+      "verbForms": null
+    },
+    "9:heta": {
+      "lesson": 9,
+      "id": "heta",
+      "word": "下手[へた][な]",
+      "kana": "へた",
+      "verbForms": null
+    },
+    "10:reizouko": {
+      "lesson": 10,
+      "id": "reizouko",
+      "word": "冷蔵庫[れいぞうこ]",
+      "kana": "れいぞうこ",
+      "verbForms": null
+    },
+    "6:kudamono": {
+      "lesson": 6,
+      "id": "kudamono",
+      "word": "果物[くだもの]",
+      "kana": "くだもの",
+      "verbForms": null
+    },
+    "10:teeburu": {
+      "lesson": 10,
+      "id": "teeburu",
+      "word": "テーブル",
+      "kana": "テーブル",
+      "verbForms": null
+    },
+    "10:beddo": {
+      "lesson": 10,
+      "id": "beddo",
+      "word": "ベッド",
+      "kana": "ベッド",
+      "verbForms": null
+    },
+    "10:shita": {
+      "lesson": 10,
+      "id": "shita",
+      "word": "下[した]",
+      "kana": "した",
+      "verbForms": null
+    },
+    "10:neko": {
+      "lesson": 10,
+      "id": "neko",
+      "word": "猫[ねこ]",
+      "kana": "ねこ",
+      "verbForms": null
+    },
+    "10:tana": {
+      "lesson": 10,
+      "id": "tana",
+      "word": "棚[たな]",
+      "kana": "たな",
+      "verbForms": null
+    },
+    "10:mado": {
+      "lesson": 10,
+      "id": "mado",
+      "word": "窓[まど]",
+      "kana": "まど",
+      "verbForms": null
+    },
+    "10:chikaku": {
+      "lesson": 10,
+      "id": "chikaku",
+      "word": "近[ちか]く",
+      "kana": "ちかく",
+      "verbForms": null
+    },
+    "10:biru": {
+      "lesson": 10,
+      "id": "biru",
+      "word": "ビル",
+      "kana": "ビル",
+      "verbForms": null
+    },
+    "10:kissaten": {
+      "lesson": 10,
+      "id": "kissaten",
+      "word": "喫茶店[きっさてん]",
+      "kana": "きっさてん",
+      "verbForms": null
+    },
+    "11:oneesan": {
+      "lesson": 11,
+      "id": "oneesan",
+      "word": "お 姉[ねえ]さん",
+      "kana": "おねえさん",
+      "verbForms": null
+    },
+    "11:mittsu": {
+      "lesson": 11,
+      "id": "mittsu",
+      "word": "みっつ",
+      "kana": "みっつ",
+      "verbForms": null
+    },
+    "7:keshigomu": {
+      "lesson": 7,
+      "id": "keshigomu",
+      "word": "消[け]しゴム",
+      "kana": "けしゴム",
+      "verbForms": null
+    },
+    "11:nanatsu": {
+      "lesson": 11,
+      "id": "nanatsu",
+      "word": "ななつ",
+      "kana": "ななつ",
+      "verbForms": null
+    },
+    "11:otouto": {
+      "lesson": 11,
+      "id": "otouto",
+      "word": "弟[おとうと]",
+      "kana": "おとうと",
+      "verbForms": null
+    },
+    "1:san": {
+      "lesson": 1,
+      "id": "san",
+      "word": "〜さん",
+      "kana": "さん",
+      "verbForms": null
+    },
+    "2:kamera": {
+      "lesson": 2,
+      "id": "kamera",
+      "word": "カメラ",
+      "kana": "カメラ",
+      "verbForms": null
+    },
+    "8:hima": {
+      "lesson": 8,
+      "id": "hima",
+      "word": "暇[ひま][な]",
+      "kana": "ひま",
+      "verbForms": null
+    },
+    "12:hajimete": {
+      "lesson": 12,
+      "id": "hajimete",
+      "word": "初[はじ]めて",
+      "kana": "はじめて",
+      "verbForms": null
+    },
+    "12:ooi": {
+      "lesson": 12,
+      "id": "ooi",
+      "word": "多[おお]い[人[ひと]が〜]",
+      "kana": "おおい",
+      "verbForms": null
+    },
+    "1:tai": {
+      "lesson": 1,
+      "id": "tai",
+      "word": "タイ",
+      "kana": "タイ",
+      "verbForms": null
+    },
+    "9:ryouri": {
+      "lesson": 9,
+      "id": "ryouri",
+      "word": "料理[りょうり]",
+      "kana": "りょうり",
+      "verbForms": null
+    },
+    "12:karai": {
+      "lesson": 12,
+      "id": "karai",
+      "word": "辛[から]い",
+      "kana": "からい",
+      "verbForms": null
+    },
+    "12:omoi": {
+      "lesson": 12,
+      "id": "omoi",
+      "word": "重[おも]い",
+      "kana": "おもい",
+      "verbForms": null
+    },
+    "12:waa-sugoi": {
+      "lesson": 12,
+      "id": "waa-sugoi",
+      "word": "わあ、すごい 人[ひと]ですね",
+      "kana": "わあ、すごいひとですね",
+      "verbForms": null
+    },
+    "13:shuumatsu": {
+      "lesson": 13,
+      "id": "shuumatsu",
+      "word": "週末[しゅうまつ]",
+      "kana": "しゅうまつ",
+      "verbForms": null
+    },
+    "13:gyuudon": {
+      "lesson": 13,
+      "id": "gyuudon",
+      "word": "牛[ぎゅう]どん",
+      "kana": "ぎゅうどん",
+      "verbForms": null
+    },
+    "13:kekkon-shimasu": {
+      "lesson": 13,
+      "id": "kekkon-shimasu",
+      "word": "結婚[けっこん]する",
+      "kana": "けっこんする",
+      "verbForms": {
+        "dictionary": "結婚[けっこん]する",
+        "dictionaryKana": "けっこんする",
+        "masu": "結婚[けっこん]します",
+        "masuKana": "けっこんします",
+        "te": "結婚[けっこん]して",
+        "teKana": "けっこんして",
+        "nai": "結婚[けっこん]しない",
+        "naiKana": "けっこんしない",
+        "ta": "結婚[けっこん]した",
+        "taKana": "けっこんした"
+      }
+    },
+    "4:asa": {
+      "lesson": 4,
+      "id": "asa",
+      "word": "朝[あさ]",
+      "kana": "あさ",
+      "verbForms": null
+    },
+    "10:kouen": {
+      "lesson": 10,
+      "id": "kouen",
+      "word": "公園[こうえん]",
+      "kana": "こうえん",
+      "verbForms": null
+    },
+    "13:sanpo-shimasu": {
+      "lesson": 13,
+      "id": "sanpo-shimasu",
+      "word": "散歩[さんぽ]する[公園[こうえん]を〜]",
+      "kana": "さんぽする",
+      "verbForms": {
+        "dictionary": "散歩[さんぽ]する[公園[こうえん]を〜]",
+        "dictionaryKana": "さんぽする",
+        "masu": "散歩[さんぽ]します[公園[こうえん]を〜]",
+        "masuKana": "さんぽします",
+        "te": "散歩[さんぽ]して[公園[こうえん]を〜]",
+        "teKana": "さんぽして",
+        "nai": "散歩[さんぽ]しない[公園[こうえん]を〜]",
+        "naiKana": "さんぽしない",
+        "ta": "散歩[さんぽ]した[公園[こうえん]を〜]",
+        "taKana": "さんぽした"
+      }
+    },
+    "8:atarashii": {
+      "lesson": 8,
+      "id": "atarashii",
+      "word": "新[あたら]しい",
+      "kana": "あたらしい",
+      "verbForms": null
+    },
+    "13:hiroi": {
+      "lesson": 13,
+      "id": "hiroi",
+      "word": "広[ひろ]い",
+      "kana": "ひろい",
+      "verbForms": null
+    },
+    "13:semai": {
+      "lesson": 13,
+      "id": "semai",
+      "word": "狭[せま]い",
+      "kana": "せまい",
+      "verbForms": null
+    },
+    "2:kuruma": {
+      "lesson": 2,
+      "id": "kuruma",
+      "word": "車[くるま]",
+      "kana": "くるま",
+      "verbForms": null
+    },
+    "14:tomemasu": {
+      "lesson": 14,
+      "id": "tomemasu",
+      "word": "止[と]める",
+      "kana": "とめる",
+      "verbForms": {
+        "dictionary": "止[と]める",
+        "dictionaryKana": "とめる",
+        "masu": "止[と]めます",
+        "masuKana": "とめます",
+        "te": "止[と]めて",
+        "teKana": "とめて",
+        "nai": "止[と]めない",
+        "naiKana": "とめない",
+        "ta": "止[と]めた",
+        "taKana": "とめた"
+      }
+    },
+    "14:pasupooto": {
+      "lesson": 14,
+      "id": "pasupooto",
+      "word": "パスポート",
+      "kana": "パスポート",
+      "verbForms": null
+    },
+    "14:mondai": {
+      "lesson": 14,
+      "id": "mondai",
+      "word": "問題[もんだい]",
+      "kana": "もんだい",
+      "verbForms": null
+    },
+    "14:massugu": {
+      "lesson": 14,
+      "id": "massugu",
+      "word": "まっすぐ",
+      "kana": "まっすぐ",
+      "verbForms": null
+    },
+    "14:yukkuri": {
+      "lesson": 14,
+      "id": "yukkuri",
+      "word": "ゆっくり",
+      "kana": "ゆっくり",
+      "verbForms": null
+    },
+    "14:hanashimasu": {
+      "lesson": 14,
+      "id": "hanashimasu",
+      "word": "話[はな]す",
+      "kana": "はなす",
+      "verbForms": {
+        "dictionary": "話[はな]す",
+        "dictionaryKana": "はなす",
+        "masu": "話[はな]します",
+        "masuKana": "はなします",
+        "te": "話[はな]して",
+        "teKana": "はなして",
+        "nai": "話[はな]さない",
+        "naiKana": "はなさない",
+        "ta": "話[はな]した",
+        "taKana": "はなした"
+      }
+    },
+    "14:denki": {
+      "lesson": 14,
+      "id": "denki",
+      "word": "電気[でんき]",
+      "kana": "でんき",
+      "verbForms": null
+    },
+    "14:tsukemasu": {
+      "lesson": 14,
+      "id": "tsukemasu",
+      "word": "つける",
+      "kana": "つける",
+      "verbForms": {
+        "dictionary": "つける",
+        "dictionaryKana": "つける",
+        "masu": "つけます",
+        "masuKana": "つけます",
+        "te": "つけて",
+        "teKana": "つけて",
+        "nai": "つけない",
+        "naiKana": "つけない",
+        "ta": "つけた",
+        "taKana": "つけた"
+      }
+    },
+    "15:urimasu": {
+      "lesson": 15,
+      "id": "urimasu",
+      "word": "売[う]る",
+      "kana": "うる",
+      "verbForms": {
+        "dictionary": "売[う]る",
+        "dictionaryKana": "うる",
+        "masu": "売[う]ります",
+        "masuKana": "うります",
+        "te": "売[う]って",
+        "teKana": "うって",
+        "nai": "売[う]らない",
+        "naiKana": "うらない",
+        "ta": "売[う]った",
+        "taKana": "うった"
+      }
+    },
+    "15:seihin": {
+      "lesson": 15,
+      "id": "seihin",
+      "word": "製品[せいひん]",
+      "kana": "せいひん",
+      "verbForms": null
+    },
+    "15:denshijisho": {
+      "lesson": 15,
+      "id": "denshijisho",
+      "word": "電子辞書[でんしじしょ]",
+      "kana": "でんしじしょ",
+      "verbForms": null
+    },
+    "14:tsukaimasu": {
+      "lesson": 14,
+      "id": "tsukaimasu",
+      "word": "使[つか]う",
+      "kana": "つかう",
+      "verbForms": {
+        "dictionary": "使[つか]う",
+        "dictionaryKana": "つかう",
+        "masu": "使[つか]います",
+        "masuKana": "つかいます",
+        "te": "使[つか]って",
+        "teKana": "つかって",
+        "nai": "使[つか]わない",
+        "naiKana": "つかわない",
+        "ta": "使[つか]った",
+        "taKana": "つかった"
+      }
+    },
+    "7:nimotsu": {
+      "lesson": 7,
+      "id": "nimotsu",
+      "word": "荷物[にもつ]",
+      "kana": "にもつ",
+      "verbForms": null
+    },
+    "15:okimasu-poner": {
+      "lesson": 15,
+      "id": "okimasu-poner",
+      "word": "置[お]く",
+      "kana": "おく",
+      "verbForms": {
+        "dictionary": "置[お]く",
+        "dictionaryKana": "おく",
+        "masu": "置[お]きます",
+        "masuKana": "おきます",
+        "te": "置[お]いて",
+        "teKana": "おいて",
+        "nai": "置[お]かない",
+        "naiKana": "おかない",
+        "ta": "置[お]いた",
+        "taKana": "おいた"
+      }
+    },
+    "5:kazoku": {
+      "lesson": 5,
+      "id": "kazoku",
+      "word": "家族[かぞく]",
+      "kana": "かぞく",
+      "verbForms": null
+    },
+    "15:omoidashimasu": {
+      "lesson": 15,
+      "id": "omoidashimasu",
+      "word": "思[おも]い 出[だ]す",
+      "kana": "おもいだす",
+      "verbForms": {
+        "dictionary": "思[おも]い 出[だ]す",
+        "dictionaryKana": "おもいだす",
+        "masu": "思[おも]い 出[だ]します",
+        "masuKana": "おもいだします",
+        "te": "思[おも]い 出[だ]して",
+        "teKana": "おもいだして",
+        "nai": "思[おも]い 出[だ]さない",
+        "naiKana": "おもいださない",
+        "ta": "思[おも]い 出[だ]した",
+        "taKana": "おもいだした"
+      }
+    },
+    "15:shiyakusho": {
+      "lesson": 15,
+      "id": "shiyakusho",
+      "word": "市役所[しやくしょ]",
+      "kana": "しやくしょ",
+      "verbForms": null
+    },
+    "4:bangou": {
+      "lesson": 4,
+      "id": "bangou",
+      "word": "番号[ばんごう]",
+      "kana": "ばんごう",
+      "verbForms": null
+    },
+    "15:shirimasu": {
+      "lesson": 15,
+      "id": "shirimasu",
+      "word": "知[し]る",
+      "kana": "しる",
+      "verbForms": {
+        "dictionary": "知[し]る",
+        "dictionaryKana": "しる",
+        "masu": "知[し]ります",
+        "masuKana": "しります",
+        "te": "知[し]って",
+        "teKana": "しって",
+        "nai": "知[し]らない",
+        "naiKana": "しらない",
+        "ta": "知[し]った",
+        "taKana": "しった"
+      }
+    },
+    "1:daigaku": {
+      "lesson": 1,
+      "id": "daigaku",
+      "word": "大学[だいがく]",
+      "kana": "だいがく",
+      "verbForms": null
+    },
+    "2:konpyuutaa": {
+      "lesson": 2,
+      "id": "konpyuutaa",
+      "word": "コンピューター",
+      "kana": "コンピューター",
+      "verbForms": null
+    },
+    "16:hajimemasu": {
+      "lesson": 16,
+      "id": "hajimemasu",
+      "word": "始[はじ]める",
+      "kana": "はじめる",
+      "verbForms": {
+        "dictionary": "始[はじ]める",
+        "dictionaryKana": "はじめる",
+        "masu": "始[はじ]めます",
+        "masuKana": "はじめます",
+        "te": "始[はじ]めて",
+        "teKana": "はじめて",
+        "nai": "始[はじ]めない",
+        "naiKana": "はじめない",
+        "ta": "始[はじ]めた",
+        "taKana": "はじめた"
+      }
+    },
+    "16:jogingu": {
+      "lesson": 16,
+      "id": "jogingu",
+      "word": "ジョギング",
+      "kana": "ジョギング",
+      "verbForms": null
+    },
+    "1:anata": {
+      "lesson": 1,
+      "id": "anata",
+      "word": "あなた",
+      "kana": "あなた",
+      "verbForms": null
+    },
+    "16:dore": {
+      "lesson": 16,
+      "id": "dore",
+      "word": "どれ",
+      "kana": "どれ",
+      "verbForms": null
+    },
+    "16:kakunin": {
+      "lesson": 16,
+      "id": "kakunin",
+      "word": "確認[かくにん]",
+      "kana": "かくにん",
+      "verbForms": null
+    },
+    "16:botan": {
+      "lesson": 16,
+      "id": "botan",
+      "word": "ボタン",
+      "kana": "ボタン",
+      "verbForms": null
+    },
+    "16:oshimasu": {
+      "lesson": 16,
+      "id": "oshimasu",
+      "word": "押[お]す",
+      "kana": "おす",
+      "verbForms": {
+        "dictionary": "押[お]す",
+        "dictionaryKana": "おす",
+        "masu": "押[お]します",
+        "masuKana": "おします",
+        "te": "押[お]して",
+        "teKana": "おして",
+        "nai": "押[お]さない",
+        "naiKana": "おさない",
+        "ta": "押[お]した",
+        "taKana": "おした"
+      }
+    },
+    "16:akarui": {
+      "lesson": 16,
+      "id": "akarui",
+      "word": "明[あか]るい",
+      "kana": "あかるい",
+      "verbForms": null
+    },
+    "5:kanojo": {
+      "lesson": 5,
+      "id": "kanojo",
+      "word": "彼女[かのじょ]",
+      "kana": "かのじょ",
+      "verbForms": null
+    },
+    "16:kao": {
+      "lesson": 16,
+      "id": "kao",
+      "word": "顔[かお]",
+      "kana": "かお",
+      "verbForms": null
+    },
+    "9:kanji": {
+      "lesson": 9,
+      "id": "kanji",
+      "word": "漢字[かんじ]",
+      "kana": "かんじ",
+      "verbForms": null
+    },
+    "17:kaze": {
+      "lesson": 17,
+      "id": "kaze",
+      "word": "かぜ",
+      "kana": "かぜ",
+      "verbForms": null
+    },
+    "17:oboemasu": {
+      "lesson": 17,
+      "id": "oboemasu",
+      "word": "覚[おぼ]える",
+      "kana": "おぼえる",
+      "verbForms": {
+        "dictionary": "覚[おぼ]える",
+        "dictionaryKana": "おぼえる",
+        "masu": "覚[おぼ]えます",
+        "masuKana": "おぼえます",
+        "te": "覚[おぼ]えて",
+        "teKana": "おぼえて",
+        "nai": "覚[おぼ]えない",
+        "naiKana": "おぼえない",
+        "ta": "覚[おぼ]えた",
+        "taKana": "おぼえた"
+      }
+    },
+    "17:shinpai-shimasu": {
+      "lesson": 17,
+      "id": "shinpai-shimasu",
+      "word": "心配[しんぱい]する",
+      "kana": "しんぱいする",
+      "verbForms": {
+        "dictionary": "心配[しんぱい]する",
+        "dictionaryKana": "しんぱいする",
+        "masu": "心配[しんぱい]します",
+        "masuKana": "しんぱいします",
+        "te": "心配[しんぱい]して",
+        "teKana": "しんぱいして",
+        "nai": "心配[しんぱい]しない",
+        "naiKana": "しんぱいしない",
+        "ta": "心配[しんぱい]した",
+        "taKana": "しんぱいした"
+      }
+    },
+    "17:taisetsu": {
+      "lesson": 17,
+      "id": "taisetsu",
+      "word": "大切[たいせつ][な]",
+      "kana": "たいせつ",
+      "verbForms": null
+    },
+    "17:byouki": {
+      "lesson": 17,
+      "id": "byouki",
+      "word": "病気[びょうき]",
+      "kana": "びょうき",
+      "verbForms": null
+    },
+    "1:byouin": {
+      "lesson": 1,
+      "id": "byouin",
+      "word": "病院[びょういん]",
+      "kana": "びょういん",
+      "verbForms": null
+    },
+    "18:zehi": {
+      "lesson": 18,
+      "id": "zehi",
+      "word": "ぜひ",
+      "kana": "ぜひ",
+      "verbForms": null
+    },
+    "18:genkin": {
+      "lesson": 18,
+      "id": "genkin",
+      "word": "現金[げんきん]",
+      "kana": "げんきん",
+      "verbForms": null
+    },
+    "5:kare": {
+      "lesson": 5,
+      "id": "kare",
+      "word": "彼[かれ]",
+      "kana": "かれ",
+      "verbForms": null
+    },
+    "18:kachou": {
+      "lesson": 18,
+      "id": "kachou",
+      "word": "課長[かちょう]",
+      "kana": "かちょう",
+      "verbForms": null
+    },
+    "18:buchou": {
+      "lesson": 18,
+      "id": "buchou",
+      "word": "部長[ぶちょう]",
+      "kana": "ぶちょう",
+      "verbForms": null
+    },
+    "18:doubutsu": {
+      "lesson": 18,
+      "id": "doubutsu",
+      "word": "動物[どうぶつ]",
+      "kana": "どうぶつ",
+      "verbForms": null
+    },
+    "9:suki": {
+      "lesson": 9,
+      "id": "suki",
+      "word": "好[す]き[な]",
+      "kana": "すき",
+      "verbForms": null
+    },
+    "18:furusato": {
+      "lesson": 18,
+      "id": "furusato",
+      "word": "故郷[ふるさと]",
+      "kana": "ふるさと",
+      "verbForms": null
+    },
+    "9:uta": {
+      "lesson": 9,
+      "id": "uta",
+      "word": "歌[うた]",
+      "kana": "うた",
+      "verbForms": null
+    },
+    "18:utaimasu": {
+      "lesson": 18,
+      "id": "utaimasu",
+      "word": "歌[うた]う",
+      "kana": "うたう",
+      "verbForms": {
+        "dictionary": "歌[うた]う",
+        "dictionaryKana": "うたう",
+        "masu": "歌[うた]います",
+        "masuKana": "うたいます",
+        "te": "歌[うた]って",
+        "teKana": "うたって",
+        "nai": "歌[うた]わない",
+        "naiKana": "うたわない",
+        "ta": "歌[うた]った",
+        "taKana": "うたった"
+      }
+    },
+    "12:hoteru": {
+      "lesson": 12,
+      "id": "hoteru",
+      "word": "ホテル",
+      "kana": "ホテル",
+      "verbForms": null
+    },
+    "18:yoyaku-shimasu": {
+      "lesson": 18,
+      "id": "yoyaku-shimasu",
+      "word": "予約[よやく]する",
+      "kana": "よやくする",
+      "verbForms": {
+        "dictionary": "予約[よやく]する",
+        "dictionaryKana": "よやくする",
+        "masu": "予約[よやく]します",
+        "masuKana": "よやくします",
+        "te": "予約[よやく]して",
+        "teKana": "よやくして",
+        "nai": "予約[よやく]しない",
+        "naiKana": "よやくしない",
+        "ta": "予約[よやく]した",
+        "taKana": "よやくした"
+      }
+    },
+    "18:piano": {
+      "lesson": 18,
+      "id": "piano",
+      "word": "ピアノ",
+      "kana": "ピアノ",
+      "verbForms": null
+    },
+    "19:renshuu": {
+      "lesson": 19,
+      "id": "renshuu",
+      "word": "練習[れんしゅう]",
+      "kana": "れんしゅう",
+      "verbForms": null
+    },
+    "12:natsu": {
+      "lesson": 12,
+      "id": "natsu",
+      "word": "夏[なつ]",
+      "kana": "なつ",
+      "verbForms": null
+    },
+    "8:totemo": {
+      "lesson": 8,
+      "id": "totemo",
+      "word": "とても",
+      "kana": "とても",
+      "verbForms": null
+    },
+    "19:tsuyoi": {
+      "lesson": 19,
+      "id": "tsuyoi",
+      "word": "強[つよ]い",
+      "kana": "つよい",
+      "verbForms": null
+    },
+    "6:osake": {
+      "lesson": 6,
+      "id": "osake",
+      "word": "[お]酒[さけ]",
+      "kana": "おさけ",
+      "verbForms": null
+    },
+    "19:yowai": {
+      "lesson": 19,
+      "id": "yowai",
+      "word": "弱[よわ]い",
+      "kana": "よわい",
+      "verbForms": null
+    },
+    "19:gorufu": {
+      "lesson": 19,
+      "id": "gorufu",
+      "word": "ゴルフ",
+      "kana": "ゴルフ",
+      "verbForms": null
+    },
+    "16:karada": {
+      "lesson": 16,
+      "id": "karada",
+      "word": "体[からだ]",
+      "kana": "からだ",
+      "verbForms": null
+    },
+    "19:choushi": {
+      "lesson": 19,
+      "id": "choushi",
+      "word": "調子[ちょうし]",
+      "kana": "ちょうし",
+      "verbForms": null
+    },
+    "19:muri": {
+      "lesson": 19,
+      "id": "muri",
+      "word": "無理[むり][な]",
+      "kana": "むり",
+      "verbForms": null
+    },
+    "19:daietto": {
+      "lesson": 19,
+      "id": "daietto",
+      "word": "ダイエット",
+      "kana": "ダイエット",
+      "verbForms": null
+    },
+    "20:kimono": {
+      "lesson": 20,
+      "id": "kimono",
+      "word": "着物[きもの]",
+      "kana": "きもの",
+      "verbForms": null
+    },
+    "20:kocchi": {
+      "lesson": 20,
+      "id": "kocchi",
+      "word": "こっち",
+      "kana": "こっち",
+      "verbForms": null
+    },
+    "12:suzushii": {
+      "lesson": 12,
+      "id": "suzushii",
+      "word": "涼[すず]しい",
+      "kana": "すずしい",
+      "verbForms": null
+    },
+    "20:socchi": {
+      "lesson": 20,
+      "id": "socchi",
+      "word": "そっち",
+      "kana": "そっち",
+      "verbForms": null
+    },
+    "8:atsui": {
+      "lesson": 8,
+      "id": "atsui",
+      "word": "暑[あつ]い・熱[あつ]い",
+      "kana": "あつい",
+      "verbForms": null
+    },
+    "20:hajime": {
+      "lesson": 20,
+      "id": "hajime",
+      "word": "初[はじ]め",
+      "kana": "はじめ",
+      "verbForms": null
+    },
+    "4:depaato": {
+      "lesson": 4,
+      "id": "depaato",
+      "word": "デパート",
+      "kana": "デパート",
+      "verbForms": null
+    },
+    "10:iroiro": {
+      "lesson": 10,
+      "id": "iroiro",
+      "word": "いろいろ[な]",
+      "kana": "いろいろ",
+      "verbForms": null
+    },
+    "10:mono": {
+      "lesson": 10,
+      "id": "mono",
+      "word": "物[もの]",
+      "kana": "もの",
+      "verbForms": null
+    },
+    "20:onaka-ippai": {
+      "lesson": 20,
+      "id": "onaka-ippai",
+      "word": "おなかがいっぱいです",
+      "kana": "おなかがいっぱいです",
+      "verbForms": null
+    },
+    "20:kotoba": {
+      "lesson": 20,
+      "id": "kotoba",
+      "word": "ことば",
+      "kana": "ことば",
+      "verbForms": null
+    },
+    "25:imi": {
+      "lesson": 25,
+      "id": "imi",
+      "word": "意味[いみ]",
+      "kana": "いみ",
+      "verbForms": null
+    },
+    "21:hanashi": {
+      "lesson": 21,
+      "id": "hanashi",
+      "word": "話[はなし]",
+      "kana": "はなし",
+      "verbForms": null
+    },
+    "16:nagai": {
+      "lesson": 16,
+      "id": "nagai",
+      "word": "長[なが]い",
+      "kana": "ながい",
+      "verbForms": null
+    },
+    "21:yakuni-tachimasu": {
+      "lesson": 21,
+      "id": "yakuni-tachimasu",
+      "word": "役[やく]に 立[た]つ",
+      "kana": "やくにたつ",
+      "verbForms": {
+        "dictionary": "役[やく]に 立[た]つ",
+        "dictionaryKana": "やくにたつ",
+        "masu": "役[やく]に 立[た]ちます",
+        "masuKana": "やくにたちます",
+        "te": "役[やく]に 立[た]って",
+        "teKana": "やくにたって",
+        "nai": "役[やく]に 立[た]たない",
+        "naiKana": "やくにたたない",
+        "ta": "役[やく]に 立[た]った",
+        "taKana": "やくにたった"
+      }
+    },
+    "21:kiotsukemasu": {
+      "lesson": 21,
+      "id": "kiotsukemasu",
+      "word": "気[き]をつける",
+      "kana": "きをつける",
+      "verbForms": {
+        "dictionary": "気[き]をつける",
+        "dictionaryKana": "きをつける",
+        "masu": "気[き]をつけます",
+        "masuKana": "きをつけます",
+        "te": "気[き]をつけて",
+        "teKana": "きをつけて",
+        "nai": "気[き]をつけない",
+        "naiKana": "きをつけない",
+        "ta": "気[き]をつけた",
+        "taKana": "きをつけた"
+      }
+    },
+    "21:muda": {
+      "lesson": 21,
+      "id": "muda",
+      "word": "むだ[な]",
+      "kana": "むだ",
+      "verbForms": null
+    },
+    "21:jidousha": {
+      "lesson": 21,
+      "id": "jidousha",
+      "word": "自動車[じどうしゃ]",
+      "kana": "じどうしゃ",
+      "verbForms": null
+    },
+    "7:chichi": {
+      "lesson": 7,
+      "id": "chichi",
+      "word": "父[ちち]",
+      "kana": "ちち",
+      "verbForms": null
+    },
+    "22:megane": {
+      "lesson": 22,
+      "id": "megane",
+      "word": "眼鏡[めがね]",
+      "kana": "めがね",
+      "verbForms": null
+    },
+    "22:seetaa": {
+      "lesson": 22,
+      "id": "seetaa",
+      "word": "セーター",
+      "kana": "セーター",
+      "verbForms": null
+    },
+    "22:kimasu-ropa": {
+      "lesson": 22,
+      "id": "kimasu-ropa",
+      "word": "着[き]る",
+      "kana": "きる",
+      "verbForms": {
+        "dictionary": "着[き]る",
+        "dictionaryKana": "きる",
+        "masu": "着[き]ます",
+        "masuKana": "きます",
+        "te": "着[き]て",
+        "teKana": "きて",
+        "nai": "着[き]ない",
+        "naiKana": "きない",
+        "ta": "着[き]た",
+        "taKana": "きた"
+      }
+    },
+    "22:suutsu": {
+      "lesson": 22,
+      "id": "suutsu",
+      "word": "スーツ",
+      "kana": "スーツ",
+      "verbForms": null
+    },
+    "9:tsuma": {
+      "lesson": 9,
+      "id": "tsuma",
+      "word": "妻[つま]／家内[かない]",
+      "kana": "つま／かない",
+      "verbForms": null
+    },
+    "22:obentou": {
+      "lesson": 22,
+      "id": "obentou",
+      "word": "[お]弁当[べんとう]",
+      "kana": "おべんとう",
+      "verbForms": null
+    },
+    "22:yuumoa": {
+      "lesson": 22,
+      "id": "yuumoa",
+      "word": "ユーモア",
+      "kana": "ユーモア",
+      "verbForms": null
+    },
+    "22:dewa": {
+      "lesson": 22,
+      "id": "dewa",
+      "word": "では",
+      "kana": "では",
+      "verbForms": null
+    },
+    "23:michi": {
+      "lesson": 23,
+      "id": "michi",
+      "word": "道[みち]",
+      "kana": "みち",
+      "verbForms": null
+    },
+    "23:houryuuji": {
+      "lesson": 23,
+      "id": "houryuuji",
+      "word": "法隆寺[ほうりゅうじ]",
+      "kana": "ほうりゅうじ",
+      "verbForms": null
+    },
+    "23:kousaten": {
+      "lesson": 23,
+      "id": "kousaten",
+      "word": "交差点[こうさてん]",
+      "kana": "こうさてん",
+      "verbForms": null
+    },
+    "10:migi": {
+      "lesson": 10,
+      "id": "migi",
+      "word": "右[みぎ]",
+      "kana": "みぎ",
+      "verbForms": null
+    },
+    "23:chuushajou": {
+      "lesson": 23,
+      "id": "chuushajou",
+      "word": "駐車場[ちゅうしゃじょう]",
+      "kana": "ちゅうしゃじょう",
+      "verbForms": null
+    },
+    "14:otsuri": {
+      "lesson": 14,
+      "id": "otsuri",
+      "word": "お 釣[つ]り",
+      "kana": "おつり",
+      "verbForms": null
+    },
+    "23:hashi-puente": {
+      "lesson": 23,
+      "id": "hashi-puente",
+      "word": "橋[はし]",
+      "kana": "はし",
+      "verbForms": null
+    },
+    "23:watarimasu": {
+      "lesson": 23,
+      "id": "watarimasu",
+      "word": "渡[わた]る[橋[はし]を〜]",
+      "kana": "わたる",
+      "verbForms": {
+        "dictionary": "渡[わた]る[橋[はし]を〜]",
+        "dictionaryKana": "わたる",
+        "masu": "渡[わた]ります[橋[はし]を〜]",
+        "masuKana": "わたります",
+        "te": "渡[わた]って[橋[はし]を〜]",
+        "teKana": "わたって",
+        "nai": "渡[わた]らない[橋[はし]を〜]",
+        "naiKana": "わたらない",
+        "ta": "渡[わた]った[橋[はし]を〜]",
+        "taKana": "わたった"
+      }
+    },
+    "10:hidari": {
+      "lesson": 10,
+      "id": "hidari",
+      "word": "左[ひだり]",
+      "kana": "ひだり",
+      "verbForms": null
+    },
+    "24:hokani": {
+      "lesson": 24,
+      "id": "hokani",
+      "word": "ほかに",
+      "kana": "ほかに",
+      "verbForms": null
+    },
+    "1:dare": {
+      "lesson": 1,
+      "id": "dare",
+      "word": "誰[だれ]",
+      "kana": "だれ",
+      "verbForms": null
+    },
+    "7:hana": {
+      "lesson": 7,
+      "id": "hana",
+      "word": "花[はな]",
+      "kana": "はな",
+      "verbForms": null
+    },
+    "5:jitensha": {
+      "lesson": 5,
+      "id": "jitensha",
+      "word": "自転車[じてんしゃ]",
+      "kana": "じてんしゃ",
+      "verbForms": null
+    },
+    "24:naoshimasu": {
+      "lesson": 24,
+      "id": "naoshimasu",
+      "word": "直[なお]す",
+      "kana": "なおす",
+      "verbForms": {
+        "dictionary": "直[なお]す",
+        "dictionaryKana": "なおす",
+        "masu": "直[なお]します",
+        "masuKana": "なおします",
+        "te": "直[なお]して",
+        "teKana": "なおして",
+        "nai": "直[なお]さない",
+        "naiKana": "なおさない",
+        "ta": "直[なお]した",
+        "taKana": "なおした"
+      }
+    },
+    "24:obaasan": {
+      "lesson": 24,
+      "id": "obaasan",
+      "word": "おばあさん／おばあちゃん",
+      "kana": "おばあさん",
+      "verbForms": null
+    },
+    "24:ojiisan": {
+      "lesson": 24,
+      "id": "ojiisan",
+      "word": "おじいさん／おじいちゃん",
+      "kana": "おじいさん",
+      "verbForms": null
+    },
+    "24:junbi": {
+      "lesson": 24,
+      "id": "junbi",
+      "word": "準備[じゅんび]",
+      "kana": "じゅんび",
+      "verbForms": null
+    },
+    "14:tetsudaimasu": {
+      "lesson": 14,
+      "id": "tetsudaimasu",
+      "word": "手伝[てつだ]う",
+      "kana": "てつだう",
+      "verbForms": {
+        "dictionary": "手伝[てつだ]う",
+        "dictionaryKana": "てつだう",
+        "masu": "手伝[てつだ]います",
+        "masuKana": "てつだいます",
+        "te": "手伝[てつだ]って",
+        "teKana": "てつだって",
+        "nai": "手伝[てつだ]わない",
+        "naiKana": "てつだわない",
+        "ta": "手伝[てつだ]った",
+        "taKana": "てつだった"
+      }
+    },
+    "12:paatii": {
+      "lesson": 12,
+      "id": "paatii",
+      "word": "パーティー",
+      "kana": "パーティー",
+      "verbForms": null
+    },
+    "25:moshi": {
+      "lesson": 25,
+      "id": "moshi",
+      "word": "もし[〜たら]",
+      "kana": "もし",
+      "verbForms": null
+    },
+    "8:genki": {
+      "lesson": 8,
+      "id": "genki",
+      "word": "元気[げんき][な]",
+      "kana": "げんき",
+      "verbForms": null
+    },
+    "25:tarimasu": {
+      "lesson": 25,
+      "id": "tarimasu",
+      "word": "足[た]りる",
+      "kana": "たりる",
+      "verbForms": {
+        "dictionary": "足[た]りる",
+        "dictionaryKana": "たりる",
+        "masu": "足[た]ります",
+        "masuKana": "たります",
+        "te": "足[た]りて",
+        "teKana": "たりて",
+        "nai": "足[た]りない",
+        "naiKana": "たりない",
+        "ta": "足[た]りた",
+        "taKana": "たりた"
+      }
+    },
+    "7:karimasu": {
+      "lesson": 7,
+      "id": "karimasu",
+      "word": "借[か]りる",
+      "kana": "かりる",
+      "verbForms": {
+        "dictionary": "借[か]りる",
+        "dictionaryKana": "かりる",
+        "masu": "借[か]ります",
+        "masuKana": "かります",
+        "te": "借[か]りて",
+        "teKana": "かりて",
+        "nai": "借[か]りない",
+        "naiKana": "かりない",
+        "ta": "借[か]りた",
+        "taKana": "かりた"
+      }
+    },
+    "25:betonamu": {
+      "lesson": 25,
+      "id": "betonamu",
+      "word": "ベトナム",
+      "kana": "ベトナム",
+      "verbForms": null
+    },
+    "25:chansu": {
+      "lesson": 25,
+      "id": "chansu",
+      "word": "チャンス",
+      "kana": "チャンス",
+      "verbForms": null
+    },
+    "1:igirisu": {
+      "lesson": 1,
+      "id": "igirisu",
+      "word": "イギリス",
+      "kana": "イギリス",
+      "verbForms": null
+    },
+    "2:nan": {
+      "lesson": 2,
+      "id": "nan",
+      "word": "何[なん]",
+      "kana": "なん",
+      "verbForms": null
+    },
+    "3:kudasai": {
+      "lesson": 3,
+      "id": "kudasai",
+      "word": "[〜を]ください",
+      "kana": "ください",
+      "verbForms": null
+    },
+    "4:ginkou": {
+      "lesson": 4,
+      "id": "ginkou",
+      "word": "銀行[ぎんこう]",
+      "kana": "ぎんこう",
+      "verbForms": null
+    },
+    "4:nanji": {
+      "lesson": 4,
+      "id": "nanji",
+      "word": "何時[なんじ]",
+      "kana": "なんじ",
+      "verbForms": null
+    },
+    "4:nanpun": {
+      "lesson": 4,
+      "id": "nanpun",
+      "word": "何分[なんぷん]",
+      "kana": "なんぷん",
+      "verbForms": null
+    },
+    "5:nannen": {
+      "lesson": 5,
+      "id": "nannen",
+      "word": "何年[なんねん]",
+      "kana": "なんねん",
+      "verbForms": null
+    },
+    "5:kimasu": {
+      "lesson": 5,
+      "id": "kimasu",
+      "word": "来[く]る",
+      "kana": "くる",
+      "verbForms": {
+        "dictionary": "来[く]る",
+        "dictionaryKana": "くる",
+        "masu": "来[き]ます",
+        "masuKana": "きます",
+        "te": "来[き]て",
+        "teKana": "きて",
+        "nai": "来[こ]ない",
+        "naiKana": "こない",
+        "ta": "来[き]た",
+        "taKana": "きた"
+      }
+    },
+    "5:arigatou-gozaimashita": {
+      "lesson": 5,
+      "id": "arigatou-gozaimashita",
+      "word": "[どうも]ありがとうございました",
+      "kana": "ありがとうございました",
+      "verbForms": null
+    },
+    "7:korekara": {
+      "lesson": 7,
+      "id": "korekara",
+      "word": "これから",
+      "kana": "これから",
+      "verbForms": null
+    },
+    "2:ano": {
+      "lesson": 2,
+      "id": "ano",
+      "word": "あの〜",
+      "kana": "あの",
+      "verbForms": null
+    },
+    "11:too": {
+      "lesson": 11,
+      "id": "too",
+      "word": "とお",
+      "kana": "とお",
+      "verbForms": null
+    },
+    "5:hito": {
+      "lesson": 5,
+      "id": "hito",
+      "word": "人[ひと]",
+      "kana": "ひと",
+      "verbForms": null
+    },
+    "14:namae": {
+      "lesson": 14,
+      "id": "namae",
+      "word": "名前[なまえ]",
+      "kana": "なまえ",
+      "verbForms": null
+    },
+    "15:kenkyuu-shimasu": {
+      "lesson": 15,
+      "id": "kenkyuu-shimasu",
+      "word": "研究[けんきゅう]する",
+      "kana": "けんきゅうする",
+      "verbForms": {
+        "dictionary": "研究[けんきゅう]する",
+        "dictionaryKana": "けんきゅうする",
+        "masu": "研究[けんきゅう]します",
+        "masuKana": "けんきゅうします",
+        "te": "研究[けんきゅう]して",
+        "teKana": "けんきゅうして",
+        "nai": "研究[けんきゅう]しない",
+        "naiKana": "けんきゅうしない",
+        "ta": "研究[けんきゅう]した",
+        "taKana": "けんきゅうした"
+      }
+    },
+    "4:kaigi": {
+      "lesson": 4,
+      "id": "kaigi",
+      "word": "会議[かいぎ]",
+      "kana": "かいぎ",
+      "verbForms": null
+    },
+    "16:douyatte": {
+      "lesson": 16,
+      "id": "douyatte",
+      "word": "どうやって",
+      "kana": "どうやって",
+      "verbForms": null
+    },
+    "21:sugoi": {
+      "lesson": 21,
+      "id": "sugoi",
+      "word": "すごい",
+      "kana": "すごい",
+      "verbForms": null
+    },
+    "22:kakemasu-gafas": {
+      "lesson": 22,
+      "id": "kakemasu-gafas",
+      "word": "かける[眼鏡[めがね]を〜]",
+      "kana": "かける",
+      "verbForms": {
+        "dictionary": "かける[眼鏡[めがね]を〜]",
+        "dictionaryKana": "かける",
+        "masu": "かけます[眼鏡[めがね]を〜]",
+        "masuKana": "かけます",
+        "te": "かけて[眼鏡[めがね]を〜]",
+        "teKana": "かけて",
+        "nai": "かけない[眼鏡[めがね]を〜]",
+        "naiKana": "かけない",
+        "ta": "かけた[眼鏡[めがね]を〜]",
+        "taKana": "かけた"
+      }
+    },
+    "19:hi": {
+      "lesson": 19,
+      "id": "hi",
+      "word": "日[ひ]",
+      "kana": "ひ",
+      "verbForms": null
+    },
+    "23:magarimasu": {
+      "lesson": 23,
+      "id": "magarimasu",
+      "word": "曲[ま]がる[右[みぎ]へ〜]",
+      "kana": "まがる",
+      "verbForms": {
+        "dictionary": "曲[ま]がる[右[みぎ]へ〜]",
+        "dictionaryKana": "まがる",
+        "masu": "曲[ま]がります[右[みぎ]へ〜]",
+        "masuKana": "まがります",
+        "te": "曲[ま]がって[右[みぎ]へ〜]",
+        "teKana": "まがって",
+        "nai": "曲[ま]がらない[右[みぎ]へ〜]",
+        "naiKana": "まがらない",
+        "ta": "曲[ま]がった[右[みぎ]へ〜]",
+        "taKana": "まがった"
+      }
+    },
+    "23:demasu-cambio": {
+      "lesson": 23,
+      "id": "demasu-cambio",
+      "word": "出[で]る[お 釣[つ]りが〜]",
+      "kana": "でる",
+      "verbForms": {
+        "dictionary": "出[で]る[お 釣[つ]りが〜]",
+        "dictionaryKana": "でる",
+        "masu": "出[で]ます[お 釣[つ]りが〜]",
+        "masuKana": "でます",
+        "te": "出[で]て[お 釣[つ]りが〜]",
+        "teKana": "でて",
+        "nai": "出[で]ない[お 釣[つ]りが〜]",
+        "naiKana": "でない",
+        "ta": "出[で]た[お 釣[つ]りが〜]",
+        "taKana": "でた"
+      }
+    },
+    "24:haha-no-hi": {
+      "lesson": 24,
+      "id": "haha-no-hi",
+      "word": "母[はは]の 日[ひ]",
+      "kana": "ははのひ",
+      "verbForms": null
+    },
+    "24:tsurete-kimasu": {
+      "lesson": 24,
+      "id": "tsurete-kimasu",
+      "word": "連[つ]れて 来[く]る",
+      "kana": "つれてくる",
+      "verbForms": {
+        "dictionary": "連[つ]れて 来[く]る",
+        "dictionaryKana": "つれてくる",
+        "masu": "連[つ]れて 来[き]ます",
+        "masuKana": "つれてきます",
+        "te": "連[つ]れて 来[き]て",
+        "teKana": "つれてきて",
+        "nai": "連[つ]れて 来[こ]ない",
+        "naiKana": "つれてこない",
+        "ta": "連[つ]れて 来[き]た",
+        "taKana": "つれてきた"
+      }
+    },
+    "2:douzo": {
+      "lesson": 2,
+      "id": "douzo",
+      "word": "どうぞ",
+      "kana": "どうぞ",
+      "verbForms": null
     }
   },
   "sentences": [
@@ -1610,6 +3692,2244 @@
         "4:hatarakimasu"
       ],
       "grammarSnapshot": "82ac1587dd449cc2fa6553c7cbb1e7408f0a3c71b204727f3129be29c88622e9"
+    },
+    {
+      "id": "l01-v-ano-kata",
+      "lesson": 1,
+      "minimumLesson": 1,
+      "vocabId": "ano-kata",
+      "jp": "あの 方[かた]は どなたですか。",
+      "vi": "Vị kia là ai?",
+      "vocabulary": [
+        "1:ano-kata",
+        "1:donata"
+      ]
+    },
+    {
+      "id": "l01-v-kenkyuusha",
+      "lesson": 1,
+      "minimumLesson": 1,
+      "vocabId": "kenkyuusha",
+      "jp": "あの 人[ひと]は 研究者[けんきゅうしゃ]じゃありません。",
+      "vi": "Người kia không phải là nhà nghiên cứu.",
+      "vocabulary": [
+        "1:ano-hito",
+        "1:kenkyuusha"
+      ]
+    },
+    {
+      "id": "l01-v-oikutsu",
+      "lesson": 1,
+      "minimumLesson": 1,
+      "vocabId": "oikutsu",
+      "jp": "先生[せんせい]は おいくつですか。",
+      "vi": "Giáo viên bao nhiêu tuổi?",
+      "vocabulary": [
+        "1:sensei",
+        "1:oikutsu"
+      ]
+    },
+    {
+      "id": "l01-v-indo",
+      "lesson": 1,
+      "minimumLesson": 1,
+      "vocabId": "indo",
+      "jp": "あの 方[かた]は インド人[じん]です。",
+      "vi": "Vị kia là người Ấn Độ.",
+      "vocabulary": [
+        "1:ano-kata",
+        "1:indo",
+        "1:jin"
+      ]
+    },
+    {
+      "id": "l01-v-doitsu",
+      "lesson": 1,
+      "minimumLesson": 1,
+      "vocabId": "doitsu",
+      "jp": "あの 人[ひと]は ドイツ人[じん]です。",
+      "vi": "Người kia là người Đức.",
+      "vocabulary": [
+        "1:ano-hito",
+        "1:doitsu",
+        "1:jin"
+      ]
+    },
+    {
+      "id": "l01-v-kaishain",
+      "lesson": 1,
+      "minimumLesson": 1,
+      "vocabId": "kaishain",
+      "jp": "あの 人[ひと]は 会社員[かいしゃいん]です。",
+      "vi": "Người kia là nhân viên công ty.",
+      "vocabulary": [
+        "1:ano-hito",
+        "1:kaishain"
+      ]
+    },
+    {
+      "id": "l01-v-ginkouin",
+      "lesson": 1,
+      "minimumLesson": 1,
+      "vocabId": "ginkouin",
+      "jp": "あの 方[かた]は 銀行員[ぎんこういん]です。",
+      "vi": "Vị kia là nhân viên ngân hàng.",
+      "vocabulary": [
+        "1:ano-kata",
+        "1:ginkouin"
+      ]
+    },
+    {
+      "id": "l02-v-go",
+      "lesson": 2,
+      "minimumLesson": 2,
+      "vocabId": "go",
+      "jp": "これは 日本語[にほんご]の 雑誌[ざっし]です。",
+      "vi": "Đây là tạp chí tiếng Nhật.",
+      "vocabulary": [
+        "2:kore",
+        "2:nihongo",
+        "2:zasshi"
+      ]
+    },
+    {
+      "id": "l02-v-jisho",
+      "lesson": 2,
+      "minimumLesson": 2,
+      "vocabId": "jisho",
+      "jp": "それは 英語[えいご]の 辞書[じしょ]です。",
+      "vi": "Đó là từ điển tiếng Anh.",
+      "vocabulary": [
+        "2:sore",
+        "2:eigo",
+        "2:jisho"
+      ]
+    },
+    {
+      "id": "l02-v-zasshi",
+      "lesson": 2,
+      "minimumLesson": 2,
+      "vocabId": "zasshi",
+      "jp": "これは 何[なん]の 雑誌[ざっし]ですか。",
+      "vi": "Đây là tạp chí gì?",
+      "vocabulary": [
+        "2:kore",
+        "2:zasshi",
+        "2:nan"
+      ]
+    },
+    {
+      "id": "l02-v-nooto",
+      "lesson": 2,
+      "minimumLesson": 2,
+      "vocabId": "nooto",
+      "jp": "これは 私[わたし]の ノートです。",
+      "vi": "Đây là vở của tôi.",
+      "vocabulary": [
+        "2:kore",
+        "1:watashi",
+        "2:nooto"
+      ]
+    },
+    {
+      "id": "l02-v-boorupen",
+      "lesson": 2,
+      "minimumLesson": 2,
+      "vocabId": "boorupen",
+      "jp": "あれは ボールペンです。",
+      "vi": "Kia là bút bi.",
+      "vocabulary": [
+        "2:are",
+        "2:boorupen"
+      ]
+    },
+    {
+      "id": "l02-v-shaapupenshiru",
+      "lesson": 2,
+      "minimumLesson": 2,
+      "vocabId": "shaapupenshiru",
+      "jp": "これは シャープペンシルですか。",
+      "vi": "Đây là bút chì kim phải không?",
+      "vocabulary": [
+        "2:kore",
+        "2:shaapupenshiru"
+      ]
+    },
+    {
+      "id": "l02-v-koohii",
+      "lesson": 2,
+      "minimumLesson": 2,
+      "vocabId": "koohii",
+      "jp": "それは コーヒーですか。",
+      "vi": "Đó là cà phê phải không?",
+      "vocabulary": [
+        "2:sore",
+        "2:koohii"
+      ]
+    },
+    {
+      "id": "l03-v-jidouhanbaiki",
+      "lesson": 3,
+      "minimumLesson": 3,
+      "vocabId": "jidouhanbaiki",
+      "jp": "自動販売機[じどうはんばいき]は あそこです。",
+      "vi": "Máy bán hàng tự động ở đằng kia.",
+      "vocabulary": [
+        "3:jidouhanbaiki",
+        "3:asoko"
+      ]
+    },
+    {
+      "id": "l03-v-wain",
+      "lesson": 3,
+      "minimumLesson": 3,
+      "vocabId": "wain",
+      "jp": "これは フランスの ワインです。",
+      "vi": "Đây là rượu vang Pháp.",
+      "vocabulary": [
+        "2:kore",
+        "1:furansu",
+        "3:wain"
+      ]
+    },
+    {
+      "id": "l03-v-jimusho",
+      "lesson": 3,
+      "minimumLesson": 3,
+      "vocabId": "jimusho",
+      "jp": "事務所[じむしょ]は どちらですか。",
+      "vi": "Văn phòng ở phía nào?",
+      "vocabulary": [
+        "3:jimusho",
+        "3:dochira"
+      ]
+    },
+    {
+      "id": "l03-v-ja",
+      "lesson": 3,
+      "minimumLesson": 3,
+      "vocabId": "ja",
+      "jp": "じゃ、これを ください。",
+      "vi": "Thế thì, cho tôi cái này.",
+      "vocabulary": [
+        "3:ja",
+        "2:kore",
+        "3:kudasai"
+      ]
+    },
+    {
+      "id": "l03-v-asoko",
+      "lesson": 3,
+      "minimumLesson": 3,
+      "vocabId": "asoko",
+      "jp": "あそこは トイレです。",
+      "vi": "Chỗ kia là nhà vệ sinh.",
+      "vocabulary": [
+        "3:asoko",
+        "3:toire"
+      ]
+    },
+    {
+      "id": "l03-v-sochira",
+      "lesson": 3,
+      "minimumLesson": 3,
+      "vocabId": "sochira",
+      "jp": "そちらは 部屋[へや]ですか。",
+      "vi": "Phía đó là căn phòng phải không?",
+      "vocabulary": [
+        "3:sochira",
+        "3:heya"
+      ]
+    },
+    {
+      "id": "l03-v-achira",
+      "lesson": 3,
+      "minimumLesson": 3,
+      "vocabId": "achira",
+      "jp": "あちらは トイレです。",
+      "vi": "Phía kia là nhà vệ sinh.",
+      "vocabulary": [
+        "3:achira",
+        "3:toire"
+      ]
+    },
+    {
+      "id": "l04-v-asatte",
+      "lesson": 4,
+      "minimumLesson": 4,
+      "vocabId": "asatte",
+      "jp": "あさっては 休[やす]みです。",
+      "vi": "Ngày kia là ngày nghỉ.",
+      "vocabulary": [
+        "4:asatte",
+        "4:yasumi"
+      ]
+    },
+    {
+      "id": "l04-v-doyoubi",
+      "lesson": 4,
+      "minimumLesson": 4,
+      "vocabId": "doyoubi",
+      "jp": "土曜日[どようび]は 働[はたら]きません。",
+      "vi": "Thứ bảy tôi không làm việc.",
+      "vocabulary": [
+        "4:doyoubi",
+        "4:hatarakimasu"
+      ]
+    },
+    {
+      "id": "l04-v-to",
+      "lesson": 4,
+      "minimumLesson": 4,
+      "vocabId": "to",
+      "jp": "銀行[ぎんこう]の 休[やす]みは 土曜日[どようび]と 日曜日[にちようび]です。",
+      "vi": "Ngày nghỉ của ngân hàng là thứ bảy và chủ nhật.",
+      "vocabulary": [
+        "4:yasumi",
+        "4:doyoubi",
+        "4:nichiyoubi",
+        "4:ginkou"
+      ]
+    },
+    {
+      "id": "l04-v-bijutsukan",
+      "lesson": 4,
+      "minimumLesson": 4,
+      "vocabId": "bijutsukan",
+      "jp": "美術館[びじゅつかん]は 休[やす]みです。",
+      "vi": "Bảo tàng mỹ thuật nghỉ.",
+      "vocabulary": [
+        "4:bijutsukan",
+        "4:yasumi"
+      ]
+    },
+    {
+      "id": "l04-v-nanpun",
+      "lesson": 4,
+      "minimumLesson": 4,
+      "vocabId": "nanpun",
+      "jp": "今[いま] 何時[なんじ] 何分[なんぷん]ですか。",
+      "vi": "Bây giờ là mấy giờ mấy phút?",
+      "vocabulary": [
+        "4:ima",
+        "4:nanji",
+        "4:nanpun"
+      ]
+    },
+    {
+      "id": "l04-v-kayoubi",
+      "lesson": 4,
+      "minimumLesson": 4,
+      "vocabId": "kayoubi",
+      "jp": "火曜日[かようび] 勉強[べんきょう]します。",
+      "vi": "Tôi học bài vào thứ ba.",
+      "vocabulary": [
+        "4:kayoubi",
+        "4:benkyou-shimasu"
+      ]
+    },
+    {
+      "id": "l04-v-suiyoubi",
+      "lesson": 4,
+      "minimumLesson": 4,
+      "vocabId": "suiyoubi",
+      "jp": "水曜日[すいようび]は 休[やす]みです。",
+      "vi": "Thứ tư là ngày nghỉ.",
+      "vocabulary": [
+        "4:suiyoubi",
+        "4:yasumi"
+      ]
+    },
+    {
+      "id": "l05-v-nannen",
+      "lesson": 5,
+      "minimumLesson": 5,
+      "vocabId": "nannen",
+      "jp": "何年[なんねん]に 日本[にほん]へ 来[き]ましたか。",
+      "vi": "Bạn đến Nhật năm nào?",
+      "vocabulary": [
+        "1:nihon",
+        "5:nannen",
+        "5:kimasu"
+      ]
+    },
+    {
+      "id": "l05-v-basu",
+      "lesson": 5,
+      "minimumLesson": 5,
+      "vocabId": "basu",
+      "jp": "バスで 学校[がっこう]へ 行[い]きます。",
+      "vi": "Tôi đi đến trường bằng xe buýt.",
+      "vocabulary": [
+        "5:basu",
+        "5:gakkou",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l05-v-tomodachi",
+      "lesson": 5,
+      "minimumLesson": 5,
+      "vocabId": "tomodachi",
+      "jp": "友達[ともだち]と 日本[にほん]へ 行[い]きます。",
+      "vi": "Tôi đi Nhật với bạn.",
+      "vocabulary": [
+        "5:tomodachi",
+        "1:nihon",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l05-v-arigatou-gozaimashita",
+      "lesson": 5,
+      "minimumLesson": 5,
+      "vocabId": "arigatou-gozaimashita",
+      "jp": "どうもありがとうございました。",
+      "vi": "Xin cảm ơn anh/chị rất nhiều.",
+      "vocabulary": [
+        "3:doumo",
+        "5:arigatou-gozaimashita"
+      ]
+    },
+    {
+      "id": "l05-v-suupaa",
+      "lesson": 5,
+      "minimumLesson": 5,
+      "vocabId": "suupaa",
+      "jp": "スーパーへ 行[い]きます。",
+      "vi": "Tôi đi đến siêu thị.",
+      "vocabulary": [
+        "5:suupaa",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l05-v-takushii",
+      "lesson": 5,
+      "minimumLesson": 5,
+      "vocabId": "takushii",
+      "jp": "タクシーで 帰[かえ]ります。",
+      "vi": "Tôi về bằng taxi.",
+      "vocabulary": [
+        "5:takushii",
+        "5:kaerimasu"
+      ]
+    },
+    {
+      "id": "l05-v-senshuu",
+      "lesson": 5,
+      "minimumLesson": 5,
+      "vocabId": "senshuu",
+      "jp": "先週[せんしゅう] 日本[にほん]へ 来[き]ました。",
+      "vi": "Tôi đã đến Nhật tuần trước.",
+      "vocabulary": [
+        "5:senshuu",
+        "1:nihon",
+        "5:kimasu"
+      ]
+    },
+    {
+      "id": "l06-o-shimasu-1",
+      "lesson": 6,
+      "minimumLesson": 6,
+      "grammarId": "o-shimasu",
+      "exampleIndex": 1,
+      "jp": "宿題[しゅくだい]を します。",
+      "vi": "Tôi làm bài tập về nhà.",
+      "vocabulary": [
+        "6:shukudai",
+        "6:shimasu"
+      ],
+      "grammarSnapshot": "b39a24542cd9a80465cc9394971eb4507648bd2d4d070011b614fd9c7e191ebd"
+    },
+    {
+      "id": "l06-v-biiru",
+      "lesson": 6,
+      "minimumLesson": 6,
+      "vocabId": "biiru",
+      "jp": "ビールを 飲[の]みましょう。",
+      "vi": "Cùng uống bia thôi.",
+      "vocabulary": [
+        "6:biiru",
+        "6:nomimasu"
+      ]
+    },
+    {
+      "id": "l06-v-repooto",
+      "lesson": 6,
+      "minimumLesson": 6,
+      "vocabId": "repooto",
+      "jp": "レポートを 書[か]きました。",
+      "vi": "Tôi đã viết báo cáo.",
+      "vocabulary": [
+        "6:repooto",
+        "6:kakimasu"
+      ]
+    },
+    {
+      "id": "l06-v-chotto",
+      "lesson": 6,
+      "minimumLesson": 6,
+      "vocabId": "chotto",
+      "jp": "ちょっと 休[やす]みましょう。",
+      "vi": "Cùng nghỉ một chút thôi.",
+      "vocabulary": [
+        "6:chotto",
+        "4:yasumimasu"
+      ]
+    },
+    {
+      "id": "l06-v-itsumo",
+      "lesson": 6,
+      "minimumLesson": 6,
+      "vocabId": "itsumo",
+      "jp": "いつも パンを 食[た]べます。",
+      "vi": "Tôi luôn ăn bánh mì.",
+      "vocabulary": [
+        "6:itsumo",
+        "6:pan",
+        "6:tabemasu"
+      ]
+    },
+    {
+      "id": "l06-v-tabemasu",
+      "lesson": 6,
+      "minimumLesson": 6,
+      "vocabId": "tabemasu",
+      "jp": "毎日[まいにち] パンを 食[た]べます。",
+      "vi": "Mỗi ngày tôi đều ăn bánh mì.",
+      "vocabulary": [
+        "4:mainichi",
+        "6:pan",
+        "6:tabemasu"
+      ]
+    },
+    {
+      "id": "l06-v-suimasu",
+      "lesson": 6,
+      "minimumLesson": 6,
+      "vocabId": "suimasu",
+      "jp": "たばこを 吸[す]いますか。",
+      "vi": "Bạn có hút thuốc lá không?",
+      "vocabulary": [
+        "6:tabako",
+        "6:suimasu"
+      ]
+    },
+    {
+      "id": "l07-v-pasokon",
+      "lesson": 7,
+      "minimumLesson": 7,
+      "vocabId": "pasokon",
+      "jp": "パソコンで メールを 書[か]きます。",
+      "vi": "Tôi viết email trên máy tính.",
+      "vocabulary": [
+        "7:pasokon",
+        "7:meeru",
+        "6:kakimasu"
+      ]
+    },
+    {
+      "id": "l07-v-nengajou",
+      "lesson": 7,
+      "minimumLesson": 7,
+      "vocabId": "nengajou",
+      "jp": "友達[ともだち]に 年賀状[ねんがじょう]を 送[おく]ります。",
+      "vi": "Tôi gửi thiệp chúc mừng năm mới cho bạn.",
+      "vocabulary": [
+        "5:tomodachi",
+        "7:nengajou",
+        "7:okurimasu"
+      ]
+    },
+    {
+      "id": "l07-v-mou",
+      "lesson": 7,
+      "minimumLesson": 7,
+      "vocabId": "mou",
+      "jp": "もう メールを 送[おく]りました。",
+      "vi": "Tôi đã gửi email rồi.",
+      "vocabulary": [
+        "7:mou",
+        "7:meeru",
+        "7:okurimasu"
+      ]
+    },
+    {
+      "id": "l07-v-korekara",
+      "lesson": 7,
+      "minimumLesson": 7,
+      "vocabId": "korekara",
+      "jp": "これから 学校[がっこう]へ 行[い]きます。",
+      "vi": "Từ giờ tôi sẽ đến trường.",
+      "vocabulary": [
+        "5:gakkou",
+        "5:ikimasu",
+        "7:korekara"
+      ]
+    },
+    {
+      "id": "l07-v-douzo-oagari",
+      "lesson": 7,
+      "minimumLesson": 7,
+      "vocabId": "douzo-oagari",
+      "jp": "どうぞ お上[あ]がりください。",
+      "vi": "Xin mời vào nhà.",
+      "vocabulary": [
+        "7:douzo-oagari"
+      ]
+    },
+    {
+      "id": "l07-v-ikaga-desu-ka",
+      "lesson": 7,
+      "minimumLesson": 7,
+      "vocabId": "ikaga-desu-ka",
+      "jp": "コーヒーは いかがですか。",
+      "vi": "Bạn dùng cà phê nhé?",
+      "vocabulary": [
+        "2:koohii",
+        "7:ikaga-desu-ka"
+      ]
+    },
+    {
+      "id": "l07-v-kirimasu",
+      "lesson": 7,
+      "minimumLesson": 7,
+      "vocabId": "kirimasu",
+      "jp": "はさみで 紙[かみ]を 切[き]ります。",
+      "vi": "Tôi cắt giấy bằng kéo.",
+      "vocabulary": [
+        "7:hasami",
+        "7:kami",
+        "7:kirimasu"
+      ]
+    },
+    {
+      "id": "l08-ga-pero-0",
+      "lesson": 8,
+      "minimumLesson": 8,
+      "grammarId": "ga-pero",
+      "exampleIndex": 0,
+      "jp": "日本[にほん]の 食[た]べ 物[もの]はおいしいですが、 高[たか]いです。",
+      "vi": "Đồ ăn Nhật Bản ngon nhưng đắt.",
+      "vocabulary": [
+        "1:nihon",
+        "8:tabemono",
+        "8:oishii",
+        "8:takai"
+      ],
+      "grammarSnapshot": "93b051153f92d7ef1f3bd5218f697a9b03cb52ddab018a9a6420f41eb2032575"
+    },
+    {
+      "id": "l08-v-dou",
+      "lesson": 8,
+      "minimumLesson": 8,
+      "vocabId": "dou",
+      "jp": "日本[にほん]の 生活[せいかつ]は どうですか。",
+      "vi": "Cuộc sống ở Nhật Bản thế nào?",
+      "vocabulary": [
+        "1:nihon",
+        "8:seikatsu",
+        "8:dou"
+      ]
+    },
+    {
+      "id": "l08-v-hansamu",
+      "lesson": 8,
+      "minimumLesson": 8,
+      "vocabId": "hansamu",
+      "jp": "あの 人[ひと]は ハンサムです。",
+      "vi": "Người kia đẹp trai.",
+      "vocabulary": [
+        "1:ano-hito",
+        "8:hansamu"
+      ]
+    },
+    {
+      "id": "l08-v-kirei",
+      "lesson": 8,
+      "minimumLesson": 8,
+      "vocabId": "kirei",
+      "jp": "この 部屋[へや]は きれいです。",
+      "vi": "Căn phòng này sạch sẽ.",
+      "vocabulary": [
+        "2:kono",
+        "3:heya",
+        "8:kirei"
+      ]
+    },
+    {
+      "id": "l08-v-chiisai",
+      "lesson": 8,
+      "minimumLesson": 8,
+      "vocabId": "chiisai",
+      "jp": "私[わたし]の 部屋[へや]は 小[ちい]さいです。",
+      "vi": "Phòng của tôi nhỏ.",
+      "vocabulary": [
+        "1:watashi",
+        "3:heya",
+        "8:chiisai"
+      ]
+    },
+    {
+      "id": "l08-v-yasui",
+      "lesson": 8,
+      "minimumLesson": 8,
+      "vocabId": "yasui",
+      "jp": "その かばんは 安[やす]いです。",
+      "vi": "Cái cặp đó thì rẻ.",
+      "vocabulary": [
+        "2:sono",
+        "2:kaban",
+        "8:yasui"
+      ]
+    },
+    {
+      "id": "l08-v-resutoran",
+      "lesson": 8,
+      "minimumLesson": 8,
+      "vocabId": "resutoran",
+      "jp": "あの レストランは おいしいです。",
+      "vi": "Nhà hàng kia ngon.",
+      "vocabulary": [
+        "8:resutoran",
+        "8:oishii",
+        "2:ano"
+      ]
+    },
+    {
+      "id": "l09-v-zenzen",
+      "lesson": 9,
+      "minimumLesson": 9,
+      "vocabId": "zenzen",
+      "jp": "韓国語[かんこくご]が 全然[ぜんぜん] わかりません。",
+      "vi": "Tôi hoàn toàn không hiểu tiếng Hàn Quốc.",
+      "vocabulary": [
+        "1:kankoku",
+        "2:go",
+        "9:zenzen",
+        "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l09-v-komakai-okane",
+      "lesson": 9,
+      "minimumLesson": 9,
+      "vocabId": "komakai-okane",
+      "jp": "細[こま]かい お 金[かね]が ありません。",
+      "vi": "Tôi không có tiền lẻ.",
+      "vocabulary": [
+        "9:komakai-okane",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l09-v-takusan",
+      "lesson": 9,
+      "minimumLesson": 9,
+      "vocabId": "takusan",
+      "jp": "お金[かね]が たくさん あります。",
+      "vi": "Tôi có nhiều tiền.",
+      "vocabulary": [
+        "7:okane",
+        "9:takusan",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l09-v-sukoshi",
+      "lesson": 9,
+      "minimumLesson": 9,
+      "vocabId": "sukoshi",
+      "jp": "日本語[にほんご]が 少[すこ]し わかります。",
+      "vi": "Tôi hiểu một chút tiếng Nhật.",
+      "vocabulary": [
+        "2:nihongo",
+        "9:sukoshi",
+        "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l09-v-doushite",
+      "lesson": 9,
+      "minimumLesson": 9,
+      "vocabId": "doushite",
+      "jp": "どうして 新聞[しんぶん]を 読[よ]みませんか。",
+      "vi": "Tại sao bạn không đọc báo?",
+      "vocabulary": [
+        "9:doushite",
+        "2:shinbun",
+        "6:yomimasu"
+      ]
+    },
+    {
+      "id": "l09-v-isshoni-ikaga",
+      "lesson": 9,
+      "minimumLesson": 9,
+      "vocabId": "isshoni-ikaga",
+      "jp": "いっしょに いかがですか。",
+      "vi": "Cùng đi với tôi nhé?",
+      "vocabulary": [
+        "6:isshoni",
+        "7:ikaga-desu-ka"
+      ]
+    },
+    {
+      "id": "l09-v-heta",
+      "lesson": 9,
+      "minimumLesson": 9,
+      "vocabId": "heta",
+      "jp": "私[わたし]は ダンスが 下手[へた]です。",
+      "vi": "Tôi khiêu vũ kém.",
+      "vocabulary": [
+        "1:watashi",
+        "9:dansu",
+        "9:heta"
+      ]
+    },
+    {
+      "id": "l10-v-reizouko",
+      "lesson": 10,
+      "minimumLesson": 10,
+      "vocabId": "reizouko",
+      "jp": "冷蔵庫[れいぞうこ]に 果物[くだもの]が あります。",
+      "vi": "Trong tủ lạnh có hoa quả.",
+      "vocabulary": [
+        "10:reizouko",
+        "6:kudamono",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l10-v-teeburu",
+      "lesson": 10,
+      "minimumLesson": 10,
+      "vocabId": "teeburu",
+      "jp": "テーブルの 上[うえ]に 本[ほん]が あります。",
+      "vi": "Trên bàn ăn có cuốn sách.",
+      "vocabulary": [
+        "10:teeburu",
+        "10:ue",
+        "2:hon",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l10-v-beddo",
+      "lesson": 10,
+      "minimumLesson": 10,
+      "vocabId": "beddo",
+      "jp": "ベッドの 下[した]に 猫[ねこ]が います。",
+      "vi": "Dưới giường có con mèo.",
+      "vocabulary": [
+        "10:beddo",
+        "10:shita",
+        "10:neko",
+        "10:imasu"
+      ]
+    },
+    {
+      "id": "l10-v-tana",
+      "lesson": 10,
+      "minimumLesson": 10,
+      "vocabId": "tana",
+      "jp": "棚[たな]の 上[うえ]に 写真[しゃしん]が あります。",
+      "vi": "Trên giá sách có bức ảnh.",
+      "vocabulary": [
+        "10:tana",
+        "10:ue",
+        "6:shashin",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l10-v-mado",
+      "lesson": 10,
+      "minimumLesson": 10,
+      "vocabId": "mado",
+      "jp": "窓[まど]の 近[ちか]くに 机[つくえ]が あります。",
+      "vi": "Gần cửa sổ có cái bàn.",
+      "vocabulary": [
+        "10:mado",
+        "10:chikaku",
+        "2:tsukue",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l10-v-biru",
+      "lesson": 10,
+      "minimumLesson": 10,
+      "vocabId": "biru",
+      "jp": "あそこに 高[たか]い ビルが あります。",
+      "vi": "Đằng kia có tòa nhà cao tầng.",
+      "vocabulary": [
+        "3:asoko",
+        "8:takai",
+        "10:biru",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l10-v-kissaten",
+      "lesson": 10,
+      "minimumLesson": 10,
+      "vocabId": "kissaten",
+      "jp": "喫茶店[きっさてん]で コーヒーを 飲[の]みます。",
+      "vi": "Tôi uống cà phê ở quán cà phê.",
+      "vocabulary": [
+        "10:kissaten",
+        "2:koohii",
+        "6:nomimasu"
+      ]
+    },
+    {
+      "id": "l11-v-oneesan",
+      "lesson": 11,
+      "minimumLesson": 11,
+      "vocabId": "oneesan",
+      "jp": "お 姉[ねえ]さんは どこに いますか。",
+      "vi": "Chị gái bạn ở đâu?",
+      "vocabulary": [
+        "11:oneesan",
+        "3:doko",
+        "10:imasu"
+      ]
+    },
+    {
+      "id": "l11-v-mittsu",
+      "lesson": 11,
+      "minimumLesson": 11,
+      "vocabId": "mittsu",
+      "jp": "パンを みっつ 買[か]いました。",
+      "vi": "Tôi đã mua ba cái bánh mì.",
+      "vocabulary": [
+        "6:pan",
+        "11:mittsu",
+        "6:kaimasu"
+      ]
+    },
+    {
+      "id": "l11-v-yottsu",
+      "lesson": 11,
+      "minimumLesson": 11,
+      "vocabId": "yottsu",
+      "jp": "かばんが よっつ あります。",
+      "vi": "Có bốn cái cặp.",
+      "vocabulary": [
+        "2:kaban",
+        "11:yottsu",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l11-v-nanatsu",
+      "lesson": 11,
+      "minimumLesson": 11,
+      "vocabId": "nanatsu",
+      "jp": "消[け]しゴムを ななつ 買[か]いました。",
+      "vi": "Tôi đã mua bảy cục tẩy.",
+      "vocabulary": [
+        "7:keshigomu",
+        "11:nanatsu",
+        "6:kaimasu"
+      ]
+    },
+    {
+      "id": "l11-v-too",
+      "lesson": 11,
+      "minimumLesson": 11,
+      "vocabId": "too",
+      "jp": "みかんを とお 買[か]いました。",
+      "vi": "Tôi đã mua mười quả quýt.",
+      "vocabulary": [
+        "11:mikan",
+        "6:kaimasu",
+        "11:too"
+      ]
+    },
+    {
+      "id": "l11-v-otoutosan",
+      "lesson": 11,
+      "minimumLesson": 11,
+      "vocabId": "otoutosan",
+      "jp": "弟[おとうと]さんは カメラが ありますか。",
+      "vi": "Em trai bạn có máy ảnh không?",
+      "vocabulary": [
+        "11:otouto",
+        "1:san",
+        "2:kamera",
+        "9:arimasu"
+      ]
+    },
+    {
+      "id": "l11-v-imouto",
+      "lesson": 11,
+      "minimumLesson": 11,
+      "vocabId": "imouto",
+      "jp": "妹[いもうと]は 日本語[にほんご]が わかります。",
+      "vi": "Em gái tôi hiểu tiếng Nhật.",
+      "vocabulary": [
+        "11:imouto",
+        "2:nihongo",
+        "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l12-pasado-nominal-1",
+      "lesson": 12,
+      "minimumLesson": 12,
+      "grammarId": "pasado-nominal",
+      "exampleIndex": 1,
+      "jp": "先週[せんしゅう]は 暇[ひま]じゃありませんでした。",
+      "vi": "Tuần trước tôi đã không rảnh rỗi.",
+      "vocabulary": [
+        "5:senshuu",
+        "8:hima"
+      ],
+      "grammarSnapshot": "ecd91987e42ed8b8691a2c0c1b4e824649df73dda5a811c69334e945dae8004e"
+    },
+    {
+      "id": "l12-v-hajimete",
+      "lesson": 12,
+      "minimumLesson": 12,
+      "vocabId": "hajimete",
+      "jp": "初[はじ]めて 日本[にほん]へ 行[い]きました。",
+      "vi": "Tôi đã đi Nhật Bản lần đầu tiên.",
+      "vocabulary": [
+        "12:hajimete",
+        "1:nihon",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l12-v-ooi",
+      "lesson": 12,
+      "minimumLesson": 12,
+      "vocabId": "ooi",
+      "jp": "日曜日[にちようび]は 人[ひと]が 多[おお]いです。",
+      "vi": "Chủ nhật thì đông người.",
+      "vocabulary": [
+        "4:nichiyoubi",
+        "12:ooi",
+        "5:hito"
+      ]
+    },
+    {
+      "id": "l12-v-karai",
+      "lesson": 12,
+      "minimumLesson": 12,
+      "vocabId": "karai",
+      "jp": "タイの 料理[りょうり]は 辛[から]いです。",
+      "vi": "Món ăn Thái Lan thì cay.",
+      "vocabulary": [
+        "1:tai",
+        "9:ryouri",
+        "12:karai"
+      ]
+    },
+    {
+      "id": "l12-v-omoi",
+      "lesson": 12,
+      "minimumLesson": 12,
+      "vocabId": "omoi",
+      "jp": "この かばんは 重[おも]いです。",
+      "vi": "Cái cặp này nặng.",
+      "vocabulary": [
+        "2:kono",
+        "2:kaban",
+        "12:omoi"
+      ]
+    },
+    {
+      "id": "l12-v-tenpura",
+      "lesson": 12,
+      "minimumLesson": 12,
+      "vocabId": "tenpura",
+      "jp": "てんぷらを 食[た]べました。",
+      "vi": "Tôi đã ăn Tempura.",
+      "vocabulary": [
+        "12:tenpura",
+        "6:tabemasu"
+      ]
+    },
+    {
+      "id": "l12-v-waa-sugoi",
+      "lesson": 12,
+      "minimumLesson": 12,
+      "vocabId": "waa-sugoi",
+      "jp": "わあ、すごい 人[ひと]ですね。",
+      "vi": "Ồ, đông người thật đấy nhỉ.",
+      "vocabulary": [
+        "12:waa-sugoi"
+      ]
+    },
+    {
+      "id": "l13-v-shuumatsu",
+      "lesson": 13,
+      "minimumLesson": 13,
+      "vocabId": "shuumatsu",
+      "jp": "週末[しゅうまつ] どこへ 行[い]きますか。",
+      "vi": "Cuối tuần bạn đi đâu?",
+      "vocabulary": [
+        "13:shuumatsu",
+        "3:doko",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l13-v-gyuudon",
+      "lesson": 13,
+      "minimumLesson": 13,
+      "vocabId": "gyuudon",
+      "jp": "牛[ぎゅう]どんを 食[た]べたいです。",
+      "vi": "Tôi muốn ăn cơm bát thịt bò.",
+      "vocabulary": [
+        "13:gyuudon",
+        "6:tabemasu"
+      ]
+    },
+    {
+      "id": "l13-v-kekkon-shimasu",
+      "lesson": 13,
+      "minimumLesson": 13,
+      "vocabId": "kekkon-shimasu",
+      "jp": "私[わたし]は 結婚[けっこん]したいです。",
+      "vi": "Tôi muốn kết hôn.",
+      "vocabulary": [
+        "1:watashi",
+        "13:kekkon-shimasu"
+      ]
+    },
+    {
+      "id": "l13-v-sanpo-shimasu",
+      "lesson": 13,
+      "minimumLesson": 13,
+      "vocabId": "sanpo-shimasu",
+      "jp": "朝[あさ] 公園[こうえん]を 散歩[さんぽ]します。",
+      "vi": "Buổi sáng tôi đi dạo trong công viên.",
+      "vocabulary": [
+        "4:asa",
+        "10:kouen",
+        "13:sanpo-shimasu"
+      ]
+    },
+    {
+      "id": "l13-v-hoshii",
+      "lesson": 13,
+      "minimumLesson": 13,
+      "vocabId": "hoshii",
+      "jp": "私[わたし]は 新[あたら]しい パソコンが 欲[ほ]しいです。",
+      "vi": "Tôi muốn có cái máy tính mới.",
+      "vocabulary": [
+        "1:watashi",
+        "8:atarashii",
+        "7:pasokon",
+        "13:hoshii"
+      ]
+    },
+    {
+      "id": "l13-v-hiroi",
+      "lesson": 13,
+      "minimumLesson": 13,
+      "vocabId": "hiroi",
+      "jp": "私[わたし]の 部屋[へや]は 広[ひろ]いです。",
+      "vi": "Phòng của tôi rộng rãi.",
+      "vocabulary": [
+        "1:watashi",
+        "3:heya",
+        "13:hiroi"
+      ]
+    },
+    {
+      "id": "l13-v-semai",
+      "lesson": 13,
+      "minimumLesson": 13,
+      "vocabId": "semai",
+      "jp": "この 部屋[へや]は 狭[せま]いです。",
+      "vi": "Căn phòng này chật hẹp.",
+      "vocabulary": [
+        "2:kono",
+        "3:heya",
+        "13:semai"
+      ]
+    },
+    {
+      "id": "l14-v-tomemasu",
+      "lesson": 14,
+      "minimumLesson": 14,
+      "vocabId": "tomemasu",
+      "jp": "あそこに 車[くるま]を 止[と]めてください。",
+      "vi": "Xin hãy đỗ xe ở chỗ kia.",
+      "vocabulary": [
+        "3:asoko",
+        "2:kuruma",
+        "14:tomemasu"
+      ]
+    },
+    {
+      "id": "l14-v-misemasu",
+      "lesson": 14,
+      "minimumLesson": 14,
+      "vocabId": "misemasu",
+      "jp": "パスポートを 見[み]せてください。",
+      "vi": "Xin hãy cho tôi xem hộ chiếu.",
+      "vocabulary": [
+        "14:pasupooto",
+        "3:misete-kudasai"
+      ]
+    },
+    {
+      "id": "l14-v-namae",
+      "lesson": 14,
+      "minimumLesson": 14,
+      "vocabId": "namae",
+      "jp": "ここに 名前[なまえ]を 書[か]いてください。",
+      "vi": "Xin hãy viết tên vào đây.",
+      "vocabulary": [
+        "3:koko",
+        "6:kakimasu",
+        "14:namae"
+      ]
+    },
+    {
+      "id": "l14-v-mondai",
+      "lesson": 14,
+      "minimumLesson": 14,
+      "vocabId": "mondai",
+      "jp": "この 問題[もんだい]が わかりますか。",
+      "vi": "Bạn có hiểu câu hỏi này không?",
+      "vocabulary": [
+        "2:kono",
+        "14:mondai",
+        "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l14-v-massugu",
+      "lesson": 14,
+      "minimumLesson": 14,
+      "vocabId": "massugu",
+      "jp": "まっすぐ 行[い]ってください。",
+      "vi": "Xin hãy đi thẳng.",
+      "vocabulary": [
+        "14:massugu",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l14-v-yukkuri",
+      "lesson": 14,
+      "minimumLesson": 14,
+      "vocabId": "yukkuri",
+      "jp": "ゆっくり 話[はな]してください。",
+      "vi": "Xin hãy nói chậm lại.",
+      "vocabulary": [
+        "14:yukkuri",
+        "14:hanashimasu"
+      ]
+    },
+    {
+      "id": "l14-v-tsukemasu",
+      "lesson": 14,
+      "minimumLesson": 14,
+      "vocabId": "tsukemasu",
+      "jp": "電気[でんき]を つけてください。",
+      "vi": "Hãy bật đèn lên.",
+      "vocabulary": [
+        "14:denki",
+        "14:tsukemasu"
+      ]
+    },
+    {
+      "id": "l15-v-urimasu",
+      "lesson": 15,
+      "minimumLesson": 15,
+      "vocabId": "urimasu",
+      "jp": "スーパーで パンを 売[う]っています。",
+      "vi": "Người ta đang bán bánh mì ở siêu thị.",
+      "vocabulary": [
+        "5:suupaa",
+        "6:pan",
+        "15:urimasu"
+      ]
+    },
+    {
+      "id": "l15-v-seihin",
+      "lesson": 15,
+      "minimumLesson": 15,
+      "vocabId": "seihin",
+      "jp": "これは 日本[にほん]の 製品[せいひん]です。",
+      "vi": "Đây là sản phẩm của Nhật Bản.",
+      "vocabulary": [
+        "2:kore",
+        "1:nihon",
+        "15:seihin"
+      ]
+    },
+    {
+      "id": "l15-v-denshijisho",
+      "lesson": 15,
+      "minimumLesson": 15,
+      "vocabId": "denshijisho",
+      "jp": "電子辞書[でんしじしょ]を 使[つか]っても いいですか。",
+      "vi": "Tôi dùng từ điển điện tử có được không?",
+      "vocabulary": [
+        "15:denshijisho",
+        "14:tsukaimasu",
+        "8:ii"
+      ]
+    },
+    {
+      "id": "l15-v-okimasu-poner",
+      "lesson": 15,
+      "minimumLesson": 15,
+      "vocabId": "okimasu-poner",
+      "jp": "ここに 荷物[にもつ]を 置[お]いても いいですか。",
+      "vi": "Tôi đặt hành lý ở đây có được không?",
+      "vocabulary": [
+        "3:koko",
+        "7:nimotsu",
+        "15:okimasu-poner",
+        "8:ii"
+      ]
+    },
+    {
+      "id": "l15-v-omoidashimasu",
+      "lesson": 15,
+      "minimumLesson": 15,
+      "vocabId": "omoidashimasu",
+      "jp": "家族[かぞく]を 思[おも]い 出[だ]します。",
+      "vi": "Tôi nhớ về gia đình.",
+      "vocabulary": [
+        "5:kazoku",
+        "15:omoidashimasu"
+      ]
+    },
+    {
+      "id": "l15-v-shiyakusho",
+      "lesson": 15,
+      "minimumLesson": 15,
+      "vocabId": "shiyakusho",
+      "jp": "市役所[しやくしょ]の 電話番号[でんわばんごう]を 知[し]っていますか。",
+      "vi": "Bạn có biết số điện thoại của ủy ban thành phố không?",
+      "vocabulary": [
+        "15:shiyakusho",
+        "3:denwa",
+        "4:bangou",
+        "15:shirimasu"
+      ]
+    },
+    {
+      "id": "l15-v-kenkyuu-shimasu",
+      "lesson": 15,
+      "minimumLesson": 15,
+      "vocabId": "kenkyuu-shimasu",
+      "jp": "大学[だいがく]で コンピューターを 研究[けんきゅう]しています。",
+      "vi": "Tôi đang nghiên cứu máy tính ở trường đại học.",
+      "vocabulary": [
+        "1:daigaku",
+        "2:konpyuutaa",
+        "15:kenkyuu-shimasu"
+      ]
+    },
+    {
+      "id": "l16-v-hajimemasu",
+      "lesson": 16,
+      "minimumLesson": 16,
+      "vocabId": "hajimemasu",
+      "jp": "これから 会議[かいぎ]を 始[はじ]めます。",
+      "vi": "Bây giờ chúng ta sẽ bắt đầu cuộc họp.",
+      "vocabulary": [
+        "16:hajimemasu",
+        "7:korekara",
+        "4:kaigi"
+      ]
+    },
+    {
+      "id": "l16-v-jogingu",
+      "lesson": 16,
+      "minimumLesson": 16,
+      "vocabId": "jogingu",
+      "jp": "毎日[まいにち] ジョギングを しています。",
+      "vi": "Hàng ngày tôi đều chạy bộ.",
+      "vocabulary": [
+        "4:mainichi",
+        "16:jogingu",
+        "6:shimasu"
+      ]
+    },
+    {
+      "id": "l16-v-douyatte",
+      "lesson": 16,
+      "minimumLesson": 16,
+      "vocabId": "douyatte",
+      "jp": "どうやって 会社[かいしゃ]へ 行[い]きますか。",
+      "vi": "Bạn đi đến công ty bằng cách nào?",
+      "vocabulary": [
+        "5:ikimasu",
+        "16:douyatte",
+        "3:kaisha"
+      ]
+    },
+    {
+      "id": "l16-v-dore",
+      "lesson": 16,
+      "minimumLesson": 16,
+      "vocabId": "dore",
+      "jp": "あなたの かばんは どれですか。",
+      "vi": "Cặp sách của bạn là cái nào?",
+      "vocabulary": [
+        "1:anata",
+        "2:kaban",
+        "16:dore"
+      ]
+    },
+    {
+      "id": "l16-v-kakunin",
+      "lesson": 16,
+      "minimumLesson": 16,
+      "vocabId": "kakunin",
+      "jp": "確認[かくにん]の ボタンを 押[お]します。",
+      "vi": "Tôi bấm nút xác nhận.",
+      "vocabulary": [
+        "16:kakunin",
+        "16:botan",
+        "16:oshimasu"
+      ]
+    },
+    {
+      "id": "l16-v-akarui",
+      "lesson": 16,
+      "minimumLesson": 16,
+      "vocabId": "akarui",
+      "jp": "この 部屋[へや]は 明[あか]るいです。",
+      "vi": "Căn phòng này sáng sủa.",
+      "vocabulary": [
+        "2:kono",
+        "3:heya",
+        "16:akarui"
+      ]
+    },
+    {
+      "id": "l16-v-kao",
+      "lesson": 16,
+      "minimumLesson": 16,
+      "vocabId": "kao",
+      "jp": "彼女[かのじょ]は 顔[かお]が 小[ちい]さいです。",
+      "vi": "Cô ấy có khuôn mặt nhỏ.",
+      "vocabulary": [
+        "5:kanojo",
+        "16:kao",
+        "8:chiisai"
+      ]
+    },
+    {
+      "id": "l17-nakereba-narimasen-0",
+      "lesson": 17,
+      "minimumLesson": 17,
+      "grammarId": "nakereba-narimasen",
+      "exampleIndex": 0,
+      "jp": "毎日[まいにち] 漢字[かんじ]を 勉強[べんきょう]しなければなりません。",
+      "vi": "Mỗi ngày tôi đều phải học chữ Hán.",
+      "vocabulary": [
+        "4:mainichi",
+        "9:kanji",
+        "4:benkyou-shimasu"
+      ],
+      "grammarSnapshot": "b6956df998d757c28c120f710859446242d0ecb54c7258a3646407703befaf1d"
+    },
+    {
+      "id": "l17-v-kaze",
+      "lesson": 17,
+      "minimumLesson": 17,
+      "vocabId": "kaze",
+      "jp": "かぜですから、休[やす]みます。",
+      "vi": "Vì tôi bị cảm nên tôi sẽ nghỉ ngơi.",
+      "vocabulary": [
+        "17:kaze",
+        "4:yasumimasu"
+      ]
+    },
+    {
+      "id": "l17-v-oboemasu",
+      "lesson": 17,
+      "minimumLesson": 17,
+      "vocabId": "oboemasu",
+      "jp": "漢字[かんじ]を 覚[おぼ]えなければ なりません。",
+      "vi": "Tôi phải nhớ chữ Hán.",
+      "vocabulary": [
+        "9:kanji",
+        "17:oboemasu"
+      ]
+    },
+    {
+      "id": "l17-v-haraimasu",
+      "lesson": 17,
+      "minimumLesson": 17,
+      "vocabId": "haraimasu",
+      "jp": "お 金[かね]を 払[はら]わなければ なりません。",
+      "vi": "Tôi phải trả tiền.",
+      "vocabulary": [
+        "7:okane",
+        "17:haraimasu"
+      ]
+    },
+    {
+      "id": "l17-v-shinpai-shimasu",
+      "lesson": 17,
+      "minimumLesson": 17,
+      "vocabId": "shinpai-shimasu",
+      "jp": "心配[しんぱい]しないで ください。",
+      "vi": "Xin đừng lo lắng.",
+      "vocabulary": [
+        "17:shinpai-shimasu"
+      ]
+    },
+    {
+      "id": "l17-v-taisetsu",
+      "lesson": 17,
+      "minimumLesson": 17,
+      "vocabId": "taisetsu",
+      "jp": "これは 大切[たいせつ]な 手紙[てがみ]です。",
+      "vi": "Đây là bức thư quan trọng.",
+      "vocabulary": [
+        "2:kore",
+        "17:taisetsu",
+        "6:tegami"
+      ]
+    },
+    {
+      "id": "l17-v-byouki",
+      "lesson": 17,
+      "minimumLesson": 17,
+      "vocabId": "byouki",
+      "jp": "病気[びょうき]ですから、病院[びょういん]へ 行[い]きます。",
+      "vi": "Vì tôi bị ốm nên tôi sẽ đi bệnh viện.",
+      "vocabulary": [
+        "17:byouki",
+        "1:byouin",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l18-v-zehi",
+      "lesson": 18,
+      "minimumLesson": 18,
+      "vocabId": "zehi",
+      "jp": "ぜひ 日本[にほん]へ 行[い]きたいです。",
+      "vi": "Tôi nhất định muốn đi Nhật Bản.",
+      "vocabulary": [
+        "18:zehi",
+        "1:nihon",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l18-v-genkin",
+      "lesson": 18,
+      "minimumLesson": 18,
+      "vocabId": "genkin",
+      "jp": "現金[げんきん]で 払[はら]わなければ なりません。",
+      "vi": "Phải trả bằng tiền mặt.",
+      "vocabulary": [
+        "18:genkin",
+        "17:haraimasu"
+      ]
+    },
+    {
+      "id": "l18-v-kachou",
+      "lesson": 18,
+      "minimumLesson": 18,
+      "vocabId": "kachou",
+      "jp": "彼[かれ]は 会社[かいしゃ]の 課長[かちょう]です。",
+      "vi": "Anh ấy là trưởng phòng của công ty.",
+      "vocabulary": [
+        "5:kare",
+        "18:kachou",
+        "3:kaisha"
+      ]
+    },
+    {
+      "id": "l18-v-buchou",
+      "lesson": 18,
+      "minimumLesson": 18,
+      "vocabId": "buchou",
+      "jp": "部長[ぶちょう]は 部屋[へや]に います。",
+      "vi": "Trưởng ban đang ở trong phòng.",
+      "vocabulary": [
+        "18:buchou",
+        "3:heya",
+        "10:imasu"
+      ]
+    },
+    {
+      "id": "l18-v-doubutsu",
+      "lesson": 18,
+      "minimumLesson": 18,
+      "vocabId": "doubutsu",
+      "jp": "私[わたし]は 動物[どうぶつ]が 好[す]きです。",
+      "vi": "Tôi thích động vật.",
+      "vocabulary": [
+        "1:watashi",
+        "18:doubutsu",
+        "9:suki"
+      ]
+    },
+    {
+      "id": "l18-v-furusato",
+      "lesson": 18,
+      "minimumLesson": 18,
+      "vocabId": "furusato",
+      "jp": "故郷[ふるさと]の 歌[うた]を 歌[うた]います。",
+      "vi": "Tôi hát bài hát của quê hương.",
+      "vocabulary": [
+        "18:furusato",
+        "9:uta",
+        "18:utaimasu"
+      ]
+    },
+    {
+      "id": "l18-v-yoyaku-shimasu",
+      "lesson": 18,
+      "minimumLesson": 18,
+      "vocabId": "yoyaku-shimasu",
+      "jp": "ホテルを 予約[よやく]しなければ なりません。",
+      "vi": "Tôi phải đặt trước khách sạn.",
+      "vocabulary": [
+        "12:hoteru",
+        "18:yoyaku-shimasu"
+      ]
+    },
+    {
+      "id": "l19-v-renshuu",
+      "lesson": 19,
+      "minimumLesson": 19,
+      "vocabId": "renshuu",
+      "jp": "毎日[まいにち] ピアノの 練習[れんしゅう]を しています。",
+      "vi": "Hàng ngày tôi đều luyện tập piano.",
+      "vocabulary": [
+        "4:mainichi",
+        "18:piano",
+        "19:renshuu",
+        "6:shimasu"
+      ]
+    },
+    {
+      "id": "l19-v-mousugu",
+      "lesson": 19,
+      "minimumLesson": 19,
+      "vocabId": "mousugu",
+      "jp": "もうすぐ 夏[なつ]に なります。",
+      "vi": "Sắp sửa sang mùa hè rồi.",
+      "vocabulary": [
+        "19:mousugu",
+        "12:natsu",
+        "19:narimasu"
+      ]
+    },
+    {
+      "id": "l19-v-tsuyoi",
+      "lesson": 19,
+      "minimumLesson": 19,
+      "vocabId": "tsuyoi",
+      "jp": "彼[かれ]は とても 強[つよ]いです。",
+      "vi": "Anh ấy rất mạnh.",
+      "vocabulary": [
+        "5:kare",
+        "8:totemo",
+        "19:tsuyoi"
+      ]
+    },
+    {
+      "id": "l19-v-yowai",
+      "lesson": 19,
+      "minimumLesson": 19,
+      "vocabId": "yowai",
+      "jp": "私[わたし]は お 酒[さけ]が 弱[よわ]いです。",
+      "vi": "Tôi tửu lượng kém (uống rượu yếu).",
+      "vocabulary": [
+        "1:watashi",
+        "6:osake",
+        "19:yowai"
+      ]
+    },
+    {
+      "id": "l19-v-gorufu",
+      "lesson": 19,
+      "minimumLesson": 19,
+      "vocabId": "gorufu",
+      "jp": "ゴルフを したいです。",
+      "vi": "Tôi muốn chơi golf.",
+      "vocabulary": [
+        "19:gorufu",
+        "6:shimasu"
+      ]
+    },
+    {
+      "id": "l19-v-choushi",
+      "lesson": 19,
+      "minimumLesson": 19,
+      "vocabId": "choushi",
+      "jp": "体[からだ]の 調子[ちょうし]が いいです。",
+      "vi": "Tình trạng cơ thể rất tốt.",
+      "vocabulary": [
+        "16:karada",
+        "19:choushi",
+        "8:ii"
+      ]
+    },
+    {
+      "id": "l19-v-muri",
+      "lesson": 19,
+      "minimumLesson": 19,
+      "vocabId": "muri",
+      "jp": "無理[むり]な ダイエットは 体[からだ]に よくないです。",
+      "vi": "Việc ăn kiêng quá sức thì không tốt cho cơ thể.",
+      "vocabulary": [
+        "19:muri",
+        "19:daietto",
+        "16:karada",
+        "8:ii"
+      ]
+    },
+    {
+      "id": "l20-v-kimono",
+      "lesson": 20,
+      "minimumLesson": 20,
+      "vocabId": "kimono",
+      "jp": "着物[きもの]を 買[か]いたいです。",
+      "vi": "Tôi muốn mua áo Kimono.",
+      "vocabulary": [
+        "20:kimono",
+        "6:kaimasu"
+      ]
+    },
+    {
+      "id": "l20-v-kocchi",
+      "lesson": 20,
+      "minimumLesson": 20,
+      "vocabId": "kocchi",
+      "jp": "こっちは 涼[すず]しいです。",
+      "vi": "Chỗ này thì mát mẻ.",
+      "vocabulary": [
+        "20:kocchi",
+        "12:suzushii"
+      ]
+    },
+    {
+      "id": "l20-v-socchi",
+      "lesson": 20,
+      "minimumLesson": 20,
+      "vocabId": "socchi",
+      "jp": "そっちは 暑[あつ]いですか。",
+      "vi": "Chỗ đó có nóng không?",
+      "vocabulary": [
+        "20:socchi",
+        "8:atsui"
+      ]
+    },
+    {
+      "id": "l20-v-hajime",
+      "lesson": 20,
+      "minimumLesson": 20,
+      "vocabId": "hajime",
+      "jp": "初[はじ]めは 日本語[にほんご]が わかりませんでした。",
+      "vi": "Lúc đầu tôi đã không hiểu tiếng Nhật.",
+      "vocabulary": [
+        "20:hajime",
+        "2:nihongo",
+        "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l20-v-iroiro",
+      "lesson": 20,
+      "minimumLesson": 20,
+      "vocabId": "iroiro",
+      "jp": "デパートで いろいろな 物[もの]を 買[か]いました。",
+      "vi": "Tôi đã mua nhiều thứ ở cửa hàng bách hóa.",
+      "vocabulary": [
+        "4:depaato",
+        "10:iroiro",
+        "10:mono",
+        "6:kaimasu"
+      ]
+    },
+    {
+      "id": "l20-v-onaka-ippai",
+      "lesson": 20,
+      "minimumLesson": 20,
+      "vocabId": "onaka-ippai",
+      "jp": "たくさん 食[た]べましたから、おなかがいっぱいです。",
+      "vi": "Vì tôi đã ăn nhiều nên no bụng rồi.",
+      "vocabulary": [
+        "9:takusan",
+        "6:tabemasu",
+        "20:onaka-ippai"
+      ]
+    },
+    {
+      "id": "l20-v-kotoba",
+      "lesson": 20,
+      "minimumLesson": 25,
+      "vocabId": "kotoba",
+      "jp": "この ことばの 意味[いみ]が わかりません。",
+      "vi": "Tôi không hiểu ý nghĩa của từ này.",
+      "vocabulary": [
+        "2:kono",
+        "20:kotoba",
+        "25:imi",
+        "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l21-v-hanashi",
+      "lesson": 21,
+      "minimumLesson": 21,
+      "vocabId": "hanashi",
+      "jp": "部長[ぶちょう]の 話[はなし]は 長[なが]いと 思[おも]います。",
+      "vi": "Tôi nghĩ bài nói của trưởng phòng thì dài.",
+      "vocabulary": [
+        "18:buchou",
+        "21:hanashi",
+        "16:nagai",
+        "21:omoimasu"
+      ]
+    },
+    {
+      "id": "l21-v-demo-nomimasen",
+      "lesson": 21,
+      "minimumLesson": 21,
+      "vocabId": "demo-nomimasen",
+      "jp": "コーヒーでも 飲[の]みませんか。",
+      "vi": "Chúng ta cùng uống cà phê hay gì đó nhé?",
+      "vocabulary": [
+        "2:koohii",
+        "6:nomimasu"
+      ]
+    },
+    {
+      "id": "l21-v-yakuni-tachimasu",
+      "lesson": 21,
+      "minimumLesson": 21,
+      "vocabId": "yakuni-tachimasu",
+      "jp": "この 辞書[じしょ]は 役[やく]に 立[た]ちます。",
+      "vi": "Cuốn từ điển này rất có ích.",
+      "vocabulary": [
+        "2:kono",
+        "2:jisho",
+        "21:yakuni-tachimasu"
+      ]
+    },
+    {
+      "id": "l21-v-kiotsukemasu",
+      "lesson": 21,
+      "minimumLesson": 21,
+      "vocabId": "kiotsukemasu",
+      "jp": "車[くるま]に 気[き]をつけて ください。",
+      "vi": "Xin hãy chú ý xe ô tô.",
+      "vocabulary": [
+        "2:kuruma",
+        "21:kiotsukemasu"
+      ]
+    },
+    {
+      "id": "l21-v-muda",
+      "lesson": 21,
+      "minimumLesson": 21,
+      "vocabId": "muda",
+      "jp": "むだな 買[か]い物[もの]を しました。",
+      "vi": "Tôi đã mua sắm lãng phí.",
+      "vocabulary": [
+        "21:muda",
+        "13:kaimono-shimasu"
+      ]
+    },
+    {
+      "id": "l21-v-sugoi",
+      "lesson": 21,
+      "minimumLesson": 21,
+      "vocabId": "sugoi",
+      "jp": "その パソコンは すごいですね。",
+      "vi": "Chiếc máy tính đó thật tuyệt vời nhỉ.",
+      "vocabulary": [
+        "2:sono",
+        "7:pasokon",
+        "21:sugoi"
+      ]
+    },
+    {
+      "id": "l21-v-jidousha",
+      "lesson": 21,
+      "minimumLesson": 21,
+      "vocabId": "jidousha",
+      "jp": "自動車[じどうしゃ]の 会社[かいしゃ]で 働[はたら]きたいです。",
+      "vi": "Tôi muốn làm việc ở công ty ô tô.",
+      "vocabulary": [
+        "21:jidousha",
+        "4:hatarakimasu",
+        "3:kaisha"
+      ]
+    },
+    {
+      "id": "l22-v-kakemasu-gafas",
+      "lesson": 22,
+      "minimumLesson": 22,
+      "vocabId": "kakemasu-gafas",
+      "jp": "父[ちち]は 眼鏡[めがね]を かけて います。",
+      "vi": "Bố tôi đang đeo kính.",
+      "vocabulary": [
+        "7:chichi",
+        "22:megane",
+        "22:kakemasu-gafas"
+      ]
+    },
+    {
+      "id": "l22-v-seetaa",
+      "lesson": 22,
+      "minimumLesson": 22,
+      "vocabId": "seetaa",
+      "jp": "姉[あね]が 作[つく]った セーターを 着[き]ます。",
+      "vi": "Tôi mặc chiếc áo len mà chị gái đã làm.",
+      "vocabulary": [
+        "11:ane",
+        "15:tsukurimasu",
+        "22:seetaa",
+        "22:kimasu-ropa"
+      ]
+    },
+    {
+      "id": "l22-v-suutsu",
+      "lesson": 22,
+      "minimumLesson": 22,
+      "vocabId": "suutsu",
+      "jp": "彼[かれ]は スーツを 着[き]て います。",
+      "vi": "Anh ấy đang mặc bộ âu phục.",
+      "vocabulary": [
+        "5:kare",
+        "22:suutsu",
+        "22:kimasu-ropa"
+      ]
+    },
+    {
+      "id": "l22-v-obentou",
+      "lesson": 22,
+      "minimumLesson": 22,
+      "vocabId": "obentou",
+      "jp": "妻[つま]が 作[つく]った お 弁当[べんとう]を 食[た]べます。",
+      "vi": "Tôi ăn hộp cơm bento vợ làm.",
+      "vocabulary": [
+        "9:tsuma",
+        "15:tsukurimasu",
+        "22:obentou",
+        "6:tabemasu"
+      ]
+    },
+    {
+      "id": "l22-v-yuumoa",
+      "lesson": 22,
+      "minimumLesson": 22,
+      "vocabId": "yuumoa",
+      "jp": "彼[かれ]は ユーモアが わかる 人[ひと]です。",
+      "vi": "Anh ấy là người có khiếu hài hước.",
+      "vocabulary": [
+        "5:kare",
+        "22:yuumoa",
+        "9:wakarimasu",
+        "5:hito"
+      ]
+    },
+    {
+      "id": "l22-v-dewa",
+      "lesson": 22,
+      "minimumLesson": 22,
+      "vocabId": "dewa",
+      "jp": "では、これを 見[み]せて ください。",
+      "vi": "Vậy thì, xin cho tôi xem cái này.",
+      "vocabulary": [
+        "22:dewa",
+        "2:kore",
+        "3:misete-kudasai"
+      ]
+    },
+    {
+      "id": "l23-to-condicional-1",
+      "lesson": 23,
+      "minimumLesson": 23,
+      "grammarId": "to-condicional",
+      "exampleIndex": 1,
+      "jp": "この 道[みち]をまっすぐ 行[い]くと、 駅[えき]があります。",
+      "vi": "Hễ đi thẳng con đường này thì sẽ thấy nhà ga.",
+      "vocabulary": [
+        "2:kono",
+        "23:michi",
+        "14:massugu",
+        "5:ikimasu",
+        "5:eki",
+        "9:arimasu"
+      ],
+      "grammarSnapshot": "eea7224125ba6ddc14ed47d88fdf5a65231c67af59374eb834ff3f613f8ce0cb"
+    },
+    {
+      "id": "l23-v-houryuuji",
+      "lesson": 23,
+      "minimumLesson": 23,
+      "vocabId": "houryuuji",
+      "jp": "休[やす]みの 日[ひ]、法隆寺[ほうりゅうじ]へ 行[い]きます。",
+      "vi": "Ngày nghỉ, tôi đi Chùa Horyu-ji.",
+      "vocabulary": [
+        "4:yasumi",
+        "23:houryuuji",
+        "5:ikimasu",
+        "19:hi"
+      ]
+    },
+    {
+      "id": "l23-v-magarimasu",
+      "lesson": 23,
+      "minimumLesson": 23,
+      "vocabId": "magarimasu",
+      "jp": "交差点[こうさてん]を 右[みぎ]へ 曲[ま]がって ください。",
+      "vi": "Xin hãy rẽ phải ở ngã tư.",
+      "vocabulary": [
+        "23:kousaten",
+        "10:migi",
+        "23:magarimasu"
+      ]
+    },
+    {
+      "id": "l23-v-chuushajou",
+      "lesson": 23,
+      "minimumLesson": 23,
+      "vocabId": "chuushajou",
+      "jp": "駐車場[ちゅうしゃじょう]に 車[くるま]を 止[と]めます。",
+      "vi": "Tôi đỗ xe ô tô vào bãi đỗ xe.",
+      "vocabulary": [
+        "23:chuushajou",
+        "2:kuruma",
+        "14:tomemasu"
+      ]
+    },
+    {
+      "id": "l23-v-demasu-cambio",
+      "lesson": 23,
+      "minimumLesson": 23,
+      "vocabId": "demasu-cambio",
+      "jp": "ボタンを 押[お]すと、お 釣[つ]りが 出[で]ます。",
+      "vi": "Hễ bấm nút thì tiền thừa sẽ chạy ra.",
+      "vocabulary": [
+        "16:botan",
+        "16:oshimasu",
+        "14:otsuri",
+        "23:demasu-cambio"
+      ]
+    },
+    {
+      "id": "l23-v-watarimasu",
+      "lesson": 23,
+      "minimumLesson": 23,
+      "vocabId": "watarimasu",
+      "jp": "あの 橋[はし]を 渡[わた]ると、左[ひだり]に 駅[えき]が あります。",
+      "vi": "Hễ qua cây cầu kia thì sẽ có nhà ga ở bên trái.",
+      "vocabulary": [
+        "23:hashi-puente",
+        "23:watarimasu",
+        "10:hidari",
+        "5:eki",
+        "9:arimasu",
+        "2:ano"
+      ]
+    },
+    {
+      "id": "l23-v-hashi-puente",
+      "lesson": 23,
+      "minimumLesson": 23,
+      "vocabId": "hashi-puente",
+      "jp": "長[なが]い 橋[はし]を 渡[わた]ります。",
+      "vi": "Tôi băng qua cây cầu dài.",
+      "vocabulary": [
+        "16:nagai",
+        "23:hashi-puente",
+        "23:watarimasu"
+      ]
+    },
+    {
+      "id": "l24-v-hokani",
+      "lesson": 24,
+      "minimumLesson": 24,
+      "vocabId": "hokani",
+      "jp": "ほかに 誰[だれ]が 行[い]きますか。",
+      "vi": "Ngoài ra thì còn ai đi nữa không?",
+      "vocabulary": [
+        "24:hokani",
+        "1:dare",
+        "5:ikimasu"
+      ]
+    },
+    {
+      "id": "l24-v-haha-no-hi",
+      "lesson": 24,
+      "minimumLesson": 24,
+      "vocabId": "haha-no-hi",
+      "jp": "母[はは]の 日[ひ]に 花[はな]を 買[か]って あげました。",
+      "vi": "Vào Ngày của Mẹ, tôi đã mua hoa tặng mẹ.",
+      "vocabulary": [
+        "7:hana",
+        "6:kaimasu",
+        "24:haha-no-hi"
+      ]
+    },
+    {
+      "id": "l24-v-naoshimasu",
+      "lesson": 24,
+      "minimumLesson": 24,
+      "vocabId": "naoshimasu",
+      "jp": "父[ちち]は 私[わたし]の 自転車[じてんしゃ]を 直[なお]して くれました。",
+      "vi": "Bố đã sửa xe đạp giúp tôi.",
+      "vocabulary": [
+        "7:chichi",
+        "1:watashi",
+        "5:jitensha",
+        "24:naoshimasu"
+      ]
+    },
+    {
+      "id": "l24-v-obaasan",
+      "lesson": 24,
+      "minimumLesson": 24,
+      "vocabId": "obaasan",
+      "jp": "おばあさんは 毎日[まいにち] 公園[こうえん]を 散歩[さんぽ]します。",
+      "vi": "Cụ bà đi dạo công viên mỗi ngày.",
+      "vocabulary": [
+        "24:obaasan",
+        "4:mainichi",
+        "10:kouen",
+        "13:sanpo-shimasu"
+      ]
+    },
+    {
+      "id": "l24-v-ojiisan",
+      "lesson": 24,
+      "minimumLesson": 24,
+      "vocabId": "ojiisan",
+      "jp": "あの おじいさんに 道[みち]を 教[おし]えて あげました。",
+      "vi": "Tôi đã chỉ đường giúp cho cụ ông kia.",
+      "vocabulary": [
+        "24:ojiisan",
+        "23:michi",
+        "7:oshiemasu",
+        "2:ano"
+      ]
+    },
+    {
+      "id": "l24-v-junbi",
+      "lesson": 24,
+      "minimumLesson": 24,
+      "vocabId": "junbi",
+      "jp": "友達[ともだち]が 旅行[りょこう]の 準備[じゅんび]を 手伝[てつだ]って くれました。",
+      "vi": "Bạn bè đã giúp tôi chuẩn bị cho chuyến du lịch.",
+      "vocabulary": [
+        "5:tomodachi",
+        "9:ryokou",
+        "24:junbi",
+        "14:tetsudaimasu"
+      ]
+    },
+    {
+      "id": "l24-v-tsurete-kimasu",
+      "lesson": 24,
+      "minimumLesson": 24,
+      "vocabId": "tsurete-kimasu",
+      "jp": "パーティーに 友達[ともだち]を 連[つ]れて 来[き]ても いいですか。",
+      "vi": "Tôi dẫn bạn đến bữa tiệc có được không?",
+      "vocabulary": [
+        "12:paatii",
+        "5:tomodachi",
+        "24:tsurete-kimasu",
+        "8:ii"
+      ]
+    },
+    {
+      "id": "l25-v-moshi",
+      "lesson": 25,
+      "minimumLesson": 25,
+      "vocabId": "moshi",
+      "jp": "もし 暇[ひま]だったら、手伝[てつだ]って ください。",
+      "vi": "Giả sử nếu rảnh rỗi thì xin hãy giúp tôi.",
+      "vocabulary": [
+        "25:moshi",
+        "8:hima",
+        "14:tetsudaimasu"
+      ]
+    },
+    {
+      "id": "l25-v-imi",
+      "lesson": 25,
+      "minimumLesson": 25,
+      "vocabId": "imi",
+      "jp": "辞書[じしょ]を 見[み]ても、意味[いみ]が わかりません。",
+      "vi": "Dù có tra từ điển cũng không hiểu ý nghĩa.",
+      "vocabulary": [
+        "2:jisho",
+        "6:mimasu",
+        "25:imi",
+        "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l25-v-douzo-ogenkide",
+      "lesson": 25,
+      "minimumLesson": 25,
+      "vocabId": "douzo-ogenkide",
+      "jp": "どうぞお 元気[げんき]で。",
+      "vi": "Chúc bạn luôn mạnh khỏe.",
+      "vocabulary": [
+        "8:genki",
+        "2:douzo"
+      ]
+    },
+    {
+      "id": "l25-v-tarimasu",
+      "lesson": 25,
+      "minimumLesson": 25,
+      "vocabId": "tarimasu",
+      "jp": "お金[かね]が 足[た]りなかったら、銀行[ぎんこう]で 借[か]ります。",
+      "vi": "Nếu không đủ tiền thì tôi sẽ mượn ở ngân hàng.",
+      "vocabulary": [
+        "7:okane",
+        "25:tarimasu",
+        "7:karimasu",
+        "4:ginkou"
+      ]
+    },
+    {
+      "id": "l25-v-betonamu",
+      "lesson": 25,
+      "minimumLesson": 25,
+      "vocabId": "betonamu",
+      "jp": "ベトナムに 帰[かえ]っても、日本語[にほんご]を 勉強[べんきょう]します。",
+      "vi": "Dù về Việt Nam, tôi vẫn sẽ học tiếng Nhật.",
+      "vocabulary": [
+        "25:betonamu",
+        "5:kaerimasu",
+        "2:nihongo",
+        "4:benkyou-shimasu"
+      ]
+    },
+    {
+      "id": "l25-v-chansu",
+      "lesson": 25,
+      "minimumLesson": 25,
+      "vocabId": "chansu",
+      "jp": "チャンスが あったら、イギリスへ 行[い]きたいです。",
+      "vi": "Nếu có cơ hội, tôi muốn đi Anh.",
+      "vocabulary": [
+        "25:chansu",
+        "9:arimasu",
+        "1:igirisu",
+        "5:ikimasu"
+      ]
     }
   ]
 }
