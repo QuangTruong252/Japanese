@@ -45,6 +45,7 @@ function ResumedSession() {
       initialIndex={draft.currentIndex}
       initialResults={draft.results}
       initialDuration={draft.elapsedSec}
+      initialSessionId={draft.sessionId}
     />
   );
 }

@@ -36,7 +36,7 @@ export function QuestionMatching({
   } | null>(null);
 
   const failedTargetIdsRef = useRef<Set<string>>(new Set());
-  const wrongAttemptsRef = useRef<{ leftTargetId: string; rightTargetId: string }[]>([]);
+  const wrongAttemptsRef = useRef<{ leftTargetId: string; rightTargetId: string; targetId: string }[]>([]);
   const completedResultsRef = useRef<AnswerResult[]>([]);
   const lastMatchedAtRef = useRef<number>(0);
   const isResolvingRef = useRef<boolean>(false);
@@ -86,13 +86,17 @@ export function QuestionMatching({
         // Khi đã chốt hết tất cả các cặp: gọi onAnswer MỘT LẦN duy nhất
         if (completedResultsRef.current.length === pairs.length) {
           // Câu sai kèm các lần ghép nhầm để màn kết quả không hiện "Chưa biết".
-          const userAnswer = matchingUserAnswer(wrongAttemptsRef.current, pairs);
-          onAnswer(completedResultsRef.current.map((r) => (r.isCorrect ? r : { ...r, userAnswer })));
+          onAnswer(completedResultsRef.current.map((r) => ({
+            ...r,
+            userAnswer: r.isCorrect ? undefined : matchingUserAnswer(
+              wrongAttemptsRef.current.filter((attempt) => attempt.targetId === r.targetId), pairs,
+            ),
+          })));
         }
       } else {
         // Cố tình ghép sai: ghi nhận mục tiêu đang giải quyết bị sai
         failedTargetIdsRef.current.add(firstSelectedTargetId);
-        wrongAttemptsRef.current.push({ leftTargetId: leftId, rightTargetId: rightId });
+        wrongAttemptsRef.current.push({ leftTargetId: leftId, rightTargetId: rightId, targetId: firstSelectedTargetId });
 
         setIncorrectPair({ leftTargetId: leftId, rightTargetId: rightId });
         isResolvingRef.current = true;

@@ -3,8 +3,10 @@ import type { AudioFileRecord, PracticeSession, ReviewItem, PendingSyncRecord, W
 import type { DictationSession } from './dictation-session.ts';
 import type { TranslationSession } from './translation-session.ts';
 import type { ReadingSession } from '../types/reading.ts';
+import type { AnswerHistoryEntry } from './weak-points.ts';
 
 export class AppDatabase extends Dexie {
+  answerHistory!: Table<AnswerHistoryEntry, string>;
   dictationSessions!: Table<DictationSession, string>;
   translationSessions!: Table<TranslationSession, string>;
   readingSessions!: Table<ReadingSession, string>;
@@ -43,6 +45,7 @@ export class AppDatabase extends Dexie {
     this.version(5).stores({ translationSessions: 'id, updatedAt' });
     // Phiên luyện đọc: mỗi phiên một khóa ngẫu nhiên, giữ cả bản chụp bài để catalog đổi vẫn xem được kết quả cũ.
     this.version(6).stores({ readingSessions: 'id, updatedAt' });
+    this.version(7).stores({ answerHistory: 'id, targetId, sessionId, occurredAt' }).upgrade(() => {});
   }
 }
 

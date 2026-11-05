@@ -30,6 +30,7 @@ function ReviewSessionContent() {
     initialIndex: number;
     initialResults: AnswerResult[];
     initialDuration: number;
+    initialSessionId?: string;
   } | null>(null);
 
   const ready = !queue.loading && hasVoice !== null;
@@ -47,6 +48,7 @@ function ReviewSessionContent() {
         initialIndex: draft.currentIndex,
         initialResults: draft.results,
         initialDuration: draft.elapsedSec,
+        initialSessionId: draft.sessionId,
       });
     } else if (queue.sessionTargetIds.size > 0) {
       const { questions } = buildSession(
@@ -130,6 +132,7 @@ function ReviewSessionContent() {
       initialIndex={session.initialIndex}
       initialResults={session.initialResults}
       initialDuration={session.initialDuration}
+      initialSessionId={session.initialSessionId}
       reviewBatchSize={queue.reviewBatchSize}
       onStartNextBatch={handleStartNextBatch}
       allPoolQuestions={queue.questions}

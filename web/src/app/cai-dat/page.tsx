@@ -505,6 +505,12 @@ export default function SettingsPage() {
                 {importPreview.translationSessions !== undefined && (
                   <div className="flex justify-between"><span className="text-muted-foreground">Lượt dịch:</span><span className="font-medium">{importPreview.translationSessions.length}</span></div>
                 )}
+                {importPreview.answerHistory !== undefined && (
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">L??t tr? l?i:</span>
+                    <span className="font-medium">{importPreview.answerHistory.length}</span>
+                  </div>
+                )}
                 {importPreview.readingSessions !== undefined && (
                   <div className="flex justify-between"><span className="text-muted-foreground">Phiên đọc:</span><span className="font-medium">{importPreview.readingSessions.length}</span></div>
                 )}

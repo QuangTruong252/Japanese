@@ -53,6 +53,7 @@ export interface ReviewRunnerProps {
   initialIndex?: number;
   initialResults?: AnswerResult[];
   initialDuration?: number;
+  initialSessionId?: string;
   reviewBatchSize: number;
   onStartNextBatch: () => void;
   allPoolQuestions?: QuestionItem[];
@@ -66,6 +67,7 @@ export function ReviewRunner({
   initialIndex = 0,
   initialResults = [],
   initialDuration = 0,
+  initialSessionId,
   reviewBatchSize,
   onStartNextBatch,
   allPoolQuestions,
@@ -73,6 +75,7 @@ export function ReviewRunner({
   dailyNewLimit,
 }: ReviewRunnerProps) {
   const router = useRouter();
+  const [sessionId] = useState(() => initialSessionId ?? crypto.randomUUID());
 
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [allResults, setAllResults] = useState<AnswerResult[]>(initialResults);
@@ -174,6 +177,8 @@ export function ReviewRunner({
 
           if (!session) {
             const res = await savePracticeSession({
+            questions,
+            sessionId,
               config,
               results: resultsToSave,
               lessonByTargetId,
@@ -216,6 +221,7 @@ export function ReviewRunner({
     },
     [
       config,
+      sessionId,
       lessonByTargetId,
       sessionDuration,
       allPoolQuestions,
@@ -249,6 +255,7 @@ export function ReviewRunner({
       if (shouldSaveDraftOnAnswer(currentIndex, questions.length)) {
         savePracticeDraft({
           version: PRACTICE_DRAFT_VERSION,
+          sessionId,
           questions,
           currentIndex: currentIndex + 1,
           results: nextResults,
@@ -345,6 +352,7 @@ export function ReviewRunner({
     const resumeIndex = answered ? currentIndex + 1 : currentIndex;
     savePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
+          sessionId,
       questions,
       currentIndex: resumeIndex,
       results: allResults,

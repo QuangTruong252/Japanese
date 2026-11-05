@@ -1,4 +1,5 @@
 import { db } from './db.ts';
+import { validateAnswerHistoryEntry, type AnswerHistoryEntry } from './weak-points.ts';
 import { loadSettings, type AppSettings } from './settings.ts';
 import { clearAccountLink, getOwnerUserId, signOut } from './sync.ts';
 import type { PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
@@ -20,6 +21,7 @@ export interface ExportFile {
   dictationSessions: DictationSession[];
   translationSessions: TranslationSession[];
   readingSessions: ReadingSession[];
+  answerHistory: AnswerHistoryEntry[];
 }
 
 export interface ParsedImportData {
@@ -36,6 +38,7 @@ export interface ParsedImportData {
   translationSessions?: TranslationSession[];
   skippedTranslationSessionsCount?: number;
   readingSessions?: ReadingSession[];
+  answerHistory?: AnswerHistoryEntry[];
   skippedReadingSessionsCount?: number;
   skippedWritingCardsCount: number;
   skippedReviewItemsCount: number;
@@ -211,6 +214,12 @@ export function parseAndValidateImport(
     };
   }
 
+  const rawHistory = obj.answerHistory;
+  const answerHistory = Array.isArray(rawHistory) ? rawHistory.map(validateAnswerHistoryEntry) : [];
+  if (rawHistory !== undefined && (!Array.isArray(rawHistory) || answerHistory.some((entry) => entry === null))) {
+    return { ok: false, code: 'NO_VALID_DATA', error: 'L?ch s? tr? l?i trong b?n sao l?u kh?ng h?p l?. Ch?a nh?p d? li?u.' };
+  }
+
   const rawReviewItems = Array.isArray(obj.reviewItems) ? obj.reviewItems : [];
   const rawSessions = Array.isArray(obj.practiceSessions) ? obj.practiceSessions : [];
 
@@ -263,7 +272,7 @@ export function parseAndValidateImport(
 
   // Mảng đọc rỗng tường minh là yêu cầu xóa bảng đọc nên không phải "không có dữ liệu".
   const emptyReadingOnly = Array.isArray(obj.readingSessions) && rawReading.length === 0;
-  if (validReviewItems.length === 0 && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && reading.length === 0 && !emptyReadingOnly) {
+  if (validReviewItems.length === 0 && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && reading.length === 0 && !emptyReadingOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
     return {
       ok: false,
       code: 'NO_VALID_DATA',
@@ -287,6 +296,7 @@ export function parseAndValidateImport(
       ...(keepTranslation ? { translationSessions: translation } : {}),
       skippedTranslationSessionsCount: rawTranslation.length - translation.length,
       ...(keepReading ? { readingSessions: reading } : {}),
+      ...(Array.isArray(rawHistory) ? { answerHistory: answerHistory as AnswerHistoryEntry[] } : {}),
       skippedReadingSessionsCount: rawReading.length - reading.length,
       skippedWritingCardsCount,
       skippedReviewItemsCount,
@@ -344,13 +354,14 @@ export function mergePracticeSessions(
 }
 
 export async function createExportData(): Promise<ExportFile> {
-  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, readingSessions] = await Promise.all([
+  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, readingSessions, answerHistory] = await Promise.all([
     db.reviewItems.toArray(),
     db.practiceSessions.toArray(),
     db.writingCards.toArray(),
     db.dictationSessions.toArray(),
     db.translationSessions.toArray(),
     db.readingSessions.toArray(),
+    db.answerHistory.toArray(),
   ]);
 
   const settings = loadSettings();
@@ -366,6 +377,7 @@ export async function createExportData(): Promise<ExportFile> {
     dictationSessions,
     translationSessions,
     readingSessions,
+    answerHistory,
   };
 }
 
@@ -405,7 +417,7 @@ export async function executeImport(
   let readingCount = 0;
   let readingDuplicates = 0;
 
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions, db.answerHistory], async () => {
     if (mode === 'replace') {
       await db.reviewItems.clear();
       await db.practiceSessions.clear();
@@ -464,6 +476,14 @@ export async function executeImport(
       }
     }
 
+    if (importData.answerHistory !== undefined) {
+      if (mode === 'replace') await db.answerHistory.clear();
+      // ID b?t bi?n: nh?p l?i c?ng snapshot kh?ng ??i b?ng ch?ng ?? c? tr?n m?y.
+      const existingIds = new Set(await db.answerHistory.toCollection().primaryKeys());
+      const unique = new Map(importData.answerHistory.map((entry) => [entry.id, entry]));
+      await db.answerHistory.bulkAdd([...unique.values()].filter((entry) => !existingIds.has(entry.id)));
+    }
+
     const pendingId =
       typeof crypto !== 'undefined' && crypto.randomUUID
         ? crypto.randomUUID()
@@ -505,7 +525,7 @@ export async function wipeAllLocalData(): Promise<void> {
 }
 
 export async function executeWipeAllData(): Promise<void> {
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions, db.answerHistory], async () => {
     await db.reviewItems.clear();
     await db.practiceSessions.clear();
     await db.pendingSync.clear();
@@ -513,6 +533,7 @@ export async function executeWipeAllData(): Promise<void> {
     await db.dictationSessions.clear();
     await db.translationSessions.clear();
     await db.readingSessions.clear();
+    await db.answerHistory.clear();
   });
 
   if (typeof window !== 'undefined') {

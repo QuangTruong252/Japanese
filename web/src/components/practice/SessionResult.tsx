@@ -86,6 +86,7 @@ export function SessionResult({
       savedAt: Date.now(),
       config: {
         mode: 'lesson',
+        ...(config?.source === 'weak-points' ? { source: 'weak-points' as const } : {}),
         lessons: [...new Set(incorrectQuestions.map((q) => q.lesson))].sort((a, b) => a - b),
         maxLearnedLesson: Math.max(0, ...incorrectQuestions.map((q) => q.lesson)),
         selectedTypes: [...new Set(incorrectQuestions.map((q) => q.type))],
@@ -302,6 +303,7 @@ export function SessionResult({
 
         {/* Các dòng điều hướng */}
         <div className="space-y-2">
+          {config?.source === 'weak-points' && <ListRow href="/on-tap/diem-yeu" icon={<FeatureIcon name="weak-points" />} title="V? ?i?m y?u" />}
           {incorrectQuestions.length > 0 && (
             <ListRow
               icon={<FeatureIcon name="practice" />}

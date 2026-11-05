@@ -25,6 +25,7 @@ export function wasNewSessionRequested(): boolean {
 }
 
 export interface PracticeDraft {
+  sessionId?: string;
   version: number;
   questions: QuestionItem[];
   currentIndex: number;
@@ -113,6 +114,7 @@ export function validatePracticeDraft(data: unknown): PracticeDraft | null {
 
   return {
     version: PRACTICE_DRAFT_VERSION,
+    ...(typeof obj.sessionId === 'string' && obj.sessionId.length > 0 ? { sessionId: obj.sessionId } : {}),
     questions: obj.questions as QuestionItem[],
     currentIndex: Math.floor(obj.currentIndex),
     results: obj.results as AnswerResult[],

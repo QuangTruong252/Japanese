@@ -43,14 +43,17 @@ export function PracticeRunner({
   initialIndex = 0,
   initialResults = [],
   initialDuration = 0,
+  initialSessionId,
 }: {
   questions: QuestionItem[];
   config: PracticeConfig;
   initialIndex?: number;
   initialResults?: AnswerResult[];
   initialDuration?: number;
+  initialSessionId?: string;
 }) {
   const router = useRouter();
+  const [sessionId] = useState(() => initialSessionId ?? crypto.randomUUID());
 
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [allResults, setAllResults] = useState<AnswerResult[]>(initialResults);
@@ -75,10 +78,11 @@ export function PracticeRunner({
   const currentQuestion = questions[currentIndex];
   // Phiên ôn và phiên luyện dùng chung toàn bộ khung này; chỉ khác nhãn và đường thoát.
   const isDue = config.mode === 'due';
+  const exitHref = config.source === 'weak-points' ? '/on-tap/diem-yeu' : isDue ? '/on-tap' : '/luyen-tap';
   // Nút thoát điều hướng về trang trước: prefetch để thoát được cả khi đang mất mạng.
   useEffect(() => {
-    router.prefetch(isDue ? '/on-tap' : '/luyen-tap');
-  }, [router, isDue]);
+    router.prefetch(exitHref);
+  }, [router, exitHref]);
 
   const pauseQuestionTimer = useCallback(() => {
     if (lastResumeTimeRef.current !== null) {
@@ -171,6 +175,7 @@ export function PracticeRunner({
       if (currentIndex + 1 < questions.length) {
         savePracticeDraft({
           version: PRACTICE_DRAFT_VERSION,
+          sessionId,
           questions,
           currentIndex: currentIndex + 1,
           results: nextResults,
@@ -180,7 +185,7 @@ export function PracticeRunner({
         });
       }
     },
-    [answered, isPaused, exitDialogOpen, pauseQuestionTimer, getQuestionElapsedMs, allResults, questions, currentIndex, sessionDuration, config],
+    [answered, isPaused, exitDialogOpen, pauseQuestionTimer, getQuestionElapsedMs, allResults, questions, currentIndex, sessionDuration, config, sessionId],
   );
 
   // Ghi kết quả Dexie một transaction duy nhất
@@ -191,6 +196,8 @@ export function PracticeRunner({
       try {
         await saveOnceRef.current(async () => {
           const { session, reviewItems } = await savePracticeSession({
+            questions,
+            sessionId,
             config,
             results: finalResults,
             lessonByTargetId,
@@ -205,7 +212,7 @@ export function PracticeRunner({
         setSaveError(err instanceof Error ? err.message : 'Lỗi lưu phiên vào cơ sở dữ liệu');
       }
     },
-    [config, lessonByTargetId, sessionDuration],
+    [config, lessonByTargetId, sessionDuration, questions, sessionId],
   );
 
   // Sang câu tiếp theo hoặc kết thúc
@@ -222,6 +229,7 @@ export function PracticeRunner({
       // Cập nhật nháp cho câu hỏi tiếp theo
       savePracticeDraft({
         version: PRACTICE_DRAFT_VERSION,
+          sessionId,
         questions,
         currentIndex: next,
         results: allResults,
@@ -233,7 +241,7 @@ export function PracticeRunner({
       setIsFinished(true);
       void saveResults(allResults);
     }
-  }, [isFinished, currentIndex, questions, startQuestionTimer, allResults, sessionDuration, config, saveResults]);
+  }, [isFinished, currentIndex, questions, startQuestionTimer, allResults, sessionDuration, config, saveResults, sessionId]);
 
   // Phím tắt: Escape mở dialog thoát, Space sang câu tiếp khi đã trả lời
   useEffect(() => {
@@ -288,6 +296,7 @@ export function PracticeRunner({
     const resumeIndex = answered ? currentIndex + 1 : currentIndex;
     savePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
+          sessionId,
       questions,
       currentIndex: resumeIndex,
       results: allResults,
@@ -295,14 +304,14 @@ export function PracticeRunner({
       savedAt: Date.now(),
       config,
     });
-    router.push(isDue ? '/on-tap' : '/luyen-tap');
+    router.push(exitHref);
   };
 
   // Thoát: Bỏ phiên (xóa nháp)
   const handleDiscardAndExit = () => {
     clearPracticeDraft();
     setExitDialogOpen(false);
-    router.push(isDue ? '/on-tap' : '/luyen-tap');
+    router.push(exitHref);
   };
 
   // Hủy thoát: Tiếp tục làm
@@ -324,6 +333,7 @@ export function PracticeRunner({
         saveError={saveError}
         onRetrySave={() => void saveResults(allResults)}
         mode={config.mode}
+        config={config}
         nextReviewLine={nextReviewLine}
         userAnswers={userAnswers}
       />
