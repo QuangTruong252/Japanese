@@ -6,7 +6,7 @@ import readingData from '../data/n5/reading.json' with { type: 'json' };
 import { validateIllustrationAsset } from './illustrations.ts';
 import { AVAILABLE_N5_LESSONS, loadLesson } from './lessons.ts';
 
-const cast = charactersData as Record<string, { name?: string; kind?: string; roleVi?: string; bioVi?: string; canon?: string[]; avatar?: unknown }>;
+const cast = charactersData as Record<string, { name?: string; kind?: string; roleVi?: string; bioVi?: string; canon?: string[]; voice?: { speaker?: string; style?: string }; avatar?: unknown }>;
 
 test('mọi entry trong characters.json đều có avatar hợp lệ', () => {
   for (const [roleId, entry] of Object.entries(charactersData)) {
@@ -33,6 +33,18 @@ test('nhân vật chính có hồ sơ đầy đủ; vai phụ có mô tả vai',
       assert.ok(c.bioVi?.trim(), `${id}: nhân vật chính thiếu bioVi`);
       assert.ok(c.canon?.length && c.canon.every((f) => f.trim()), `${id}: nhân vật chính thiếu canon`);
     }
+  }
+});
+
+// Hai vai cùng một giọng thì người học không phân biệt được ai đang nói khi nghe hội thoại.
+test('mỗi nhân vật có một giọng riêng, không trùng người đọc', () => {
+  const owner = new Map<string, string>();
+  for (const [id, c] of Object.entries(cast)) {
+    const speaker = c.voice?.speaker?.trim();
+    assert.ok(speaker && c.voice?.style?.trim(), `${id}: thiếu voice.speaker hoặc voice.style`);
+    const prev = owner.get(speaker);
+    assert.ok(!prev, `${id}: giọng ${speaker} đã dùng cho ${prev}`);
+    owner.set(speaker, id);
   }
 });
 

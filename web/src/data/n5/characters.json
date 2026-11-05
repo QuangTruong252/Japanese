@@ -15,6 +15,10 @@
       "Thích bài hát Nhật và nhạc jazz, đó là lý do học tiếng Nhật (l09-doushite, l09-konsaato); thích mùa thu nhất (l12-kisetsu); thích chữ Hán nhưng còn kém (l09-kanji); không hiểu bóng chày (l09-doushite); chưa leo núi, chưa chơi golf, chưa cưỡi ngựa (l19-yama, l19-kyuujitsu, l18-shumi).",
       "Xưng hô: với thầy Mori nói です/ます, gọi 先生, bản dịch xưng thầy/em. Với Tanaka gọi 田中さん; bài 1–19 nói です/ます, từ bài 20 nói thể thường khi chỉ có hai người (trước người thứ ba như trưởng phòng vẫn lịch sự, l20-kengaku); bản dịch: lần đầu gặp xưng tôi/bạn (l01-hajimemashite), sau đó anh/em. Với Ookawa nói です/ます hai chiều; bản dịch lần đầu tôi/bạn (l02-hikkoshi), từ bài 11 chị/em. Với bạn (tomodachi) thể thường, cậu/mình (l20-tomodachi)."
     ],
+    "voice": {
+      "speaker": "冥鳴ひまり",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/mai-portrait-v1.webp",
       "width": 512,
@@ -37,6 +41,10 @@
       "Tháng sau chuyển công tác đến Osaka (l25-tenkin).",
       "Xưng hô: với thầy Mori nói です/ます, gọi 先生, bản dịch Tanaka xưng tôi, gọi thầy; thầy gọi anh (l01-shoukai, l03-okuni). Với Mai: xem canon của Mai. Với mẹ nói です/ます, mẹ cũng nói です/ます, bản dịch con/mẹ (l12-tadaima). Với trưởng phòng nói です/ます, xưng em; trưởng phòng gọi 田中君, bản dịch cậu (l20-kengaku). Chị gái chưa có lời thoại."
     ],
+    "voice": {
+      "speaker": "玄野武宏",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/tanaka-portrait-v1.webp",
       "width": 512,
@@ -56,6 +64,10 @@
       "Thích mùa xuân nhất (l12-kisetsu); đã leo núi hai lần, trọ khách sạn trên núi, lên núi thì chụp ảnh, uống trà (l19-yama); cho rằng trà tốt cho sức khỏe hơn nước trái cây (l19-kanpai); có từ điển lớn cho Mai mượn (l09-kanji); đi ngắm hoa cùng Mai (l06-ohanami); khuyên Mai viết nhật ký tiếng Nhật (l18-nikki).",
       "Xưng hô: gọi マイさん và 田中さん, nói です/ます với cả hai; bản dịch với Mai thầy/em, với Tanaka tôi/anh (l01-shoukai, l25-tenkin)."
     ],
+    "voice": {
+      "speaker": "青山龍星",
+      "style": "しっとり"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/mori-portrait-v1.webp",
       "width": 512,
@@ -76,6 +88,10 @@
       "Chưa có nghề, tuổi, quê, gia đình trong dữ liệu.",
       "Xưng hô: nói です/ます hai chiều với Mai; bản dịch lần đầu tôi/bạn (l02-hikkoshi), từ bài 11 chị/em."
     ],
+    "voice": {
+      "speaker": "九州そら",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/ookawa-portrait-v1.webp",
       "width": 512,
@@ -89,6 +105,10 @@
     "name": "医者[いしゃ]",
     "kind": "extra",
     "roleVi": "Bác sĩ",
+    "voice": {
+      "speaker": "剣崎雌雄",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/isha-portrait-v1.webp",
       "width": 512,
@@ -102,6 +122,10 @@
     "name": "受付[うけつけ]の 人[ひと]",
     "kind": "extra",
     "roleVi": "Nhân viên lễ tân",
+    "voice": {
+      "speaker": "東北ずん子",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/uketsuke-portrait-v1.webp",
       "width": 512,
@@ -115,6 +139,10 @@
     "name": "店員[てんいん]",
     "kind": "extra",
     "roleVi": "Nhân viên cửa hàng, nhà hàng",
+    "voice": {
+      "speaker": "白上虎太郎",
+      "style": "ふつう"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/ten-in-portrait-v1.webp",
       "width": 512,
@@ -128,6 +156,10 @@
     "name": "図書館[としょかん]の 人[ひと]",
     "kind": "extra",
     "roleVi": "Nhân viên thư viện",
+    "voice": {
+      "speaker": "雨晴はう",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/toshokan-portrait-v1.webp",
       "width": 512,
@@ -141,6 +173,10 @@
     "name": "駅[えき]の 人[ひと]",
     "kind": "extra",
     "roleVi": "Nhân viên nhà ga",
+    "voice": {
+      "speaker": "黒沢冴白",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/ekiin-portrait-v1.webp",
       "width": 512,
@@ -154,6 +190,10 @@
     "name": "男[おとこ]の 人[ひと]",
     "kind": "extra",
     "roleVi": "Người đàn ông lạ",
+    "voice": {
+      "speaker": "雀松朱司",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/otoko-portrait-v1.webp",
       "width": 512,
@@ -167,6 +207,10 @@
     "name": "お母[かあ]さん",
     "kind": "extra",
     "roleVi": "Mẹ của anh Tanaka",
+    "voice": {
+      "speaker": "東北イタコ",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/haha-portrait-v1.webp",
       "width": 512,
@@ -180,6 +224,10 @@
     "name": "タクシーの 人[ひと]",
     "kind": "extra",
     "roleVi": "Tài xế taxi",
+    "voice": {
+      "speaker": "ちび式じい",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/takushii-portrait-v1.webp",
       "width": 512,
@@ -193,6 +241,10 @@
     "name": "銀行員[ぎんこういん]",
     "kind": "extra",
     "roleVi": "Nhân viên ngân hàng",
+    "voice": {
+      "speaker": "WhiteCUL",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/ginkouin-portrait-v1.webp",
       "width": 512,
@@ -206,6 +258,10 @@
     "name": "友達[ともだち]",
     "kind": "extra",
     "roleVi": "Bạn của Mai",
+    "voice": {
+      "speaker": "春日部つむぎ",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/tomodachi-portrait-v1.webp",
       "width": 512,
@@ -219,6 +275,10 @@
     "name": "課長[かちょう]",
     "kind": "extra",
     "roleVi": "Trưởng phòng của anh Tanaka",
+    "voice": {
+      "speaker": "離途",
+      "style": "ノーマル"
+    },
     "avatar": {
       "src": "/assets/illustrations/characters/kachou-portrait-v1.webp",
       "width": 512,
