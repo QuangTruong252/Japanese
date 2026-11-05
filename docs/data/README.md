@@ -53,5 +53,6 @@ Chạy ở root repo sau khi đổi dữ liệu tương ứng:
 | `node scripts/generate-kanji-index.mjs` | Thêm hoặc xóa file trong `kanji/` (sinh lại `kanji-index.ts`). |
 | `node scripts/enrich-vocab-verbs.mjs` | Đổi `verbs/verbs.json` hoặc động từ trong `vocab/` (điền thể động từ vào từ vựng). |
 | `node scripts/build-strokes.mjs <thư-mục-kanji-của-kanjivg>` | Đổi danh sách kana, thêm/xóa kanji hoặc cập nhật KanjiVG. Test parser: `node --test scripts/build-strokes.test.mjs`. |
+| `node scripts/voicevox/build-audio.mjs <dialogues\|dictation> [--lessons 1-3]` | Tạo audio VOICEVOX (bật engine trước, script in hướng dẫn nếu chưa) và kiểm cách đọc so với furigana; ghi vào `.work/`, chưa dùng trong app. Test: `node --test scripts/voicevox/reading-check.test.mjs`. |
 
 Sau đó chạy `pnpm check` và `pnpm test` trong `web/`.
