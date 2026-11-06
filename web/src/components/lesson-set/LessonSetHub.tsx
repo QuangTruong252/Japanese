@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
 import { FeatureIcon, type FeatureIconName } from '@/components/FeatureIcon';
-import { BackLink, BookSpread, PageTitle, PartRow, TornCard } from '@/components/PaperKit';
+import { Accent, BackLink, BookSpread, PageTitle, PartRow, TornCard } from '@/components/PaperKit';
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -120,7 +120,10 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
           className="max-lg:space-y-6"
           left={
             <div className="space-y-6">
-              <PageTitle title={`Bài tập bài ${lesson}`} meta={`${done}/${parts.length} phần đã làm`} />
+              <div className="relative">
+                <PageTitle title={`Bài tập bài ${lesson}`} meta={`${done}/${parts.length} phần đã làm`} />
+                <Accent kind="sprig-right" className="-top-3 right-0 block w-28 sm:w-32" />
+              </div>
               {focus && (
                 <TornCard className="flex flex-col gap-4">
                   <p className="font-serif text-sm font-bold tracking-wide text-primary">{next ? '/ Tiếp theo /' : '/ Xong /'}</p>

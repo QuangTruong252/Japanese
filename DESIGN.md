@@ -91,7 +91,7 @@ có đích chính riêng. Nhãn phụ “Chép chính tả” dùng để phân 
 |---|---|---|
 | `SoftScene` | Tranh đầu màn | Mép trên và dưới xé giấy có viền xơ sáng (`.paper-tear`); khối chữ ngay dưới chỉ lấn `-mt-1.5`, không che mép xé. Khối giấy đè lên chân tranh dùng `.paper-tear-above` (đặt `--tear-paper` bằng màu khối). Tràn mép trên mobile: `-mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full`. Chiều cao và `object-position` theo màn để không cắt mặt nhân vật. |
 | `PaperCloud` | Chữ đặt trên/sát tranh | Nền giấy mờ viền sau khối chữ; tự đổi theo theme. |
-| `TornCard` | **Một** hành động chính của màn | Mép xé, viền mảnh, quầng accent góc trên phải. Nhãn nhỏ trong thẻ: serif đỏ dạng `/ Hôm nay /`. |
+| `TornCard` | **Một** hành động chính của màn | Mép giấy xé mềm lồi lõm cả 4 cạnh (mask 9 mảnh) kèm viền xơ sáng, quầng accent góc trên phải. Nhãn nhỏ trong thẻ: serif đỏ dạng `/ Hôm nay /`. |
 | `SectionHeader` | Đầu mỗi mục | Tiêu đề sans + nút viên thuốc tùy chọn ("Xem tất cả ›"). |
 | `ListRow` | Việc phụ, danh sách điều hướng | Ô icon 36 px (icon 24 px), tiêu đề, chữ phụ, chevron; cả dòng là link. |
 | `PartRow` | Các phần của bài | Ô icon 40 px, tiêu đề + số liệu cùng hàng (số liệu `text-sm text-muted-foreground/80`), ảnh nhỏ 48 px trong khung `bg-secondary`. |
