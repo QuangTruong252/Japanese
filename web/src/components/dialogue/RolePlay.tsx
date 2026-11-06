@@ -14,13 +14,12 @@ import { verticalRoleIndex } from '@/components/dialogue/role-navigation';
 import { createRolePlay, rolePlayView, stepRolePlay, type RolePlayAction } from '@/lib/roleplay';
 import { rolePitch } from '@/lib/kaiwa';
 import { toKanaSentence } from '@/lib/japanese';
-import { hasJapaneseVoice, speak } from '@/lib/tts';
+import { clipEvents, listenAvailable, playClip, stopClip } from '@/lib/audio-clip';
+import { hasJapaneseVoice } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import type { Dialogue } from '@/types';
 
-function cancelSpeech() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-}
+const cancelSpeech = stopClip;
 
 function subscribeWideScreen(onChange: () => void) {
   const media = window.matchMedia('(min-width: 768px)');
@@ -59,14 +58,16 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
   }, []);
 
   useEffect(() => {
-    if (!hasVoice || speechStart === speechEnd) return;
+    const canListen = listenAvailable(hasVoice, dialogue.lines.map((_, i) => ({ source: 'dialogues', id: `${dialogue.id}-${i + 1}` })));
+    if (!canListen || speechStart === speechEnd) return;
     let active = true;
     let index = speechStart;
     const playNext = () => {
       if (!active || index >= speechEnd) return;
-      const line = dialogue.lines[index++];
-      const utterance = speak(line.kana ?? toKanaSentence(line.jp), 1, undefined, rolePitch(dialogue.roles, line.speaker));
-      if (utterance) utterance.onend = playNext;
+      const n = index++;
+      const line = dialogue.lines[n];
+      const clip = { source: 'dialogues', id: `${dialogue.id}-${n + 1}`, fallbackText: line.kana ?? toKanaSentence(line.jp) } as const;
+      clipEvents(playClip(clip, 1, undefined, rolePitch(dialogue.roles, line.speaker))).addEventListener('end', playNext);
     };
     playNext();
     return () => {
@@ -210,6 +211,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
                   <li key={index} data-line-index={index} className="min-w-0">
                     <DialogueBubble
                       role={speaker}
+                      clipId={`${dialogue.id}-${index + 1}`}
                       line={line}
                       side={isOwn ? 'right' : 'left'}
                       pitch={rolePitch(dialogue.roles, line.speaker)}

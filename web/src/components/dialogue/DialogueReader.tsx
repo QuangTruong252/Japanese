@@ -6,9 +6,10 @@ import { Square, Volume2 } from 'lucide-react';
 import { Illustration } from '@/components/Illustration';
 import { DialogueBubble, lineText } from '@/components/dialogue/DialogueBubble';
 import { buttonVariants } from '@/components/ui/button';
+import { clipEvents, listenAvailable, playClip, stopClip } from '@/lib/audio-clip';
 import { playLines } from '@/lib/dialogue-player';
 import { dialogueAnchorId, readingRightRoleId, rolePitch } from '@/lib/kaiwa';
-import { hasJapaneseVoice, speak } from '@/lib/tts';
+import { hasJapaneseVoice } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import type { Dialogue } from '@/types';
 
@@ -45,7 +46,7 @@ export function DialogueReader({
     stopRef.current?.();
     stopRef.current = null;
     // Câu phát riêng bằng nút loa không nằm trong chuỗi; rời tab hay rời trang vẫn phải tắt nó.
-    window.speechSynthesis?.cancel();
+    stopClip();
   };
 
   useEffect(() => {
@@ -60,7 +61,8 @@ export function DialogueReader({
       dialogue.lines.length,
       (i) => {
         const line = dialogue.lines[i]!;
-        return speak(lineText(line), 1, undefined, rolePitch(dialogue.roles, line.speaker));
+        const clip = { source: 'dialogues', id: `${dialogue.id}-${i + 1}`, fallbackText: lineText(line) } as const;
+        return clipEvents(playClip(clip, 1, undefined, rolePitch(dialogue.roles, line.speaker)));
       },
       (i) => {
         setPlaying(i);
@@ -81,7 +83,7 @@ export function DialogueReader({
       )}
       <div className="flex items-center justify-between gap-3 p-4">
         <h3 className="text-lg font-semibold text-foreground">{dialogue.title.vi}</h3>
-        {hasVoice && (
+        {listenAvailable(hasVoice, dialogue.lines.map((_, i) => ({ source: 'dialogues', id: `${dialogue.id}-${i + 1}` }))) && (
           <button
             type="button"
             aria-pressed={playing !== null}
@@ -104,6 +106,7 @@ export function DialogueReader({
               id={dialogueAnchorId(dialogue.id, i)}
               role={role}
               line={line}
+              clipId={`${dialogue.id}-${i + 1}`}
               side={line.speaker === rightRole ? 'right' : 'left'}
               pitch={rolePitch(dialogue.roles, line.speaker)}
               active={playing === i}

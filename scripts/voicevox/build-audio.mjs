@@ -1,9 +1,13 @@
 // Tạo audio VOICEVOX cho câu thoại và câu nghe, kèm kiểm cách đọc so với furigana.
 //   node scripts/voicevox/build-audio.mjs <dialogues|dictation> [--lessons 1-3] [--out <thư mục>]
+//   node scripts/voicevox/build-audio.mjs export [--from <thư mục audio>] [--to web/public/assets/audio]
+//     đổi WAV (trừ câu needs-review) sang mp3 cho app và ghi web/src/data/n5/audio-index.json; không cần engine.
 // Cần engine đang chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ENCODE_ARGS, fingerprint, upToDate } from './export-cache.mjs';
 import { cacheHit, kanaSpeechText, readingMatches, recheckReading, speechText } from './reading-check.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -18,6 +22,43 @@ const fail = (msg) => {
   console.error(msg);
   process.exit(1);
 };
+
+/** Đổi WAV đã duyệt sang mp3 mono 24 kHz 32 kbps; chỉ xuất lại khi nội dung WAV hoặc tham số mã hóa đổi (dấu vân tay lưu cạnh WAV). */
+function exportMp3(argv) {
+  const opts = { from: path.join(root, '.work/20261105-after-lesson/audio'), to: path.join(root, 'web/public/assets/audio') };
+  for (let i = 1; i < argv.length; i += 2) {
+    if (argv[i] === '--from') opts.from = path.resolve(argv[i + 1]);
+    else if (argv[i] === '--to') opts.to = path.resolve(argv[i + 1]);
+    else fail(`Tham số lạ: ${argv[i]}`);
+  }
+  const ffmpeg = process.env.FFMPEG || 'ffmpeg';
+  const { sentences } = readJson(path.join(opts.from, 'manifest.json'));
+  const approved = sentences.filter((e) => e.reading !== 'needs-review');
+  const index = { credits: [...new Set(approved.map((e) => `VOICEVOX:${e.voice.speaker}`))].sort(), dictation: [], dialogues: [] };
+  const stateFile = path.join(opts.from, 'export-state.json');
+  const state = existsSync(stateFile) ? readJson(stateFile) : {};
+  let converted = 0;
+  for (const e of approved) {
+    const wav = path.join(opts.from, e.file);
+    const mp3 = path.join(opts.to, e.source, `${e.id}.mp3`);
+    index[e.source].push(e.id);
+    const key = `${e.source}/${e.id}`;
+    const bytes = readFileSync(wav);
+    if (upToDate(state, key, bytes, existsSync(mp3))) continue;
+    mkdirSync(path.dirname(mp3), { recursive: true });
+    try {
+      execFileSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', wav, ...ENCODE_ARGS, mp3]);
+    } catch (err) {
+      fail(`ffmpeg lỗi với ${e.file}: ${err.message}. Đặt biến FFMPEG nếu ffmpeg không có trên PATH.`);
+    }
+    state[key] = fingerprint(bytes);
+    converted++;
+  }
+  writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n');
+  for (const k of ['dictation', 'dialogues']) index[k].sort();
+  writeFileSync(path.join(data, 'audio-index.json'), JSON.stringify(index, null, 2) + '\n');
+  console.log(`export: ${approved.length} câu (xuất mới ${converted}, giữ nguyên ${approved.length - converted}), bỏ ${sentences.length - approved.length} câu needs-review`);
+}
 
 function parseArgs(argv) {
   const [source, ...rest] = argv;
@@ -93,6 +134,7 @@ async function synthesize(jp, styleId) {
 }
 
 async function main() {
+  if (process.argv[2] === 'export') return exportMp3(process.argv.slice(2));
   const opts = parseArgs(process.argv.slice(2));
   const styles = await loadStyles();
   const items = collectItems(opts);

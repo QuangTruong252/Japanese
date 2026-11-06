@@ -15,7 +15,8 @@ import type { DictationSession } from '@/lib/dictation-session';
 import { updateDictation } from '@/lib/dictation-store';
 import { lessonSetHref } from '@/lib/lesson-set';
 import { particleHint } from '@/lib/practice-draft';
-import { hasJapaneseVoice, speak } from '@/lib/tts';
+import { hasClip, playClip, stopClip } from '@/lib/audio-clip';
+import { hasJapaneseVoice } from '@/lib/tts';
 import { loadSettings } from '@/lib/settings';
 import { cn } from '@/lib/utils';
 import { maxFuriganaWordEm } from '@/lib/japanese';
@@ -63,7 +64,7 @@ function DictationQuestion({ session }: { session: DictationSession }) {
   useEffect(() => () => {
     attempt.current++;
     clearTimeout(speechTimeout.current);
-    window.speechSynthesis?.cancel();
+    stopClip();
   }, []);
 
   async function play() {
@@ -72,26 +73,24 @@ function DictationQuestion({ session }: { session: DictationSession }) {
     setAudioError('');
     setPlaying(true);
     try {
-      if (!await hasJapaneseVoice()) throw new Error('Chưa có giọng Nhật. Hãy cài giọng tiếng Nhật trên thiết bị rồi thử lại.');
+      const clip = { source: 'dictation', id: sentence.id, fallbackText: sentence.kana } as const;
+      // Có mp3 thì không cần giọng Nhật của trình duyệt; mp3 lỗi mới quay về giọng đó.
+      if (!hasClip(clip.source, clip.id) && !await hasJapaneseVoice()) throw new Error('Chưa có giọng Nhật. Hãy cài giọng tiếng Nhật trên thiết bị rồi thử lại.');
       if (attempt.current !== token) return;
       if (loadSettings().soundVolume === 0) throw new Error('Âm lượng trong cài đặt đang bằng 0. Hãy tăng âm lượng rồi thử lại.');
-      const utterance = speak(sentence.kana, rate);
-      if (!utterance) throw new Error('Trình duyệt chưa hỗ trợ phát giọng Nhật.');
+      // Giọng trình duyệt có thể treo không phát; mp3 không báo "bắt đầu" nên chờ lâu hơn.
       speechTimeout.current = setTimeout(() => {
         if (token !== attempt.current) return;
         attempt.current++;
-        window.speechSynthesis.cancel();
+        stopClip();
         setPlaying(false);
         setAudioError('Không phát được âm thanh. Hãy bấm nghe để thử lại.');
-      }, 8000);
-      utterance.onstart = () => { if (token === attempt.current) clearTimeout(speechTimeout.current); };
-      utterance.onend = () => { if (token === attempt.current) { clearTimeout(speechTimeout.current); setPlaying(false); } };
-      utterance.onerror = () => {
-        if (token !== attempt.current) return;
-        clearTimeout(speechTimeout.current);
-        setPlaying(false);
-        setAudioError('Không phát được âm thanh. Hãy bấm nghe để thử lại.');
-      };
+      }, hasClip(clip.source, clip.id) ? 30000 : 8000);
+      const ok = await playClip(clip, rate);
+      if (token !== attempt.current) return;
+      clearTimeout(speechTimeout.current);
+      setPlaying(false);
+      if (!ok) setAudioError('Không phát được âm thanh. Hãy bấm nghe để thử lại.');
     } catch (err) {
       if (token !== attempt.current) return;
       setPlaying(false);

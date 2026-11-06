@@ -52,6 +52,7 @@ import {
   type ParsedImportData,
 } from '@/lib/backup';
 import { db } from '@/lib/db';
+import { audioCredits } from '@/lib/audio-clip';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import {
   applySettingsToDOM,
@@ -390,6 +391,7 @@ export default function SettingsPage() {
               </Button>
             </div>
           </div>
+          <p className="px-4 py-3 text-sm text-muted-foreground">Giọng đọc: {audioCredits.join(', ')}</p>
         </SettingsGroup>
       </section>
 

@@ -38,6 +38,12 @@ Người học tự nạp ZIP audio của giáo trình. Import phải kiểm tra
 khi thay dữ liệu cũ; xử lý thiếu file, hết quota và import lại. Không đưa audio nguồn vào bundle,
 `public/` hay cloud sync.
 
+Audio VOICEVOX tự tạo (câu Nghe mỗi ngày và hội thoại) là loại khác: mp3 tĩnh ở
+`web/public/assets/audio/{dictation,dialogues}/<id>.mp3`, chỉ mục id có file ở `data/n5/audio-index.json`
+(sinh bằng lệnh xuất, không sửa tay). Ghi nguồn bắt buộc: danh sách `credits` hiện ở trang Cài đặt. Phát bằng
+`playClip` trong `lib/audio-clip.ts`: câu không có trong chỉ mục hoặc file lỗi thì tự đọc bằng TTS trình duyệt.
+Service worker cache-first `/assets/audio/` để nghe offline.
+
 ## Dữ liệu nét
 
 Thứ tự nét kana (hiragana, katakana cơ bản và âm đục) và 169 kanji N5 lấy từ KanjiVG
@@ -53,6 +59,7 @@ Chạy ở root repo sau khi đổi dữ liệu tương ứng:
 | `node scripts/generate-kanji-index.mjs` | Thêm hoặc xóa file trong `kanji/` (sinh lại `kanji-index.ts`). |
 | `node scripts/enrich-vocab-verbs.mjs` | Đổi `verbs/verbs.json` hoặc động từ trong `vocab/` (điền thể động từ vào từ vựng). |
 | `node scripts/build-strokes.mjs <thư-mục-kanji-của-kanjivg>` | Đổi danh sách kana, thêm/xóa kanji hoặc cập nhật KanjiVG. Test parser: `node --test scripts/build-strokes.test.mjs`. |
-| `node scripts/voicevox/build-audio.mjs <dialogues\|dictation> [--lessons 1-3]` | Tạo audio VOICEVOX (bật engine trước, script in hướng dẫn nếu chưa) và kiểm cách đọc so với furigana; ghi vào `.work/`, chưa dùng trong app. Test: `node --test scripts/voicevox/reading-check.test.mjs`. |
+| `node scripts/voicevox/build-audio.mjs <dialogues\|dictation> [--lessons 1-3]` | Tạo audio VOICEVOX (bật engine trước, script in hướng dẫn nếu chưa) và kiểm cách đọc so với furigana; ghi vào `.work/`. Test: `node --test scripts/voicevox/reading-check.test.mjs`. |
+| `node scripts/voicevox/build-audio.mjs export` | Sau khi tạo hoặc tạo lại audio: đổi WAV đã duyệt (trừ `needs-review`) sang mp3 ở `web/public/assets/audio` và sinh lại `audio-index.json`. Cần ffmpeg (biến `FFMPEG` hoặc trên PATH), không cần engine. File đã xuất không bị xuất lại. |
 
 Sau đó chạy `pnpm check` và `pnpm test` trong `web/`.

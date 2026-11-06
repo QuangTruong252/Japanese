@@ -1,14 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Loader2, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { createLatest, hasClip, playClip, type ClipSource } from '@/lib/audio-clip';
 import { hasJapaneseVoice, speak } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 
 /**
  * Nút phát âm. `text` là chuỗi ĐỌC ĐƯỢC (kana hoặc đã stripFurigana), không phải notation thô.
- * Không có giọng ja-JP thì ẩn hẳn nút — nút chết tệ hơn không có nút.
+ * Không có giọng ja-JP và không có mp3 thì ẩn hẳn nút — nút chết tệ hơn không có nút.
  */
 export function SpeakButton({
   text,
@@ -17,6 +18,7 @@ export function SpeakButton({
   iconClassName,
   className,
   pitch,
+  clip,
 }: {
   text: string;
   label: string;
@@ -25,9 +27,12 @@ export function SpeakButton({
   className?: string;
   /** Cao độ của vai; bỏ trống thì giọng chuẩn. */
   pitch?: number;
+  /** Câu có mp3 tạo sẵn: phát mp3, thiếu hoặc lỗi thì đọc `text` bằng giọng trình duyệt. */
+  clip?: { source: ClipSource; id: string };
 }) {
   const [hasVoice, setHasVoice] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const latest = useRef(createLatest());
 
   useEffect(() => {
     let alive = true;
@@ -39,13 +44,20 @@ export function SpeakButton({
     };
   }, []);
 
-  if (!hasVoice) return null;
+  const hasMp3 = clip !== undefined && hasClip(clip.source, clip.id);
+  if (!hasVoice && !hasMp3) return null;
 
   const handleClick = () => {
+    const isLatest = latest.current();
+    const done = () => { if (isLatest()) setSpeaking(false); };
+    if (clip) {
+      setSpeaking(true);
+      void playClip({ ...clip, fallbackText: text }, 1, undefined, pitch).then(done);
+      return;
+    }
     const utterance = speak(text, undefined, undefined, pitch);
     if (!utterance) return;
     setSpeaking(true);
-    const done = () => setSpeaking(false);
     utterance.addEventListener('end', done);
     utterance.addEventListener('error', done);
   };
