@@ -13,12 +13,17 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { db } from '@/lib/db';
 import type { DictationSession } from '@/lib/dictation-session';
 import { updateDictation } from '@/lib/dictation-store';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { particleHint } from '@/lib/practice-draft';
 import { hasJapaneseVoice, speak } from '@/lib/tts';
 import { loadSettings } from '@/lib/settings';
 import { cn } from '@/lib/utils';
 import { maxFuriganaWordEm } from '@/lib/japanese';
 import type { DictationSentence } from '@/lib/dictation';
+
+const DAILY_HREF = '/nghe-moi-ngay';
+const backHref = (session: DictationSession) => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : DAILY_HREF;
+const scopeLabel = (session: DictationSession) => session.lessonSet ? `Bài ${session.lessonSet.lesson}` : `Bài 1–${session.scope}`;
 
 export function DictationRunner({ id }: { id: string }) {
   const result = useLiveQuery(async () => {
@@ -109,7 +114,7 @@ function DictationQuestion({ session }: { session: DictationSession }) {
   return (
     <>
       <header className="flex h-16 shrink-0 items-center gap-4">
-        <Link href="/nghe-moi-ngay" aria-label="Thoát bài nghe" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 shrink-0 rounded-full')}><X aria-hidden="true" /></Link>
+        <Link href={backHref(session)} aria-label="Thoát bài nghe" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 shrink-0 rounded-full')}><X aria-hidden="true" /></Link>
         <div role="progressbar" aria-label="Tiến độ bài nghe" aria-valuemin={0} aria-valuemax={session.sentences.length} aria-valuenow={session.answers.length} className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
           <div className="h-full origin-left bg-primary" style={{ transform: `scaleX(${session.answers.length / session.sentences.length})` }} />
         </div>
@@ -118,8 +123,8 @@ function DictationQuestion({ session }: { session: DictationSession }) {
       <div className="min-h-0 flex-1 overflow-y-auto pb-6">
         <div className="mx-auto flex w-full max-w-xl flex-col gap-6 py-4 sm:py-8">
           <div className="text-center">
-            <h1 className="font-serif text-xl font-semibold">Nghe mỗi ngày</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Bài 1–{session.scope}</p>
+            <h1 className="font-serif text-xl font-semibold">{session.lessonSet ? 'Nghe chép' : 'Nghe mỗi ngày'}</h1>
+            <p className="mt-2 text-sm text-muted-foreground">{scopeLabel(session)}</p>
           </div>
           <div className="flex flex-col items-center gap-3 py-2 sm:py-5">
             <Button variant="outline" className="size-20 rounded-full" onClick={() => void play()} aria-label={playing ? 'Phát lại câu' : 'Nghe câu'}><Volume2 className="size-8" aria-hidden="true" /></Button>
@@ -176,7 +181,7 @@ function DictationResults({ session }: { session: DictationSession }) {
       <div className="mx-auto my-auto flex w-full max-w-xl flex-col items-center gap-6 py-8 text-center">
         <Headphones className="size-12 text-primary" aria-hidden="true" />
         <h1 className="font-serif text-2xl font-semibold sm:text-3xl">Xong bài nghe</h1>
-        <p className="text-sm text-muted-foreground">{session.day.split('-').reverse().join('/')} · Bài 1–{session.scope}</p>
+        <p className="text-sm text-muted-foreground">{session.day.split('-').reverse().join('/')} · {scopeLabel(session)}</p>
         <p className="font-serif text-6xl font-semibold">{correct}<span className="text-3xl text-muted-foreground">/{session.sentences.length}</span></p>
         <p className="text-sm text-muted-foreground">Đúng lần đầu</p>
         {wrong.length > 0 && <Button variant="outline" size="quiz" className="w-full" aria-expanded={showWrong} onClick={() => setShowWrong(!showWrong)}>{showWrong ? 'Ẩn câu sai' : `Xem câu sai (${wrong.length})`}</Button>}
@@ -188,7 +193,7 @@ function DictationResults({ session }: { session: DictationSession }) {
             <p>{sentence.vi}</p>
           </section>
         ))}</div>}
-        <Link href="/nghe-moi-ngay" className={cn(buttonVariants({ size: 'quiz' }), 'w-full')}>Về bài nghe<ArrowRight aria-hidden="true" /></Link>
+        <Link href={backHref(session)} className={cn(buttonVariants({ size: 'quiz' }), 'w-full')}>{session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Về bài nghe'}<ArrowRight aria-hidden="true" /></Link>
       </div>
     </div>
   );

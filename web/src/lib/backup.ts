@@ -5,6 +5,7 @@ import { clearAccountLink, getOwnerUserId, signOut } from './sync.ts';
 import type { PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
 import { mergeTranslationSessions, TRANSLATION_CONFIG_KEY, validateTranslationSession, type TranslationSession } from './translation-session.ts';
 import type { ReadingSession } from '../types/reading.ts';
+import { parseLessonSet } from './lesson-set.ts';
 import { READING_SCOPE_KEY } from './reading.ts';
 import { READING_DISPLAY_KEY } from './reading-display.ts';
 import { mergeReadingSessions, validateReadingSession } from './reading-session.ts';
@@ -160,9 +161,12 @@ export function validatePracticeSession(raw: unknown): PracticeSession | null {
   if (typeof s.accuracyRate !== 'number' || s.accuracyRate < 0) return null;
   if (typeof s.durationSeconds !== 'number' || s.durationSeconds < 0) return null;
   if (typeof s.createdAt !== 'string' || !isValidIsoDate(s.createdAt)) return null;
+  // Trường tùy chọn: sai hình dạng thì bỏ riêng trường đó, không loại cả phiên.
+  const lessonSet = parseLessonSet(s.lessonSet);
 
   return {
     id: s.id,
+    ...(lessonSet ? { lessonSet } : {}),
     selectedLessons: s.selectedLessons.filter((n) => typeof n === 'number'),
     exerciseTypes: s.exerciseTypes.filter((t) => typeof t === 'string') as PracticeSession['exerciseTypes'],
     totalQuestions: s.totalQuestions,

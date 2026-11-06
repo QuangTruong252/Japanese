@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, Circle, X } from 'lucide-react';
 import { Accent } from '@/components/PaperKit';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
 import { isReadingSessionOutdated, readingResults, readingScore } from '@/lib/reading-session';
 import { readingPassage } from '@/lib/reading-data';
@@ -112,7 +113,7 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
         {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}
         {outdated && canRestart && <p className="text-sm text-muted-foreground">Bản đã cập nhật</p>}
         <Button size="quiz" disabled={busy || !canRestart} onClick={() => void restart()}>{busy ? 'Đang mở…' : 'Làm lại bài này'}<ArrowRight aria-hidden="true" /></Button>
-        <Link href={LIST_HREF} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>Về danh sách</Link>
+        <Link href={session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : LIST_HREF} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>{session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Về danh sách'}</Link>
       </div>
     </div>
     </>

@@ -12,6 +12,7 @@ import {
   PRACTICE_DRAFT_VERSION,
 } from '@/lib/practice-draft';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { containsJapanese } from '@/lib/japanese';
 import { answerText, userAnswerFor } from '@/lib/practice';
 import type { PracticeConfig, PracticeSession, QuestionItem } from '@/types';
@@ -60,7 +61,10 @@ export function SessionResult({
   }, [config?.lessons, session.selectedLessons]);
 
   const lessonsParam = lessons.length > 0 ? lessons.join(',') : '';
-  const practiceHref = lessonsParam ? `/luyen-tap/bai-tap?lessons=${lessonsParam}` : '/luyen-tap/bai-tap';
+  // Phiên của Bài tập bài N quay về màn đó thay vì màn cấu hình luyện tập chung.
+  const practiceHref = config?.lessonSet
+    ? lessonSetHref(config.lessonSet.lesson)
+    : lessonsParam ? `/luyen-tap/bai-tap?lessons=${lessonsParam}` : '/luyen-tap/bai-tap';
   const lessonsLabel = lessons.length > 0 ? `Bài ${lessons.join(', ')}` : 'Luyện tập';
   const primaryLesson = lessons[0];
   const lessonHref = primaryLesson ? `/hoc/${primaryLesson}` : '/hoc';
@@ -181,7 +185,7 @@ export function SessionResult({
                 className="w-full font-semibold"
                 onClick={() => router.push(practiceHref)}
               >
-                Luyện tiếp
+                {config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp'}
                 <ArrowRight aria-hidden="true" />
               </Button>
             )}

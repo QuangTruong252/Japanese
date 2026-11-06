@@ -280,6 +280,9 @@ async function pullRemoteChanges(
 
     await db.transaction('rw', db.practiceSessions, async () => {
       if (!isCurrent()) return;
+      // Máy chủ chưa có cột lessonSet: bản kéo về không được xóa dấu "đã làm" đang có trên máy này.
+      const local = await db.practiceSessions.bulkGet(incomingSessions.map((s) => s.id));
+      incomingSessions.forEach((s, i) => { if (local[i]?.lessonSet) s.lessonSet = local[i]!.lessonSet; });
       await db.practiceSessions.bulkPut(incomingSessions);
     });
   }

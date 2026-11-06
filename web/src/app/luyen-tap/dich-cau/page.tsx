@@ -42,7 +42,8 @@ export default function TranslationConfigPage() {
   const unfinished = useLiveQuery(async () => {
     try {
       const sessions = await db.translationSessions.orderBy('updatedAt').reverse().toArray();
-      return { session: sessions.find((s) => !s.completedAt), error: '' };
+      // Phiên dở của Bài tập bài N được nối lại từ màn đó, không phải từ đây.
+      return { session: sessions.find((s) => !s.completedAt && !s.lessonSet), error: '' };
     } catch { return { session: undefined, error: 'Không đọc được phiên đã lưu. Hãy tải lại trang.' }; }
   }, []);
 

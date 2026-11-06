@@ -9,6 +9,7 @@ import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, saveReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { type ReadingAction } from '@/lib/reading-session';
 import { getReadingSession, isReadingSessionValid, updateReading } from '@/lib/reading-store';
 import { cn } from '@/lib/utils';
@@ -21,6 +22,9 @@ import { ReadingResults } from './ReadingResults';
 import { ReadingToolbar } from './ReadingToolbar';
 
 export const READING_LIST_HREF = '/luyen-tap/doc-hieu';
+
+/** Phiên của Bài tập bài N quay về màn đó thay vì danh sách Luyện đọc. */
+export const readingBackHref = (session: ReadingSession): string => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : READING_LIST_HREF;
 const PANEL_ID = 'reading-question-panel';
 
 export function ReadingRunner({ id }: { id: string }) {
@@ -113,7 +117,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     <>
       {/* Không ảnh bìa: header gọn nhường chỗ cho bài đọc; ảnh bìa chỉ còn ở danh sách và kết quả. */}
       <header className="-mx-4 flex shrink-0 items-center gap-3 border-b border-border px-4 py-2 sm:-mx-6 sm:px-6">
-        <Button type="button" variant="ghost" size="icon" className={cn(chrome, 'bg-secondary text-foreground')} aria-label="Về danh sách" onClick={() => router.push(READING_LIST_HREF)}>
+        <Button type="button" variant="ghost" size="icon" className={cn(chrome, 'bg-secondary text-foreground')} aria-label="Về danh sách" onClick={() => router.push(readingBackHref(session))}>
           <ChevronLeft className="size-5" aria-hidden="true" />
         </Button>
         <div className="min-w-0 flex-1">

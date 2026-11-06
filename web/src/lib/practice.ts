@@ -190,6 +190,7 @@ export function summarizeSession(
   const totalQuestions = results.length;
   return {
     id: `session-${now.getTime()}-${Math.random().toString(36).slice(2, 8)}`,
+    ...(config.lessonSet ? { lessonSet: config.lessonSet } : {}),
     selectedLessons: [...config.lessons],
     exerciseTypes: [...config.selectedTypes],
     totalQuestions,

@@ -158,8 +158,17 @@ export interface AnswerResult {
   questionId?: string;
 }
 
+/** Một trong 5 phần của màn Bài tập bài N; gắn vào phiên để màn đó biết phần nào đã làm. */
+export type LessonSetPart = 'vocab' | 'grammar' | 'dictation' | 'translation' | 'reading';
+
+export interface LessonSetRef {
+  lesson: number;
+  part: LessonSetPart;
+}
+
 export interface PracticeConfig {
   source?: 'weak-points';
+  lessonSet?: LessonSetRef;
   mode: 'lesson' | 'due';
   lessons: number[];
   maxLearnedLesson: number;
@@ -197,6 +206,7 @@ export interface WritingCard {
 
 export interface PracticeSession {
   id: string;
+  lessonSet?: LessonSetRef;
   selectedLessons: number[];
   exerciseTypes: ExerciseType[];
   totalQuestions: number;

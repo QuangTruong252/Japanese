@@ -8,7 +8,7 @@ import { ArrowRight, Check, Lightbulb, X } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
 import { JpInput } from '@/components/practice/JpInput';
 import { PauseLayer, SessionHeader, SessionShell } from '@/components/practice/SessionFrame';
-import { CONFIG_HREF } from '@/components/translation/TranslationPrompt';
+import { backHref, CONFIG_HREF } from '@/components/translation/TranslationPrompt';
 import { TranslationPrompt } from '@/components/translation/TranslationPrompt';
 import { TranslationResults } from '@/components/translation/TranslationResults';
 import { TranslationReview } from '@/components/translation/TranslationReview';
@@ -101,7 +101,7 @@ function TranslationSessionView({ session }: { session: TranslationSession }) {
       <SessionHeader
         regionLabel="Phiên dịch phản xạ"
         exitLabel="Thoát phiên dịch"
-        onExit={() => router.push(CONFIG_HREF)}
+        onExit={() => router.push(backHref(session))}
         index={session.index}
         total={session.items.length}
         progress={session.answers.filter((a) => a.status === 'graded').length / session.items.length}

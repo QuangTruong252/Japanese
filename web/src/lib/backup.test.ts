@@ -19,6 +19,10 @@ import { createDictationSession, answerDictation } from './dictation-session.ts'
 import { applyTranslationAction, createTranslationSession } from './translation-session.ts';
 import { applyReadingAction, createReadingSession } from './reading-session.ts';
 import { makeDialogueFixture } from './reading.test-helpers.ts';
+import { createLessonDictationSession } from './dictation-session.ts';
+import { createLessonTranslationSession } from './translation-session.ts';
+import { readingForLesson } from './lesson-set.ts';
+import { DEFAULT_READING_FILTER } from './reading.ts';
 
 const createMockReviewItem = (overrides?: Partial<ReviewItem>): ReviewItem => ({
   targetId: 'vocab-1-1',
@@ -569,3 +573,22 @@ for (const mode of ['merge', 'replace'] as const) {
     }
   });
 }
+
+test('backup roundtrip giữ lessonSet của phiên luyện tập, nghe, dịch và đọc; lessonSet hỏng chỉ bị bỏ khỏi phiên luyện tập', () => {
+  const practice = createMockSession({ lessonSet: { lesson: 3, part: 'grammar' } });
+  const dictation = createLessonDictationSession(3);
+  const translation = createLessonTranslationSession(3);
+  const reading = createReadingSession(readingForLesson(3)!, { lesson: 3, ...DEFAULT_READING_FILTER }, new Date(), { lesson: 3, part: 'reading' });
+  const payload = { app: 'minna-n5', schemaVersion: 1, practiceSessions: [practice], dictationSessions: [dictation], translationSessions: [translation], readingSessions: [reading] };
+  const parsed = parseAndValidateImport(JSON.stringify(payload));
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.data.practiceSessions, [practice]);
+  assert.deepEqual(parsed.data.dictationSessions, [dictation]);
+  assert.deepEqual(parsed.data.translationSessions, [translation]);
+  assert.deepEqual(parsed.data.readingSessions, [reading]);
+
+  const broken = parseAndValidateImport(JSON.stringify({ ...payload, practiceSessions: [{ ...practice, lessonSet: { lesson: 99, part: 'x' } }] }));
+  assert.ok(broken.ok);
+  assert.equal(broken.data.practiceSessions.length, 1);
+  assert.equal(broken.data.practiceSessions[0]!.lessonSet, undefined);
+});

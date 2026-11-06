@@ -37,6 +37,8 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
     [],
   );
 
+  const scopeLabel = dictation?.draft && (dictation.draft.lessonSet ? `Bài tập bài ${dictation.draft.lessonSet.lesson}` : `Bài 1–${dictation.draft.scope}`);
+
   return (
     <div className="flex flex-col gap-2 empty:hidden">
       {practiceDraft && (featured ? (
@@ -60,14 +62,14 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
         <FeaturedDraft
           href={`/nghe-moi-ngay/phien?id=${encodeURIComponent(dictation.draft.id)}`}
           title="Tiếp tục nghe"
-          detail={`Bài 1–${dictation.draft.scope} · Câu ${dictation.draft.index + 1}/${dictation.draft.sentences.length}`}
+          detail={`${scopeLabel} · Câu ${dictation.draft.index + 1}/${dictation.draft.sentences.length}`}
         />
       ) : (
         <ListRow
           href={`/nghe-moi-ngay/phien?id=${encodeURIComponent(dictation.draft.id)}`}
           icon={<Clock />}
           title="Nghe đang dở"
-          detail={`Bài 1–${dictation.draft.scope} · Câu ${dictation.draft.index + 1}/${dictation.draft.sentences.length}`}
+          detail={`${scopeLabel} · Câu ${dictation.draft.index + 1}/${dictation.draft.sentences.length}`}
         />
       ))}
       {includeVocab && vocabDraft && (

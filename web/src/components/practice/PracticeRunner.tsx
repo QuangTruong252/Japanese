@@ -20,6 +20,7 @@ import { QuestionMc } from './QuestionMc';
 import { QuestionReorder } from './QuestionReorder';
 import { SessionResult } from './SessionResult';
 import { FeedbackPanel, KeyHints, PauseLayer, QuestionPrompt, SessionHeader, SessionShell } from './SessionFrame';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { savePracticeSession } from '@/lib/practice-write';
 import { createOnce } from '@/lib/once';
 import { summarizeIncorrect, summarizeSession } from '@/lib/practice';
@@ -78,7 +79,9 @@ export function PracticeRunner({
   const currentQuestion = questions[currentIndex];
   // Phiên ôn và phiên luyện dùng chung toàn bộ khung này; chỉ khác nhãn và đường thoát.
   const isDue = config.mode === 'due';
-  const exitHref = config.source === 'weak-points' ? '/on-tap/diem-yeu' : isDue ? '/on-tap' : '/luyen-tap';
+  const exitHref = config.lessonSet
+    ? lessonSetHref(config.lessonSet.lesson)
+    : config.source === 'weak-points' ? '/on-tap/diem-yeu' : isDue ? '/on-tap' : '/luyen-tap';
   // Nút thoát điều hướng về trang trước: prefetch để thoát được cả khi đang mất mạng.
   useEffect(() => {
     router.prefetch(exitHref);
