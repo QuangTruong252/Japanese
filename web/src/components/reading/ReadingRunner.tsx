@@ -153,8 +153,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
 
       <div className="shrink-0 bg-background">
         <ReadingToolbar
-          listenText={passage.sentences.map((s) => readingSpeakText(s.jp)).join('\n')}
-          dialogueLines={dialogue ? passage.sentences.map((s) => ({ id: s.id, text: readingSpeakText(s.jp) })) : undefined}
+          lines={passage.sentences.map((s) => ({ source: dialogue ? 'dialogues' : 'reading', id: s.id, text: readingSpeakText(s.jp) }))}
           lookup={lookup}
           onLookup={() => setLookup((v) => !v)}
           showVi={showVi}

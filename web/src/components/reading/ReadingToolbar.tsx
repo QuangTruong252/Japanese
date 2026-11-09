@@ -2,9 +2,9 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { BookOpen, Languages, Volume2 } from 'lucide-react';
-import { clipEvents, listenAvailable, playClip, stopClip } from '@/lib/audio-clip';
+import { clipEvents, listenAvailable, playClip, stopClip, type ClipSource } from '@/lib/audio-clip';
 import { playLines } from '@/lib/dialogue-player';
-import { hasJapaneseVoice, speak } from '@/lib/tts';
+import { hasJapaneseVoice } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 
 const item =
@@ -19,10 +19,9 @@ function Tool({ pressed, onClick, children }: { pressed?: boolean; onClick: () =
 }
 
 /** Nghe lại · Tra từ · Ẩn/Hiện dịch; nằm ở đáy cố định, trên panel câu hỏi. Không có giọng ja-JP thì ẩn nút nghe (nút chết tệ hơn không có nút). */
-export function ReadingToolbar({ listenText, dialogueLines, lookup, onLookup, showVi, onShowVi }: {
-  listenText: string;
-  /** Bài hội thoại: id câu trùng id câu thoại của bài học thì có mp3, phát lần lượt từng câu; không có thì dùng `listenText`. */
-  dialogueLines?: { id: string; text: string }[];
+export function ReadingToolbar({ lines, lookup, onLookup, showVi, onShowVi }: {
+  /** Phát lần lượt từng câu; câu không có mp3 thì đọc bằng giọng trình duyệt. */
+  lines: { source: ClipSource; id: string; text: string }[];
   lookup: boolean;
   onLookup: () => void;
   showVi: boolean;
@@ -35,16 +34,15 @@ export function ReadingToolbar({ listenText, dialogueLines, lookup, onLookup, sh
     return () => { alive = false; stopClip(); };
   }, []);
   const listen = () => {
-    if (!dialogueLines) { speak(listenText); return; }
     playLines(
-      dialogueLines.length,
-      (i) => clipEvents(playClip({ source: 'dialogues', id: dialogueLines[i]!.id, fallbackText: dialogueLines[i]!.text })),
+      lines.length,
+      (i) => clipEvents(playClip({ source: lines[i]!.source, id: lines[i]!.id, fallbackText: lines[i]!.text })),
       () => {},
     );
   };
   return (
     <div role="toolbar" aria-label="Công cụ đọc" className="flex divide-x divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      {listenAvailable(voice, (dialogueLines ?? []).map((l) => ({ source: 'dialogues', id: l.id }))) && <Tool onClick={listen}><Volume2 className="text-primary" aria-hidden="true" />Nghe lại</Tool>}
+      {listenAvailable(voice, lines) && <Tool onClick={listen}><Volume2 className="text-primary" aria-hidden="true" />Nghe lại</Tool>}
       <Tool pressed={lookup} onClick={onLookup}><BookOpen aria-hidden="true" />Tra từ</Tool>
       <Tool onClick={onShowVi}><Languages aria-hidden="true" />{showVi ? 'Ẩn dịch' : 'Hiện dịch'}</Tool>
     </div>

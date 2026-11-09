@@ -50,6 +50,7 @@ export function expectedMoras(jp) {
   const chars = units.flatMap(({ base, kana, ruby }) => {
     const particle = !ruby && particleAt.has(pos);
     pos += base.length;
+    if (!ruby && /^[A-Za-z]$/.test(base)) return [{ c: undefined, latin: base, particle: false }];
     return [...wanakana.toKatakana(kana)].filter((c) => KANA.test(c)).map((c) => ({ c, particle }));
   });
   return mergeLongVowels(chars);
@@ -61,11 +62,25 @@ export const normalizeReading = (text) =>
     .map(({ c }) => c)
     .join('');
 
+/** Cách đọc chấp nhận cho token chữ Latin trong câu nguồn. */
+const LATIN_READINGS = { ATM: ['エイティイエム', 'エーティーエム'] };
+
 /** `moras` là chuỗi mora katakana của engine; `jp` là câu có furigana trong dữ liệu. */
 export function readingMatches(jp, moras) {
   const expected = expectedMoras(jp);
-  const got = [...normalizeReading(moras)];
-  return expected.length === got.length && expected.every(({ c, particle }, i) => (particle ? PARTICLE_SOUND[c] : c) === got[i]);
+  // Token Latin liền nhau (vd ATM) đổi sang các cách đọc chấp nhận ở LATIN_READINGS rồi so chính xác như kana;
+  // token chưa có trong bảng thì không khớp (câu sang needs-review để người duyệt thêm vào bảng).
+  let pattern = '^';
+  for (let i = 0; i < expected.length; i++) {
+    const { c, particle, latin } = expected[i];
+    if (!latin) { pattern += particle ? PARTICLE_SOUND[c] : c; continue; }
+    let token = latin;
+    while (expected[i + 1]?.latin) token += expected[++i].latin;
+    const readings = LATIN_READINGS[token];
+    if (!readings) return false;
+    pattern += `(?:${readings.map(normalizeReading).join('|')})`;
+  }
+  return new RegExp(`${pattern}$`, 'u').test(normalizeReading(moras));
 }
 
 /** Trạng thái reading mới của mục đã lưu, tính lại từ `engine` đã lưu (không gọi engine). Trả null khi mục từng

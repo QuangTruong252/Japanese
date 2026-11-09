@@ -66,3 +66,13 @@ test('は cuối token trợ từ gộp hoặc lời chào đọc ワ; は đầ
   assert.ok(!readingMatches('はい', 'ワイ'));
   assert.ok(readingMatches('はい', 'ハイ'));
 });
+
+test('token Latin chỉ khớp cách đọc trong bảng, phần kana vẫn so chính xác', () => {
+  const jp = 'ATMで お 金[かね]を 下[お]ろします。';
+  assert.ok(readingMatches(jp, 'エイティイエムデオカネオオロシマス'));
+  assert.ok(readingMatches(jp, 'エーティーエムデオカネオオロシマス'));
+  assert.ok(!readingMatches(jp, 'エイティイエムデオカナオオロシマス'));
+  assert.ok(!readingMatches(jp, 'デオカナオオロシマスデオカネオオロシマス'));
+  assert.ok(!readingMatches(jp, 'デオカネオオロシマス'));
+  assert.ok(!readingMatches('CDを 買[か]います。', 'シイディイオカイマス'));
+});

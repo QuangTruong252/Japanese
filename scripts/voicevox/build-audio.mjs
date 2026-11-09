@@ -1,5 +1,6 @@
 // Tạo audio VOICEVOX cho câu thoại và câu nghe, kèm kiểm cách đọc so với furigana.
-//   node scripts/voicevox/build-audio.mjs <dialogues|dictation> [--lessons 1-3] [--out <thư mục>]
+//   node scripts/voicevox/build-audio.mjs <dialogues|dictation|reading> [--lessons 1-3] [--out <thư mục>]
+//     reading chỉ lấy bài đọc kind 'passage' (không có số bài nên --lessons không lọc được).
 //   node scripts/voicevox/build-audio.mjs export [--from <thư mục audio>] [--to web/public/assets/audio]
 //     đổi WAV (trừ câu needs-review) sang mp3 cho app và ghi web/src/data/n5/audio-index.json; không cần engine.
 // Cần engine đang chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021
@@ -8,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ENCODE_ARGS, fingerprint, upToDate } from './export-cache.mjs';
+import { passageItems } from './passage-items.mjs';
 import { cacheHit, kanaSpeechText, readingMatches, recheckReading, speechText } from './reading-check.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -34,7 +36,7 @@ function exportMp3(argv) {
   const ffmpeg = process.env.FFMPEG || 'ffmpeg';
   const { sentences } = readJson(path.join(opts.from, 'manifest.json'));
   const approved = sentences.filter((e) => e.reading !== 'needs-review');
-  const index = { credits: [...new Set(approved.map((e) => `VOICEVOX:${e.voice.speaker}`))].sort(), dictation: [], dialogues: [] };
+  const index = { credits: [...new Set(approved.map((e) => `VOICEVOX:${e.voice.speaker}`))].sort(), dictation: [], dialogues: [], reading: [] };
   const stateFile = path.join(opts.from, 'export-state.json');
   const state = existsSync(stateFile) ? readJson(stateFile) : {};
   let converted = 0;
@@ -55,14 +57,14 @@ function exportMp3(argv) {
     converted++;
   }
   writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n');
-  for (const k of ['dictation', 'dialogues']) index[k].sort();
+  for (const k of ['dictation', 'dialogues', 'reading']) index[k].sort();
   writeFileSync(path.join(data, 'audio-index.json'), JSON.stringify(index, null, 2) + '\n');
   console.log(`export: ${approved.length} câu (xuất mới ${converted}, giữ nguyên ${approved.length - converted}), bỏ ${sentences.length - approved.length} câu needs-review`);
 }
 
 function parseArgs(argv) {
   const [source, ...rest] = argv;
-  if (source !== 'dialogues' && source !== 'dictation') fail('Dùng: build-audio.mjs <dialogues|dictation> [--lessons 1-3] [--out <thư mục>]');
+  if (!['dialogues', 'dictation', 'reading'].includes(source)) fail('Dùng: build-audio.mjs <dialogues|dictation|reading> [--lessons 1-3] [--out <thư mục>]');
   const opts = { source, lessons: null, out: path.join(root, '.work/20261105-after-lesson/audio') };
   for (let i = 0; i < rest.length; i += 2) {
     if (rest[i] === '--lessons') {
@@ -100,6 +102,7 @@ function collectItems({ source, lessons }) {
       .sentences.filter((s) => !lessons || lessons(s.lesson))
       .map((s) => ({ id: s.id, jp: s.jp, voice: NARRATOR }));
   }
+  if (source === 'reading') return passageItems(readJson(path.join(data, 'reading.json')).passages, NARRATOR);
   const characters = readJson(path.join(data, 'characters.json'));
   const items = [];
   for (let n = 1; ; n++) {

@@ -108,6 +108,10 @@ test('mọi câu nghe chép, câu thoại bài 1–25 và câu bài đọc hội
     if (p.kind !== 'dialogue') continue;
     for (const s of p.sentences) if (!hasClip('dialogues', s.id)) missing.push(`reading/${s.id}`);
   }
+  for (const p of json('reading.json').passages) {
+    if (p.kind !== 'passage') continue;
+    for (const s of p.sentences) if (!hasClip('reading', s.id)) missing.push(`reading/${s.id}`);
+  }
   assert.ok(dialogueIds > 0);
   assert.deepEqual(missing, []);
 });

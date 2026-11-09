@@ -2,7 +2,7 @@ import audioIndex from '../data/n5/audio-index.json' with { type: 'json' };
 import { loadSettings } from './settings.ts';
 import { claimPlayback, speak } from './tts.ts';
 
-export type ClipSource = 'dictation' | 'dialogues';
+export type ClipSource = 'dictation' | 'dialogues' | 'reading';
 export interface Clip {
   source: ClipSource;
   id: string;
@@ -89,6 +89,7 @@ const index = audioIndex as Record<ClipSource, string[]> & { credits: string[] }
 const ids: Record<ClipSource, Set<string>> = {
   dictation: new Set(index.dictation),
   dialogues: new Set(index.dialogues),
+  reading: new Set(index.reading),
 };
 
 export const audioCredits: string[] = index.credits;
