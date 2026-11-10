@@ -3529,7 +3529,7 @@
       "minimumLesson": 16,
       "grammarId": "te-encadenar",
       "exampleIndex": 0,
-      "jp": "日曜日[にちようび]は 買[か]い 物[もの]して、 映画[えいが]を 見[み]ました。",
+      "jp": "日曜日[にちようび]は 買[か]い物[もの]して、 映画[えいが]を 見[み]ました。",
       "vi": "Chủ nhật tôi đã đi mua sắm rồi xem phim.",
       "vocabulary": [
         "4:nichiyoubi",
@@ -4310,7 +4310,7 @@
       "minimumLesson": 8,
       "grammarId": "ga-pero",
       "exampleIndex": 0,
-      "jp": "日本[にほん]の 食[た]べ 物[もの]はおいしいですが、 高[たか]いです。",
+      "jp": "日本[にほん]の 食[た]べ物[もの]はおいしいですが、 高[たか]いです。",
       "vi": "Đồ ăn Nhật Bản ngon nhưng đắt.",
       "vocabulary": [
         "1:nihon",

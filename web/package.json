@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check": "tsc --noEmit && eslint",
+    "bench": "node src/lib/questions.bench.ts",
     "test": "node --test src/lib/*.test.ts ../scripts/build-reading.test.mjs"
   },
   "dependencies": {
