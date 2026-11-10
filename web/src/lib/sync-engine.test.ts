@@ -65,6 +65,7 @@ function setup() {
       clear: async () => reviewItems.clear(),
     },
     practiceSessions: {
+      bulkGet: async (ids: string[]) => ids.map((id) => sessions.get(id)),
       bulkPut: async (rows: Row[]) => rows.forEach((r) => sessions.set(r.id as string, r)),
       clear: async () => sessions.clear(),
     },
@@ -313,5 +314,64 @@ test('xóa dữ liệu: signOut lỗi và còn phiên → chặn, không xóa d�
     assert.equal(ctx.reviewItems.size, 1);
     assert.equal(ctx.sessions.size, 1);
     assert.equal(ctx.pending.size, 1);
+  });
+});
+
+const serverSession = {
+  id: 's1',
+  selected_lessons: [4],
+  exercise_types: ['mc'],
+  total_questions: 10,
+  correct_count: 8,
+  accuracy_rate: '80.00',
+  duration_seconds: 60,
+  created_at: '2026-10-02T00:00:00.000Z',
+};
+
+test('đồng bộ lessonSet: push mang nguyên lessonSet, pull từ máy khác nhận lại đúng', async () => {
+  await withEngine(async (ctx) => {
+    const session = { id: 's1', lessonSet: { lesson: 4, part: 'grammar' }, selectedLessons: [4], exerciseTypes: ['mc'], totalQuestions: 10, correctCount: 8, accuracyRate: 80, durationSeconds: 60, createdAt: '2026-10-02T00:00:00.000Z' };
+    let pushed: unknown;
+    fakeClient({
+      rpc: async (p) => ((pushed = p), { data: { status: 'ok' }, error: null }),
+      // Máy chủ giả lưu đúng thứ RPC thật sẽ lưu: lessonSet của payload thành cột lesson_set.
+      sessions: async () => [{ ...serverSession, lesson_set: (pushed as { session: typeof session }).session.lessonSet }],
+    });
+    ctx.pending.set('sync-s1', { id: 'sync-s1', payload: { kind: 'practice', session, reviewItems: [] }, createdAt: 1 });
+
+    await triggerSync();
+
+    assert.deepEqual((pushed as { session: typeof session }).session.lessonSet, { lesson: 4, part: 'grammar' });
+    assert.deepEqual(ctx.sessions.get('s1')?.lessonSet, { lesson: 4, part: 'grammar' });
+  });
+});
+
+test('đồng bộ lessonSet: hàng server chưa có cột hoặc lesson_set sai dạng vẫn kéo được, giữ dấu đã có trên máy', async () => {
+  await withEngine(async (ctx) => {
+    ctx.sessions.set('s1', { id: 's1', lessonSet: { lesson: 4, part: 'vocab' } });
+    fakeClient({
+      sessions: async () => [
+        serverSession, // máy chủ cũ: không có trường lesson_set
+        { ...serverSession, id: 's2', lesson_set: { lesson: 99, part: 'nonsense' } },
+        { ...serverSession, id: 's3', lesson_set: null },
+      ],
+    });
+
+    await triggerSync();
+
+    assert.deepEqual(ctx.sessions.get('s1')?.lessonSet, { lesson: 4, part: 'vocab' });
+    assert.equal(ctx.sessions.get('s2')?.lessonSet, undefined);
+    assert.equal('lessonSet' in (ctx.sessions.get('s3') ?? {}), false);
+  });
+});
+
+test('đồng bộ lessonSet: server có lesson_set thì thắng bản local cũ', async () => {
+  await withEngine(async (ctx) => {
+    ctx.sessions.set('s1', { id: 's1', lessonSet: { lesson: 4, part: 'vocab' } });
+    fakeClient({ sessions: async () => [{ ...serverSession, lesson_set: { lesson: 5, part: 'grammar' } }] });
+
+    await triggerSync();
+
+    assert.deepEqual(ctx.sessions.get('s1')?.lessonSet, { lesson: 5, part: 'grammar' });
   });
 });
