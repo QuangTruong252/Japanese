@@ -10,7 +10,6 @@ import {
   ChevronDown,
   ListChecks,
   Trash2,
-  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -25,7 +24,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { ListRow, PageTitle, Ticket, TornCard } from '@/components/PaperKit';
-import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitleBar, DialogTrigger } from '@/components/ui/dialog';
 import { filterExercises } from '@/lib/filter';
 import { AVAILABLE_N5_LESSONS, loadLessonSummaries } from '@/lib/lessons';
 import { buildSession } from '@/lib/practice';
@@ -568,8 +567,7 @@ function PracticeConfigContent() {
               <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground">Chọn bài <ChevronDown aria-hidden="true" /></span>
             </DialogTrigger>
             <DialogContent showCloseButton={false} className="max-h-[85dvh] overflow-y-auto">
-              <DialogClose render={<Button variant="ghost" size="quiz" aria-label="Đóng" className="absolute right-1 top-1 size-11 p-0" />}><X aria-hidden="true" /></DialogClose>
-              <DialogHeader className="min-h-8 justify-center pr-9"><DialogTitle>Chọn bài</DialogTitle></DialogHeader>
+              <DialogTitleBar>Chọn bài</DialogTitleBar>
             <div className="flex gap-2">
               <button type="button" className={PILL_BUTTON} onClick={selectAllLessons}>
                 Chọn tất cả

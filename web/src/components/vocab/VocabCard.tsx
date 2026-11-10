@@ -1,6 +1,6 @@
 'use client';
 
-import { Info, X } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { m, type MotionValue, type PanInfo } from 'framer-motion';
 import { Furigana } from '@/components/Furigana';
 import { VerbGroupBadge } from '@/components/VerbGroupBadge';
@@ -8,7 +8,7 @@ import { Kbd } from '@/components/PaperKit';
 import { Illustration } from '@/components/Illustration';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitleBar, DialogTrigger } from '@/components/ui/dialog';
 import { formatOptionalBrackets, stripFurigana, toKanaSentence } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
 import type { VocabEntry } from './vocab-shared';
@@ -59,14 +59,7 @@ function VerbFormsDialog({ forms }: { forms: NonNullable<VocabEntry['word']['ver
         <Info aria-hidden="true" className="size-5" />
       </DialogTrigger>
       <DialogContent showCloseButton={false}>
-        <DialogClose
-          render={<Button type="button" variant="ghost" aria-label="Đóng" className="absolute right-1 top-1 size-11" />}
-        >
-          <X aria-hidden="true" className="size-5" />
-        </DialogClose>
-        <DialogHeader>
-          <DialogTitle>Các thể chia cơ bản</DialogTitle>
-        </DialogHeader>
+        <DialogTitleBar>Các thể chia cơ bản</DialogTitleBar>
         <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border">
           {VERB_FORM_LABELS.map(([key, name, hint]) => {
             const value = forms[key];

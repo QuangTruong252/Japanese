@@ -219,11 +219,16 @@ export function ListRow({
           {icon}
         </span>
       )}
-      <span className="min-w-0 flex-1 pt-1">
-        <span className="block font-medium text-foreground">{title}</span>
-        {detail && <span className="mt-0.5 block text-sm text-muted-foreground">{detail}</span>}
+      <span className="min-w-0 flex-1">
+        {/* Dòng đầu cao bằng icon và căn giữa dọc: hàng một dòng thẳng tâm với icon, chữ dài xuống dòng thì icon bám dòng đầu. */}
+        <span className="flex min-h-9 items-center">
+          <span className="min-w-0 font-medium text-foreground">{title}</span>
+        </span>
+        {detail && <span className="block text-sm text-muted-foreground">{detail}</span>}
       </span>
-      <ChevronRight className="mt-2 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <span className="flex h-9 shrink-0 items-center">
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden="true" />
+      </span>
     </>
   );
   return href ? (
