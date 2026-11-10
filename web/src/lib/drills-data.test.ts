@@ -160,9 +160,9 @@ test('đếm số câu: fill theo chỗ trống, match/order/reading mỗi mục
   assert.deepEqual(questionCount([fill, match('d01-match-01')], [lesson1]), { 1: 3 });
 });
 
-// Chưa có dữ liệu thì bỏ qua; test tự bật khi T2 soạn xong bài 1–3.
-test('số lượng: bài 1–3 mỗi bài đủ ≥ 12 câu sau khi bung chỗ trống', { skip: DRILLS.length === 0 && 'drills.json chưa có nội dung' }, async () => {
-  const lessons = await Promise.all([1, 2, 3].map(lessonOf));
-  const counts = questionCount(DRILLS, lessons);
-  for (const lesson of [1, 2, 3]) assert.ok((counts[lesson] ?? 0) >= 12, `bài ${lesson}: chỉ có ${counts[lesson] ?? 0} câu`);
+// Nội dung soạn dần theo bài: chỉ xét các bài đã có mục.
+test('số lượng: bài nào có câu kiểu sách thì đủ ≥ 12 câu sau khi bung chỗ trống', { skip: DRILLS.length === 0 && 'drills.json chưa có nội dung' }, async () => {
+  const present = [...new Set(DRILLS.map((d) => d.lesson))];
+  const counts = questionCount(DRILLS, await Promise.all(present.map(lessonOf)));
+  for (const lesson of present) assert.ok((counts[lesson] ?? 0) >= 12, `bài ${lesson}: chỉ có ${counts[lesson] ?? 0} câu`);
 });

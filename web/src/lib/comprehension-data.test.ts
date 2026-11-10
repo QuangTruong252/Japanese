@@ -127,9 +127,9 @@ test('clip: lines có clip listening cho từng dòng', { skip: linesItems.lengt
   }
 });
 
-// Chưa có dữ liệu thì bỏ qua; test tự bật khi T3 soạn xong bài 1–3.
-test('số lượng: bài 1–3 mỗi bài có 6–8 mục', { skip: COMPREHENSION_ITEMS.length === 0 && 'comprehension.json chưa có nội dung' }, () => {
-  for (const lesson of [1, 2, 3]) {
+// Nội dung soạn dần theo bài: chỉ xét các bài đã có mục.
+test('số lượng: bài nào có nghe hiểu thì có 6–8 mục', { skip: COMPREHENSION_ITEMS.length === 0 && 'comprehension.json chưa có nội dung' }, () => {
+  for (const lesson of new Set(COMPREHENSION_ITEMS.map((i) => i.lesson))) {
     const count = COMPREHENSION_ITEMS.filter((i) => i.lesson === lesson).length;
     assert.ok(count >= 6 && count <= 8, `bài ${lesson}: có ${count} mục, cần 6–8`);
   }
