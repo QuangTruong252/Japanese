@@ -302,6 +302,7 @@ test('createExportData: includes writing cards and keeps schemaVersion 1', async
   t.mock.method(db.writingCards, 'toArray', async () => writing);
   t.mock.method(db.dictationSessions, 'toArray', async () => []);
   t.mock.method(db.translationSessions, 'toArray', async () => []);
+  t.mock.method(db.comprehensionSessions, 'toArray', async () => []);
   t.mock.method(db.readingSessions, 'toArray', async () => []);
   t.mock.method(db.answerHistory, 'toArray', async () => []);
   const data = await createExportData();
@@ -324,7 +325,7 @@ for (const mode of ['replace', 'merge'] as const) {
       };
       t.mock.method(db, 'transaction', async (access: unknown, tables: unknown, run: () => Promise<unknown>) => {
         assert.equal(access, 'rw');
-        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions, db.answerHistory]);
+        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory]);
         return run();
       });
       for (const table of [db.reviewItems, db.practiceSessions]) {
@@ -359,7 +360,7 @@ for (const mode of ['replace', 'merge'] as const) {
 }
 
 test('executeWipeAllData: clears writing cards in the same transaction as other learning tables', async (t) => {
-  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions, db.answerHistory];
+  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory];
   let inside = false;
   t.mock.method(db, 'transaction', async (access: unknown, actual: unknown, run: () => Promise<void>) => {
     assert.equal(access, 'rw'); assert.deepEqual(actual, tables);
@@ -458,6 +459,7 @@ for (const mode of ['merge', 'replace'] as const) {
 
 test('wipe clears translation sessions and the saved translation config', async (t) => {
   const clear = t.mock.method(db.translationSessions, 'clear', async () => {});
+  t.mock.method(db.comprehensionSessions, 'clear', async () => {});
   t.mock.method(db.answerHistory, 'clear', async () => {});
   const readingClear = t.mock.method(db.readingSessions, 'clear', async () => {});
   for (const table of [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions]) t.mock.method(table, 'clear', async () => {});
@@ -490,6 +492,7 @@ test('reading backup roundtrip: xuất có readingSessions, backup cũ thiếu t
   t.mock.method(db.writingCards, 'toArray', async () => []);
   t.mock.method(db.dictationSessions, 'toArray', async () => []);
   t.mock.method(db.translationSessions, 'toArray', async () => []);
+  t.mock.method(db.comprehensionSessions, 'toArray', async () => []);
   t.mock.method(db.readingSessions, 'toArray', async () => [session]);
   t.mock.method(db.answerHistory, 'toArray', async () => []);
   const exported = await createExportData();

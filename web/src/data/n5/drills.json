@@ -1,0 +1,2104 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "d01-match-01",
+      "kind": "match",
+      "lesson": 1,
+      "grammarIds": [
+        "desu-ka"
+      ],
+      "vocabIds": [
+        "onamae-wa",
+        "jin",
+        "gakusei",
+        "oikutsu"
+      ],
+      "pattern": "標準問題集 第1・2課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l01-byouin#1-8",
+      "pairs": [
+        {
+          "q": {
+            "speaker": "isha",
+            "jp": "失礼[しつれい]ですが、お 名前[なまえ]は？",
+            "vi": "Xin lỗi, tên cô là gì ạ?"
+          },
+          "a": {
+            "speaker": "mai",
+            "jp": "マイです。",
+            "vi": "Tôi là Mai."
+          }
+        },
+        {
+          "q": {
+            "speaker": "isha",
+            "jp": "マイさんは 中国人[ちゅうごくじん]ですか。",
+            "vi": "Mai là người Trung Quốc à?"
+          },
+          "a": {
+            "speaker": "mai",
+            "jp": "いいえ、中国人[ちゅうごくじん]じゃ ありません。 ベトナム人[じん]です。",
+            "vi": "Không, tôi không phải người Trung Quốc. Tôi là người Việt Nam."
+          }
+        },
+        {
+          "q": {
+            "speaker": "isha",
+            "jp": "学生[がくせい]ですか。",
+            "vi": "Cô là sinh viên à?"
+          },
+          "a": {
+            "speaker": "mai",
+            "jp": "はい、大学[だいがく]の 学生[がくせい]です。",
+            "vi": "Vâng, tôi là sinh viên đại học."
+          }
+        },
+        {
+          "q": {
+            "speaker": "isha",
+            "jp": "おいくつですか。",
+            "vi": "Cô bao nhiêu tuổi?"
+          },
+          "a": {
+            "speaker": "mai",
+            "jp": "十九歳[じゅうきゅうさい]です。",
+            "vi": "Tôi 19 tuổi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "d01-order-01",
+      "kind": "order",
+      "lesson": 1,
+      "grammarIds": [
+        "desu-ka"
+      ],
+      "vocabIds": [
+        "gakusei",
+        "san"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#3",
+      "speaker": "tanaka",
+      "jp": "マイさんは 学生[がくせい]ですか。",
+      "vi": "Mai là sinh viên à?",
+      "blocks": [
+        "マイさんは",
+        "学生",
+        "ですか。"
+      ]
+    },
+    {
+      "id": "d01-order-02",
+      "kind": "order",
+      "lesson": 1,
+      "grammarIds": [
+        "mo"
+      ],
+      "vocabIds": [
+        "gakusei",
+        "san"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#4",
+      "speaker": "mai",
+      "jp": "田中[たなか]さんも 学生[がくせい]ですか。",
+      "vi": "Anh Tanaka cũng là sinh viên ạ?",
+      "blocks": [
+        "田中さんも",
+        "学生",
+        "ですか。"
+      ]
+    },
+    {
+      "id": "d01-order-03",
+      "kind": "order",
+      "lesson": 1,
+      "grammarIds": [
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "kara-kimashita"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#2",
+      "speaker": "mai",
+      "jp": "ベトナムから 来[き]ました。",
+      "vi": "Tôi đến từ Việt Nam.",
+      "blocks": [
+        "ベトナム",
+        "から",
+        "来ました。"
+      ]
+    },
+    {
+      "id": "d01-order-04",
+      "kind": "order",
+      "lesson": 1,
+      "grammarIds": [
+        "no"
+      ],
+      "vocabIds": [
+        "watashi",
+        "gakusei",
+        "hai"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l01-shoukai#5",
+      "speaker": "mori",
+      "jp": "はい、マイさんは 私[わたし]の 学生[がくせい]です。",
+      "vi": "Vâng, Mai là sinh viên của tôi.",
+      "blocks": [
+        "はい、",
+        "マイさんは",
+        "私の",
+        "学生",
+        "です。"
+      ]
+    },
+    {
+      "id": "d01-read-01",
+      "kind": "reading",
+      "lesson": 1,
+      "grammarIds": [
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "sai"
+      ],
+      "pattern": "標準問題集 第1・2課 問7",
+      "origin": "reuse",
+      "from": "dialogue:l01-byouin#8",
+      "author": "claude-sonnet-5-5",
+      "speaker": "mai",
+      "jp": "十九歳[じゅうきゅうさい]です。",
+      "target": "十九歳",
+      "answer": "じゅうきゅうさい",
+      "distractors": [
+        "じゅうくさい",
+        "じゅっきゅうさい"
+      ],
+      "vi": "Tôi 19 tuổi.",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d02-order-01",
+      "kind": "order",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "koohii",
+        "kore"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l02-hikkoshi#4",
+      "speaker": "ookawa",
+      "jp": "これは コーヒーですか。",
+      "vi": "Cái này là cà phê à?",
+      "blocks": [
+        "これは",
+        "コーヒー",
+        "ですか。"
+      ]
+    },
+    {
+      "id": "d02-order-02",
+      "kind": "order",
+      "lesson": 2,
+      "grammarIds": [
+        "kono-sono-ano",
+        "no-posesion"
+      ],
+      "vocabIds": [
+        "hon",
+        "go"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#6",
+      "speaker": "mai",
+      "jp": "この 本[ほん]は ベトナム語[ご]の 本[ほん]です。",
+      "vi": "Cuốn sách này là sách tiếng Việt.",
+      "blocks": [
+        "この",
+        "本は",
+        "ベトナム語の",
+        "本です。"
+      ]
+    },
+    {
+      "id": "d02-order-03",
+      "kind": "order",
+      "lesson": 2,
+      "grammarIds": [
+        "no-sustituto"
+      ],
+      "vocabIds": [
+        "kasa"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l02-kasa#1",
+      "speaker": "mori",
+      "jp": "あの 傘[かさ]は マイさんのですか。",
+      "vi": "Cái ô kia là của Mai à?",
+      "blocks": [
+        "あの",
+        "傘は",
+        "マイさんの",
+        "ですか。"
+      ]
+    },
+    {
+      "id": "d02-order-04",
+      "kind": "order",
+      "lesson": 2,
+      "grammarIds": [
+        "no-posesion"
+      ],
+      "vocabIds": [
+        "nihongo",
+        "jisho"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#4",
+      "speaker": "mai",
+      "jp": "日本語[にほんご]の 辞書[じしょ]です。",
+      "vi": "Là từ điển tiếng Nhật.",
+      "blocks": [
+        "日本語の",
+        "辞書",
+        "です。"
+      ]
+    },
+    {
+      "id": "d02-read-01",
+      "kind": "reading",
+      "lesson": 2,
+      "grammarIds": [
+        "kono-sono-ano"
+      ],
+      "vocabIds": [
+        "ano-hito",
+        "sai"
+      ],
+      "pattern": "標準問題集 第1・2課 問7",
+      "origin": "adapted",
+      "from": "example:kono-sono-ano#1",
+      "author": "claude-sonnet-5-5",
+      "speaker": "mai",
+      "jp": "あの 人[ひと]は 十八歳[じゅうはっさい]です。",
+      "target": "十八歳",
+      "answer": "じゅうはっさい",
+      "distractors": [
+        "じゅうはちさい",
+        "じゅうはさい"
+      ],
+      "vi": "Người kia 18 tuổi.",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d03-match-01",
+      "kind": "match",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen",
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "nekutai",
+        "doko",
+        "ikura"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#2-7",
+      "pairs": [
+        {
+          "q": {
+            "speaker": "mai",
+            "jp": "すみません。 その ネクタイを 見[み]せてください。",
+            "vi": "Xin lỗi, cho tôi xem chiếc cà vạt đó."
+          },
+          "a": {
+            "speaker": "ten-in",
+            "jp": "この ネクタイですか。 どうぞ。",
+            "vi": "Chiếc cà vạt này ạ? Mời bạn."
+          }
+        },
+        {
+          "q": {
+            "speaker": "mai",
+            "jp": "これは どこの ネクタイですか。",
+            "vi": "Cái cà vạt này là của nước nào vậy?"
+          },
+          "a": {
+            "speaker": "ten-in",
+            "jp": "フランスのです。",
+            "vi": "Của Pháp ạ."
+          }
+        },
+        {
+          "q": {
+            "speaker": "mai",
+            "jp": "いくらですか。",
+            "vi": "Giá bao nhiêu vậy?"
+          },
+          "a": {
+            "speaker": "ten-in",
+            "jp": "一万二千円[いちまんにせんえん]です。",
+            "vi": "12.000 yên."
+          }
+        }
+      ]
+    },
+    {
+      "id": "d03-match-02",
+      "kind": "match",
+      "lesson": 3,
+      "grammarIds": [
+        "doko-dochira",
+        "wa-lugar-desu"
+      ],
+      "vocabIds": [
+        "kaisha",
+        "okuni",
+        "kenkyuusha",
+        "nihon"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-okuni#1-8",
+      "pairs": [
+        {
+          "q": {
+            "speaker": "mori",
+            "jp": "あの 方[かた]の お 国[くに]は どちらですか。",
+            "vi": "Quê hương của người kia là ở đâu vậy?"
+          },
+          "a": {
+            "speaker": "tanaka",
+            "jp": "インドです。",
+            "vi": "Là Ấn Độ."
+          }
+        },
+        {
+          "q": {
+            "speaker": "mai",
+            "jp": "あの 方[かた]も 田中[たなか]さんの 会社[かいしゃ]の 人[ひと]ですか。",
+            "vi": "Người kia cũng là người của công ty anh Tanaka à?"
+          },
+          "a": {
+            "speaker": "tanaka",
+            "jp": "はい、研究者[けんきゅうしゃ]です。",
+            "vi": "Vâng, là nhà nghiên cứu."
+          }
+        },
+        {
+          "q": {
+            "speaker": "mori",
+            "jp": "田中[たなか]さんの 会社[かいしゃ]は 日本[にほん]の 会社[かいしゃ]ですか。",
+            "vi": "Công ty của anh Tanaka là công ty Nhật à?"
+          },
+          "a": {
+            "speaker": "tanaka",
+            "jp": "いいえ、アメリカの 会社[かいしゃ]です。",
+            "vi": "Không, là công ty Mỹ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "d03-order-01",
+      "kind": "order",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen"
+      ],
+      "vocabIds": [
+        "doko",
+        "nekutai"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#4",
+      "speaker": "mai",
+      "jp": "これは どこの ネクタイですか。",
+      "vi": "Cái cà vạt này là của nước nào vậy?",
+      "blocks": [
+        "これは",
+        "どこの",
+        "ネクタイ",
+        "ですか。"
+      ]
+    },
+    {
+      "id": "d03-order-02",
+      "kind": "order",
+      "lesson": 3,
+      "grammarIds": [
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "toire",
+        "doko"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#1",
+      "speaker": "mai",
+      "jp": "トイレは どこですか。",
+      "vi": "Nhà vệ sinh ở đâu ạ?",
+      "blocks": [
+        "トイレは",
+        "どこ",
+        "ですか。"
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d03-order-03",
+      "kind": "order",
+      "lesson": 3,
+      "grammarIds": [
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "erebeetaa",
+        "dochira"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#5",
+      "speaker": "mai",
+      "jp": "エレベーターは どちらですか。",
+      "vi": "Thang máy ở hướng nào ạ?",
+      "blocks": [
+        "エレベーターは",
+        "どちら",
+        "ですか。"
+      ]
+    },
+    {
+      "id": "d03-order-04",
+      "kind": "order",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do",
+        "no-origen"
+      ],
+      "vocabIds": [
+        "achira",
+        "nihon",
+        "nekutai"
+      ],
+      "pattern": "標準問題集 第3課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#9",
+      "speaker": "ten-in",
+      "jp": "あちらは 日本[にほん]の ネクタイです。",
+      "vi": "Chiếc kia là cà vạt Nhật.",
+      "blocks": [
+        "あちらは",
+        "日本の",
+        "ネクタイ",
+        "です。"
+      ]
+    },
+    {
+      "id": "d03-read-01",
+      "kind": "reading",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "en",
+        "man",
+        "sen"
+      ],
+      "pattern": "標準問題集 第3課 問1",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#7",
+      "author": "claude-sonnet-5-5",
+      "speaker": "ten-in",
+      "jp": "一万二千円[いちまんにせんえん]です。",
+      "target": "一万二千円",
+      "answer": "いちまんにせんえん",
+      "distractors": [
+        "いちまんにぜんえん",
+        "いちまんふたせんえん"
+      ],
+      "vi": "12.000 yên.",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d03-read-02",
+      "kind": "reading",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "en",
+        "sen",
+        "hyaku"
+      ],
+      "pattern": "標準問題集 第3課 問1",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#9",
+      "author": "claude-sonnet-5-5",
+      "speaker": "ten-in",
+      "jp": "三千五百円[さんぜんごひゃくえん]です。",
+      "target": "三千五百円",
+      "answer": "さんぜんごひゃくえん",
+      "distractors": [
+        "さんせんごひゃくえん",
+        "さんぜんごびゃくえん"
+      ],
+      "vi": "3.500 yên.",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d01-fill-01",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "desu-ka"
+      ],
+      "vocabIds": [
+        "gakusei",
+        "san"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#3",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "マイさん{0} 学生[がくせい]ですか。",
+          "vi": "Mai là sinh viên à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Tanaka hỏi về Mai lần đầu (nêu chủ đề), chưa có ai/vật nào được nhắc trước đó nên không dùng \"cũng\""
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-02",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "mo"
+      ],
+      "vocabIds": [
+        "gakusei",
+        "san",
+        "hai"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#3-4",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "マイさんは 学生[がくせい]ですか。",
+          "vi": "Mai là sinh viên à?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、学生[がくせい]です。 田中[たなか]さん{0} 学生[がくせい]ですか。",
+          "vi": "Vâng, tôi là sinh viên. Anh Tanaka cũng là sinh viên ạ?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "も",
+          "cueVi": "Mai vừa nói mình là sinh viên rồi hỏi tiếp: anh Tanaka \"cũng\" là sinh viên à?"
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-03",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "ja-arimasen"
+      ],
+      "vocabIds": [
+        "iie",
+        "kaishain"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#4-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "はい、学生[がくせい]です。 田中[たなか]さんも 学生[がくせい]ですか。",
+          "vi": "Vâng, tôi là sinh viên. Anh Tanaka cũng là sinh viên ạ?"
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "いいえ、学生[がくせい]{0} ありません。 会社員[かいしゃいん]{1}。",
+          "vi": "Không, tôi không phải sinh viên. Tôi là nhân viên công ty."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "じゃ",
+            "を",
+            "に"
+          ],
+          "answer": "じゃ"
+        },
+        {
+          "choices": [
+            "です",
+            "じゃ",
+            "ます"
+          ],
+          "answer": "です"
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-04",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "no",
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "sensei",
+        "gakusei"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l01-shoukai#3-4",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "はじめまして。 森[もり]です。 大学[だいがく]の 教師[きょうし]です。",
+          "vi": "Rất vui được gặp anh. Tôi là Mori, giảng viên đại học."
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "マイさん{0} 森[もり]先生[せんせい]{1} 学生[がくせい]ですか。",
+          "vi": "Mai là sinh viên của thầy Mori à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Tanaka chuyển từ lời giới thiệu của Mori sang hỏi về Mai."
+        },
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "の",
+          "cueVi": "Hỏi Mai có phải là sinh viên được thầy Mori dạy không."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d01-fill-05",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "no"
+      ],
+      "vocabIds": [
+        "watashi",
+        "gakusei",
+        "hai"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l01-shoukai#4-5",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "マイさんは 森[もり]先生[せんせい]の 学生[がくせい]ですか。",
+          "vi": "Mai là sinh viên của thầy ạ?"
+        },
+        {
+          "speaker": "mori",
+          "jp": "はい、マイさんは 私[わたし]{0} 学生[がくせい]です。",
+          "vi": "Vâng, Mai là sinh viên của tôi."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Sinh viên \"của tôi\": trợ từ nối hai danh từ để chỉ quan hệ sở thuộc"
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-06",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "jin"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l01-byouin#2-3",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "マイです。",
+          "vi": "Tôi là Mai."
+        },
+        {
+          "speaker": "isha",
+          "jp": "マイさん{0} 中国人[ちゅうごくじん]ですか。",
+          "vi": "Mai là người Trung Quốc à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Bác sĩ hỏi về quốc tịch của Mai lần đầu (nêu chủ đề), chưa có ai/vật nào được nhắc trước đó nên không dùng \"cũng\""
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-07",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "ja-arimasen"
+      ],
+      "vocabIds": [
+        "jin",
+        "iie"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l01-byouin#3-4",
+      "lines": [
+        {
+          "speaker": "isha",
+          "jp": "マイさんは 中国人[ちゅうごくじん]ですか。",
+          "vi": "Chị Mai là người Trung Quốc phải không?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいえ、中国人[ちゅうごくじん]{0} ありません。 ベトナム人[じん]です。",
+          "vi": "Không, tôi không phải người Trung Quốc. Tôi là người Việt Nam."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "じゃ",
+            "を",
+            "に"
+          ],
+          "answer": "じゃ"
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-08",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "no"
+      ],
+      "vocabIds": [
+        "daigaku",
+        "gakusei"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l01-byouin#5-6",
+      "lines": [
+        {
+          "speaker": "isha",
+          "jp": "学生[がくせい]ですか。",
+          "vi": "Chị là sinh viên à?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、大学[だいがく]{0} 学生[がくせい]です。",
+          "vi": "Vâng, tôi là sinh viên đại học."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Sinh viên \"của\" trường đại học: trợ từ nối hai danh từ để chỉ sở thuộc"
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-09",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "kara-kimashita"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#2",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "ベトナム{0} 来[き]ました。",
+          "vi": "Tôi đến từ Việt Nam."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "から",
+            "の",
+            "も"
+          ],
+          "answer": "から"
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-10",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "no"
+      ],
+      "vocabIds": [
+        "daigaku",
+        "kyoushi"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l01-shoukai#3",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "大学[だいがく]{0} 教師[きょうし]です。",
+          "vi": "Tôi là giảng viên đại học."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Giảng viên \"của\" trường đại học: trợ từ nối hai danh từ để chỉ sở thuộc"
+        }
+      ]
+    },
+    {
+      "id": "d01-fill-11",
+      "kind": "fill",
+      "lesson": 1,
+      "grammarIds": [
+        "san",
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "sensei",
+        "san"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l01-shoukai#1",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "森[もり]先生[せんせい]、こちら{0} 田中[たなか]さんです。",
+          "vi": "Thầy Mori, đây là anh Tanaka ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Mai giới thiệu người lần đầu: nêu chủ đề \"đây là...\", chưa có ai khác để nói \"cũng\""
+        }
+      ]
+    },
+    {
+      "id": "d02-fill-01",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "sore",
+        "nan"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#1",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "マイさん、{0}は 何[なん]ですか。",
+          "vi": "Mai, cái đó là gì vậy?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "これ",
+            "それ",
+            "あれ"
+          ],
+          "answer": "それ",
+          "cueVi": "Tanaka hỏi về vật đang ở chỗ Mai, tức gần người nghe"
+        }
+      ]
+    },
+    {
+      "id": "d02-fill-02",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "kore",
+        "jisho"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#1-2",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "マイさん、それは 何[なん]ですか。",
+          "vi": "Mai ơi, cái đó là gì vậy?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "{0}ですか。 辞書[じしょ]です。",
+          "vi": "Cái này ạ? Là từ điển."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "これ",
+            "それ",
+            "あれ"
+          ],
+          "answer": "これ",
+          "cueVi": "Mai nói về vật đang ở gần mình, tức gần người nói"
+        }
+      ]
+    },
+    {
+      "id": "d02-fill-03",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "kono-sono-ano",
+        "no-posesion"
+      ],
+      "vocabIds": [
+        "hon",
+        "nihongo"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#4-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "日本語[にほんご]の 辞書[じしょ]です。",
+          "vi": "Từ điển tiếng Nhật anh ạ."
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "{0} 本[ほん]も 日本語[にほんご]{1} 本[ほん]ですか。",
+          "vi": "Cuốn sách đó cũng là sách tiếng Nhật à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "その",
+            "この",
+            "あの"
+          ],
+          "answer": "その",
+          "cueVi": "Cuốn sách nằm gần Mai, mà Tanaka đang hỏi Mai: gần người nghe"
+        },
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Sách (viết bằng) tiếng Nhật: trợ từ nối danh từ bổ nghĩa với danh từ chính"
+        }
+      ]
+    },
+    {
+      "id": "d02-fill-04",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "kono-sono-ano"
+      ],
+      "vocabIds": [
+        "hon",
+        "go"
+      ],
+      "pattern": "標準問題集 第1・2課 問2",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#5-6",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "その 本[ほん]も 日本語[にほんご]の 本[ほん]ですか。",
+          "vi": "Cuốn sách đó cũng là sách tiếng Nhật à?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいえ、そうじゃ ありません。 この 本[ほん]{0} ベトナム語[ご]の 本[ほん]です。",
+          "vi": "Không, không phải. Cuốn sách này là sách tiếng Việt."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Mai đính chính ngôn ngữ của chính cuốn sách đang được hỏi; chưa nói đến cuốn sách tiếng Việt nào khác."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d02-fill-05",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "kono-sono-ano",
+        "no-sustituto"
+      ],
+      "vocabIds": [
+        "kasa",
+        "ano"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-kasa#1",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "あの 傘[かさ]{0} マイさん{1}ですか。",
+          "vi": "Cái ô kia là của Mai à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Thầy Mori hỏi về cái ô kia lần đầu (nêu chủ đề), chưa có ai/vật nào được nhắc trước đó nên không dùng \"cũng\""
+        },
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Thầy hỏi chiếc ô có thuộc về Mai không."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d02-fill-06",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "no-sustituto"
+      ],
+      "vocabIds": [
+        "san"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-kasa#2-3",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "いいえ、私[わたし]の 傘[かさ]じゃ ありません。",
+          "vi": "Dạ không, không phải của em ạ."
+        },
+        {
+          "speaker": "mori",
+          "jp": "田中[たなか]さん{0}ですか。",
+          "vi": "Của anh Tanaka à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Mai vừa phủ nhận chiếc ô là của mình; thầy hỏi tiếp liệu chủ nhân có phải Tanaka không."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d02-fill-07",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "no-sustituto"
+      ],
+      "vocabIds": [
+        "chigaimasu",
+        "sensei"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-kasa#3-4",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "田中[たなか]さんのですか。",
+          "vi": "Thế có phải của anh Tanaka không?"
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "いいえ、違[ちが]います。 先生[せんせい]{0}です。",
+          "vi": "Không, không phải. Của thầy đấy ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Tanaka đính chính rằng chiếc ô thuộc về thầy Mori."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d02-fill-08",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "sou-desu-ka",
+        "no-sustituto"
+      ],
+      "vocabIds": [],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-kasa#4-5",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "いいえ、違[ちが]います。 先生[せんせい]のです。",
+          "vi": "Dạ không phải ạ. Ô đó là của thầy đấy ạ."
+        },
+        {
+          "speaker": "mori",
+          "jp": "えっ、私[わたし]{0}ですか。",
+          "vi": "Ơ, của tôi à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Thầy Mori ngạc nhiên khi nghe chiếc ô thuộc về mình và hỏi lại để xác nhận."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d02-fill-09",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "koohii",
+        "kore"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-hikkoshi#3-4",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "あのう、 これ、 ベトナムの お 土産[みやげ]です。 どうぞ。",
+          "vi": "À, đây là chút quà từ Việt Nam. Mời chị nhận cho."
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "どうも ありがとう ございます。 {0}は コーヒーですか。",
+          "vi": "Cảm ơn bạn nhiều lắm. Đây là cà phê à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "これ",
+            "それ",
+            "あれ"
+          ],
+          "answer": "これ",
+          "cueVi": "Ookawa đang cầm món quà trên tay mình."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d02-fill-10",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "no-posesion"
+      ],
+      "vocabIds": [
+        "koohii"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-hikkoshi#4-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "どうも ありがとう ございます。 これは コーヒーですか。",
+          "vi": "Cảm ơn bạn nhiều lắm. Đây là cà phê à?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、ベトナム{0} コーヒーです。",
+          "vi": "Vâng, là cà phê Việt Nam ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Cà phê (của) Việt Nam: trợ từ nối hai danh từ"
+        }
+      ]
+    },
+    {
+      "id": "d02-fill-11",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "no-posesion",
+        "o-cortesia"
+      ],
+      "vocabIds": [
+        "omiyage",
+        "kore"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-hikkoshi#3",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "これ、 ベトナム{0} お 土産[みやげ]です。",
+          "vi": "Cái này là quà lưu niệm Việt Nam ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Quà lưu niệm (của) Việt Nam: trợ từ nối hai danh từ"
+        }
+      ]
+    },
+    {
+      "id": "d02-fill-12",
+      "kind": "fill",
+      "lesson": 2,
+      "grammarIds": [
+        "ka-ka"
+      ],
+      "vocabIds": [
+        "eigo",
+        "jisho"
+      ],
+      "pattern": "標準問題集 第1・2課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#2-3",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "これですか。 辞書[じしょ]です。",
+          "vi": "Cái này ạ? Từ điển đấy anh."
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "日本語[にほんご]の 辞書[じしょ]ですか、英語[えいご]{0} 辞書[じしょ]ですか。",
+          "vi": "Là từ điển tiếng Nhật hay từ điển tiếng Anh?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Tanaka muốn biết từ điển Mai vừa nói dùng cho tiếng Nhật hay tiếng Anh."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d03-fill-01",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "toire",
+        "doko",
+        "sumimasen"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#1",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません。 トイレ{0} どこですか。",
+          "vi": "Xin lỗi, nhà vệ sinh ở đâu ạ?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Mai hỏi về nhà vệ sinh lần đầu (nêu chủ đề), chưa có ai/vật nào được nhắc trước đó nên không dùng \"cũng\""
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-02",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "koko-soko-asoko"
+      ],
+      "vocabIds": [
+        "asoko"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#1-2",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません。 トイレは どこですか。",
+          "vi": "Xin lỗi, cho tôi hỏi nhà vệ sinh ở đâu ạ?"
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "{0}です。",
+          "vi": "Ở đằng kia ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "あそこ",
+            "ここ",
+            "そこ"
+          ],
+          "answer": "あそこ",
+          "cueVi": "Nhân viên chỉ về phía xa, không phải chỗ hai người đang đứng"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-03",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do",
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "erebeetaa",
+        "dochira"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#4-5",
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "三階[さんがい]です。",
+          "vi": "Ở tầng ba ạ."
+        },
+        {
+          "speaker": "mai",
+          "jp": "エレベーター{0} {1}ですか。",
+          "vi": "Thang máy ở hướng nào ạ?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Mai hỏi về thang máy lần đầu (nêu chủ đề), chưa có ai/vật nào được nhắc trước đó nên không dùng \"cũng\""
+        },
+        {
+          "choices": [
+            "どちら",
+            "いくら",
+            "どなた"
+          ],
+          "answer": "どちら",
+          "cueVi": "Hỏi phương hướng/nơi chốn, câu trả lời là あちら"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-04",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "achira"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#5-6",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "エレベーターは どちらですか。",
+          "vi": "Thang máy ở phía nào ạ?"
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "{0}です。",
+          "vi": "Hướng đằng kia ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "あちら",
+            "こちら",
+            "そちら"
+          ],
+          "answer": "あちら",
+          "cueVi": "Chỉ phương hướng xa cả hai người, nói lịch sự"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-05",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "nekutai",
+        "sono"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#1-2",
+      "lines": [
+        {
+          "speaker": "ten-in",
+          "jp": "いらっしゃいませ。",
+          "vi": "Xin kính chào quý khách."
+        },
+        {
+          "speaker": "mai",
+          "jp": "すみません。 {0} ネクタイを 見[み]せてください。",
+          "vi": "Xin lỗi, cho tôi xem chiếc cà vạt đó."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "その",
+            "この",
+            "あの"
+          ],
+          "answer": "その",
+          "cueVi": "Mai chỉ chiếc cà vạt đang ở chỗ nhân viên: gần người nghe"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-06",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "nekutai",
+        "kono"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#2-3",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません。 その ネクタイを 見[み]せてください。",
+          "vi": "Xin lỗi, cho tôi xem chiếc cà vạt đó với."
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "{0} ネクタイですか。 どうぞ。",
+          "vi": "Chiếc cà vạt này ạ? Mời bạn."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "この",
+            "その",
+            "あの"
+          ],
+          "answer": "この",
+          "cueVi": "Nhân viên đang cầm chiếc cà vạt trên tay mình: gần người nói"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-07",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen"
+      ],
+      "vocabIds": [
+        "doko",
+        "nekutai"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#3-4",
+      "lines": [
+        {
+          "speaker": "ten-in",
+          "jp": "この ネクタイですか。 どうぞ。",
+          "vi": "Chiếc này phải không ạ? Mời chị xem."
+        },
+        {
+          "speaker": "mai",
+          "jp": "これは {0}の ネクタイですか。",
+          "vi": "Cái cà vạt này là của nước nào vậy?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "どこ",
+            "いくら",
+            "どなた"
+          ],
+          "answer": "どこ",
+          "cueVi": "Nhân viên trả lời tên một nước (フランス) nên Mai hỏi xuất xứ"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-08",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen"
+      ],
+      "vocabIds": [
+        "furansu"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#4-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "これは どこの ネクタイですか。",
+          "vi": "Cà vạt này là hàng nước nào vậy?"
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "フランス{0}です。",
+          "vi": "Của Pháp ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Nhân viên trả lời ngắn gọn về xuất xứ chiếc cà vạt vừa được hỏi."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d03-fill-09",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "ikura"
+      ],
+      "pattern": "標準問題集 第3課 問4",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#5-6",
+      "lines": [
+        {
+          "speaker": "ten-in",
+          "jp": "フランスのです。",
+          "vi": "Dạ, hàng Pháp ạ."
+        },
+        {
+          "speaker": "mai",
+          "jp": "{0}ですか。",
+          "vi": "Giá bao nhiêu vậy?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "いくら",
+            "どこ",
+            "どちら"
+          ],
+          "answer": "いくら",
+          "cueVi": "Nhân viên trả lời một số tiền (一万二千円)"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-10",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do",
+        "no-origen"
+      ],
+      "vocabIds": [
+        "achira",
+        "nihon",
+        "sen",
+        "hyaku"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#8-9",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "一万二千円[いちまんにせんえん]ですか。 あの ネクタイは？",
+          "vi": "Mười hai nghìn yên cơ ạ? Thế còn chiếc kia thì sao?"
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "{0}は 日本[にほん]{1} ネクタイです。 三千五百円[さんぜんごひゃくえん]です。",
+          "vi": "Chiếc kia là cà vạt Nhật. Giá 3.500 yên."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "あちら",
+            "こちら",
+            "そちら"
+          ],
+          "answer": "あちら",
+          "cueVi": "Chiếc cà vạt thứ hai nằm xa cả Mai lẫn nhân viên."
+        },
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Nhân viên cho biết xuất xứ chiếc cà vạt."
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d03-fill-11",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "wa-lugar-desu"
+      ],
+      "vocabIds": [
+        "kaisha",
+        "doko"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-okuni#1",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "田中[たなか]さん、会社[かいしゃ]{0} どこですか。",
+          "vi": "Anh Tanaka, công ty của anh ở đâu?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Thầy Mori hỏi về công ty lần đầu (nêu chủ đề), chưa có ai/vật nào được nhắc trước đó nên không dùng \"cũng\""
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-12",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "koko-soko-asoko"
+      ],
+      "vocabIds": [
+        "kaisha"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-okuni#1-2",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "田中[たなか]さん、会社[かいしゃ]は どこですか。",
+          "vi": "Anh Tanaka, công ty anh ở đâu vậy?"
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "会社[かいしゃ]ですか。 {0}です。",
+          "vi": "Công ty tôi à? Ở đằng kia."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "あそこ",
+            "ここ",
+            "そこ"
+          ],
+          "answer": "あそこ",
+          "cueVi": "Tanaka chỉ về phía xa, nơi công ty đứng"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-13",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen"
+      ],
+      "vocabIds": [
+        "ano-kata",
+        "kaisha"
+      ],
+      "pattern": "標準問題集 第3課 問4",
+      "origin": "reuse",
+      "from": "dialogue:l03-okuni#2-3",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "会社[かいしゃ]ですか。 あそこです。",
+          "vi": "Công ty tôi ạ? Ở đằng kia thầy ạ."
+        },
+        {
+          "speaker": "mai",
+          "jp": "あの 方[かた]も 田中[たなか]さん{0} 会社[かいしゃ]の 人[ひと]ですか。",
+          "vi": "Người kia cũng là người của công ty anh Tanaka à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Hỏi người kia có thuộc công ty \"của anh Tanaka\" không: trợ từ nối hai danh từ"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-14",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "o-cortesia-3",
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "okuni",
+        "dochira"
+      ],
+      "pattern": "標準問題集 第3課 問3",
+      "origin": "reuse",
+      "from": "dialogue:l03-okuni#4-5",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "はい、研究者[けんきゅうしゃ]です。",
+          "vi": "Ừ, anh ấy là nhà nghiên cứu."
+        },
+        {
+          "speaker": "mori",
+          "jp": "あの 方[かた]の お 国[くに]は {0}ですか。",
+          "vi": "Quê hương của người kia là ở đâu vậy?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "どちら",
+            "どなた",
+            "いくら"
+          ],
+          "answer": "どちら",
+          "cueVi": "Câu trả lời của anh Tanaka là tên một nước (インド): hỏi quê hương, nói lịch sự"
+        }
+      ]
+    },
+    {
+      "id": "d03-fill-15",
+      "kind": "fill",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen",
+        "wa-lugar-desu"
+      ],
+      "vocabIds": [
+        "kaisha",
+        "nihon"
+      ],
+      "pattern": "標準問題集 第3課 問4",
+      "origin": "reuse",
+      "from": "dialogue:l03-okuni#6-7",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "インドです。",
+          "vi": "Dạ, người Ấn Độ ạ."
+        },
+        {
+          "speaker": "mori",
+          "jp": "田中[たなか]さんの 会社[かいしゃ]{0} 日本[にほん]{1} 会社[かいしゃ]ですか。",
+          "vi": "Công ty của anh Tanaka là công ty Nhật à?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "は",
+            "も",
+            "の"
+          ],
+          "answer": "は",
+          "cueVi": "Thầy Mori hỏi về công ty của anh Tanaka lần đầu (nêu chủ đề), chưa có ai/vật nào được nhắc trước đó nên không dùng \"cũng\""
+        },
+        {
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": "の",
+          "cueVi": "Công ty (của) Nhật: trợ từ nối hai danh từ"
+        }
+      ]
+    }
+  ]
+}

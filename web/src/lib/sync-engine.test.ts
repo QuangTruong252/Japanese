@@ -51,6 +51,7 @@ function setup() {
   const fake: Record<string, unknown> = {
     dictationSessions: { clear: async () => {} },
     translationSessions: { clear: async () => {} },
+    comprehensionSessions: { clear: async () => {} },
     readingSessions: { clear: async () => {} },
     answerHistory: { clear: async () => {} },
     writingCards: {

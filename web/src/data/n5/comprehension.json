@@ -1,0 +1,1334 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "c01-01",
+      "mode": "text",
+      "lesson": 1,
+      "grammarIds": [
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "hajimemashite"
+      ],
+      "pattern": "聴解タスク25 第1課 A-1",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#1",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l01-hajimemashite",
+        "from": 1,
+        "to": 1
+      },
+      "questionVi": "Người nói đầu tiên tên là gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "田中[たなか]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "森[もり]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "マイ"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-02",
+      "mode": "text",
+      "lesson": 1,
+      "grammarIds": [
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "kara-kimashita"
+      ],
+      "pattern": "聴解タスク25 第1課 A-2",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#2",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l01-hajimemashite",
+        "from": 2,
+        "to": 2
+      },
+      "questionVi": "Mai đến từ nước nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "ベトナム"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "中国[ちゅうごく]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "インド"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "日本[にほん]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-03",
+      "mode": "picture",
+      "lesson": 1,
+      "grammarIds": [
+        "ja-arimasen"
+      ],
+      "vocabIds": [
+        "gakusei",
+        "kaishain"
+      ],
+      "pattern": "聴解タスク25 第1課 A-3",
+      "origin": "reuse",
+      "from": "dialogue:l01-hajimemashite#3-5",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l01-hajimemashite",
+        "from": 3,
+        "to": 5
+      },
+      "questionVi": "Anh Tanaka làm nghề gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Sinh viên",
+          "image": {
+            "src": "/assets/illustrations/vocab/student-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một sinh viên mang ba lô và ôm sách bìa đỏ."
+            }
+          },
+          "labelJp": "学生[がくせい]"
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Nhân viên công ty",
+          "image": {
+            "src": "/assets/illustrations/vocab/office-worker-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Nhân viên công ty mặc âu phục cầm cặp tài liệu."
+            }
+          },
+          "labelJp": "会社員[かいしゃいん]"
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Giáo viên",
+          "image": {
+            "src": "/assets/illustrations/vocab/teacher-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô giáo đứng bên bảng đen cầm sách giảng bài."
+            }
+          },
+          "labelJp": "教師[きょうし]"
+        },
+        {
+          "id": "d",
+          "kind": "picture",
+          "label": "Bác sĩ",
+          "image": {
+            "src": "/assets/illustrations/vocab/doctor-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một bác sĩ mặc áo blouse, đeo ống nghe và cầm hồ sơ."
+            }
+          },
+          "labelJp": "医者[いしゃ]"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-04",
+      "mode": "text",
+      "lesson": 1,
+      "grammarIds": [
+        "wa-desu"
+      ],
+      "vocabIds": [
+        "kyoushi",
+        "daigaku"
+      ],
+      "pattern": "聴解タスク25 第1課 A-3",
+      "origin": "reuse",
+      "from": "dialogue:l01-shoukai#3",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l01-shoukai",
+        "from": 3,
+        "to": 3
+      },
+      "questionVi": "Ông Mori làm nghề gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "教師[きょうし]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "医者[いしゃ]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "銀行員[ぎんこういん]"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "会社員[かいしゃいん]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-05",
+      "mode": "text",
+      "lesson": 1,
+      "grammarIds": [
+        "no"
+      ],
+      "vocabIds": [
+        "sensei",
+        "gakusei"
+      ],
+      "pattern": "聴解タスク25 第1課 A-3",
+      "origin": "reuse",
+      "from": "dialogue:l01-shoukai#4-5",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l01-shoukai",
+        "from": 4,
+        "to": 5
+      },
+      "questionVi": "Mai là sinh viên của ai?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "森[もり]先生[せんせい]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "田中[たなか]さん"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-06",
+      "mode": "text",
+      "lesson": 1,
+      "grammarIds": [
+        "ja-arimasen"
+      ],
+      "vocabIds": [
+        "jin",
+        "chuugoku"
+      ],
+      "pattern": "聴解タスク25 第1課 A-2",
+      "origin": "reuse",
+      "from": "dialogue:l01-byouin#3-4",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l01-byouin",
+        "from": 3,
+        "to": 4
+      },
+      "questionVi": "Mai là người nước nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "ベトナム人[じん]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "中国人[ちゅうごくじん]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-08",
+      "mode": "number",
+      "lesson": 1,
+      "grammarIds": [
+        "desu-ka"
+      ],
+      "vocabIds": [
+        "oikutsu",
+        "sai"
+      ],
+      "pattern": "聴解タスク25 第1課 A-4",
+      "origin": "reuse",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l01-byouin",
+        "from": 7,
+        "to": 8
+      },
+      "questionVi": "Mai bao nhiêu tuổi?",
+      "answerNumber": {
+        "value": 19,
+        "unit": "歳"
+      },
+      "from": "dialogue:l01-byouin#7-8",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-01",
+      "mode": "picture",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "koohii",
+        "omiyage"
+      ],
+      "pattern": "聴解タスク25 第2課 A-5",
+      "origin": "reuse",
+      "from": "dialogue:l02-hikkoshi#3-5",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l02-hikkoshi",
+        "from": 3,
+        "to": 5
+      },
+      "questionVi": "Mai tặng chị Ookawa món quà gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Cà phê",
+          "image": {
+            "src": "/assets/illustrations/vocab/coffee-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một tách cà phê trong cốc sứ màu ngà có quai."
+            }
+          },
+          "labelJp": "コーヒー"
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Sô-cô-la",
+          "image": {
+            "src": "/assets/illustrations/vocab/chocolate-bar-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một thanh sô-cô-la nâu, một phần còn trong giấy gói trống."
+            }
+          },
+          "labelJp": "チョコレート"
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Từ điển",
+          "image": {
+            "src": "/assets/illustrations/vocab/dictionary-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một quyển từ điển dày bìa xanh có dây đánh dấu."
+            }
+          },
+          "labelJp": "辞書[じしょ]"
+        },
+        {
+          "id": "d",
+          "kind": "picture",
+          "label": "Ô",
+          "image": {
+            "src": "/assets/illustrations/vocab/umbrella-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một chiếc ô mở màu xanh sage với cán cong."
+            }
+          },
+          "labelJp": "傘[かさ]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-02",
+      "mode": "picture",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "jisho",
+        "nan"
+      ],
+      "pattern": "聴解タスク25 第2課 A-7",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#1-2",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l02-kore-wa-nan",
+        "from": 1,
+        "to": 2
+      },
+      "questionVi": "Vật Mai nói đến là gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Từ điển",
+          "image": {
+            "src": "/assets/illustrations/vocab/dictionary-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một quyển từ điển dày bìa xanh có dây đánh dấu."
+            }
+          },
+          "labelJp": "辞書[じしょ]"
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Vở",
+          "image": {
+            "src": "/assets/illustrations/vocab/notebook-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một quyển vở mở có gáy xoắn và các dòng kẻ trống."
+            }
+          },
+          "labelJp": "ノート"
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Tạp chí",
+          "image": {
+            "src": "/assets/illustrations/vocab/magazine-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một cuốn tạp chí mỏng bìa mềm có tranh lá cây và không có chữ."
+            }
+          },
+          "labelJp": "雑誌[ざっし]"
+        },
+        {
+          "id": "d",
+          "kind": "picture",
+          "label": "Máy ảnh",
+          "image": {
+            "src": "/assets/illustrations/vocab/camera-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một máy ảnh compact màu than và bạc, có ống kính phía trước."
+            }
+          },
+          "labelJp": "カメラ"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-03",
+      "mode": "text",
+      "lesson": 2,
+      "grammarIds": [
+        "ka-ka"
+      ],
+      "vocabIds": [
+        "nihongo",
+        "eigo"
+      ],
+      "pattern": "聴解タスク25 第2課 A-6",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#3-4",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l02-kore-wa-nan",
+        "from": 3,
+        "to": 4
+      },
+      "questionVi": "Từ điển của Mai là từ điển tiếng gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "日本語[にほんご]の 辞書[じしょ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "英語[えいご]の 辞書[じしょ]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-04",
+      "mode": "text",
+      "lesson": 2,
+      "grammarIds": [
+        "kono-sono-ano"
+      ],
+      "vocabIds": [
+        "hon",
+        "go"
+      ],
+      "pattern": "聴解タスク25 第2課 A-7",
+      "origin": "reuse",
+      "from": "dialogue:l02-kore-wa-nan#5-6",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l02-kore-wa-nan",
+        "from": 5,
+        "to": 6
+      },
+      "questionVi": "Quyển sách của Mai là sách tiếng gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "日本語[にほんご]の 本[ほん]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "ベトナム語[ご]の 本[ほん]"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-05",
+      "mode": "picture",
+      "lesson": 2,
+      "grammarIds": [
+        "no-sustituto"
+      ],
+      "vocabIds": [
+        "kasa",
+        "sensei"
+      ],
+      "pattern": "聴解タスク25 第2課 A-8",
+      "origin": "reuse",
+      "from": "dialogue:l02-kasa#1-6",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l02-kasa",
+        "from": 1,
+        "to": 6
+      },
+      "questionVi": "Cái ô là của ai?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Mai",
+          "image": {
+            "src": "/assets/illustrations/characters/mai-portrait-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chân dung Mai"
+            }
+          },
+          "labelJp": "マイ"
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Anh Tanaka",
+          "image": {
+            "src": "/assets/illustrations/characters/tanaka-portrait-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chân dung Tanaka"
+            }
+          },
+          "labelJp": "田中[たなか]"
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Thầy Mori",
+          "image": {
+            "src": "/assets/illustrations/characters/mori-portrait-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chân dung thầy Mori"
+            }
+          },
+          "labelJp": "森[もり]"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-06",
+      "mode": "picture",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "kore",
+        "kaban"
+      ],
+      "pattern": "聴解タスク25 第2課 A-5（lời thoại mới）",
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、これは 私[わたし]の かばんです。",
+            "vi": "Mai, đây là cặp của tôi."
+          },
+          {
+            "speaker": "mai",
+            "jp": "そうですか。",
+            "vi": "Vậy à."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka (đứng bên trái) nói về chiếc cặp ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Gần người nói",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-near-speaker-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm ngay cạnh người nói ở bên trái; người nghe đứng bên phải."
+            }
+          }
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Gần người nghe",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-near-listener-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm ngay cạnh người nghe ở bên phải; người nói đứng bên trái."
+            }
+          }
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Xa cả hai",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-far-from-both-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm trên ghế dài ở xa, cách xa cả người nói lẫn người nghe."
+            }
+          }
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-07",
+      "mode": "picture",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "sore",
+        "dare",
+        "kaban"
+      ],
+      "pattern": "聴解タスク25 第2課 A-5（lời thoại mới）",
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、それは 誰[だれ]の かばんですか。",
+            "vi": "Mai, cái đó là cặp của ai vậy?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "私[わたし]のです。",
+            "vi": "Của tôi."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka (đứng bên trái) nói về chiếc cặp ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Gần người nói",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-near-speaker-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm ngay cạnh người nói ở bên trái; người nghe đứng bên phải."
+            }
+          }
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Gần người nghe",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-near-listener-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm ngay cạnh người nghe ở bên phải; người nói đứng bên trái."
+            }
+          }
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Xa cả hai",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-far-from-both-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm trên ghế dài ở xa, cách xa cả người nói lẫn người nghe."
+            }
+          }
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-08",
+      "mode": "picture",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are"
+      ],
+      "vocabIds": [
+        "are",
+        "kaban",
+        "chigaimasu"
+      ],
+      "pattern": "聴解タスク25 第2課 A-5（lời thoại mới）",
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "あれは マイさんの かばんですか。",
+            "vi": "Cái kia là cặp của em à?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "いいえ、違[ちが]います。 先生[せんせい]のです。",
+            "vi": "Không phải anh ạ. Của thầy ạ."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka (đứng bên trái) nói về chiếc cặp ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Gần người nói",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-near-speaker-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm ngay cạnh người nói ở bên trái; người nghe đứng bên phải."
+            }
+          }
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Gần người nghe",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-near-listener-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm ngay cạnh người nghe ở bên phải; người nói đứng bên trái."
+            }
+          }
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Xa cả hai",
+          "image": {
+            "src": "/assets/illustrations/grammar/bag-far-from-both-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chiếc cặp nằm trên ghế dài ở xa, cách xa cả người nói lẫn người nghe."
+            }
+          }
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-01",
+      "mode": "text",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen"
+      ],
+      "vocabIds": [
+        "nekutai",
+        "furansu"
+      ],
+      "pattern": "聴解タスク25 第3課 A-9",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#4-5",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-depaato",
+        "from": 4,
+        "to": 5
+      },
+      "questionVi": "Cái cà vạt Mai hỏi đầu tiên là hàng của nước nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "フランス"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "日本[にほん]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "アメリカ"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-02",
+      "mode": "number",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "ikura",
+        "en"
+      ],
+      "pattern": "聴解タスク25 第3課 A-9",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#6-7",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-depaato",
+        "from": 6,
+        "to": 7
+      },
+      "questionVi": "Cái cà vạt đầu tiên giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 12000,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-03",
+      "mode": "number",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [
+        "en",
+        "nekutai"
+      ],
+      "pattern": "聴解タスク25 第3課 A-9",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#8-9",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-depaato",
+        "from": 8,
+        "to": 9
+      },
+      "questionVi": "Cái cà vạt thứ hai (cái \"あの\") giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 3500,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-04",
+      "mode": "text",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen"
+      ],
+      "vocabIds": [
+        "kudasai",
+        "nihon"
+      ],
+      "pattern": "聴解タスク25 第3課 A-9",
+      "origin": "reuse",
+      "from": "dialogue:l03-depaato#8-10",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-depaato",
+        "from": 8,
+        "to": 10
+      },
+      "questionVi": "Cuối cùng Mai mua cà vạt nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "フランスの ネクタイ"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "日本[にほん]の ネクタイ"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-05",
+      "mode": "picture",
+      "lesson": 3,
+      "grammarIds": [
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "erebeetaa",
+        "dochira"
+      ],
+      "pattern": "聴解タスク25 第3課 A-10",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#5-6",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-uketsuke",
+        "from": 5,
+        "to": 6
+      },
+      "questionVi": "Mai hỏi lễ tân về thứ gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Thang máy",
+          "image": {
+            "src": "/assets/illustrations/vocab/elevator-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Thang máy đang mở cửa."
+            }
+          },
+          "labelJp": "エレベーター"
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Thang cuốn",
+          "image": {
+            "src": "/assets/illustrations/vocab/escalator-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một thang cuốn."
+            }
+          },
+          "labelJp": "エスカレーター"
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Cầu thang bộ",
+          "image": {
+            "src": "/assets/illustrations/vocab/stairs-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một cầu thang bộ có tay vịn."
+            }
+          },
+          "labelJp": "階段[かいだん]"
+        },
+        {
+          "id": "d",
+          "kind": "picture",
+          "label": "Máy bán hàng tự động",
+          "image": {
+            "src": "/assets/illustrations/vocab/vending-machine-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Máy bán nước tự động màu đỏ."
+            }
+          },
+          "labelJp": "自動販売機[じどうはんばいき]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-06",
+      "mode": "picture",
+      "lesson": 3,
+      "grammarIds": [
+        "wa-lugar-desu"
+      ],
+      "vocabIds": [
+        "toire",
+        "doko"
+      ],
+      "pattern": "聴解タスク25 第3課 A-9",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#1-2",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-uketsuke",
+        "from": 1,
+        "to": 2
+      },
+      "questionVi": "Mai đi tìm nơi nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "picture",
+          "label": "Nhà vệ sinh",
+          "image": {
+            "src": "/assets/illustrations/vocab/toilet-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Nhà vệ sinh có bồn cầu và bồn rửa tay."
+            }
+          },
+          "labelJp": "トイレ"
+        },
+        {
+          "id": "b",
+          "kind": "picture",
+          "label": "Sảnh chờ",
+          "image": {
+            "src": "/assets/illustrations/vocab/lobby-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Sảnh chờ có ghế sofa, bàn thấp và chậu cây."
+            }
+          },
+          "labelJp": "ロビー"
+        },
+        {
+          "id": "c",
+          "kind": "picture",
+          "label": "Phòng học",
+          "image": {
+            "src": "/assets/illustrations/vocab/classroom-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Bảng đen và hai bộ bàn ghế học sinh."
+            }
+          },
+          "labelJp": "教室[きょうしつ]"
+        },
+        {
+          "id": "d",
+          "kind": "picture",
+          "label": "Quầy lễ tân",
+          "image": {
+            "src": "/assets/illustrations/vocab/reception-desk-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Nhân viên lễ tân mỉm cười sau quầy có chuông."
+            }
+          },
+          "labelJp": "受付[うけつけ]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-07",
+      "mode": "text",
+      "lesson": 3,
+      "grammarIds": [
+        "doko-dochira"
+      ],
+      "vocabIds": [
+        "kaigishitsu",
+        "nangai"
+      ],
+      "pattern": "聴解タスク25 第3課 A-10",
+      "origin": "reuse",
+      "from": "dialogue:l03-uketsuke#3-4",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-uketsuke",
+        "from": 3,
+        "to": 4
+      },
+      "questionVi": "Phòng họp ở tầng mấy?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "二階[にかい]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "三階[さんがい]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "四階[よんかい]"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-08",
+      "mode": "text",
+      "lesson": 3,
+      "grammarIds": [
+        "no-origen"
+      ],
+      "vocabIds": [
+        "okuni",
+        "indo"
+      ],
+      "pattern": "聴解タスク25 第3課 A-12",
+      "origin": "reuse",
+      "from": "dialogue:l03-okuni#5-6",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l03-okuni",
+        "from": 5,
+        "to": 6
+      },
+      "questionVi": "Đồng nghiệp của anh Tanaka đến từ nước nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "インド"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "アメリカ"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "日本[にほん]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-09",
+        "verdict": "pass"
+      }
+    }
+  ]
+}

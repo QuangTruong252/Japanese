@@ -2,7 +2,11 @@ import type { LessonSetPart, LessonSetRef, PracticeConfig, PracticeSession, Ques
 import type { ReadingPassage, ReadingSession } from '../types/reading.ts';
 import { DICTATION_SENTENCES, type DictationSentence } from './dictation.ts';
 import type { DictationSession } from './dictation-session.ts';
-import { buildSession } from './practice.ts';
+import { isDrill } from './drills.ts';
+import { COMPREHENSION_ITEMS } from './comprehension-data.ts';
+import type { ComprehensionCatalog } from './comprehension.ts';
+import type { ComprehensionSession } from './comprehension-session.ts';
+import { buildSession, shuffle } from './practice.ts';
 import { READING_PASSAGES } from './reading-data.ts';
 import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import type { TranslationSession } from './translation-session.ts';
@@ -17,6 +21,7 @@ export const LESSON_SET_PARTS: readonly LessonSetPartInfo[] = [
   { part: 'vocab', title: 'Từ vựng' },
   { part: 'grammar', title: 'Trợ từ & câu' },
   { part: 'dictation', title: 'Nghe chép' },
+  { part: 'comprehension', title: 'Nghe hiểu' },
   { part: 'translation', title: 'Dịch câu' },
   { part: 'reading', title: 'Đọc hiểu' },
 ];
@@ -37,8 +42,12 @@ export function parseLessonSet(raw: unknown): LessonSetRef | null {
 
 const PRACTICE_TYPES = {
   vocab: ['mc', 'matching'],
-  grammar: ['cloze', 'reorder'],
+  // mc, matching, reorder còn dùng cho câu drill kiểu sách; câu mc/matching từ vựng bị loại ở bước chọn.
+  grammar: ['cloze', 'reorder', 'mc', 'matching'],
 } as const;
+
+/** Khi bài có đủ câu kiểu sách, ít nhất chừng này câu trong phần "Trợ từ & câu" là câu kiểu sách. */
+export const MIN_DRILL_QUESTIONS = 6;
 
 export function practiceConfig(lesson: number, part: 'vocab' | 'grammar'): PracticeConfig {
   return {
@@ -51,10 +60,26 @@ export function practiceConfig(lesson: number, part: 'vocab' | 'grammar'): Pract
   };
 }
 
-/** Không có dạng nghe nên không cần giọng đọc: tập khóa âm thanh rỗng. */
-export function selectPracticeQuestions(pool: QuestionItem[], lesson: number, part: 'vocab' | 'grammar', rng?: () => number): QuestionItem[] {
-  return buildSession(pool, practiceConfig(lesson, part), new Set(), undefined, rng).questions;
+/**
+ * Không có dạng nghe nên không cần giọng đọc: tập khóa âm thanh rỗng.
+ * Từ vựng không lấy câu `drill-*`; "Trợ từ & câu" lấy tối thiểu MIN_DRILL_QUESTIONS câu drill khi bài có đủ,
+ * phần còn lại là câu cloze/reorder tự sinh (hoặc thêm drill khi câu tự sinh không đủ lấp chỗ).
+ */
+export function selectPracticeQuestions(pool: QuestionItem[], lesson: number, part: 'vocab' | 'grammar', rng: () => number = Math.random): QuestionItem[] {
+  const config = practiceConfig(lesson, part);
+  const pick = (questions: QuestionItem[]) => buildSession(questions, config, new Set(), undefined, rng).questions;
+  if (part === 'vocab') return pick(pool.filter((q) => !isDrill(q)));
+  // Câu mc/matching không phải drill là câu từ vựng, không thuộc phần này.
+  const drills = pick(pool.filter(isDrill));
+  const generated = pick(pool.filter((q) => !isDrill(q) && (q.type === 'cloze' || q.type === 'reorder')));
+  const drillTake = Math.min(drills.length, Math.max(MIN_DRILL_QUESTIONS, PRACTICE_PART_QUESTIONS - generated.length));
+  const chosen = [...drills.slice(0, drillTake), ...generated.slice(0, PRACTICE_PART_QUESTIONS - drillTake)];
+  return shuffle(chosen, rng);
 }
+
+/** Mục nghe hiểu của bài; `catalog` chỉ để test truyền dữ liệu giả. */
+export const comprehensionIdsForLesson = (lesson: number, catalog: ComprehensionCatalog = COMPREHENSION_ITEMS): string[] =>
+  catalog.filter((item) => item.lesson === lesson).map((item) => item.id);
 
 export const dictationForLesson = (lesson: number): DictationSentence[] => DICTATION_SENTENCES.filter((s) => s.lesson === lesson);
 
@@ -72,6 +97,7 @@ export function partCounts(lesson: number, pool: QuestionItem[]): Record<LessonS
     vocab: practice('vocab'),
     grammar: practice('grammar'),
     dictation: dictationForLesson(lesson).length,
+    comprehension: comprehensionIdsForLesson(lesson).length,
     translation: Math.min(TRANSLATION_PART_QUESTIONS, translationIdsForLesson(lesson).length),
     reading: readingForLesson(lesson) ? 1 : 0,
   };
@@ -88,6 +114,7 @@ export interface PartScore {
 export interface LessonSetRecords {
   practice: readonly PracticeSession[];
   dictation: readonly DictationSession[];
+  comprehension: readonly ComprehensionSession[];
   translation: readonly TranslationSession[];
   reading: readonly ReadingSession[];
 }
@@ -116,6 +143,8 @@ export function partScore(lesson: number, part: LessonSetPart, records: LessonSe
       return latest(records.practice, ref, (s) => s.createdAt, (s) => ({ correct: s.correctCount, total: s.totalQuestions }));
     case 'dictation':
       return latest(records.dictation, ref, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a) => a.correct).length, total: s.sentences.length }));
+    case 'comprehension':
+      return latest(records.comprehension, ref, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a) => a.correct).length, total: s.items.length }));
     case 'translation':
       return latest(records.translation, ref, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a) => a.correct).length, total: s.items.length }));
     case 'reading':

@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { AudioFileRecord, PracticeSession, ReviewItem, PendingSyncRecord, WritingCard } from '@/types';
 import type { DictationSession } from './dictation-session.ts';
+import type { ComprehensionSession } from './comprehension-session.ts';
 import type { TranslationSession } from './translation-session.ts';
 import type { ReadingSession } from '../types/reading.ts';
 import type { AnswerHistoryEntry } from './weak-points.ts';
@@ -8,6 +9,7 @@ import type { AnswerHistoryEntry } from './weak-points.ts';
 export class AppDatabase extends Dexie {
   answerHistory!: Table<AnswerHistoryEntry, string>;
   dictationSessions!: Table<DictationSession, string>;
+  comprehensionSessions!: Table<ComprehensionSession, string>;
   translationSessions!: Table<TranslationSession, string>;
   readingSessions!: Table<ReadingSession, string>;
   writingCards!: Table<WritingCard, string>;
@@ -46,6 +48,8 @@ export class AppDatabase extends Dexie {
     // Phiên luyện đọc: mỗi phiên một khóa ngẫu nhiên, giữ cả bản chụp bài để catalog đổi vẫn xem được kết quả cũ.
     this.version(6).stores({ readingSessions: 'id, updatedAt' });
     this.version(7).stores({ answerHistory: 'id, targetId, sessionId, occurredAt' }).upgrade(() => {});
+    // Phiên Nghe hiểu của Bài tập bài N: giữ thứ tự mục và câu đã trả lời để thoát giữa chừng vẫn làm tiếp.
+    this.version(8).stores({ comprehensionSessions: 'id, updatedAt' });
   }
 }
 

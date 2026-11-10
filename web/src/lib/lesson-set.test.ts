@@ -11,7 +11,7 @@ import { dictationForLesson, nextPart, parseLessonSet, partCounts, partScore, pa
 
 const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
 const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_N5_LESSONS]));
-const noRecords: LessonSetRecords = { practice: [], dictation: [], translation: [], reading: [] };
+const noRecords: LessonSetRecords = { practice: [], dictation: [], comprehension: [], translation: [], reading: [] };
 
 const practice = (over: Partial<PracticeSession>): PracticeSession => ({
   id: 'p', selectedLessons: [1], exerciseTypes: ['mc'], totalQuestions: 10, correctCount: 8, accuracyRate: 0.8,
@@ -32,7 +32,7 @@ test('số câu từng phần của bài 1 và bài 25 khớp dữ liệu', () =
 
 test('câu luyện tập chỉ thuộc bài N và đúng dạng của phần', () => {
   for (const lesson of [1, 25]) {
-    for (const [part, types] of [['vocab', ['mc', 'matching']], ['grammar', ['cloze', 'reorder']]] as const) {
+    for (const [part, types] of [['vocab', ['mc', 'matching']], ['grammar', ['cloze', 'reorder', 'mc', 'matching']]] as const) {
       const questions = selectPracticeQuestions(pool, lesson, part);
       assert.ok(questions.length > 0);
       assert.ok(questions.every((q) => q.lesson === lesson && (types as readonly string[]).includes(q.type)));
@@ -41,8 +41,8 @@ test('câu luyện tập chỉ thuộc bài N và đúng dạng của phần', (
 });
 
 test('phần rỗng bị ẩn và không tính vào mẫu số', () => {
-  const counts = { vocab: 10, grammar: 0, dictation: 8, translation: 5, reading: 0 };
-  assert.deepEqual(visibleParts(counts), ['vocab', 'dictation', 'translation']);
+  const counts = { vocab: 10, grammar: 0, dictation: 8, comprehension: 6, translation: 5, reading: 0 };
+  assert.deepEqual(visibleParts(counts), ['vocab', 'dictation', 'comprehension', 'translation']);
   // Không có câu hỏi nào của bài thì hai phần luyện tập rỗng.
   const empty = partCounts(1, []);
   assert.deepEqual([empty.vocab, empty.grammar], [0, 0]);

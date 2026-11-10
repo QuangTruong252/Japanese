@@ -1,4 +1,5 @@
 import type { QuestionItem, PracticeConfig } from '../types/index.ts';
+import { isDrill } from './drills.ts';
 
 export interface FilterResult {
   eligibleQuestions: QuestionItem[];
@@ -19,6 +20,9 @@ export const filterExercises = (
 
   // 2. Rà soát kiến thức phụ trợ: Mọi bài phụ trợ trong câu phải <= maxLearnedLesson
   pool = pool.filter((q) => q.auxiliaryLessons.every((l) => l <= config.maxLearnedLesson));
+
+  // 2b. Câu bài tập kiểu sách chỉ dành cho phần "Trợ từ & câu" của Bài tập bài N
+  if (config.lessonSet?.part !== 'grammar') pool = pool.filter((q) => !isDrill(q));
 
   // 3. Lọc theo dạng bài đã chọn
   pool = pool.filter((q) => config.selectedTypes.includes(q.type));

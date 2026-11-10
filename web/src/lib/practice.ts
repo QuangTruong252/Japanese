@@ -1,5 +1,6 @@
 import type {
   AnswerResult,
+  MatchingMistake,
   PracticeConfig,
   PracticeSession,
   QuestionItem,
@@ -209,16 +210,22 @@ export function summarizeSession(
 export function summarizeIncorrect(
   questions: QuestionItem[],
   results: AnswerResult[],
-): { incorrectQuestions: QuestionItem[]; userAnswers: Record<string, string> } {
+): { incorrectQuestions: QuestionItem[]; userAnswers: Record<string, string>; matchingMistakes: Record<string, MatchingMistake[]> } {
   const wrongQuestionIds = new Set<string>();
   const legacyWrongTargetIds = new Set<string>();
   const userAnswers: Record<string, string> = {};
+  const matchingMistakes: Record<string, MatchingMistake[]> = {};
   for (const r of results) {
+    if (r.mistakes?.length) matchingMistakes[r.questionId ?? r.targetId] = [...(matchingMistakes[r.questionId ?? r.targetId] ?? []), ...r.mistakes];
     if (!r.isCorrect) {
       if (r.questionId) wrongQuestionIds.add(r.questionId);
       else legacyWrongTargetIds.add(r.targetId);
     }
-    if (r.userAnswer !== undefined) userAnswers[r.questionId ?? r.targetId] = r.userAnswer;
+    if (r.userAnswer !== undefined) {
+      const key = r.questionId ?? r.targetId;
+      // Câu ghép cặp có một kết quả cho mỗi cặp sai: gộp lại để thấy mọi lần ghép nhầm, không chỉ cặp cuối.
+      userAnswers[key] = r.questionId && userAnswers[key] ? `${userAnswers[key]} · ${r.userAnswer}` : r.userAnswer;
+    }
   }
   const incorrectQuestions = questions.filter((q) =>
     wrongQuestionIds.has(q.id) ||
@@ -226,7 +233,7 @@ export function summarizeIncorrect(
       ? q.pairs.some((p) => legacyWrongTargetIds.has(p.targetId))
       : legacyWrongTargetIds.has(q.targetId)),
   );
-  return { incorrectQuestions, userAnswers };
+  return { incorrectQuestions, userAnswers, matchingMistakes };
 }
 
 /** Câu trả lời đã gõ/chọn cho một câu ở màn kết quả (khóa mới theo câu, khóa cũ theo từ). */

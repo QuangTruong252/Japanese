@@ -9,9 +9,10 @@ const readFromDb = (lesson: number): Promise<LessonSetRecords> => {
   return Promise.all([
     db.practiceSessions.filter(mine).toArray(),
     db.dictationSessions.filter(mine).toArray(),
+    db.comprehensionSessions.filter(mine).toArray(),
     db.translationSessions.filter(mine).toArray(),
     db.readingSessions.filter(mine).toArray(),
-  ]).then(([practice, dictation, translation, reading]) => ({ practice, dictation, translation, reading }));
+  ]).then(([practice, dictation, comprehension, translation, reading]) => ({ practice, dictation, comprehension, translation, reading }));
 };
 
 /** Lỗi đọc trả về dạng `error`, không ném, để màn hình báo lỗi; gọi lại là đọc lại từ đầu. */

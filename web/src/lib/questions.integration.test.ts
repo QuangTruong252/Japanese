@@ -8,6 +8,7 @@ import { generateQuestions } from './questions.ts';
 import { containsKanji, normalizeJapaneseInput, toKanaSentence } from './japanese.ts';
 import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import type { VocabWord } from '../types/index.ts';
+import { isDrill } from './drills.ts';
 
 const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
 const vocabByLesson = await loadVocabMap([...AVAILABLE_N5_LESSONS]);
@@ -34,16 +35,12 @@ test('dữ liệu thật: 25/25 bài đều có verification: unverified và kh�
   }
 });
 
-test('hiệu năng: sinh câu hỏi cho bài 1-5 dưới 100ms', async () => {
-  const subsetLessons = await loadLessons([1, 2, 3, 4, 5]);
-  const subsetVocab = await loadVocabMap([1, 2, 3, 4, 5]);
-
-  const start = performance.now();
-  const subsetQuestions = generateQuestions(subsetLessons, subsetVocab);
-  const elapsed = performance.now() - start;
-
+test('sinh câu hỏi cho bài 1-5 ra đủ các dạng (phần đo thời gian ở `pnpm bench`)', async () => {
+  const subsetQuestions = generateQuestions(await loadLessons([1, 2, 3, 4, 5]), await loadVocabMap([1, 2, 3, 4, 5]));
   assert.ok(subsetQuestions.length > 0);
-  assert.ok(elapsed < 100, `Sinh câu hỏi bài 1-5 mất ${elapsed.toFixed(2)}ms (vượt quá 100ms)`);
+  for (const type of ['mc', 'matching', 'cloze', 'reorder', 'listening'] as const) {
+    assert.ok(subsetQuestions.some((q) => q.type === type), `thiếu dạng ${type}`);
+  }
 });
 
 test('listening: đáp án là kana và khớp đúng chuỗi người học gõ', () => {
@@ -73,7 +70,7 @@ test('listening: không câu nào còn sót chữ Hán trong đáp án', () => {
 });
 
 test('matching: mỗi cặp một targetId riêng, không trùng, không sót', () => {
-  const matching = questions.filter((q) => q.type === 'matching');
+  const matching = questions.filter((q) => q.type === 'matching' && !isDrill(q));
   assert.ok(matching.length > 0);
 
   for (const q of matching) {
@@ -94,7 +91,7 @@ test('matching: targetId của cặp trỏ đúng từ vựng tương ứng', ()
     });
   }
 
-  for (const q of questions.filter((item) => item.type === 'matching')) {
+  for (const q of questions.filter((item) => item.type === 'matching' && !isDrill(item))) {
     for (const pair of q.pairs!) {
       const word = byId.get(pair.targetId);
       assert.ok(word, `${pair.targetId} không tồn tại trong dữ liệu từ vựng`);

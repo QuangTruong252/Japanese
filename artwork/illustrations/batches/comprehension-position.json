@@ -1,0 +1,37 @@
+{
+  "name": "comprehension-position",
+  "description": "Nghe hiểu bài 2–3: ba tranh cùng cảnh, chỉ khác vị trí chiếc cặp (gần người nói / gần người nghe / xa cả hai) cho câu chọn tranh これ・それ・あれ, ここ・そこ・あそこ.",
+  "referenceImages": [
+    "artwork/illustrations/reference/paper-town-style-v1.png",
+    "artwork/illustrations/grammar/kore-sore-are-v1.png"
+  ],
+  "jobs": [
+    {
+      "group": "grammar",
+      "stem": "bag-near-speaker-v1",
+      "source": "image_gen",
+      "generation": { "tool": "Codex built-in image_gen", "orchestrator": "gpt-6-luna (effort low)" },
+      "subject": "Same simple pale courtyard and the same two young adults as image 2 (character reference): foreground LEFT the male SPEAKER (short dark hair, ivory shirt, charcoal trousers, black backpack) speaking with gently open mouth, one hand gesturing; foreground RIGHT the female LISTENER (dark bob, cream cardigan, brick-red top, charcoal skirt, brown shoulder bag) listening. They face each other, full bodies visible, slightly elevated view with clear depth. EXACTLY ONE brown rectangular school satchel, resting on a small plain low stool IMMEDIATELY beside the SPEAKER on the left. Nothing near the listener, nothing in the far background except an empty bench. No book, no umbrella, no other bags.",
+      "target": { "dataFile": "web/src/data/n5/comprehension.json", "id": "bag-near-speaker" },
+      "alt": { "vi": "Chiếc cặp nằm ngay cạnh người nói ở bên trái; người nghe đứng bên phải." }
+    },
+    {
+      "group": "grammar",
+      "stem": "bag-near-listener-v1",
+      "source": "image_gen",
+      "generation": { "tool": "Codex built-in image_gen", "orchestrator": "gpt-6-luna (effort low)" },
+      "subject": "Same simple pale courtyard and the same two young adults as image 2 (character reference): foreground LEFT the male SPEAKER (short dark hair, ivory shirt, charcoal trousers, black backpack) speaking with gently open mouth, one hand gesturing; foreground RIGHT the female LISTENER (dark bob, cream cardigan, brick-red top, charcoal skirt, brown shoulder bag) listening. They face each other, full bodies visible, slightly elevated view with clear depth. EXACTLY ONE brown rectangular school satchel, resting on a small plain low stool IMMEDIATELY beside the LISTENER on the right. Nothing near the speaker, nothing in the far background except an empty bench. No book, no umbrella, no other bags.",
+      "target": { "dataFile": "web/src/data/n5/comprehension.json", "id": "bag-near-listener" },
+      "alt": { "vi": "Chiếc cặp nằm ngay cạnh người nghe ở bên phải; người nói đứng bên trái." }
+    },
+    {
+      "group": "grammar",
+      "stem": "bag-far-from-both-v1",
+      "source": "image_gen",
+      "generation": { "tool": "Codex built-in image_gen", "orchestrator": "gpt-6-luna (effort low)" },
+      "subject": "Same simple pale courtyard and the same two young adults as image 2 (character reference): foreground LEFT the male SPEAKER (short dark hair, ivory shirt, charcoal trousers, black backpack) speaking with gently open mouth, one hand gesturing; foreground RIGHT the female LISTENER (dark bob, cream cardigan, brick-red top, charcoal skirt, brown shoulder bag) listening. They face each other, full bodies visible, slightly elevated view with clear depth. EXACTLY ONE brown rectangular school satchel, on a distant low bench at the BACK CENTER beyond a broad open path, clearly far from BOTH people. Nothing near either person. No book, no umbrella, no other bags.",
+      "target": { "dataFile": "web/src/data/n5/comprehension.json", "id": "bag-far-from-both" },
+      "alt": { "vi": "Chiếc cặp nằm trên ghế dài ở xa, cách xa cả người nói lẫn người nghe." }
+    }
+  ]
+}

@@ -7,6 +7,10 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { Kbd, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { PromptDialogue } from '@/components/practice/PromptDialogue';
+import { FadeScroll } from '@/components/practice/FadeScroll';
+import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
+import { reviewMatchingPairs } from '@/lib/matching-feedback';
 import { answerText } from '@/lib/practice';
 import { particleHint } from '@/lib/practice-draft';
 import { containsJapanese, stripFurigana } from '@/lib/japanese';
@@ -171,22 +175,37 @@ function questionInstruction(question: QuestionItem): string {
   }
 }
 
-/** Chỉ dẫn nhỏ xám và đề bài lớn, căn giữa. Dạng nghe không có đề chữ: đề là âm thanh. */
-export function QuestionPrompt({ question }: { question: QuestionItem }) {
+/**
+ * Chỉ dẫn nhỏ xám và đề bài lớn, căn giữa. Dạng nghe không có đề chữ: đề là âm thanh.
+ * Đề hội thoại (`promptLines`) vẽ từng dòng theo người nói; `filled` là chữ điền vào chỗ trống sau khi trả lời.
+ */
+export function QuestionPrompt({ question, filled }: { question: QuestionItem; filled?: string }) {
+  if (question.promptLines?.length) {
+    return (
+      <div className="flex flex-col items-center gap-3 text-center">
+        <p className="text-sm text-muted-foreground">{questionInstruction(question)}</p>
+        <PromptDialogue lines={question.promptLines} filled={filled} />
+      </div>
+    );
+  }
   const isJp = containsJapanese(question.prompt);
-  const isShort = stripFurigana(question.prompt).length <= 12;
+  // Đề nhiều dòng (hội thoại): mỗi dòng một khối, chữ cỡ vừa.
+  const lines = question.prompt.split('\n');
+  const isShort = lines.length === 1 && stripFurigana(question.prompt).length <= 12;
+  const jpClass = cn(
+    'jp-display max-w-full font-bold text-foreground',
+    isShort ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-2xl sm:text-3xl lg:text-4xl',
+  );
   return (
     <div className="flex flex-col items-center text-center">
       <p className="text-sm text-muted-foreground">{questionInstruction(question)}</p>
       {question.type !== 'listening' &&
         (isJp ? (
-          <Furigana
-            text={question.prompt}
-            className={cn(
-              'jp-display mt-3 max-w-full justify-center font-bold text-foreground',
-              isShort ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-2xl sm:text-3xl lg:text-4xl',
-            )}
-          />
+          <div className="mt-3 flex max-w-full flex-col items-center gap-2">
+            {lines.map((line, i) => (
+              <Furigana key={i} text={line} className={cn(jpClass, 'justify-center')} />
+            ))}
+          </div>
         ) : (
           <p className="mt-3 max-w-full break-words font-serif text-2xl font-semibold text-foreground sm:text-3xl lg:text-4xl">
             {question.prompt}
@@ -196,7 +215,10 @@ export function QuestionPrompt({ question }: { question: QuestionItem }) {
   );
 }
 
-/** Khối phản hồi sau khi trả lời: kết quả, đáp án, gợi ý, giải thích và nút sang câu tiếp. */
+/**
+ * Khối phản hồi sau khi trả lời. Dòng kết quả và nút sang câu tiếp luôn thấy được; chỉ phần giữa (đáp án, giải thích,
+ * bảng cặp) cuộn khi dài, với dải mờ ở mép dưới báo còn nội dung.
+ */
 export function FeedbackPanel({
   question,
   result,
@@ -211,23 +233,22 @@ export function FeedbackPanel({
   const correct = result.isCorrect;
   const userAnswer = result.userAnswer?.trim() ?? '';
   const hint = !correct && result.userAnswer ? particleHint(result.userAnswer, question.answer) : null;
-  const correctAnswerText =
-    question.type === 'matching' && question.pairs
-      ? question.pairs.map((p) => `${p.jp} ↔ ${p.vi}`).join(' · ')
-      : answerText(question.answer);
+  const matching = question.type === 'matching' && question.pairs ? question.pairs : null;
+  const wrongPairs = matching && !correct ? reviewMatchingPairs(matching, result.userAnswer, result.mistakes).wrong.length : 0;
+  const correctAnswerText = answerText(question.answer);
+  const hasDetail = !!(question.explanationJp || question.explanationVi || (!correct && question.type !== 'mc') || hint);
 
   return (
     <div className="shrink-0 pt-2">
-      {/* Cuộn riêng khi giải thích dài để nút "Tiếp tục" không bị đẩy ra khỏi màn nhỏ */}
       <div
         role="region"
         aria-label="Phản hồi kết quả"
         aria-live="polite"
-        className="max-h-[60dvh] overflow-y-auto overflow-x-hidden px-1 pb-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4 motion-safe:duration-250 motion-safe:ease-smooth-out"
+        className="px-1 pb-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4 motion-safe:duration-250 motion-safe:ease-smooth-out"
       >
-        <TornCard className="space-y-3 p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
+        <TornCard className="flex max-h-[min(72dvh,36rem)] flex-col gap-3 p-4 sm:p-5">
+          <div className="flex shrink-0 items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               <span
                 className={cn(
                   'flex size-10 shrink-0 items-center justify-center rounded-full',
@@ -241,7 +262,7 @@ export function FeedbackPanel({
                 )}
               </span>
               <span className={cn('text-lg font-semibold', correct ? 'text-success' : 'text-destructive')}>
-                {correct ? 'Đúng rồi' : 'Chưa đúng'}
+                {correct ? 'Đúng rồi' : wrongPairs > 0 ? `Chưa đúng · ${wrongPairs} cặp ghép sai` : 'Chưa đúng'}
               </span>
             </div>
 
@@ -254,45 +275,53 @@ export function FeedbackPanel({
             )}
           </div>
 
-          {(question.explanationJp || question.explanationVi) && (
-            <div className="space-y-1 rounded-lg bg-muted/40 p-3">
-              {question.explanationJp && (
-                <Furigana
-                  text={question.explanationJp}
-                  className="jp-example font-medium leading-loose text-foreground"
-                />
-              )}
-              {question.explanationVi && (
-                <p className="text-sm text-muted-foreground">{question.explanationVi}</p>
-              )}
-            </div>
-          )}
+          {hasDetail && (
+            <FadeScroll>
+              <div className="space-y-3">
+                {(question.explanationJp || question.explanationVi) && (
+                  <div className="space-y-1 rounded-lg bg-muted/40 p-3">
+                    {question.explanationJp && (
+                      <Furigana
+                        text={question.explanationJp}
+                        className="jp-example font-medium leading-loose text-foreground"
+                      />
+                    )}
+                    {question.explanationVi && (
+                      <p className="text-sm text-muted-foreground">{question.explanationVi}</p>
+                    )}
+                  </div>
+                )}
 
-          {!correct && question.type !== 'mc' && (
-            <div className="space-y-1 text-sm">
-              {userAnswer.length > 0 && (
-                <div>
-                  <span className="text-muted-foreground">Bạn trả lời: </span>
-                  <Furigana text={userAnswer} zoomable={false} className="jp font-medium text-destructive line-through" />
-                </div>
-              )}
-              <div>
-                <span className="text-muted-foreground">Đáp án đúng: </span>
-                <Furigana text={correctAnswerText} zoomable={false} className="jp font-medium text-success" />
+                {!correct && matching && <MatchingMistakes pairs={matching} userAnswer={result.userAnswer} mistakes={result.mistakes} expandable />}
+
+                {!correct && !matching && question.type !== 'mc' && (
+                  <div className="space-y-1 text-sm">
+                    {userAnswer.length > 0 && (
+                      <div>
+                        <span className="text-muted-foreground">Bạn trả lời: </span>
+                        <Furigana text={userAnswer} zoomable={false} className="jp font-medium text-destructive line-through" />
+                      </div>
+                    )}
+                    <div>
+                      <span className="text-muted-foreground">Đáp án đúng: </span>
+                      <Furigana text={correctAnswerText} zoomable={false} className="jp font-medium text-success" />
+                    </div>
+                  </div>
+                )}
+
+                {hint && (
+                  <p className="flex items-start gap-2 rounded-lg border border-info/30 bg-info/10 p-2 text-xs text-foreground">
+                    <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-info" aria-hidden="true" />
+                    <span>
+                      <span className="font-semibold">Gợi ý:</span> {hint}
+                    </span>
+                  </p>
+                )}
               </div>
-            </div>
+            </FadeScroll>
           )}
 
-          {hint && (
-            <p className="flex items-start gap-2 rounded-lg border border-info/30 bg-info/10 p-2 text-xs text-foreground">
-              <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-info" aria-hidden="true" />
-              <span>
-                <span className="font-semibold">Gợi ý:</span> {hint}
-              </span>
-            </p>
-          )}
-
-          <Button size="quiz" className="w-full font-semibold" onClick={onNext}>
+          <Button size="quiz" className="w-full shrink-0 font-semibold" onClick={onNext}>
             {isLast ? 'Xem kết quả' : 'Tiếp tục'}
             <ArrowRight aria-hidden="true" />
             <Kbd className="max-md:hidden bg-primary-foreground/15 text-primary-foreground border-transparent">Enter</Kbd>

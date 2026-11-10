@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadLessonSetRecords } from './lesson-set-store.ts';
 
-const empty = { practice: [], dictation: [], translation: [], reading: [] };
+const empty = { practice: [], dictation: [], comprehension: [], translation: [], reading: [] };
 
 test('đọc records lỗi rồi gọi lại thì đọc lại và ra dữ liệu', async () => {
   let calls = 0;

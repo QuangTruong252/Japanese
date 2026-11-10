@@ -2,12 +2,14 @@
 
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, AudioLines, Check } from 'lucide-react';
 import { FeatureIcon, type FeatureIconName } from '@/components/FeatureIcon';
 import { Accent, BackLink, BookSpread, PageTitle, PartRow, TornCard } from '@/components/PaperKit';
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { createLessonComprehensionSession, findResumableComprehension } from '@/lib/comprehension-session';
+import { startComprehension } from '@/lib/comprehension-store';
 import { createLessonDictationSession } from '@/lib/dictation-session';
 import { startDictation } from '@/lib/dictation-store';
 import { LESSON_SET_PARTS, practiceConfig, readingForLesson, selectPracticeQuestions, type PartScore } from '@/lib/lesson-set';
@@ -19,7 +21,8 @@ import { startTranslation } from '@/lib/translation-store';
 import type { LessonSetPart } from '@/types';
 import { useLessonSet } from './useLessonSet';
 
-const ICONS: Record<LessonSetPart, FeatureIconName> = {
+// Nghe hiểu dùng icon sóng âm trong khung thoại (lucide) để khác icon tai nghe của Nghe chép.
+const ICONS: Record<Exclude<LessonSetPart, 'comprehension'>, FeatureIconName> = {
   vocab: 'vocab',
   grammar: 'grammar',
   dictation: 'listening',
@@ -86,6 +89,9 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
       } else if (part === 'translation') {
         const session = records.translation.find((s) => s.lessonSet?.part === part && !s.completedAt) ?? await startTranslation(createLessonTranslationSession(lesson));
         router.push(`/luyen-tap/dich-cau/phien?id=${encodeURIComponent(session.id)}`);
+      } else if (part === 'comprehension') {
+        const session = findResumableComprehension(records.comprehension) ?? await startComprehension(createLessonComprehensionSession(lesson));
+        router.push(`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(session.id)}`);
       } else {
         const passage = readingForLesson(lesson);
         if (!passage) throw new Error('reading');
@@ -148,7 +154,7 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
                 <li key={part}>
                   <PartRow
                     onClick={() => void start(part)}
-                    icon={<FeatureIcon name={ICONS[part]} />}
+                    icon={part === 'comprehension' ? <AudioLines /> : <FeatureIcon name={ICONS[part]} />}
                     title={TITLES[part]}
                     detail={countText(part, counts[part], lesson)}
                     trailing={<ScoreMark score={scores[part]} />}

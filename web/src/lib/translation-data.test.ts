@@ -1,20 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import kuromoji from 'kuromoji';
-import type { IpadicFeatures, Tokenizer } from 'kuromoji';
 import audit from '../data/n5/translation.json' with { type: 'json' };
 import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
+import { tokenizer } from './scope-check.test-helpers.ts';
 import { containsKanji, stripFurigana, toKanaSentence } from './japanese.ts';
 
-const dicPath = path.join(path.dirname(createRequire(import.meta.url).resolve('kuromoji/package.json')), 'dict');
-const tokenizer = await new Promise<Tokenizer<IpadicFeatures>>((resolve, reject) => {
-  kuromoji.builder({ dicPath }).build((error, built) => error ? reject(error) : resolve(built));
-});
 const fingerprint = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const compact = (text: string) => stripFurigana(text).replace(/[\s　]/gu, '');
 const hira = (text: string) => text.replace(/[ァ-ヶ]/gu, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
