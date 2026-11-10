@@ -23,10 +23,10 @@ import { ReadingDisplaySheet } from './ReadingDisplaySheet';
 import { ReadingResults } from './ReadingResults';
 import { ReadingToolbar } from './ReadingToolbar';
 
-export const READING_LIST_HREF = '/luyen-tap/doc-hieu';
+const READING_LIST_HREF = '/luyen-tap/doc-hieu';
 
 /** Phiên của Bài tập bài N quay về màn đó thay vì danh sách Luyện đọc. */
-export const readingBackHref = (session: ReadingSession): string => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : READING_LIST_HREF;
+const readingBackHref = (session: ReadingSession): string => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : READING_LIST_HREF;
 const PANEL_ID = 'reading-question-panel';
 
 export function ReadingRunner({ id }: { id: string }) {

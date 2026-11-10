@@ -26,7 +26,7 @@ export const LESSON_SET_PARTS: readonly LessonSetPartInfo[] = [
   { part: 'reading', title: 'Đọc hiểu' },
 ];
 
-export const PRACTICE_PART_QUESTIONS = 10;
+const PRACTICE_PART_QUESTIONS = 10;
 export const TRANSLATION_PART_QUESTIONS = 5;
 
 const PART_NAMES = LESSON_SET_PARTS.map((p) => p.part);
@@ -47,7 +47,7 @@ const PRACTICE_TYPES = {
 } as const;
 
 /** Khi bài có đủ câu kiểu sách, ít nhất chừng này câu trong phần "Trợ từ & câu" là câu kiểu sách. */
-export const MIN_DRILL_QUESTIONS = 6;
+const MIN_DRILL_QUESTIONS = 6;
 
 export function practiceConfig(lesson: number, part: 'vocab' | 'grammar'): PracticeConfig {
   return {

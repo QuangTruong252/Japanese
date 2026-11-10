@@ -28,7 +28,7 @@ function WrongList({ label, texts }: { label: string; texts: string[] }) {
 }
 
 /** Một cặp sai: từ bên trái, bên phải "Bạn ghép" (gạch ngang) và "Đúng". Icon luôn kèm chữ. */
-export function WrongPairBlock({ review }: { review: PairReview }) {
+function WrongPairBlock({ review }: { review: PairReview }) {
   return (
     <li className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-3 rounded-xl border border-border bg-background/40 p-3">
       <PairText text={review.pair.jp} className="jp-vocab justify-center text-center text-xl font-bold text-foreground" />

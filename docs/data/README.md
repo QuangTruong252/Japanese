@@ -10,6 +10,7 @@ hiện; không bịa số trang hay liên kết audio.
 - Bộ câu nghe mỗi ngày và bằng chứng phạm vi: [`dictation.md`](dictation.md).
 - Kho câu Dịch phản xạ (mốc bài, từ khóa, cách sinh lại): [`translation.md`](translation.md).
 - Bài Luyện đọc (soạn draft, kiểm, phát hành): [`reading.md`](reading.md).
+- `drills.json`: câu kiểu sách của phần "Trợ từ & câu" (điền, ghép, xếp), đọc qua `lib/drills-data.ts`. `comprehension.json`: mục Nghe hiểu (văn bản hoặc lời thoại `lines`, câu hỏi chọn hoặc nhập số), đọc qua `lib/comprehension-data.ts`. Cả hai kiểm phạm vi bằng `drills-data.test.ts` / `comprehension-data.test.ts`.
 - Nhân vật (canon, xưng hô, thêm nhân vật mới): [`characters.md`](characters.md). Đọc trước khi soạn hội thoại hay bài đọc.
 
 ## Tiếng Nhật

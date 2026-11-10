@@ -37,7 +37,7 @@ export interface ComprehensionSession {
   completedAt?: string;
 }
 
-export const COMPREHENSION_PRACTICE_HREF = '/luyen-tap/nghe-hieu';
+const COMPREHENSION_PRACTICE_HREF = '/luyen-tap/nghe-hieu';
 
 /** Phiên của Bài tập bài N quay về hub bài đó; phiên tự do quay về trang chọn. */
 export const comprehensionBackHref = (session: ComprehensionSession): string =>

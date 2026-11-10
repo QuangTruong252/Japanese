@@ -182,7 +182,11 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | `/hoc/[so]` | **v3** — G2 đã duyệt 2026-10-19 (tab Từ vựng · Ngữ pháp, lưới/danh sách) | `design/bai/mockup-v2-*` |
 | `/hoc/[so]/tu-vung` | **v3** — G2 trước đã duyệt; cập nhật mặt sau flashcard 2026-11-04 theo G1: ảnh lớn, câu kana riêng hàng, bản dịch nền nhẹ không nhãn, ẩn thanh cuộn nhưng vẫn cuộn được; chờ G2 cho thay đổi này | `design/tu-vung/` |
 | Tab Ngữ pháp (mục lục), `/hoc/[so]/ngu-phap/[id]` | **v3** — G2 đã duyệt 2026-10-22 (giải thích mở sẵn dưới mẫu câu, mẫu câu chia ô màu `chart-1/3/4/5`, ví dụ gạch chân cùng màu) | `design/ngu-phap/` |
-| `/hoc/[so]/bai-tap` (Bài tập bài N) | **v3** — G2 đã duyệt 2026-11-06. Lệch mockup có chủ ý: thẻ "Tiếp theo" không có câu mẫu (lộ đáp án nghe chép), trạng thái chữ + ✓ không nền màu, icon `FeatureIcon` | `design/bai-tap/mockup-v1-{light,dark,pc}.png` |
+| `/hoc/[so]/bai-tap` (Bài tập bài N, 6 phần) | **v3** — G2 đã duyệt. Lệch mockup có chủ ý: thẻ "Tiếp theo" không có câu mẫu (lộ đáp án nghe chép), trạng thái chữ + ✓ không nền màu, icon `FeatureIcon` | `design/bai-tap/mockup-v2-hub.png` |
+| Trợ từ & câu kiểu sách (điền chỗ trống, ghép cặp trong phiên Bài tập) | **v3** — G2 đã duyệt. Đề hội thoại vẽ từng dòng theo người nói | `design/bai-tap/mockup-v2-fill.png`, `mockup-v2-fill-wrong.png`, `mockup-v2-match.png` |
+| `/luyen-tap/nghe-hieu` (chọn bài, số câu) | **v3** — theo khuôn Dịch phản xạ (`/luyen-tap/dich-cau`), không có mockup riêng | — |
+| `/luyen-tap/nghe-hieu/phien` | **v3** — G2 đã duyệt | `design/bai-tap/mockup-v2-nghe-hieu.png`, `mockup-v2-nghe-hieu-dung.png` |
+| Phản hồi ghép cặp (khối cặp sai trong phản hồi, kết quả phiên, Điểm yếu) | **v3** — G2 đã duyệt | `design/luyen-tap/mockup-matching-feedback-{A,B}.png` |
 | `/luyen-tap`, `/luyen-tap/bai-tap`, `/luyen-tap/hoi-thoai` | **v3** — nav và tách màn mobile G1 đã duyệt 2026-10-27, chờ review G2 | `design/navigation/` |
 | `/on-tap`, `/on-tap/diem-yeu` | **v3** — G2 đã duyệt | `design/on-tap/` |
 | `/luyen-tap/phien`, `/on-tap/phien` | **v3** — G2 đã duyệt | `design/phien/` |
@@ -193,7 +197,7 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | `/luyen-tap/doc-hieu/phien` — hội thoại | **v3** — đã code, chờ G2. Bố cục phiên: header gọn sticky (không ảnh bìa), một vùng cuộn, đáy cố định gồm thanh công cụ + panel câu hỏi trượt lên | `design/reading/mockup-v3-phien-{mo,thu-gon}.png` (bố cục), `mockup-v2-hoi-thoai-{phien-dark,phien-tra-tu}.png` (bubble), as-built: `design/reading/as-built-{light,dark,mo-dark}.png` |
 | `/luyen-tap/doc-hieu/phien` — đoạn văn | **v3** — đã code, chờ G2. Cùng bố cục phiên như hội thoại. Lệch mockup có chủ ý: văn bản liền, không hàng đánh số (theo góp ý người dùng) | `design/reading/mockup-v2-doan-van-{phien-light,phien-dark,tra-tu}.png` |
 | Kết quả Luyện đọc (trong `/luyen-tap/doc-hieu/phien`) | **v3** — đã code, chờ G2 | `design/reading/mockup-v2-{hoi-thoai,doan-van}-ket-qua.png` |
-| Sheet Cài đặt đọc (cỡ chữ, nền, font) | **v3** — đã code, chờ G2. Icon mở sheet là `ALargeSmall` | `design/reading/mockup-v2-cai-dat-doc.png` |
+| Sheet Cài đặt đọc (cỡ chữ, nền, font, tốc độ đọc, giọng đọc đoạn văn) | **v3** — đã code, chờ G2. Icon mở sheet là `ALargeSmall` | `design/reading/mockup-v2-cai-dat-doc.png` |
 | Sheet hồ sơ nhân vật (chạm avatar nhân vật `main` trong hội thoại bài học/Luyện đọc; dải "Nhân vật" ở danh sách Luyện đọc) | **v3** — đã code, chờ G2. Không phủ nền (như sheet tra từ: viền trên + bóng), chạm ngoài thì đóng. Tên dùng `.jp-display` (Mincho), tên người không phóng khi hover (`zoomable={false}`); đoạn giới thiệu chữ không chân, phân cách gạch ngắn | `design/reading/mockup-v1-nhan-vat-{sheet,hub,hub-sheet}.png` (kiểu chữ theo `sheet`) |
 | Tra cứu `/hoc/tra-cuu` và trang con | **v3** — G2 đã duyệt | `design/tra-cuu/` |
 | `/ca-nhan`, `/ca-nhan/thong-ke` | **v3** — G2 đã duyệt | `design/ca-nhan/` |
