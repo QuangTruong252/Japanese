@@ -1,14 +1,16 @@
+import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { AudioLines, ChevronRight } from 'lucide-react';
 import { FeatureIcon, type FeatureIconName } from '@/components/FeatureIcon';
 import { cn } from '@/lib/utils';
 
 export function PracticeMethods({ compact = false, lesson }: { compact?: boolean; lesson?: number }) {
-  const methods: { href: string; title: string; detail: string; icon: FeatureIconName; hubOnly?: boolean }[] = [
+  const methods: { href: string; title: string; detail: string; icon: FeatureIconName | ReactNode; hubOnly?: boolean }[] = [
     { href: '/luyen-tap/bai-tap', title: compact ? 'Bài tập' : 'Bài tập tổng hợp', detail: '5 dạng bài', icon: 'practice' },
     { href: '/nghe-moi-ngay', title: 'Nghe mỗi ngày', detail: 'Chép chính tả', icon: 'listening' },
     { href: '/luyen-tap/dich-cau', title: 'Dịch phản xạ', detail: 'Nhật ↔ Việt', icon: 'reading', hubOnly: true },
     { href: '/luyen-tap/doc-hieu', title: 'Luyện đọc', detail: 'Hội thoại · Đoạn văn', icon: 'reading-practice', hubOnly: true },
+    { href: '/luyen-tap/nghe-hieu', title: 'Nghe hiểu', detail: 'Nghe hội thoại · Chọn tranh', icon: <AudioLines />, hubOnly: true },
     { href: '/luyen-viet', title: 'Luyện viết', detail: 'Kana · Kanji', icon: 'kana' },
     { href: lesson ? `/hoc/${lesson}#hoi-thoai` : '/luyen-tap/hoi-thoai', title: 'Hội thoại', detail: lesson ? `Bài ${lesson}` : 'Theo bài', icon: 'dialogue' },
   ];
@@ -25,7 +27,7 @@ export function PracticeMethods({ compact = false, lesson }: { compact?: boolean
           )}
         >
           <span className={cn('flex shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground [&_svg]:size-6', compact ? 'size-8 lg:size-9' : 'size-9')} aria-hidden="true">
-            <FeatureIcon name={method.icon} />
+            {typeof method.icon === 'string' ? <FeatureIcon name={method.icon as FeatureIconName} /> : method.icon}
           </span>
           <span className={cn('min-w-0', !compact && 'flex-1 md:pr-5')}>
             <span className={cn('block font-semibold text-foreground', compact ? 'text-sm lg:text-base' : 'text-base')}>{method.title}</span>

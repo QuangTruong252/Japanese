@@ -7,9 +7,8 @@ import { CorrectAnswerText, TranscriptCard, useComprehensionLines } from '@/comp
 import { Skeleton } from '@/components/ui/skeleton';
 import { buttonVariants } from '@/components/ui/button';
 import { comprehensionItem } from '@/lib/comprehension';
-import { comprehensionTally, type ComprehensionSession } from '@/lib/comprehension-session';
+import { comprehensionBackHref, comprehensionTally, type ComprehensionSession } from '@/lib/comprehension-session';
 import { stopClip } from '@/lib/audio-clip';
-import { lessonSetHref } from '@/lib/lesson-set';
 import { cn } from '@/lib/utils';
 import type { ComprehensionItem } from '@/types/drills';
 
@@ -26,13 +25,13 @@ export function ComprehensionResults({ session }: { session: ComprehensionSessio
   // Vào màn kết quả: focus tiêu đề; rời màn (về hub, đóng) thì dừng âm đang phát từ thẻ lời thoại.
   useEffect(() => { heading.current?.focus(); return stopClip; }, []);
   const { correct, total } = comprehensionTally(session);
-  const backHref = lessonSetHref(session.lessonSet.lesson);
+  const backHref = comprehensionBackHref(session);
   const wrong = session.items
     .map((id, index) => ({ item: comprehensionItem(id), correct: session.answers[index]?.correct }))
     .filter((row): row is { item: ComprehensionItem; correct: false } => !!row.item && row.correct === false);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-4">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-4 scroll-fade">
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6 pb-8">
         <Link href={backHref} aria-label="Đóng kết quả" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 rounded-xl')}><X aria-hidden="true" /></Link>
         <div role="status" className="sr-only">Xong bài nghe hiểu. Đúng {correct} trên {total} câu.</div>
@@ -67,7 +66,7 @@ export function ComprehensionResults({ session }: { session: ComprehensionSessio
           </section>
         )}
 
-        <Link href={backHref} className={buttonVariants({ size: 'quiz' })}>Về Bài tập bài {session.lessonSet.lesson}</Link>
+        <Link href={backHref} className={buttonVariants({ size: 'quiz' })}>{session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Về Nghe hiểu'}</Link>
       </div>
     </div>
   );

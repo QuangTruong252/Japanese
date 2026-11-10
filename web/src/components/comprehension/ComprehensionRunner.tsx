@@ -12,11 +12,10 @@ import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { comprehensionItem, isComprehensionCorrect } from '@/lib/comprehension';
-import { createLessonComprehensionSession, isComprehensionSessionOutdated, type ComprehensionSession } from '@/lib/comprehension-session';
+import { comprehensionBackHref, createFreeComprehensionSession, createLessonComprehensionSession, isComprehensionSessionOutdated, type ComprehensionSession } from '@/lib/comprehension-session';
 import { startComprehension, updateComprehension } from '@/lib/comprehension-store';
 import { comprehensionInstruction } from '@/lib/comprehension-view';
 import { db } from '@/lib/db';
-import { lessonSetHref } from '@/lib/lesson-set';
 import { stopClip } from '@/lib/audio-clip';
 import { cn } from '@/lib/utils';
 import type { ComprehensionItem } from '@/types/drills';
@@ -45,18 +44,19 @@ function RenewSession({ session }: { session: ComprehensionSession }) {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
   const started = useRef(false);
-  const { lesson } = session.lessonSet;
+  const lesson = session.lessonSet?.lesson;
+  const backHref = comprehensionBackHref(session);
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    startComprehension(createLessonComprehensionSession(lesson))
+    startComprehension(lesson ? createLessonComprehensionSession(lesson) : createFreeComprehensionSession(session.scope!, session.items.length))
       .then((next) => router.replace(`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(next.id)}`))
       .catch(() => setFailed(true));
-  }, [lesson, router]);
+  }, [lesson, session, router]);
   return failed ? (
     <div className="my-auto flex flex-col gap-6 text-center">
-      <p role="alert">Bài nghe này đã được cập nhật nhưng chưa mở được phiên mới. Hãy thử lại từ Bài tập bài {lesson}.</p>
-      <Link href={lessonSetHref(lesson)} className={buttonVariants({ size: 'quiz' })}>Về Bài tập bài {lesson}</Link>
+      <p role="alert">Bài nghe này đã được cập nhật nhưng chưa mở được phiên mới. Hãy thử lại từ {lesson ? `Bài tập bài ${lesson}` : 'trang Nghe hiểu'}.</p>
+      <Link href={backHref} className={buttonVariants({ size: 'quiz' })}>{lesson ? `Về Bài tập bài ${lesson}` : 'Về Nghe hiểu'}</Link>
     </div>
   ) : <Skeleton className="mt-16 h-80 w-full rounded-xl" />;
 }
@@ -66,7 +66,7 @@ function SessionView({ session }: { session: ComprehensionSession }) {
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const total = session.items.length;
-  const backHref = lessonSetHref(session.lessonSet.lesson);
+  const backHref = comprehensionBackHref(session);
   // Rời trang: dừng âm thanh đang phát.
   useEffect(() => stopClip, []);
 
@@ -146,7 +146,7 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden py-2">
+      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden py-2 scroll-fade">
         <div className="mx-auto flex w-full max-w-xl flex-col gap-5 pb-4">
           <div className="relative flex flex-col gap-2 pr-24 pt-1">
             <Accent kind="sprig-right" className="-top-3 right-0 block w-24" />

@@ -5,6 +5,7 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ListRow, TornCard } from '@/components/PaperKit';
 import { buttonVariants } from '@/components/ui/button';
+import { findResumableComprehension } from '@/lib/comprehension-session';
 import { useActiveDrafts } from '@/lib/active-drafts';
 import { clearNewSessionRequest } from '@/lib/practice-draft';
 import { db } from '@/lib/db';
@@ -30,6 +31,19 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
       try {
         const draft = await db.dictationSessions.orderBy('updatedAt').reverse().filter((s) => !s.completedAt && s.index < s.sentences.length).first();
         return { draft, error: false };
+      } catch {
+        return { draft: undefined, error: true };
+      }
+    },
+    [],
+  );
+
+  const comprehension = useLiveQuery(
+    async () => {
+      try {
+        // Phiên của Bài tập bài N nối lại từ hub bài đó, không liệt kê ở đây.
+        const sessions = await db.comprehensionSessions.orderBy('updatedAt').reverse().filter((s) => !s.lessonSet).toArray();
+        return { draft: findResumableComprehension(sessions), error: false };
       } catch {
         return { draft: undefined, error: true };
       }
@@ -70,6 +84,21 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
           icon={<Clock />}
           title="Nghe đang dở"
           detail={`${scopeLabel} · Câu ${dictation.draft.index + 1}/${dictation.draft.sentences.length}`}
+        />
+      ))}
+      {comprehension?.error && <p role="alert" className="text-sm text-destructive">Không đọc được nháp nghe hiểu. Hãy tải lại trang.</p>}
+      {comprehension?.draft && (featured && !practiceDraft && !dictation?.draft ? (
+        <FeaturedDraft
+          href={`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(comprehension.draft.id)}`}
+          title="Tiếp tục nghe hiểu"
+          detail={`Bài 1–${comprehension.draft.scope} · Câu ${comprehension.draft.index + 1}/${comprehension.draft.items.length}`}
+        />
+      ) : (
+        <ListRow
+          href={`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(comprehension.draft.id)}`}
+          icon={<Clock />}
+          title="Nghe hiểu đang dở"
+          detail={`Bài 1–${comprehension.draft.scope} · Câu ${comprehension.draft.index + 1}/${comprehension.draft.items.length}`}
         />
       ))}
       {includeVocab && vocabDraft && (

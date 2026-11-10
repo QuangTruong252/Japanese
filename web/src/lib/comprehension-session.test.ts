@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { ComprehensionItem } from '../types/drills.ts';
 import { isComprehensionCorrect, normalizeNumberAnswer } from './comprehension.ts';
 import {
-  applyComprehensionAction, comprehensionTally, isComprehensionSessionOutdated, createLessonComprehensionSession, mergeComprehensionSessions, validateComprehensionSession,
+  applyComprehensionAction, availableComprehensionIds, comprehensionBackHref, comprehensionTally, createFreeComprehensionSession, parseComprehensionConfig, isComprehensionSessionOutdated, createLessonComprehensionSession, mergeComprehensionSessions, validateComprehensionSession,
 } from './comprehension-session.ts';
 import { comprehensionIdsForLesson, LESSON_SET_PARTS, partCounts, partScore, visibleParts, type LessonSetRecords } from './lesson-set.ts';
 import { parseAndValidateImport } from './backup.ts';
@@ -111,7 +111,8 @@ test('điểm phần Nghe hiểu lấy phiên hoàn thành gần nhất của đ
 });
 
 test('bài chưa có mục nghe hiểu thì phần bị ẩn', () => {
-  const counts = partCounts(4, []);
+  // Dữ liệu thật dần có đủ bài, nên đếm trên catalog giả không có bài 4.
+  const counts = { ...partCounts(1, []), comprehension: comprehensionIdsForLesson(4, catalog).length };
   assert.equal(counts.comprehension, 0);
   assert.ok(!visibleParts(counts).includes('comprehension'));
 });
@@ -153,4 +154,61 @@ test('sao lưu: phiên nghe hiểu đi qua parseAndValidateImport; rỗng một 
   assert.equal(bad.ok, false);
   const empty = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, comprehensionSessions: [] }));
   assert.ok(!empty.ok && empty.code === 'NO_VALID_DATA');
+});
+
+const freeRight = (id: string) => (id === 'c02-01' ? 'a' : right(id));
+
+test('phiên tự do: lấy mục trong các bài ≤ phạm vi, đúng số lượng, không lặp, không đặt lessonSet', () => {
+  assert.deepEqual(availableComprehensionIds(1, catalog), ['c01-01', 'c01-02', 'c01-03']);
+  assert.equal(availableComprehensionIds(2, catalog).length, 4);
+  assert.deepEqual(availableComprehensionIds(26, catalog), []);
+  for (let i = 0; i < 20; i++) {
+    const two = createFreeComprehensionSession(2, 3, new Date(), Math.random, catalog);
+    assert.equal(two.lessonSet, undefined);
+    assert.equal(two.scope, 2);
+    assert.equal(two.items.length, 3);
+    assert.equal(new Set(two.items).size, 3);
+    assert.ok(two.items.every((id) => availableComprehensionIds(2, catalog).includes(id)));
+  }
+  assert.ok(createFreeComprehensionSession(1, 'all', new Date(), Math.random, catalog).items.every((id) => id.startsWith('c01')));
+  assert.equal(createFreeComprehensionSession(2, 20, new Date(), Math.random, catalog).items.length, 4, 'ít mục hơn số yêu cầu thì lấy hết');
+  assert.throws(() => createFreeComprehensionSession(2, 5, new Date(), Math.random, []));
+});
+
+test('phiên tự do: chơi đến hết, validator nhận; thiếu scope hoặc mục ngoài phạm vi thì loại; phiên bài vẫn nhận', () => {
+  const free = createFreeComprehensionSession(2, 'all', new Date(), Math.random, catalog);
+  const midway = applyComprehensionAction(free, 0, { type: 'answer', choice: freeRight(free.items[0]!) }, catalog);
+  assert.deepEqual(validateComprehensionSession(midway, catalog), midway);
+  const done = play(free, freeRight);
+  assert.deepEqual(validateComprehensionSession(done, catalog), done);
+  assert.deepEqual(comprehensionTally(done), { correct: 4, total: 4 });
+
+  assert.equal(validateComprehensionSession({ ...midway, scope: undefined }, catalog), null);
+  assert.equal(validateComprehensionSession({ ...midway, scope: 26 }, catalog), null);
+  assert.equal(validateComprehensionSession({ ...midway, scope: 1, items: ['c02-01', 'c01-01'] }, catalog), null, 'mục bài 2 ngoài phạm vi 1');
+  const lesson = createLessonComprehensionSession(1, new Date(), Math.random, catalog);
+  assert.deepEqual(validateComprehensionSession(lesson, catalog), lesson);
+  assert.equal(comprehensionBackHref(free), '/luyen-tap/nghe-hieu');
+  assert.equal(comprehensionBackHref(lesson), '/hoc/1/bai-tap');
+});
+
+test('điểm hub bỏ qua phiên tự do, kể cả khi hoàn thành mới hơn', () => {
+  const lessonDone = play(createLessonComprehensionSession(1, new Date(), Math.random, catalog), (id) => (id === 'c01-02' ? '1' : right(id)));
+  const freeDone = { ...play(createFreeComprehensionSession(1, 'all', new Date(), Math.random, catalog), right), completedAt: '2999-01-01T00:00:00.000Z' };
+  assert.deepEqual(partScore(1, 'comprehension', { ...noRecords, comprehension: [lessonDone, freeDone] }), { correct: 2, total: 3 });
+  assert.equal(partScore(1, 'comprehension', { ...noRecords, comprehension: [freeDone] }), undefined);
+});
+
+test('gộp sao lưu và kiểm tra phiên cũ nhận phiên tự do', () => {
+  const free = createFreeComprehensionSession(2, 'all', new Date(), Math.random, catalog);
+  const one = applyComprehensionAction(free, 0, { type: 'answer', choice: freeRight(free.items[0]!) }, catalog);
+  assert.deepEqual(mergeComprehensionSessions([free], [one]), [one]);
+  assert.equal(isComprehensionSessionOutdated({ ...free, dataVersion: 'cũ' }), true);
+  assert.equal(isComprehensionSessionOutdated(free), false);
+});
+
+test('cấu hình đã lưu: đọc đúng, bỏ qua giá trị lạ', () => {
+  assert.deepEqual(parseComprehensionConfig('{"scope":7,"count":"all"}'), { scope: 7, count: 'all' });
+  assert.deepEqual(parseComprehensionConfig('{"scope":1,"count":5}'), { scope: 1, count: 5 });
+  for (const bad of [null, '', '{', '{"scope":0,"count":5}', '{"scope":26,"count":5}', '{"scope":3,"count":7}', '{"count":5}']) assert.equal(parseComprehensionConfig(bad), null);
 });

@@ -87,3 +87,21 @@ test('xóa toàn bộ dữ liệu xóa luôn bảng nghe hiểu', async () => {
   await executeWipeAllData();
   assert.equal(await db.comprehensionSessions.count(), 0);
 });
+
+test('phiên tự do (không lessonSet, có scope) đi qua xuất/nhập sao lưu nguyên vẹn; thiếu scope thì bị loại', async () => {
+  const free = session('free', { lessonSet: undefined, scope: 3 });
+  await db.comprehensionSessions.bulkPut([free, finished]);
+  const exported = await createExportData();
+  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  assert.ok(parsed.ok);
+  assert.equal(parsed.data.comprehensionSessions?.length, 2);
+  await executeImport(parsed.data, 'replace');
+  const copy = (await db.comprehensionSessions.get('free'))!;
+  assert.equal(copy.lessonSet, undefined);
+  assert.equal(copy.scope, 3);
+  assert.deepEqual(copy.items, free.items);
+
+  const orphan = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, comprehensionSessions: [{ ...free, scope: undefined }, finished] }));
+  assert.ok(orphan.ok);
+  assert.deepEqual(orphan.data.comprehensionSessions?.map((x) => x.id), ['done']);
+});
