@@ -4,6 +4,7 @@ import { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, ArrowRight, Check, CheckCircle2, X } from 'lucide-react';
 import { FeatureIcon } from '@/components/FeatureIcon';
+import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
 import { Furigana } from '@/components/Furigana';
 import { Accent, ListRow, SectionHeader, SoftScene, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
@@ -15,7 +16,7 @@ import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import { lessonSetHref } from '@/lib/lesson-set';
 import { containsJapanese } from '@/lib/japanese';
 import { answerText, userAnswerFor } from '@/lib/practice';
-import type { PracticeConfig, PracticeSession, QuestionItem } from '@/types';
+import type { MatchingMistake, PracticeConfig, PracticeSession, QuestionItem } from '@/types';
 
 const RESULT_SCENE = {
   src: '/assets/illustrations/scenes/eating-together-v1.webp',
@@ -32,6 +33,7 @@ export function SessionResult({
   mode = 'lesson',
   nextReviewLine,
   userAnswers = {},
+  matchingMistakes = {},
   config,
   hasMoreDue = false,
   onContinueReview,
@@ -45,6 +47,7 @@ export function SessionResult({
   mode?: PracticeConfig['mode'];
   nextReviewLine?: string | null;
   userAnswers?: Record<string, string>;
+  matchingMistakes?: Record<string, MatchingMistake[]>;
   config?: PracticeConfig;
   hasMoreDue?: boolean;
   onContinueReview?: () => void;
@@ -276,25 +279,31 @@ export function SessionResult({
                         <p className="text-base font-medium text-foreground">{q.prompt}</p>
                       )}
 
-                      {/* Câu trả lời của người học bị gạch ngang kèm icon X */}
-                      <div className="flex flex-wrap items-center gap-x-2 text-sm text-destructive">
-                        <X className="size-4 shrink-0" aria-hidden="true" />
-                        <span className="text-xs text-muted-foreground">Bạn trả lời:</span>
-                        {userAnswer && userAnswer.trim().length > 0 ? (
-                          <Furigana text={userAnswer} zoomable={false} className="jp font-medium line-through" />
-                        ) : (
-                          <span className="italic text-muted-foreground">Chưa biết</span>
-                        )}
-                      </div>
+                      {q.type === 'matching' && q.pairs ? (
+                        <MatchingMistakes pairs={q.pairs} userAnswer={userAnswer} mistakes={matchingMistakes[q.id]} />
+                      ) : (
+                        <>
+                          {/* Câu trả lời của người học bị gạch ngang kèm icon X */}
+                          <div className="flex flex-wrap items-center gap-x-2 text-sm text-destructive">
+                            <X className="size-4 shrink-0" aria-hidden="true" />
+                            <span className="text-xs text-muted-foreground">Bạn trả lời:</span>
+                            {userAnswer && userAnswer.trim().length > 0 ? (
+                              <Furigana text={userAnswer} zoomable={false} className="jp font-medium line-through" />
+                            ) : (
+                              <span className="italic text-muted-foreground">Chưa biết</span>
+                            )}
+                          </div>
 
-                      {/* Đáp án đúng kèm icon Check */}
-                      <div className="flex flex-wrap items-center gap-x-2 text-sm text-success">
-                        <Check className="size-4 shrink-0" aria-hidden="true" />
-                        <span className="text-xs text-muted-foreground">Đáp án đúng:</span>
-                        <span className="jp font-medium">
-                          <Furigana text={correctText} zoomable={false} />
-                        </span>
-                      </div>
+                          {/* Đáp án đúng kèm icon Check */}
+                          <div className="flex flex-wrap items-center gap-x-2 text-sm text-success">
+                            <Check className="size-4 shrink-0" aria-hidden="true" />
+                            <span className="text-xs text-muted-foreground">Đáp án đúng:</span>
+                            <span className="jp font-medium">
+                              <Furigana text={correctText} zoomable={false} />
+                            </span>
+                          </div>
+                        </>
+                      )}
 
                       {q.explanationVi && q.explanationVi.trim() !== q.prompt.trim() && <p className="text-sm text-muted-foreground">{q.explanationVi}</p>}
                     </div>

@@ -17,6 +17,8 @@ import { localDayKey } from '@/lib/stats';
 import { containsJapanese } from '@/lib/japanese';
 import { useDueClock } from '@/lib/use-due-clock';
 import { Furigana } from '@/components/Furigana';
+import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
+import { parsePairAnswer } from '@/lib/matching-feedback';
 import { BackLink, Chip } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -153,6 +155,8 @@ export function WeakPointsContent() {
   const listHref = queryHref({ item: null });
   const label = selected ? labels.get(selected.item.targetId) : undefined;
   const mistake = selected?.latestMistake;
+  // Câu ghép cặp lưu đáp án đúng dạng "từ ↔ nghĩa"; dữ liệu cũ cùng khuôn nên hiển thị được như dữ liệu mới.
+  const matchedPair = mistake?.answer.includes(" ↔ ") ? parsePairAnswer(mistake.answer) : null;
   const info = selected && study.key === lessonKey ? study.info.get(selected.item.targetId) : undefined;
 
   return (
@@ -174,8 +178,10 @@ export function WeakPointsContent() {
               <h2 id="weak-answer-heading" className="text-sm font-medium text-muted-foreground">Lần sai gần nhất · {new Date(mistake.occurredAt).toLocaleDateString('vi-VN')}</h2>
               {mistake.context && <p className="text-sm text-muted-foreground">{mistake.context}</p>}
               {mistake.prompt !== label?.jp && <AnswerText text={mistake.prompt} />}
+              {matchedPair ? <MatchingMistakes pairs={[matchedPair]} userAnswer={mistake.userAnswer} /> : <>
               <div><p className="mb-1 text-sm text-muted-foreground">Bạn đã chọn</p><div className="flex items-start gap-3"><X className="mt-1 size-5 shrink-0 text-destructive" aria-hidden="true" /><AnswerText text={mistake.userAnswer?.trim() || 'Chưa trả lời'} /></div></div>
               <div><p className="mb-1 text-sm text-muted-foreground">Đáp án đúng</p><div className="flex items-start gap-3"><Check className="mt-1 size-5 shrink-0 text-success" aria-hidden="true" /><AnswerText text={mistake.answer} className="font-semibold" /></div></div>
+              </>}
             </section> : <p className="py-4 text-sm text-muted-foreground">Chưa có chi tiết câu trả lời cũ.</p>}
             {(mistake?.explanationVi || mistake?.explanationJp || info?.example) && <section aria-labelledby="weak-explanation-heading" className="space-y-3 border-t border-border pt-6">
               <h2 id="weak-explanation-heading" className="text-sm font-medium text-muted-foreground">{mistake?.explanationVi || mistake?.explanationJp ? 'Giải thích' : 'Ví dụ'}</h2>
