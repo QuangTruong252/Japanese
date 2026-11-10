@@ -18,10 +18,12 @@ function Tool({ pressed, onClick, children }: { pressed?: boolean; onClick: () =
   );
 }
 
-/** Nghe lại · Tra từ · Ẩn/Hiện dịch; nằm ở đáy cố định, trên panel câu hỏi. Không có giọng ja-JP thì ẩn nút nghe (nút chết tệ hơn không có nút). */
-export function ReadingToolbar({ lines, lookup, onLookup, showVi, onShowVi }: {
+/** Nghe · Tra từ · Ẩn/Hiện dịch; nằm ở đáy cố định, trên panel câu hỏi. Không có giọng ja-JP thì ẩn nút nghe (nút chết tệ hơn không có nút). */
+export function ReadingToolbar({ lines, rate, lookup, onLookup, showVi, onShowVi }: {
   /** Phát lần lượt từng câu; câu không có mp3 thì đọc bằng giọng trình duyệt. */
   lines: { source: ClipSource; id: string; text: string }[];
+  /** Tốc độ đọc theo cài đặt đọc. */
+  rate: number;
   lookup: boolean;
   onLookup: () => void;
   showVi: boolean;
@@ -36,13 +38,13 @@ export function ReadingToolbar({ lines, lookup, onLookup, showVi, onShowVi }: {
   const listen = () => {
     playLines(
       lines.length,
-      (i) => clipEvents(playClip({ source: lines[i]!.source, id: lines[i]!.id, fallbackText: lines[i]!.text })),
+      (i) => clipEvents(playClip({ source: lines[i]!.source, id: lines[i]!.id, fallbackText: lines[i]!.text }, rate)),
       () => {},
     );
   };
   return (
     <div role="toolbar" aria-label="Công cụ đọc" className="flex divide-x divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      {listenAvailable(voice, lines) && <Tool onClick={listen}><Volume2 className="text-primary" aria-hidden="true" />Nghe lại</Tool>}
+      {listenAvailable(voice, lines) && <Tool onClick={listen}><Volume2 className="text-primary" aria-hidden="true" />Nghe</Tool>}
       <Tool pressed={lookup} onClick={onLookup}><BookOpen aria-hidden="true" />Tra từ</Tool>
       <Tool onClick={onShowVi}><Languages aria-hidden="true" />{showVi ? 'Ẩn dịch' : 'Hiện dịch'}</Tool>
     </div>

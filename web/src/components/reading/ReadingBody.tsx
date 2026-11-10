@@ -84,7 +84,7 @@ export function DialogueView(props: ReadingBodyProps) {
                 <div className="flex min-w-0 items-start gap-2">
                   <div className="min-w-0 flex-1"><Sentence sentence={sentence} {...props} /></div>
                   {/* Câu bài đọc hội thoại trùng id câu thoại bài học nên dùng được mp3 giọng của từng vai. */}
-                  <SpeakButton text={readingSpeakText(sentence.jp)} label={readingSpeakText(sentence.jp)} clip={{ source: 'dialogues', id: sentence.id }} className={SPEAK_CLASS} />
+                  <SpeakButton text={readingSpeakText(sentence.jp)} label={readingSpeakText(sentence.jp)} clip={{ source: 'dialogues', id: sentence.id }} rate={props.display.speed} className={SPEAK_CLASS} />
                 </div>
                 <Collapse open={showVi}>
                   <p className="translation pb-1 text-sm leading-relaxed text-muted-foreground md:text-base">{sentence.vi}</p>

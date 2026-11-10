@@ -110,7 +110,11 @@ test('mọi câu nghe chép, câu thoại bài 1–25 và câu bài đọc hội
   }
   for (const p of json('reading.json').passages) {
     if (p.kind !== 'passage') continue;
-    for (const s of p.sentences) if (!hasClip('reading', s.id)) missing.push(`reading/${s.id}`);
+    for (const s of p.sentences) for (const source of ['reading', 'reading-male'] as const) if (!hasClip(source, s.id)) missing.push(`${source}/${s.id}`);
+  }
+  for (const item of json('comprehension.json').items) {
+    if (item.source.kind !== 'lines') continue;
+    item.source.lines.forEach((_: unknown, i: number) => { if (!hasClip('listening', `${item.id}-${i + 1}`)) missing.push(`listening/${item.id}-${i + 1}`); });
   }
   assert.ok(dialogueIds > 0);
   assert.deepEqual(missing, []);

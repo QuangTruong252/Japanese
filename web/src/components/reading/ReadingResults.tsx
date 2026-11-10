@@ -98,7 +98,7 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
           ))}
         </section>
 
-        <GlossaryHost glossary={passage.glossary}>
+        <GlossaryHost glossary={passage.glossary} rate={display.speed}>
           {({ pick, activeEntryId }) => (
             <div className={cn('rounded-2xl', surfaceClass(display), passage.kind === 'dialogue' && 'p-3 sm:p-4')}>
               <ReadingBody passage={passage} display={display} showVi evidenceIds={evidence?.ids} activeEntryId={activeEntryId} onPick={pick} />

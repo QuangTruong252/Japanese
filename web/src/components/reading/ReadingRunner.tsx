@@ -8,6 +8,8 @@ import { ALargeSmall, ArrowRight, ChevronDown, ChevronLeft, ChevronUp, X } from 
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { stopClip } from '@/lib/audio-clip';
+import { readingClipSource } from '@/lib/reading-clip';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, saveReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
 import { lessonSetHref } from '@/lib/lesson-set';
 import { type ReadingAction } from '@/lib/reading-session';
@@ -94,7 +96,12 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     finally { setBusy(false); }
   }, [busy, current.id, current.revision, current.questionIndex]);
 
-  const changeDisplay = (next: ReadingDisplay) => { setDisplay(next); saveReadingDisplay(next); };
+  const changeDisplay = (next: ReadingDisplay) => {
+    // Chuỗi đang phát đã chốt tốc độ và giọng lúc bấm Nghe; dừng thay vì phát tiếp theo cài đặt cũ (người học bấm Nghe lại).
+    if (next.speed !== display.speed || next.passageVoice !== display.passageVoice) stopClip();
+    setDisplay(next);
+    saveReadingDisplay(next);
+  };
   const dialogue = passage.kind === 'dialogue';
   // Lỗi lưu / phiên hỏng nằm trong panel, nên ép mở để không bị giấu khi thu gọn.
   const expanded = open || !!failed || !!broken;
@@ -142,7 +149,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
       </header>
 
       <div data-reading-scroll className="scrollbar-none min-h-0 flex-1 overflow-y-auto overflow-x-clip pb-4 pt-3">
-        <GlossaryHost glossary={passage.glossary}>
+        <GlossaryHost glossary={passage.glossary} rate={display.speed}>
           {({ pick, activeEntryId }) => (
             <div className={cn('rounded-2xl', surfaceClass(display), dialogue && 'p-3 sm:p-4')}>
               <ReadingBody passage={passage} display={display} showVi={showVi} lookup={lookup} activeEntryId={activeEntryId} onPick={pick} />
@@ -153,7 +160,8 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
 
       <div className="shrink-0 bg-background">
         <ReadingToolbar
-          lines={passage.sentences.map((s) => ({ source: dialogue ? 'dialogues' : 'reading', id: s.id, text: readingSpeakText(s.jp) }))}
+          lines={passage.sentences.map((s) => ({ source: readingClipSource(passage.kind, display.passageVoice, s.id), id: s.id, text: readingSpeakText(s.jp) }))}
+          rate={display.speed}
           lookup={lookup}
           onLookup={() => setLookup((v) => !v)}
           showVi={showVi}
@@ -209,7 +217,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
         </section>
       </div>
 
-      <ReadingDisplaySheet open={sheet} onOpenChange={setSheet} display={display} onChange={changeDisplay} sample={readingSpeakText(passage.sentences[0]!.jp)} />
+      <ReadingDisplaySheet open={sheet} onOpenChange={setSheet} display={display} onChange={changeDisplay} />
     </>
   );
 }

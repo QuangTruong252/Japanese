@@ -87,7 +87,7 @@ export function usePopoverDismiss(box: RefObject<HTMLElement | null>, trigger: H
 }
 
 /** Nội dung chi tiết một mục; popover (tablet/PC) và bottom sheet (mobile) cùng dùng. */
-function GlossaryEntryBody({ entry, style }: { entry: ReadingGlossaryEntry; style?: CSSProperties }) {
+function GlossaryEntryBody({ entry, style, rate }: { entry: ReadingGlossaryEntry; style?: CSSProperties; rate?: number }) {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -140,7 +140,7 @@ function GlossaryEntryBody({ entry, style }: { entry: ReadingGlossaryEntry; styl
               {added ? <Check className="size-5 text-success" aria-hidden="true" /> : <Plus className="size-5" aria-hidden="true" />}
             </Button>
           )}
-          <SpeakButton text={speakText} label={label} className={SPEAK_CLASS} />
+          <SpeakButton text={speakText} label={label} rate={rate} className={SPEAK_CLASS} />
           <Button type="button" variant="outline" size="icon" className="size-11 rounded-xl" aria-label={copied ? 'Đã sao chép' : 'Sao chép'} onClick={() => void copy()}>
             {copied ? <Check className="size-5 text-success" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
           </Button>
@@ -185,7 +185,7 @@ export const entryDialogLabel = (entry: ReadingGlossaryEntry) => `Nghĩa của $
 
 export { GlossaryEntryBody };
 
-export function GlossaryPopover({ entry, anchor, onClose }: { entry: ReadingGlossaryEntry; anchor: PopoverAnchor; onClose: () => void }) {
+export function GlossaryPopover({ entry, anchor, onClose, rate }: { entry: ReadingGlossaryEntry; anchor: PopoverAnchor; onClose: () => void; rate?: number }) {
   const box = useRef<HTMLDivElement>(null);
   usePopoverDismiss(box, anchor.trigger, onClose);
   return (
@@ -202,7 +202,7 @@ export function GlossaryPopover({ entry, anchor, onClose }: { entry: ReadingGlos
         style={{ left: anchor.arrowX }}
         className={cn('absolute size-3 -translate-x-1/2 rotate-45 border-border bg-popover', anchor.side === 'above' ? '-bottom-1.5 border-b border-r' : '-top-1.5 border-l border-t')}
       />
-      <GlossaryEntryBody entry={entry} style={{ maxHeight: anchor.maxHeight }} />
+      <GlossaryEntryBody entry={entry} style={{ maxHeight: anchor.maxHeight }} rate={rate} />
     </div>
   );
 }

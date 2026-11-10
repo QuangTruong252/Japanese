@@ -19,6 +19,7 @@ export function SpeakButton({
   className,
   pitch,
   clip,
+  rate,
 }: {
   text: string;
   label: string;
@@ -29,6 +30,8 @@ export function SpeakButton({
   pitch?: number;
   /** Câu có mp3 tạo sẵn: phát mp3, thiếu hoặc lỗi thì đọc `text` bằng giọng trình duyệt. */
   clip?: { source: ClipSource; id: string };
+  /** Tốc độ đọc; bỏ trống thì tốc độ chuẩn. */
+  rate?: number;
 }) {
   const [hasVoice, setHasVoice] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -52,10 +55,10 @@ export function SpeakButton({
     const done = () => { if (isLatest()) setSpeaking(false); };
     if (clip) {
       setSpeaking(true);
-      void playClip({ ...clip, fallbackText: text }, 1, undefined, pitch).then(done);
+      void playClip({ ...clip, fallbackText: text }, rate ?? 1, undefined, pitch).then(done);
       return;
     }
-    const utterance = speak(text, undefined, undefined, pitch);
+    const utterance = speak(text, rate, undefined, pitch);
     if (!utterance) return;
     setSpeaking(true);
     utterance.addEventListener('end', done);

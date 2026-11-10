@@ -1,6 +1,6 @@
 // Tạo audio VOICEVOX cho câu thoại và câu nghe, kèm kiểm cách đọc so với furigana.
-//   node scripts/voicevox/build-audio.mjs <dialogues|dictation|reading> [--lessons 1-3] [--out <thư mục>]
-//     reading chỉ lấy bài đọc kind 'passage' (không có số bài nên --lessons không lọc được).
+//   node scripts/voicevox/build-audio.mjs <dialogues|dictation|reading|reading-male|listening> [--lessons 1-3] [--out <thư mục>]
+//     reading (giọng nữ) và reading-male (giọng nam) chỉ lấy bài đọc kind 'passage' (không có số bài nên --lessons không lọc được).
 //   node scripts/voicevox/build-audio.mjs export [--from <thư mục audio>] [--to web/public/assets/audio]
 //     đổi WAV (trừ câu needs-review) sang mp3 cho app và ghi web/src/data/n5/audio-index.json; không cần engine.
 // Cần engine đang chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021
@@ -15,6 +15,12 @@ import { cacheHit, kanaSpeechText, readingMatches, recheckReading, speechText } 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const data = path.join(root, 'web/src/data/n5');
 const API = 'http://127.0.0.1:50021';
+
+// Đoạn văn có hai bản, người học chọn: nữ là giọng Mai, nam là giọng thầy Mori (cùng giọng trong characters.json).
+const PASSAGE_VOICES = {
+  reading: { speaker: '冥鳴ひまり', style: 'ノーマル' },
+  'reading-male': { speaker: '青山龍星', style: 'しっとり' },
+};
 
 // Câu nghe không thuộc nhân vật nào nên dùng một người dẫn cố định.
 const NARRATOR = { speaker: 'No.7', style: 'ノーマル' };
@@ -36,7 +42,7 @@ function exportMp3(argv) {
   const ffmpeg = process.env.FFMPEG || 'ffmpeg';
   const { sentences } = readJson(path.join(opts.from, 'manifest.json'));
   const approved = sentences.filter((e) => e.reading !== 'needs-review');
-  const index = { credits: [...new Set(approved.map((e) => `VOICEVOX:${e.voice.speaker}`))].sort(), dictation: [], dialogues: [], reading: [] };
+  const index = { credits: [...new Set(approved.map((e) => `VOICEVOX:${e.voice.speaker}`))].sort(), dictation: [], dialogues: [], reading: [], 'reading-male': [], listening: [] };
   const stateFile = path.join(opts.from, 'export-state.json');
   const state = existsSync(stateFile) ? readJson(stateFile) : {};
   let converted = 0;
@@ -57,14 +63,14 @@ function exportMp3(argv) {
     converted++;
   }
   writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n');
-  for (const k of ['dictation', 'dialogues', 'reading']) index[k].sort();
+  for (const k of ['dictation', 'dialogues', 'reading', 'reading-male', 'listening']) index[k].sort();
   writeFileSync(path.join(data, 'audio-index.json'), JSON.stringify(index, null, 2) + '\n');
   console.log(`export: ${approved.length} câu (xuất mới ${converted}, giữ nguyên ${approved.length - converted}), bỏ ${sentences.length - approved.length} câu needs-review`);
 }
 
 function parseArgs(argv) {
   const [source, ...rest] = argv;
-  if (!['dialogues', 'dictation', 'reading'].includes(source)) fail('Dùng: build-audio.mjs <dialogues|dictation|reading> [--lessons 1-3] [--out <thư mục>]');
+  if (!['dialogues', 'dictation', 'reading', 'reading-male', 'listening'].includes(source)) fail('Dùng: build-audio.mjs <dialogues|dictation|reading|reading-male|listening> [--lessons 1-3] [--out <thư mục>]');
   const opts = { source, lessons: null, out: path.join(root, '.work/20261105-after-lesson/audio') };
   for (let i = 0; i < rest.length; i += 2) {
     if (rest[i] === '--lessons') {
@@ -102,20 +108,27 @@ function collectItems({ source, lessons }) {
       .sentences.filter((s) => !lessons || lessons(s.lesson))
       .map((s) => ({ id: s.id, jp: s.jp, voice: NARRATOR }));
   }
-  if (source === 'reading') return passageItems(readJson(path.join(data, 'reading.json')).passages, NARRATOR);
+  if (source in PASSAGE_VOICES) return passageItems(readJson(path.join(data, 'reading.json')).passages, PASSAGE_VOICES[source]);
   const characters = readJson(path.join(data, 'characters.json'));
   const items = [];
+  // Mỗi dòng thoại một clip theo giọng nhân vật, id `<idNguồn>-<số dòng>`.
+  const addLines = (id, lines) =>
+    lines.forEach((line, i) => {
+      const voice = characters[line.speaker]?.voice;
+      if (!voice) fail(`Nhân vật "${line.speaker}" (${id}) chưa có voice trong characters.json`);
+      items.push({ id: `${id}-${i + 1}`, jp: line.jp, voice });
+    });
+  if (source === 'listening') {
+    for (const item of readJson(path.join(data, 'comprehension.json')).items) {
+      if (item.source.kind === 'lines' && (!lessons || lessons(item.lesson))) addLines(item.id, item.source.lines);
+    }
+    return items;
+  }
   for (let n = 1; ; n++) {
     const file = path.join(data, 'lessons', `lesson-${String(n).padStart(2, '0')}.json`);
     if (!existsSync(file)) break;
     if (lessons && !lessons(n)) continue;
-    for (const dialogue of readJson(file).dialogues ?? []) {
-      dialogue.lines.forEach((line, i) => {
-        const voice = characters[line.speaker]?.voice;
-        if (!voice) fail(`Nhân vật "${line.speaker}" (${dialogue.id}) chưa có voice trong characters.json`);
-        items.push({ id: `${dialogue.id}-${i + 1}`, jp: line.jp, voice });
-      });
-    }
+    for (const dialogue of readJson(file).dialogues ?? []) addLines(dialogue.id, dialogue.lines);
   }
   return items;
 }
