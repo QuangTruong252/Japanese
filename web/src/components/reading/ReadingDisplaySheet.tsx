@@ -37,7 +37,7 @@ export function ReadingDisplaySheet({ open, onOpenChange, display, onChange }: {
               <X aria-hidden="true" className="size-5" />
             </DialogPrimitive.Close>
           </div>
-          <div className="scrollbar-none flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pb-2 sm:px-6">
+          <div className="scroll-fade flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pb-2 sm:px-6">
           <div>
             <label htmlFor="reading-font-size" className={legend}>Cỡ chữ</label>
             <input

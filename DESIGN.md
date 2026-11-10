@@ -79,6 +79,7 @@ hay `line-clamp` nội dung học. Icon và chevron giữ kích thước, bám d
 - Kiểm 768, 1024 (hẹp nhất có sidebar) và 1280. Nút và ô không kéo giãn quá ~640 px.
 - Khoảng cách: giữa các mục `space-y-8`; giữa các dòng `space-y-2`; trong thẻ `p-5 sm:p-6`.
 - Vùng chạm tối thiểu 44 px. Không lồng thẻ trong thẻ.
+- Thanh cuộn ẩn ở mọi phần tử bằng một quy tắc chung (`globals.css`), cuộn chuột/chạm/bàn phím vẫn chạy; không gắn class ẩn từng chỗ. Vùng cuộn dọc của màn phiên và sheet thêm `scroll-fade`: mép trên/dưới mờ dần chỉ khi còn nội dung theo hướng đó (trình duyệt chưa hỗ trợ thì không mờ). Vùng cuộn focus được dùng vòng focus `ring-inset` vì mặt nạ mờ cắt phần vẽ ra ngoài khung.
 
 Điều hướng học (G1 duyệt 2026-10-27, `design/navigation/`): Home có bốn lối luyện cố định;
 Luyện tập là danh mục phương thức, Bài tập là màn cấu hình riêng có quay lại. Không đặt danh mục
@@ -91,7 +92,7 @@ có đích chính riêng. Nhãn phụ “Chép chính tả” dùng để phân 
 |---|---|---|
 | `SoftScene` | Tranh đầu màn | Mép trên và dưới xé giấy có viền xơ sáng (`.paper-tear`); khối chữ ngay dưới chỉ lấn `-mt-1.5`, không che mép xé. Khối giấy đè lên chân tranh dùng `.paper-tear-above` (đặt `--tear-paper` bằng màu khối). Tràn mép trên mobile: `-mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full`. Chiều cao và `object-position` theo màn để không cắt mặt nhân vật. |
 | `PaperCloud` | Chữ đặt trên/sát tranh | Nền giấy mờ viền sau khối chữ; tự đổi theo theme. |
-| `TornCard` | **Một** hành động chính của màn | Mép giấy xé mềm lồi lõm cả 4 cạnh (mask 9 mảnh) kèm viền xơ sáng, quầng accent góc trên phải. Nhãn nhỏ trong thẻ: serif đỏ dạng `/ Hôm nay /`. |
+| `TornCard` | **Một** hành động chính của màn | Mép giấy xé mềm lồi lõm cả 4 cạnh (mask 9 mảnh) kèm viền xơ sáng, quầng accent góc trên phải. Bản tối là giấy Kraft tối (nền `oklch(0.255 0.026 62)`, quầng `oklch(0.32 0.04 60 / 0.5)`, xơ `oklch(0.33 0.03 62)`; chữ ≥ 5.7:1). Nhãn nhỏ trong thẻ: serif đỏ dạng `/ Hôm nay /`. |
 | `SectionHeader` | Đầu mỗi mục | Tiêu đề sans + nút viên thuốc tùy chọn ("Xem tất cả ›"). |
 | `ListRow` | Việc phụ, danh sách điều hướng | Ô icon 36 px (icon 24 px), tiêu đề, chữ phụ, chevron; cả dòng là link. |
 | `PartRow` | Các phần của bài | Ô icon 40 px, tiêu đề + số liệu cùng hàng (số liệu `text-sm text-muted-foreground/80`), ảnh nhỏ 48 px trong khung `bg-secondary`. |

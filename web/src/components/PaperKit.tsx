@@ -327,7 +327,7 @@ export function BookSpread({
   className?: string;
 }) {
   const stickyCls =
-    'lg:sticky lg:top-[var(--sticky-top,1.5rem)] lg:max-h-[calc(100dvh-var(--sticky-top,1.5rem)-1.5rem)] lg:self-start lg:overflow-y-auto scrollbar-none';
+    'lg:sticky lg:top-[var(--sticky-top,1.5rem)] lg:max-h-[calc(100dvh-var(--sticky-top,1.5rem)-1.5rem)] lg:self-start lg:overflow-y-auto';
   const narrow = leftWidth === 'narrow';
   return (
     <div

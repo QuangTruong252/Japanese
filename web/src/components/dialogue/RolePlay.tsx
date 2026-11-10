@@ -134,7 +134,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
 
       {state.phase === 'pick' && (
         <>
-          <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto pb-4">
+          <div className="scroll-fade min-h-0 flex-1 overflow-y-auto pb-4">
             <div className="lg:grid lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-8">
               <div>
                 {dialogue.illustration && (
@@ -189,7 +189,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
 
       {state.phase === 'session' && (
         <>
-          <div ref={scrollArea} role="region" aria-label="Đoạn hội thoại" tabIndex={0} className="scrollbar-none min-h-0 flex-1 overflow-y-auto rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring md:mx-auto md:w-full md:max-w-[47.5rem]">
+          <div ref={scrollArea} role="region" aria-label="Đoạn hội thoại" tabIndex={0} className="scroll-fade min-h-0 flex-1 overflow-y-auto rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring md:mx-auto md:w-full md:max-w-[47.5rem]">
             <ol aria-live="polite" aria-relevant="additions text" className="flex flex-col gap-6 py-5 md:gap-8">
               {view.visibleLines.map(({ line, index, isOwn, hidden }) => {
                 const speaker = dialogue.roles.find((item) => item.id === line.speaker)!;
@@ -232,7 +232,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
       )}
 
       {state.phase === 'done' && (
-        <div className="scrollbar-none flex min-h-0 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto py-8 text-center">
+        <div className="scroll-fade flex min-h-0 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto py-8 text-center">
           <RoleAvatar role={role} size={48} />
           <h1 className="font-serif text-3xl font-semibold">Xong</h1>
           <p className="text-sm text-muted-foreground">Vai <Furigana text={role.name} zoomable={false} /> · {view.total} câu</p>

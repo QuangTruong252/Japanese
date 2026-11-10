@@ -148,7 +148,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
         </Button>
       </header>
 
-      <div data-reading-scroll className="scrollbar-none min-h-0 flex-1 overflow-y-auto overflow-x-clip pb-4 pt-3">
+      <div data-reading-scroll className="scroll-fade min-h-0 flex-1 overflow-y-auto overflow-x-clip pb-4 pt-3">
         <GlossaryHost glossary={passage.glossary} rate={display.speed}>
           {({ pick, activeEntryId }) => (
             <div className={cn('rounded-2xl', surfaceClass(display), dialogue && 'p-3 sm:p-4')}>

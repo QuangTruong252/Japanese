@@ -171,6 +171,13 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+  /* Mọi vùng cuộn ẩn thanh cuộn (chuột, chạm, bàn phím vẫn cuộn); không màn nào phải nhớ gắn class. */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
   ::selection {
     background: var(--accent);
     color: var(--accent-foreground);
@@ -268,12 +275,12 @@
   --tear-fibre: color-mix(in oklch, var(--card) 40%, var(--background));
 }
 .dark .torn-card-shadow {
-  --tear-fibre: color-mix(in oklch, var(--foreground) 24%, var(--card));
+  --tear-fibre: oklch(0.33 0.03 62);
 }
 .dark .torn-card {
   background:
-    radial-gradient(circle at 80% 20%, color-mix(in oklch, var(--accent) 15%, transparent), transparent 60%),
-    color-mix(in oklch, var(--foreground) 7%, var(--card));
+    radial-gradient(circle at 80% 20%, oklch(0.32 0.04 60 / 0.5), transparent 60%),
+    oklch(0.255 0.026 62);
 }
 .torn-card-shadow::before {
   content: "";
@@ -472,10 +479,33 @@ input[type="search"]::-webkit-search-decoration {
   }
 }
 
-/* Ẩn thanh cuộn nhưng vẫn cuộn được (chạm, con lăn, bàn phím) */
-@utility scrollbar-none {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
+/*
+ * Vùng cuộn dọc mờ mép khi còn nội dung theo hướng đó: mép trên mờ dần khi đã cuộn xuống, mép dưới mờ dần
+ * cho tới khi chạm cuối. Không cuộn được thì timeline không chạy nên không mờ. Trình duyệt chưa hỗ trợ
+ * scroll-driven animation thì chỉ là không mờ. Mờ theo vị trí cuộn, không có animation theo thời gian.
+ */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes fade-top-in {
+  to { --fade-top: 2rem; }
+}
+@keyframes fade-bottom-out {
+  from { --fade-bottom: 2rem; }
+  to { --fade-bottom: 0px; }
+}
+@utility scroll-fade {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+    animation: fade-top-in linear both, fade-bottom-out linear both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range: 0 2rem, calc(100% - 2rem) 100%;
   }
 }
