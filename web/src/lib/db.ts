@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import type { AudioFileRecord, PracticeSession, ReviewItem, PendingSyncRecord, WritingCard } from '@/types';
+import type { AudioFileRecord, LessonSetResult, PracticeSession, ReviewItem, PendingSyncRecord, WritingCard } from '@/types';
 import type { DictationSession } from './dictation-session.ts';
 import type { ComprehensionSession } from './comprehension-session.ts';
 import type { TranslationSession } from './translation-session.ts';
@@ -17,6 +17,7 @@ export class AppDatabase extends Dexie {
   reviewItems!: Table<ReviewItem, string>;
   practiceSessions!: Table<PracticeSession, string>;
   pendingSync!: Table<PendingSyncRecord, string>;
+  lessonSetResults!: Table<LessonSetResult, [number, string]>;
 
   constructor() {
     super('JapaneseLearningDB');
@@ -50,6 +51,8 @@ export class AppDatabase extends Dexie {
     this.version(7).stores({ answerHistory: 'id, targetId, sessionId, occurredAt' }).upgrade(() => {});
     // Phiên Nghe hiểu của Bài tập bài N: giữ thứ tự mục và câu đã trả lời để thoát giữa chừng vẫn làm tiếp.
     this.version(8).stores({ comprehensionSessions: 'id, updatedAt' });
+    // Bản chụp điểm Bài tập bài N lấy từ máy chủ (mỗi bài × phần một hàng); không xuất sao lưu vì kéo lại được.
+    this.version(9).stores({ lessonSetResults: '[lesson+part]' });
   }
 }
 

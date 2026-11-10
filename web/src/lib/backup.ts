@@ -433,10 +433,12 @@ export async function executeImport(
   let readingCount = 0;
   let readingDuplicates = 0;
 
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults], async () => {
     if (mode === 'replace') {
       await db.reviewItems.clear();
       await db.practiceSessions.clear();
+      // Bản chụp điểm từ máy chủ; máy chủ cũng bị xóa theo gói replace nên kéo lại sẽ khớp với dữ liệu mới.
+      await db.lessonSetResults.clear();
       finalReviews = importData.reviewItems;
       finalSessions = importData.practiceSessions;
     } else {
@@ -548,7 +550,7 @@ export async function wipeAllLocalData(): Promise<void> {
 }
 
 export async function executeWipeAllData(): Promise<void> {
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults], async () => {
     await db.reviewItems.clear();
     await db.practiceSessions.clear();
     await db.pendingSync.clear();
@@ -558,6 +560,7 @@ export async function executeWipeAllData(): Promise<void> {
     await db.comprehensionSessions.clear();
     await db.readingSessions.clear();
     await db.answerHistory.clear();
+    await db.lessonSetResults.clear();
   });
 
   if (typeof window !== 'undefined') {

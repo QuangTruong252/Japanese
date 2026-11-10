@@ -325,10 +325,10 @@ for (const mode of ['replace', 'merge'] as const) {
       };
       t.mock.method(db, 'transaction', async (access: unknown, tables: unknown, run: () => Promise<unknown>) => {
         assert.equal(access, 'rw');
-        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory]);
+        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults]);
         return run();
       });
-      for (const table of [db.reviewItems, db.practiceSessions]) {
+      for (const table of [db.reviewItems, db.practiceSessions, db.lessonSetResults]) {
         t.mock.method(table, 'clear', async () => {});
         t.mock.method(table, 'toArray', async () => []);
         t.mock.method(table, 'bulkPut', async () => '');
@@ -360,7 +360,7 @@ for (const mode of ['replace', 'merge'] as const) {
 }
 
 test('executeWipeAllData: clears writing cards in the same transaction as other learning tables', async (t) => {
-  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory];
+  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults];
   let inside = false;
   t.mock.method(db, 'transaction', async (access: unknown, actual: unknown, run: () => Promise<void>) => {
     assert.equal(access, 'rw'); assert.deepEqual(actual, tables);
@@ -370,6 +370,25 @@ test('executeWipeAllData: clears writing cards in the same transaction as other 
   await executeWipeAllData();
   for (const clear of clears) assert.equal(clear.mock.callCount(), 1);
 });
+
+for (const mode of ['merge', 'replace'] as const) {
+  test(`lessonSetResults: nhập ${mode} ${mode === 'replace' ? 'xóa' : 'giữ'} bản chụp điểm từ máy chủ`, async (t) => {
+    t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<unknown>) => run());
+    for (const table of [db.reviewItems, db.practiceSessions]) {
+      t.mock.method(table, 'clear', async () => {});
+      t.mock.method(table, 'toArray', async () => []);
+      t.mock.method(table, 'bulkPut', async () => '');
+    }
+    t.mock.method(db.pendingSync, 'add', async () => 'sync');
+    const clear = t.mock.method(db.lessonSetResults, 'clear', async () => {});
+    const data: ParsedImportData = {
+      fileName: 'test.json', schemaVersion: 1, app: 'minna-n5', exportedAt: '2026-11-01T00:00:00.000Z',
+      reviewItems: [], practiceSessions: [], skippedReviewItemsCount: 0, skippedSessionsCount: 0, skippedWritingCardsCount: 0,
+    };
+    await executeImport(data, mode);
+    assert.equal(clear.mock.callCount(), mode === 'replace' ? 1 : 0);
+  });
+}
 
 test('dictation backup roundtrip rejects corrupt snapshots and does not erase all-invalid data', () => {
   const session = createDictationSession('2026-10-27', 10);
@@ -389,7 +408,7 @@ for (const mode of ['merge', 'replace'] as const) {
     const base = createDictationSession('2026-10-27', 10);
     const progressed = answerDictation(base, 0, base.sentences[0].kana);
     t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<unknown>) => run());
-    for (const table of [db.reviewItems, db.practiceSessions, db.writingCards]) {
+    for (const table of [db.reviewItems, db.practiceSessions, db.writingCards, db.lessonSetResults]) {
       t.mock.method(table, 'clear', async () => {});
       t.mock.method(table, 'toArray', async () => []);
       t.mock.method(table, 'bulkPut', async () => '');
@@ -437,7 +456,7 @@ for (const mode of ['merge', 'replace'] as const) {
     const base = createTranslationSession(1, 'vi-jp', 5);
     const progressed = applyTranslationAction(base, 0, { type: 'unknown' });
     t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<unknown>) => run());
-    for (const table of [db.reviewItems, db.practiceSessions, db.writingCards, db.dictationSessions]) {
+    for (const table of [db.reviewItems, db.practiceSessions, db.writingCards, db.dictationSessions, db.lessonSetResults]) {
       t.mock.method(table, 'clear', async () => {});
       t.mock.method(table, 'toArray', async () => []);
       t.mock.method(table, 'bulkPut', async () => '');
@@ -462,7 +481,7 @@ test('wipe clears translation sessions and the saved translation config', async 
   t.mock.method(db.comprehensionSessions, 'clear', async () => {});
   t.mock.method(db.answerHistory, 'clear', async () => {});
   const readingClear = t.mock.method(db.readingSessions, 'clear', async () => {});
-  for (const table of [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions]) t.mock.method(table, 'clear', async () => {});
+  for (const table of [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.lessonSetResults]) t.mock.method(table, 'clear', async () => {});
   t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<void>) => run());
   const removed: string[] = [];
   const windowDesc = Object.getOwnPropertyDescriptor(globalThis, 'window');
@@ -538,7 +557,7 @@ for (const mode of ['merge', 'replace'] as const) {
   test(`reading ${mode} import: backup cũ không động vào bảng đọc, mảng rỗng chỉ xóa khi replace`, async (t) => {
     const local = progressedReading();
     t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<unknown>) => run());
-    for (const table of [db.reviewItems, db.practiceSessions, db.writingCards, db.dictationSessions, db.translationSessions]) {
+    for (const table of [db.reviewItems, db.practiceSessions, db.writingCards, db.dictationSessions, db.translationSessions, db.lessonSetResults]) {
       t.mock.method(table, 'clear', async () => {});
       t.mock.method(table, 'toArray', async () => []);
       t.mock.method(table, 'bulkPut', async () => '');

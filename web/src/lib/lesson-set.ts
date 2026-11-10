@@ -1,4 +1,4 @@
-import type { LessonSetPart, LessonSetRef, PracticeConfig, PracticeSession, QuestionItem } from '../types/index.ts';
+import type { LessonSetPart, LessonSetRef, LessonSetResult, PracticeConfig, PracticeSession, QuestionItem } from '../types/index.ts';
 import type { ReadingPassage, ReadingSession } from '../types/reading.ts';
 import { DICTATION_SENTENCES, type DictationSentence } from './dictation.ts';
 import type { DictationSession } from './dictation-session.ts';
@@ -117,45 +117,80 @@ export interface LessonSetRecords {
   comprehension: readonly ComprehensionSession[];
   translation: readonly TranslationSession[];
   reading: readonly ReadingSession[];
+  /** Kết quả kéo từ máy chủ (phiên làm trên máy khác); thiếu thì chỉ tính phiên trên máy này. */
+  remote?: readonly LessonSetResult[];
 }
 
-function latest<T extends { lessonSet?: LessonSetRef }>(
-  sessions: readonly T[],
-  ref: LessonSetRef,
+/** Một loại phiên: các phần nó chấm điểm và cách lấy (id, mốc hoàn thành, điểm) từ một phiên. */
+interface ResultSource {
+  parts: readonly LessonSetPart[];
+  finished: (r: LessonSetRecords) => { lessonSet?: LessonSetRef; id: string; at: string | undefined; score: PartScore }[];
+}
+
+function source<T extends { id: string; lessonSet?: LessonSetRef }>(
+  parts: readonly LessonSetPart[],
+  sessions: (r: LessonSetRecords) => readonly T[],
   finishedAt: (s: T) => string | undefined,
   score: (s: T) => PartScore,
-): PartScore | undefined {
-  let best: { at: number; s: T } | undefined;
-  for (const s of sessions) {
-    const at = Date.parse(finishedAt(s) ?? '');
-    if (s.lessonSet?.lesson !== ref.lesson || s.lessonSet.part !== ref.part || !Number.isFinite(at)) continue;
-    if (!best || at > best.at) best = { at, s };
-  }
-  return best && score(best.s);
+): ResultSource {
+  return { parts, finished: (r) => sessions(r).map((s) => ({ lessonSet: s.lessonSet, id: s.id, at: finishedAt(s), score: score(s) })) };
 }
+
+const correctCount = (answers: readonly { correct: boolean }[]) => answers.filter((a) => a.correct).length;
+
+const SOURCES: readonly ResultSource[] = [
+  source(['vocab', 'grammar'], (r) => r.practice, (s) => s.createdAt, (s) => ({ correct: s.correctCount, total: s.totalQuestions })),
+  source(['dictation'], (r) => r.dictation, (s) => s.completedAt, (s) => ({ correct: correctCount(s.answers), total: s.sentences.length })),
+  source(['comprehension'], (r) => r.comprehension, (s) => s.completedAt, (s) => ({ correct: correctCount(s.answers), total: s.items.length })),
+  source(['translation'], (r) => r.translation, (s) => s.completedAt, (s) => ({ correct: correctCount(s.answers), total: s.items.length })),
+  source(['reading'], (r) => r.reading, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a, i) => s.passage.questions[i]?.correctOptionId === a.selectedOptionId).length, total: s.passage.questions.length })),
+];
+
+const resultKey = (r: LessonSetRef) => `${r.lesson}:${r.part}`;
+
+/** Phiên hoàn thành gần nhất của mỗi (bài, phần) trong các phiên trên máy này (phiên dở và nhãn sai dạng bị bỏ). */
+export function latestResults(records: LessonSetRecords): LessonSetResult[] {
+  const best = new Map<string, { at: number; result: LessonSetResult }>();
+  for (const src of SOURCES) {
+    for (const s of src.finished(records)) {
+      const ref = parseLessonSet(s.lessonSet);
+      const at = Date.parse(s.at ?? '');
+      if (!ref || !s.at || !src.parts.includes(ref.part) || !Number.isFinite(at)) continue;
+      const cur = best.get(resultKey(ref));
+      if (!cur || at > cur.at) best.set(resultKey(ref), { at, result: { ...ref, sessionId: s.id, ...s.score, completedAt: s.at } });
+    }
+  }
+  return [...best.values()].map((b) => b.result);
+}
+
+/** Kết quả mới hơn thắng giữa phiên trên máy này và bản từ máy chủ; hòa thì giữ bản trên máy này. */
+export function newerResult(local: LessonSetResult | undefined, remote: LessonSetResult | undefined): LessonSetResult | undefined {
+  if (!local || !remote) return local ?? remote;
+  return Date.parse(remote.completedAt) > Date.parse(local.completedAt) ? remote : local;
+}
+
+function bestResults(records: LessonSetRecords): Map<string, LessonSetResult> {
+  const local = new Map(latestResults(records).map((r) => [resultKey(r), r]));
+  const merged = new Map(local);
+  for (const r of records.remote ?? []) {
+    const parsed = parseLessonSet(r);
+    if (parsed && Number.isFinite(Date.parse(r.completedAt))) merged.set(resultKey(r), newerResult(local.get(resultKey(r)), r)!);
+  }
+  return merged;
+}
+
+const toScore = (r: LessonSetResult | undefined): PartScore | undefined => r && { correct: r.correct, total: r.total };
 
 /** Điểm của phiên hoàn thành gần nhất của phần; undefined khi chưa làm. */
 export function partScore(lesson: number, part: LessonSetPart, records: LessonSetRecords): PartScore | undefined {
-  const ref = { lesson, part };
-  switch (part) {
-    case 'vocab':
-    case 'grammar':
-      return latest(records.practice, ref, (s) => s.createdAt, (s) => ({ correct: s.correctCount, total: s.totalQuestions }));
-    case 'dictation':
-      return latest(records.dictation, ref, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a) => a.correct).length, total: s.sentences.length }));
-    case 'comprehension':
-      return latest(records.comprehension, ref, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a) => a.correct).length, total: s.items.length }));
-    case 'translation':
-      return latest(records.translation, ref, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a) => a.correct).length, total: s.items.length }));
-    case 'reading':
-      return latest(records.reading, ref, (s) => s.completedAt, (s) => ({ correct: s.answers.filter((a, i) => s.passage.questions[i]?.correctOptionId === a.selectedOptionId).length, total: s.passage.questions.length }));
-  }
+  return toScore(bestResults(records).get(resultKey({ lesson, part })));
 }
 
 export function partScores(lesson: number, parts: readonly LessonSetPart[], records: LessonSetRecords): Partial<Record<LessonSetPart, PartScore>> {
   const scores: Partial<Record<LessonSetPart, PartScore>> = {};
+  const results = bestResults(records);
   for (const part of parts) {
-    const score = partScore(lesson, part, records);
+    const score = toScore(results.get(resultKey({ lesson, part })));
     if (score) scores[part] = score;
   }
   return scores;

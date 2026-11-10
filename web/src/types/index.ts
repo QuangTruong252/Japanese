@@ -182,6 +182,14 @@ export interface LessonSetRef {
   part: LessonSetPart;
 }
 
+/** Kết quả phiên hoàn thành gần nhất của một phần; đồng bộ giữa các máy thay cho từng phiên. */
+export interface LessonSetResult extends LessonSetRef {
+  sessionId: string;
+  correct: number;
+  total: number;
+  completedAt: string;
+}
+
 export interface PracticeConfig {
   source?: 'weak-points';
   lessonSet?: LessonSetRef;

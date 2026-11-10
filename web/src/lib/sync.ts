@@ -1,5 +1,5 @@
 import { db } from './db.ts';
-import { parseLessonSet } from './lesson-set.ts';
+import { syncLessonSetResults } from './lesson-set-sync.ts';
 import { isSupabaseConfigured, createClient } from './supabase/client.ts';
 import type { Card } from 'ts-fsrs';
 import type { ExerciseType, PracticeSession, ReviewItem, TargetType } from '../types/index.ts';
@@ -21,8 +21,6 @@ interface SupabaseReviewRow {
 
 interface SupabaseSessionRow {
   id: string;
-  /** Cột này có từ migration 0002; máy chủ chưa chạy migration thì không có. */
-  lesson_set?: unknown;
   selected_lessons?: number[];
   exercise_types?: string[];
   total_questions: number;
@@ -270,26 +268,22 @@ async function pullRemoteChanges(
 
   const { data: sessionRows } = await sessionsQuery;
   if (isCurrent() && sessionRows && sessionRows.length > 0) {
-    const incomingSessions: PracticeSession[] = (sessionRows as unknown as SupabaseSessionRow[]).map((s) => {
-      const lessonSet = parseLessonSet(s.lesson_set);
-      return {
-        id: s.id,
-        selectedLessons: s.selected_lessons ?? [],
-        exerciseTypes: (s.exercise_types ?? []) as ExerciseType[],
-        totalQuestions: s.total_questions,
-        correctCount: s.correct_count,
-        accuracyRate: Number.parseFloat(s.accuracy_rate) || 0,
-        durationSeconds: s.duration_seconds,
-        createdAt: s.created_at,
-        ...(lessonSet && { lessonSet }),
-      };
-    });
+    const incomingSessions: PracticeSession[] = (sessionRows as unknown as SupabaseSessionRow[]).map((s) => ({
+      id: s.id,
+      selectedLessons: s.selected_lessons ?? [],
+      exerciseTypes: (s.exercise_types ?? []) as ExerciseType[],
+      totalQuestions: s.total_questions,
+      correctCount: s.correct_count,
+      accuracyRate: Number.parseFloat(s.accuracy_rate) || 0,
+      durationSeconds: s.duration_seconds,
+      createdAt: s.created_at,
+    }));
 
     await db.transaction('rw', db.practiceSessions, async () => {
       if (!isCurrent()) return;
-      // Máy chủ chưa có cột lessonSet hoặc hàng cũ chưa gắn: bản kéo về không được xóa dấu "đã làm" đang có trên máy này.
+      // practice_sessions trên máy chủ không có lessonSet: bản kéo về không được xóa dấu "đã làm" đang có trên máy này.
       const local = await db.practiceSessions.bulkGet(incomingSessions.map((s) => s.id));
-      incomingSessions.forEach((s, i) => { if (!s.lessonSet && local[i]?.lessonSet) s.lessonSet = local[i]!.lessonSet; });
+      incomingSessions.forEach((s, i) => { if (local[i]?.lessonSet) s.lessonSet = local[i]!.lessonSet; });
       await db.practiceSessions.bulkPut(incomingSessions);
     });
   }
@@ -375,12 +369,16 @@ export async function triggerSync(): Promise<boolean> {
       setLastPulledAt(maxUpdatedAt);
     }
 
+    // Điểm Bài tập bài N: máy chủ chưa migrate ('unsupported') không phải lỗi; lỗi khác không làm hỏng lượt này.
+    const lessonSetResult = await syncLessonSetResults(supabase, isCurrent);
+    if (!isCurrent()) return false;
+
     const remainingPending = await db.pendingSync.count();
     updateSyncStatus({
       state: remainingPending > 0 ? 'pending' : 'synced',
       pendingCount: remainingPending,
       lastSyncedAt: new Date(),
-      errorMessage: undefined,
+      errorMessage: lessonSetResult === 'error' ? 'Chưa đồng bộ được điểm Bài tập bài N.' : undefined,
     });
     return true;
   } catch (err: unknown) {

@@ -1,13 +1,75 @@
 -- ==============================================================================
--- 0002_lesson_set.sql — Đồng bộ dấu "đã làm" của Bài tập bài N giữa các máy
--- Thêm practice_sessions.lesson_set ({"lesson": 1..25, "part": "vocab"|"grammar"|...}) và cho
--- sync_practice ghi cột này. Chạy lại an toàn: ADD COLUMN IF NOT EXISTS, CREATE OR REPLACE.
--- Hàng đã có trên server (chưa gắn lesson_set) được gắn khi máy đẩy lại cùng id (vd. nhập sao lưu
--- chế độ gộp); hàng đã gắn không bị ghi đè.
+-- 0002_lesson_set.sql — Đồng bộ điểm và dấu "đã làm" của Bài tập bài N giữa các máy
+-- Mỗi (bài, phần) một hàng: kết quả phiên hoàn thành gần nhất. Client kéo cả bảng (tối đa 25 x 6 hàng) và
+-- đẩy kết quả suy từ phiên trên máy, nên không cần con trỏ hay hàng đợi. Chạy lại an toàn.
 -- ==============================================================================
 
-ALTER TABLE public.practice_sessions ADD COLUMN IF NOT EXISTS lesson_set JSONB;
+CREATE TABLE IF NOT EXISTS public.lesson_set_results (
+  user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  lesson INT NOT NULL CHECK (lesson BETWEEN 1 AND 25),
+  part TEXT NOT NULL CHECK (part IN ('vocab','grammar','dictation','comprehension','translation','reading')),
+  session_id TEXT NOT NULL,
+  correct INT NOT NULL CHECK (correct >= 0),
+  total INT NOT NULL CHECK (total > 0),
+  completed_at TIMESTAMPTZ NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (user_id, lesson, part),
+  CONSTRAINT lesson_set_correct_not_exceed_total CHECK (correct <= total)
+);
 
+ALTER TABLE public.lesson_set_results ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Users can only read/write their own lesson set results" ON public.lesson_set_results;
+CREATE POLICY "Users can only read/write their own lesson set results" ON public.lesson_set_results
+  FOR ALL USING (auth.uid() = user_id);
+
+-- Last-Write-Wins theo completed_at: kết quả cũ hơn hoặc bằng không ghi đè.
+CREATE OR REPLACE FUNCTION public.sync_lesson_set_results(rows jsonb)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY INVOKER
+AS $$
+DECLARE
+  current_user_id UUID := auth.uid();
+  r jsonb;
+  applied_count INT := 0;
+BEGIN
+  IF current_user_id IS NULL THEN
+    RAISE EXCEPTION 'Not authenticated';
+  END IF;
+
+  FOR r IN SELECT * FROM jsonb_array_elements(rows) LOOP
+    INSERT INTO public.lesson_set_results (
+      user_id, lesson, part, session_id, correct, total, completed_at
+    ) VALUES (
+      current_user_id,
+      (r->>'lesson')::INT,
+      r->>'part',
+      r->>'sessionId',
+      (r->>'correct')::INT,
+      (r->>'total')::INT,
+      (r->>'completedAt')::TIMESTAMPTZ
+    )
+    ON CONFLICT (user_id, lesson, part) DO UPDATE
+    SET
+      session_id = EXCLUDED.session_id,
+      correct = EXCLUDED.correct,
+      total = EXCLUDED.total,
+      completed_at = EXCLUDED.completed_at,
+      updated_at = NOW()
+    WHERE lesson_set_results.completed_at < EXCLUDED.completed_at;
+
+    IF FOUND THEN
+      applied_count := applied_count + 1;
+    END IF;
+  END LOOP;
+
+  RETURN jsonb_build_object('status', 'ok', 'applied', applied_count);
+END;
+$$;
+
+-- sync_practice giữ nguyên bản 0001, chỉ thêm DELETE lesson_set_results ở nhánh wipe account và import thay thế,
+-- để "thay thế" không để lại dấu "đã làm" cũ trên máy chủ.
 CREATE OR REPLACE FUNCTION public.sync_practice(payload jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -30,6 +92,7 @@ BEGIN
     IF payload->>'scope' = 'account' THEN
       DELETE FROM public.review_items WHERE user_id = current_user_id;
       DELETE FROM public.practice_sessions WHERE user_id = current_user_id;
+      DELETE FROM public.lesson_set_results WHERE user_id = current_user_id;
       RETURN jsonb_build_object('status', 'ok', 'action', 'wiped_account');
     END IF;
     RETURN jsonb_build_object('status', 'ok', 'action', 'wiped_local_ignored');
@@ -39,6 +102,7 @@ BEGIN
   IF kind = 'import' AND (payload->>'replaced')::boolean = true THEN
     DELETE FROM public.review_items WHERE user_id = current_user_id;
     DELETE FROM public.practice_sessions WHERE user_id = current_user_id;
+    DELETE FROM public.lesson_set_results WHERE user_id = current_user_id;
   END IF;
 
   -- Ghi các phiên luyện tập (Practice Sessions) - Idempotent
@@ -46,7 +110,7 @@ BEGIN
     session_record := payload->'session';
     INSERT INTO public.practice_sessions (
       id, user_id, selected_lessons, exercise_types,
-      total_questions, correct_count, duration_seconds, created_at, lesson_set
+      total_questions, correct_count, duration_seconds, created_at
     ) VALUES (
       (session_record->>'id')::UUID,
       current_user_id,
@@ -55,18 +119,15 @@ BEGIN
       (session_record->>'totalQuestions')::INT,
       (session_record->>'correctCount')::INT,
       (session_record->>'durationSeconds')::INT,
-      (session_record->>'createdAt')::TIMESTAMPTZ,
-      NULLIF(session_record->'lessonSet', 'null'::jsonb)
-    ) ON CONFLICT (id) DO UPDATE
-      SET lesson_set = EXCLUDED.lesson_set
-      WHERE practice_sessions.lesson_set IS NULL AND EXCLUDED.lesson_set IS NOT NULL;
+      (session_record->>'createdAt')::TIMESTAMPTZ
+    ) ON CONFLICT (id) DO NOTHING;
   END IF;
 
   IF payload ? 'sessions' THEN
     FOR session_record IN SELECT * FROM jsonb_array_elements(payload->'sessions') LOOP
       INSERT INTO public.practice_sessions (
         id, user_id, selected_lessons, exercise_types,
-        total_questions, correct_count, duration_seconds, created_at, lesson_set
+        total_questions, correct_count, duration_seconds, created_at
       ) VALUES (
         (session_record->>'id')::UUID,
         current_user_id,
@@ -75,11 +136,8 @@ BEGIN
         (session_record->>'totalQuestions')::INT,
         (session_record->>'correctCount')::INT,
         (session_record->>'durationSeconds')::INT,
-        (session_record->>'createdAt')::TIMESTAMPTZ,
-        NULLIF(session_record->'lessonSet', 'null'::jsonb)
-      ) ON CONFLICT (id) DO UPDATE
-        SET lesson_set = EXCLUDED.lesson_set
-        WHERE practice_sessions.lesson_set IS NULL AND EXCLUDED.lesson_set IS NOT NULL;
+        (session_record->>'createdAt')::TIMESTAMPTZ
+      ) ON CONFLICT (id) DO NOTHING;
     END LOOP;
   END IF;
 

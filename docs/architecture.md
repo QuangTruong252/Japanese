@@ -59,7 +59,8 @@ tìm cả ngữ liệu và phương thức luyện. Phiên toàn màn hình ti�
 | `localStorage` `jp:reading-display` | JSON `{version:1, fontStep 1–5 (mặc định 3), background auto/paper/white/dark, font mincho/gothic}`; chỉ đổi vùng đọc, không đổi theme app | `lib/reading-display.ts` |
 | Dữ liệu tĩnh `web/src/data/n5/reading.json` | Bài đọc đã duyệt; sinh bằng `scripts/build-reading.mjs` (`check`, `release`), quy trình ở `docs/data/reading.md` | `lib/reading-data.ts` |
 | Zustand (`lib/store.ts`) | Chỉ trạng thái UI tạm (mở hộp tìm kiếm…) | — |
-| Supabase (tùy chọn) | Auth và đồng bộ từ `pendingSync` (engine khởi động một lần trong `AppNav`, tự đẩy khi có mục chờ mới). Cài đặt là riêng từng máy, không đồng bộ | `lib/sync.ts`, `lib/supabase/` |
+| IndexedDB `lessonSetResults` (db v9, khóa `[lesson+part]`) | Bản chụp bảng `lesson_set_results` của máy chủ: kết quả phiên hoàn thành gần nhất của mỗi bài × phần Bài tập bài N, để hub hiện điểm làm trên máy khác. Hub lấy kết quả mới hơn giữa phiên trên máy và bản chụp. Không xuất sao lưu (kéo lại được); xóa cùng dữ liệu học và khi nhập thay thế | `lib/lesson-set-sync.ts`, `lib/lesson-set.ts` (`latestResults`, `partScore`), `lib/lesson-set-store.ts` |
+| Supabase (tùy chọn) | Auth và đồng bộ từ `pendingSync` (engine khởi động một lần trong `AppNav`, tự đẩy khi có mục chờ mới). Cài đặt là riêng từng máy, không đồng bộ. Điểm Bài tập bài N đồng bộ riêng, không qua `pendingSync`: mỗi lượt sync kéo cả bảng `lesson_set_results` (≤150 hàng) rồi đẩy kết quả suy từ phiên trên máy mà máy chủ chưa có hoặc cũ hơn (thắng theo `completed_at`); máy chủ chưa migrate thì bỏ qua, lượt sau thử lại. Phiên dở và lịch sử từng lần không đồng bộ | `lib/sync.ts`, `lib/lesson-set-sync.ts`, `lib/supabase/` |
 
 Luồng chính:
 - **Ôn tập:** trả lời → `lib/fsrs.ts` (`rateAnswer`, `applyReview`) → ghi `reviewItems` (+ `pendingSync`

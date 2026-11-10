@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { LessonSetPart, PracticeSession } from '../types/index.ts';
+import type { LessonSetPart, LessonSetResult, PracticeSession } from '../types/index.ts';
 import { generateQuestions } from './questions.ts';
 import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import { advanceDictation, answerDictation, createLessonDictationSession, validateDictationSession } from './dictation-session.ts';
 import { createLessonTranslationSession, validateTranslationSession } from './translation-session.ts';
 import { createReadingSession, validateReadingSession } from './reading-session.ts';
 import { DEFAULT_READING_FILTER } from './reading.ts';
-import { dictationForLesson, nextPart, parseLessonSet, partCounts, partScore, partScores, readingForLesson, selectPracticeQuestions, visibleParts, weakestPart, type LessonSetRecords } from './lesson-set.ts';
+import { dictationForLesson, latestResults, newerResult, nextPart, parseLessonSet, partCounts, partScore, partScores, readingForLesson, selectPracticeQuestions, visibleParts, weakestPart, type LessonSetRecords } from './lesson-set.ts';
 
 const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
 const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_N5_LESSONS]));
@@ -70,6 +70,54 @@ test('phiên nghe chưa xong không có điểm, xong thì có', () => {
   }
   const total = dictation.sentences.length;
   assert.deepEqual(partScore(1, 'dictation', { ...noRecords, dictation: [session] }), { correct: total, total });
+});
+
+function finishedDictation(completedAt: string, lesson = 1) {
+  let session = createLessonDictationSession(lesson);
+  for (let i = 0; i < session.sentences.length; i++) {
+    session = answerDictation(session, i, session.sentences[i]!.kana);
+    session = advanceDictation(session, i);
+  }
+  return { ...session, completedAt };
+}
+
+test('latestResults: mỗi (bài, phần) một hàng mới nhất; bỏ phiên dở, nhãn sai dạng, phần không thuộc loại phiên', () => {
+  const done = finishedDictation('2026-11-02T10:00:00.000Z');
+  const draft = createLessonDictationSession(1);
+  const results = latestResults({
+    ...noRecords,
+    practice: [
+      practice({ id: 'v-old', createdAt: '2026-11-01T10:00:00.000Z' }),
+      practice({ id: 'v-new', correctCount: 9, createdAt: '2026-11-03T10:00:00.000Z' }),
+      practice({ id: 'g', lessonSet: { lesson: 2, part: 'grammar' }, createdAt: '2026-11-01T10:00:00.000Z' }),
+      practice({ id: 'wrong-part', lessonSet: { lesson: 1, part: 'dictation' } }), // phiên luyện không chấm phần nghe chép
+      practice({ id: 'out-of-range', lessonSet: { lesson: 26, part: 'vocab' } }),
+      practice({ id: 'plain', lessonSet: undefined }),
+    ],
+    dictation: [draft, done],
+  });
+  const byKey = Object.fromEntries(results.map((r) => [`${r.lesson}:${r.part}`, r]));
+  assert.deepEqual(Object.keys(byKey).sort(), ['1:dictation', '1:vocab', '2:grammar']);
+  assert.deepEqual(byKey['1:vocab'], { lesson: 1, part: 'vocab', sessionId: 'v-new', correct: 9, total: 10, completedAt: '2026-11-03T10:00:00.000Z' });
+  assert.equal(byKey['1:dictation']!.sessionId, done.id);
+  assert.equal(byKey['1:dictation']!.correct, done.sentences.length);
+});
+
+test('partScore hợp nhất phiên trên máy với kết quả từ máy chủ: mới hơn thắng, hòa giữ máy này, chỉ có remote vẫn ra điểm', () => {
+  const remote = (over: Partial<LessonSetResult>): LessonSetResult => ({ lesson: 1, part: 'vocab', sessionId: 'r', correct: 2, total: 10, completedAt: '2026-11-02T10:00:00.000Z', ...over });
+  const local = { ...noRecords, practice: [practice({ id: 'l', correctCount: 8, createdAt: '2026-11-02T10:00:00.000Z' })] };
+
+  assert.deepEqual(partScore(1, 'vocab', { ...local, remote: [remote({ completedAt: '2026-11-03T10:00:00.000Z' })] }), { correct: 2, total: 10 });
+  assert.deepEqual(partScore(1, 'vocab', { ...local, remote: [remote({ completedAt: '2026-11-01T10:00:00.000Z' })] }), { correct: 8, total: 10 });
+  assert.deepEqual(partScore(1, 'vocab', { ...local, remote: [remote({})] }), { correct: 8, total: 10 });
+  assert.deepEqual(partScore(1, 'reading', { ...noRecords, remote: [remote({ part: 'reading', correct: 3, total: 4 })] }), { correct: 3, total: 4 });
+  assert.deepEqual(partScores(1, ['vocab', 'reading'], { ...noRecords, remote: [remote({}), remote({ part: 'reading', correct: 3, total: 4 })] }), { vocab: { correct: 2, total: 10 }, reading: { correct: 3, total: 4 } });
+  assert.equal(partScore(1, 'vocab', { ...noRecords, remote: [remote({ lesson: 99 })] }), undefined); // hàng sai dạng bị bỏ
+  assert.equal(newerResult(undefined, undefined), undefined);
+});
+
+test('dữ liệu cũ không có trường remote vẫn đọc được', () => {
+  assert.deepEqual(partScore(1, 'vocab', { ...noRecords, practice: [practice({})] }), { correct: 8, total: 10 });
 });
 
 test('phần kế tiếp theo thứ tự, và gợi ý phần thấp nhất khi đã làm hết', () => {
