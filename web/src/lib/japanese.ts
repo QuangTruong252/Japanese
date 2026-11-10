@@ -52,6 +52,30 @@ export function groupFuriganaWords(text: string): FuriganaSegment[][] {
   return words.filter((word) => word.length > 0);
 }
 
+// Dấu câu kết thúc ý, kèm ngoặc đóng đi liền sau: chỗ ngắt dòng tự nhiên nhất trong một cụm không dấu cách.
+const PUNCTUATION_BREAK = /[、。！？!?…]+[」』）)]*/g;
+
+/**
+ * Tách một cụm thành các khối nối liền nhau, ngắt ngay sau dấu câu (không ngắt khi dấu câu là cuối cụm).
+ * Khối nối liền không có khoảng cách ở giữa, nên cụm rộng hơn dòng ưu tiên xuống dòng tại dấu câu thay vì
+ * bị trình duyệt cắt ở chỗ bất kỳ. Phần chữ gốc và furigana của nó luôn nằm cùng một mảnh.
+ */
+export function splitAfterPunctuation<T extends { base: string }>(word: T[]): T[][] {
+  const chunks: T[][] = [[]];
+  word.forEach((piece, i) => {
+    const { base } = piece;
+    const cuts = new Set([...base.matchAll(PUNCTUATION_BREAK)].map((m) => m.index + m[0].length).filter((end) => end < base.length || i < word.length - 1));
+    let from = 0;
+    for (let end = 1; end <= base.length; end++) {
+      if (!cuts.has(end) && end !== base.length) continue;
+      chunks[chunks.length - 1]!.push({ ...piece, base: base.slice(from, end) });
+      if (cuts.has(end)) chunks.push([]);
+      from = end;
+    }
+  });
+  return chunks.filter((chunk) => chunk.length > 0);
+}
+
 // rt cao nhất 0.62em (xem globals.css), nhân tối đa 1.5 khi người dùng phóng furigana.
 const FURIGANA_EM_PER_CHAR = 0.62 * 1.5;
 
