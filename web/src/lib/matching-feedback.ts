@@ -1,4 +1,5 @@
 import type { AnswerResult, MatchingMistake, MatchingPair } from '../types/index.ts';
+import { containsJapanese } from './japanese.ts';
 
 /** Một lần ghép của người học: vế trái đã chạm và nghĩa/câu đáp đã ghép với nó. */
 export interface MatchingAttempt {
@@ -7,19 +8,25 @@ export interface MatchingAttempt {
 }
 
 const SEPARATOR = ' ↔ ';
+const JOINER = ' · ';
+/** Thay tạm " · " bên trong một vế đã biết để không bị cắt thành hai lần ghép. */
+const GLUE = '\u0000';
 
 /**
  * Đọc lại chuỗi `userAnswer` của dạng ghép cặp (`jp ↔ vi · jp ↔ vi`), cả dữ liệu đã lưu từ trước.
  * Vế phải có thể chứa " · " ("ngày mùng 7 · 7 ngày"), nên đoạn không có dấu ↔ nối tiếp vào vế phải trước nó.
+ * `known` là các vế đã biết của câu: vế nào chứa " · " được giữ nguyên, kể cả khi đứng bên trái (chuỗi bị đảo vế).
  */
-export function parseMatchingAttempts(text: string | undefined): MatchingAttempt[] {
+export function parseMatchingAttempts(text: string | undefined, known: readonly string[] = []): MatchingAttempt[] {
   const attempts: MatchingAttempt[] = [];
-  for (const part of (text ?? '').split(' · ')) {
+  let source = text ?? '';
+  for (const k of known) if (k.includes(JOINER)) source = source.replaceAll(k, k.replaceAll(JOINER, GLUE));
+  for (const part of source.split(JOINER)) {
     const at = part.indexOf(SEPARATOR);
     if (at >= 0) attempts.push({ jp: part.slice(0, at), vi: part.slice(at + SEPARATOR.length) });
-    else if (attempts.length > 0 && part) attempts[attempts.length - 1]!.vi += ` · ${part}`;
+    else if (attempts.length > 0 && part) attempts[attempts.length - 1]!.vi += `${JOINER}${part}`;
   }
-  return attempts;
+  return attempts.map((a) => ({ jp: a.jp.replaceAll(GLUE, JOINER), vi: a.vi.replaceAll(GLUE, JOINER) }));
 }
 
 /** Tách `jp ↔ vi` của một cặp đúng (Điểm yếu lưu đáp án theo khuôn này); null nếu không phải cặp. */
@@ -48,7 +55,14 @@ export function reviewMatchingPairs(
   // Có danh sách cặp sai có cấu trúc (lượt vừa làm): đó là nguồn đúng, khớp với điều đã chấm và ghi vào lịch ôn.
   if (mistakes?.length) return reviewFromMistakes(pairs, mistakes);
   // Không có (lịch sử đã lưu từ trước): suy từ chuỗi `jp ↔ vi`, theo vế trái của lần ghép nhầm.
-  const attempts = parseMatchingAttempts(userAnswer);
+  // Bản cũ ghi theo thứ tự chạm nên có chuỗi `vi ↔ jp`: vế trái là nghĩa và vế phải là từ của câu thì đảo lại.
+  // Điểm yếu chỉ truyền một cặp nên vế phải (từ của cặp khác) không nằm trong tập jp; khi đó nhận vế phải có chữ Nhật,
+  // còn vế phải lạ không có chữ Nhật thì giữ nguyên như dữ liệu không suy được (stray), không đoán.
+  const viSet = new Set(pairs.map((p) => p.vi));
+  const jpSet = new Set(pairs.map((p) => p.jp));
+  const looksFlipped = (a: MatchingAttempt) =>
+    viSet.has(a.jp) && !jpSet.has(a.jp) && (jpSet.has(a.vi) || (pairs.length === 1 && containsJapanese(a.vi)));
+  const attempts = parseMatchingAttempts(userAnswer, [...viSet, ...jpSet]).map((a) => (looksFlipped(a) ? { jp: a.vi, vi: a.jp } : a));
   const rows = pairs.map((pair): PairReview => {
     const wrongVi = [...new Set(attempts.filter((a) => a.jp === pair.jp && a.vi !== pair.vi).map((a) => a.vi))];
     return { pair, wrongVi, correct: wrongVi.length === 0 };
