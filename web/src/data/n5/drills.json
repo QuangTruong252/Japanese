@@ -316,6 +316,67 @@
       }
     },
     {
+      "id": "d02-match-01",
+      "kind": "match",
+      "lesson": 2,
+      "grammarIds": [
+        "kore-sore-are",
+        "no-posesion"
+      ],
+      "vocabIds": [
+        "korekara-osewa",
+        "kochirakoso",
+        "douzo",
+        "doumo-arigatou"
+      ],
+      "pattern": "標準問題集 第1・2課 問5",
+      "origin": "reuse",
+      "from": "dialogue:l02-hikkoshi#1-5",
+      "pairs": [
+        {
+          "q": {
+            "speaker": "mai",
+            "jp": "はじめまして。 マイです。 これから お 世話[せわ]に なります。",
+            "vi": "Rất vui được gặp chị. Tôi là Mai. Từ nay mong chị giúp đỡ."
+          },
+          "a": {
+            "speaker": "ookawa",
+            "jp": "こちらこそ どうぞ よろしく。",
+            "vi": "Tôi cũng rất mong được bạn giúp đỡ."
+          }
+        },
+        {
+          "q": {
+            "speaker": "ookawa",
+            "jp": "これは コーヒーですか。",
+            "vi": "Đây là cà phê à?"
+          },
+          "a": {
+            "speaker": "mai",
+            "jp": "はい、ベトナムの コーヒーです。",
+            "vi": "Vâng, cà phê Việt Nam đấy ạ."
+          }
+        },
+        {
+          "q": {
+            "speaker": "mai",
+            "jp": "あのう、 これ、 ベトナムの お 土産[みやげ]です。 どうぞ。",
+            "vi": "À, đây là chút quà từ Việt Nam. Mời chị nhận cho."
+          },
+          "a": {
+            "speaker": "ookawa",
+            "jp": "どうも ありがとう ございます。",
+            "vi": "Cảm ơn bạn nhiều lắm."
+          }
+        }
+      ],
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-11-10",
+        "verdict": "pass"
+      }
+    },
+    {
       "id": "d03-match-01",
       "kind": "match",
       "lesson": 3,
