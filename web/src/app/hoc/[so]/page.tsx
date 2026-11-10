@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 import { Furigana } from '@/components/Furigana';
-import { FeatureIcon } from '@/components/FeatureIcon';
 import { GrammarIndex } from '@/components/grammar/GrammarIndex';
-import { BackLink, BookSpread, ListRow, PaperCloud, SoftScene } from '@/components/PaperKit';
+import { LessonSetRow } from '@/components/lesson-set/LessonSetRow';
+import { BackLink, BookSpread, PaperCloud, SoftScene } from '@/components/PaperKit';
 import { ShadowingPlayer } from '@/components/audio/ShadowingPlayer';
 import {
   AVAILABLE_N5_LESSONS,
@@ -67,12 +67,7 @@ export default async function LessonDetailPage({
 
           <div className="mt-6 space-y-3 md:col-start-2 md:row-start-2 md:mt-0 lg:mt-6">
             <LessonHeroCard lessonNum={lessonNum} totalVocab={vocab.length} />
-            <ListRow
-              href={`/luyen-tap/bai-tap?lessons=${lessonNum}`}
-              icon={<FeatureIcon name="practice" />}
-              title={`Luyện tập bài ${lesson.number}`}
-              detail="Trắc nghiệm theo bài"
-            />
+            <LessonSetRow lesson={lessonNum} />
           </div>
           </div>
         }

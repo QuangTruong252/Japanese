@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, Circle, X } from 'lucide-react';
 import { Accent } from '@/components/PaperKit';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
 import { isReadingSessionOutdated, readingResults, readingScore } from '@/lib/reading-session';
 import { readingPassage } from '@/lib/reading-data';
@@ -60,7 +61,7 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
 
   return (
     <>
-    <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto py-4">
+    <div className="scroll-fade min-h-0 flex-1 overflow-y-auto py-4">
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6 pb-4">
         <header className="relative pt-4">
           <Accent kind="sprig-right" className="-right-4 -top-2 block w-40" />
@@ -97,7 +98,7 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
           ))}
         </section>
 
-        <GlossaryHost glossary={passage.glossary}>
+        <GlossaryHost glossary={passage.glossary} rate={display.speed}>
           {({ pick, activeEntryId }) => (
             <div className={cn('rounded-2xl', surfaceClass(display), passage.kind === 'dialogue' && 'p-3 sm:p-4')}>
               <ReadingBody passage={passage} display={display} showVi evidenceIds={evidence?.ids} activeEntryId={activeEntryId} onPick={pick} />
@@ -112,7 +113,7 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
         {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}
         {outdated && canRestart && <p className="text-sm text-muted-foreground">Bản đã cập nhật</p>}
         <Button size="quiz" disabled={busy || !canRestart} onClick={() => void restart()}>{busy ? 'Đang mở…' : 'Làm lại bài này'}<ArrowRight aria-hidden="true" /></Button>
-        <Link href={LIST_HREF} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>Về danh sách</Link>
+        <Link href={session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : LIST_HREF} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>{session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Về danh sách'}</Link>
       </div>
     </div>
     </>

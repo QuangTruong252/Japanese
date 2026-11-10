@@ -285,7 +285,7 @@ export function LessonTabs({
         {tab === 'tu-vung' && (
           <div className="mt-1 flex min-h-11 items-center justify-between md:gap-2">
             <span className="text-sm text-muted-foreground md:hidden">{vocab.length} từ vựng</span>
-            <div className="scrollbar-none -ml-1 hidden min-w-0 flex-1 gap-2 overflow-x-auto p-1 md:flex">
+            <div className="-ml-1 hidden min-w-0 flex-1 gap-2 overflow-x-auto p-1 md:flex">
               {FILTERS.map(({ value, label }) => (
                 <Chip key={value} pressed={filter === value} onClick={() => setFilter(value)}>
                   {label}

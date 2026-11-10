@@ -40,25 +40,13 @@ export function isNavActive(itemHref: string, pathname: string): boolean {
  * cần ẩn toàn bộ chrome điều hướng (header mobile, dock, sidebar desktop) hay không.
  *
  * Áp dụng cho:
- * - /luyen-tap/phien (phiên luyện tập)
- * - /on-tap/phien (phiên ôn tập FSRS)
- * - /luyen-viet/phien (phiên viết chữ: dock che mất vùng vẽ)
+ * - mọi route có segment `phien` (luyện tập, ôn tập FSRS, viết chữ, nghe mỗi ngày, đọc hiểu, dịch câu, nghe hiểu…)
  * - /hoc/[so]/tu-vung (phiên flashcard từ vựng theo bài)
  * - /hoc/[so]/hoi-thoai/[id] (phiên nhập vai)
  */
 export function shouldHideAppChrome(pathname: string): boolean {
-  if (pathname === '/nghe-moi-ngay/phien' || pathname.startsWith('/nghe-moi-ngay/phien/')) return true;
-  if (pathname === '/luyen-tap/doc-hieu/phien' || pathname.startsWith('/luyen-tap/doc-hieu/phien/')) return true;
-  if (pathname === '/luyen-tap/dich-cau/phien' || pathname.startsWith('/luyen-tap/dich-cau/phien/')) return true;
-  if (pathname === '/luyen-tap/phien' || pathname.startsWith('/luyen-tap/phien/')) {
-    return true;
-  }
-  if (pathname === '/on-tap/phien' || pathname.startsWith('/on-tap/phien/')) {
-    return true;
-  }
-  if (pathname === '/luyen-viet/phien' || pathname.startsWith('/luyen-viet/phien/')) {
-    return true;
-  }
+  // Mọi route phiên đều có segment `phien` ở cuối đường dẫn; thêm phiên mới không cần sửa ở đây.
+  if (/\/phien(\/|$)/.test(pathname)) return true;
   if (/^\/hoc\/[^/]+\/tu-vung(\/.*)?$/.test(pathname)) {
     return true;
   }

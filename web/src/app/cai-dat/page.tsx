@@ -52,6 +52,7 @@ import {
   type ParsedImportData,
 } from '@/lib/backup';
 import { db } from '@/lib/db';
+import { audioCredits } from '@/lib/audio-clip';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import {
   applySettingsToDOM,
@@ -96,6 +97,8 @@ export default function SettingsPage() {
   const dictationExtra = dictationCount > 0 ? `, ${dictationCount} bài nghe` : '';
   const translationCount = useLiveQuery(() => db.translationSessions.count(), []) ?? 0;
   const translationExtra = translationCount > 0 ? `, ${translationCount} lượt dịch` : '';
+  const comprehensionCount = useLiveQuery(() => db.comprehensionSessions.count(), []) ?? 0;
+  const comprehensionExtra = comprehensionCount > 0 ? `, ${comprehensionCount} lượt nghe hiểu` : '';
   const readingCount = useLiveQuery(() => db.readingSessions.count(), []) ?? 0;
   const readingExtra = readingCount > 0 ? `, ${readingCount} phiên đọc` : '';
   const writingExtra = writingCount > 0 ? `, ${writingCount} chữ luyện viết` : '';
@@ -233,7 +236,7 @@ export default function SettingsPage() {
     );
   }
 
-  const hasAnyData = reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || readingCount > 0;
+  const hasAnyData = reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0;
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 pb-28 md:max-w-3xl md:px-6 md:pb-12 lg:max-w-[1100px] lg:px-8">
@@ -346,6 +349,12 @@ export default function SettingsPage() {
             step={5}
             onChange={(reviewBatchSize) => saveSettings({ reviewBatchSize })}
           />
+          <SettingSwitch
+            label="Câu chọn cách đọc kanji"
+            hint="Đề là chữ kanji, chọn cách đọc. Bật khi bạn đã học kanji."
+            checked={settings.kanjiReadingQuestions}
+            onCheckedChange={(kanjiReadingQuestions) => saveSettings({ kanjiReadingQuestions })}
+          />
           <NumberStepper
             id="hoc-den-bai"
             label="Đã học đến bài"
@@ -390,6 +399,7 @@ export default function SettingsPage() {
               </Button>
             </div>
           </div>
+          <p className="px-4 py-3 text-sm text-muted-foreground">Giọng đọc: {audioCredits.join(', ')}</p>
         </SettingsGroup>
       </section>
 
@@ -654,7 +664,7 @@ export default function SettingsPage() {
             </AlertDialogTitle>
             <AlertDialogDescription className="space-y-2">
               <span>
-                Thao tác này sẽ xóa vĩnh viễn {reviewCount} mục ôn tập{writingExtra}{dictationExtra}{translationExtra}{readingExtra}, {sessionCount} phiên luyện
+                Thao tác này sẽ xóa vĩnh viễn {reviewCount} mục ôn tập{writingExtra}{dictationExtra}{translationExtra}{comprehensionExtra}{readingExtra}, {sessionCount} phiên luyện
                 tập trên máy này.
                 {accountLinked &&
                   ' Máy sẽ đăng xuất. Dữ liệu trên tài khoản được giữ nguyên và trở lại khi bạn đăng nhập lại.'}{' '}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   formatOptionalBrackets,
   maxFuriganaWordEm,
+  splitAfterPunctuation,
   containsKanji,
   containsJapanese,
   normalizeJapaneseInput,
@@ -132,4 +133,18 @@ test('maxFuriganaWordEm: cụm dài nhất, furigana rộng hơn chữ gốc th�
   // Dấu cách tách cụm: "どうぞよろしくお" (8) dài hơn "願[ねが]いします" (2×0.93 + 4)
   close(maxFuriganaWordEm('どうぞよろしくお 願[ねが]いします'), 8);
   close(maxFuriganaWordEm(''), 0);
+});
+
+test('splitAfterPunctuation: cụm tách sau dấu câu, giữ chữ gốc với furigana, không tách ở cuối cụm', () => {
+  const chunks = groupFuriganaWords('いいえ、中国人[ちゅうごくじん]じゃ ありません。 ベトナム人[じん]です。').map(splitAfterPunctuation);
+  assert.deepEqual(chunks, [
+    [[{ base: 'いいえ、' }], [{ base: '中国人', ruby: 'ちゅうごくじん' }, { base: 'じゃ' }]],
+    [[{ base: 'ありません。' }]],
+    [[{ base: 'ベトナム' }, { base: '人', ruby: 'じん' }, { base: 'です。' }]],
+  ]);
+  // Dấu câu cuối một mảnh nhưng cụm còn chữ sau (mảnh có furigana liền sau) vẫn ngắt; ngoặc đóng đi theo dấu câu.
+  assert.deepEqual(splitAfterPunctuation([{ base: 'はい。」' }, { base: '東京', ruby: 'とうきょう' }]), [[{ base: 'はい。」' }], [{ base: '東京', ruby: 'とうきょう' }]]);
+  assert.deepEqual(splitAfterPunctuation([{ base: 'あ、い。う' }]), [[{ base: 'あ、' }], [{ base: 'い。' }], [{ base: 'う' }]]);
+  assert.deepEqual(splitAfterPunctuation([{ base: 'です。' }]), [[{ base: 'です。' }]]);
+  assert.deepEqual(splitAfterPunctuation([]), []);
 });

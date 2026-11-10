@@ -4,7 +4,9 @@ import { loadSettings, type AppSettings } from './settings.ts';
 import { clearAccountLink, getOwnerUserId, signOut } from './sync.ts';
 import type { PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
 import { mergeTranslationSessions, TRANSLATION_CONFIG_KEY, validateTranslationSession, type TranslationSession } from './translation-session.ts';
+import { mergeComprehensionSessions, validateComprehensionSession, type ComprehensionSession } from './comprehension-session.ts';
 import type { ReadingSession } from '../types/reading.ts';
+import { parseLessonSet } from './lesson-set.ts';
 import { READING_SCOPE_KEY } from './reading.ts';
 import { READING_DISPLAY_KEY } from './reading-display.ts';
 import { mergeReadingSessions, validateReadingSession } from './reading-session.ts';
@@ -20,6 +22,7 @@ export interface ExportFile {
   writingCards: WritingCard[];
   dictationSessions: DictationSession[];
   translationSessions: TranslationSession[];
+  comprehensionSessions: ComprehensionSession[];
   readingSessions: ReadingSession[];
   answerHistory: AnswerHistoryEntry[];
 }
@@ -37,6 +40,8 @@ export interface ParsedImportData {
   skippedDictationSessionsCount?: number;
   translationSessions?: TranslationSession[];
   skippedTranslationSessionsCount?: number;
+  comprehensionSessions?: ComprehensionSession[];
+  skippedComprehensionSessionsCount?: number;
   readingSessions?: ReadingSession[];
   answerHistory?: AnswerHistoryEntry[];
   skippedReadingSessionsCount?: number;
@@ -160,9 +165,12 @@ export function validatePracticeSession(raw: unknown): PracticeSession | null {
   if (typeof s.accuracyRate !== 'number' || s.accuracyRate < 0) return null;
   if (typeof s.durationSeconds !== 'number' || s.durationSeconds < 0) return null;
   if (typeof s.createdAt !== 'string' || !isValidIsoDate(s.createdAt)) return null;
+  // Trường tùy chọn: sai hình dạng thì bỏ riêng trường đó, không loại cả phiên.
+  const lessonSet = parseLessonSet(s.lessonSet);
 
   return {
     id: s.id,
+    ...(lessonSet ? { lessonSet } : {}),
     selectedLessons: s.selectedLessons.filter((n) => typeof n === 'number'),
     exerciseTypes: s.exerciseTypes.filter((t) => typeof t === 'string') as PracticeSession['exerciseTypes'],
     totalQuestions: s.totalQuestions,
@@ -265,6 +273,10 @@ export function parseAndValidateImport(
   const translation = rawTranslation.map(validateTranslationSession).filter((s): s is TranslationSession => s !== null);
   const keepTranslation = Array.isArray(obj.translationSessions) && (rawTranslation.length === 0 || translation.length > 0);
 
+  const rawComprehension = Array.isArray(obj.comprehensionSessions) ? obj.comprehensionSessions : [];
+  const comprehension = rawComprehension.map((s) => validateComprehensionSession(s)).filter((s): s is ComprehensionSession => s !== null);
+  const keepComprehension = Array.isArray(obj.comprehensionSessions) && (rawComprehension.length === 0 || comprehension.length > 0);
+
   const rawReading = Array.isArray(obj.readingSessions) ? obj.readingSessions : [];
   const reading = rawReading.map(validateReadingSession).filter((s): s is ReadingSession => s !== null);
   // Mảng rỗng có chủ ý = xóa bảng đọc khi thay thế; mảng toàn bản ghi lỗi thì không động vào dữ liệu đọc trên máy.
@@ -272,7 +284,7 @@ export function parseAndValidateImport(
 
   // Mảng đọc rỗng tường minh là yêu cầu xóa bảng đọc nên không phải "không có dữ liệu".
   const emptyReadingOnly = Array.isArray(obj.readingSessions) && rawReading.length === 0;
-  if (validReviewItems.length === 0 && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && reading.length === 0 && !emptyReadingOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
+  if (validReviewItems.length === 0 && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && !emptyReadingOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
     return {
       ok: false,
       code: 'NO_VALID_DATA',
@@ -295,6 +307,8 @@ export function parseAndValidateImport(
       skippedDictationSessionsCount: rawDictation.length - dictation.length,
       ...(keepTranslation ? { translationSessions: translation } : {}),
       skippedTranslationSessionsCount: rawTranslation.length - translation.length,
+      ...(keepComprehension ? { comprehensionSessions: comprehension } : {}),
+      skippedComprehensionSessionsCount: rawComprehension.length - comprehension.length,
       ...(keepReading ? { readingSessions: reading } : {}),
       ...(Array.isArray(rawHistory) ? { answerHistory: answerHistory as AnswerHistoryEntry[] } : {}),
       skippedReadingSessionsCount: rawReading.length - reading.length,
@@ -354,12 +368,13 @@ export function mergePracticeSessions(
 }
 
 export async function createExportData(): Promise<ExportFile> {
-  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, readingSessions, answerHistory] = await Promise.all([
+  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, comprehensionSessions, readingSessions, answerHistory] = await Promise.all([
     db.reviewItems.toArray(),
     db.practiceSessions.toArray(),
     db.writingCards.toArray(),
     db.dictationSessions.toArray(),
     db.translationSessions.toArray(),
+    db.comprehensionSessions.toArray(),
     db.readingSessions.toArray(),
     db.answerHistory.toArray(),
   ]);
@@ -376,6 +391,7 @@ export async function createExportData(): Promise<ExportFile> {
     writingCards,
     dictationSessions,
     translationSessions,
+    comprehensionSessions,
     readingSessions,
     answerHistory,
   };
@@ -417,10 +433,12 @@ export async function executeImport(
   let readingCount = 0;
   let readingDuplicates = 0;
 
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions, db.answerHistory], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults], async () => {
     if (mode === 'replace') {
       await db.reviewItems.clear();
       await db.practiceSessions.clear();
+      // Bản chụp điểm từ máy chủ; máy chủ cũng bị xóa theo gói replace nên kéo lại sẽ khớp với dữ liệu mới.
+      await db.lessonSetResults.clear();
       finalReviews = importData.reviewItems;
       finalSessions = importData.practiceSessions;
     } else {
@@ -460,6 +478,13 @@ export async function executeImport(
       if (mode === 'replace') await db.translationSessions.clear();
       await db.translationSessions.bulkPut(sessions);
       translationCount = sessions.length;
+    }
+
+    if (importData.comprehensionSessions !== undefined) {
+      const sessions = mode === 'replace' ? importData.comprehensionSessions
+        : mergeComprehensionSessions(await db.comprehensionSessions.toArray(), importData.comprehensionSessions);
+      if (mode === 'replace') await db.comprehensionSessions.clear();
+      await db.comprehensionSessions.bulkPut(sessions);
     }
 
     if (importData.readingSessions !== undefined) {
@@ -525,15 +550,17 @@ export async function wipeAllLocalData(): Promise<void> {
 }
 
 export async function executeWipeAllData(): Promise<void> {
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.readingSessions, db.answerHistory], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults], async () => {
     await db.reviewItems.clear();
     await db.practiceSessions.clear();
     await db.pendingSync.clear();
     await db.writingCards.clear();
     await db.dictationSessions.clear();
     await db.translationSessions.clear();
+    await db.comprehensionSessions.clear();
     await db.readingSessions.clear();
     await db.answerHistory.clear();
+    await db.lessonSetResults.clear();
   });
 
   if (typeof window !== 'undefined') {

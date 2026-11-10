@@ -1,6 +1,7 @@
 import type { ReadingPassage, ReadingSession } from '../types/reading.ts';
 import { db } from './db.ts';
 import type { ReadingScope } from './reading.ts';
+import type { LessonSetRef } from '../types/index.ts';
 import {
   applyReadingAction,
   createReadingSession,
@@ -19,14 +20,17 @@ export async function getReadingSession(id: string): Promise<ReadingSession | un
 /** Bản ghi đọc được nhưng sai (nhập backup hỏng, lệch phiên bản) để UI báo lỗi thay vì tự sửa hay xóa. */
 export const isReadingSessionValid = (record: unknown): record is ReadingSession => validateReadingSession(record) !== null;
 
-/** Mới cập nhật nhất trước; dùng cho danh sách trạng thái và khu vực phiên dở. */
+/**
+ * Mới cập nhật nhất trước; dùng cho danh sách trạng thái và khu vực phiên dở của Luyện đọc thường.
+ * Phiên của Bài tập bài N không có ở đây, nhất quán với `openReadingSession` không nhặt chúng.
+ */
 export async function listReadingSessions(): Promise<ReadingSession[]> {
-  return db.readingSessions.orderBy('updatedAt').reverse().toArray();
+  return db.readingSessions.orderBy('updatedAt').reverse().filter((s) => !s.lessonSet).toArray();
 }
 
 /** Phiên dở của bài: nhiều bản thì bản cập nhật gần nhất, bằng nhau thì ID tăng dần. Các bản khác được giữ. */
 export async function findResumableSession(passageId: string): Promise<ReadingSession | undefined> {
-  return pickResumableSession(await db.readingSessions.toArray(), passageId);
+  return pickResumableSession((await db.readingSessions.toArray()).filter((s) => !s.lessonSet), passageId);
 }
 
 /** Phiên dở cập nhật gần nhất trong mọi bài. */
@@ -34,12 +38,16 @@ export async function findLatestUnfinishedSession(): Promise<ReadingSession | un
   return (await listReadingSessions()).find((s) => !s.completedAt);
 }
 
-/** Tiếp tục phiên dở của bài hoặc tạo phiên mới; chỉ trả về sau khi đã lưu thành công. */
-export async function openReadingSession(passage: ReadingPassage, scope: ReadingScope): Promise<ReadingSession> {
+/**
+ * Tiếp tục phiên dở của bài hoặc tạo phiên mới; chỉ trả về sau khi đã lưu thành công.
+ * Phiên của Bài tập bài N và phiên Luyện đọc thường không nhặt nhầm nhau.
+ */
+export async function openReadingSession(passage: ReadingPassage, scope: ReadingScope, lessonSet?: LessonSetRef): Promise<ReadingSession> {
   return db.transaction('rw', db.readingSessions, async () => {
-    const resumable = pickResumableSession(await db.readingSessions.toArray(), passage.id);
+    const sameOrigin = (await db.readingSessions.toArray()).filter((s) => s.lessonSet?.lesson === lessonSet?.lesson && s.lessonSet?.part === lessonSet?.part);
+    const resumable = pickResumableSession(sameOrigin, passage.id);
     if (resumable) return resumable;
-    const session = createReadingSession(passage, scope);
+    const session = createReadingSession(passage, scope, new Date(), lessonSet);
     await db.readingSessions.add(session);
     return session;
   });

@@ -7,6 +7,7 @@ import {
   OWNER_STORAGE_KEY,
   initSyncEngine,
   setSyncClientFactoryForTest,
+  getSyncStatusSnapshot,
   signOut,
   triggerSync,
 } from './sync.ts';
@@ -49,9 +50,12 @@ function setup() {
   const pending = new Map<string, Row>();
   const creatingHooks = new Set<() => void>();
   const fake: Record<string, unknown> = {
-    dictationSessions: { clear: async () => {} },
-    translationSessions: { clear: async () => {} },
-    readingSessions: { clear: async () => {} },
+    dictationSessions: { clear: async () => {}, filter: () => ({ toArray: async () => [] }) },
+    translationSessions: { clear: async () => {}, filter: () => ({ toArray: async () => [] }) },
+    comprehensionSessions: { clear: async () => {}, filter: () => ({ toArray: async () => [] }) },
+    readingSessions: { clear: async () => {}, filter: () => ({ toArray: async () => [] }) },
+    answerHistory: { clear: async () => {} },
+    lessonSetResults: { clear: async () => {}, bulkPut: async () => {}, filter: () => ({ toArray: async () => [] }) },
     writingCards: {
       get: async (k: string) => writingCards.get(k),
       put: async (r: Row) => void writingCards.set(r.char as string, r),
@@ -63,6 +67,8 @@ function setup() {
       clear: async () => reviewItems.clear(),
     },
     practiceSessions: {
+      filter: (f: (r: Row) => boolean) => ({ toArray: async () => [...sessions.values()].filter(f) }),
+      bulkGet: async (ids: string[]) => ids.map((id) => sessions.get(id)),
       bulkPut: async (rows: Row[]) => rows.forEach((r) => sessions.set(r.id as string, r)),
       clear: async () => sessions.clear(),
     },
@@ -124,6 +130,7 @@ function fakeClient(opts: {
   signOutError?: string;
   hasSession?: boolean;
   sessions?: () => Promise<Row[]>;
+  lessonSetError?: 'missing' | 'boom';
 }) {
   const query = (rows: () => Promise<Row[]>) => {
     const q: Record<string, unknown> = {};
@@ -144,13 +151,15 @@ function fakeClient(opts: {
           getSession: async () => ({ data: { session: opts.hasSession ? { access_token: 't' } : null }, error: null }),
         },
         from: (table: string) =>
-          query(
-            table === 'review_items'
-              ? (opts.rows ?? (async () => []))
-              : table === 'practice_sessions'
-                ? (opts.sessions ?? (async () => []))
-                : async () => [],
-          ),
+          table === 'lesson_set_results' && opts.lessonSetError
+            ? { select: async () => ({ data: null, error: { code: opts.lessonSetError === 'missing' ? 'PGRST205' : '500', message: 'x' } }) }
+            : query(
+                table === 'review_items'
+                  ? (opts.rows ?? (async () => []))
+                  : table === 'practice_sessions'
+                    ? (opts.sessions ?? (async () => []))
+                    : async () => [],
+              ),
         rpc: (_name: string, args: { payload: unknown }) =>
           (opts.rpc ?? (async () => ({ data: { status: 'ok' }, error: null })))(args.payload),
       }) as never,
@@ -311,5 +320,22 @@ test('xóa dữ liệu: signOut lỗi và còn phiên → chặn, không xóa d�
     assert.equal(ctx.reviewItems.size, 1);
     assert.equal(ctx.sessions.size, 1);
     assert.equal(ctx.pending.size, 1);
+  });
+});
+
+test('lỗi ở bước điểm Bài tập bài N không làm hỏng lượt sync: báo nhẹ, ôn tập vẫn xong', async () => {
+  await withEngine(async (ctx) => {
+    fakeClient({ rows: async () => [reviewRow], lessonSetError: 'boom' });
+    assert.equal(await triggerSync(), true);
+    assert.equal(ctx.reviewItems.has('t1'), true);
+    assert.match(getSyncStatusSnapshot().errorMessage ?? '', /Bài tập bài N/);
+  });
+});
+
+test('server chưa migrate (không có bảng lesson_set_results): lượt sync bình thường, không báo lỗi', async () => {
+  await withEngine(async () => {
+    fakeClient({ lessonSetError: 'missing' });
+    assert.equal(await triggerSync(), true);
+    assert.equal(getSyncStatusSnapshot().errorMessage, undefined);
   });
 });

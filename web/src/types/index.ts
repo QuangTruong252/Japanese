@@ -135,6 +135,11 @@ export interface QuestionItem {
   audioKey?: string;
   targetId: string;
   prompt: string;
+  /**
+   * Đề dạng hội thoại: mỗi dòng một người nói. `jp` giữ cú pháp furigana và `＿＿＿` ở chỗ trống;
+   * câu có trường này vẽ avatar + tên vai, `prompt` vẫn là chữ thường (các dòng nối bằng xuống dòng) cho chỗ chỉ cần văn bản.
+   */
+  promptLines?: { speaker: string; jp: string }[];
   context?: string;
   options?: string[];
   answer: string | string[];
@@ -156,15 +161,45 @@ export interface AnswerResult {
   userAnswer?: string;
   /** Câu sinh ra kết quả; cùng một từ có thể xuất hiện ở nhiều câu trong một phiên. Chỉ để hiển thị. */
   questionId?: string;
+  /** Chỉ dạng ghép cặp, ở cặp bị chấm sai: cặp nào sai và đã ghép nhầm với ô nào (chỉ số trong `pairs`). */
+  mistakes?: MatchingMistake[];
+}
+
+/**
+ * Một cặp ghép sai. `pairIndex` là cặp của từ (cột trái) bị gán nhầm nghĩa, dù người học chạm cột nào trước;
+ * `wrongWith` là chỉ số các cặp mà nghĩa/câu đáp (cột phải) đã bị gán nhầm cho từ đó.
+ */
+export interface MatchingMistake {
+  pairIndex: number;
+  wrongWith: number[];
+}
+
+/** Một trong 5 phần của màn Bài tập bài N; gắn vào phiên để màn đó biết phần nào đã làm. */
+export type LessonSetPart = 'vocab' | 'grammar' | 'dictation' | 'comprehension' | 'translation' | 'reading';
+
+export interface LessonSetRef {
+  lesson: number;
+  part: LessonSetPart;
+}
+
+/** Kết quả phiên hoàn thành gần nhất của một phần; đồng bộ giữa các máy thay cho từng phiên. */
+export interface LessonSetResult extends LessonSetRef {
+  sessionId: string;
+  correct: number;
+  total: number;
+  completedAt: string;
 }
 
 export interface PracticeConfig {
   source?: 'weak-points';
+  lessonSet?: LessonSetRef;
   mode: 'lesson' | 'due';
   lessons: number[];
   maxLearnedLesson: number;
   selectedTypes: ExerciseType[];
   questionCount: number;
+  /** Ghi đè cài đặt `kanjiReadingQuestions`; bỏ trống thì theo cài đặt. */
+  kanjiReading?: boolean;
 }
 
 export interface ReviewItem {
@@ -197,6 +232,7 @@ export interface WritingCard {
 
 export interface PracticeSession {
   id: string;
+  lessonSet?: LessonSetRef;
   selectedLessons: number[];
   exerciseTypes: ExerciseType[];
   totalQuestions: number;

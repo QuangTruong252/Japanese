@@ -1,5 +1,7 @@
 'use client';
 
+import { filledAnswer } from '@/lib/prompt-lines';
+import { representativeResult } from '@/lib/matching-feedback';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -245,11 +247,7 @@ export function ReviewRunner({
 
       const nextResults = [...allResults, ...measured];
       setAllResults(nextResults);
-      const hasIncorrect = measured.some((r) => !r.isCorrect);
-      const representativeResult = hasIncorrect
-        ? (measured.find((r) => !r.isCorrect) ?? measured[0])
-        : measured[0];
-      setLastResult(representativeResult ?? null);
+      setLastResult(representativeResult(measured) ?? null);
       setAnswered(true);
 
       if (shouldSaveDraftOnAnswer(currentIndex, questions.length)) {
@@ -338,7 +336,7 @@ export function ReviewRunner({
   }, [answered, exitDialogOpen, isFinished, isPaused, pauseQuestionTimer, handleNext]);
 
   // Câu sai và câu trả lời theo từng câu (một từ có thể nằm ở nhiều câu)
-  const { incorrectQuestions, userAnswers } = useMemo(
+  const { incorrectQuestions, userAnswers, matchingMistakes } = useMemo(
     () => summarizeIncorrect(questions, allResults),
     [questions, allResults],
   );
@@ -392,6 +390,7 @@ export function ReviewRunner({
         mode="due"
         nextReviewLine={nextReviewLine}
         userAnswers={userAnswers}
+        matchingMistakes={matchingMistakes}
         config={config}
         hasMoreDue={!isPlanLoading && hasMore}
         onContinueReview={onStartNextBatch}
@@ -495,7 +494,7 @@ export function ReviewRunner({
             inert={isPaused}
             className="my-auto lg:my-0 lg:mt-[12vh] w-full space-y-6 py-2"
           >
-            <QuestionPrompt question={currentQuestion} />
+            <QuestionPrompt question={currentQuestion} filled={answered ? filledAnswer(currentQuestion.answer) : undefined} />
             {renderQuestionComponent()}
           </section>
         </div>

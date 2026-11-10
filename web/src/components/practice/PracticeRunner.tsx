@@ -1,5 +1,7 @@
 'use client';
 
+import { filledAnswer } from '@/lib/prompt-lines';
+import { representativeResult } from '@/lib/matching-feedback';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -20,6 +22,7 @@ import { QuestionMc } from './QuestionMc';
 import { QuestionReorder } from './QuestionReorder';
 import { SessionResult } from './SessionResult';
 import { FeedbackPanel, KeyHints, PauseLayer, QuestionPrompt, SessionHeader, SessionShell } from './SessionFrame';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { savePracticeSession } from '@/lib/practice-write';
 import { createOnce } from '@/lib/once';
 import { summarizeIncorrect, summarizeSession } from '@/lib/practice';
@@ -78,7 +81,9 @@ export function PracticeRunner({
   const currentQuestion = questions[currentIndex];
   // Phiên ôn và phiên luyện dùng chung toàn bộ khung này; chỉ khác nhãn và đường thoát.
   const isDue = config.mode === 'due';
-  const exitHref = config.source === 'weak-points' ? '/on-tap/diem-yeu' : isDue ? '/on-tap' : '/luyen-tap';
+  const exitHref = config.lessonSet
+    ? lessonSetHref(config.lessonSet.lesson)
+    : config.source === 'weak-points' ? '/on-tap/diem-yeu' : isDue ? '/on-tap' : '/luyen-tap';
   // Nút thoát điều hướng về trang trước: prefetch để thoát được cả khi đang mất mạng.
   useEffect(() => {
     router.prefetch(exitHref);
@@ -164,11 +169,7 @@ export function PracticeRunner({
 
       const nextResults = [...allResults, ...measured];
       setAllResults(nextResults);
-      const hasIncorrect = measured.some((r) => !r.isCorrect);
-      const representativeResult = hasIncorrect
-        ? (measured.find((r) => !r.isCorrect) ?? measured[0])
-        : measured[0];
-      setLastResult(representativeResult ?? null);
+      setLastResult(representativeResult(measured) ?? null);
       setAnswered(true);
 
       // Cập nhật nháp sau mỗi câu trả lời (chỉ lưu khi chưa phải câu cuối)
@@ -279,7 +280,7 @@ export function PracticeRunner({
   }, [answered, exitDialogOpen, handleNext, isFinished, isPaused, pauseQuestionTimer]);
 
   // Câu sai và câu trả lời theo từng câu (một từ có thể nằm ở nhiều câu)
-  const { incorrectQuestions, userAnswers } = useMemo(
+  const { incorrectQuestions, userAnswers, matchingMistakes } = useMemo(
     () => summarizeIncorrect(questions, allResults),
     [questions, allResults],
   );
@@ -336,6 +337,7 @@ export function PracticeRunner({
         config={config}
         nextReviewLine={nextReviewLine}
         userAnswers={userAnswers}
+        matchingMistakes={matchingMistakes}
       />
     );
   }
@@ -437,14 +439,14 @@ export function PracticeRunner({
         )}
 
         {/* Chỉ vùng câu hỏi cuộn khi tràn; khối phản hồi luôn nằm dưới cùng */}
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden py-2">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden py-2 scroll-fade">
           {/* Tạm dừng: câu vẫn mounted để giữ chữ đang gõ; inert chặn focus và chạm xuyên lớp phủ */}
           <div
             key={currentQuestion.id}
             inert={isPaused}
             className="my-auto lg:my-0 lg:mt-[12vh] w-full space-y-6 py-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-150"
           >
-            <QuestionPrompt question={currentQuestion} />
+            <QuestionPrompt question={currentQuestion} filled={answered ? filledAnswer(currentQuestion.answer) : undefined} />
             {renderQuestionComponent()}
           </div>
         </div>

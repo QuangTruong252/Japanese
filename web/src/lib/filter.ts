@@ -1,4 +1,6 @@
 import type { QuestionItem, PracticeConfig } from '../types/index.ts';
+import { isDrill, isKanjiReading } from './drills.ts';
+import { getSettingsSnapshot } from './settings.ts';
 
 export interface FilterResult {
   eligibleQuestions: QuestionItem[];
@@ -19,6 +21,12 @@ export const filterExercises = (
 
   // 2. Rà soát kiến thức phụ trợ: Mọi bài phụ trợ trong câu phải <= maxLearnedLesson
   pool = pool.filter((q) => q.auxiliaryLessons.every((l) => l <= config.maxLearnedLesson));
+
+  // 2b. Câu bài tập kiểu sách chỉ dành cho phần "Trợ từ & câu" của Bài tập bài N
+  if (config.lessonSet?.part !== 'grammar') pool = pool.filter((q) => !isDrill(q));
+
+  // 2c. Câu chọn cách đọc kanji chỉ ra khi người học bật; test truyền thẳng qua config.
+  if (!(config.kanjiReading ?? getSettingsSnapshot().kanjiReadingQuestions)) pool = pool.filter((q) => !isKanjiReading(q));
 
   // 3. Lọc theo dạng bài đã chọn
   pool = pool.filter((q) => config.selectedTypes.includes(q.type));

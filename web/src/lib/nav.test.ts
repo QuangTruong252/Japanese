@@ -69,6 +69,13 @@ test('isNavActive: "/luyen-tap" cũng active ở /luyen-viet và trang con', () 
   assert.equal(isNavActive('/', '/luyen-viet'), false);
 });
 
+test('shouldHideAppChrome: mọi route phiên (segment phien) đều ẩn chrome, trang hub thì không', () => {
+  for (const p of ['/luyen-tap/phien', '/on-tap/phien', '/luyen-viet/phien', '/nghe-moi-ngay/phien', '/luyen-tap/doc-hieu/phien', '/luyen-tap/dich-cau/phien', '/luyen-tap/nghe-hieu/phien', '/luyen-tap/nghe-hieu/phien/']) {
+    assert.equal(shouldHideAppChrome(p), true, p);
+  }
+  for (const p of ['/luyen-tap/nghe-hieu', '/luyen-tap/phiennao', '/hoc/1/phien-am']) assert.equal(shouldHideAppChrome(p), false, p);
+});
+
 test('shouldHideAppChrome: ẩn chrome (header/dock/sidebar) trong các phiên toàn màn hình', () => {
   assert.equal(isNavActive('/luyen-tap', '/nghe-moi-ngay'), true);
   assert.equal(isNavActive('/luyen-tap', '/nghe-moi-ngay/phien'), true);

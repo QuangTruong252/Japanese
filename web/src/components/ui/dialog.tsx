@@ -90,6 +90,25 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/**
+ * Thanh tiêu đề của hộp thoại tự vẽ nút đóng: tiêu đề và nút ✕ (44 px) cùng một hàng căn giữa, nên luôn thẳng tâm
+ * với nhau. Kéo lên/ra bằng margin âm để nút nằm sát góc (cách mép 4 px) dù hộp có `p-4`.
+ * Dùng cùng `<DialogContent showCloseButton={false}>`.
+ */
+function DialogTitleBar({ children, closeLabel = "Đóng" }: { children: React.ReactNode; closeLabel?: string }) {
+  return (
+    <div data-slot="dialog-title-bar" className="-mr-3 -mt-3 flex min-h-11 items-center justify-between gap-2">
+      <DialogTitle>{children}</DialogTitle>
+      <DialogPrimitive.Close
+        data-slot="dialog-close"
+        render={<Button type="button" variant="ghost" size="quiz" aria-label={closeLabel} className="size-11 shrink-0 p-0" />}
+      >
+        <XIcon className="size-5" aria-hidden="true" />
+      </DialogPrimitive.Close>
+    </div>
+  )
+}
+
 function DialogFooter({
   className,
   showCloseButton = false,
@@ -156,5 +175,6 @@ export {
   DialogOverlay,
   DialogPortal,
   DialogTitle,
+  DialogTitleBar,
   DialogTrigger,
 }

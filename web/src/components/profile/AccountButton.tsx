@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { BarChart3, Settings, User, X } from 'lucide-react';
+import { BarChart3, Settings, User } from 'lucide-react';
 import { ListRow } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitleBar, DialogTrigger } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
 export interface AccountButtonUser {
@@ -30,8 +30,7 @@ export function AccountButton({ className, user }: { className?: string; user: A
         ) : <User className="size-5" aria-hidden="true" />}
       </DialogTrigger>
       <DialogContent showCloseButton={false}>
-        <DialogClose render={<Button variant="ghost" size="quiz" aria-label="Đóng" className="absolute right-1 top-1 size-11 p-0" />}><X aria-hidden="true" /></DialogClose>
-        <DialogHeader className="min-h-8 justify-center pr-9"><DialogTitle>{user?.displayName || 'Cá nhân'}</DialogTitle></DialogHeader>
+        <DialogTitleBar>{user?.displayName || 'Cá nhân'}</DialogTitleBar>
         <div className="flex flex-col gap-2">
           <ListRow href="/ca-nhan" onClick={close} icon={<BarChart3 />} title="Tiến độ" />
           <ListRow href="/ca-nhan/thong-ke" onClick={close} icon={<BarChart3 />} title="Thống kê" />

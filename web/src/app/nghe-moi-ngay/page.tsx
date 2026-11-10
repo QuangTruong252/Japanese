@@ -36,7 +36,8 @@ export default function DictationPage() {
 
   const saved = useLiveQuery(async () => {
     try {
-      const sessions = await db.dictationSessions.where('scope').equals(scope).toArray();
+      // Phiên của Bài tập bài N có scope riêng, không phải phiên nghe mỗi ngày.
+      const sessions = (await db.dictationSessions.where('scope').equals(scope).toArray()).filter((s) => !s.lessonSet);
       return { scope, sessions: sessions.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), error: '' };
     } catch { return { scope, sessions: [], error: 'Không đọc được bài nghe đã lưu. Hãy tải lại trang.' }; }
   }, [scope]);

@@ -217,3 +217,12 @@ test('sinh câu hỏi MC Đọc và Nghĩa từ động từ sử dụng thể t
   assert.equal(meanQ.answer, 'cắt');
 });
 
+
+test('câu chọn cách đọc kèm từ + cách đọc + nghĩa để hiện sau khi trả lời; câu từ→nghĩa không thêm (đã lộ cả hai)', () => {
+  const word = { id: 'tokoro', lesson: 1, word: '所[ところ]', kana: 'ところ', meaning: { vi: 'nơi, chỗ' }, type: 'noun' } as unknown as VocabWord;
+  const questions = generateQuestions([], new Map([[1, [word]]]));
+  const read = questions.find((q) => q.id === 'mc-read-vocab-01-01')!;
+  assert.equal(read.explanationJp, '所[ところ]');
+  assert.equal(read.explanationVi, 'ところ · nơi, chỗ');
+  assert.equal(questions.find((q) => q.id === 'mc-mean-vocab-01-01')!.explanationVi, undefined);
+});

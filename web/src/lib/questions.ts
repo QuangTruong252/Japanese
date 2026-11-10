@@ -1,6 +1,8 @@
 import type { Lesson, VocabWord, QuestionItem, MatchingPair } from '../types/index.ts';
 import { containsKanji, stripFurigana, toKanaSentence } from './japanese.ts';
 import { pickDistractors, type DistractorCandidate } from './distractors.ts';
+import { drillQuestions } from './drills.ts';
+import { splitReorderBlocks } from './reorder-blocks.ts';
 
 export const CONFUSION_PARTICLES: Record<string, string[]> = {
   は: ['が', 'も', 'を', 'に', 'で'],
@@ -16,7 +18,7 @@ export const CONFUSION_PARTICLES: Record<string, string[]> = {
   や: ['と', 'も', 'の', 'に', 'で'],
 };
 
-const PARTICLE_ROMAJI: Record<string, string> = {
+export const PARTICLE_ROMAJI: Record<string, string> = {
   は: 'wa',
   が: 'ga',
   を: 'wo',
@@ -138,6 +140,9 @@ export const generateQuestions = (
           context: 'Chọn cách đọc đúng của từ',
           options: [word.kana, ...readingDistractors].sort(),
           answer: word.kana,
+          // Sau khi trả lời (kể cả chọn bừa mà đúng) người học thấy lại từ, cách đọc và nghĩa.
+          explanationJp: word.word,
+          explanationVi: `${word.kana} · ${word.meaning.vi}`,
         });
       }
 
@@ -233,8 +238,8 @@ export const generateQuestions = (
         });
 
         // 3.2 Reorder (Sắp xếp câu: chỉ nhận câu có 4-6 khối bunsetsu)
-        const blocks = example.jp.trim().split(/[ \u3000]+/);
-        if (blocks.length >= 4 && blocks.length <= 6) {
+        const blocks = splitReorderBlocks(example.jp);
+        if (blocks) {
           questions.push({
             id: `reorder-${pad2(lessonNum)}-${point.id}-${exIdx}`,
             type: 'reorder',
@@ -272,6 +277,9 @@ export const generateQuestions = (
       });
     });
   }
+
+  // 4. Bài tập kiểu sách (nội dung viết tay, không sinh)
+  questions.push(...drillQuestions(lessons));
 
   questionsCache.set(cacheKey, questions);
   return questions;

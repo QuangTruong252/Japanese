@@ -570,7 +570,7 @@ export default function ReviewTodayPage() {
               <li
                 key={row.targetId}
                 className={cn(
-                  'flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3 md:min-h-14 md:items-center md:py-2',
+                  'flex min-h-14 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 md:py-2',
                   index >= PREVIEW_MOBILE && 'max-md:hidden',
                 )}
               >

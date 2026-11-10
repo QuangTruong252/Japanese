@@ -174,3 +174,17 @@ test('nút "+" thật: từ đã có trong lịch ôn giữ nguyên lịch, khô
   assert.deepEqual(await b.db.reviewItems.get(id), seeded);
   assert.equal(await b.db.pendingSync.count(), 0);
 });
+
+test('phiên của Bài tập bài N và phiên thường cùng bài: danh sách, Tiếp tục và mở thẻ chỉ thấy phiên thường', async () => {
+  const plain = await a.store.openReadingSession(passage, scope);
+  const set = { lesson: 10, part: 'reading' as const };
+  await a.db.readingSessions.put({ ...plain, id: 'hub-set', lessonSet: set, updatedAt: new Date(Date.parse(plain.updatedAt) + 60_000).toISOString() });
+  // Phiên bài tập mới hơn nhưng không được nhặt vào danh sách thường.
+  assert.deepEqual((await a.store.listReadingSessions()).map((x) => x.id), [plain.id]);
+  assert.equal((await a.store.findLatestUnfinishedSession())?.id, plain.id);
+  assert.equal((await a.store.findResumableSession(passage.id))?.id, plain.id);
+  assert.equal((await a.store.openReadingSession(passage, scope)).id, plain.id);
+  // Mở từ hub thì nối đúng phiên của hub.
+  assert.equal((await a.store.openReadingSession(passage, scope, set)).id, 'hub-set');
+  assert.equal(await a.db.readingSessions.count(), 2);
+});

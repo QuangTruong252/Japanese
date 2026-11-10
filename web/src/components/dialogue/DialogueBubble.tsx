@@ -16,6 +16,7 @@ export const lineText = (line: DialogueLine) => line.kana ?? stripFurigana(forma
  */
 export function DialogueBubble({
   role,
+  clipId,
   line,
   side,
   pitch,
@@ -25,6 +26,8 @@ export function DialogueBubble({
   className,
 }: {
   role: DialogueRole;
+  /** id mp3 của câu (`<dialogueId>-<số thứ tự>`); bỏ trống thì chỉ đọc bằng giọng trình duyệt. */
+  clipId?: string;
   line: DialogueLine;
   side: 'left' | 'right';
   pitch?: number;
@@ -61,6 +64,7 @@ export function DialogueBubble({
               text={lineText(line)}
               label={stripFurigana(formatOptionalBrackets(line.jp))}
               pitch={pitch}
+              clip={clipId ? { source: 'dialogues', id: clipId } : undefined}
               className={SPEAK_CLASS}
             />
           )}

@@ -1,8 +1,7 @@
+import 'fake-indexeddb/auto';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { indexedDB, IDBKeyRange } from 'fake-indexeddb';
-import Dexie from 'dexie';
 import { db } from './db.ts';
 import { applyResults } from './practice.ts';
 import { buildAnswerHistory, selectWeakQuestions, summarizeWeakPoints, validateAnswerHistoryEntry } from './weak-points.ts';
@@ -64,7 +63,9 @@ test('practice selects only requested targets, respects lesson/audio prerequisit
 
 test('invalid history import is rejected safely; valid snapshots and stable draft session IDs roundtrip', () => {
   const entry = history(1, false)[0]!;
-  assert.deepEqual(validateAnswerHistoryEntry(JSON.parse(JSON.stringify(entry))), entry);
+  assert.deepEqual(validateAnswerHistoryEntry(JSON.parse(JSON.stringify(entry))), JSON.parse(JSON.stringify(entry)));
+  const detailed = { ...entry, context: 'context', explanationVi: 'explanation', explanationJp: question.prompt };
+  assert.deepEqual(validateAnswerHistoryEntry(JSON.parse(JSON.stringify(detailed))), JSON.parse(JSON.stringify(detailed)));
   for (const invalid of [{ ...entry, day: '2026-99-99' }, { ...entry, day: '2026-02-30' }, { ...entry, id: 'forged' }, { ...entry, answer: {} }, { ...entry, usedHint: 'false' }]) {
     assert.equal(validateAnswerHistoryEntry(invalid), null);
     assert.equal(parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, answerHistory: [invalid] })).ok, false);
@@ -82,8 +83,6 @@ test('newer failures rank first; improved targets follow unresolved ones', () =>
 });
 
 test('real IndexedDB transaction: idempotent save, rollback, history export/import and wipe', async (t) => {
-  Dexie.dependencies.indexedDB = indexedDB;
-  Dexie.dependencies.IDBKeyRange = IDBKeyRange;
   await db.open();
   t.after(async () => { await db.delete(); });
   const input = { config, results: [answer(false)], questions: [question], lessonByTargetId: new Map([[targetId, 1]]), durationSeconds: 3, sessionId: 'stable-session' };

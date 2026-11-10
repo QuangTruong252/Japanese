@@ -17,6 +17,8 @@ import { localDayKey } from '@/lib/stats';
 import { containsJapanese } from '@/lib/japanese';
 import { useDueClock } from '@/lib/use-due-clock';
 import { Furigana } from '@/components/Furigana';
+import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
+import { parsePairAnswer } from '@/lib/matching-feedback';
 import { BackLink, Chip } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -129,13 +131,13 @@ export function WeakPointsContent() {
     selectedId ? (selected ? [selected.item.targetId] : []) : visible.map((point) => point.item.targetId), maxLesson, audioKeys);
   const ready = !!data && !data.error && !pool.loading && !pool.error && hasVoice !== null;
 
-  const startPractice = (questions: QuestionItem[]) => {
+  const startPractice = (questions: QuestionItem[], savedAt: number) => {
     if (starting || questions.length === 0) return;
     setStarting(true);
     setStartError(null);
     const sessionId = crypto.randomUUID();
     const saved = savePracticeDraft({
-      version: PRACTICE_DRAFT_VERSION, sessionId, questions, currentIndex: 0, results: [], elapsedSec: 0, savedAt: Date.now(),
+      version: PRACTICE_DRAFT_VERSION, sessionId, questions, currentIndex: 0, results: [], elapsedSec: 0, savedAt,
       config: {
         mode: 'lesson', source: 'weak-points', lessons: [...new Set(questions.map((q) => q.lesson))],
         maxLearnedLesson: maxLesson, selectedTypes: [...new Set(questions.map((q) => q.type))], questionCount: questions.length,
@@ -145,14 +147,16 @@ export function WeakPointsContent() {
     clearNewSessionRequest();
     router.push(`/luyen-tap/phien?resume=${encodeURIComponent(sessionId)}`);
   };
-  const requestPractice = () => {
+  const requestPractice = (savedAt: number) => {
     if (loadPracticeDraft()) setPendingQuestions(practiceQuestions);
-    else startPractice(practiceQuestions);
+    else startPractice(practiceQuestions, savedAt);
   };
   const retry = () => { setAttempt((n) => n + 1); pool.retry(); };
   const listHref = queryHref({ item: null });
   const label = selected ? labels.get(selected.item.targetId) : undefined;
   const mistake = selected?.latestMistake;
+  // Câu ghép cặp lưu đáp án đúng dạng "từ ↔ nghĩa"; dữ liệu cũ cùng khuôn nên hiển thị được như dữ liệu mới.
+  const matchedPair = mistake?.answer.includes(" ↔ ") ? parsePairAnswer(mistake.answer) : null;
   const info = selected && study.key === lessonKey ? study.info.get(selected.item.targetId) : undefined;
 
   return (
@@ -174,8 +178,10 @@ export function WeakPointsContent() {
               <h2 id="weak-answer-heading" className="text-sm font-medium text-muted-foreground">Lần sai gần nhất · {new Date(mistake.occurredAt).toLocaleDateString('vi-VN')}</h2>
               {mistake.context && <p className="text-sm text-muted-foreground">{mistake.context}</p>}
               {mistake.prompt !== label?.jp && <AnswerText text={mistake.prompt} />}
+              {matchedPair ? <MatchingMistakes pairs={[matchedPair]} userAnswer={mistake.userAnswer} /> : <>
               <div><p className="mb-1 text-sm text-muted-foreground">Bạn đã chọn</p><div className="flex items-start gap-3"><X className="mt-1 size-5 shrink-0 text-destructive" aria-hidden="true" /><AnswerText text={mistake.userAnswer?.trim() || 'Chưa trả lời'} /></div></div>
               <div><p className="mb-1 text-sm text-muted-foreground">Đáp án đúng</p><div className="flex items-start gap-3"><Check className="mt-1 size-5 shrink-0 text-success" aria-hidden="true" /><AnswerText text={mistake.answer} className="font-semibold" /></div></div>
+              </>}
             </section> : <p className="py-4 text-sm text-muted-foreground">Chưa có chi tiết câu trả lời cũ.</p>}
             {(mistake?.explanationVi || mistake?.explanationJp || info?.example) && <section aria-labelledby="weak-explanation-heading" className="space-y-3 border-t border-border pt-6">
               <h2 id="weak-explanation-heading" className="text-sm font-medium text-muted-foreground">{mistake?.explanationVi || mistake?.explanationJp ? 'Giải thích' : 'Ví dụ'}</h2>
@@ -217,7 +223,7 @@ export function WeakPointsContent() {
       {(pool.error || study.error) && <div role="alert" className="mt-6 flex flex-wrap items-center gap-3 text-sm"><p>Không tải được nội dung bài học.</p><Button variant="outline" onClick={retry}>Thử lại</Button></div>}
       {startError && <p role="alert" className="mt-4 text-sm text-destructive">{startError}</p>}
       {data && !data.error && (selected || (!selectedId && visible.length > 0)) && <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-background/95 px-4 py-3 md:bottom-0 md:left-20 lg:left-60">
-        <div className="mx-auto max-w-xl"><Button size="quiz" className="w-full font-semibold" disabled={!ready || practiceQuestions.length === 0 || starting} onClick={requestPractice}>
+        <div className="mx-auto max-w-xl"><Button size="quiz" className="w-full font-semibold" disabled={!ready || practiceQuestions.length === 0 || starting} onClick={() => requestPractice(Date.now())}>
           {starting ? 'Đang mở phiên…' : !ready ? 'Đang chuẩn bị…' : selected ? 'Luyện mục này' : `Luyện ${practiceQuestions.length} mục`}<ArrowRight aria-hidden="true" />
         </Button>{ready && practiceQuestions.length === 0 && <p className="mt-2 text-center text-xs text-muted-foreground">Chưa có câu phù hợp với phạm vi đã học và audio trên máy.</p>}</div>
       </div>}
@@ -226,7 +232,7 @@ export function WeakPointsContent() {
       </div></DialogContent></Dialog>
       <AlertDialog open={pendingQuestions !== null} onOpenChange={(open) => { if (!open) setPendingQuestions(null); }}><AlertDialogContent initialFocus={keepDraftRef}><AlertDialogHeader><AlertDialogTitle>Bạn có phiên đang dở</AlertDialogTitle><AlertDialogDescription>Tiếp tục phiên cũ hoặc thay bằng phiên luyện điểm yếu.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter>
         <Button variant="ghost" onClick={() => setPendingQuestions(null)}>Quay lại</Button>
-        <Button variant="outline" onClick={() => { const next = pendingQuestions; setPendingQuestions(null); if (next) startPractice(next); }}>Thay phiên cũ</Button>
+        <Button variant="outline" onClick={() => { const next = pendingQuestions; setPendingQuestions(null); if (next) startPractice(next, Date.now()); }}>Thay phiên cũ</Button>
         <Button ref={keepDraftRef} onClick={() => { const draft = loadPracticeDraft(); setPendingQuestions(null); clearNewSessionRequest(); if (draft) router.push(`${draft.config?.mode === 'due' ? '/on-tap/phien' : '/luyen-tap/phien'}?resume=${Date.now()}`); }}>Học tiếp</Button>
       </AlertDialogFooter></AlertDialogContent></AlertDialog>
     </main>

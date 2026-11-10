@@ -1,11 +1,15 @@
 import type { DictationSentence } from './dictation.ts';
 import { DICTATION_DATA_VERSION, DICTATION_SENTENCES, isDictationAnswer, localDay, selectDailyDictation } from './dictation.ts';
 import { containsKanji, toKanaSentence } from './japanese.ts';
+import { dictationForLesson, parseLessonSet } from './lesson-set.ts';
+import type { LessonSetRef } from '../types/index.ts';
 
 export const DICTATION_SCOPE_KEY = 'jp:dictation-scope';
 
 export interface DictationSession {
   id: string;
+  /** Phiên của màn Bài tập bài N: có thể dài hơn 5 câu và không thuộc nghe mỗi ngày. */
+  lessonSet?: LessonSetRef;
   day: string;
   scope: number;
   dataVersion: string;
@@ -24,6 +28,18 @@ export function createDictationSession(day: string, scope: number, now = new Dat
   return {
     id: `${day}:${scope}:${DICTATION_DATA_VERSION}`, day, scope, dataVersion: DICTATION_DATA_VERSION,
     sentences, answers: [], index: 0, input: '', startedAt: now.toISOString(), updatedAt: now.toISOString(),
+  };
+}
+
+/** Mọi câu nghe chép có `lesson === N`; `scope` lấy mốc cao nhất của chúng để các câu luôn nằm trong phạm vi. */
+export function createLessonDictationSession(lesson: number, now = new Date()): DictationSession {
+  const sentences = dictationForLesson(lesson);
+  if (!sentences.length) throw new Error('Bài này chưa có câu nghe chép.');
+  const stamp = now.toISOString();
+  return {
+    id: `bai-tap:${lesson}:${crypto.randomUUID()}`, lessonSet: { lesson, part: 'dictation' },
+    day: localDay(now), scope: Math.max(...sentences.map((q) => q.minimumLesson)), dataVersion: DICTATION_DATA_VERSION,
+    sentences, answers: [], index: 0, input: '', startedAt: stamp, updatedAt: stamp,
   };
 }
 
@@ -48,17 +64,20 @@ export function validateDictationSession(raw: unknown): DictationSession | null 
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as DictationSession;
   const timestamp = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
+  const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
+  if (s.lessonSet !== undefined && set?.part !== 'dictation') return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s.day) || !Number.isInteger(s.scope) || s.scope < 1 || s.scope > 25 ||
-      typeof s.dataVersion !== 'string' || !s.dataVersion || s.id !== `${s.day}:${s.scope}:${s.dataVersion}` ||
+      typeof s.dataVersion !== 'string' || !s.dataVersion ||
+      (set ? typeof s.id !== 'string' || !s.id : s.id !== `${s.day}:${s.scope}:${s.dataVersion}`) ||
       !timestamp(s.startedAt) || !timestamp(s.updatedAt) || typeof s.input !== 'string' ||
-      !Array.isArray(s.sentences) || !s.sentences.length || s.sentences.length > 5 ||
+      !Array.isArray(s.sentences) || !s.sentences.length || s.sentences.length > (set ? DICTATION_SENTENCES.length : 5) ||
       !Array.isArray(s.answers) || s.answers.length > s.sentences.length ||
       !Number.isInteger(s.index) || s.index < 0 || s.index > s.sentences.length ||
       (s.completedAt !== undefined && !timestamp(s.completedAt))) return null;
   if (new Set(s.sentences.map((q) => q?.id)).size !== s.sentences.length) return null;
   if (localDay(new Date(`${s.day}T12:00:00`)) !== s.day) return null;
   for (const q of s.sentences) {
-    if (!q || typeof q.id !== 'string' || !q.id || !Number.isInteger(q.lesson) || q.lesson < 1 ||
+    if (!q || typeof q.id !== 'string' || !q.id || !Number.isInteger(q.lesson) || q.lesson < 1 || (set && q.lesson !== set.lesson) ||
         !Number.isInteger(q.minimumLesson) || q.minimumLesson < q.lesson || q.minimumLesson > s.scope ||
         !['jp', 'kana', 'vi'].every((key) => typeof q[key as keyof DictationSentence] === 'string' && q[key as keyof DictationSentence])) return null;
     if (q.kana !== toKanaSentence(q.jp) || containsKanji(q.kana) || /[\[\]0-9０-９A-Za-z]/u.test(q.kana)) return null;

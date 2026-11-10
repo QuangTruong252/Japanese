@@ -60,7 +60,8 @@ function GlossaryChooser({ entries, anchor, onChoose, onClose }: { entries: Read
  * Mobile: cùng nội dung nhưng trượt từ đáy (kiểu ReadingDisplaySheet). Danh sách chọn và chi tiết đổi chỗ ngay trong
  * sheet; `onBack` chỉ có khi chi tiết đến từ danh sách. Đóng bằng X hoặc Escape.
  */
-function GlossarySheet({ entry, choices, trigger, onChoose, onBack, onClose }: {
+function GlossarySheet({ entry, choices, trigger, onChoose, onBack, onClose, rate }: {
+  rate?: number;
   entry?: ReadingGlossaryEntry;
   choices: ReadingGlossaryEntry[];
   trigger: HTMLElement;
@@ -88,7 +89,7 @@ function GlossarySheet({ entry, choices, trigger, onChoose, onBack, onClose }: {
               <X className="size-5" aria-hidden="true" />
             </DialogPrimitive.Close>
           </div>
-          {entry ? <GlossaryEntryBody key={entry.id} entry={entry} /> : <ChooserList entries={choices} onChoose={onChoose} />}
+          {entry ? <GlossaryEntryBody key={entry.id} entry={entry} rate={rate} /> : <ChooserList entries={choices} onChoose={onChoose} />}
         </DialogPrimitive.Popup>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
@@ -113,7 +114,7 @@ export interface GlossaryHostApi {
  * Khung `relative` quanh vùng đọc: giữ chữ đang tra, danh sách chọn khi nhiều mục và popover nghĩa (tablet/PC)
  * hoặc bottom sheet (mobile). Dùng chung cho phiên đọc và màn kết quả.
  */
-export function GlossaryHost({ glossary, children }: { glossary: readonly ReadingGlossaryEntry[]; children: (api: GlossaryHostApi) => ReactNode }) {
+export function GlossaryHost({ glossary, rate, children }: { glossary: readonly ReadingGlossaryEntry[]; /** Tốc độ đọc của nút loa trong mục từ. */ rate?: number; children: (api: GlossaryHostApi) => ReactNode }) {
   const [frame, setFrame] = useState<HTMLElement | null>(null);
   const [open, setOpen] = useState<{ ids: string[]; entryId: string | null; anchor: PopoverAnchor } | null>(null);
   const narrow = useNarrow();
@@ -148,9 +149,10 @@ export function GlossaryHost({ glossary, children }: { glossary: readonly Readin
           onChoose={choose}
           onBack={entry && open.ids.length > 1 ? () => setOpen({ ...open, entryId: null }) : undefined}
           onClose={close}
+          rate={rate}
         />
       ) : entry ? (
-        <GlossaryPopover key={entry.id} entry={entry} anchor={open.anchor} onClose={close} />
+        <GlossaryPopover key={entry.id} entry={entry} anchor={open.anchor} onClose={close} rate={rate} />
       ) : (
         <GlossaryChooser entries={choices} anchor={open.anchor} onClose={close} onChoose={choose} />
       ))}

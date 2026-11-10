@@ -1,6 +1,8 @@
 import type { ReadingPassage, ReadingQuestion, ReadingSession } from '../types/reading.ts';
 import { READING_DATA_VERSION, readingPassage, validateReadingPassage } from './reading-data.ts';
 import type { ReadingScope } from './reading.ts';
+import { parseLessonSet } from './lesson-set.ts';
+import type { LessonSetRef } from '../types/index.ts';
 
 export const READING_QUESTION_COUNT = 3;
 
@@ -22,12 +24,13 @@ function newId(): string {
   return typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `rd-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
-function startSession(passage: ReadingPassage, scope: ReadingScope, now: Date): ReadingSession {
+function startSession(passage: ReadingPassage, scope: ReadingScope, now: Date, lessonSet?: LessonSetRef): ReadingSession {
   const errors = validateReadingPassage(passage);
   if (errors.length) throw new Error(`Bài đọc không hợp lệ: ${errors[0]}`);
   const stamp = now.toISOString();
   return {
     id: newId(),
+    ...(lessonSet ? { lessonSet } : {}),
     scope: scope.lesson,
     filter: { minCoverage: scope.minCoverage, maxNewGrammar: scope.maxNewGrammar },
     dataVersion: READING_DATA_VERSION,
@@ -41,8 +44,8 @@ function startSession(passage: ReadingPassage, scope: ReadingScope, now: Date): 
   };
 }
 
-export function createReadingSession(passage: ReadingPassage, scope: ReadingScope, now = new Date()): ReadingSession {
-  return startSession(passage, scope, now);
+export function createReadingSession(passage: ReadingPassage, scope: ReadingScope, now = new Date(), lessonSet?: LessonSetRef): ReadingSession {
+  return startSession(passage, scope, now, lessonSet);
 }
 
 /** Bài trong catalog đã đổi phiên bản kể từ khi phiên bắt đầu: hiện nhãn "Bản đã cập nhật" khi làm lại. */
@@ -54,7 +57,7 @@ export const isReadingSessionOutdated = (session: ReadingSession): boolean => se
  */
 export function restartReadingSession(session: ReadingSession, now = new Date(), lookup: (id: string) => ReadingPassage | undefined = readingPassage): ReadingSession | null {
   const current = lookup(session.passage.id);
-  return current ? startSession(current, { lesson: session.scope, ...session.filter }, now) : null;
+  return current ? startSession(current, { lesson: session.scope, ...session.filter }, now, session.lessonSet) : null;
 }
 
 const questionAt = (session: ReadingSession, index = session.questionIndex): ReadingQuestion | undefined => session.passage.questions[index];
@@ -126,6 +129,8 @@ export function validateReadingSession(raw: unknown): ReadingSession | null {
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as ReadingSession;
   const f = s.filter as Partial<ReadingSession['filter']> | undefined;
+  const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
+  if (s.lessonSet !== undefined && (set?.part !== 'reading' || s.passage?.source?.kind !== 'minna-dialogue' || s.passage.source.lesson !== set.lesson)) return null;
   if (typeof s.id !== 'string' || !s.id || !Number.isInteger(s.scope) || s.scope < 1 || s.scope > 25 ||
       !f || !Number.isInteger(f.minCoverage) || f.minCoverage! < 80 || f.minCoverage! > 100 || !Number.isInteger(f.maxNewGrammar) || f.maxNewGrammar! < 0 || f.maxNewGrammar! > 2 ||
       !Number.isInteger(s.dataVersion) || s.dataVersion < 1 || !timestamp(s.startedAt) || !timestamp(s.updatedAt) ||

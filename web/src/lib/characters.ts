@@ -2,12 +2,19 @@ import type { IllustrationAsset } from '../types/index.ts';
 import { validateIllustrationAsset } from './illustrations.ts';
 import charactersData from '../data/n5/characters.json' with { type: 'json' };
 
+/** Giọng VOICEVOX cố định của nhân vật, theo tên hiển thị trong engine (cũng là tên phải ghi nguồn). */
+export interface CharacterVoice {
+  speaker: string;
+  style: string;
+}
+
 export interface CharacterEntry {
   name: string;
   kind: 'main' | 'extra';
   roleVi: string;
   bioVi?: string;
   canon?: string[];
+  voice: CharacterVoice;
   avatar: IllustrationAsset;
 }
 

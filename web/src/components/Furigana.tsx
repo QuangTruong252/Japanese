@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { groupFuriganaWords } from '@/lib/japanese';
+import { groupFuriganaWords, splitAfterPunctuation } from '@/lib/japanese';
 import { groupMarkedWords, slotColor, type MarkedPiece, type MarkSegment } from '@/lib/grammar';
 
 interface FuriganaProps {
@@ -15,8 +15,8 @@ interface FuriganaProps {
 }
 
 /**
- * Furigana bằng thẻ <ruby>/<rt> gốc. Mỗi cụm giữa hai dấu cách của dữ liệu là một khối
- * không ngắt dòng; khoảng cách giữa cụm thay cho dấu cách.
+ * Furigana bằng thẻ <ruby>/<rt> gốc. Mỗi cụm giữa hai dấu cách của dữ liệu gồm một hay vài khối
+ * không ngắt dòng (cụm dài được tách sau dấu câu); khoảng cách giữa cụm thay cho dấu cách.
  */
 export function Furigana({ text, className = '', zoomable = true, marks, markStyle = 'underline' }: FuriganaProps) {
   const words: MarkedPiece[][] = marks
@@ -49,20 +49,24 @@ export function Furigana({ text, className = '', zoomable = true, marks, markSty
   };
 
   return (
-    <span className={`jp inline-flex max-w-full flex-wrap items-baseline gap-x-[0.3em] ${className}`}>
-      {words.map((word, w) => (
-        <span key={w} className="inline-block max-w-full break-words [overflow-wrap:anywhere]">
-          {marks
-            ? // Mỗi đoạn mark là một khối liền: cụm dài tràn dòng thì chỉ xuống dòng ở ranh giới đoạn, và chỉ
-              // một đoạn rộng hơn cả dòng mới bị cắt giữa chừng (nhờ overflow-wrap kế thừa).
-              splitBySegment(word).map((group) => (
-                <span key={group[0]!.segment} className="inline-block max-w-full">
-                  {group.map(renderPiece)}
-                </span>
-              ))
-            : word.map(renderPiece)}
-        </span>
-      ))}
+    // line-break: strict cấm ngắt trước chữ nhỏ (ゃゅょっ) và dấu câu đóng. Khoảng cách giữa cụm là margin cuối của
+    // khối cuối mỗi cụm (không phải gap) để các khối trong cùng cụm nối liền nhau.
+    <span className={`jp inline-flex max-w-full flex-wrap items-baseline [line-break:strict] ${className}`}>
+      {words.map((word, w) =>
+        splitAfterPunctuation(word).map((chunk, c, chunks) => (
+          <span key={`${w}-${c}`} className={`inline-block max-w-full break-words [overflow-wrap:anywhere]${c === chunks.length - 1 && w < words.length - 1 ? ' mr-[0.3em]' : ''}`}>
+            {marks
+              ? // Mỗi đoạn mark là một khối liền: khối dài tràn dòng thì chỉ xuống dòng ở ranh giới đoạn, và chỉ
+                // một đoạn rộng hơn cả dòng mới bị cắt giữa chừng (nhờ overflow-wrap kế thừa).
+                splitBySegment(chunk).map((group) => (
+                  <span key={group[0]!.segment} className="inline-block max-w-full">
+                    {group.map(renderPiece)}
+                  </span>
+                ))
+              : chunk.map(renderPiece)}
+          </span>
+        )),
+      )}
     </span>
   );
 }

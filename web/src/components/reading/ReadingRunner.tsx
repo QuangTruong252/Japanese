@@ -8,7 +8,10 @@ import { ALargeSmall, ArrowRight, ChevronDown, ChevronLeft, ChevronUp, X } from 
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { stopClip } from '@/lib/audio-clip';
+import { readingClipSource } from '@/lib/reading-clip';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, saveReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
+import { lessonSetHref } from '@/lib/lesson-set';
 import { type ReadingAction } from '@/lib/reading-session';
 import { getReadingSession, isReadingSessionValid, updateReading } from '@/lib/reading-store';
 import { cn } from '@/lib/utils';
@@ -20,7 +23,10 @@ import { ReadingDisplaySheet } from './ReadingDisplaySheet';
 import { ReadingResults } from './ReadingResults';
 import { ReadingToolbar } from './ReadingToolbar';
 
-export const READING_LIST_HREF = '/luyen-tap/doc-hieu';
+const READING_LIST_HREF = '/luyen-tap/doc-hieu';
+
+/** Phiên của Bài tập bài N quay về màn đó thay vì danh sách Luyện đọc. */
+const readingBackHref = (session: ReadingSession): string => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : READING_LIST_HREF;
 const PANEL_ID = 'reading-question-panel';
 
 export function ReadingRunner({ id }: { id: string }) {
@@ -90,7 +96,12 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     finally { setBusy(false); }
   }, [busy, current.id, current.revision, current.questionIndex]);
 
-  const changeDisplay = (next: ReadingDisplay) => { setDisplay(next); saveReadingDisplay(next); };
+  const changeDisplay = (next: ReadingDisplay) => {
+    // Chuỗi đang phát đã chốt tốc độ và giọng lúc bấm Nghe; dừng thay vì phát tiếp theo cài đặt cũ (người học bấm Nghe lại).
+    if (next.speed !== display.speed || next.passageVoice !== display.passageVoice) stopClip();
+    setDisplay(next);
+    saveReadingDisplay(next);
+  };
   const dialogue = passage.kind === 'dialogue';
   // Lỗi lưu / phiên hỏng nằm trong panel, nên ép mở để không bị giấu khi thu gọn.
   const expanded = open || !!failed || !!broken;
@@ -113,7 +124,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     <>
       {/* Không ảnh bìa: header gọn nhường chỗ cho bài đọc; ảnh bìa chỉ còn ở danh sách và kết quả. */}
       <header className="-mx-4 flex shrink-0 items-center gap-3 border-b border-border px-4 py-2 sm:-mx-6 sm:px-6">
-        <Button type="button" variant="ghost" size="icon" className={cn(chrome, 'bg-secondary text-foreground')} aria-label="Về danh sách" onClick={() => router.push(READING_LIST_HREF)}>
+        <Button type="button" variant="ghost" size="icon" className={cn(chrome, 'bg-secondary text-foreground')} aria-label="Về danh sách" onClick={() => router.push(readingBackHref(session))}>
           <ChevronLeft className="size-5" aria-hidden="true" />
         </Button>
         <div className="min-w-0 flex-1">
@@ -137,8 +148,8 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
         </Button>
       </header>
 
-      <div data-reading-scroll className="scrollbar-none min-h-0 flex-1 overflow-y-auto overflow-x-clip pb-4 pt-3">
-        <GlossaryHost glossary={passage.glossary}>
+      <div data-reading-scroll className="scroll-fade min-h-0 flex-1 overflow-y-auto overflow-x-clip pb-4 pt-3">
+        <GlossaryHost glossary={passage.glossary} rate={display.speed}>
           {({ pick, activeEntryId }) => (
             <div className={cn('rounded-2xl', surfaceClass(display), dialogue && 'p-3 sm:p-4')}>
               <ReadingBody passage={passage} display={display} showVi={showVi} lookup={lookup} activeEntryId={activeEntryId} onPick={pick} />
@@ -149,7 +160,8 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
 
       <div className="shrink-0 bg-background">
         <ReadingToolbar
-          listenText={passage.sentences.map((s) => readingSpeakText(s.jp)).join('\n')}
+          lines={passage.sentences.map((s) => ({ source: readingClipSource(passage.kind, display.passageVoice, s.id), id: s.id, text: readingSpeakText(s.jp) }))}
+          rate={display.speed}
           lookup={lookup}
           onLookup={() => setLookup((v) => !v)}
           showVi={showVi}
@@ -205,7 +217,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
         </section>
       </div>
 
-      <ReadingDisplaySheet open={sheet} onOpenChange={setSheet} display={display} onChange={changeDisplay} sample={readingSpeakText(passage.sentences[0]!.jp)} />
+      <ReadingDisplaySheet open={sheet} onOpenChange={setSheet} display={display} onChange={changeDisplay} />
     </>
   );
 }

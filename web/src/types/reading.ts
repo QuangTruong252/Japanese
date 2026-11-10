@@ -1,4 +1,4 @@
-import type { IllustrationAsset } from './index.ts';
+import type { IllustrationAsset, LessonSetRef } from './index.ts';
 
 export type ReadingKind = 'dialogue' | 'passage';
 
@@ -132,6 +132,7 @@ export interface ReadingAnswer {
 
 export interface ReadingSession {
   id: string;
+  lessonSet?: LessonSetRef;
   /** Mốc N lúc bắt đầu. */
   scope: number;
   filter: ReadingFilter;

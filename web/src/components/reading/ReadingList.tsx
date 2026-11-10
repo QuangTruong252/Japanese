@@ -164,7 +164,7 @@ export function ReadingList() {
   const cast = (
     <section aria-labelledby="reading-cast" className="flex flex-col gap-3">
       <h2 id="reading-cast" className="font-serif text-xl font-semibold">Nhân vật</h2>
-      <ul className="scrollbar-none -mx-4 flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul className="-mx-4 flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         {MAIN_CHARACTER_IDS.map((id) => {
           const name = getCharacter(id)!.name;
           return (

@@ -219,11 +219,16 @@ export function ListRow({
           {icon}
         </span>
       )}
-      <span className="min-w-0 flex-1 pt-1">
-        <span className="block font-medium text-foreground">{title}</span>
-        {detail && <span className="mt-0.5 block text-sm text-muted-foreground">{detail}</span>}
+      <span className="min-w-0 flex-1">
+        {/* Dòng đầu cao bằng icon và căn giữa dọc: hàng một dòng thẳng tâm với icon, chữ dài xuống dòng thì icon bám dòng đầu. */}
+        <span className="flex min-h-9 items-center">
+          <span className="min-w-0 font-medium text-foreground">{title}</span>
+        </span>
+        {detail && <span className="block text-sm text-muted-foreground">{detail}</span>}
       </span>
-      <ChevronRight className="mt-2 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <span className="flex h-9 shrink-0 items-center">
+        <ChevronRight className="size-5 text-muted-foreground" aria-hidden="true" />
+      </span>
     </>
   );
   return href ? (
@@ -322,7 +327,7 @@ export function BookSpread({
   className?: string;
 }) {
   const stickyCls =
-    'lg:sticky lg:top-[var(--sticky-top,1.5rem)] lg:max-h-[calc(100dvh-var(--sticky-top,1.5rem)-1.5rem)] lg:self-start lg:overflow-y-auto scrollbar-none';
+    'lg:sticky lg:top-[var(--sticky-top,1.5rem)] lg:max-h-[calc(100dvh-var(--sticky-top,1.5rem)-1.5rem)] lg:self-start lg:overflow-y-auto';
   const narrow = leftWidth === 'narrow';
   return (
     <div
@@ -404,25 +409,29 @@ export function Kbd({ always, className, children }: { always?: boolean; classNa
   );
 }
 
-/** Hàng phần bài: icon thành phần, tiêu đề + số liệu cùng hàng, ảnh nhỏ thật. */
+/** Hàng phần bài: icon thành phần, tiêu đề + số liệu cùng hàng, ảnh nhỏ thật. Có `onClick` thay `href` khi bấm là chạy việc (mở phiên) chứ không đổi trang. */
 export function PartRow({
   href,
+  onClick,
   icon,
   title,
   detail,
   image,
+  trailing,
 }: {
-  href: string;
+  href?: string;
+  onClick?: () => void;
   icon: ReactNode;
   title: string;
   detail?: string;
   image?: IllustrationAsset;
+  /** Trạng thái bên phải, ví dụ điểm lần gần nhất. */
+  trailing?: ReactNode;
 }) {
-  return (
-    <Link
-      href={href}
-      className="flex min-h-16 items-center gap-3 rounded-xl border border-border bg-card p-3 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring"
-    >
+  const rowClass =
+    'flex min-h-16 w-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring';
+  const body = (
+    <>
       <span
         className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground [&_svg]:size-6"
         aria-hidden="true"
@@ -433,9 +442,19 @@ export function PartRow({
         <span className="font-medium text-foreground">{title}</span>
         {detail && <span className="text-sm text-muted-foreground/80">{detail}</span>}
       </span>
+      {trailing}
       {image && (
         <Illustration asset={image} sizes="48px" className="size-12 shrink-0 rounded-lg bg-secondary object-cover" />
       )}
+    </>
+  );
+  return href ? (
+    <Link href={href} className={rowClass}>
+      {body}
     </Link>
+  ) : (
+    <button type="button" onClick={onClick} className={rowClass}>
+      {body}
+    </button>
   );
 }

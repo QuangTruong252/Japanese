@@ -14,13 +14,12 @@ import { verticalRoleIndex } from '@/components/dialogue/role-navigation';
 import { createRolePlay, rolePlayView, stepRolePlay, type RolePlayAction } from '@/lib/roleplay';
 import { rolePitch } from '@/lib/kaiwa';
 import { toKanaSentence } from '@/lib/japanese';
-import { hasJapaneseVoice, speak } from '@/lib/tts';
+import { clipEvents, listenAvailable, playClip, stopClip } from '@/lib/audio-clip';
+import { hasJapaneseVoice } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import type { Dialogue } from '@/types';
 
-function cancelSpeech() {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-}
+const cancelSpeech = stopClip;
 
 function subscribeWideScreen(onChange: () => void) {
   const media = window.matchMedia('(min-width: 768px)');
@@ -59,14 +58,16 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
   }, []);
 
   useEffect(() => {
-    if (!hasVoice || speechStart === speechEnd) return;
+    const canListen = listenAvailable(hasVoice, dialogue.lines.map((_, i) => ({ source: 'dialogues', id: `${dialogue.id}-${i + 1}` })));
+    if (!canListen || speechStart === speechEnd) return;
     let active = true;
     let index = speechStart;
     const playNext = () => {
       if (!active || index >= speechEnd) return;
-      const line = dialogue.lines[index++];
-      const utterance = speak(line.kana ?? toKanaSentence(line.jp), 1, undefined, rolePitch(dialogue.roles, line.speaker));
-      if (utterance) utterance.onend = playNext;
+      const n = index++;
+      const line = dialogue.lines[n];
+      const clip = { source: 'dialogues', id: `${dialogue.id}-${n + 1}`, fallbackText: line.kana ?? toKanaSentence(line.jp) } as const;
+      clipEvents(playClip(clip, 1, undefined, rolePitch(dialogue.roles, line.speaker))).addEventListener('end', playNext);
     };
     playNext();
     return () => {
@@ -133,7 +134,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
 
       {state.phase === 'pick' && (
         <>
-          <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto pb-4">
+          <div className="scroll-fade min-h-0 flex-1 overflow-y-auto pb-4">
             <div className="lg:grid lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-8">
               <div>
                 {dialogue.illustration && (
@@ -188,7 +189,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
 
       {state.phase === 'session' && (
         <>
-          <div ref={scrollArea} role="region" aria-label="Đoạn hội thoại" tabIndex={0} className="scrollbar-none min-h-0 flex-1 overflow-y-auto rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring md:mx-auto md:w-full md:max-w-[47.5rem]">
+          <div ref={scrollArea} role="region" aria-label="Đoạn hội thoại" tabIndex={0} className="scroll-fade min-h-0 flex-1 overflow-y-auto rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring md:mx-auto md:w-full md:max-w-[47.5rem]">
             <ol aria-live="polite" aria-relevant="additions text" className="flex flex-col gap-6 py-5 md:gap-8">
               {view.visibleLines.map(({ line, index, isOwn, hidden }) => {
                 const speaker = dialogue.roles.find((item) => item.id === line.speaker)!;
@@ -210,6 +211,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
                   <li key={index} data-line-index={index} className="min-w-0">
                     <DialogueBubble
                       role={speaker}
+                      clipId={`${dialogue.id}-${index + 1}`}
                       line={line}
                       side={isOwn ? 'right' : 'left'}
                       pitch={rolePitch(dialogue.roles, line.speaker)}
@@ -230,7 +232,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
       )}
 
       {state.phase === 'done' && (
-        <div className="scrollbar-none flex min-h-0 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto py-8 text-center">
+        <div className="scroll-fade flex min-h-0 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto py-8 text-center">
           <RoleAvatar role={role} size={48} />
           <h1 className="font-serif text-3xl font-semibold">Xong</h1>
           <p className="text-sm text-muted-foreground">Vai <Furigana text={role.name} zoomable={false} /> · {view.total} câu</p>

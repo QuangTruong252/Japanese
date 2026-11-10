@@ -4,9 +4,10 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { AnswerOption, type AnswerOptionState } from './AnswerOption';
 import { Furigana } from '@/components/Furigana';
 import type { QuestionProps } from './types';
-import { matchingUserAnswer, shuffle, targetTypeFromId } from '@/lib/practice';
+import { containsJapanese } from '@/lib/japanese';
+import { createMatchingTracker, keyPairs } from '@/lib/matching';
+import { shuffle } from '@/lib/practice';
 import { cn } from '@/lib/utils';
-import type { AnswerResult } from '@/types';
 
 export function QuestionMatching({
   question,
@@ -15,14 +16,19 @@ export function QuestionMatching({
 }: QuestionProps) {
   const pairs = useMemo(() => question.pairs ?? [], [question.pairs]);
 
+  const keyed = useMemo(() => keyPairs(pairs), [pairs]);
+
+  // Sổ kết quả sống theo bộ cặp.
+  const tracker = useMemo(() => createMatchingTracker(pairs), [pairs]);
+
   // Xáo trộn riêng từng cột bằng shuffle
   const leftItems = useMemo(
-    () => shuffle(pairs.map((p) => ({ targetId: p.targetId, text: p.jp }))),
-    [pairs],
+    () => shuffle(keyed.map((p) => ({ targetId: p.targetId, text: p.jp }))),
+    [keyed],
   );
   const rightItems = useMemo(
-    () => shuffle(pairs.map((p) => ({ targetId: p.targetId, text: p.vi }))),
-    [pairs],
+    () => shuffle(keyed.map((p) => ({ targetId: p.targetId, text: p.vi }))),
+    [keyed],
   );
 
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
@@ -35,69 +41,26 @@ export function QuestionMatching({
     rightTargetId: string;
   } | null>(null);
 
-  const failedTargetIdsRef = useRef<Set<string>>(new Set());
-  const wrongAttemptsRef = useRef<{ leftTargetId: string; rightTargetId: string; targetId: string }[]>([]);
-  const completedResultsRef = useRef<AnswerResult[]>([]);
-  const lastMatchedAtRef = useRef<number>(0);
   const isResolvingRef = useRef<boolean>(false);
 
   // Khởi tạo mốc thời gian khi mount
   useEffect(() => {
-    lastMatchedAtRef.current = performance.now();
+    tracker.start();
     if (pairs.length === 0) {
       onAnswer([]);
     }
-  }, [pairs.length, onAnswer]);
+  }, [pairs.length, onAnswer, tracker]);
 
   const resolvePair = useCallback(
-    (
-      leftId: string,
-      rightId: string,
-      firstSelectedTargetId: string,
-    ) => {
-      const isMatch = leftId === rightId;
-
-      if (isMatch) {
-        const now = performance.now();
-        const startTime = lastMatchedAtRef.current || now;
-        const elapsedMs = Math.max(1, Math.round(now - startTime));
-        lastMatchedAtRef.current = now;
-
-        const targetId = leftId;
-        const isCorrect = !failedTargetIdsRef.current.has(targetId);
-
-        completedResultsRef.current.push({
-          targetId,
-          targetType: targetTypeFromId(targetId),
-          isCorrect,
-          elapsedMs,
-          usedHint: false,
-        });
-
-        setMatchedTargetIds((prev) => {
-          const next = new Set(prev);
-          next.add(targetId);
-          return next;
-        });
-
+    (leftId: string, rightId: string) => {
+      const { matched, done } = tracker.resolve(leftId, rightId);
+      if (matched) {
+        setMatchedTargetIds((prev) => new Set(prev).add(leftId));
         setSelectedLeft(null);
         setSelectedRight(null);
-
-        // Khi đã chốt hết tất cả các cặp: gọi onAnswer MỘT LẦN duy nhất
-        if (completedResultsRef.current.length === pairs.length) {
-          // Câu sai kèm các lần ghép nhầm để màn kết quả không hiện "Chưa biết".
-          onAnswer(completedResultsRef.current.map((r) => ({
-            ...r,
-            userAnswer: r.isCorrect ? undefined : matchingUserAnswer(
-              wrongAttemptsRef.current.filter((attempt) => attempt.targetId === r.targetId), pairs,
-            ),
-          })));
-        }
+        // Đã chốt hết các cặp: gọi onAnswer MỘT LẦN duy nhất
+        if (done) onAnswer(done);
       } else {
-        // Cố tình ghép sai: ghi nhận mục tiêu đang giải quyết bị sai
-        failedTargetIdsRef.current.add(firstSelectedTargetId);
-        wrongAttemptsRef.current.push({ leftTargetId: leftId, rightTargetId: rightId, targetId: firstSelectedTargetId });
-
         setIncorrectPair({ leftTargetId: leftId, rightTargetId: rightId });
         isResolvingRef.current = true;
 
@@ -110,7 +73,7 @@ export function QuestionMatching({
         }, 350);
       }
     },
-    [onAnswer, pairs],
+    [tracker, onAnswer],
   );
 
   const handleLeftClick = useCallback(
@@ -125,7 +88,7 @@ export function QuestionMatching({
 
       // Nếu đã chọn ô bên phải -> Chốt cặp!
       if (selectedRight !== null) {
-        resolvePair(targetId, selectedRight, selectedRight);
+        resolvePair(targetId, selectedRight);
       } else {
         // Chọn ô trái hoặc đổi ô trái
         setSelectedLeft(targetId);
@@ -146,7 +109,7 @@ export function QuestionMatching({
 
       // Nếu đã chọn ô bên trái -> Chốt cặp!
       if (selectedLeft !== null) {
-        resolvePair(selectedLeft, targetId, selectedLeft);
+        resolvePair(selectedLeft, targetId);
       } else {
         // Chọn ô phải hoặc đổi ô phải
         setSelectedRight(targetId);
@@ -217,7 +180,8 @@ export function QuestionMatching({
                 className="h-full"
                 onClick={() => handleRightClick(rightItem.targetId)}
               >
-                {rightItem.text}
+                {/* Đáp án của nối hỏi–đáp là tiếng Nhật có furigana; nghĩa tiếng Việt vẫn hiện nguyên chữ */}
+                {containsJapanese(rightItem.text) ? <Furigana text={rightItem.text} zoomable={false} /> : rightItem.text}
               </AnswerOption>
             </div>
           </Fragment>

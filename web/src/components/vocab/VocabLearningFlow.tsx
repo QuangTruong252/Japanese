@@ -280,7 +280,7 @@ export function VocabLearningFlow({
   return (
     <main className="fixed inset-0 z-40 flex flex-col bg-background">
       {/* Chân trang (chấm điểm/nút học) nằm trong luồng, dưới vùng cuộn: không bao giờ đè chữ trên thẻ. */}
-      <div className="scrollbar-none min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
+      <div className="scroll-fade min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
         <div
           className={cn(
             'mx-auto flex min-h-full w-full max-w-2xl flex-col px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-8 sm:px-6 sm:pt-5',

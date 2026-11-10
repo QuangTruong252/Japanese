@@ -14,7 +14,14 @@ hội thoại, đoạn văn có nhân vật, hay câu hỏi về nhân vật.**
 | `roleVi` | Một dòng mô tả vai, hiển thị cạnh tên. |
 | `bioVi` | (`main`) 2–3 câu giới thiệu cho người học. Chỉ chứa điều có trong `canon`. |
 | `canon` | (`main`) Sự thật đã thiết lập, mỗi mục kèm nguồn (`l08-ryou`, `reading-p-farewell-card`). Gồm cả cách xưng hô. |
+| `voice` | Giọng VOICEVOX cố định, bắt buộc: `{ speaker, style }` viết y hệt tên trong engine (`冥鳴ひまり`, `ノーマル`). Mỗi nhân vật một `speaker` riêng. |
 | `avatar` | Chân dung, bắt buộc; tạo theo `artwork/illustrations/README.md`. |
+
+### Chọn giọng
+
+Hợp giới tính và tuổi trên chân dung: nữ giọng mềm, nam trẻ giọng tươi, người lớn tuổi giọng trầm. Không dùng giọng
+trẻ con hay giọng nhân vật cường điệu. Mọi giọng đều yêu cầu ghi nguồn `VOICEVOX:<speaker>` ở nơi phát audio; đọc
+điều khoản của giọng (API `speaker_info` của engine) trước khi chọn, vì vài giọng cần xin phép khi dùng thương mại.
 
 `web/src/lib/characters.test.ts` (chạy trong `pnpm test`) và `node scripts/build-reading.mjs check` báo lỗi khi một vai
 trong nội dung chưa đăng ký hoặc viết tên khác `name`.
@@ -41,4 +48,5 @@ trong nội dung chưa đăng ký hoặc viết tên khác `name`.
    xưng hô), rồi `bioVi`. Thêm dòng xưng hô vào `canon` của nhân vật sẵn có mà người mới nói chuyện cùng.
 5. Chân dung: cùng phong cách với chân dung hiện có (brief theo `docs/workflow/briefs/asset.md`), file
    `/assets/illustrations/characters/<id>-portrait-v1.webp`.
-6. Chạy `pnpm check` và `pnpm test` trong `web/`.
+6. Giọng: chọn theo mục "Chọn giọng", chưa nhân vật nào dùng.
+7. Chạy `pnpm check` và `pnpm test` trong `web/`.

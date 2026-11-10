@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, ChevronRight, X } from 'lucide-react';
 import { formatDuration } from '@/components/practice/SessionFrame';
-import { CONFIG_HREF, TranslationPrompt } from '@/components/translation/TranslationPrompt';
+import { backHref, CONFIG_HREF, TranslationPrompt } from '@/components/translation/TranslationPrompt';
 import { TranslationReview } from '@/components/translation/TranslationReview';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { translationSentence } from '@/lib/translation';
@@ -43,7 +43,7 @@ export function TranslationResults({ session }: { session: TranslationSession })
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-4">
       <div className="mx-auto flex w-full max-w-xl flex-col gap-6 pb-8">
-        <Link href={CONFIG_HREF} aria-label="Đóng kết quả" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 rounded-xl')}><X aria-hidden="true" /></Link>
+        <Link href={backHref(session)} aria-label="Đóng kết quả" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 rounded-xl')}><X aria-hidden="true" /></Link>
         <div role="status" className="sr-only">Xong lượt dịch. Đúng ý {right} trên {total} câu.</div>
         <h1 className="font-serif text-3xl font-semibold sm:text-4xl">Xong lượt dịch</h1>
         <div>
@@ -93,7 +93,7 @@ export function TranslationResults({ session }: { session: TranslationSession })
           {weak.length > 0 && (
             <Button size="quiz" disabled={busy} onClick={() => void retry()}>{busy ? 'Đang mở…' : `Luyện ${weak.length} câu cần ôn`}<ArrowRight aria-hidden="true" /></Button>
           )}
-          <Link href={CONFIG_HREF} className={buttonVariants({ size: 'quiz', variant: weak.length > 0 ? 'outline' : 'default' })}>Lượt mới</Link>
+          <Link href={backHref(session)} className={buttonVariants({ size: 'quiz', variant: weak.length > 0 ? 'outline' : 'default' })}>{session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Lượt mới'}</Link>
         </div>
       </div>
     </div>

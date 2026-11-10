@@ -1,5 +1,8 @@
 import { isTranslationMatch, selectTranslationItems, translationSentence, type TranslationCount, type TranslationDirection, type TranslationMode } from './translation.ts';
 import { TRANSLATION_DATA_VERSION } from './translation-data.ts';
+import { parseLessonSet, TRANSLATION_PART_QUESTIONS, translationIdsForLesson } from './lesson-set.ts';
+import { shuffle } from './practice.ts';
+import type { LessonSetRef } from '../types/index.ts';
 
 export const TRANSLATION_CONFIG_KEY = 'jp:translation-config';
 
@@ -20,6 +23,7 @@ export interface TranslationAnswer {
 
 export interface TranslationSession {
   id: string;
+  lessonSet?: LessonSetRef;
   mode: TranslationMode;
   scope: number;
   dataVersion: string;
@@ -58,6 +62,14 @@ function startSession(scope: number, mode: TranslationMode, items: TranslationIt
 
 export function createTranslationSession(scope: number, mode: TranslationMode, count: TranslationCount, now = new Date(), random?: () => number): TranslationSession {
   return startSession(scope, mode, selectTranslationItems(scope, mode, count, random), now);
+}
+
+/** Câu có `minimumLesson === N`, lấy ngẫu nhiên; hai chiều xen kẽ rồi xáo để mỗi lượt đều có cả nghe-hiểu lẫn viết. */
+export function createLessonTranslationSession(lesson: number, now = new Date(), random: () => number = Math.random): TranslationSession {
+  const ids = shuffle(translationIdsForLesson(lesson), random).slice(0, TRANSLATION_PART_QUESTIONS);
+  const directions = shuffle(ids.map((_, i): TranslationDirection => (i % 2 ? 'vi-jp' : 'jp-vi')), random);
+  const items = ids.map((id, i) => ({ id, direction: directions[i]! }));
+  return { ...startSession(lesson, 'mixed', items, now), lessonSet: { lesson, part: 'translation' } };
 }
 
 /** Phiên mới chỉ gồm các câu Cần ôn của phiên đã xong, giữ nguyên chiều của từng câu. */
@@ -152,6 +164,8 @@ export function validateTranslationSession(raw: unknown): TranslationSession | n
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as TranslationSession;
   const timestamp = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
+  const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
+  if (s.lessonSet !== undefined && set?.part !== 'translation') return null;
   if (typeof s.id !== 'string' || !s.id || !MODES.includes(s.mode) || !Number.isInteger(s.scope) || s.scope < 1 || s.scope > 25 ||
       typeof s.dataVersion !== 'string' || !s.dataVersion || !timestamp(s.startedAt) || !timestamp(s.updatedAt) ||
       typeof s.input !== 'string' || !Number.isInteger(s.elapsedSec) || s.elapsedSec < 0 ||
@@ -163,7 +177,7 @@ export function validateTranslationSession(raw: unknown): TranslationSession | n
         (item.hintUsed !== undefined && typeof item.hintUsed !== 'boolean') ||
         (s.mode !== 'mixed' && item.direction !== s.mode)) return null;
     const sentence = translationSentence(item.id);
-    if (!sentence || sentence.minimumLesson > s.scope) return null;
+    if (!sentence || sentence.minimumLesson > s.scope || (set && sentence.minimumLesson !== set.lesson)) return null;
   }
   if (new Set(s.items.map((item) => item.id)).size !== s.items.length) return null;
   if (!s.answers.every((a, i) => validAnswer(a, s.items[i]!))) return null;

@@ -419,3 +419,10 @@ test('validatePracticeDraft: từ chối câu ghép cặp không có cặp nào'
   };
   assert.equal(validatePracticeDraft(draft), null);
 });
+
+test('shouldAdvanceOnKey: Enter vẫn sang câu khi focus đang ở vùng cuộn của phản hồi (DIV) hay nút Tiếp tục', () => {
+  const base = { answered: true, isFinished: false, exitDialogOpen: false, key: 'Enter' };
+  assert.equal(shouldAdvanceOnKey({ ...base, targetTag: 'DIV' }), true);
+  assert.equal(shouldAdvanceOnKey({ ...base, targetTag: 'BUTTON' }), true);
+  assert.equal(shouldAdvanceOnKey({ ...base, targetTag: 'INPUT' }), false);
+});

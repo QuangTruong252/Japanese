@@ -10,6 +10,7 @@ hiện; không bịa số trang hay liên kết audio.
 - Bộ câu nghe mỗi ngày và bằng chứng phạm vi: [`dictation.md`](dictation.md).
 - Kho câu Dịch phản xạ (mốc bài, từ khóa, cách sinh lại): [`translation.md`](translation.md).
 - Bài Luyện đọc (soạn draft, kiểm, phát hành): [`reading.md`](reading.md).
+- `drills.json`: câu kiểu sách của phần "Trợ từ & câu" (điền, ghép, xếp), đọc qua `lib/drills-data.ts`. `comprehension.json`: mục Nghe hiểu (văn bản hoặc lời thoại `lines`, câu hỏi chọn hoặc nhập số), đọc qua `lib/comprehension-data.ts`. Cả hai kiểm phạm vi bằng `drills-data.test.ts` / `comprehension-data.test.ts`.
 - Nhân vật (canon, xưng hô, thêm nhân vật mới): [`characters.md`](characters.md). Đọc trước khi soạn hội thoại hay bài đọc.
 
 ## Tiếng Nhật
@@ -38,6 +39,12 @@ Người học tự nạp ZIP audio của giáo trình. Import phải kiểm tra
 khi thay dữ liệu cũ; xử lý thiếu file, hết quota và import lại. Không đưa audio nguồn vào bundle,
 `public/` hay cloud sync.
 
+Audio VOICEVOX tự tạo (câu Nghe mỗi ngày, hội thoại, bài đọc dạng đoạn văn và lời thoại nghe hiểu) là loại khác: mp3 tĩnh ở
+`web/public/assets/audio/{dictation,dialogues,reading,reading-male,listening}/<id>.mp3`, chỉ mục id có file ở `data/n5/audio-index.json`
+(sinh bằng lệnh xuất, không sửa tay). Ghi nguồn bắt buộc: danh sách `credits` hiện ở trang Cài đặt. Phát bằng
+`playClip` trong `lib/audio-clip.ts`: câu không có trong chỉ mục hoặc file lỗi thì tự đọc bằng TTS trình duyệt.
+Service worker cache-first `/assets/audio/` để nghe offline.
+
 ## Dữ liệu nét
 
 Thứ tự nét kana (hiragana, katakana cơ bản và âm đục) và 169 kanji N5 lấy từ KanjiVG
@@ -53,5 +60,7 @@ Chạy ở root repo sau khi đổi dữ liệu tương ứng:
 | `node scripts/generate-kanji-index.mjs` | Thêm hoặc xóa file trong `kanji/` (sinh lại `kanji-index.ts`). |
 | `node scripts/enrich-vocab-verbs.mjs` | Đổi `verbs/verbs.json` hoặc động từ trong `vocab/` (điền thể động từ vào từ vựng). |
 | `node scripts/build-strokes.mjs <thư-mục-kanji-của-kanjivg>` | Đổi danh sách kana, thêm/xóa kanji hoặc cập nhật KanjiVG. Test parser: `node --test scripts/build-strokes.test.mjs`. |
+| `node scripts/voicevox/build-audio.mjs <dialogues\|dictation\|reading\|reading-male\|listening> [--lessons 1-3]` | Tạo audio VOICEVOX (bật engine trước, script in hướng dẫn nếu chưa) và kiểm cách đọc so với furigana; ghi vào `.work/`. Nguồn `reading` (giọng nữ, giọng Mai) và `reading-male` (giọng nam, giọng thầy Mori) chỉ lấy bài `kind: 'passage'`, không lọc `--lessons`; `listening` là lời thoại `source.kind = 'lines'` trong `comprehension.json`, giọng theo `characters.json`, id `<itemId>-<n>`. Người học chọn giọng đoạn văn ở Cài đặt đọc, câu thiếu mp3 ở giọng đã chọn dùng giọng còn lại. Test: `node --test scripts/voicevox/*.test.mjs`. |
+| `node scripts/voicevox/build-audio.mjs export` | Sau khi tạo hoặc tạo lại audio: đổi WAV đã duyệt (trừ `needs-review`) sang mp3 ở `web/public/assets/audio` và sinh lại `audio-index.json`. Cần ffmpeg (biến `FFMPEG` hoặc trên PATH), không cần engine. File đã xuất không bị xuất lại. |
 
 Sau đó chạy `pnpm check` và `pnpm test` trong `web/`.
