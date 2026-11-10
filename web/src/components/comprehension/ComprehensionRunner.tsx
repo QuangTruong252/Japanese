@@ -147,7 +147,7 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
   return (
     <>
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden py-2 scroll-fade">
-        <div className="mx-auto flex w-full max-w-xl flex-col gap-5 pb-4">
+        <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 pb-4 md:max-w-[760px]">
           <div className="relative flex flex-col gap-2 pr-24 pt-1">
             <Accent kind="sprig-right" className="-top-3 right-0 block w-24" />
             {/* Cả khối chừa chỗ bên phải cho cành hoa: đề bài dài xuống dòng cũng không bị đè. */}
@@ -170,9 +170,15 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
 
           {answer && (
             <div className="flex flex-col gap-4">
-              <p role="status" className={cn('flex items-center gap-2 text-lg font-semibold', correct ? 'text-success' : 'text-destructive')}>
-                {correct ? <Check className="size-6 stroke-[2.5]" aria-hidden="true" /> : <X className="size-6 stroke-[2.5]" aria-hidden="true" />}
-                {correct ? 'Đúng rồi' : <>Chưa đúng. Đáp án: <CorrectAnswerText item={item} /></>}
+              <p role="status" className={cn('flex items-start gap-2 text-lg font-semibold', correct ? 'text-success' : 'text-destructive')}>
+                {correct ? <Check className="mt-0.5 size-6 shrink-0 stroke-[2.5]" aria-hidden="true" /> : <X className="mt-0.5 size-6 shrink-0 stroke-[2.5]" aria-hidden="true" />}
+                {correct ? 'Đúng rồi' : (
+                  // Nhãn không gãy giữa chừng; đáp án dài không vừa cạnh nhãn thì xuống dòng dưới nhãn.
+                  <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                    <span className="whitespace-nowrap">Chưa đúng. Đáp án:</span>
+                    <span className="min-w-0"><CorrectAnswerText item={item} /></span>
+                  </span>
+                )}
               </p>
               {lines && <TranscriptCard lines={lines} />}
             </div>
@@ -180,7 +186,7 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
         </div>
       </div>
       {answer && (
-        <div className="mx-auto flex w-full max-w-xl shrink-0 flex-col gap-2 bg-background pb-3 pt-2">
+        <div className="mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-2 bg-background md:max-w-[760px] pb-3 pt-2">
           <Button ref={nextButton} size="quiz" disabled={busy} onClick={() => void run({ type: 'next' })}>
             {last ? 'Xem kết quả' : 'Câu tiếp'}<ArrowRight aria-hidden="true" />
           </Button>

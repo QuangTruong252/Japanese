@@ -32,7 +32,7 @@ export function ComprehensionResults({ session }: { session: ComprehensionSessio
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-4 scroll-fade">
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-6 pb-8">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 pb-8 md:max-w-[760px]">
         <Link href={backHref} aria-label="Đóng kết quả" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 rounded-xl')}><X aria-hidden="true" /></Link>
         <div role="status" className="sr-only">Xong bài nghe hiểu. Đúng {correct} trên {total} câu.</div>
         <h1 ref={heading} tabIndex={-1} className="font-serif text-3xl font-semibold outline-none sm:text-4xl">Xong bài nghe hiểu</h1>
