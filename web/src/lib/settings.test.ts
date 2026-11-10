@@ -319,3 +319,20 @@ test('loadSettings chỉ nhận vocabView là list hoặc grid, còn lại về 
     delete g.window;
   }
 });
+
+test('kanjiReadingQuestions mặc định tắt, cài đặt cũ không có trường vẫn parse an toàn', () => {
+  const store = new Map<string, string>();
+  const g = globalThis as unknown as { window?: unknown };
+  g.window = { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) } };
+  try {
+    assert.equal(DEFAULT_SETTINGS.kanjiReadingQuestions, false);
+    store.set('jp:settings', JSON.stringify({ theme: 'dark', vocabView: 'grid' }));
+    assert.equal(loadSettings().kanjiReadingQuestions, false);
+    store.set('jp:settings', JSON.stringify({ kanjiReadingQuestions: 'yes' }));
+    assert.equal(loadSettings().kanjiReadingQuestions, false);
+    store.set('jp:settings', JSON.stringify({ kanjiReadingQuestions: true }));
+    assert.equal(loadSettings().kanjiReadingQuestions, true);
+  } finally {
+    delete g.window;
+  }
+});

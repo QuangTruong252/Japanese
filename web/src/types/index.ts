@@ -190,6 +190,8 @@ export interface PracticeConfig {
   maxLearnedLesson: number;
   selectedTypes: ExerciseType[];
   questionCount: number;
+  /** Ghi đè cài đặt `kanjiReadingQuestions`; bỏ trống thì theo cài đặt. */
+  kanjiReading?: boolean;
 }
 
 export interface ReviewItem {

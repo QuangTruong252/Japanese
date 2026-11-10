@@ -5,7 +5,7 @@ import { AVAILABLE_N5_LESSONS } from './lessons.ts';
 import { parseFurigana, stripFurigana } from './japanese.ts';
 import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import { DICTATION_SENTENCES } from './dictation.ts';
-import { drillToQuestions } from './drills.ts';
+import { drillToQuestions, isKanjiReading } from './drills.ts';
 import { checkItem, checkSpeaker, lessonOf } from './scope-check.test-helpers.ts';
 import type { Lesson } from '../types/index.ts';
 import type { Drill, FillDrill, Line, ReadingDrill } from '../types/drills.ts';
@@ -165,4 +165,11 @@ test('số lượng: bài nào có câu kiểu sách thì đủ ≥ 12 câu sau 
   const present = [...new Set(DRILLS.map((d) => d.lesson))];
   const counts = questionCount(DRILLS, await Promise.all(present.map(lessonOf)));
   for (const lesson of present) assert.ok((counts[lesson] ?? 0) >= 12, `bài ${lesson}: chỉ có ${counts[lesson] ?? 0} câu`);
+});
+
+test('mọi drill reading đều được nhận diện là câu chọn cách đọc kanji, drill khác thì không', () => {
+  const lessonStub = (d: Drill) => ({ number: d.lesson, grammar: d.grammarIds.map((id) => ({ id })) }) as unknown as Lesson;
+  for (const d of DRILLS) {
+    for (const q of drillToQuestions(d, lessonStub(d))) assert.equal(isKanjiReading(q), d.kind === 'reading', q.id);
+  }
 });

@@ -349,6 +349,12 @@ export default function SettingsPage() {
             step={5}
             onChange={(reviewBatchSize) => saveSettings({ reviewBatchSize })}
           />
+          <SettingSwitch
+            label="Câu chọn cách đọc kanji"
+            hint="Đề là chữ kanji, chọn cách đọc. Bật khi bạn đã học kanji."
+            checked={settings.kanjiReadingQuestions}
+            onCheckedChange={(kanjiReadingQuestions) => saveSettings({ kanjiReadingQuestions })}
+          />
           <NumberStepper
             id="hoc-den-bai"
             label="Đã học đến bài"

@@ -21,6 +21,8 @@ export interface AppSettings {
   practicePreset: PracticePreset;
   /** Cách xem danh sách từ vựng trong trang bài; riêng từng máy. */
   vocabView: 'list' | 'grid';
+  /** Câu "chọn cách đọc kanji" (từ vựng và số/giờ/giá); tắt cho người chưa học kanji. */
+  kanjiReadingQuestions: boolean;
 }
 
 export const SETTINGS_STORAGE_KEY = 'jp:settings';
@@ -52,6 +54,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   learnedThroughLesson: 0,
   practicePreset: DEFAULT_PRACTICE_PRESET,
   vocabView: 'list',
+  kanjiReadingQuestions: false,
 };
 
 const clampInt = (value: unknown, min: number, max: number, fallback: number): number =>
@@ -129,6 +132,7 @@ export const loadSettings = (): AppSettings => {
       learnedThroughLesson: clampInt(parsed.learnedThroughLesson, 0, 25, 0),
       practicePreset: validatePracticePreset(parsed.practicePreset),
       vocabView: parsed.vocabView === 'grid' ? 'grid' : 'list',
+      kanjiReadingQuestions: parsed.kanjiReadingQuestions === true,
     };
   } catch {
     return DEFAULT_SETTINGS;

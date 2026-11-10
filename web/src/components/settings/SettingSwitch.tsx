@@ -5,16 +5,18 @@ import { SettingRow } from './SettingRow';
 /** Dòng công tắc: nhãn bấm được, nút `role="switch"` cao 44 px để dễ chạm. */
 export function SettingSwitch({
   label,
+  hint,
   checked,
   onCheckedChange,
 }: {
   label: string;
+  hint?: string;
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
 }) {
   const id = useId();
   return (
-    <SettingRow label={label} labelFor={id}>
+    <SettingRow label={label} labelFor={id} hint={hint}>
       <button
         id={id}
         type="button"
