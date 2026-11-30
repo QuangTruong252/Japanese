@@ -4230,7 +4230,7 @@
             "どこ[へ]も 行[い]きません — Phủ định hoàn toàn"
           ],
           "exampleJp": "きのうどこ[へ]も 行[い]きませんでした。",
-          "exampleVi": "Hôm qua tôi đã không đi đâu cả.",
+          "exampleVi": "Hôm qua tôi không đi đâu cả.",
           "illustration": {
             "src": "/assets/illustrations/grammar/stayed-home-all-day-v1.webp",
             "width": 800,
@@ -13767,8 +13767,8 @@
           "meaningsVi": [
             "lễ hội"
           ],
-          "exampleJp": "お 祭[まつ]りは にぎやかでした。",
-          "exampleVi": "Lễ hội đã rất nhộn nhịp.",
+          "exampleJp": "昨日[きのう]の お 祭[まつ]りは にぎやかでした。",
+          "exampleVi": "Lễ hội hôm qua rất náo nhiệt.",
           "vocabRef": {
             "lesson": 12,
             "wordId": "omatsuri"
@@ -23962,8 +23962,8 @@
           "meaningsVi": [
             "khách sạn"
           ],
-          "exampleJp": "この ホテルは きれいでした。",
-          "exampleVi": "Khách sạn này đã rất sạch đẹp.",
+          "exampleJp": "この ホテルは きれいです。",
+          "exampleVi": "Khách sạn này sạch đẹp.",
           "vocabRef": {
             "lesson": 12,
             "wordId": "hoteru"
@@ -28562,7 +28562,7 @@
             "gần"
           ],
           "exampleJp": "私[わたし]の 家[いえ]は 駅[えき]から 近[ちか]いです。",
-          "exampleVi": "Nhà của tôi thì gần nhà ga.",
+          "exampleVi": "Nhà tôi gần nhà ga.",
           "vocabRef": {
             "lesson": 12,
             "wordId": "chikai"
@@ -31356,7 +31356,7 @@
             "Thời quá khứ của Tính từ đuôi い"
           ],
           "exampleJp": "旅行[りょこう]は 楽[たの]しかったです。",
-          "exampleVi": "Chuyến du lịch đã rất vui.",
+          "exampleVi": "Chuyến du lịch rất vui.",
           "illustration": {
             "src": "/assets/illustrations/grammar/fun-trip-photos-v1.webp",
             "width": 800,
@@ -39929,7 +39929,7 @@
             "Thời quá khứ của Tính từ đuôi い"
           ],
           "exampleJp": "旅行[りょこう]は 楽[たの]しかったです。",
-          "exampleVi": "Chuyến du lịch đã rất vui.",
+          "exampleVi": "Chuyến du lịch rất vui.",
           "anchors": [
             {
               "sentenceId": "p-canteen-review-4",
@@ -45057,7 +45057,7 @@
         {
           "id": "p-farewell-card-4",
           "jp": "日本語[にほんご]は 難[むずか]しかったですが、 とても 楽[たの]しかったです。",
-          "vi": "Tiếng Nhật khó, nhưng em đã rất vui.",
+          "vi": "Tiếng Nhật khó, nhưng em rất vui.",
           "group": 2
         },
         {
@@ -46432,7 +46432,7 @@
             "Thời quá khứ của Tính từ đuôi い"
           ],
           "exampleJp": "旅行[りょこう]は 楽[たの]しかったです。",
-          "exampleVi": "Chuyến du lịch đã rất vui.",
+          "exampleVi": "Chuyến du lịch rất vui.",
           "anchors": [
             {
               "sentenceId": "p-farewell-card-4",
@@ -48041,7 +48041,7 @@
             "Thời quá khứ của Tính từ đuôi い"
           ],
           "exampleJp": "旅行[りょこう]は 楽[たの]しかったです。",
-          "exampleVi": "Chuyến du lịch đã rất vui.",
+          "exampleVi": "Chuyến du lịch rất vui.",
           "anchors": [
             {
               "sentenceId": "p-first-snow-2",
@@ -55804,8 +55804,8 @@
           "meaningsVi": [
             "khách sạn"
           ],
-          "exampleJp": "この ホテルは きれいでした。",
-          "exampleVi": "Khách sạn này đã rất sạch đẹp.",
+          "exampleJp": "この ホテルは きれいです。",
+          "exampleVi": "Khách sạn này sạch đẹp.",
           "vocabRef": {
             "lesson": 12,
             "wordId": "hoteru"
@@ -55904,7 +55904,7 @@
             "thời tiết"
           ],
           "exampleJp": "昨日[きのう]は 天気[てんき]が よかったです。",
-          "exampleVi": "Hôm qua thời tiết đã rất đẹp.",
+          "exampleVi": "Hôm qua thời tiết đẹp.",
           "vocabRef": {
             "lesson": 12,
             "wordId": "tenki"

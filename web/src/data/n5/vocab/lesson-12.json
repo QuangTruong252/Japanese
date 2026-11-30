@@ -15,7 +15,7 @@
         "jp": "この テストは 簡単[かんたん]でした。",
         "kana": "この テストは かんたんでした。",
         "translation": {
-          "vi": "Bài kiểm tra này đã rất dễ."
+          "vi": "Bài kiểm tra này dễ."
         }
       },
       "illustration": {
@@ -40,7 +40,7 @@
         "jp": "私[わたし]の 家[いえ]は 駅[えき]から 近[ちか]いです。",
         "kana": "わたしの いえは えきから ちかいです。",
         "translation": {
-          "vi": "Nhà của tôi thì gần nhà ga."
+          "vi": "Nhà tôi gần nhà ga."
         }
       },
       "illustration": {
@@ -62,10 +62,10 @@
       },
       "type": "adjective-i",
       "example": {
-        "jp": "大学[だいがく]は 遠[とお]かったです。",
-        "kana": "だいがくは とおかったです。",
+        "jp": "大学[だいがく]は 駅[えき]から 遠[とお]いです。",
+        "kana": "だいがくは えきから とおいです。",
         "translation": {
-          "vi": "Trường đại học đã rất xa."
+          "vi": "Trường đại học xa nhà ga."
         }
       },
       "illustration": {
@@ -112,10 +112,10 @@
       },
       "type": "adjective-i",
       "example": {
-        "jp": "バスは 遅[おそ]かったです。",
-        "kana": "バスは おそかったです。",
+        "jp": "今朝[けさ] バスが 遅[おそ]かったです。",
+        "kana": "けさ バスが おそかったです。",
         "translation": {
-          "vi": "Xe buýt đã rất chậm."
+          "vi": "Sáng nay xe buýt đến muộn."
         }
       },
       "illustration": {
@@ -490,7 +490,7 @@
         "jp": "昨日[きのう]は 天気[てんき]が よかったです。",
         "kana": "きのうは てんきが よかったです。",
         "translation": {
-          "vi": "Hôm qua thời tiết đã rất đẹp."
+          "vi": "Hôm qua thời tiết đẹp."
         }
       },
       "illustration": {
@@ -515,7 +515,7 @@
         "jp": "昨日[きのう]は 雨[あめ]でした。",
         "kana": "きのうは あめでした。",
         "translation": {
-          "vi": "Hôm qua trời đã mưa."
+          "vi": "Hôm qua trời mưa."
         }
       },
       "illustration": {
@@ -587,10 +587,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "この ホテルは きれいでした。",
-        "kana": "この ホテルは きれいでした。",
+        "jp": "この ホテルは きれいです。",
+        "kana": "この ホテルは きれいです。",
         "translation": {
-          "vi": "Khách sạn này đã rất sạch đẹp."
+          "vi": "Khách sạn này sạch đẹp."
         }
       },
       "illustration": {
@@ -712,10 +712,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "お 祭[まつ]りは にぎやかでした。",
-        "kana": "おまつりは にぎやかでした。",
+        "jp": "昨日[きのう]の お 祭[まつ]りは にぎやかでした。",
+        "kana": "きのうの おまつりは にぎやかでした。",
         "translation": {
-          "vi": "Lễ hội đã rất nhộn nhịp."
+          "vi": "Lễ hội hôm qua rất náo nhiệt."
         }
       },
       "illustration": {
@@ -1190,7 +1190,7 @@
         "jp": "とても 疲[つか]れました。",
         "kana": "とても つかれました。",
         "translation": {
-          "vi": "Tôi đã rất mệt."
+          "vi": "Tôi rất mệt."
         }
       },
       "illustration": {

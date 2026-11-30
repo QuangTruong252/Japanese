@@ -3191,7 +3191,7 @@
       "grammarId": "verbos-masu",
       "exampleIndex": 1,
       "jp": "きのう 働[はたら]きませんでした。",
-      "vi": "Hôm qua tôi đã không làm việc.",
+      "vi": "Hôm qua tôi không làm việc.",
       "vocabulary": [
         "4:kinou",
         "4:hatarakimasu"
@@ -3443,7 +3443,7 @@
       "grammarId": "pasado-nominal",
       "exampleIndex": 0,
       "jp": "きのうは 雨[あめ]でした。",
-      "vi": "Hôm qua trời đã mưa.",
+      "vi": "Hôm qua trời mưa.",
       "vocabulary": [
         "4:kinou",
         "12:ame"
@@ -3457,7 +3457,7 @@
       "grammarId": "pasado-adjetivo-i",
       "exampleIndex": 0,
       "jp": "旅行[りょこう]は 楽[たの]しかったです。",
-      "vi": "Chuyến du lịch đã rất vui.",
+      "vi": "Chuyến du lịch rất vui.",
       "vocabulary": [
         "9:ryokou",
         "8:tanoshii"
@@ -4682,7 +4682,7 @@
       "grammarId": "pasado-nominal",
       "exampleIndex": 1,
       "jp": "先週[せんしゅう]は 暇[ひま]じゃありませんでした。",
-      "vi": "Tuần trước tôi đã không rảnh rỗi.",
+      "vi": "Tuần trước tôi không rảnh.",
       "vocabulary": [
         "5:senshuu",
         "8:hima"
@@ -5435,7 +5435,7 @@
       "minimumLesson": 20,
       "vocabId": "hajime",
       "jp": "初[はじ]めは 日本語[にほんご]が わかりませんでした。",
-      "vi": "Lúc đầu tôi đã không hiểu tiếng Nhật.",
+      "vi": "Lúc đầu tôi không hiểu tiếng Nhật.",
       "vocabulary": [
         "20:hajime",
         "2:nihongo",

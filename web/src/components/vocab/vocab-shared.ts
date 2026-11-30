@@ -34,7 +34,7 @@ export function ratingKey(grade: Grade): keyof RatingCounts {
 
 export function formatInterval(dueAt: Date, now: Date): string {
   const minutes = Math.max(1, Math.ceil((dueAt.getTime() - now.getTime()) / 60_000));
-  if (minutes < 60) return 'trong vài phút';
+  if (minutes < 60) return `trong ${minutes} phút`;
   const hours = Math.ceil(minutes / 60);
   if (hours < 24) return `trong ${hours} giờ`;
   const days = Math.ceil(hours / 24);
