@@ -218,7 +218,8 @@ Cập nhật bảng khi màn đổi trạng thái. Không còn thành phần leg
 
 ## 12. Kiểm tra giao diện (trước khi người dùng review)
 
-- 360, 390, 768, 1280 px; sáng và tối; mọi trạng thái dữ liệu (mới, bình thường, nhiều việc, xong,
+- Thực hiện theo 2 nhịp (nhịp 1 chụp `390` sáng để sửa sạch lệch trước; nhịp chốt kiểm đủ độ rộng/theme/trạng thái):
+  360, 390, 768, 1280 px; sáng và tối; mọi trạng thái dữ liệu (mới, bình thường, nhiều việc, xong,
   đang tải, lỗi); chữ dài; furigana 1.5×; bàn phím và focus; reduced motion.
-- Đặt ảnh chụp cạnh mockup đã duyệt (`design/<màn>/`), liệt kê mọi điểm lệch, sửa hoặc ghi lý do giữ.
+- Đặt ảnh chụp cạnh mockup đã duyệt (`design/<màn>/`, nếu có), liệt kê mọi điểm lệch, sửa hoặc ghi lý do giữ.
 - Công cụ và quy trình: `docs/workflow/README.md` mục Kiểm tra UI.

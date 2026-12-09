@@ -1,22 +1,22 @@
 # Brief review — <task-id>
 
-Vai trò: **Review** · Agent: <khác agent Triển khai của task này> · Thư mục làm việc: `.work/<task-id>/`
+Vai trò: **Review** · Agent: <khác agent/model Triển khai của task này> · Thư mục làm việc: `.work/<task-id>/`
 
 ## Đầu vào
-- Brief triển khai: `.work/<task-id>/brief.md`; báo cáo: `.work/<task-id>/report.md`.
-- Thay đổi: `git diff <base>` <hoặc danh sách file>.
-- `AGENTS.md`, `DESIGN.md`; mockup `design/<màn>/mockup-vN.png` (nếu có).
+- Bắt buộc: `docs/workflow/briefs/common.md`, brief triển khai `.work/<task-id>/brief.md`.
+- Thay đổi cần đọc: `git diff -- <danh-sách-file-của-task>` (chỉ rõ file để không lẫn diff của worker khác).
+- **Cấm đọc `report.md` trước khi review xong** (tránh thiên kiến và tốn ngữ cảnh).
 
-## Kiểm
-1. Đúng brief: phạm vi file, từng yêu cầu, hành vi phải giữ.
-2. Đúng `DESIGN.md`: token màu, chữ, thành phần `PaperKit`, icon, luật chữ tối giản và chữ dài, accessibility.
-3. Đúng `AGENTS.md` và `docs/engineering.md` (Dexie, sync, FSRS, test, comment không trỏ tài liệu),
-   `docs/data/README.md` (furigana, không bịa tiếng Nhật).
-4. Lỗi logic, trường hợp biên, hồi quy; test có đủ cho logic mới không.
+## Tài liệu đối chiếu (chỉ giữ dòng phù hợp loại task)
+- Luôn kiểm: đúng phạm vi file, từng yêu cầu trong brief, hành vi phải giữ, không viết trùng helper/component có sẵn.
+- <Logic/DB/Sync>: `docs/engineering.md` (Dexie, sync, FSRS, test, không comment trỏ tài liệu).
+- <UI>: `DESIGN.md` §<mục> (và kết quả `.work/<task-id>/qa.md` nếu đã chụp; không đoán layout từ JSX khi đã có ảnh QA).
+- <Dữ liệu Nhật>: `docs/data/README.md` (furigana, không bịa tiếng Nhật).
 
 ## Cấm
-Sửa code; chạy `pnpm dev`/`pnpm build`; commit.
+- Sửa code, commit, `git stash`.
+- Chạy lại `pnpm check` / `pnpm test` (trừ khi nghi ngờ test thiếu hoặc phát hiện hồi quy cần chứng minh).
 
 ## Báo cáo → `.work/<task-id>/review.md`
-Mỗi lỗi một mục: **mức** (Chặn / Nên sửa / Gợi ý) · `file:dòng` · vấn đề · cách tái hiện hoặc lý do ·
-đề xuất sửa. Không có lỗi Chặn thì ghi rõ "Không có lỗi Chặn". Không liệt kê lời khen.
+Chỉ liệt kê lỗi: **mức** (Chặn / Nên sửa / Gợi ý) · `file:dòng` · vấn đề · đề xuất sửa.
+Không có lỗi nào: ghi đúng 1 dòng `OK — không có lỗi`. Không tóm tắt phần đã ổn, không lời khen.

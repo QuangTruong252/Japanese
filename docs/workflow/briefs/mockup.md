@@ -1,6 +1,8 @@
 # Brief mockup — <task-id>
 
-Vai trò: **Thiết kế** · Agent: <cần công cụ tạo ảnh> · Thư mục làm việc: `.work/<task-id>/`
+> Chỉ dùng cho màn có bố cục mới hoặc khi người dùng/dev yêu cầu thêm vì wireframe chữ chưa đủ rõ màu sắc/bố cục.
+
+Vai trò: **Thiết kế** · Agent: <cần công cụ tạo ảnh> · Đọc trước: `docs/workflow/briefs/common.md` · Thư mục làm việc: `.work/<task-id>/`
 
 ## Màn
 <Route, mục đích, hành động chính duy nhất.>

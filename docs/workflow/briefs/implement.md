@@ -6,14 +6,19 @@ Vai trò: **Triển khai** · Agent: <agent/model> · Thư mục làm việc: `.
 <1–3 câu: thay đổi gì, vì sao.>
 
 ## Đọc trước
-- `AGENTS.md`; `DESIGN.md` §<mục liên quan>.
-- Mockup đã duyệt: `design/<màn>/mockup-vN.png` (nếu có).
-- Code mẫu: `web/src/components/DashboardContent.tsx`, `PaperKit.tsx` <hoặc file khác>.
+- Bắt buộc: `docs/workflow/briefs/common.md`, `AGENTS.md`.
+- Chỉ giữ mục liên quan tới task:
+  - <Logic/DB/Sync: `docs/engineering.md`>
+  - <UI: `DESIGN.md` §<mục>, mockup `design/<màn>/mockup-vN.png` (nếu có), code mẫu `web/src/components/...`>
+  - <Dữ liệu Nhật: `docs/data/README.md`>
 
 ## Phạm vi file
 - Được sửa: <danh sách đường dẫn>
 - Được tạo: <danh sách hoặc "không">
-- Mọi file khác: không đụng.
+- Mọi file khác: tuyệt đối không đụng.
+
+## Thành phần / logic dùng chung có sẵn (Pha 1)
+<Đường dẫn + chữ ký hàm/component/type cần `import` lại; bỏ trống nếu không có. Không tự viết bản trùng.>
 
 ## Hành vi phải giữ
 <Từ bước khảo sát: link, trạng thái (mới/bình thường/nhiều việc/xong/đang tải/lỗi), dữ liệu hiển thị,
@@ -24,17 +29,12 @@ hook đang dùng. Giữ nguyên trừ khi mục Yêu cầu nói khác.>
 2. <…>
 
 ## Dữ liệu tiếng Nhật
-<Đường dẫn file trong `web/src/data/n5/` và câu/từ được dùng.> Không tự viết tiếng Nhật.
-
-## Cấm
-- Chạy `pnpm dev`, `pnpm build`; `git commit`/`push`.
-- Sửa ngoài phạm vi file; thêm dependency <trừ khi ghi ở đây>.
-- Comment trỏ tới tài liệu (`SPEC-xx`, `docs/...`).
+<Đường dẫn file trong `web/src/data/n5/` và câu/từ được dùng; xóa mục này nếu task không đụng tiếng Nhật.>
 
 ## Nghiệm thu
-- [ ] `pnpm check` pass.
-- [ ] `pnpm test` pass (khi đổi logic; thêm test hồi quy cho logic mới).
+- [ ] `pnpm check` pass (0 lỗi).
+- [ ] `node --test --test-reporter=dot <file-test-liên-quan>` pass (thêm test hồi quy khi đổi logic).
 - [ ] <tiêu chí riêng của task>
 
-## Báo cáo → `.work/<task-id>/report.md`
-File đã đổi · lệnh đã chạy và kết quả · chỗ lệch so với brief và lý do · việc chưa làm hoặc chưa chắc.
+## Báo cáo → `.work/<task-id>/report.md` (tối đa ~20 dòng, delta-only)
+File đã đổi · quyết định/đánh đổi · chỗ lệch brief + lý do · lệnh đã chạy + kết quả 1 dòng · mục "Cần xem trên trình duyệt" (nếu đổi UI). Không kể lại `git diff`.

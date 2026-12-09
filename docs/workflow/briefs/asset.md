@@ -1,6 +1,6 @@
 # Brief ảnh / icon — <task-id>
 
-Vai trò: **Thiết kế** · Agent: <cần công cụ tạo ảnh> · Thư mục làm việc: `.work/<task-id>/`
+Vai trò: **Thiết kế** · Agent: <cần công cụ tạo ảnh> · Đọc trước: `docs/workflow/briefs/common.md` · Thư mục làm việc: `.work/<task-id>/`
 
 ## Loại
 <Ảnh minh họa (`artwork/illustrations/`) | Icon (`artwork/icons/`)>
@@ -22,5 +22,5 @@ Vai trò: **Thiết kế** · Agent: <cần công cụ tạo ảnh> · Thư mụ
 - [ ] `batch.mjs check` pass <hoặc độ đậm icon đo được trong ngưỡng>.
 - [ ] Tự xem ảnh xuất (sheet sáng/tối); không chữ, không nền giả, đúng phong cách.
 
-## Báo cáo → `.work/<task-id>/report.md`
-File đã tạo · dung lượng · prompt · điểm chưa đạt. Không commit.
+## Báo cáo → `.work/<task-id>/report.md` (delta-only)
+File đã tạo · dung lượng · prompt · điểm chưa đạt (nếu có). Không commit.
