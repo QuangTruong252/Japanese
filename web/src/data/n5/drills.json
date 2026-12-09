@@ -4370,6 +4370,7 @@
         "ichiban"
       ],
       "vocabIds": [
+        "kisetsu",
         "ichiban",
         "suki"
       ],
@@ -4379,8 +4380,8 @@
       "lines": [
         {
           "speaker": "mori",
-          "jp": "マイさん、一年[いちねん]{0} いつが {1} 好[す]きですか。",
-          "vi": "Mai này, trong một năm em thích mùa nào nhất?"
+          "jp": "マイさん、 季節[きせつ]の 中[なか]{0} 何[なに]が {1} 好[す]きですか。",
+          "vi": "Mai này, trong các mùa em thích mùa nào nhất?"
         }
       ],
       "blanks": [
@@ -4391,7 +4392,7 @@
             "を"
           ],
           "answer": "で",
-          "cueVi": "Trong phạm vi \"một năm\": で"
+          "cueVi": "Trong phạm vi \"các mùa\": で"
         },
         {
           "choices": [
@@ -4632,6 +4633,7 @@
         "ichiban"
       ],
       "vocabIds": [
+        "kisetsu",
         "ichiban",
         "suki"
       ],
@@ -4639,11 +4641,11 @@
       "origin": "reuse",
       "from": "dialogue:l12-kisetsu#1",
       "speaker": "mori",
-      "jp": "一年[いちねん]で いつが いちばん 好[す]きですか。",
-      "vi": "Trong một năm, em thích mùa nào nhất?",
+      "jp": "季節[きせつ]の 中[なか]で 何[なに]が いちばん 好[す]きですか。",
+      "vi": "Trong các mùa, em thích mùa nào nhất?",
       "blocks": [
-        "一年で",
-        "いつが",
+        "季節の中で",
+        "何が",
         "いちばん",
         "好きですか。"
       ]

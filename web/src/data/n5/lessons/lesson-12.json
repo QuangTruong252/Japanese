@@ -578,13 +578,13 @@
       "lines": [
         {
           "speaker": "mori",
-          "jp": "マイさん、一年[いちねん]で いつが いちばん 好[す]きですか。",
+          "jp": "マイさん、 季節[きせつ]の 中[なか]で 何[なに]が いちばん 好[す]きですか。",
           "grammarIds": [
             "ichiban"
           ],
-          "kana": "マイさん、いちねんで いつが いちばん すきですか。",
+          "kana": "マイさん、 きせつの なかで なにが いちばん すきですか。",
           "translation": {
-            "vi": "Mai này, trong một năm em thích mùa nào nhất?"
+            "vi": "Mai này, trong các mùa em thích mùa nào nhất?"
           }
         },
         {
