@@ -12,6 +12,13 @@ const lessons = await loadLessons([1]);
 const base = { lesson: 1, grammarIds: ['mo'], vocabIds: [], origin: 'reuse' as const };
 const mai = (jp: string) => ({ speaker: 'mai', jp, vi: 'vi' });
 
+const singleFill: Drill = {
+  ...base, id: 'd01-fill-single', kind: 'fill',
+  lines: [mai('はい、{0}です。')],
+  blanks: [
+    { choices: ['学生', '先生'], answer: '学生', accept: ['学生[がくせい]'], cueVi: 'sinh viên' },
+  ],
+};
 const fill: Drill = {
   ...base, id: 'd01-fill-01', kind: 'fill',
   lines: [mai('田中[たなか]さん{0} 学生[がくせい]ですか。'), { speaker: 'tanaka', jp: 'はい、{1}です。', vi: 'vi2' }],
@@ -34,35 +41,60 @@ const reading: Drill = {
   jp: '今日[きょう]は 十九歳[じゅうきゅうさい]です。', target: '十九歳', answer: 'じゅうきゅうさい',
   distractors: ['じゅうくさい', 'じゅうきゅうしゃい'], vi: 'Hôm nay 19 tuổi.',
 };
-const questions = drillQuestions(lessons, [fill, match, order, reading]);
+const questions = drillQuestions(lessons, [singleFill, fill, match, order, reading]);
 const byId = (id: string): QuestionItem => questions.find((q) => q.id === id)!;
 
-test('fill: một câu mc cho mỗi chỗ trống, chỗ còn lại hiện sẵn đáp án', () => {
-  assert.equal(questions.filter((q) => q.id.startsWith('drill-d01-fill-01')).length, 2);
-  const q0 = byId('drill-d01-fill-01-0');
-  assert.equal(q0.type, 'mc');
-  const [line1, line2] = q0.prompt.split('\n');
-  assert.equal(line1, '田中[たなか]さん＿＿＿ 学生[がくせい]ですか。');
-  assert.equal(line2, 'はい、学生です。');
-  // Người nói đi riêng ở promptLines (không ghép "マイ：" vào chữ), chỗ trống còn là ＿＿＿.
-  assert.deepEqual(q0.promptLines, [
-    { speaker: 'mai', jp: '田中[たなか]さん＿＿＿ 学生[がくせい]ですか。' },
-    { speaker: 'tanaka', jp: 'はい、学生です。' },
-  ]);
-  assert.deepEqual([...q0.options!].sort(), ['の', 'は', 'も']);
-  assert.equal(q0.answer, 'も');
-  assert.equal(q0.targetId, 'particle-mo');
-  assert.match(q0.explanationVi!, /^cũng — /);
-  const q1 = byId('drill-d01-fill-01-1');
-  assert.match(q1.prompt, /さんも /);
-  assert.match(q1.prompt, /はい、＿＿＿です。/);
-  assert.equal(q1.targetId, 'grammar-01-04');
+test('fill 1 chỗ trống: giữ nguyên id -0, options và accept tương đương', () => {
+  assert.equal(questions.filter((q) => q.id.startsWith('drill-d01-fill-single')).length, 1);
+  const q = byId('drill-d01-fill-single-0');
+  assert.equal(q.type, 'mc');
+  assert.equal(q.blanks, undefined);
+  assert.equal(q.prompt, 'はい、＿＿＿です。');
+  assert.deepEqual(q.promptLines, [{ speaker: 'mai', jp: 'はい、＿＿＿です。' }]);
+  assert.deepEqual([...q.options!].sort(), ['先生', '学生']);
+  assert.equal(q.targetId, 'grammar-01-04');
+  assert.match(q.explanationVi!, /^sinh viên — /);
+  assert.ok(checkOptionAnswer('学生', q) && checkOptionAnswer('学生[がくせい]', q));
+  assert.ok(!checkOptionAnswer('先生', q));
 });
 
-test('fill: accept thành đáp án tương đương', () => {
-  const q1 = byId('drill-d01-fill-01-1');
-  assert.ok(checkOptionAnswer('学生', q1) && checkOptionAnswer('学生[がくせい]', q1));
-  assert.ok(!checkOptionAnswer('先生', q1));
+test('fill nhiều chỗ trống: gộp thành 1 câu duy nhất có blanks, giữ {0}/{1} và không lộ đáp án', () => {
+  assert.equal(questions.filter((q) => q.id.startsWith('drill-d01-fill-01')).length, 1);
+  const q = byId('drill-d01-fill-01');
+  assert.equal(q.type, 'mc');
+  assert.equal(q.targetId, 'particle-mo');
+  assert.equal(q.context, 'Chọn từ điền lần lượt vào các chỗ trống');
+
+  // Prompt thay toàn bộ placeholder thành ＿＿＿, không lộ đáp án của chỗ trống còn lại
+  assert.deepEqual(q.prompt.split('\n'), [
+    '田中[たなか]さん＿＿＿ 学生[がくせい]ですか。',
+    'はい、＿＿＿です。',
+  ]);
+  assert.ok(!q.prompt.includes('さんも '));
+  assert.ok(!q.prompt.includes('はい、学生です。'));
+
+  // promptLines giữ nguyên {0}, {1}
+  assert.deepEqual(q.promptLines, [
+    { speaker: 'mai', jp: '田中[たなか]さん{0} 学生[がくせい]ですか。' },
+    { speaker: 'tanaka', jp: 'はい、{1}です。' },
+  ]);
+
+  assert.ok(q.blanks && q.blanks.length === 2);
+  assert.equal(q.blanks[0]!.index, 0);
+  assert.equal(q.blanks[0]!.targetId, 'particle-mo');
+  assert.deepEqual([...q.blanks[0]!.choices].sort(), ['の', 'は', 'も']);
+  assert.equal(q.blanks[0]!.answer, 'も');
+  assert.equal(q.blanks[0]!.cueVi, 'cũng');
+
+  assert.equal(q.blanks[1]!.index, 1);
+  assert.equal(q.blanks[1]!.targetId, 'grammar-01-04');
+  assert.deepEqual([...q.blanks[1]!.choices].sort(), ['先生', '学生']);
+  assert.equal(q.blanks[1]!.answer, '学生');
+  assert.deepEqual(q.blanks[1]!.accept, ['学生[がくせい]']);
+
+  assert.deepEqual(q.answer, ['も', '学生']);
+  assert.equal(q.explanationJp, '田中[たなか]さんも 学生[がくせい]ですか。\nはい、学生です。');
+  assert.match(q.explanationVi!, /^cũng — /);
 });
 
 test('match: cột phải là câu đáp, mỗi cặp mang targetId ngữ pháp thật của bài', () => {

@@ -296,7 +296,7 @@ test('hồi quy: saveSettings({theme}) ghi đầy đủ AppSettings nhưng loadS
   }
 });
 
-test('loadSettings chỉ nhận vocabView là list hoặc grid, còn lại về list', () => {
+test('loadSettings chỉ nhận vocabView là list, grid hoặc table, còn lại về list', () => {
   const store = new Map<string, string>();
   const g = globalThis as unknown as { window?: unknown };
   g.window = {
@@ -309,12 +309,31 @@ test('loadSettings chỉ nhận vocabView là list hoặc grid, còn lại về 
     assert.equal(DEFAULT_SETTINGS.vocabView, 'list');
     store.set('jp:settings', JSON.stringify({ vocabView: 'grid' }));
     assert.equal(loadSettings().vocabView, 'grid');
+    store.set('jp:settings', JSON.stringify({ vocabView: 'table' }));
+    assert.equal(loadSettings().vocabView, 'table');
     store.set('jp:settings', JSON.stringify({ vocabView: 'list' }));
     assert.equal(loadSettings().vocabView, 'list');
-    store.set('jp:settings', JSON.stringify({ vocabView: 'table' }));
+    store.set('jp:settings', JSON.stringify({ vocabView: 'cards' }));
     assert.equal(loadSettings().vocabView, 'list');
     store.set('jp:settings', JSON.stringify({ theme: 'dark' }));
     assert.equal(loadSettings().vocabView, 'list');
+  } finally {
+    delete g.window;
+  }
+});
+
+test('showPitchAccent mặc định tắt và parse an toàn khi thiếu hoặc sai kiểu', () => {
+  const store = new Map<string, string>();
+  const g = globalThis as unknown as { window?: unknown };
+  g.window = { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) } };
+  try {
+    assert.equal(DEFAULT_SETTINGS.showPitchAccent, false);
+    store.set('jp:settings', JSON.stringify({ theme: 'dark' }));
+    assert.equal(loadSettings().showPitchAccent, false);
+    store.set('jp:settings', JSON.stringify({ showPitchAccent: 'yes' }));
+    assert.equal(loadSettings().showPitchAccent, false);
+    store.set('jp:settings', JSON.stringify({ showPitchAccent: true }));
+    assert.equal(loadSettings().showPitchAccent, true);
   } finally {
     delete g.window;
   }

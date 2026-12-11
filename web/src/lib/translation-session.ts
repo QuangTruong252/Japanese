@@ -64,9 +64,23 @@ export function createTranslationSession(scope: number, mode: TranslationMode, c
   return startSession(scope, mode, selectTranslationItems(scope, mode, count, random), now);
 }
 
-/** Câu có `minimumLesson === N`, lấy ngẫu nhiên; hai chiều xen kẽ rồi xáo để mỗi lượt đều có cả nghe-hiểu lẫn viết. */
-export function createLessonTranslationSession(lesson: number, now = new Date(), random: () => number = Math.random): TranslationSession {
-  const ids = shuffle(translationIdsForLesson(lesson), random).slice(0, TRANSLATION_PART_QUESTIONS);
+/** Câu có `minimumLesson === N`, lấy ngẫu nhiên (ưu tiên câu chưa nằm trong `excludeIds`); hai chiều xen kẽ rồi xáo. */
+export function createLessonTranslationSession(
+  lesson: number,
+  now = new Date(),
+  random: () => number = Math.random,
+  excludeIds?: ReadonlySet<string>,
+): TranslationSession {
+  const all = translationIdsForLesson(lesson);
+  let ordered: string[];
+  if (!excludeIds || excludeIds.size === 0) {
+    ordered = shuffle(all, random);
+  } else {
+    const unseen = all.filter((id) => !excludeIds.has(id));
+    const seen = all.filter((id) => excludeIds.has(id));
+    ordered = [...shuffle(unseen, random), ...shuffle(seen, random)];
+  }
+  const ids = ordered.slice(0, TRANSLATION_PART_QUESTIONS);
   const directions = shuffle(ids.map((_, i): TranslationDirection => (i % 2 ? 'vi-jp' : 'jp-vi')), random);
   const items = ids.map((id, i) => ({ id, direction: directions[i]! }));
   return { ...startSession(lesson, 'mixed', items, now), lessonSet: { lesson, part: 'translation' } };

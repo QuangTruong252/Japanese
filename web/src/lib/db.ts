@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import type { AudioFileRecord, LessonSetResult, PracticeSession, ReviewItem, PendingSyncRecord, WritingCard } from '@/types';
+import type { AudioFileRecord, BookmarkItem, LessonSetResult, PracticeSession, ReviewItem, PendingSyncRecord, WritingCard } from '@/types';
 import type { DictationSession } from './dictation-session.ts';
 import type { ComprehensionSession } from './comprehension-session.ts';
 import type { TranslationSession } from './translation-session.ts';
@@ -18,6 +18,7 @@ export class AppDatabase extends Dexie {
   practiceSessions!: Table<PracticeSession, string>;
   pendingSync!: Table<PendingSyncRecord, string>;
   lessonSetResults!: Table<LessonSetResult, [number, string]>;
+  bookmarks!: Table<BookmarkItem, string>;
 
   constructor() {
     super('JapaneseLearningDB');
@@ -53,6 +54,8 @@ export class AppDatabase extends Dexie {
     this.version(8).stores({ comprehensionSessions: 'id, updatedAt' });
     // Bản chụp điểm Bài tập bài N lấy từ máy chủ (mỗi bài × phần một hàng); không xuất sao lưu vì kéo lại được.
     this.version(9).stores({ lessonSetResults: '[lesson+part]' });
+    // Sổ tay cục bộ: lưu các mục người học tự ghim, không trộn vào reviewItems hay đồng bộ tài khoản.
+    this.version(10).stores({ bookmarks: 'id, kind, lesson, createdAt' });
   }
 }
 

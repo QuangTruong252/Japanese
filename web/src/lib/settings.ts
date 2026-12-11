@@ -20,7 +20,9 @@ export interface AppSettings {
   /** Cấu hình mặc định/lưu tạm thời của màn Luyện tập. */
   practicePreset: PracticePreset;
   /** Cách xem danh sách từ vựng trong trang bài; riêng từng máy. */
-  vocabView: 'list' | 'grid';
+  vocabView: 'list' | 'grid' | 'table';
+  /** Hiển thị đường ngữ điệu (pitch accent) trên kana khi xem từ vựng/flashcard. */
+  showPitchAccent: boolean;
   /** Câu "chọn cách đọc kanji" (từ vựng và số/giờ/giá); tắt cho người chưa học kanji. */
   kanjiReadingQuestions: boolean;
 }
@@ -54,6 +56,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   learnedThroughLesson: 0,
   practicePreset: DEFAULT_PRACTICE_PRESET,
   vocabView: 'list',
+  showPitchAccent: false,
   kanjiReadingQuestions: false,
 };
 
@@ -131,7 +134,8 @@ export const loadSettings = (): AppSettings => {
       reviewBatchSize: clampInt(parsed.reviewBatchSize, 5, 100, DEFAULT_SETTINGS.reviewBatchSize),
       learnedThroughLesson: clampInt(parsed.learnedThroughLesson, 0, 25, 0),
       practicePreset: validatePracticePreset(parsed.practicePreset),
-      vocabView: parsed.vocabView === 'grid' ? 'grid' : 'list',
+      vocabView: parsed.vocabView === 'grid' || parsed.vocabView === 'table' ? parsed.vocabView : 'list',
+      showPitchAccent: typeof parsed.showPitchAccent === 'boolean' ? parsed.showPitchAccent : DEFAULT_SETTINGS.showPitchAccent,
       kanjiReadingQuestions: parsed.kanjiReadingQuestions === true,
     };
   } catch {

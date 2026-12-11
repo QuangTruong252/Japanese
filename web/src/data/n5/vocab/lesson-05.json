@@ -31,6 +31,13 @@
         "ta": "行[い]った",
         "taKana": "いった"
       },
+      "hanviet": "HÀNH",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Đi đâu: 日本[にほん]へ〜 / 東京[とうきょう]に〜 (cả に và へ đều dùng với địa điểm đến, へ nhấn hướng đi)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/walking-to-station-v1.webp",
         "width": 512,
@@ -69,6 +76,10 @@
         "ta": "来[き]た",
         "taKana": "きた"
       },
+      "hanviet": "LAI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/coming-towards-v1.webp",
         "width": 512,
@@ -107,6 +118,13 @@
         "ta": "帰[かえ]った",
         "taKana": "かえった"
       },
+      "hanviet": "QUY",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Về nhà/về nước: 家[うち]へ〜 / 国[くに]へ〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/going-home-v1.webp",
         "width": 512,
@@ -132,6 +150,10 @@
           "vi": "Ngày mai tôi đi đến trường."
         }
       },
+      "hanviet": "HỌC HIỆU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/school-v1.webp",
         "width": 512,
@@ -157,6 +179,9 @@
           "vi": "Tôi đi đến siêu thị."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/supermarket-v1.webp",
         "width": 512,
@@ -182,6 +207,10 @@
           "vi": "Nhà ga ở đâu?"
         }
       },
+      "hanviet": "DỊCH",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/train-station-v1.webp",
         "width": 512,
@@ -207,6 +236,10 @@
           "vi": "Tôi đi Mỹ bằng máy bay."
         }
       },
+      "hanviet": "PHI HÀNH CƠ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/aeroplane-v1.webp",
         "width": 512,
@@ -232,6 +265,10 @@
           "vi": "Tôi về bằng tàu thủy."
         }
       },
+      "hanviet": "THUYỀN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ferry-boat-v1.webp",
         "width": 512,
@@ -257,6 +294,11 @@
           "vi": "Tôi đi đến công ty bằng tàu điện."
         }
       },
+      "hanviet": "ĐIỆN XA",
+      "pitch": [
+        0,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/commuter-train-v1.webp",
         "width": 512,
@@ -282,6 +324,10 @@
           "vi": "Tôi đi bằng tàu điện ngầm."
         }
       },
+      "hanviet": "ĐỊA HẠ THIẾT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/subway-v1.webp",
         "width": 512,
@@ -307,6 +353,10 @@
           "vi": "Tôi đã đến bằng tàu shinkansen."
         }
       },
+      "hanviet": "TÂN CÁN TUYẾN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bullet-train-v1.webp",
         "width": 512,
@@ -332,6 +382,9 @@
           "vi": "Tôi đi đến trường bằng xe buýt."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bus-v1.webp",
         "width": 512,
@@ -357,6 +410,9 @@
           "vi": "Tôi về bằng taxi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/taxi-v1.webp",
         "width": 512,
@@ -382,6 +438,11 @@
           "vi": "Tôi đi đến siêu thị bằng xe đạp."
         }
       },
+      "hanviet": "TỰ CHUYỂN XA",
+      "pitch": [
+        2,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bicycle-v1.webp",
         "width": 512,
@@ -407,6 +468,7 @@
           "vi": "Tôi đi bộ đến công ty."
         }
       },
+      "hanviet": "BỘ",
       "illustration": {
         "src": "/assets/illustrations/vocab/walking-v1.webp",
         "width": 512,
@@ -432,6 +494,10 @@
           "vi": "Người kia là ai?"
         }
       },
+      "hanviet": "NHÂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/person-figure-v1.webp",
         "width": 512,
@@ -457,6 +523,10 @@
           "vi": "Tôi đi Nhật với bạn."
         }
       },
+      "hanviet": "HỮU ĐẠT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/friends-v1.webp",
         "width": 512,
@@ -482,6 +552,10 @@
           "vi": "Anh ấy là bác sĩ."
         }
       },
+      "hanviet": "BỈ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/couple-pointing-man-v1.webp",
         "width": 512,
@@ -507,6 +581,10 @@
           "vi": "Cô ấy là giáo viên."
         }
       },
+      "hanviet": "BỈ NỮ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/couple-pointing-woman-v1.webp",
         "width": 512,
@@ -532,6 +610,10 @@
           "vi": "Tôi đã đến Nhật cùng gia đình."
         }
       },
+      "hanviet": "GIA TỘC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/family-v1.webp",
         "width": 512,
@@ -557,6 +639,7 @@
           "vi": "Tôi đi đến trung tâm thương mại một mình."
         }
       },
+      "hanviet": "NHẤT NHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/dining-alone-v1.webp",
         "width": 512,
@@ -582,6 +665,10 @@
           "vi": "Tôi đã đến Nhật tuần trước."
         }
       },
+      "hanviet": "TIÊN CHU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-week-last-week-v1.webp",
         "width": 512,
@@ -607,6 +694,10 @@
           "vi": "Tuần này tôi làm việc."
         }
       },
+      "hanviet": "KIM CHU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-week-this-week-v1.webp",
         "width": 512,
@@ -632,6 +723,10 @@
           "vi": "Tuần sau tôi đi Mỹ."
         }
       },
+      "hanviet": "LAI CHU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-week-next-week-v1.webp",
         "width": 512,
@@ -657,6 +752,10 @@
           "vi": "Tháng trước tôi đã học bài."
         }
       },
+      "hanviet": "TIÊN NGUYỆT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-month-last-month-v1.webp",
         "width": 512,
@@ -682,6 +781,10 @@
           "vi": "Tháng này thì bận rộn."
         }
       },
+      "hanviet": "KIM NGUYỆT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-month-this-month-v1.webp",
         "width": 512,
@@ -707,6 +810,10 @@
           "vi": "Tháng sau tôi về nhà."
         }
       },
+      "hanviet": "LAI NGUYỆT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-month-next-month-v1.webp",
         "width": 512,
@@ -732,6 +839,10 @@
           "vi": "Tôi đã đến Nhật năm ngoái."
         }
       },
+      "hanviet": "KHỨ NIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-year-last-year-v1.webp",
         "width": 512,
@@ -757,6 +868,9 @@
           "vi": "Năm nay tôi đi Mỹ."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-year-this-year-v1.webp",
         "width": 512,
@@ -782,6 +896,10 @@
           "vi": "Năm sau tôi đi Nhật."
         }
       },
+      "hanviet": "LAI NIÊN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-year-next-year-v1.webp",
         "width": 512,
@@ -807,6 +925,10 @@
           "vi": "Tôi đã đến Nhật vào năm 2020."
         }
       },
+      "hanviet": "NIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/year-counter-v1.webp",
         "width": 512,
@@ -832,6 +954,10 @@
           "vi": "Bạn đến Nhật năm nào?"
         }
       },
+      "hanviet": "HÀ NIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-year-v1.webp",
         "width": 512,
@@ -857,6 +983,7 @@
           "vi": "Tôi về vào tháng 3."
         }
       },
+      "hanviet": "NGUYỆT",
       "illustration": {
         "src": "/assets/illustrations/vocab/month-counter-v1.webp",
         "width": 512,
@@ -882,6 +1009,10 @@
           "vi": "Tháng mấy bạn đi?"
         }
       },
+      "hanviet": "HÀ NGUYỆT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-month-v1.webp",
         "width": 512,
@@ -907,6 +1038,10 @@
           "vi": "Hôm nay là mùng 1."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-1-v1.webp",
         "width": 512,
@@ -932,6 +1067,10 @@
           "vi": "Ngày mai là mùng 2."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-2-v1.webp",
         "width": 512,
@@ -957,6 +1096,10 @@
           "vi": "Tôi về vào mùng 3."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-3-v1.webp",
         "width": 512,
@@ -982,6 +1125,7 @@
           "vi": "Tôi đi vào mùng 4."
         }
       },
+      "hanviet": "NHẬT",
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-4-v1.webp",
         "width": 512,
@@ -1007,6 +1151,7 @@
           "vi": "Hôm nay là mùng 5."
         }
       },
+      "hanviet": "NHẬT",
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-5-v1.webp",
         "width": 512,
@@ -1032,6 +1177,10 @@
           "vi": "Tôi học bài vào mùng 6."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-6-v1.webp",
         "width": 512,
@@ -1057,6 +1206,10 @@
           "vi": "Tôi nghỉ vào mùng 7."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-7-v1.webp",
         "width": 512,
@@ -1082,6 +1235,7 @@
           "vi": "Tôi làm việc vào mùng 8."
         }
       },
+      "hanviet": "NHẬT",
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-8-v1.webp",
         "width": 512,
@@ -1107,6 +1261,7 @@
           "vi": "Hôm nay là mùng 9."
         }
       },
+      "hanviet": "NHẬT",
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-9-v1.webp",
         "width": 512,
@@ -1132,6 +1287,10 @@
           "vi": "Tôi về vào mùng 10."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-10-v1.webp",
         "width": 512,
@@ -1157,6 +1316,7 @@
           "vi": "Tôi đi vào ngày 14."
         }
       },
+      "hanviet": "NHẬT",
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-14-v1.webp",
         "width": 512,
@@ -1182,6 +1342,10 @@
           "vi": "Hôm nay là ngày 20."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-20-v1.webp",
         "width": 512,
@@ -1207,6 +1371,7 @@
           "vi": "Tôi nghỉ vào ngày 24."
         }
       },
+      "hanviet": "NHẬT",
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-24-v1.webp",
         "width": 512,
@@ -1232,6 +1397,10 @@
           "vi": "Hôm nay là ngày 25."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-day-counter-v1.webp",
         "width": 512,
@@ -1257,6 +1426,10 @@
           "vi": "Ngày mấy bạn về?"
         }
       },
+      "hanviet": "HÀ NHẬT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-day-of-month-v1.webp",
         "width": 512,
@@ -1282,6 +1455,9 @@
           "vi": "Bao giờ bạn đi Nhật?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-when-v1.webp",
         "width": 512,
@@ -1307,6 +1483,10 @@
           "vi": "Sinh nhật bạn là khi nào?"
         }
       },
+      "hanviet": "ĐẢN SINH NHẬT",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/birthday-cake-v1.webp",
         "width": 512,
@@ -1382,6 +1562,9 @@
           "vi": "Không có gì."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/youre-welcome-v1.webp",
         "width": 512,
@@ -1407,6 +1590,10 @@
           "vi": "Là sân ga số 1."
         }
       },
+      "hanviet": "PHIÊN TUYẾN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/station-tracks-platforms-v1.webp",
         "width": 512,
@@ -1432,6 +1619,7 @@
           "vi": "Tôi đi bằng chuyến tàu điện tiếp theo."
         }
       },
+      "hanviet": "THỨ",
       "illustration": {
         "src": "/assets/illustrations/vocab/next-in-line-v1.webp",
         "width": 512,
@@ -1457,6 +1645,10 @@
           "vi": "Tôi đi bằng tàu thường."
         }
       },
+      "hanviet": "PHỔ THÔNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/local-train-v1.webp",
         "width": 512,
@@ -1482,6 +1674,10 @@
           "vi": "Tôi về bằng tàu tốc hành."
         }
       },
+      "hanviet": "CẤP HÀNH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/express-train-v1.webp",
         "width": 512,
@@ -1507,6 +1703,10 @@
           "vi": "Tôi đi bằng tàu tốc hành đặc biệt."
         }
       },
+      "hanviet": "ĐẶC CẤP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/limited-express-train-v1.webp",
         "width": 512,

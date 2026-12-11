@@ -2,6 +2,8 @@ import type { QuestionItem, PracticeConfig } from '../types/index.ts';
 import { isDrill, isKanjiReading } from './drills.ts';
 import { getSettingsSnapshot } from './settings.ts';
 
+export const isConjugation = (q: { id: string }): boolean => q.id.startsWith('conj-');
+
 export interface FilterResult {
   eligibleQuestions: QuestionItem[];
   excludedAudioCount: number;
@@ -22,8 +24,15 @@ export const filterExercises = (
   // 2. Rà soát kiến thức phụ trợ: Mọi bài phụ trợ trong câu phải <= maxLearnedLesson
   pool = pool.filter((q) => q.auxiliaryLessons.every((l) => l <= config.maxLearnedLesson));
 
-  // 2b. Câu bài tập kiểu sách chỉ dành cho phần "Trợ từ & câu" của Bài tập bài N
-  if (config.lessonSet?.part !== 'grammar') pool = pool.filter((q) => !isDrill(q));
+  // 2b. Câu bài tập kiểu sách chỉ dành cho phần "Mẫu câu & hội thoại" và "Điền trợ từ" của Bài tập bài N
+  if (config.lessonSet?.part !== 'grammar' && config.lessonSet?.part !== 'particles') {
+    pool = pool.filter((q) => !isDrill(q));
+  }
+
+  // 2b2. Câu chia thể trong Bài tập bài N chỉ dành riêng cho phần "Chia thể"; luyện tự do vẫn lọc theo selectedTypes.
+  if (config.lessonSet && config.lessonSet.part !== 'conjugation') {
+    pool = pool.filter((q) => !isConjugation(q));
+  }
 
   // 2c. Câu chọn cách đọc kanji chỉ ra khi người học bật; test truyền thẳng qua config.
   if (!(config.kanjiReading ?? getSettingsSnapshot().kanjiReadingQuestions)) pool = pool.filter((q) => !isKanjiReading(q));

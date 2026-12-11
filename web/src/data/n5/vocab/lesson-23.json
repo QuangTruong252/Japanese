@@ -31,6 +31,13 @@
         "ta": "聞[き]いた[先生[せんせい]に〜]",
         "taKana": "きいた"
       },
+      "hanviet": "VĂN",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Hỏi ai: 先生[せんせい]に〜 (dùng に cho người được hỏi, khác với 音楽[おんがく]を 聞[き]く)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-teacher-v1.webp",
         "width": 512,
@@ -69,6 +76,10 @@
         "ta": "回[まわ]した",
         "taKana": "まわした"
       },
+      "hanviet": "HỒI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/turning-knob-v1.webp",
         "width": 512,
@@ -107,6 +118,10 @@
         "ta": "引[ひ]いた",
         "taKana": "ひいた"
       },
+      "hanviet": "DẪN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/pulling-door-v1.webp",
         "width": 512,
@@ -145,6 +160,10 @@
         "ta": "変[か]えた",
         "taKana": "かえた"
       },
+      "hanviet": "BIẾN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/changing-settings-v1.webp",
         "width": 512,
@@ -182,6 +201,13 @@
         "naiKana": "さわらない",
         "ta": "触[さわ]った[ドアに〜]",
         "taKana": "さわった"
+      },
+      "hanviet": "XÚC",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Chạm/sờ vào gì: ドアに〜 / ボタンに〜 (dùng trợ từ に)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/touching-door-v1.webp",
@@ -221,6 +247,10 @@
         "ta": "出[で]た[お 釣[つ]りが〜]",
         "taKana": "でた"
       },
+      "hanviet": "XUẤT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/change-coming-out-v1.webp",
         "width": 512,
@@ -259,6 +289,10 @@
         "ta": "歩[ある]いた",
         "taKana": "あるいた"
       },
+      "hanviet": "BỘ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/walking-v1.webp",
         "width": 512,
@@ -296,6 +330,13 @@
         "naiKana": "わたらない",
         "ta": "渡[わた]った[橋[はし]を〜]",
         "taKana": "わたった"
+      },
+      "hanviet": "ĐỘ",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Băng qua cầu/đường: 橋[はし]を〜 / 道[みち]を〜 (dùng trợ từ を)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/crossing-road-v1.webp",
@@ -335,6 +376,13 @@
         "ta": "曲[ま]がった[右[みぎ]へ〜]",
         "taKana": "まがった"
       },
+      "hanviet": "KHÚC",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Rẽ ở ngã tư/góc đường: 右[みぎ]へ〜 / 角[かど]を 右[みぎ]へ〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/turning-right-v1.webp",
         "width": 512,
@@ -360,6 +408,10 @@
           "vi": "Khi buồn, tôi gọi điện cho gia đình."
         }
       },
+      "hanviet": "TỊCH",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lonely-v1.webp",
         "width": 512,
@@ -385,6 +437,10 @@
           "vi": "Hễ uống nước nóng thì sẽ khỏe lại."
         }
       },
+      "hanviet": "THANG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hot-water-v1.webp",
         "width": 512,
@@ -410,6 +466,10 @@
           "vi": "Âm thanh từ phòng bên cạnh thật ồn ào."
         }
       },
+      "hanviet": "ÂM",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sound-waves-speaker-v1.webp",
         "width": 512,
@@ -435,6 +495,9 @@
           "vi": "Kích cỡ của bộ quần áo này thì nhỏ."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/three-sizes-shirts-v1.webp",
         "width": 512,
@@ -460,6 +523,10 @@
           "vi": "Khi máy móc hỏng, xin hãy nói với tôi."
         }
       },
+      "hanviet": "CỐ CHƯỚNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/broken-machine-smoke-v1.webp",
         "width": 512,
@@ -485,6 +552,10 @@
           "vi": "Khi sang đường, tôi chú ý xe ô tô."
         }
       },
+      "hanviet": "ĐẠO",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/road-v1.webp",
         "width": 512,
@@ -510,6 +581,11 @@
           "vi": "Tôi rẽ trái ở ngã tư tiếp theo."
         }
       },
+      "hanviet": "GIAO SAI ĐIỂM",
+      "pitch": [
+        0,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/intersection-v1.webp",
         "width": 512,
@@ -535,6 +611,10 @@
           "vi": "Khi đèn tín hiệu màu đỏ, không băng qua đường."
         }
       },
+      "hanviet": "TÍN HIỆU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/traffic-light-v1.webp",
         "width": 512,
@@ -560,6 +640,10 @@
           "vi": "Hễ rẽ phải ở góc đường đó thì sẽ có ngân hàng."
         }
       },
+      "hanviet": "GIÁC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/street-corner-v1.webp",
         "width": 512,
@@ -585,6 +669,10 @@
           "vi": "Tôi băng qua cây cầu dài."
         }
       },
+      "hanviet": "KIỀU",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bridge-v1.webp",
         "width": 512,
@@ -610,6 +698,10 @@
           "vi": "Tôi đỗ xe ô tô vào bãi đỗ xe."
         }
       },
+      "hanviet": "TRÚ XA TRƯỜNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/parking-lot-v1.webp",
         "width": 512,
@@ -635,6 +727,11 @@
           "vi": "Tòa nhà màu trắng kia là bệnh viện."
         }
       },
+      "hanviet": "KIẾN VẬT",
+      "pitch": [
+        2,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/white-building-v1.webp",
         "width": 512,
@@ -660,6 +757,7 @@
           "vi": "Tôi đã đi Nhật Bản rất nhiều lần."
         }
       },
+      "hanviet": "HÀ HỒI",
       "illustration": {
         "src": "/assets/illustrations/vocab/many-times-passport-stamps-v1.webp",
         "width": 512,
@@ -685,6 +783,10 @@
           "vi": "Xin hãy rẽ trái ở góc đường thứ hai."
         }
       },
+      "hanviet": "MỤC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ordinal-second-turn-arrow-v1.webp",
         "width": 512,
@@ -710,6 +812,7 @@
           "vi": "Thái tử Shotoku là người thời xưa."
         }
       },
+      "hanviet": "THÁNH ĐỨC THÁI TỬ",
       "illustration": {
         "src": "/assets/illustrations/vocab/prince-shotoku-portrait-v1.webp",
         "width": 512,
@@ -735,6 +838,7 @@
           "vi": "Ngày nghỉ, tôi đi Chùa Horyu-ji."
         }
       },
+      "hanviet": "PHÁP LONG TỰ",
       "illustration": {
         "src": "/assets/illustrations/vocab/horyuji-temple-v1.webp",
         "width": 512,

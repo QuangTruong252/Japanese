@@ -18,6 +18,9 @@
           "vi": "Đây là sách."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-kore-v1.webp",
         "width": 512,
@@ -43,6 +46,9 @@
           "vi": "Đó là đồng hồ phải không?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-sore-v1.webp",
         "width": 512,
@@ -68,6 +74,9 @@
           "vi": "Kia là ô của tôi."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-are-v1.webp",
         "width": 512,
@@ -93,6 +102,9 @@
           "vi": "Quyển từ điển này là của tôi."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-kore-v1.webp",
         "width": 512,
@@ -118,6 +130,9 @@
           "vi": "Cuốn tạp chí đó là tạp chí về ô tô."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-sore-v1.webp",
         "width": 512,
@@ -143,6 +158,9 @@
           "vi": "Chìa khóa kia là của ai?"
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-are-v1.webp",
         "width": 512,
@@ -168,6 +186,10 @@
           "vi": "Đây là sách."
         }
       },
+      "hanviet": "BẢN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/book-v1.webp",
         "width": 512,
@@ -193,6 +215,10 @@
           "vi": "Đó là từ điển tiếng Anh."
         }
       },
+      "hanviet": "TỪ THƯ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dictionary-v1.webp",
         "width": 512,
@@ -218,6 +244,10 @@
           "vi": "Đây là tạp chí gì?"
         }
       },
+      "hanviet": "TẠP CHÍ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/magazine-v1.webp",
         "width": 512,
@@ -243,6 +273,10 @@
           "vi": "Đó là tờ báo phải không?"
         }
       },
+      "hanviet": "TÂN VĂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/newspaper-v1.webp",
         "width": 512,
@@ -268,6 +302,9 @@
           "vi": "Đây là vở của tôi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/notebook-v1.webp",
         "width": 512,
@@ -293,6 +330,10 @@
           "vi": "Cuốn sổ tay đó là của giáo viên."
         }
       },
+      "hanviet": "THỦ TRƯỚNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/planner-v1.webp",
         "width": 512,
@@ -318,6 +359,10 @@
           "vi": "Đây là danh thiếp của tôi."
         }
       },
+      "hanviet": "DANH THÍCH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/business-card-v1.webp",
         "width": 512,
@@ -343,6 +388,9 @@
           "vi": "Đó là thẻ phải không?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/plastic-card-v1.webp",
         "width": 512,
@@ -368,6 +416,10 @@
           "vi": "Cây bút chì này là của ai?"
         }
       },
+      "hanviet": "DUYÊN BÚT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/pencil-v1.webp",
         "width": 512,
@@ -379,6 +431,9 @@
     },
     {
       "id": "boorupen",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ballpoint-pen-v1.webp",
         "width": 512,
@@ -404,6 +459,9 @@
     },
     {
       "id": "shaapupenshiru",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/mechanical-pencil-v1.webp",
         "width": 512,
@@ -429,6 +487,9 @@
     },
     {
       "id": "kagi",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/key-v1.webp",
         "width": 512,
@@ -454,6 +515,10 @@
     },
     {
       "id": "tokei",
+      "hanviet": "THỜI KẾ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wristwatch-v1.webp",
         "width": 512,
@@ -493,6 +558,10 @@
           "vi": "Cái ô này là của tôi."
         }
       },
+      "hanviet": "TẢN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/umbrella-v1.webp",
         "width": 512,
@@ -518,6 +587,9 @@
           "vi": "Cái cặp kia là của anh Miller."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/school-bag-v1.webp",
         "width": 512,
@@ -543,6 +615,9 @@
           "vi": "Đây là đĩa CD tiếng Anh."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/compact-disc-v1.webp",
         "width": 512,
@@ -568,6 +643,9 @@
           "vi": "Kia là tivi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/television-v1.webp",
         "width": 512,
@@ -593,6 +671,9 @@
           "vi": "Đây là đài radio phải không?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/radio-v1.webp",
         "width": 512,
@@ -604,6 +685,9 @@
     },
     {
       "id": "kamera",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/camera-v1.webp",
         "width": 512,
@@ -643,6 +727,9 @@
           "vi": "Kia là máy vi tính."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/laptop-v1.webp",
         "width": 512,
@@ -668,6 +755,10 @@
           "vi": "Đây là tạp chí ô tô."
         }
       },
+      "hanviet": "XA",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/car-v1.webp",
         "width": 512,
@@ -679,6 +770,10 @@
     },
     {
       "id": "tsukue",
+      "hanviet": "CƠ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/desk-v1.webp",
         "width": 512,
@@ -704,6 +799,9 @@
     },
     {
       "id": "isu",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/chair-v1.webp",
         "width": 512,
@@ -743,6 +841,9 @@
           "vi": "Đây là sô cô la."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/chocolate-bar-v1.webp",
         "width": 512,
@@ -754,6 +855,9 @@
     },
     {
       "id": "koohii",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/coffee-v1.webp",
         "width": 512,
@@ -793,6 +897,10 @@
           "vi": "Đây là quà lưu niệm."
         }
       },
+      "hanviet": "THỔ SẢN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/souvenir-box-v1.webp",
         "width": 512,
@@ -818,6 +926,10 @@
           "vi": "Đây là sách tiếng Anh."
         }
       },
+      "hanviet": "ANH NGỮ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/english-language-v1.webp",
         "width": 512,
@@ -843,6 +955,10 @@
           "vi": "Đó là từ điển tiếng Nhật."
         }
       },
+      "hanviet": "NHẬT BẢN NGỮ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/japanese-language-v1.webp",
         "width": 512,
@@ -868,6 +984,10 @@
           "vi": "Đây là tạp chí tiếng Nhật."
         }
       },
+      "hanviet": "NGỮ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/language-suffix-v1.webp",
         "width": 512,
@@ -893,6 +1013,10 @@
           "vi": "Đây là tạp chí gì?"
         }
       },
+      "hanviet": "HÀ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-v1.webp",
         "width": 512,
@@ -943,6 +1067,9 @@
           "vi": "À này, đây là quà lưu niệm."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hesitant-filler-anou-v1.webp",
         "width": 512,
@@ -968,6 +1095,9 @@
           "vi": "Hả, thế à."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/surprised-exclamation-e-v1.webp",
         "width": 512,
@@ -993,6 +1123,9 @@
           "vi": "Xin mời."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/inviting-gesture-douzo-v1.webp",
         "width": 512,
@@ -1068,6 +1201,7 @@
           "vi": "Không, không phải."
         }
       },
+      "hanviet": "VI",
       "illustration": {
         "src": "/assets/illustrations/vocab/thats-wrong-v1.webp",
         "width": 512,
@@ -1093,6 +1227,7 @@
           "vi": "Từ nay rất mong được giúp đỡ."
         }
       },
+      "hanviet": "THẾ THOẠI",
       "illustration": {
         "src": "/assets/illustrations/vocab/in-your-care-bow-v1.webp",
         "width": 512,

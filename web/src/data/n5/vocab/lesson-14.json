@@ -31,6 +31,9 @@
         "ta": "つけた",
         "taKana": "つけた"
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/turning-on-light-v1.webp",
         "width": 512,
@@ -69,6 +72,10 @@
         "ta": "消[け]した",
         "taKana": "けした"
       },
+      "hanviet": "TIÊU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/turning-off-lamp-v1.webp",
         "width": 512,
@@ -107,6 +114,10 @@
         "ta": "開[あ]けた",
         "taKana": "あけた"
       },
+      "hanviet": "KHAI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/opening-window-v1.webp",
         "width": 512,
@@ -145,6 +156,10 @@
         "ta": "閉[し]めた",
         "taKana": "しめた"
       },
+      "hanviet": "BẾ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/closing-door-v1.webp",
         "width": 512,
@@ -183,6 +198,10 @@
         "ta": "急[いそ]いだ",
         "taKana": "いそいだ"
       },
+      "hanviet": "CẤP",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hurrying-v1.webp",
         "width": 512,
@@ -220,6 +239,13 @@
         "naiKana": "またない",
         "ta": "待[ま]った",
         "taKana": "まった"
+      },
+      "hanviet": "ĐÃI",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Chờ ai/cái gì: 友達[ともだち]を〜 / バスを〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/waiting-v1.webp",
@@ -259,6 +285,10 @@
         "ta": "持[も]った",
         "taKana": "もった"
       },
+      "hanviet": "TRÌ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/carrying-bags-v1.webp",
         "width": 512,
@@ -296,6 +326,13 @@
         "naiKana": "とらない",
         "ta": "取[と]った",
         "taKana": "とった"
+      },
+      "hanviet": "THỦ",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Lấy vật gì: 塩[しお]を〜 (khác với 撮[と]る = chụp ảnh)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-salt-v1.webp",
@@ -335,6 +372,10 @@
         "ta": "手伝[てつだ]った",
         "taKana": "てつだった"
       },
+      "hanviet": "THỦ TRUYỀN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/helping-v1.webp",
         "width": 512,
@@ -373,6 +414,10 @@
         "ta": "呼[よ]んだ",
         "taKana": "よんだ"
       },
+      "hanviet": "HÔ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hailing-taxi-v1.webp",
         "width": 512,
@@ -411,6 +456,10 @@
         "ta": "話[はな]した",
         "taKana": "はなした"
       },
+      "hanviet": "THOẠI",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/talking-v1.webp",
         "width": 512,
@@ -449,6 +498,10 @@
         "ta": "使[つか]った",
         "taKana": "つかった"
       },
+      "hanviet": "SỬ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/using-scissors-v1.webp",
         "width": 512,
@@ -487,6 +540,10 @@
         "ta": "止[と]めた",
         "taKana": "とめた"
       },
+      "hanviet": "CHỈ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/parking-car-v1.webp",
         "width": 512,
@@ -525,6 +582,10 @@
         "ta": "見[み]せた",
         "taKana": "みせた"
       },
+      "hanviet": "KIẾN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/showing-passport-v1.webp",
         "width": 512,
@@ -562,6 +623,13 @@
         "naiKana": "おしえない",
         "ta": "教[おし]えた[住所[じゅうしょ]を〜]",
         "taKana": "おしえた"
+      },
+      "hanviet": "GIÁO",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Cho biết địa chỉ/số điện thoại: 住所[じゅうしょ]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/showing-address-v1.webp",
@@ -601,6 +669,13 @@
         "ta": "座[すわ]った",
         "taKana": "すわった"
       },
+      "hanviet": "TỌA",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Ngồi vào đâu: いすに〜 (dùng trợ từ に)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/sitting-down-v1.webp",
         "width": 512,
@@ -639,6 +714,10 @@
         "ta": "立[た]った",
         "taKana": "たった"
       },
+      "hanviet": "LẬP",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/standing-up-v1.webp",
         "width": 512,
@@ -676,6 +755,13 @@
         "naiKana": "はいらない",
         "ta": "入[はい]った[喫茶店[きっさてん]に〜]",
         "taKana": "はいった"
+      },
+      "hanviet": "NHẬP",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Vào đâu: 喫茶店[きっさてん]に〜 (dùng trợ từ に)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/entering-cafe-v1.webp",
@@ -715,6 +801,13 @@
         "ta": "出[で]た[喫茶店[きっさてん]を〜]",
         "taKana": "でた"
       },
+      "hanviet": "XUẤT",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Ra khỏi đâu: 喫茶店[きっさてん]を〜 (dùng trợ từ を)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/leaving-cafe-v1.webp",
         "width": 512,
@@ -753,6 +846,10 @@
         "ta": "降[ふ]った[雨[あめ]が〜]",
         "taKana": "ふった"
       },
+      "hanviet": "GIÁNG",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/raining-v1.webp",
         "width": 512,
@@ -791,6 +888,12 @@
         "ta": "コピーした",
         "taKana": "コピーした"
       },
+      "pitch": [
+        1
+      ],
+      "masuPitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/photocopying-v1.webp",
         "width": 512,
@@ -816,6 +919,10 @@
           "vi": "Hãy bật đèn lên."
         }
       },
+      "hanviet": "ĐIỆN KHÍ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ceiling-light-v1.webp",
         "width": 512,
@@ -841,6 +948,9 @@
           "vi": "Hãy tắt máy điều hòa."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/air-conditioner-v1.webp",
         "width": 512,
@@ -866,6 +976,9 @@
           "vi": "Xin hãy cho tôi xem hộ chiếu."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/passport-v1.webp",
         "width": 512,
@@ -891,6 +1004,10 @@
           "vi": "Xin hãy viết tên vào đây."
         }
       },
+      "hanviet": "DANH TIỀN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/name-badge-v1.webp",
         "width": 512,
@@ -916,6 +1033,10 @@
           "vi": "Xin hãy cho tôi biết địa chỉ."
         }
       },
+      "hanviet": "TRÚ SỞ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/envelope-address-v1.webp",
         "width": 512,
@@ -941,6 +1062,10 @@
           "vi": "Tôi vẽ bản đồ giúp bạn nhé?"
         }
       },
+      "hanviet": "ĐỊA ĐỒ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/map-v1.webp",
         "width": 512,
@@ -966,6 +1091,10 @@
           "vi": "Xin hãy lấy giúp tôi muối."
         }
       },
+      "hanviet": "DIÊM",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/salt-v1.webp",
         "width": 512,
@@ -991,6 +1120,10 @@
           "vi": "Bạn có cho đường vào cà phê không?"
         }
       },
+      "hanviet": "SA ĐƯỜNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sugar-v1.webp",
         "width": 512,
@@ -1016,6 +1149,10 @@
           "vi": "Bạn có hiểu câu hỏi này không?"
         }
       },
+      "hanviet": "VẤN ĐỀ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/question-problem-sheet-v1.webp",
         "width": 512,
@@ -1041,6 +1178,10 @@
           "vi": "Xin hãy viết câu trả lời."
         }
       },
+      "hanviet": "ĐÁP",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/answer-sheet-circle-v1.webp",
         "width": 512,
@@ -1066,6 +1207,11 @@
           "vi": "Hãy dạy cho tôi cách đọc chữ Hán này."
         }
       },
+      "hanviet": "ĐỘC PHƯƠNG",
+      "pitch": [
+        3,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/reading-pronunciation-guide-v1.webp",
         "width": 512,
@@ -1091,6 +1237,10 @@
           "vi": "Hãy dạy cho tôi cách làm cái bánh này."
         }
       },
+      "hanviet": "PHƯƠNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/how-to-steps-guide-v1.webp",
         "width": 512,
@@ -1116,6 +1266,9 @@
           "vi": "Xin hãy đi thẳng."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/direction-straight-v1.webp",
         "width": 512,
@@ -1141,6 +1294,9 @@
           "vi": "Xin hãy nói chậm lại."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/slow-tortoise-v1.webp",
         "width": 512,
@@ -1166,6 +1322,9 @@
           "vi": "Tôi sẽ đi ngay."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/rushing-out-immediately-v1.webp",
         "width": 512,
@@ -1241,6 +1400,10 @@
           "vi": "Xin hãy cho tôi xem cái lớn hơn một chút nữa."
         }
       },
+      "hanviet": "THIỂU",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/a-little-more-pour-v1.webp",
         "width": 512,
@@ -1266,6 +1429,10 @@
           "vi": "Tôi đã mua thêm một quả táo."
         }
       },
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/one-more-apple-v1.webp",
         "width": 512,
@@ -1291,6 +1458,9 @@
           "vi": "\"Nào, chúng ta cùng đi thôi.\""
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/urging-lets-go-v1.webp",
         "width": 512,
@@ -1341,6 +1511,7 @@
           "vi": "Xin hãy rẽ phải ở đèn tín hiệu kia."
         }
       },
+      "hanviet": "TÍN HIỆU HỮU KHÚC",
       "illustration": {
         "src": "/assets/illustrations/vocab/turn-right-traffic-light-v1.webp",
         "width": 512,
@@ -1366,6 +1537,7 @@
           "vi": "\"Xin thanh toán bằng số tiền này.\""
         }
       },
+      "hanviet": "NGUYỆN",
       "illustration": {
         "src": "/assets/illustrations/vocab/handing-payment-money-v1.webp",
         "width": 512,
@@ -1391,6 +1563,10 @@
           "vi": "Tiền thối lại là 300 yên."
         }
       },
+      "hanviet": "ĐIẾU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/change-money-v1.webp",
         "width": 512,

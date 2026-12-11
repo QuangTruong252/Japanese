@@ -2,14 +2,17 @@
 
 import { Info } from 'lucide-react';
 import { m, type MotionValue, type PanInfo } from 'framer-motion';
+import { BookmarkButton } from '@/components/BookmarkButton';
 import { Furigana } from '@/components/Furigana';
-import { VerbGroupBadge } from '@/components/VerbGroupBadge';
+import { PitchAccent } from '@/components/PitchAccent';
+import { AdjectiveNaBadge, VerbGroupBadge } from '@/components/VerbGroupBadge';
 import { Kbd } from '@/components/PaperKit';
 import { Illustration } from '@/components/Illustration';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitleBar, DialogTrigger } from '@/components/ui/dialog';
-import { formatOptionalBrackets, stripFurigana, toKanaSentence } from '@/lib/japanese';
+import { formatOptionalBrackets, parseFurigana, stripFurigana, toKanaSentence } from '@/lib/japanese';
+import { defaultMasuPitch } from '@/lib/pitch';
 import { cn } from '@/lib/utils';
 import type { VocabEntry } from './vocab-shared';
 
@@ -43,7 +46,16 @@ const VERB_FORM_LABELS = [
   ['ta', 'Ta', 'Quá khứ'],
 ] as const;
 
-function VerbFormsDialog({ forms }: { forms: NonNullable<VocabEntry['word']['verbForms']> }) {
+function VerbFormsDialog({
+  forms,
+  showPitchAccent,
+  masuPitchOverride,
+}: {
+  forms: NonNullable<VocabEntry['word']['verbForms']>;
+  showPitchAccent?: boolean;
+  masuPitchOverride?: number;
+}) {
+  const masuAccent = masuPitchOverride ?? defaultMasuPitch(forms.masuKana) ?? undefined;
   return (
     <Dialog>
       <DialogTrigger
@@ -52,7 +64,7 @@ function VerbFormsDialog({ forms }: { forms: NonNullable<VocabEntry['word']['ver
             type="button"
             variant="outline"
             aria-label="Các thể chia cơ bản"
-            className="absolute left-3 top-3 z-20 size-11 rounded-full bg-secondary text-primary"
+            className="pointer-events-auto absolute left-3 top-3 z-20 size-11 rounded-full bg-secondary text-primary"
           />
         }
       >
@@ -72,6 +84,9 @@ function VerbFormsDialog({ forms }: { forms: NonNullable<VocabEntry['word']['ver
                 <span className="jp jp-vocab text-base font-semibold text-foreground">
                   <Furigana text={value} />
                 </span>
+                {showPitchAccent && key === 'masu' && masuAccent !== undefined && (
+                  <PitchAccent kana={forms.masuKana} accent={masuAccent} className="text-xs text-muted-foreground" />
+                )}
               </div>
             );
           })}
@@ -87,6 +102,8 @@ export function VocabCard({
   canSwipe,
   dragX,
   dragRotate,
+  showPitchAccent = false,
+  lessonNumber,
   onFlip,
   onSwipeEnd,
 }: {
@@ -95,11 +112,14 @@ export function VocabCard({
   canSwipe: boolean;
   dragX: MotionValue<number>;
   dragRotate: MotionValue<number>;
+  showPitchAccent?: boolean;
+  lessonNumber?: number;
   onFlip: () => void;
   onSwipeEnd: (event: unknown, info: PanInfo) => void;
 }) {
   const { word, example } = entry;
   const surface = formatOptionalBrackets(stripFurigana(word.word));
+  const primaryPitch = word.pitch?.[0];
 
   return (
     <m.article
@@ -122,9 +142,10 @@ export function VocabCard({
             <SpeakButton text={word.kana} label={surface} className="bg-secondary text-primary" />
           </div>
           <div className="pointer-events-none flex flex-1 flex-col items-center justify-center gap-1 px-4 py-16 text-center sm:px-8">
-            {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} prefix="Động từ " />}
+            {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} compact />}
+            {word.type === 'adjective-na' && <AdjectiveNaBadge />}
             <div className={cn('max-w-full font-bold', wordSizeClass(surface, FRONT_TIERS, 'text-xl'))}>
-              <Furigana text={surface} zoomable={false} className="jp-display justify-center" />
+              <Furigana text={surface} zoomable={false} className="jp-display justify-center leading-tight!" />
             </div>
             <Furigana text={word.kana} zoomable={false} className="jp-example justify-center text-sm text-muted-foreground" />
           </div>
@@ -142,29 +163,70 @@ export function VocabCard({
             onClick={onFlip}
             className={FLIP_OVERLAY}
           />
-          <div className="absolute right-3 top-3 z-20">
-            <SpeakButton text={word.kana} label={surface} className="bg-secondary text-primary" />
+          <div className="pointer-events-auto absolute right-3 top-3 z-20 flex items-center gap-1">
+            <BookmarkButton
+              kind="vocab"
+              targetId={entry.targetId}
+              lesson={lessonNumber ?? word.lesson}
+              label={surface}
+              className="bg-secondary"
+            />
+            <SpeakButton text={word.kana} label={surface} className="rounded-full bg-secondary text-primary" />
           </div>
-          {word.verbForms && <VerbFormsDialog forms={word.verbForms} />}
+          {word.verbForms && (
+            <VerbFormsDialog
+              forms={word.verbForms}
+              showPitchAccent={showPitchAccent}
+              masuPitchOverride={word.masuPitch?.[0]}
+            />
+          )}
           <div className="pointer-events-none flex flex-1 flex-col px-5 py-5 sm:px-7 sm:py-7 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-x-8 lg:px-8 lg:pt-12">
             {word.illustration && (
-              <div className="mb-2 flex min-h-[clamp(10rem,26dvh,13rem)] justify-center lg:row-span-2 lg:mb-0 lg:aspect-square lg:min-h-0 lg:items-center">
+              <div className="mb-1 flex justify-center lg:row-span-2 lg:mb-0 lg:aspect-square lg:items-center">
                 <Illustration
                   asset={word.illustration}
-                  sizes="(min-width: 1024px) 280px, 208px"
-                  className="h-[clamp(10rem,26dvh,13rem)] w-52 max-w-full object-contain lg:aspect-square lg:size-auto lg:w-full lg:max-w-[17.5rem]"
+                  sizes="(min-width: 1024px) 280px, 192px"
+                  className="h-[clamp(8.5rem,22dvh,11rem)] w-48 max-w-full object-contain lg:aspect-square lg:size-auto lg:w-full lg:max-w-[17.5rem]"
                 />
               </div>
             )}
-            <div className={cn('flex flex-col items-center gap-2 pb-5 text-center lg:items-start lg:text-left', !word.illustration && 'pt-10 lg:pt-0')}>
+            <div className={cn('flex flex-col items-center gap-1 pb-3.5 text-center lg:items-start lg:text-left', !word.illustration && 'pt-10 lg:pt-0')}>
               <div className={cn('max-w-full font-bold', wordSizeClass(surface, BACK_TIERS, 'text-xl'), 'lg:text-5xl')}>
-                <Furigana text={surface} zoomable={false} className="jp-display justify-center lg:justify-start" />
+                <Furigana text={surface} zoomable={false} className="jp-display justify-center leading-tight! lg:justify-start" />
               </div>
-              <Furigana text={word.kana} zoomable={false} className="justify-center text-base text-muted-foreground lg:justify-start" />
-              {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} prefix="Động từ " />}
+              {showPitchAccent && primaryPitch !== undefined ? (
+                <PitchAccent kana={word.kana} accent={primaryPitch} className="text-base text-muted-foreground" />
+              ) : (
+                <Furigana text={word.kana} zoomable={false} className="justify-center text-base text-muted-foreground lg:justify-start" />
+              )}
+              {word.hanviet && (
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {word.hanviet}
+                </p>
+              )}
+              {(word.verbGroup || word.type === 'adjective-na') && (
+                <div className="flex flex-wrap items-center justify-center gap-1.5 lg:justify-start">
+                  {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} compact />}
+                  {word.type === 'adjective-na' && <AdjectiveNaBadge />}
+                </div>
+              )}
               <p className="mt-1 text-2xl font-semibold leading-relaxed text-foreground">
                 {word.meaning.vi}
               </p>
+              {word.notes?.vi && (
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {parseFurigana(word.notes.vi).map((seg, i) =>
+                    seg.ruby ? (
+                      <ruby key={i} className="ruby-align-center">
+                        {seg.base}
+                        <rt className="select-none text-[0.65em] font-medium">{seg.ruby}</rt>
+                      </ruby>
+                    ) : (
+                      <span key={i}>{seg.base}</span>
+                    ),
+                  )}
+                </p>
+              )}
               <span aria-hidden="true" className="h-0.5 w-12 rounded-full bg-primary" />
             </div>
 

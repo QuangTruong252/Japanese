@@ -31,6 +31,13 @@
         "ta": "乗[の]った[電車[でんしゃ]に〜]",
         "taKana": "のった"
       },
+      "hanviet": "THỪA",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Lên xe/tàu: 電車[でんしゃ]に〜 / バスに〜 (dùng trợ từ に)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/boarding-train-v1.webp",
         "width": 512,
@@ -68,6 +75,13 @@
         "naiKana": "おりない",
         "ta": "降[お]りた[電車[でんしゃ]を〜]",
         "taKana": "おりた"
+      },
+      "hanviet": "GIÁNG",
+      "pitch": [
+        2
+      ],
+      "notes": {
+        "vi": "Xuống xe/tàu: 電車[でんしゃ]を〜 / バスを〜 (dùng trợ từ を)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/getting-off-train-v1.webp",
@@ -107,6 +121,11 @@
         "ta": "乗[の]り 換[か]えた",
         "taKana": "のりかえた"
       },
+      "hanviet": "THỪA HOÁN",
+      "pitch": [
+        4,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/changing-trains-v1.webp",
         "width": 512,
@@ -144,6 +163,13 @@
         "naiKana": "あびない",
         "ta": "浴[あ]びた[シャワーを〜]",
         "taKana": "あびた"
+      },
+      "hanviet": "DỤC",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Tắm vòi sen: シャワーを〜 (dùng を; khác với おふろに 入[はい]る)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-shower-v1.webp",
@@ -183,6 +209,10 @@
         "ta": "入[い]れた",
         "taKana": "いれた"
       },
+      "hanviet": "NHẬP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/adding-sugar-v1.webp",
         "width": 512,
@@ -221,6 +251,10 @@
         "ta": "出[だ]した",
         "taKana": "だした"
       },
+      "hanviet": "XUẤT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-out-bag-v1.webp",
         "width": 512,
@@ -259,6 +293,10 @@
         "ta": "下[お]ろした[お 金[かね]を〜]",
         "taKana": "おろした"
       },
+      "hanviet": "HẠ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/withdrawing-cash-v1.webp",
         "width": 512,
@@ -296,6 +334,13 @@
         "naiKana": "はいらない",
         "ta": "入[はい]った[大学[だいがく]に〜]",
         "taKana": "はいった"
+      },
+      "hanviet": "NHẬP",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Vào trường đại học: 大学[だいがく]に〜 (dùng trợ từ に)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/entering-university-gate-v1.webp",
@@ -335,6 +380,13 @@
         "ta": "出[で]た[大学[だいがく]を〜]",
         "taKana": "でた"
       },
+      "hanviet": "XUẤT",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Tốt nghiệp/ra trường: 大学[だいがく]を〜 (dùng trợ từ を)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/graduation-v1.webp",
         "width": 512,
@@ -373,6 +425,10 @@
         "ta": "押[お]した",
         "taKana": "おした"
       },
+      "hanviet": "ÁP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/pressing-button-v1.webp",
         "width": 512,
@@ -411,6 +467,10 @@
         "ta": "飲[の]んだ",
         "taKana": "のんだ"
       },
+      "hanviet": "ẨM",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/drinking-with-friends-v1.webp",
         "width": 512,
@@ -449,6 +509,10 @@
         "ta": "始[はじ]めた",
         "taKana": "はじめた"
       },
+      "hanviet": "THỦY",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/starting-race-v1.webp",
         "width": 512,
@@ -487,6 +551,10 @@
         "ta": "見学[けんがく]した",
         "taKana": "けんがくした"
       },
+      "hanviet": "KIẾN HỌC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/study-tour-visit-v1.webp",
         "width": 512,
@@ -525,6 +593,13 @@
         "ta": "電話[でんわ]した",
         "taKana": "でんわした"
       },
+      "hanviet": "ĐIỆN THOẠI",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Gọi điện cho ai: 会社[かいしゃ]に〜 / 友達[ともだち]に〜 (dùng trợ từ に)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/phone-call-v1.webp",
         "width": 512,
@@ -550,6 +625,10 @@
           "vi": "Anh Yamada trẻ."
         }
       },
+      "hanviet": "NHƯỢC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/youthful-person-v1.webp",
         "width": 512,
@@ -575,6 +654,10 @@
           "vi": "Anh Miller có mái tóc dài."
         }
       },
+      "hanviet": "TRƯỜNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/long-hair-v1.webp",
         "width": 512,
@@ -600,6 +683,10 @@
           "vi": "Tôi có mái tóc ngắn."
         }
       },
+      "hanviet": "ĐOẢN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/short-hair-v1.webp",
         "width": 512,
@@ -625,6 +712,11 @@
           "vi": "Căn phòng này sáng sủa."
         }
       },
+      "hanviet": "MINH",
+      "pitch": [
+        0,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bright-room-v1.webp",
         "width": 512,
@@ -650,6 +742,10 @@
           "vi": "Căn phòng này tối."
         }
       },
+      "hanviet": "ÁM",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dark-room-v1.webp",
         "width": 512,
@@ -675,6 +771,10 @@
           "vi": "Cơ thể to lớn."
         }
       },
+      "hanviet": "THỂ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/full-body-figure-v1.webp",
         "width": 512,
@@ -700,6 +800,11 @@
           "vi": "Chị Maria rất thông minh."
         }
       },
+      "hanviet": "ĐẦU",
+      "pitch": [
+        3,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/head-v1.webp",
         "width": 512,
@@ -725,6 +830,10 @@
           "vi": "Tóc dài."
         }
       },
+      "hanviet": "PHÁT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hair-v1.webp",
         "width": 512,
@@ -750,6 +859,10 @@
           "vi": "Cô ấy có khuôn mặt nhỏ."
         }
       },
+      "hanviet": "NHAN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/face-v1.webp",
         "width": 512,
@@ -775,6 +888,10 @@
           "vi": "Anh Santos có đôi mắt màu đen."
         }
       },
+      "hanviet": "MỤC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/eye-v1.webp",
         "width": 512,
@@ -800,6 +917,10 @@
           "vi": "Con chó có đôi tai lớn."
         }
       },
+      "hanviet": "NHĨ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ear-v1.webp",
         "width": 512,
@@ -825,6 +946,10 @@
           "vi": "Cô ấy có cái mũi cao."
         }
       },
+      "hanviet": "TỊ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/nose-v1.webp",
         "width": 512,
@@ -850,6 +975,10 @@
           "vi": "Cái miệng to."
         }
       },
+      "hanviet": "KHẨU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/mouth-v1.webp",
         "width": 512,
@@ -875,6 +1004,10 @@
           "vi": "Răng trắng."
         }
       },
+      "hanviet": "XỈ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tooth-v1.webp",
         "width": 512,
@@ -900,6 +1033,9 @@
           "vi": "Tôi đã đói bụng rồi."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/belly-v1.webp",
         "width": 512,
@@ -925,6 +1061,10 @@
           "vi": "Anh ấy có đôi chân dài."
         }
       },
+      "hanviet": "TÚC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/feet-v1.webp",
         "width": 512,
@@ -950,6 +1090,11 @@
           "vi": "Anh ấy cao."
         }
       },
+      "hanviet": "BỐI",
+      "pitch": [
+        0,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/measuring-height-v1.webp",
         "width": 512,
@@ -975,6 +1120,9 @@
           "vi": "Nhà hàng kia dịch vụ rất tốt."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/complimentary-service-v1.webp",
         "width": 512,
@@ -1000,6 +1148,9 @@
           "vi": "Hàng ngày tôi đều chạy bộ."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/jogging-v1.webp",
         "width": 512,
@@ -1025,6 +1176,9 @@
           "vi": "Tôi tắm vòi sen."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/shower-head-v1.webp",
         "width": 512,
@@ -1050,6 +1204,10 @@
           "vi": "Thị trấn này có nhiều cây xanh."
         }
       },
+      "hanviet": "LỤC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/green-town-v1.webp",
         "width": 512,
@@ -1075,6 +1233,10 @@
           "vi": "Tôi đã thấy chùa ở Kyoto."
         }
       },
+      "hanviet": "TỰ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/buddhist-temple-v1.webp",
         "width": 512,
@@ -1100,6 +1262,10 @@
           "vi": "Tôi đã đi đến đền thờ."
         }
       },
+      "hanviet": "THẦN XÃ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/shinto-shrine-v1.webp",
         "width": 512,
@@ -1125,6 +1291,10 @@
           "vi": "Tôi đi xe buýt số 12."
         }
       },
+      "hanviet": "PHIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/number-id-tag-v1.webp",
         "width": 512,
@@ -1200,6 +1370,9 @@
           "vi": "Cặp sách của bạn là cái nào?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/which-one-hesitating-hand-v1.webp",
         "width": 512,
@@ -1275,6 +1448,7 @@
           "vi": "\"Quý khách muốn rút tiền ạ?\""
         }
       },
+      "hanviet": "DẪN XUẤT",
       "illustration": {
         "src": "/assets/illustrations/vocab/bank-withdrawal-inquiry-v1.webp",
         "width": 512,
@@ -1300,6 +1474,9 @@
           "vi": "Trước hết xin hãy ấn nút này."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/step-one-first-button-v1.webp",
         "width": 512,
@@ -1325,6 +1502,10 @@
           "vi": "Tiếp theo xin hãy cho tiền vào."
         }
       },
+      "hanviet": "THỨ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/step-two-insert-money-v1.webp",
         "width": 512,
@@ -1350,6 +1531,9 @@
           "vi": "Xin hãy cho thẻ ATM vào."
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cash-card-v1.webp",
         "width": 512,
@@ -1375,6 +1559,10 @@
           "vi": "Xin hãy bấm mã số PIN."
         }
       },
+      "hanviet": "ÁM CHỨNG PHIÊN HIỆU",
+      "pitch": [
+        5
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/shielding-pin-keypad-v1.webp",
         "width": 512,
@@ -1400,6 +1588,10 @@
           "vi": "Xin hãy bấm số tiền."
         }
       },
+      "hanviet": "KIM NGẠCH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/atm-screen-amount-v1.webp",
         "width": 512,
@@ -1425,6 +1617,10 @@
           "vi": "Tôi bấm nút xác nhận."
         }
       },
+      "hanviet": "XÁC NHẬN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/pressing-confirm-button-v1.webp",
         "width": 512,
@@ -1450,6 +1646,9 @@
           "vi": "Xin hãy bấm nút này."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/push-button-v1.webp",
         "width": 512,
@@ -1475,6 +1674,10 @@
           "vi": "Tôi muốn đi Lễ hội tuyết."
         }
       },
+      "hanviet": "TUYẾT TẾ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/snow-festival-v1.webp",
         "width": 512,

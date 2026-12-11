@@ -31,6 +31,13 @@
         "ta": "登[のぼ]った",
         "taKana": "のぼった"
       },
+      "hanviet": "ĐĂNG",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Leo núi/cầu thang: 山[やま]に〜 (cũng có thể dùng を khi nhấn mạnh quãng đường)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/climbing-mountain-v1.webp",
         "width": 512,
@@ -68,6 +75,13 @@
         "naiKana": "とまらない",
         "ta": "泊[と]まった[ホテルに〜]",
         "taKana": "とまった"
+      },
+      "hanviet": "BẠC",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Trọ lại ở đâu: ホテルに〜 (dùng trợ từ に)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/hotel-stay-v1.webp",
@@ -107,6 +121,10 @@
         "ta": "掃除[そうじ]した",
         "taKana": "そうじした"
       },
+      "hanviet": "TẢO TRỪ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cleaning-v1.webp",
         "width": 512,
@@ -145,6 +163,10 @@
         "ta": "洗濯[せんたく]した",
         "taKana": "せんたくした"
       },
+      "hanviet": "TẨY TRẠC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/doing-laundry-v1.webp",
         "width": 512,
@@ -183,6 +205,9 @@
         "ta": "なった",
         "taKana": "なった"
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/becoming-summer-branch-v1.webp",
         "width": 512,
@@ -208,6 +233,11 @@
           "vi": "Tôi buồn ngủ."
         }
       },
+      "hanviet": "MIÊN",
+      "pitch": [
+        0,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sleepy-v1.webp",
         "width": 512,
@@ -233,6 +263,10 @@
           "vi": "Anh ấy rất mạnh."
         }
       },
+      "hanviet": "CƯỜNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/strong-v1.webp",
         "width": 512,
@@ -258,6 +292,10 @@
           "vi": "Tôi tửu lượng kém (uống rượu yếu)."
         }
       },
+      "hanviet": "NHƯỢC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/weak-v1.webp",
         "width": 512,
@@ -283,6 +321,10 @@
           "vi": "Hàng ngày tôi đều luyện tập piano."
         }
       },
+      "hanviet": "LUYỆN TẬP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sports-practice-v1.webp",
         "width": 512,
@@ -308,6 +350,9 @@
           "vi": "Tôi muốn chơi golf."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/golf-v1.webp",
         "width": 512,
@@ -333,6 +378,10 @@
           "vi": "Bạn đã từng xem đấu vật Sumo chưa?"
         }
       },
+      "hanviet": "TƯƠNG PHÁC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sumo-v1.webp",
         "width": 512,
@@ -358,6 +407,10 @@
           "vi": "Tôi đã từng học trà đạo."
         }
       },
+      "hanviet": "TRÀ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tea-ceremony-v1.webp",
         "width": 512,
@@ -383,6 +436,10 @@
           "vi": "Vào ngày nghỉ tôi ở nhà."
         }
       },
+      "hanviet": "NHẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sun-daylight-window-v1.webp",
         "width": 512,
@@ -408,6 +465,10 @@
           "vi": "Tình trạng cơ thể rất tốt."
         }
       },
+      "hanviet": "ĐIỀU TỬ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/good-condition-gauge-v1.webp",
         "width": 512,
@@ -433,6 +494,10 @@
           "vi": "Tôi muốn leo núi Phú Sĩ một lần."
         }
       },
+      "hanviet": "NHẤT ĐỘ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/once-summit-flag-v1.webp",
         "width": 512,
@@ -458,6 +523,10 @@
           "vi": "Tôi chưa từng ăn sushi một lần nào."
         }
       },
+      "hanviet": "NHẤT ĐỘ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/never-tried-sushi-curious-v1.webp",
         "width": 512,
@@ -558,6 +627,9 @@
           "vi": "Cái máy ảnh này nhỏ. Nhưng mà đắt."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/contrast-small-camera-price-v1.webp",
         "width": 512,
@@ -583,6 +655,10 @@
           "vi": "\"Cạn ly!\""
         }
       },
+      "hanviet": "CÀN BÔI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/drinking-with-friends-v1.webp",
         "width": 512,
@@ -608,6 +684,9 @@
           "vi": "Tôi sẽ ăn kiêng từ ngày mai."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/diet-v1.webp",
         "width": 512,
@@ -633,6 +712,10 @@
           "vi": "Việc ăn kiêng quá sức thì không tốt cho cơ thể."
         }
       },
+      "hanviet": "VÔ LÝ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/impossible-task-v1.webp",
         "width": 512,
@@ -658,6 +741,7 @@
           "vi": "Thể thao tốt cho cơ thể."
         }
       },
+      "hanviet": "THỂ",
       "illustration": {
         "src": "/assets/illustrations/vocab/healthy-lifestyle-salad-shoes-v1.webp",
         "width": 512,
@@ -683,6 +767,7 @@
           "vi": "Bạn đã từng đi Tháp Tokyo Skytree chưa?"
         }
       },
+      "hanviet": "ĐÔNG KINH",
       "illustration": {
         "src": "/assets/illustrations/vocab/tokyo-skytree-v1.webp",
         "width": 512,
@@ -708,6 +793,7 @@
           "vi": "Bạn đã từng xem tranh của Katsushika Hokusai chưa?"
         }
       },
+      "hanviet": "CÁT SỨC BẮC TRAI",
       "illustration": {
         "src": "/assets/illustrations/vocab/hokusai-great-wave-artist-v1.webp",
         "width": 512,

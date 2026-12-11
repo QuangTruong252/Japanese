@@ -16,6 +16,22 @@ export type ReadingStatus = 'in-progress' | 'unread' | 'completed';
 
 const inRange = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
 
+/** Bài học gắn với bài đọc: hội thoại Minna lấy `source.lesson`; đoạn văn `original` lấy mốc bài cao nhất trong coverage. */
+export function readingPassageLesson(passage: Pick<ReadingPassage, 'source' | 'coverage'>): number | null {
+  if (passage.source.kind === 'minna-dialogue') {
+    return inRange(passage.source.lesson, 1, 25) ? passage.source.lesson : null;
+  }
+  if (passage.source.kind === 'original') {
+    const keys = [
+      ...Object.keys(passage.coverage.vocab.byLesson),
+      ...Object.keys(passage.coverage.grammar.byLesson),
+    ].map(Number);
+    const maxLesson = keys.length > 0 ? Math.max(...keys) : 0;
+    return inRange(maxLesson, 1, 25) ? maxLesson : null;
+  }
+  return null;
+}
+
 /** Số loại riêng biệt thuộc bài ≤ N. */
 export function knownTypes(bucket: ReadingCoverageBucket, lesson: number): number {
   let sum = 0;

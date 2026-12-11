@@ -6,11 +6,12 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, Circle, X } from 'lucide-react';
 import { Accent } from '@/components/PaperKit';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { lessonSetHref } from '@/lib/lesson-set';
+import { lessonSetHref, readingsForLesson } from '@/lib/lesson-set';
+import { DEFAULT_READING_FILTER } from '@/lib/reading';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
 import { isReadingSessionOutdated, readingResults, readingScore } from '@/lib/reading-session';
 import { readingPassage } from '@/lib/reading-data';
-import { restartReading } from '@/lib/reading-store';
+import { openReadingSession, restartReading } from '@/lib/reading-store';
 import { cn } from '@/lib/utils';
 import type { ReadingSession } from '@/types/reading';
 import { surfaceClass } from './display';
@@ -31,6 +32,12 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
   const results = readingResults(session);
   const outdated = isReadingSessionOutdated(session);
   const canRestart = !!readingPassage(passage.id);
+  const nextPassage = (() => {
+    if (session.lessonSet?.part !== 'reading') return undefined;
+    const list = readingsForLesson(session.lessonSet.lesson);
+    const idx = list.findIndex((p) => p.id === passage.id);
+    return idx >= 0 ? list[idx + 1] : undefined;
+  })();
 
   useEffect(() => {
     let active = true;
@@ -57,6 +64,23 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
       if (next) router.push(`${LIST_HREF}/phien?id=${encodeURIComponent(next.id)}`);
       else { setError('Bài này không còn trong kho nên không làm lại được.'); setBusy(false); }
     } catch { setError('Không lưu được phiên mới. Hãy kiểm tra dung lượng và thử lại.'); setBusy(false); }
+  }
+
+  async function startNextPassage() {
+    if (busy || !nextPassage || !session.lessonSet) return;
+    setBusy(true);
+    setError('');
+    try {
+      const next = await openReadingSession(
+        nextPassage,
+        { lesson: session.lessonSet.lesson, ...DEFAULT_READING_FILTER },
+        { lesson: session.lessonSet.lesson, part: 'reading' },
+      );
+      router.push(`${LIST_HREF}/phien?id=${encodeURIComponent(next.id)}`);
+    } catch {
+      setError('Không lưu được phiên mới. Hãy kiểm tra dung lượng và thử lại.');
+      setBusy(false);
+    }
   }
 
   return (
@@ -112,7 +136,13 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
       <div className="mx-auto flex w-full max-w-xl flex-col gap-3">
         {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}
         {outdated && canRestart && <p className="text-sm text-muted-foreground">Bản đã cập nhật</p>}
-        <Button size="quiz" disabled={busy || !canRestart} onClick={() => void restart()}>{busy ? 'Đang mở…' : 'Làm lại bài này'}<ArrowRight aria-hidden="true" /></Button>
+        {nextPassage && (
+          <Button size="quiz" disabled={busy} onClick={() => void startNextPassage()}>
+            {busy ? 'Đang mở…' : `Đọc bài tiếp: ${nextPassage.titleVi}`}
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        )}
+        <Button size="quiz" variant={nextPassage ? 'outline' : 'default'} disabled={busy || !canRestart} onClick={() => void restart()}>{busy ? 'Đang mở…' : 'Làm lại bài này'}<ArrowRight aria-hidden="true" /></Button>
         <Link href={session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : LIST_HREF} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>{session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Về danh sách'}</Link>
       </div>
     </div>

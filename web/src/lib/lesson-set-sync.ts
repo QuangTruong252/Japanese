@@ -1,4 +1,4 @@
-import type { LessonSetResult } from '../types/index.ts';
+import type { LessonSetPart, LessonSetResult } from '../types/index.ts';
 import { db } from './db.ts';
 import { latestResults, parseLessonSet } from './lesson-set.ts';
 import type { createClient } from './supabase/client.ts';
@@ -11,6 +11,8 @@ export type LessonSetSyncResult = 'ok' | 'unsupported' | 'error';
 // Bảng hoặc hàm chưa có: PostgREST (PGRST205/202) hoặc Postgres (42P01/42883).
 const MISSING_CODES = new Set(['PGRST205', 'PGRST202', '42P01', '42883']);
 const isMissing = (error: { code?: string }) => !!error.code && MISSING_CODES.has(error.code);
+const CHECK_VIOLATION_CODE = '23514';
+const LEGACY_PARTS = new Set<LessonSetPart>(['vocab', 'grammar', 'dictation', 'comprehension', 'translation', 'reading']);
 
 interface ResultRow {
   lesson: number;
@@ -48,7 +50,7 @@ async function readLocalResults(): Promise<LessonSetResult[]> {
 }
 
 /**
- * Điểm Bài tập bài N không đi qua hàng đợi: máy chủ giữ tối đa 150 hàng (bài × phần), mỗi lượt kéo cả bảng vào
+ * Điểm Bài tập bài N không đi qua hàng đợi: máy chủ giữ tối đa 225 hàng (25 bài × 9 phần), mỗi lượt kéo cả bảng vào
  * `lessonSetResults`, rồi đẩy các kết quả suy từ phiên trên máy này mà máy chủ chưa có hoặc cũ hơn. Nhờ vậy máy chủ
  * chưa migrate chỉ làm lượt này bị bỏ qua (không ACK giả), và phiên làm từ trước tự được đẩy lên khi máy chủ sẵn sàng.
  * Không ném lỗi: lỗi ở đây không được làm hỏng đồng bộ ôn tập.
@@ -76,7 +78,18 @@ export async function syncLessonSetResults(supabase: Supabase, isCurrent: () => 
     if (rows.length === 0 || !isCurrent()) return 'ok';
 
     const { error: pushError } = await supabase.rpc('sync_lesson_set_results', { rows });
-    if (pushError) return isMissing(pushError) ? 'unsupported' : 'error';
+    if (pushError) {
+      // Máy chủ chưa chạy migration mới sẽ từ chối các phần ngoài LEGACY_PARTS bằng check violation (23514):
+      // đẩy riêng các phần cũ để không chặn đồng bộ, các phần mới tự backfill khi server nâng cấp.
+      if (pushError.code === CHECK_VIOLATION_CODE && rows.some((r) => !LEGACY_PARTS.has(r.part))) {
+        const legacyRows = rows.filter((r) => LEGACY_PARTS.has(r.part));
+        if (legacyRows.length === 0) return 'ok';
+        const { error: retryError } = await supabase.rpc('sync_lesson_set_results', { rows: legacyRows });
+        if (!retryError) return 'ok';
+        return isMissing(retryError) ? 'unsupported' : 'error';
+      }
+      return isMissing(pushError) ? 'unsupported' : 'error';
+    }
     return 'ok';
   } catch {
     return 'error';

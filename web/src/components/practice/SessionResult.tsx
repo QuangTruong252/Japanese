@@ -1,19 +1,25 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, ArrowRight, Check, CheckCircle2, X } from 'lucide-react';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
 import { Furigana } from '@/components/Furigana';
 import { Accent, ListRow, SectionHeader, SoftScene, TornCard } from '@/components/PaperKit';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import {
+  clearNewSessionRequest,
+  recordSeenLessonIds,
   savePracticeDraft,
   PRACTICE_DRAFT_VERSION,
 } from '@/lib/practice-draft';
+import { checkpointConfig, isCheckpointPassed, selectCheckpointQuestions } from '@/lib/checkpoint';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
-import { lessonSetHref } from '@/lib/lesson-set';
+import { CHECKPOINT_PART, lessonSetHref, partPoolSizes, practiceConfig, selectPracticeQuestions, type PracticePart } from '@/lib/lesson-set';
+import { loadLessons, loadVocabMap } from '@/lib/lessons';
+import { generateQuestions } from '@/lib/questions';
 import { containsJapanese } from '@/lib/japanese';
 import { answerText, userAnswerFor } from '@/lib/practice';
 import type { MatchingMistake, PracticeConfig, PracticeSession, QuestionItem } from '@/types';
@@ -39,6 +45,7 @@ export function SessionResult({
   onContinueReview,
   isPlanLoading = false,
   blockedReason,
+  completedQuestionIds,
 }: {
   session: PracticeSession;
   incorrectQuestions: QuestionItem[];
@@ -53,9 +60,21 @@ export function SessionResult({
   onContinueReview?: () => void;
   isPlanLoading?: boolean;
   blockedReason?: string | null;
+  completedQuestionIds?: string[];
 }) {
   const router = useRouter();
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [moreError, setMoreError] = useState('');
   const isDue = mode === 'due';
+  const isCheckpoint = config?.lessonSet?.part === CHECKPOINT_PART;
+  const lessonSetPart = config?.lessonSet?.part;
+  const roundPart: PracticePart | null =
+    lessonSetPart === 'vocab' || lessonSetPart === 'particles' || lessonSetPart === 'conjugation' || lessonSetPart === 'grammar'
+      ? lessonSetPart
+      : null;
+  const passed = isCheckpoint
+    ? isCheckpointPassed({ correct: session.correctCount, total: session.totalQuestions })
+    : false;
 
   // Gom toàn bộ danh sách bài học từ config hoặc session
   const lessons = useMemo(() => {
@@ -105,6 +124,46 @@ export function SessionResult({
     router.push(href);
   };
 
+  const handlePracticeMore = async () => {
+    if (loadingMore || !config?.lessonSet) return;
+    if (!roundPart && !(isCheckpoint && !passed)) return;
+    setLoadingMore(true);
+    setMoreError('');
+    try {
+      const targetLesson = config.lessonSet.lesson;
+      const [lessonData, vocabMap] = await Promise.all([loadLessons([targetLesson]), loadVocabMap([targetLesson])]);
+      const pool = generateQuestions(lessonData, vocabMap);
+      let nextQuestions: QuestionItem[];
+      let nextConfig: PracticeConfig;
+      if (roundPart) {
+        const poolSize = partPoolSizes(targetLesson, pool)[roundPart];
+        const seen = recordSeenLessonIds(targetLesson, roundPart, completedQuestionIds ?? [], poolSize);
+        nextQuestions = selectPracticeQuestions(pool, targetLesson, roundPart, Math.random, seen);
+        nextConfig = practiceConfig(targetLesson, roundPart);
+      } else {
+        nextQuestions = selectCheckpointQuestions(pool, targetLesson);
+        nextConfig = checkpointConfig(targetLesson);
+      }
+      if (nextQuestions.length === 0) throw new Error('empty');
+      const saved = savePracticeDraft({
+        version: PRACTICE_DRAFT_VERSION,
+        sessionId: crypto.randomUUID(),
+        questions: nextQuestions,
+        currentIndex: 0,
+        results: [],
+        elapsedSec: 0,
+        savedAt: Date.now(),
+        config: nextConfig,
+      });
+      if (!saved) throw new Error('draft');
+      clearNewSessionRequest();
+      router.push(`/luyen-tap/phien?resume=${Date.now()}`);
+    } catch {
+      setMoreError('Không mở được lượt mới. Hãy thử lại.');
+      setLoadingMore(false);
+    }
+  };
+
   const minutes = Math.max(1, Math.round(session.durationSeconds / 60));
   const durationText = `${minutes} phút`;
 
@@ -148,6 +207,20 @@ export function SessionResult({
               <p className="mt-1 text-sm text-muted-foreground">
                 {durationText} · {lessonsLabel}
               </p>
+              {isCheckpoint && (
+                <p
+                  className={`mt-2 flex items-center gap-1.5 text-sm font-medium ${
+                    passed ? 'text-success' : 'text-destructive'
+                  }`}
+                >
+                  {passed ? (
+                    <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>{passed ? 'Đạt kiểm tra chốt bài' : 'Chưa đạt (cần từ 80%)'}</span>
+                </p>
+              )}
             </>
           )}
 
@@ -182,6 +255,38 @@ export function SessionResult({
                   <ArrowRight aria-hidden="true" />
                 </Button>
               )
+            ) : roundPart ? (
+              <div className="flex flex-col gap-2">
+                {moreError && <p role="alert" className="text-sm text-destructive">✕ {moreError}</p>}
+                <Button
+                  size="quiz"
+                  className="w-full font-semibold"
+                  disabled={loadingMore}
+                  onClick={() => void handlePracticeMore()}
+                >
+                  {loadingMore ? 'Đang mở…' : `Luyện thêm ${config?.questionCount ?? session.totalQuestions} câu mới`}
+                  <ArrowRight aria-hidden="true" />
+                </Button>
+                <Link href={practiceHref} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>
+                  {`Về Bài tập bài ${config!.lessonSet!.lesson}`}
+                </Link>
+              </div>
+            ) : isCheckpoint && !passed ? (
+              <div className="flex flex-col gap-2">
+                {moreError && <p role="alert" className="text-sm text-destructive">✕ {moreError}</p>}
+                <Button
+                  size="quiz"
+                  className="w-full font-semibold"
+                  disabled={loadingMore}
+                  onClick={() => void handlePracticeMore()}
+                >
+                  {loadingMore ? 'Đang mở…' : 'Làm lại kiểm tra chốt bài'}
+                  <ArrowRight aria-hidden="true" />
+                </Button>
+                <Link href={practiceHref} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>
+                  {`Về Bài tập bài ${config!.lessonSet!.lesson}`}
+                </Link>
+              </div>
             ) : (
               <Button
                 size="quiz"

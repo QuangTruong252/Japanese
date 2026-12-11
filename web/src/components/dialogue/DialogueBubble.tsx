@@ -1,3 +1,4 @@
+import { BookmarkButton } from '@/components/BookmarkButton';
 import { Furigana } from '@/components/Furigana';
 import { SpeakButton } from '@/components/SpeakButton';
 import { ProfileAvatar } from '@/components/dialogue/CharacterSheet';
@@ -21,6 +22,7 @@ export function DialogueBubble({
   side,
   pitch,
   showSpeak = true,
+  bookmark,
   id,
   active = false,
   className,
@@ -32,6 +34,7 @@ export function DialogueBubble({
   side: 'left' | 'right';
   pitch?: number;
   showSpeak?: boolean;
+  bookmark?: { targetId: string; lesson: number };
   /** Neo để nhảy tới câu. */
   id?: string;
   /** Câu đang được đọc. */
@@ -59,6 +62,15 @@ export function DialogueBubble({
           <p className="translation min-w-0 flex-1 text-sm leading-relaxed text-muted-foreground md:text-base">
             {line.translation.vi}
           </p>
+          {bookmark && (
+            <BookmarkButton
+              kind="sentence"
+              targetId={bookmark.targetId}
+              lesson={bookmark.lesson}
+              label={stripFurigana(formatOptionalBrackets(line.jp))}
+              className="size-11 shrink-0"
+            />
+          )}
           {showSpeak && (
             <SpeakButton
               text={lineText(line)}

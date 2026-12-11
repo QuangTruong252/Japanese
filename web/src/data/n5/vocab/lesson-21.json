@@ -31,6 +31,10 @@
         "ta": "思[おも]った",
         "taKana": "おもった"
       },
+      "hanviet": "TƯ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/thinking-v1.webp",
         "width": 512,
@@ -69,6 +73,10 @@
         "ta": "言[い]った",
         "taKana": "いった"
       },
+      "hanviet": "NGÔN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/speaking-bubble-v1.webp",
         "width": 512,
@@ -107,6 +115,10 @@
         "ta": "勝[か]った",
         "taKana": "かった"
       },
+      "hanviet": "THẮNG",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/winning-v1.webp",
         "width": 512,
@@ -145,6 +157,10 @@
         "ta": "負[ま]けた",
         "taKana": "まけた"
       },
+      "hanviet": "PHỤ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/losing-v1.webp",
         "width": 512,
@@ -220,6 +236,7 @@
         "ta": "役[やく]に 立[た]った",
         "taKana": "やくにたった"
       },
+      "hanviet": "DỊCH LẬP",
       "illustration": {
         "src": "/assets/illustrations/vocab/handy-tool-v1.webp",
         "width": 512,
@@ -258,6 +275,10 @@
         "ta": "動[うご]いた",
         "taKana": "うごいた"
       },
+      "hanviet": "ĐỘNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/gears-turning-v1.webp",
         "width": 512,
@@ -296,6 +317,9 @@
         "ta": "やめた[会社[かいしゃ]を〜]",
         "taKana": "やめた"
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/quitting-job-v1.webp",
         "width": 512,
@@ -334,6 +358,7 @@
         "ta": "気[き]をつけた",
         "taKana": "きをつけた"
       },
+      "hanviet": "KHÍ",
       "illustration": {
         "src": "/assets/illustrations/vocab/walking-cautiously-v1.webp",
         "width": 512,
@@ -372,6 +397,10 @@
         "ta": "留学[りゅうがく]した",
         "taKana": "りゅうがくした"
       },
+      "hanviet": "LƯU HỌC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/international-student-v1.webp",
         "width": 512,
@@ -397,6 +426,9 @@
           "vi": "Tôi đã mua sắm lãng phí."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wasteful-dripping-tap-v1.webp",
         "width": 512,
@@ -422,6 +454,10 @@
           "vi": "Tôi nghĩ thị trấn này thì bất tiện."
         }
       },
+      "hanviet": "BẤT TIỆN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/inconvenient-bus-stop-v1.webp",
         "width": 512,
@@ -447,6 +483,9 @@
           "vi": "Chiếc máy tính đó thật tuyệt vời nhỉ."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/astonishing-powerful-computer-v1.webp",
         "width": 512,
@@ -497,6 +536,9 @@
           "vi": "Tôi nghĩ câu chuyện của anh ấy là lời nói dối."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/crossed-fingers-fib-v1.webp",
         "width": 512,
@@ -522,6 +564,11 @@
           "vi": "Tôi muốn làm việc ở công ty ô tô."
         }
       },
+      "hanviet": "TỰ ĐỘNG XA",
+      "pitch": [
+        2,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/car-v1.webp",
         "width": 512,
@@ -547,6 +594,10 @@
           "vi": "Giao thông ở Tokyo rất tiện lợi."
         }
       },
+      "hanviet": "GIAO THÔNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/street-traffic-v1.webp",
         "width": 512,
@@ -572,6 +623,10 @@
           "vi": "Tôi nghĩ vật giá ở Nhật Bản đắt đỏ."
         }
       },
+      "hanviet": "VẬT GIÁ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/rising-prices-basket-chart-v1.webp",
         "width": 512,
@@ -597,6 +652,10 @@
           "vi": "Tôi đã xem chương trình phát sóng tin tức."
         }
       },
+      "hanviet": "PHÓNG TỐNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/broadcast-microphone-v1.webp",
         "width": 512,
@@ -622,6 +681,9 @@
           "vi": "Tôi xem tin tức mỗi tối."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tv-news-v1.webp",
         "width": 512,
@@ -647,6 +709,10 @@
           "vi": "Phim hoạt hình của Nhật thú vị phải không?"
         }
       },
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/animation-cel-v1.webp",
         "width": 512,
@@ -697,6 +763,9 @@
           "vi": "Thiết kế của đôi giày này đẹp nhỉ."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fashion-design-v1.webp",
         "width": 512,
@@ -722,6 +791,10 @@
           "vi": "Ước mơ của tôi là trở thành giáo viên."
         }
       },
+      "hanviet": "MỘNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dream-bubble-v1.webp",
         "width": 512,
@@ -747,6 +820,10 @@
           "vi": "Tôi nghĩ anh ấy là thiên tài."
         }
       },
+      "hanviet": "THIÊN TÀI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/child-prodigy-genius-v1.webp",
         "width": 512,
@@ -772,6 +849,10 @@
           "vi": "Tôi đi xem trận đấu bóng đá."
         }
       },
+      "hanviet": "THÍ HỢP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sports-match-v1.webp",
         "width": 512,
@@ -797,6 +878,10 @@
           "vi": "Ý kiến của tôi hơi khác một chút."
         }
       },
+      "hanviet": "Ý KIẾN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/raising-hand-opinion-v1.webp",
         "width": 512,
@@ -822,6 +907,10 @@
           "vi": "Tôi nghĩ bài nói của trưởng phòng thì dài."
         }
       },
+      "hanviet": "THOẠI",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/speech-podium-talk-v1.webp",
         "width": 512,
@@ -847,6 +936,10 @@
           "vi": "Tôi nghĩ Trái Đất có màu xanh."
         }
       },
+      "hanviet": "ĐỊA CẦU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/planet-earth-v1.webp",
         "width": 512,
@@ -872,6 +965,10 @@
           "vi": "Tối nay Mặt Trăng đẹp quá nhỉ."
         }
       },
+      "hanviet": "NGUYỆT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/moon-v1.webp",
         "width": 512,
@@ -897,6 +994,10 @@
           "vi": "Dạo này tôi rất bận rộn."
         }
       },
+      "hanviet": "TỐI CẬN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/recent-days-calendar-v1.webp",
         "width": 512,
@@ -922,6 +1023,9 @@
           "vi": "Tôi nghĩ có lẽ anh ấy sẽ không đến."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/probably-uncertain-weather-v1.webp",
         "width": 512,
@@ -947,6 +1051,10 @@
           "vi": "Tôi nghĩ ngày mai chắc chắn thời tiết sẽ đẹp."
         }
       },
+      "pitch": [
+        0,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/teru-teru-bozu-sunshine-v1.webp",
         "width": 512,
@@ -972,6 +1080,10 @@
           "vi": "Món ăn này thực sự rất ngon."
         }
       },
+      "pitch": [
+        5,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/truly-delicious-taste-v1.webp",
         "width": 512,
@@ -997,6 +1109,9 @@
           "vi": "Tôi nghĩ bài kiểm tra không khó đến mức đó."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/not-that-much-so-so-v1.webp",
         "width": 512,
@@ -1047,6 +1162,7 @@
           "vi": "Lâu lắm rồi mới gặp lại! Bạn có khỏe không?"
         }
       },
+      "hanviet": "CỬU",
       "illustration": {
         "src": "/assets/illustrations/vocab/reunion-greeting-v1.webp",
         "width": 512,
@@ -1072,6 +1188,7 @@
           "vi": "Chúng ta cùng uống cà phê hay gì đó nhé?"
         }
       },
+      "hanviet": "ẨM",
       "illustration": {
         "src": "/assets/illustrations/vocab/coffee-together-invitation-v1.webp",
         "width": 512,
@@ -1097,6 +1214,9 @@
           "vi": "\"Cậu đi dự tiệc chứ?\" \"Dĩ nhiên là đi rồi.\""
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/of-course-thumbs-up-v1.webp",
         "width": 512,
@@ -1122,6 +1242,7 @@
           "vi": "Muộn rồi, tôi phải về thôi..."
         }
       },
+      "hanviet": "QUY",
       "illustration": {
         "src": "/assets/illustrations/vocab/must-head-home-coat-watch-v1.webp",
         "width": 512,

@@ -101,6 +101,8 @@ export default function SettingsPage() {
   const comprehensionExtra = comprehensionCount > 0 ? `, ${comprehensionCount} lượt nghe hiểu` : '';
   const readingCount = useLiveQuery(() => db.readingSessions.count(), []) ?? 0;
   const readingExtra = readingCount > 0 ? `, ${readingCount} phiên đọc` : '';
+  const bookmarksCount = useLiveQuery(() => db.bookmarks.count(), []) ?? 0;
+  const bookmarksExtra = bookmarksCount > 0 ? `, ${bookmarksCount} mục sổ tay` : '';
   const writingExtra = writingCount > 0 ? `, ${writingCount} chữ luyện viết` : '';
   const audioCount = useLiveQuery(() => (AUDIO_IMPORT_ENABLED ? db.audioFiles.count() : 0), []) ?? 0;
 
@@ -236,7 +238,7 @@ export default function SettingsPage() {
     );
   }
 
-  const hasAnyData = reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0;
+  const hasAnyData = reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0 || bookmarksCount > 0;
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 pb-28 md:max-w-3xl md:px-6 md:pb-12 lg:max-w-[1100px] lg:px-8">
@@ -288,6 +290,11 @@ export default function SettingsPage() {
             label="Hiện furigana"
             checked={settings.furigana}
             onCheckedChange={(furigana) => saveSettings({ furigana })}
+          />
+          <SettingSwitch
+            label="Hiện ngữ điệu (trọng âm)"
+            checked={settings.showPitchAccent}
+            onCheckedChange={(showPitchAccent) => saveSettings({ showPitchAccent })}
           />
           <SegmentedControl
             label="Cỡ furigana"
@@ -410,7 +417,7 @@ export default function SettingsPage() {
           <ActionRow
             icon={<CloudUpload />}
             title="Sao lưu dữ liệu"
-            detail={`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}`}
+            detail={`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}${bookmarksExtra}`}
             disabled={!hasAnyData}
             onClick={handleExport}
           />
@@ -467,7 +474,24 @@ export default function SettingsPage() {
         >
           KanjiVG
         </a>{' '}
-        (CC BY-SA 3.0)
+        (CC BY-SA 3.0) · Ngữ điệu &amp; Hán Việt:{' '}
+        <a
+          href="https://github.com/mifunetoshiro/kanjium"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4 hover:text-foreground"
+        >
+          Kanjium
+        </a>{' '}
+        (CC BY-SA 4.0),{' '}
+        <a
+          href="https://www.unicode.org/reports/tr38/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4 hover:text-foreground"
+        >
+          Unicode Unihan
+        </a>
       </p>
 
       <div aria-hidden="true" className="relative hidden h-24 lg:block">
@@ -524,6 +548,9 @@ export default function SettingsPage() {
                 {importPreview.readingSessions !== undefined && (
                   <div className="flex justify-between"><span className="text-muted-foreground">Phiên đọc:</span><span className="font-medium">{importPreview.readingSessions.length}</span></div>
                 )}
+                {importPreview.bookmarks !== undefined && (
+                  <div className="flex justify-between"><span className="text-muted-foreground">Sổ tay:</span><span className="font-medium">{importPreview.bookmarks.length}</span></div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Ngày xuất:</span>
                   <span className="font-medium">
@@ -532,11 +559,11 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) > 0 && (
+              {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0) > 0 && (
                 <div className="flex items-start gap-2 rounded-xl border border-warning/40 bg-card p-3 text-sm text-foreground">
                   <AlertCircle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
                   <span>
-                    {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0)} bản
+                    {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0)} bản
                     ghi không đọc được và sẽ bị bỏ qua.
                   </span>
                 </div>

@@ -149,7 +149,7 @@ const questionCount = (drills: Drill[], lessons: Lesson[]): Record<number, numbe
   return counts;
 };
 
-test('đếm số câu: fill theo chỗ trống, match/order/reading mỗi mục một câu', async () => {
+test('mỗi mục một câu; fill nhiều chỗ trống gộp thành 1 câu mang đủ blanks', async () => {
   const lesson1 = await lessonOf(1);
   const g = lesson1.grammar[0]!.id;
   const base = { lesson: 1, grammarIds: [g], vocabIds: [], origin: 'reuse' as const };
@@ -157,7 +157,8 @@ test('đếm số câu: fill theo chỗ trống, match/order/reading mỗi mục
   const match = (id: string): Drill => ({ ...base, id, kind: 'match', pairs: Array.from({ length: 4 }, () => ({ q: line, a: line })) });
   assert.deepEqual(questionCount([match('d01-match-01'), match('d01-match-02'), match('d01-match-03')], [lesson1]), { 1: 3 });
   const fill: Drill = { ...base, id: 'd01-fill-01', kind: 'fill', lines: [line], blanks: [{ choices: ['は', 'も'], answer: 'は' }, { choices: ['は', 'も'], answer: 'も' }] };
-  assert.deepEqual(questionCount([fill, match('d01-match-01')], [lesson1]), { 1: 3 });
+  assert.deepEqual(questionCount([fill, match('d01-match-01')], [lesson1]), { 1: 2 });
+  assert.equal(drillToQuestions(fill, lesson1)[0]?.blanks?.length, 2);
 });
 
 // Nội dung soạn dần theo bài: chỉ xét các bài đã có mục.

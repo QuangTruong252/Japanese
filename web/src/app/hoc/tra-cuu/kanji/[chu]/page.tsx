@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BookOpen, ChevronRight, Info, Pencil } from 'lucide-react';
+import { BookmarkButton } from '@/components/BookmarkButton';
 import {
   getAllKanji,
   getKanjiByChar,
@@ -93,6 +94,12 @@ export default async function KanjiDetailPage({
               <Pencil className="size-4" aria-hidden="true" />
               {kanji.strokes} nét
             </span>
+            <BookmarkButton
+              kind="kanji"
+              targetId={kanji.character}
+              lesson={lesson ?? 0}
+              label={kanji.hanviet ? `${kanji.character} (${kanji.hanviet})` : kanji.character}
+            />
           </div>
 
           {kanji.hanviet && <p className="text-sm text-muted-foreground">Hán Việt: {kanji.hanviet}</p>}

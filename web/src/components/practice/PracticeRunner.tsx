@@ -19,7 +19,9 @@ import { QuestionCloze } from './QuestionCloze';
 import { QuestionListening } from './QuestionListening';
 import { QuestionMatching } from './QuestionMatching';
 import { QuestionMc } from './QuestionMc';
+import { QuestionMultiFill } from './QuestionMultiFill';
 import { QuestionReorder } from './QuestionReorder';
+import type { DialogueBlankState } from './PromptDialogue';
 import { SessionResult } from './SessionResult';
 import { FeedbackPanel, KeyHints, PauseLayer, QuestionPrompt, SessionHeader, SessionShell } from './SessionFrame';
 import { lessonSetHref } from '@/lib/lesson-set';
@@ -70,6 +72,11 @@ export function PracticeRunner({
   const [nextReviewLine, setNextReviewLine] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
+  const [multiState, setMultiState] = useState<{
+    questionId: string | undefined;
+    activeSlot: number;
+    selected: Record<number, string>;
+  }>({ questionId: undefined, activeSlot: 0, selected: {} });
   // Focus mặc định của dialog thoát nằm ở nút đầu tiên ("Bỏ phiên"); Esc rồi Space sẽ xóa phiên. Đặt focus vào nút an toàn.
   const keepGoingRef = useRef<HTMLButtonElement>(null);
   const saveOnceRef = useRef(createOnce<void>());
@@ -81,6 +88,7 @@ export function PracticeRunner({
   const currentQuestion = questions[currentIndex];
   // Phiên ôn và phiên luyện dùng chung toàn bộ khung này; chỉ khác nhãn và đường thoát.
   const isDue = config.mode === 'due';
+  const isCheckpoint = config.lessonSet?.part === 'checkpoint';
   const exitHref = config.lessonSet
     ? lessonSetHref(config.lessonSet.lesson)
     : config.source === 'weak-points' ? '/on-tap/diem-yeu' : isDue ? '/on-tap' : '/luyen-tap';
@@ -151,43 +159,15 @@ export function PracticeRunner({
           map.set(p.targetId, q.lesson);
         }
       }
+      if (q.blanks && q.blanks.length > 0) {
+        for (const b of q.blanks) {
+          map.set(b.targetId, q.lesson);
+        }
+      }
       map.set(q.targetId, q.lesson);
     }
     return map;
   }, [questions]);
-
-  // Ghi nhận đáp án: PracticeRunner giữ đồng hồ và ghi đè elapsedMs khi results.length === 1
-  const handleAnswer = useCallback(
-    (results: AnswerResult[]) => {
-      if (answered || isPaused || exitDialogOpen) return;
-      pauseQuestionTimer();
-      const elapsedMs = getQuestionElapsedMs();
-      const questionId = questions[currentIndex]?.id;
-      const measured = (results.length === 1 ? [{ ...results[0]!, elapsedMs }] : results).map(
-        (r) => ({ ...r, questionId }),
-      );
-
-      const nextResults = [...allResults, ...measured];
-      setAllResults(nextResults);
-      setLastResult(representativeResult(measured) ?? null);
-      setAnswered(true);
-
-      // Cập nhật nháp sau mỗi câu trả lời (chỉ lưu khi chưa phải câu cuối)
-      if (currentIndex + 1 < questions.length) {
-        savePracticeDraft({
-          version: PRACTICE_DRAFT_VERSION,
-          sessionId,
-          questions,
-          currentIndex: currentIndex + 1,
-          results: nextResults,
-          elapsedSec: sessionDuration,
-          savedAt: Date.now(),
-          config,
-        });
-      }
-    },
-    [answered, isPaused, exitDialogOpen, pauseQuestionTimer, getQuestionElapsedMs, allResults, questions, currentIndex, sessionDuration, config, sessionId],
-  );
 
   // Ghi kết quả Dexie một transaction duy nhất
   const saveResults = useCallback(
@@ -214,6 +194,71 @@ export function PracticeRunner({
       }
     },
     [config, lessonByTargetId, sessionDuration, questions, sessionId],
+  );
+
+  // Ghi nhận đáp án: PracticeRunner giữ đồng hồ và ghi đè elapsedMs khi results.length === 1
+  const handleAnswer = useCallback(
+    (results: AnswerResult[]) => {
+      if (answered || isPaused || exitDialogOpen) return;
+      pauseQuestionTimer();
+      const elapsedMs = getQuestionElapsedMs();
+      const currentQ = questions[currentIndex];
+      const questionId = currentQ?.id;
+      const isMultiFill = Boolean(currentQ?.blanks && currentQ.blanks.length > 1);
+      const measured = (
+        results.length === 1
+          ? [{ ...results[0]!, elapsedMs }]
+          : isMultiFill && results.length > 0
+            ? results.map((r) => ({ ...r, elapsedMs: Math.max(1, Math.round(elapsedMs / results.length)) }))
+            : results
+      ).map((r) => ({ ...r, questionId }));
+
+      const nextResults = [...allResults, ...measured];
+      setAllResults(nextResults);
+
+      // Kiểm tra chốt bài chấm ở cuối phiên, không hiện đáp án giữa chừng.
+      if (isCheckpoint) {
+        if (currentIndex + 1 < questions.length) {
+          const next = currentIndex + 1;
+          setCurrentIndex(next);
+          setAnswered(false);
+          setLastResult(null);
+          startQuestionTimer();
+          savePracticeDraft({
+            version: PRACTICE_DRAFT_VERSION,
+            sessionId,
+            questions,
+            currentIndex: next,
+            results: nextResults,
+            elapsedSec: sessionDuration,
+            savedAt: Date.now(),
+            config,
+          });
+        } else {
+          setIsFinished(true);
+          void saveResults(nextResults);
+        }
+        return;
+      }
+
+      setLastResult(representativeResult(measured) ?? null);
+      setAnswered(true);
+
+      // Cập nhật nháp sau mỗi câu trả lời (chỉ lưu khi chưa phải câu cuối)
+      if (currentIndex + 1 < questions.length) {
+        savePracticeDraft({
+          version: PRACTICE_DRAFT_VERSION,
+          sessionId,
+          questions,
+          currentIndex: currentIndex + 1,
+          results: nextResults,
+          elapsedSec: sessionDuration,
+          savedAt: Date.now(),
+          config,
+        });
+      }
+    },
+    [answered, isPaused, exitDialogOpen, pauseQuestionTimer, getQuestionElapsedMs, allResults, questions, currentIndex, sessionDuration, config, sessionId, isCheckpoint, startQuestionTimer, saveResults],
   );
 
   // Sang câu tiếp theo hoặc kết thúc
@@ -323,6 +368,82 @@ export function PracticeRunner({
     }
   };
 
+  const isMultiBlank = Boolean(currentQuestion?.blanks && currentQuestion.blanks.length > 1);
+  const activeSlot = multiState.questionId === currentQuestion?.id ? multiState.activeSlot : 0;
+  const multiSelected = useMemo(
+    () => (multiState.questionId === currentQuestion?.id ? multiState.selected : {}),
+    [multiState.questionId, multiState.selected, currentQuestion?.id],
+  );
+
+  const handleSelectSlot = useCallback(
+    (index: number) => {
+      const qId = currentQuestion?.id;
+      if (!qId) return;
+      setMultiState((prev) => ({
+        questionId: qId,
+        activeSlot: index,
+        selected: prev.questionId === qId ? prev.selected : {},
+      }));
+    },
+    [currentQuestion?.id],
+  );
+
+  const handleMultiChoose = useCallback(
+    (slotIndex: number, choice: string) => {
+      const qId = currentQuestion?.id;
+      const blanks = currentQuestion?.blanks;
+      if (!qId || !blanks) return;
+      setMultiState((prev) => {
+        const baseSelected = prev.questionId === qId ? prev.selected : {};
+        const nextSelected = { ...baseSelected, [slotIndex]: choice };
+        let nextSlot = slotIndex;
+        for (let offset = 1; offset <= blanks.length; offset++) {
+          const candidate = (slotIndex + offset) % blanks.length;
+          if (!nextSelected[candidate]) {
+            nextSlot = candidate;
+            break;
+          }
+        }
+        return {
+          questionId: qId,
+          activeSlot: nextSlot,
+          selected: nextSelected,
+        };
+      });
+    },
+    [currentQuestion?.id, currentQuestion?.blanks],
+  );
+
+  const multiBlank = useMemo(() => {
+    const blanks = currentQuestion?.blanks;
+    if (!isMultiBlank || !blanks) return undefined;
+    const slotStates: Record<number, DialogueBlankState> = {};
+    blanks.forEach((blank, i) => {
+      const chosen = multiSelected[i];
+      let status: DialogueBlankState['status'];
+      if (!isCheckpoint && answered) {
+        const accepted = [blank.answer, ...(blank.accept ?? [])];
+        status = chosen !== undefined && accepted.includes(chosen) ? 'correct' : 'incorrect';
+      } else if (i === activeSlot) {
+        status = 'active';
+      } else if (chosen) {
+        status = 'filled';
+      } else {
+        status = 'empty';
+      }
+      slotStates[blank.index] = { text: chosen, status };
+    });
+    return {
+      slotStates,
+      onSelectSlot: answered
+        ? undefined
+        : (segIndex: number) => {
+            const slotIdx = blanks.findIndex((b) => b.index === segIndex);
+            if (slotIdx >= 0) handleSelectSlot(slotIdx);
+          },
+    };
+  }, [isMultiBlank, currentQuestion?.blanks, multiSelected, isCheckpoint, answered, activeSlot, handleSelectSlot]);
+
   // Nếu phiên đã hoàn tất: hiển thị màn hình kết quả
   if (isFinished) {
     const displaySession: PracticeSession = savedSession ?? summarizeSession(config, allResults, sessionDuration);
@@ -338,6 +459,7 @@ export function PracticeRunner({
         nextReviewLine={nextReviewLine}
         userAnswers={userAnswers}
         matchingMistakes={matchingMistakes}
+        completedQuestionIds={questions.map((q) => q.id)}
       />
     );
   }
@@ -347,6 +469,22 @@ export function PracticeRunner({
   }
 
   const renderQuestionComponent = () => {
+    if (isMultiBlank) {
+      return (
+        <QuestionMultiFill
+          key={currentQuestion.id}
+          question={currentQuestion}
+          answered={answered}
+          onAnswer={handleAnswer}
+          paused={isPaused || exitDialogOpen}
+          activeSlot={activeSlot}
+          selected={multiSelected}
+          onSelectSlot={handleSelectSlot}
+          onChoose={handleMultiChoose}
+        />
+      );
+    }
+
     switch (currentQuestion.type) {
       case 'matching':
         return (
@@ -428,7 +566,11 @@ export function PracticeRunner({
 
       <KeyHints
         items={[
-          ...(currentQuestion.type === 'mc' ? [{ keys: '1–4', label: 'Chọn đáp án' }] : []),
+          ...(isMultiBlank || currentQuestion.type === 'mc'
+            ? [{ keys: '1–4', label: 'Chọn đáp án' }]
+            : currentQuestion.type === 'cloze' && currentQuestion.particleBank?.length
+              ? [{ keys: `1–${Math.min(9, currentQuestion.particleBank.length)}`, label: 'Chọn trợ từ' }]
+              : []),
           { keys: 'Enter', label: 'Tiếp' },
         ]}
       />
@@ -446,12 +588,16 @@ export function PracticeRunner({
             inert={isPaused}
             className="my-auto lg:my-0 lg:mt-[12vh] w-full space-y-6 py-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-150"
           >
-            <QuestionPrompt question={currentQuestion} filled={answered ? filledAnswer(currentQuestion.answer) : undefined} />
+            <QuestionPrompt
+              question={currentQuestion}
+              filled={!isCheckpoint && answered ? filledAnswer(currentQuestion.answer) : undefined}
+              multiBlank={multiBlank}
+            />
             {renderQuestionComponent()}
           </div>
         </div>
 
-        {answered && lastResult && (
+        {!isCheckpoint && answered && lastResult && (
           <FeedbackPanel
             question={currentQuestion}
             result={lastResult}
@@ -463,7 +609,7 @@ export function PracticeRunner({
 
       {/* Hộp thoại xác nhận thoát với 3 lựa chọn */}
       <AlertDialog open={exitDialogOpen} onOpenChange={setExitDialogOpen}>
-        <AlertDialogContent initialFocus={keepGoingRef}>
+        <AlertDialogContent size="lg" initialFocus={keepGoingRef}>
           <AlertDialogHeader>
             <AlertDialogTitle>
               {isDue ? 'Tạm dừng hoặc thoát phiên ôn tập?' : 'Tạm dừng hoặc thoát phiên luyện tập?'}

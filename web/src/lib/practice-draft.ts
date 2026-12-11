@@ -348,3 +348,39 @@ export function shouldAdvanceOnKey(state: {
   const isAdvanceKey = state.key === ' ' || state.code === 'Space' || state.key === 'Enter';
   return isAdvanceKey && state.answered && !state.isFinished && !state.exitDialogOpen;
 }
+
+const seenKey = (lesson: number, part: string) => `jp:lesson-seen:${lesson}:${part}`;
+
+/** Đọc danh sách ID câu đã làm gần đây trong session để ưu tiên rút câu mới ở lượt tiếp theo. */
+export function loadSeenLessonIds(lesson: number, part: string): Set<string> {
+  if (typeof window === 'undefined' || !window.sessionStorage) return new Set();
+  try {
+    const raw = window.sessionStorage.getItem(seenKey(lesson, part));
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? new Set(parsed.filter((x): x is string => typeof x === 'string')) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+/** Ghi nhận các câu vừa hoàn thành; nếu đã phủ hết kho (`poolSize`) thì chỉ giữ lượt vừa xong để quay vòng sạch. */
+export function recordSeenLessonIds(
+  lesson: number,
+  part: string,
+  ids: readonly string[],
+  poolSize?: number,
+): Set<string> {
+  const prev = loadSeenLessonIds(lesson, part);
+  const merged = new Set(prev);
+  for (const id of ids) merged.add(id);
+  const next = poolSize !== undefined && poolSize > 0 && merged.size >= poolSize ? new Set(ids) : merged;
+  if (typeof window !== 'undefined' && window.sessionStorage) {
+    try {
+      window.sessionStorage.setItem(seenKey(lesson, part), JSON.stringify([...next]));
+    } catch {
+      // Bỏ qua lỗi hạn mức sessionStorage
+    }
+  }
+  return next;
+}

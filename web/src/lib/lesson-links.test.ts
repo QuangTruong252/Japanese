@@ -22,9 +22,10 @@ test('parseLessonHash: hash mã hóa đúng được giải mã', () => {
   assert.deepEqual(parseLessonHash('#grammar-%77a-desu', true, 1, ids), { redirect: '/hoc/1/ngu-phap/wa-desu' });
 });
 
-test('parseLessonHash: tab và neo từ vựng/hội thoại', () => {
+test('parseLessonHash: tab và neo từ vựng/hội thoại/kanji', () => {
   assert.deepEqual(parseLessonHash('#tu-vung', true, 1, ids), { tab: 'tu-vung', targetId: null });
   assert.deepEqual(parseLessonHash('#ngu-phap', true, 1, ids), { tab: 'ngu-phap', targetId: null });
+  assert.deepEqual(parseLessonHash('#kanji', true, 1, ids), { tab: 'kanji', targetId: null });
   assert.deepEqual(parseLessonHash('#vocab-x', true, 1, ids), { tab: 'tu-vung', targetId: 'vocab-x' });
   assert.deepEqual(parseLessonHash('#hoi-thoai', true, 1, ids), { tab: 'hoi-thoai', targetId: null });
   assert.deepEqual(parseLessonHash('#dialogue-d1-2', true, 1, ids), { tab: 'hoi-thoai', targetId: 'dialogue-d1-2' });

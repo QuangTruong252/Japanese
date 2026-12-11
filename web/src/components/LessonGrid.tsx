@@ -10,6 +10,21 @@ import { useActiveDrafts } from '@/lib/active-drafts';
 import type { LessonSummary } from '@/lib/lessons';
 import type { IllustrationAsset } from '@/types';
 import { ArrowRight, BookOpen, Check, Play, Search, X } from 'lucide-react';
+import {
+  CHECKPOINT_PART,
+  LESSON_SET_PARTS,
+  expectedLessonPartCount,
+  latestResults,
+  partScore,
+  partScores,
+  type LessonSetRecords,
+  type PartScore,
+} from '@/lib/lesson-set';
+import {
+  getLessonCompletionState,
+  isCheckpointPassed,
+  type LessonCompletionState,
+} from '@/lib/lesson-progress';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -38,7 +53,7 @@ const LESSON_GROUPS = [
   { label: 'Bài 21–25', min: 21, max: 25 },
 ] as const;
 
-type LessonState = 'learned' | 'current' | 'todo';
+const LESSON_SET_PART_KEYS = LESSON_SET_PARTS.map((p) => p.part);
 
 // Tâm thẻ theo bề ngang khối lộ trình: thẻ rộng 78%, lệch trái thì tâm 39%, lệch phải thì 61%
 const centerX = (index: number) => (index % 2 === 0 ? 39 : 61);
@@ -87,6 +102,43 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
     [] as string[]
   );
   const learnedByLesson = useMemo(() => countLearnedByLesson(targetIds ?? []), [targetIds]);
+
+  // 1 query cho toàn bộ phiên Bài tập & kết quả chốt bài đồng bộ
+  const setRecords = useLiveQuery(
+    async (): Promise<LessonSetRecords> => {
+      const [practice, dictation, comprehension, translation, reading, remote] = await Promise.all([
+        db.practiceSessions.filter((s) => Boolean(s.lessonSet)).toArray(),
+        db.dictationSessions.filter((s) => Boolean(s.lessonSet)).toArray(),
+        db.comprehensionSessions.filter((s) => Boolean(s.lessonSet)).toArray(),
+        db.translationSessions.filter((s) => Boolean(s.lessonSet)).toArray(),
+        db.readingSessions.filter((s) => Boolean(s.lessonSet)).toArray(),
+        db.lessonSetResults.toArray(),
+      ]);
+      return { practice, dictation, comprehension, translation, reading, remote };
+    },
+    [],
+  );
+
+  const { checkpointByLesson, practiceDoneByLesson } = useMemo(() => {
+    const checkpoint = new Map<number, PartScore>();
+    const done = new Map<number, number>();
+    if (!setRecords) return { checkpointByLesson: checkpoint, practiceDoneByLesson: done };
+
+    const lessonsWithActivity = new Set<number>();
+    for (const r of latestResults(setRecords)) lessonsWithActivity.add(r.lesson);
+    for (const r of setRecords.remote ?? []) lessonsWithActivity.add(r.lesson);
+
+    for (const lesson of lessonsWithActivity) {
+      const cp = partScore(lesson, CHECKPOINT_PART, setRecords);
+      if (cp) checkpoint.set(lesson, cp);
+
+      const scores = partScores(lesson, LESSON_SET_PART_KEYS, setRecords);
+      const count = Object.keys(scores).length;
+      if (count > 0) done.set(lesson, count);
+    }
+    return { checkpointByLesson: checkpoint, practiceDoneByLesson: done };
+  }, [setRecords]);
+
   const { learnedThroughLesson } = useSyncExternalStore(
     subscribeSettings,
     getSettingsSnapshot,
@@ -100,12 +152,17 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
     let notStarted = 0;
 
     for (const s of summaries) {
-      const learned = learnedByLesson.get(s.number) ?? 0;
-      const isDone =
-        (s.vocabCount > 0 && learned >= s.vocabCount) || s.number <= learnedThroughLesson;
-      if (isDone) {
+      const state = getLessonCompletionState({
+        lesson: s.number,
+        vocabLearned: learnedByLesson.get(s.number) ?? 0,
+        vocabTotal: s.vocabCount,
+        practiceDone: practiceDoneByLesson.get(s.number) ?? 0,
+        checkpointScore: checkpointByLesson.get(s.number),
+        learnedThroughLesson,
+      });
+      if (state === 'completed') {
         completed++;
-      } else if (learned > 0) {
+      } else if (state === 'in-progress' || state === 'awaiting-checkpoint') {
         inProgress++;
       } else {
         notStarted++;
@@ -120,7 +177,7 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
       notStarted,
       activeLessonNum: activeNum,
     };
-  }, [summaries, learnedByLesson, learnedThroughLesson]);
+  }, [summaries, learnedByLesson, practiceDoneByLesson, checkpointByLesson, learnedThroughLesson]);
 
   const isAllLearned = summaries.length > 0 && lessonStats.completed >= summaries.length;
   const isNewLearner =
@@ -180,9 +237,15 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
     () => new Map(summaries.map((s) => [s.number, s.vocabCount])),
     [summaries],
   );
-  const isLessonLearned = (s: LessonSummary) =>
-    (s.vocabCount > 0 && (learnedByLesson.get(s.number) ?? 0) >= s.vocabCount) ||
-    s.number <= learnedThroughLesson;
+  const getCompletionState = (s: LessonSummary): LessonCompletionState =>
+    getLessonCompletionState({
+      lesson: s.number,
+      vocabLearned: learnedByLesson.get(s.number) ?? 0,
+      vocabTotal: s.vocabCount,
+      practiceDone: practiceDoneByLesson.get(s.number) ?? 0,
+      checkpointScore: checkpointByLesson.get(s.number),
+      learnedThroughLesson,
+    });
 
   // Xem trước chỉ có từ `lg`; chưa chọn thì theo bài đang học (bài này đến muộn vì dữ liệu ôn tải bất đồng bộ)
   const [pickedLesson, setPickedLesson] = useState<number | null>(null);
@@ -191,13 +254,14 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
   const selectedLearned = learnedByLesson.get(selectedSummary?.number ?? 0) ?? 0;
   const selectedTotal = selectedSummary?.vocabCount ?? 0;
   const selectedIsActive = selectedSummary?.number === activeLessonNum;
+  const selectedState = selectedSummary ? getCompletionState(selectedSummary) : 'not-started';
   const selectedCta =
     selectedIsActive
       ? { text: ctaText, href: ctaHref }
-      : isLessonLearned(selectedSummary)
+      : selectedState === 'completed'
         ? { text: `Ôn lại Bài ${selectedSummary.number}`, href: `/hoc/${selectedSummary.number}` }
         : {
-            text: `${selectedLearned > 0 ? 'Tiếp tục' : 'Bắt đầu'} Bài ${selectedSummary.number}`,
+            text: `${selectedState === 'in-progress' || selectedState === 'awaiting-checkpoint' ? 'Tiếp tục' : 'Bắt đầu'} Bài ${selectedSummary.number}`,
             href: `/hoc/${selectedSummary.number}`,
           };
 
@@ -323,7 +387,8 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                 <ol>
                   {groupLessons.map((s) => {
                     const learned = learnedByLesson.get(s.number) ?? 0;
-                    const isLearned = isLessonLearned(s);
+                    const completionState = getCompletionState(s);
+                    const isCompleted = completionState === 'completed';
                     const isCurrent = !isAllLearned && s.number === activeLessonNum;
                     const isSelected = s.number === selectedNum;
                     const body = (
@@ -352,18 +417,24 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                           </span>
                         </span>
                         <span className="sr-only">
-                          {isLearned
+                          {isCompleted
                             ? ', Đã học'
-                            : isCurrent
-                              ? `, Đang học, ${learned}/${s.vocabCount} từ`
-                              : learned > 0
-                                ? `, ${learned}/${s.vocabCount} từ`
-                                : ', Chưa học'}
+                            : completionState === 'awaiting-checkpoint'
+                              ? ', Chờ chốt bài'
+                              : isCurrent
+                                ? `, Đang học, ${learned}/${s.vocabCount} từ`
+                                : learned > 0
+                                  ? `, ${learned}/${s.vocabCount} từ`
+                                  : ', Chưa học'}
                         </span>
-                        <span aria-hidden="true" className="flex w-12 shrink-0 justify-end text-sm tabular-nums text-muted-foreground">
-                          {isLearned ? (
+                        <span aria-hidden="true" className="flex shrink-0 justify-end text-sm tabular-nums text-muted-foreground">
+                          {isCompleted ? (
                             <span className="flex size-5 items-center justify-center rounded-full bg-success text-success-foreground">
                               <Check className="size-3 stroke-[3]" />
+                            </span>
+                          ) : completionState === 'awaiting-checkpoint' ? (
+                            <span className="whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-primary">
+                              Chờ chốt
                             </span>
                           ) : learned > 0 ? (
                             `${learned}/${s.vocabCount}`
@@ -474,6 +545,18 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
             detail={`${selectedSummary.dialogueCount} tình huống`}
           />
         )}
+        <PartRow
+          href={`/hoc/${selectedSummary.number}/bai-tap`}
+          icon={<FeatureIcon name="practice" />}
+          title="Bài tập"
+          detail={
+            isCheckpointPassed(checkpointByLesson.get(selectedSummary.number))
+              ? 'Đã chốt ✓'
+              : (practiceDoneByLesson.get(selectedSummary.number) ?? 0) > 0
+                ? `${practiceDoneByLesson.get(selectedSummary.number)}/${expectedLessonPartCount(selectedSummary.number)} phần`
+                : `${expectedLessonPartCount(selectedSummary.number)} phần`
+          }
+        />
       </div>
       <Link
         href={selectedCta.href}
@@ -605,9 +688,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                   if (groupLessons.length === 0) return null;
                   const firstIndex = filteredSummaries.indexOf(groupLessons[0]);
                   const prevLesson = filteredSummaries[firstIndex - 1];
-                  const isLessonLearned = (s: LessonSummary) =>
-                    (s.vocabCount > 0 && (learnedByLesson.get(s.number) ?? 0) >= s.vocabCount) ||
-                    s.number <= learnedThroughLesson;
 
                   return (
                     <div key={group.label}>
@@ -617,7 +697,7 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                           <RoadLine
                             d={`M ${centerX(firstIndex - 1)} 0 C ${centerX(firstIndex - 1)} 14 50 14 50 28 C 50 42 ${centerX(firstIndex)} 42 ${centerX(firstIndex)} 56`}
                             height={56}
-                            learned={isLessonLearned(prevLesson)}
+                            learned={getCompletionState(prevLesson) === 'completed'}
                             className="absolute inset-0 size-full"
                           />
                           <h2 className="relative bg-background px-3 font-serif text-sm font-semibold text-muted-foreground">
@@ -633,13 +713,9 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                         {groupLessons.map((s, i) => {
                           const index = firstIndex + i;
                           const learned = learnedByLesson.get(s.number) ?? 0;
-                          const isLearned = isLessonLearned(s);
+                          const completionState = getCompletionState(s);
+                          const isCompleted = completionState === 'completed';
                           const isCurrent = !isAllLearned && s.number === activeLessonNum;
-                          const state: LessonState = isLearned
-                            ? 'learned'
-                            : isCurrent
-                              ? 'current'
-                              : 'todo';
 
                           return (
                             <li key={s.number}>
@@ -667,24 +743,35 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                                       Bài {s.number}
                                     </span>
                                     <span className="sr-only">
-                                      {state === 'learned'
+                                      {isCompleted
                                         ? ', Đã học'
-                                        : state === 'current'
-                                          ? `, Đang học, ${learned}/${s.vocabCount} từ`
-                                          : ', Chưa học'}
+                                        : completionState === 'awaiting-checkpoint'
+                                          ? ', Chờ chốt bài'
+                                          : isCurrent
+                                            ? `, Đang học, ${learned}/${s.vocabCount} từ`
+                                            : ', Chưa học'}
                                     </span>
-                                    <span
-                                      aria-hidden="true"
-                                      className={cn(
-                                        'flex size-5 items-center justify-center rounded-full',
-                                        state === 'learned' && 'bg-success text-success-foreground',
-                                        state === 'current' && 'bg-primary text-primary-foreground',
-                                        state === 'todo' && 'border-2 border-muted-foreground/60',
-                                      )}
-                                    >
-                                      {state === 'learned' && <Check className="size-3 stroke-[3]" />}
-                                      {state === 'current' && <Play className="size-2.5 fill-current" />}
-                                    </span>
+                                    {completionState === 'awaiting-checkpoint' ? (
+                                      <span
+                                        aria-hidden="true"
+                                        className="whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-primary"
+                                      >
+                                        Chờ chốt
+                                      </span>
+                                    ) : (
+                                      <span
+                                        aria-hidden="true"
+                                        className={cn(
+                                          'flex size-5 items-center justify-center rounded-full',
+                                          isCompleted && 'bg-success text-success-foreground',
+                                          !isCompleted && isCurrent && 'bg-primary text-primary-foreground',
+                                          !isCompleted && !isCurrent && 'border-2 border-muted-foreground/60',
+                                        )}
+                                      >
+                                        {isCompleted && <Check className="size-3 stroke-[3]" />}
+                                        {!isCompleted && isCurrent && <Play className="size-2.5 fill-current" />}
+                                      </span>
+                                    )}
                                   </span>
                                   {/* Mảnh giấy xé đè lên chân tranh, nền đặc để chữ đọc rõ */}
                                   <span className="paper-tear-above mt-auto block bg-card px-4 pb-3 pt-2 [--tear-paper:var(--card)]">
@@ -713,7 +800,7 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                                 <RoadLine
                                   d={`M ${centerX(index)} 0 C ${centerX(index)} 20 ${centerX(index + 1)} 20 ${centerX(index + 1)} 40`}
                                   height={40}
-                                  learned={isLearned}
+                                  learned={isCompleted}
                                   className="h-10"
                                 />
                               )}

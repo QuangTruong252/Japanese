@@ -12,6 +12,7 @@ import { applyReview, Rating, type Grade } from '@/lib/fsrs';
 import { getVocabLearningTime, getVocabTargetId, saveVocabRecall, undoVocabRecall, type VocabRecallRecord } from '@/lib/vocab-learning';
 import { type RatingCounts, parseVocabDraft, readVocabDraftRaw, subscribeVocabDraft, writeVocabDraft } from '@/lib/vocab-draft';
 import { cardKeyAction } from '@/lib/session-keys';
+import { DEFAULT_SETTINGS, getSettingsSnapshot, saveSettings, subscribeSettings } from '@/lib/settings';
 import { cn } from '@/lib/utils';
 import type { ExampleSentence, VocabWord } from '@/types';
 import { VocabCard } from './VocabCard';
@@ -275,6 +276,11 @@ export function VocabLearningFlow({
     return () => window.removeEventListener('keydown', onKey);
   }, [stage]);
 
+  const settings = useSyncExternalStore(
+    subscribeSettings,
+    getSettingsSnapshot,
+    () => DEFAULT_SETTINGS,
+  );
   const backHref = `/hoc/${lessonNumber}`;
 
   return (
@@ -310,7 +316,20 @@ export function VocabLearningFlow({
                 <span>Về bài {lessonNumber}</span>
               </Link>
             )}
-            <span className="truncate text-right text-sm font-medium text-muted-foreground">Bài {lessonNumber}</span>
+            <div className="flex items-center gap-2">
+              {stage === 'study' && (
+                <Button
+                  type="button"
+                  variant={settings.showPitchAccent ? 'secondary' : 'ghost'}
+                  className="min-h-11 rounded-full px-3 text-xs font-medium"
+                  aria-pressed={settings.showPitchAccent}
+                  onClick={() => saveSettings({ showPitchAccent: !settings.showPitchAccent })}
+                >
+                  Trọng âm
+                </Button>
+              )}
+              <span className="truncate text-right text-sm font-medium text-muted-foreground">Bài {lessonNumber}</span>
+            </div>
           </header>
 
           {stage === 'select' && (
@@ -384,6 +403,8 @@ export function VocabLearningFlow({
                       canSwipe={revealed && !saving}
                       dragX={dragX}
                       dragRotate={dragRotate}
+                      showPitchAccent={settings.showPitchAccent}
+                      lessonNumber={lessonNumber}
                       onFlip={() => setRevealed((value) => !value)}
                       onSwipeEnd={handleSwipeEnd}
                     />

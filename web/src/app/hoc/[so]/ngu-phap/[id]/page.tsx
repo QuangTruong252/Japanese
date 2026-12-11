@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { BookmarkButton } from '@/components/BookmarkButton';
 import { Furigana } from '@/components/Furigana';
 import { GrammarExample } from '@/components/grammar/GrammarExample';
 import { GrammarMeaning } from '@/components/grammar/GrammarMeaning';
@@ -152,9 +153,12 @@ export default async function GrammarPointPage({ params }: { params: Promise<Par
             />
           )}
           <PaperCloud className={cn('w-fit max-w-full md:col-start-1 md:row-start-1 md:min-w-0', scene && '-mt-1.5 md:mt-0')}>
-            <p className="text-sm font-bold tracking-wide text-primary">
-              Ngữ pháp {index + 1}/{total}
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-bold tracking-wide text-primary">
+                Ngữ pháp {index + 1}/{total}
+              </p>
+              <BookmarkButton kind="grammar" targetId={point.id} lesson={lessonNum} label={point.title.vi} />
+            </div>
             <h1>
               <Furigana
                 text={point.pattern.vi}

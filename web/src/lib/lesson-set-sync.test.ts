@@ -229,3 +229,98 @@ test('lỗi mạng hoặc lỗi khác không ném, trả error để thử lại
   const rejecting = { from: () => ({ select: async () => ({ data: null, error: { code: '500', message: 'x' } }) }) } as never;
   assert.equal(await onDevice(a, () => syncLessonSetResults(rejecting, always)), 'error');
 });
+
+test('checkpoint: server đã migrate (0003) đồng bộ hai chiều giữa A và B', async () => {
+  const server = fakeServer();
+  const a = newDevice({
+    practice: [{ id: 'c1', lessonSet: { lesson: 5, part: 'checkpoint' }, correctCount: 10, totalQuestions: 12, createdAt: '2026-12-01T10:00:00.000Z' }],
+  });
+  const b = newDevice();
+
+  assert.equal(await onDevice(a, () => syncLessonSetResults(server.client, always)), 'ok');
+  assert.equal(await onDevice(b, () => syncLessonSetResults(server.client, always)), 'ok');
+
+  assert.deepEqual(partScore(5, 'checkpoint', records(b)), { correct: 10, total: 12 });
+});
+
+test('checkpoint: server cũ (0002 trả 23514) vẫn đẩy được các phần cũ và tự backfill khi nâng cấp', async () => {
+  const rows = new Map<string, Row>();
+  let migrated0003 = false;
+  const server = {
+    from: () => ({
+      select: async () => ({ data: [...rows.values()].map((r) => ({ ...r })), error: null }),
+    }),
+    rpc: async (_name: string, args: { rows: Row[] }) => {
+      if (!migrated0003 && args.rows.some((r) => r.part === 'checkpoint')) {
+        return { data: null, error: { code: '23514', message: 'violates check constraint' } };
+      }
+      for (const r of args.rows) {
+        rows.set(`${r.lesson}:${r.part}`, {
+          lesson: r.lesson,
+          part: r.part,
+          session_id: r.sessionId,
+          correct: r.correct,
+          total: r.total,
+          completed_at: r.completedAt,
+        });
+      }
+      return { data: { status: 'ok' }, error: null };
+    },
+  } as never;
+
+  const a = newDevice({
+    dictation: [dictation('d1', 2, 4, 5, '2026-12-01T10:00:00.000Z')],
+    practice: [{ id: 'c1', lessonSet: { lesson: 2, part: 'checkpoint' }, correctCount: 9, totalQuestions: 12, createdAt: '2026-12-01T10:05:00.000Z' }],
+  });
+
+  assert.equal(await onDevice(a, () => syncLessonSetResults(server, always)), 'ok');
+  assert.deepEqual([...rows.keys()], ['2:dictation']);
+
+  migrated0003 = true;
+  assert.equal(await onDevice(a, () => syncLessonSetResults(server, always)), 'ok');
+  assert.deepEqual([...rows.keys()].sort(), ['2:checkpoint', '2:dictation']);
+});
+
+test('particles và conjugation: server cũ trả 23514 vẫn đẩy phần cũ (hoặc ok khi chỉ có phần mới) và tự backfill khi nâng cấp', async () => {
+  const legacyParts = new Set(['vocab', 'grammar', 'dictation', 'comprehension', 'translation', 'reading']);
+  const rows = new Map<string, Row>();
+  let migrated = false;
+  const server = {
+    from: () => ({
+      select: async () => ({ data: [...rows.values()].map((r) => ({ ...r })), error: null }),
+    }),
+    rpc: async (_name: string, args: { rows: Row[] }) => {
+      if (!migrated && args.rows.some((r) => !legacyParts.has(r.part as string))) {
+        return { data: null, error: { code: '23514', message: 'violates check constraint' } };
+      }
+      for (const r of args.rows) {
+        rows.set(`${r.lesson}:${r.part}`, {
+          lesson: r.lesson,
+          part: r.part,
+          session_id: r.sessionId,
+          correct: r.correct,
+          total: r.total,
+          completed_at: r.completedAt,
+        });
+      }
+      return { data: { status: 'ok' }, error: null };
+    },
+  } as never;
+
+  const onlyNew = newDevice({
+    practice: [
+      { id: 'pt1', lessonSet: { lesson: 4, part: 'particles' }, correctCount: 8, totalQuestions: 10, createdAt: '2026-12-01T10:00:00.000Z' },
+      { id: 'cj1', lessonSet: { lesson: 4, part: 'conjugation' }, correctCount: 9, totalQuestions: 10, createdAt: '2026-12-01T10:05:00.000Z' },
+    ],
+  });
+  assert.equal(await onDevice(onlyNew, () => syncLessonSetResults(server, always)), 'ok');
+  assert.equal(rows.size, 0);
+
+  onlyNew.dictation.push(dictation('d1', 4, 5, 5, '2026-12-01T10:10:00.000Z'));
+  assert.equal(await onDevice(onlyNew, () => syncLessonSetResults(server, always)), 'ok');
+  assert.deepEqual([...rows.keys()], ['4:dictation']);
+
+  migrated = true;
+  assert.equal(await onDevice(onlyNew, () => syncLessonSetResults(server, always)), 'ok');
+  assert.deepEqual([...rows.keys()].sort(), ['4:conjugation', '4:dictation', '4:particles']);
+});

@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { Bookmark } from 'lucide-react';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { Furigana } from '@/components/Furigana';
 import { ListRow, SectionHeader } from '@/components/PaperKit';
@@ -14,6 +15,7 @@ const WEAK_LIMIT = 3;
 
 /** Mục "Cần củng cố": ba mục sai nhiều nhất và lối vào màn Điểm yếu. `wide`: hàng gọn nhiều cột từ md. */
 export function ReinforcementSection({ weakCount, wide }: { weakCount: number; wide?: boolean }) {
+  const bookmarkCount = useLiveQuery(() => db.bookmarks.count(), [], 0);
   const rows = useLiveQuery(
     async () => {
       const items = await db.reviewItems.filter((item) => item.incorrectCount > 0).toArray();
@@ -68,6 +70,13 @@ export function ReinforcementSection({ weakCount, wide }: { weakCount: number; w
               ? `Xem toàn bộ ${weakCount} mục đã từng trả lời sai`
               : 'Chưa có mục nào cần củng cố'
           }
+        />
+        <ListRow
+          href="/on-tap/so-tay"
+          icon={<Bookmark className="size-6" />}
+          title="Sổ tay của tôi"
+          className={wide ? 'md:col-span-full' : undefined}
+          detail={bookmarkCount > 0 ? `${bookmarkCount} mục đã lưu` : 'Chưa lưu mục nào'}
         />
       </div>
     </section>

@@ -13,6 +13,8 @@ import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import { vocabDialogueAnchors } from '@/lib/kaiwa';
 import { LessonHeroCard } from './_parts';
 import { LessonTabs } from './_tabs';
+import { LessonKanjiPanel } from '@/components/lesson/LessonKanjiPanel';
+import { getKanjiForLesson } from '@/lib/lesson-kanji';
 import { cn } from '@/lib/utils';
 
 export function generateStaticParams() {
@@ -29,6 +31,7 @@ export default async function LessonDetailPage({
   if (lessonNum === null) notFound();
 
   const { lesson, vocab } = await loadLessonData(lessonNum);
+  const lessonKanji = getKanjiForLesson(lessonNum);
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-3 sm:px-6 lg:max-w-[1200px] lg:px-8">
@@ -66,7 +69,7 @@ export default async function LessonDetailPage({
           </header>
 
           <div className="mt-6 space-y-3 md:col-start-2 md:row-start-2 md:mt-0 lg:mt-6">
-            <LessonHeroCard lessonNum={lessonNum} totalVocab={vocab.length} />
+            <LessonHeroCard lessonNum={lessonNum} totalVocab={vocab.length} freshKanjiCount={lessonKanji.fresh.length} />
             <LessonSetRow lesson={lessonNum} />
           </div>
           </div>
@@ -85,6 +88,13 @@ export default async function LessonDetailPage({
                   <p className="text-sm text-muted-foreground">{lesson.grammar.length} mẫu câu</p>
                   <GrammarIndex lessonNum={lessonNum} points={lesson.grammar} />
                 </div>
+              }
+              kanji={
+                <LessonKanjiPanel
+                  lessonNum={lessonNum}
+                  fresh={lessonKanji.fresh}
+                  review={lessonKanji.review}
+                />
               }
               listening={
                 AUDIO_IMPORT_ENABLED && (

@@ -18,6 +18,10 @@
           "vi": "Tôi là học sinh."
         }
       },
+      "hanviet": "TƯ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/self-pointing-woman-v1.webp",
         "width": 512,
@@ -43,6 +47,10 @@
           "vi": "Bạn là nhân viên công ty phải không?"
         }
       },
+      "pitch": [
+        2,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/addressing-listener-v1.webp",
         "width": 512,
@@ -68,6 +76,11 @@
           "vi": "Người kia là ai?"
         }
       },
+      "hanviet": "NHÂN",
+      "pitch": [
+        2,
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/third-person-over-there-v1.webp",
         "width": 512,
@@ -93,6 +106,11 @@
           "vi": "Vị kia là ai?"
         }
       },
+      "hanviet": "PHƯƠNG",
+      "pitch": [
+        3,
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/third-person-over-there-v1.webp",
         "width": 512,
@@ -143,6 +161,9 @@
           "vi": "Bé Teresa 9 tuổi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calling-child-chan-v1.webp",
         "width": 512,
@@ -168,6 +189,10 @@
           "vi": "Người kia là người Mỹ."
         }
       },
+      "hanviet": "NHÂN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/nationality-person-v1.webp",
         "width": 512,
@@ -193,6 +218,10 @@
           "vi": "Tôi không phải là giáo viên."
         }
       },
+      "hanviet": "TIÊN SINH",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/teacher-v1.webp",
         "width": 512,
@@ -218,6 +247,10 @@
           "vi": "Tôi là giáo viên."
         }
       },
+      "hanviet": "GIÁO SƯ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/teacher-v1.webp",
         "width": 512,
@@ -229,6 +262,10 @@
     },
     {
       "id": "gakusei",
+      "hanviet": "HỌC SINH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/student-v1.webp",
         "width": 512,
@@ -268,6 +305,10 @@
           "vi": "Người kia là nhân viên công ty."
         }
       },
+      "hanviet": "HỘI XÃ VIÊN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/office-worker-v1.webp",
         "width": 512,
@@ -293,6 +334,10 @@
           "vi": "Là nhân viên của IMC."
         }
       },
+      "hanviet": "XÃ VIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/office-worker-v1.webp",
         "width": 512,
@@ -318,6 +363,10 @@
           "vi": "Vị kia là nhân viên ngân hàng."
         }
       },
+      "hanviet": "NGÂN HÀNG VIÊN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bank-clerk-v1.webp",
         "width": 512,
@@ -329,6 +378,10 @@
     },
     {
       "id": "isha",
+      "hanviet": "Y GIẢ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/doctor-v1.webp",
         "width": 512,
@@ -368,6 +421,10 @@
           "vi": "Người kia không phải là nhà nghiên cứu."
         }
       },
+      "hanviet": "NGHIÊN CỨU GIẢ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/research-v1.webp",
         "width": 512,
@@ -393,6 +450,10 @@
           "vi": "Là giáo viên của đại học Sakura."
         }
       },
+      "hanviet": "ĐẠI HỌC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/university-v1.webp",
         "width": 512,
@@ -418,6 +479,10 @@
           "vi": "Là bác sĩ của bệnh viện Kobe."
         }
       },
+      "hanviet": "BỆNH VIỆN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hospital-v1.webp",
         "width": 512,
@@ -443,6 +508,10 @@
           "vi": "Người kia là ai?"
         }
       },
+      "hanviet": "THÙY",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-who-v1.webp",
         "width": 512,
@@ -468,6 +537,9 @@
           "vi": "Vị kia là vị nào?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-who-v1.webp",
         "width": 512,
@@ -493,6 +565,7 @@
           "vi": "Bé Teresa 9 tuổi."
         }
       },
+      "hanviet": "TUẾ",
       "illustration": {
         "src": "/assets/illustrations/vocab/age-candles-v1.webp",
         "width": 512,
@@ -518,6 +591,7 @@
           "vi": "Bé Teresa mấy tuổi?"
         }
       },
+      "hanviet": "HÀ TUẾ",
       "illustration": {
         "src": "/assets/illustrations/vocab/age-candles-v1.webp",
         "width": 512,
@@ -568,6 +642,9 @@
           "vi": "Vâng, tôi là học sinh."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/nodding-yes-v1.webp",
         "width": 512,
@@ -618,6 +695,7 @@
           "vi": "Xin lỗi, tên của bạn là gì?"
         }
       },
+      "hanviet": "THẤT LỄ",
       "illustration": {
         "src": "/assets/illustrations/vocab/excuse-me-politely-v1.webp",
         "width": 512,
@@ -643,6 +721,7 @@
           "vi": "Xin lỗi, tên của bạn là gì?"
         }
       },
+      "hanviet": "DANH TIỀN",
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-name-v1.webp",
         "width": 512,
@@ -668,6 +747,9 @@
           "vi": "Rất vui được gặp bạn. Tôi là Miller."
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/business-card-exchange-v1.webp",
         "width": 512,
@@ -693,6 +775,7 @@
           "vi": "Rất mong được giúp đỡ."
         }
       },
+      "hanviet": "NGUYỆN",
       "illustration": {
         "src": "/assets/illustrations/vocab/pleased-to-meet-bow-v1.webp",
         "width": 512,
@@ -743,6 +826,7 @@
           "vi": "Tôi đến từ Mỹ."
         }
       },
+      "hanviet": "LAI",
       "illustration": {
         "src": "/assets/illustrations/vocab/came-from-v1.webp",
         "width": 512,
@@ -868,6 +952,10 @@
           "vi": "Vị kia là người Hàn Quốc."
         }
       },
+      "hanviet": "HÀN QUỐC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/gyeongbokgung-v1.webp",
         "width": 512,
@@ -893,6 +981,9 @@
           "vi": "Người kia là người Thái Lan."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wat-arun-v1.webp",
         "width": 512,
@@ -918,6 +1009,10 @@
           "vi": "Vị kia là người Trung Quốc."
         }
       },
+      "hanviet": "TRUNG QUỐC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/great-wall-v1.webp",
         "width": 512,
@@ -968,6 +1063,10 @@
           "vi": "Vị kia là người Nhật Bản."
         }
       },
+      "hanviet": "NHẬT BẢN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/mount-fuji-pagoda-v1.webp",
         "width": 512,

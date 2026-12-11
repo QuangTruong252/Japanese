@@ -8,8 +8,10 @@ import { formatDuration } from '@/components/practice/SessionFrame';
 import { backHref, CONFIG_HREF, TranslationPrompt } from '@/components/translation/TranslationPrompt';
 import { TranslationReview } from '@/components/translation/TranslationReview';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { TRANSLATION_PART_QUESTIONS, translationIdsForLesson } from '@/lib/lesson-set';
+import { recordSeenLessonIds } from '@/lib/practice-draft';
 import { translationSentence } from '@/lib/translation';
-import { createRetrySession, translationTally, type TranslationSession } from '@/lib/translation-session';
+import { createLessonTranslationSession, createRetrySession, translationTally, type TranslationSession } from '@/lib/translation-session';
 import { startTranslation } from '@/lib/translation-store';
 import { cn } from '@/lib/utils';
 
@@ -26,6 +28,8 @@ export function TranslationResults({ session }: { session: TranslationSession })
   const right = tally.automatic + tally.self;
   const weak = session.items.map((item, index) => ({ item, index })).filter(({ index }) => !session.answers[index]!.correct);
   const rows = showAll ? weak : weak.slice(0, PREVIEW_ROWS);
+  const lessonSetLesson = session.lessonSet?.part === 'translation' ? session.lessonSet.lesson : null;
+  const canPracticeMore = lessonSetLesson !== null && translationIdsForLesson(lessonSetLesson).length > total;
 
   async function retry() {
     if (busy) return;
@@ -33,6 +37,21 @@ export function TranslationResults({ session }: { session: TranslationSession })
     setError('');
     try {
       const next = await startTranslation(createRetrySession(session));
+      router.push(`${CONFIG_HREF}/phien?id=${encodeURIComponent(next.id)}`);
+    } catch {
+      setError('Không lưu được phiên mới. Hãy kiểm tra dung lượng và thử lại.');
+      setBusy(false);
+    }
+  }
+
+  async function startMoreRound() {
+    if (busy || lessonSetLesson === null) return;
+    setBusy(true);
+    setError('');
+    try {
+      const poolSize = translationIdsForLesson(lessonSetLesson).length;
+      const seen = recordSeenLessonIds(lessonSetLesson, 'translation', session.items.map((it) => it.id), poolSize);
+      const next = await startTranslation(createLessonTranslationSession(lessonSetLesson, new Date(), Math.random, seen));
       router.push(`${CONFIG_HREF}/phien?id=${encodeURIComponent(next.id)}`);
     } catch {
       setError('Không lưu được phiên mới. Hãy kiểm tra dung lượng và thử lại.');
@@ -90,10 +109,21 @@ export function TranslationResults({ session }: { session: TranslationSession })
 
         {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}
         <div className="flex flex-col gap-3">
-          {weak.length > 0 && (
-            <Button size="quiz" disabled={busy} onClick={() => void retry()}>{busy ? 'Đang mở…' : `Luyện ${weak.length} câu cần ôn`}<ArrowRight aria-hidden="true" /></Button>
+          {canPracticeMore && (
+            <Button size="quiz" disabled={busy} onClick={() => void startMoreRound()}>
+              {busy ? 'Đang mở…' : `Luyện thêm ${TRANSLATION_PART_QUESTIONS} câu mới`}
+              <ArrowRight aria-hidden="true" />
+            </Button>
           )}
-          <Link href={backHref(session)} className={buttonVariants({ size: 'quiz', variant: weak.length > 0 ? 'outline' : 'default' })}>{session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Lượt mới'}</Link>
+          {weak.length > 0 && (
+            <Button size="quiz" variant={canPracticeMore ? 'outline' : 'default'} disabled={busy} onClick={() => void retry()}>
+              {busy ? 'Đang mở…' : `Luyện ${weak.length} câu cần ôn`}
+              <ArrowRight aria-hidden="true" />
+            </Button>
+          )}
+          <Link href={backHref(session)} className={buttonVariants({ size: 'quiz', variant: canPracticeMore || weak.length > 0 ? 'outline' : 'default' })}>
+            {session.lessonSet ? `Về Bài tập bài ${session.lessonSet.lesson}` : 'Lượt mới'}
+          </Link>
         </div>
       </div>
     </div>

@@ -18,6 +18,9 @@
           "vi": "Người kia đẹp trai."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/handsome-man-v1.webp",
         "width": 512,
@@ -43,6 +46,9 @@
           "vi": "Căn phòng này sạch sẽ."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/clean-room-v1.webp",
         "width": 512,
@@ -68,6 +74,10 @@
           "vi": "Chỗ này yên tĩnh."
         }
       },
+      "hanviet": "TĨNH",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/quiet-library-v1.webp",
         "width": 512,
@@ -93,6 +103,9 @@
           "vi": "Tokyo thì nhộn nhịp."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lively-street-v1.webp",
         "width": 512,
@@ -118,6 +131,10 @@
           "vi": "Núi Phú Sĩ thì nổi tiếng."
         }
       },
+      "hanviet": "HỮU DANH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/famous-mountain-v1.webp",
         "width": 512,
@@ -143,6 +160,11 @@
           "vi": "Thầy giáo rất tốt bụng."
         }
       },
+      "hanviet": "THÂN THIẾT",
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kind-v1.webp",
         "width": 512,
@@ -168,6 +190,10 @@
           "vi": "Đứa trẻ thì khỏe mạnh."
         }
       },
+      "hanviet": "NGUYÊN KHÍ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/energetic-person-v1.webp",
         "width": 512,
@@ -193,6 +219,10 @@
           "vi": "Hôm nay tôi rảnh rỗi."
         }
       },
+      "hanviet": "HẠ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/free-time-v1.webp",
         "width": 512,
@@ -218,6 +248,10 @@
           "vi": "Ô tô thì tiện lợi."
         }
       },
+      "hanviet": "TIỆN LỢI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/handy-tool-v1.webp",
         "width": 512,
@@ -243,6 +277,9 @@
           "vi": "Cái cặp tuyệt vời quá nhỉ."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lovely-leather-bag-v1.webp",
         "width": 512,
@@ -268,6 +305,10 @@
           "vi": "Chiếc xe này to."
         }
       },
+      "hanviet": "ĐẠI",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/large-bag-v1.webp",
         "width": 512,
@@ -293,6 +334,10 @@
           "vi": "Phòng của tôi nhỏ."
         }
       },
+      "hanviet": "TIỂU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/small-bag-v1.webp",
         "width": 512,
@@ -318,6 +363,10 @@
           "vi": "Tôi đã mua máy tính mới."
         }
       },
+      "hanviet": "TÂN",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/new-laptop-v1.webp",
         "width": 512,
@@ -343,6 +392,10 @@
           "vi": "Cái đồng hồ này cũ."
         }
       },
+      "hanviet": "CỔ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/old-clock-v1.webp",
         "width": 512,
@@ -393,6 +446,10 @@
           "vi": "Hôm nay thời tiết xấu."
         }
       },
+      "hanviet": "ÁC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/stormy-bad-weather-v1.webp",
         "width": 512,
@@ -418,6 +475,7 @@
           "vi": "Hôm nay trời nóng."
         }
       },
+      "hanviet": "THỬ NHIỆT",
       "illustration": {
         "src": "/assets/illustrations/vocab/hot-weather-v1.webp",
         "width": 512,
@@ -443,6 +501,10 @@
           "vi": "Nhật Bản thì lạnh."
         }
       },
+      "hanviet": "HÀN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cold-weather-v1.webp",
         "width": 512,
@@ -468,6 +530,11 @@
           "vi": "Tôi uống nước lạnh."
         }
       },
+      "hanviet": "LÃNH",
+      "pitch": [
+        0,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cold-water-v1.webp",
         "width": 512,
@@ -493,6 +560,11 @@
           "vi": "Tiếng Nhật thì khó."
         }
       },
+      "hanviet": "NAN",
+      "pitch": [
+        4,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/difficult-v1.webp",
         "width": 512,
@@ -518,6 +590,11 @@
           "vi": "Bài kiểm tra này dễ."
         }
       },
+      "hanviet": "DỊ",
+      "pitch": [
+        0,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/easy-v1.webp",
         "width": 512,
@@ -543,6 +620,10 @@
           "vi": "Cuốn sách này đắt."
         }
       },
+      "hanviet": "CAO",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tall-tower-v1.webp",
         "width": 512,
@@ -568,6 +649,10 @@
           "vi": "Cái cặp đó thì rẻ."
         }
       },
+      "hanviet": "AN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cheap-v1.webp",
         "width": 512,
@@ -593,6 +678,10 @@
           "vi": "Ngọn núi kia thì thấp."
         }
       },
+      "hanviet": "ĐÊ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/low-stool-v1.webp",
         "width": 512,
@@ -618,6 +707,9 @@
           "vi": "Bộ phim này thú vị."
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/interesting-book-v1.webp",
         "width": 512,
@@ -643,6 +735,10 @@
           "vi": "Đồ ăn Nhật Bản ngon."
         }
       },
+      "pitch": [
+        0,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/delicious-food-v1.webp",
         "width": 512,
@@ -668,6 +764,10 @@
           "vi": "Mỗi ngày tôi đều bận rộn."
         }
       },
+      "hanviet": "MANG",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/busy-worker-v1.webp",
         "width": 512,
@@ -693,6 +793,10 @@
           "vi": "Đại học thì vui vẻ."
         }
       },
+      "hanviet": "LẠC",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/having-fun-v1.webp",
         "width": 512,
@@ -718,6 +822,10 @@
           "vi": "Tôi đã mua áo sơ mi trắng."
         }
       },
+      "hanviet": "BẠCH",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/white-shirt-v1.webp",
         "width": 512,
@@ -743,6 +851,10 @@
           "vi": "Đôi giày màu đen nhỉ."
         }
       },
+      "hanviet": "HẮC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/black-shoes-v1.webp",
         "width": 512,
@@ -768,6 +880,10 @@
           "vi": "Tôi tặng hoa màu đỏ."
         }
       },
+      "hanviet": "XÍCH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/red-flower-v1.webp",
         "width": 512,
@@ -793,6 +909,10 @@
           "vi": "Chiếc xe màu xanh kia là của tôi."
         }
       },
+      "hanviet": "THANH",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/blue-car-v1.webp",
         "width": 512,
@@ -818,6 +938,10 @@
           "vi": "Hoa anh đào đẹp."
         }
       },
+      "hanviet": "ANH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cherry-blossom-v1.webp",
         "width": 512,
@@ -843,6 +967,10 @@
           "vi": "Phú Sĩ là ngọn núi cao."
         }
       },
+      "hanviet": "SƠN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/mountain-v1.webp",
         "width": 512,
@@ -868,6 +996,10 @@
           "vi": "Hà Nội là thành phố nhộn nhịp."
         }
       },
+      "hanviet": "ĐINH",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/town-v1.webp",
         "width": 512,
@@ -893,6 +1025,11 @@
           "vi": "Tôi mua thức ăn."
         }
       },
+      "hanviet": "THỰC VẬT",
+      "pitch": [
+        3,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/food-v1.webp",
         "width": 512,
@@ -918,6 +1055,10 @@
           "vi": "Chỗ này là nơi tốt."
         }
       },
+      "hanviet": "SỞ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/location-map-pin-v1.webp",
         "width": 512,
@@ -943,6 +1084,10 @@
           "vi": "Phòng ở ký túc xá thì cũ."
         }
       },
+      "hanviet": "LIÊU",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dormitory-v1.webp",
         "width": 512,
@@ -968,6 +1113,9 @@
           "vi": "Nhà hàng kia ngon."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/restaurant-v1.webp",
         "width": 512,
@@ -993,6 +1141,10 @@
           "vi": "Cuộc sống ở Nhật Bản rất vui."
         }
       },
+      "hanviet": "SINH HOẠT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/daily-life-room-v1.webp",
         "width": 512,
@@ -1018,6 +1170,7 @@
           "vi": "Công việc của bạn có bận không?"
         }
       },
+      "hanviet": "SĨ SỰ",
       "illustration": {
         "src": "/assets/illustrations/vocab/work-v1.webp",
         "width": 512,
@@ -1043,6 +1196,9 @@
           "vi": "Cuộc sống ở Nhật Bản thế nào?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-how-is-it-v1.webp",
         "width": 512,
@@ -1068,6 +1224,9 @@
           "vi": "Bạn xem loại phim như thế nào?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-kind-v1.webp",
         "width": 512,
@@ -1093,6 +1252,9 @@
           "vi": "Cái bánh kem này rất ngon."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/very-delicious-expression-v1.webp",
         "width": 512,
@@ -1118,6 +1280,11 @@
           "vi": "Cái máy ảnh này không tốt lắm."
         }
       },
+      "pitch": [
+        3,
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/not-very-good-camera-v1.webp",
         "width": 512,
@@ -1193,6 +1360,7 @@
           "vi": "Bạn có khỏe không?"
         }
       },
+      "hanviet": "NGUYÊN KHÍ",
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-how-are-you-phone-v1.webp",
         "width": 512,
@@ -1218,6 +1386,7 @@
           "vi": "Bạn có muốn dùng thêm một ly nữa không?"
         }
       },
+      "hanviet": "NHẤT BÔI",
       "illustration": {
         "src": "/assets/illustrations/vocab/offering-another-cup-v1.webp",
         "width": 512,
@@ -1268,6 +1437,7 @@
           "vi": "Đã đến lúc tôi phải xin phép ra về."
         }
       },
+      "hanviet": "THẤT LỄ",
       "illustration": {
         "src": "/assets/illustrations/vocab/time-to-leave-gesture-v1.webp",
         "width": 512,

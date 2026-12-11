@@ -31,6 +31,9 @@
         "ta": "わかった",
         "taKana": "わかった"
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/understanding-v1.webp",
         "width": 512,
@@ -68,6 +71,9 @@
         "ta": "あった",
         "taKana": "あった"
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/having-tickets-items-v1.webp",
         "width": 512,
@@ -93,6 +99,10 @@
           "vi": "Tôi thích chó."
         }
       },
+      "hanviet": "HẢO",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fondness-v1.webp",
         "width": 512,
@@ -118,6 +128,10 @@
           "vi": "Tôi ghét rau."
         }
       },
+      "hanviet": "HIỀM",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/disliking-v1.webp",
         "width": 512,
@@ -143,6 +157,10 @@
           "vi": "Mẹ tôi nấu ăn giỏi."
         }
       },
+      "hanviet": "THƯỢNG THỦ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/skillful-v1.webp",
         "width": 512,
@@ -168,6 +186,10 @@
           "vi": "Tôi khiêu vũ kém."
         }
       },
+      "hanviet": "HẠ THỦ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/unskilled-v1.webp",
         "width": 512,
@@ -193,6 +215,11 @@
           "vi": "Tôi mua đồ uống."
         }
       },
+      "hanviet": "ẨM VẬT",
+      "pitch": [
+        3,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/drinks-v1.webp",
         "width": 512,
@@ -218,6 +245,10 @@
           "vi": "Món ăn Nhật Bản rất ngon."
         }
       },
+      "hanviet": "LIỆU LÝ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cooking-v1.webp",
         "width": 512,
@@ -243,6 +274,9 @@
           "vi": "Bạn có thích thể thao không?"
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sports-v1.webp",
         "width": 512,
@@ -268,6 +302,10 @@
           "vi": "Tôi thích bóng chày."
         }
       },
+      "hanviet": "DÃ CẦU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/baseball-v1.webp",
         "width": 512,
@@ -293,6 +331,9 @@
           "vi": "Tôi nhảy kém."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dancing-v1.webp",
         "width": 512,
@@ -318,6 +359,10 @@
           "vi": "Tôi thích đi du lịch."
         }
       },
+      "hanviet": "LỮ HÀNH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/travel-v1.webp",
         "width": 512,
@@ -343,6 +388,10 @@
           "vi": "Tôi nghe nhạc."
         }
       },
+      "hanviet": "ÂM NHẠC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/music-headphones-v1.webp",
         "width": 512,
@@ -368,6 +417,10 @@
           "vi": "Tôi thích bài hát Nhật Bản."
         }
       },
+      "hanviet": "CA",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/singing-v1.webp",
         "width": 512,
@@ -393,6 +446,10 @@
           "vi": "Tôi nghe nhạc cổ điển."
         }
       },
+      "pitch": [
+        3,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/violin-v1.webp",
         "width": 512,
@@ -418,6 +475,9 @@
           "vi": "Tôi thích nhạc jazz."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/saxophone-v1.webp",
         "width": 512,
@@ -443,6 +503,10 @@
           "vi": "Ngày mai tôi sẽ đi buổi hòa nhạc."
         }
       },
+      "pitch": [
+        1,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/concert-v1.webp",
         "width": 512,
@@ -493,6 +557,10 @@
           "vi": "Bạn có thích kịch Kabuki không?"
         }
       },
+      "hanviet": "CA VŨ KỸ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kabuki-v1.webp",
         "width": 512,
@@ -518,6 +586,10 @@
           "vi": "Đứa trẻ vẽ tranh giỏi."
         }
       },
+      "hanviet": "HỘI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/painting-v1.webp",
         "width": 512,
@@ -543,6 +615,10 @@
           "vi": "Chữ của thầy giáo rất đẹp."
         }
       },
+      "hanviet": "TỰ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/handwritten-script-page-v1.webp",
         "width": 512,
@@ -568,6 +644,10 @@
           "vi": "Tôi hiểu chữ Hán."
         }
       },
+      "hanviet": "HÁN TỰ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kanji-brush-calligraphy-v1.webp",
         "width": 512,
@@ -593,6 +673,9 @@
           "vi": "Bạn có hiểu chữ Hiragana không?"
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hiragana-soft-strokes-v1.webp",
         "width": 512,
@@ -618,6 +701,9 @@
           "vi": "Tôi hiểu chữ Katakana."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/katakana-angular-strokes-v1.webp",
         "width": 512,
@@ -643,6 +729,11 @@
           "vi": "Tôi viết bằng chữ La-tinh."
         }
       },
+      "hanviet": "TỰ",
+      "pitch": [
+        3,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/romaji-wooden-blocks-v1.webp",
         "width": 512,
@@ -668,6 +759,7 @@
           "vi": "Tôi không có tiền lẻ."
         }
       },
+      "hanviet": "TẾ KIM",
       "illustration": {
         "src": "/assets/illustrations/vocab/coins-v1.webp",
         "width": 512,
@@ -693,6 +785,10 @@
           "vi": "Tôi có vé xem phim."
         }
       },
+      "pitch": [
+        2,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/concert-tickets-v1.webp",
         "width": 512,
@@ -718,6 +814,10 @@
           "vi": "Hôm nay tôi không có thời gian."
         }
       },
+      "hanviet": "THỜI GIAN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hourglass-v1.webp",
         "width": 512,
@@ -743,6 +843,10 @@
           "vi": "Vì có việc bận nên tôi về."
         }
       },
+      "hanviet": "DỤNG SỰ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/personal-errand-checklist-v1.webp",
         "width": 512,
@@ -768,6 +872,10 @@
           "vi": "Tôi có cuộc hẹn với bạn."
         }
       },
+      "hanviet": "ƯỚC THÚC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/pinky-promise-v1.webp",
         "width": 512,
@@ -793,6 +901,9 @@
           "vi": "Ngày mai tôi có việc làm thêm."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/part-time-job-v1.webp",
         "width": 512,
@@ -818,6 +929,7 @@
           "vi": "Chồng của chị là nhân viên công ty phải không?"
         }
       },
+      "hanviet": "CHỦ NHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/husband-v1.webp",
         "width": 512,
@@ -843,6 +955,7 @@
           "vi": "Chồng tôi hiểu tiếng Anh."
         }
       },
+      "hanviet": "PHU CHỦ NHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/husband-v1.webp",
         "width": 512,
@@ -868,6 +981,10 @@
           "vi": "Vợ của anh nấu ăn có giỏi không?"
         }
       },
+      "hanviet": "ÁO",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wife-v1.webp",
         "width": 512,
@@ -893,6 +1010,7 @@
           "vi": "Vợ tôi thích hoa."
         }
       },
+      "hanviet": "THÊ GIA NỘI",
       "illustration": {
         "src": "/assets/illustrations/vocab/wife-v1.webp",
         "width": 512,
@@ -918,6 +1036,10 @@
           "vi": "Trẻ con không thích rau."
         }
       },
+      "hanviet": "TỬ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/children-v1.webp",
         "width": 512,
@@ -993,6 +1115,9 @@
           "vi": "Tôi có nhiều tiền."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/heaping-rice-bowl-v1.webp",
         "width": 512,
@@ -1018,6 +1143,10 @@
           "vi": "Tôi hiểu một chút tiếng Nhật."
         }
       },
+      "hanviet": "THIỂU",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tiny-portion-spoon-v1.webp",
         "width": 512,
@@ -1043,6 +1172,10 @@
           "vi": "Tôi hoàn toàn không hiểu tiếng Hàn Quốc."
         }
       },
+      "hanviet": "TOÀN NHIÊN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/frequency-not-at-all-v1.webp",
         "width": 512,
@@ -1068,6 +1201,7 @@
           "vi": "Hôm nay tôi về sớm."
         }
       },
+      "hanviet": "TẢO TỐC",
       "illustration": {
         "src": "/assets/illustrations/vocab/fast-hare-v1.webp",
         "width": 512,
@@ -1093,6 +1227,9 @@
           "vi": "Vì không có thời gian nên tôi đi bằng taxi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/reason-cause-arrow-v1.webp",
         "width": 512,
@@ -1118,6 +1255,9 @@
           "vi": "Tại sao bạn không đọc báo?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-why-rainbow-v1.webp",
         "width": 512,
@@ -1143,6 +1283,7 @@
           "vi": "Xin hãy cho tôi mượn cuốn sách đó."
         }
       },
+      "hanviet": "THẢI",
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-to-borrow-book-v1.webp",
         "width": 512,
@@ -1193,6 +1334,7 @@
           "vi": "Thật đáng tiếc nhưng tôi không có thời gian."
         }
       },
+      "hanviet": "TÀN NIỆM",
       "illustration": {
         "src": "/assets/illustrations/vocab/feeling-regret-ticket-v1.webp",
         "width": 512,
@@ -1218,6 +1360,9 @@
           "vi": "A, vậy à."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/exclaiming-realization-v1.webp",
         "width": 512,
@@ -1318,6 +1463,7 @@
           "vi": "Hẹn bạn lần sau nhé."
         }
       },
+      "hanviet": "KIM ĐỘ NGUYỆN",
       "illustration": {
         "src": "/assets/illustrations/vocab/raincheck-next-time-v1.webp",
         "width": 512,

@@ -31,6 +31,13 @@
         "ta": "遊[あそ]んだ",
         "taKana": "あそんだ"
       },
+      "hanviet": "DU",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Chơi ở đâu: 公園[こうえん]で〜 (dùng で chỉ nơi diễn ra hành động)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/playing-v1.webp",
         "width": 512,
@@ -69,6 +76,10 @@
         "ta": "泳[およ]いだ",
         "taKana": "およいだ"
       },
+      "hanviet": "VỊNH",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/swimming-v1.webp",
         "width": 512,
@@ -107,6 +118,10 @@
         "ta": "迎[むか]えた",
         "taKana": "むかえた"
       },
+      "hanviet": "NGHÊNH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/picking-up-v1.webp",
         "width": 512,
@@ -145,6 +160,10 @@
         "ta": "疲[つか]れた",
         "taKana": "つかれた"
       },
+      "hanviet": "BÌ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tired-v1.webp",
         "width": 512,
@@ -183,6 +202,10 @@
         "ta": "結婚[けっこん]した",
         "taKana": "けっこんした"
       },
+      "hanviet": "KẾT HÔN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wedding-v1.webp",
         "width": 512,
@@ -221,6 +244,10 @@
         "ta": "買[か]い 物[もの]した",
         "taKana": "かいものした"
       },
+      "hanviet": "MÃI VẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/shopping-v1.webp",
         "width": 512,
@@ -259,6 +286,10 @@
         "ta": "食事[しょくじ]した",
         "taKana": "しょくじした"
       },
+      "hanviet": "THỰC SỰ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/having-a-meal-v1.webp",
         "width": 512,
@@ -297,6 +328,13 @@
         "ta": "散歩[さんぽ]した[公園[こうえん]を〜]",
         "taKana": "さんぽした"
       },
+      "hanviet": "TẢN BỘ",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Đi dạo qua không gian: 公園[こうえん]を〜 (dùng を chỉ tuyến đường/không gian di chuyển)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/strolling-v1.webp",
         "width": 512,
@@ -322,6 +360,10 @@
           "vi": "Công việc rất vất vả."
         }
       },
+      "hanviet": "ĐẠI BIẾN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/overwhelmed-work-v1.webp",
         "width": 512,
@@ -347,6 +389,10 @@
           "vi": "Tôi muốn có cái máy tính mới."
         }
       },
+      "hanviet": "DỤC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wanting-bicycle-v1.webp",
         "width": 512,
@@ -372,6 +418,10 @@
           "vi": "Phòng của tôi rộng rãi."
         }
       },
+      "hanviet": "QUẢNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/spacious-room-v1.webp",
         "width": 512,
@@ -397,6 +447,10 @@
           "vi": "Căn phòng này chật hẹp."
         }
       },
+      "hanviet": "HIỆP",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cramped-room-v1.webp",
         "width": 512,
@@ -422,6 +476,9 @@
           "vi": "Tôi muốn đi bể bơi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/swimming-pool-v1.webp",
         "width": 512,
@@ -447,6 +504,10 @@
           "vi": "Tôi đi câu cá ở con sông."
         }
       },
+      "hanviet": "XUYÊN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/river-v1.webp",
         "width": 512,
@@ -472,6 +533,10 @@
           "vi": "Tôi học mỹ thuật."
         }
       },
+      "hanviet": "MỸ THUẬT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fine-arts-v1.webp",
         "width": 512,
@@ -497,6 +562,10 @@
           "vi": "Ngày mai tôi sẽ câu cá."
         }
       },
+      "hanviet": "ĐIẾU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fishing-rod-v1.webp",
         "width": 512,
@@ -522,6 +591,9 @@
           "vi": "Mùa đông tôi muốn đi trượt tuyết."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/skiing-v1.webp",
         "width": 512,
@@ -547,6 +619,10 @@
           "vi": "Cuối tuần bạn đi đâu?"
         }
       },
+      "hanviet": "CHU MẠT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/weekend-relaxation-v1.webp",
         "width": 512,
@@ -572,6 +648,7 @@
           "vi": "Tết thì được nghỉ."
         }
       },
+      "hanviet": "CHÍNH NGUYỆT",
       "illustration": {
         "src": "/assets/illustrations/vocab/new-year-food-v1.webp",
         "width": 512,
@@ -622,6 +699,10 @@
           "vi": "Tôi muốn uống cái gì đó."
         }
       },
+      "hanviet": "HÀ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/something-to-drink-v1.webp",
         "width": 512,
@@ -647,6 +728,9 @@
           "vi": "Kỳ nghỉ hè tôi muốn đi đâu đó."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/somewhere-travel-map-v1.webp",
         "width": 512,
@@ -672,6 +756,7 @@
           "vi": "Mùa hè thì khát nước."
         }
       },
+      "hanviet": "KHÁT",
       "illustration": {
         "src": "/assets/illustrations/vocab/thirsty-v1.webp",
         "width": 512,
@@ -747,6 +832,7 @@
           "vi": "\"Quý khách muốn gọi món gì ạ?\" \"Cho tôi một cà phê.\""
         }
       },
+      "hanviet": "CHÚ VĂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-order-v1.webp",
         "width": 512,
@@ -772,6 +858,10 @@
           "vi": "Cho tôi 2 suất ăn cơm phần."
         }
       },
+      "hanviet": "ĐỊNH THỰC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/set-meal-v1.webp",
         "width": 512,
@@ -797,6 +887,10 @@
           "vi": "Tôi muốn ăn cơm bát thịt bò."
         }
       },
+      "hanviet": "NGƯU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/beef-bowl-v1.webp",
         "width": 512,
@@ -822,6 +916,7 @@
           "vi": "Xin vui lòng chờ trong giây lát."
         }
       },
+      "hanviet": "THIỂU THIỂU ĐÃI",
       "illustration": {
         "src": "/assets/illustrations/vocab/please-wait-moment-v1.webp",
         "width": 512,
@@ -872,6 +967,7 @@
           "vi": "Xin vui lòng thanh toán riêng rẽ."
         }
       },
+      "hanviet": "BIỆT BIỆT",
       "illustration": {
         "src": "/assets/illustrations/vocab/split-bill-trays-v1.webp",
         "width": 512,

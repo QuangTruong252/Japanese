@@ -239,3 +239,9 @@ export function filterVerbs(
     return true;
   });
 }
+
+/** Danh sách từ vựng thô của một bài (1..25) từ bộ JSON đã nạp sẵn. */
+export function getLessonVocabWords(lesson: number): { word: string }[] {
+  const entry = ALL_VOCAB_LESSONS.find((v) => v.lesson === lesson);
+  return entry?.words ?? [];
+}

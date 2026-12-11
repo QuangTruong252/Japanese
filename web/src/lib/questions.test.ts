@@ -45,16 +45,44 @@ test('buildAuxiliaryIndex & extractAuxiliaryLessons: quét từ dài trước ng
   assert.deepEqual(lessons, [2]);
 });
 
-test('PARTICLE_PATTERN regex chỉ khớp trợ từ sau ngoặc ] hoặc katakana', () => {
-  const sentence = '私[わたし]は 学生[がくせい]です。';
-  const matches = [...sentence.matchAll(PARTICLE_PATTERN)];
-  assert.equal(matches.length, 1);
-  assert.equal(matches[0]![1], 'は');
+test('PARTICLE_PATTERN khớp sau ngoặc ], katakana và từ hiragana phổ biến; không khớp câu thuần kana liền nhau', () => {
+  const cases: [string, string[]][] = [
+    ['私[わたし]は 学生[がくせい]です。', ['は']],
+    ['これは 辞書[じしょ]です。', ['は']],
+    ['サントスさんは 学生[がくせい]じゃありません。', ['は']],
+    ['コンピューターの 本[ほん]です。', ['の']],
+  ];
+  for (const [sentence, expected] of cases) {
+    const matches = [...sentence.matchAll(PARTICLE_PATTERN)].map((m) => m[1]);
+    assert.deepEqual(matches, expected, `Sai với câu: ${sentence}`);
+  }
 
-  // Câu thuần kana không bị khớp nhầm
+  // Câu thuần kana không dấu cách không bị khớp nhầm
   const kanaSentence = 'わたしはがくせいです';
   const kanaMatches = [...kanaSentence.matchAll(PARTICLE_PATTERN)];
   assert.equal(kanaMatches.length, 0);
+
+  // Guard いつも trong generateQuestions không khoét も thành trợ từ
+  const itsumoLessons: Lesson[] = [
+    {
+      level: 'n5',
+      number: 1,
+      title: { vi: 'Bài 1' },
+      description: { vi: 'Mô tả' },
+      grammar: [
+        {
+          id: '01-itsumo',
+          title: { vi: 'いつも' },
+          pattern: { vi: 'いつも V' },
+          explanation: { vi: 'Luôn luôn' },
+          examples: [{ jp: 'いつも 勉強[べんきょう]します。', translation: { vi: 'Tôi luôn học bài.' } }],
+        },
+      ],
+    },
+  ];
+  clearQuestionsCache();
+  const itsumoQs = generateQuestions(itsumoLessons, new Map());
+  assert.equal(itsumoQs.some((q) => q.type === 'cloze' && q.targetId === 'particle-mo'), false);
 });
 
 test('generateQuestions sinh đủ 5 dạng bài và tuân thủ các điều kiện lọc', () => {
@@ -225,4 +253,98 @@ test('câu chọn cách đọc kèm từ + cách đọc + nghĩa để hiện sa
   assert.equal(read.explanationJp, '所[ところ]');
   assert.equal(read.explanationVi, 'ところ · nơi, chỗ');
   assert.equal(questions.find((q) => q.id === 'mc-mean-vocab-01-01')!.explanationVi, undefined);
+  // Chỉ có 1 từ nên không có distractor => không sinh mc-vi-jp
+  assert.equal(questions.find((q) => q.id === 'mc-vi-jp-vocab-01-01'), undefined);
+});
+
+test('mc-mean ưu tiên distractor cùng nhóm loại từ (gom các loại động từ) và chỉ bổ sung nhóm khác khi thiếu', () => {
+  clearQuestionsCache();
+  const mockVocab = new Map<number, VocabWord[]>([
+    [
+      4,
+      [
+        { id: '04-01', lesson: 4, word: '行[い]く', kana: 'いく', meaning: { vi: 'đi' }, type: 'verb-godan' },
+        { id: '04-02', lesson: 4, word: '食[た]べる', kana: 'たべる', meaning: { vi: 'ăn' }, type: 'verb-ichidan' },
+        { id: '04-03', lesson: 4, word: '来[く]る', kana: 'くる', meaning: { vi: 'đến' }, type: 'verb-irregular' },
+        { id: '04-04', lesson: 4, word: '飲[の]む', kana: 'のむ', meaning: { vi: 'uống' }, type: 'verb-godan' },
+        { id: '04-05', lesson: 4, word: '本[ほん]', kana: 'ほん', meaning: { vi: 'sách' }, type: 'noun' },
+        { id: '04-06', lesson: 4, word: '辞書[じしょ]', kana: 'じしょ', meaning: { vi: 'từ điển' }, type: 'noun' },
+      ],
+    ],
+  ]);
+
+  const questions = generateQuestions([], mockVocab);
+  const verbQ = questions.find((q) => q.id === 'mc-mean-vocab-04-01')!;
+  assert.equal(verbQ.answer, 'đi');
+  assert.equal(verbQ.explanationVi, undefined);
+  assert.deepEqual(verbQ.options, ['uống', 'ăn', 'đi', 'đến'].sort());
+
+  // Nhóm noun chỉ có 1 ứng viên khác ('từ điển') nên bổ sung thêm 2 từ nhóm verb
+  const nounQ = questions.find((q) => q.id === 'mc-mean-vocab-04-05')!;
+  assert.equal(nounQ.options!.length, 4);
+  assert.ok(nounQ.options!.includes('sách'));
+  assert.ok(nounQ.options!.includes('từ điển'));
+});
+
+test('mc-vi-jp sinh câu Việt → Nhật với prompt, options cùng loại từ, answer và explanation đúng', () => {
+  clearQuestionsCache();
+  const mockVocab = new Map<number, VocabWord[]>([
+    [
+      5,
+      [
+        { id: '05-01', lesson: 5, word: '行[い]く', kana: 'いく', meaning: { vi: 'đi' }, type: 'verb-godan' },
+        { id: '05-02', lesson: 5, word: '食[た]べる', kana: 'たべる', meaning: { vi: 'ăn' }, type: 'verb-ichidan' },
+        { id: '05-03', lesson: 5, word: '来[く]る', kana: 'くる', meaning: { vi: 'đến' }, type: 'verb-irregular' },
+        { id: '05-04', lesson: 5, word: '飲[の]む', kana: 'のむ', meaning: { vi: 'uống' }, type: 'verb-godan' },
+        { id: '05-05', lesson: 5, word: '本[ほん]', kana: 'ほん', meaning: { vi: 'sách' }, type: 'noun' },
+      ],
+    ],
+  ]);
+
+  const questions = generateQuestions([], mockVocab);
+  const viJp = questions.find((q) => q.id === 'mc-vi-jp-vocab-05-01')!;
+  assert.ok(viJp);
+  assert.equal(viJp.type, 'mc');
+  assert.equal(viJp.lesson, 5);
+  assert.deepEqual(viJp.auxiliaryLessons, [5]);
+  assert.equal(viJp.targetId, 'vocab-05-01');
+  assert.equal(viJp.prompt, 'đi');
+  assert.equal(viJp.context, 'Chọn từ tiếng Nhật đúng');
+  assert.equal(viJp.answer, '行[い]く');
+  assert.equal(viJp.explanationJp, '行[い]く');
+  assert.equal(viJp.explanationVi, 'いく · đi');
+  assert.deepEqual(viJp.options, ['行[い]く', '食[た]べる', '来[く]る', '飲[の]む'].sort());
+});
+
+test('câu cloze trợ từ tự sinh gắn particleBank gồm 6 trợ từ duy nhất chứa đáp án', () => {
+  clearQuestionsCache();
+  const mockLessons: Lesson[] = [
+    {
+      level: 'n5',
+      number: 2,
+      title: { vi: 'Bài 2' },
+      description: { vi: 'Mô tả' },
+      grammar: [
+        {
+          id: '02-01',
+          title: { vi: 'N1 の N2' },
+          pattern: { vi: 'N1 の N2' },
+          explanation: { vi: 'Sở hữu' },
+          examples: [
+            { jp: 'コンピューターの 本[ほん]です。', translation: { vi: 'Là sách về máy tính.' } },
+          ],
+        },
+      ],
+    },
+  ];
+
+  const questions = generateQuestions(mockLessons, new Map());
+  const cloze = questions.find((q) => q.type === 'cloze');
+  assert.ok(cloze);
+  assert.equal(cloze.answer, 'の');
+  assert.equal(cloze.targetId, 'particle-no');
+  assert.ok(Array.isArray(cloze.particleBank));
+  assert.equal(cloze.particleBank.length, 6);
+  assert.equal(new Set(cloze.particleBank).size, 6);
+  assert.ok(cloze.particleBank.includes('の'));
 });

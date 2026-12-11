@@ -7,7 +7,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { Kbd, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { PromptDialogue } from '@/components/practice/PromptDialogue';
+import { PromptDialogue, type DialogueBlankState } from '@/components/practice/PromptDialogue';
 import { FadeScroll } from '@/components/practice/FadeScroll';
 import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
 import { reviewMatchingPairs } from '@/lib/matching-feedback';
@@ -179,12 +179,41 @@ function questionInstruction(question: QuestionItem): string {
  * Chỉ dẫn nhỏ xám và đề bài lớn, căn giữa. Dạng nghe không có đề chữ: đề là âm thanh.
  * Đề hội thoại (`promptLines`) vẽ từng dòng theo người nói; `filled` là chữ điền vào chỗ trống sau khi trả lời.
  */
-export function QuestionPrompt({ question, filled }: { question: QuestionItem; filled?: string }) {
+export function QuestionPrompt({
+  question,
+  filled,
+  multiBlank,
+}: {
+  question: QuestionItem;
+  filled?: string;
+  multiBlank?: {
+    slotStates: Record<number, DialogueBlankState>;
+    onSelectSlot?: (index: number) => void;
+  };
+}) {
+  const conjugationPill = question.conjugationMeta ? (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+      <span>{question.conjugationMeta.formLabel}</span>
+      {question.conjugationMeta.groupLabel && (
+        <>
+          <span aria-hidden="true" className="text-muted-foreground">·</span>
+          <span>{question.conjugationMeta.groupLabel}</span>
+        </>
+      )}
+    </span>
+  ) : null;
+
   if (question.promptLines?.length) {
     return (
       <div className="flex flex-col items-center gap-3 text-center">
         <p className="text-sm text-muted-foreground">{questionInstruction(question)}</p>
-        <PromptDialogue lines={question.promptLines} filled={filled} />
+        {conjugationPill}
+        <PromptDialogue
+          lines={question.promptLines}
+          filled={filled}
+          slotStates={multiBlank?.slotStates}
+          onSelectSlot={multiBlank?.onSelectSlot}
+        />
       </div>
     );
   }
@@ -199,6 +228,7 @@ export function QuestionPrompt({ question, filled }: { question: QuestionItem; f
   return (
     <div className="flex flex-col items-center text-center">
       <p className="text-sm text-muted-foreground">{questionInstruction(question)}</p>
+      {conjugationPill && <div className="mt-2">{conjugationPill}</div>}
       {question.type !== 'listening' &&
         (isJp ? (
           <div className="mt-3 flex max-w-full flex-col items-center gap-2">
@@ -232,7 +262,8 @@ export function FeedbackPanel({
 }) {
   const correct = result.isCorrect;
   const userAnswer = result.userAnswer?.trim() ?? '';
-  const hint = !correct && result.userAnswer ? particleHint(result.userAnswer, question.answer) : null;
+  const isMultiBlank = Boolean(question.blanks && question.blanks.length > 1);
+  const hint = !correct && !isMultiBlank && result.userAnswer ? particleHint(result.userAnswer, question.answer) : null;
   const matching = question.type === 'matching' && question.pairs ? question.pairs : null;
   const wrongPairs = matching && !correct ? reviewMatchingPairs(matching, result.userAnswer, result.mistakes).wrong.length : 0;
   const correctAnswerText = answerText(question.answer);

@@ -1,8 +1,9 @@
-import type { Lesson, MatchingPair, QuestionItem } from '../types/index.ts';
+import type { FillBlankSlot, Lesson, MatchingPair, QuestionItem } from '../types/index.ts';
 import type { Drill, FillDrill, MatchDrill, OrderDrill, ReadingDrill } from '../types/drills.ts';
 import { DRILLS } from './drills-data.ts';
 import { parseFurigana } from './japanese.ts';
 import { shuffle } from './practice.ts';
+import { BLANK } from './prompt-lines.ts';
 import { PARTICLE_ROMAJI } from './questions.ts';
 
 /** Câu bài tập kiểu sách mang id `drill-*`; chỉ phần "Trợ từ & câu" của Bài tập bài N được lấy chúng. */
@@ -29,20 +30,27 @@ function shuffleAwayFrom(items: string[], rng: () => number): string[] {
   return shuffle(items, rng);
 }
 
+// Chỗ trống là trợ từ thì tính cho đúng trợ từ đó, cùng nhóm với câu cloze tự sinh.
+function blankTargetId(answer: string, grammarTarget: string): string {
+  return PARTICLE_ROMAJI[answer] ? `particle-${PARTICLE_ROMAJI[answer]}` : grammarTarget;
+}
+
 function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): QuestionItem[] {
+  if (d.blanks.length === 0) return [];
   const fillWith = (text: string, skip: number): string =>
-    text.replace(/\{(\d+)\}/g, (_, n: string) => (Number(n) === skip ? '＿＿＿' : d.blanks[Number(n)]?.answer ?? ''));
-  return d.blanks.map((blank, i) => {
-    const line = d.lines.find((l) => l.jp.includes(`{${i}}`)) ?? d.lines[0]!;
+    text.replace(/\{(\d+)\}/g, (_, n: string) => (Number(n) === skip ? BLANK : d.blanks[Number(n)]?.answer ?? ''));
+
+  if (d.blanks.length === 1) {
+    const blank = d.blanks[0]!;
+    const line = d.lines.find((l) => l.jp.includes('{0}')) ?? d.lines[0]!;
     const answers = [blank.answer, ...(blank.accept ?? [])];
-    const promptLines = d.lines.map((l) => ({ speaker: l.speaker, jp: fillWith(l.jp, i) }));
-    return {
-      id: `drill-${d.id}-${i}`,
+    const promptLines = d.lines.map((l) => ({ speaker: l.speaker, jp: fillWith(l.jp, 0) }));
+    return [{
+      id: `drill-${d.id}-0`,
       type: 'mc',
       lesson: d.lesson,
       auxiliaryLessons: [d.lesson],
-      // Chỗ trống là trợ từ thì tính cho đúng trợ từ đó, cùng nhóm với câu cloze tự sinh.
-      targetId: PARTICLE_ROMAJI[blank.answer] ? `particle-${PARTICLE_ROMAJI[blank.answer]}` : grammarTarget,
+      targetId: blankTargetId(blank.answer, grammarTarget),
       prompt: promptLines.map((l) => l.jp).join('\n'),
       promptLines,
       context: 'Chọn từ điền vào chỗ trống',
@@ -50,8 +58,37 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
       answer: answers.length === 1 ? blank.answer : answers,
       explanationJp: fillWith(line.jp, -1),
       explanationVi: [blank.cueVi, line.vi].filter(Boolean).join(' — '),
-    };
-  });
+    }];
+  }
+
+  // Nhiều chỗ trống gộp thành 1 thẻ liền mạch để chỗ trống khác không lộ sẵn đáp án.
+  const blanks: FillBlankSlot[] = d.blanks.map((blank, i) => ({
+    index: i,
+    targetId: blankTargetId(blank.answer, grammarTarget),
+    choices: shuffle(blank.choices, rng),
+    answer: blank.answer,
+    ...(blank.accept ? { accept: blank.accept } : {}),
+    ...(blank.cueVi ? { cueVi: blank.cueVi } : {}),
+  }));
+  const promptLines = d.lines.map((l) => ({ speaker: l.speaker, jp: l.jp }));
+  const cues = [...new Set(d.blanks.map((b) => b.cueVi).filter((v): v is string => Boolean(v)))];
+  const lineVis = d.lines.map((l) => l.vi).filter(Boolean);
+  const explanationVi = [cues.join(' / '), lineVis.join(' ')].filter(Boolean).join(' — ');
+
+  return [{
+    id: `drill-${d.id}`,
+    type: 'mc',
+    lesson: d.lesson,
+    auxiliaryLessons: [d.lesson],
+    targetId: blanks[0]!.targetId,
+    prompt: d.lines.map((l) => l.jp.replace(/\{(\d+)\}/g, BLANK)).join('\n'),
+    promptLines,
+    context: 'Chọn từ điền lần lượt vào các chỗ trống',
+    blanks,
+    answer: d.blanks.map((b) => b.answer),
+    explanationJp: d.lines.map((l) => fillWith(l.jp, -1)).join('\n'),
+    explanationVi,
+  }];
 }
 
 function matchQuestion(d: MatchDrill, grammarTarget: string): QuestionItem {
@@ -118,7 +155,7 @@ function readingQuestion(d: ReadingDrill, grammarTarget: string, rng: () => numb
   };
 }
 
-/** Đổi từng mục thành câu luyện tập; `fill` nhiều chỗ trống cho ra một câu mỗi chỗ. */
+/** Đổi từng mục thành câu luyện tập; `fill` nhiều chỗ trống gộp thành một câu duy nhất. */
 export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number = Math.random): QuestionItem[] {
   const target = grammarTargetId(lesson, drill.grammarIds[0]);
   switch (drill.kind) {

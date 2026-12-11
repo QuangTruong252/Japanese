@@ -1,8 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Furigana } from '@/components/Furigana';
 import { AnswerOption, type AnswerOptionState } from './AnswerOption';
 import type { QuestionProps } from './types';
+import { containsJapanese } from '@/lib/japanese';
 import { checkOptionAnswer, targetTypeFromId } from '@/lib/practice';
 import { optionKeyIndex } from '@/lib/session-keys';
 
@@ -64,7 +66,11 @@ export function QuestionMc({ question, answered, onAnswer, paused = false }: Que
           disabled={answered}
           onClick={() => pick(option)}
         >
-          {option}
+          {option.includes('[') && containsJapanese(option) ? (
+            <Furigana text={option} zoomable={false} />
+          ) : (
+            option
+          )}
         </AnswerOption>
       ))}
     </div>

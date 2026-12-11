@@ -31,6 +31,10 @@
         "ta": "食[た]べた",
         "taKana": "たべた"
       },
+      "hanviet": "THỰC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/eating-v1.webp",
         "width": 512,
@@ -68,6 +72,13 @@
         "naiKana": "のまない",
         "ta": "飲[の]んだ",
         "taKana": "のんだ"
+      },
+      "hanviet": "ẨM",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Uống đồ uống hoặc thuốc: 水[みず]を〜 / 薬[くすり]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/drinking-v1.webp",
@@ -107,6 +118,13 @@
         "ta": "吸[す]った",
         "taKana": "すった"
       },
+      "hanviet": "HẤP",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Hút thuốc lá: たばこを〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/smoking-cigarette-v1.webp",
         "width": 512,
@@ -145,6 +163,10 @@
         "ta": "見[み]た",
         "taKana": "みた"
       },
+      "hanviet": "KIẾN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/watching-tv-v1.webp",
         "width": 512,
@@ -182,6 +204,13 @@
         "naiKana": "きかない",
         "ta": "聞[き]いた",
         "taKana": "きいた"
+      },
+      "hanviet": "VĂN",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Nghe nhạc/tin tức: 音楽[おんがく]を〜 / ラジオを〜 (khác với 先生[せんせい]に〜 = hỏi)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/listening-v1.webp",
@@ -221,6 +250,10 @@
         "ta": "読[よ]んだ",
         "taKana": "よんだ"
       },
+      "hanviet": "ĐỘC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/reading-v1.webp",
         "width": 512,
@@ -259,6 +292,10 @@
         "ta": "書[か]いた",
         "taKana": "かいた"
       },
+      "hanviet": "THƯ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/writing-v1.webp",
         "width": 512,
@@ -297,6 +334,10 @@
         "ta": "買[か]った",
         "taKana": "かった"
       },
+      "hanviet": "MÃI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/buying-v1.webp",
         "width": 512,
@@ -334,6 +375,13 @@
         "naiKana": "とらない",
         "ta": "撮[と]った",
         "taKana": "とった"
+      },
+      "hanviet": "TOÁT",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Chụp ảnh: 写真[しゃしん]を〜 (đồng âm với 取[と]る = lấy)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-photo-v1.webp",
@@ -373,6 +421,9 @@
         "ta": "した",
         "taKana": "した"
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/playing-tennis-v1.webp",
         "width": 512,
@@ -411,6 +462,13 @@
         "ta": "会[あ]った",
         "taKana": "あった"
       },
+      "hanviet": "HỘI",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Gặp ai: 友達[ともだち]に〜 (dùng trợ từ に, không dùng を)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/meeting-v1.webp",
         "width": 512,
@@ -436,6 +494,9 @@
           "vi": "Tôi ăn cơm."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/rice-bowl-v1.webp",
         "width": 512,
@@ -461,6 +522,10 @@
           "vi": "Tôi không ăn sáng."
         }
       },
+      "hanviet": "TRIÊU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/breakfast-v1.webp",
         "width": 512,
@@ -486,6 +551,10 @@
           "vi": "Tôi đã ăn trưa."
         }
       },
+      "hanviet": "TRÚ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lunch-v1.webp",
         "width": 512,
@@ -511,6 +580,10 @@
           "vi": "Tôi ăn tối."
         }
       },
+      "hanviet": "VÃN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dinner-v1.webp",
         "width": 512,
@@ -536,6 +609,9 @@
           "vi": "Buổi sáng tôi ăn bánh mì."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bread-v1.webp",
         "width": 512,
@@ -561,6 +637,11 @@
           "vi": "Tôi đã mua trứng."
         }
       },
+      "hanviet": "NOÃN",
+      "pitch": [
+        2,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/eggs-v1.webp",
         "width": 512,
@@ -586,6 +667,10 @@
           "vi": "Tôi ăn thịt."
         }
       },
+      "hanviet": "NHỤC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/meat-v1.webp",
         "width": 512,
@@ -611,6 +696,10 @@
           "vi": "Tôi mua cá."
         }
       },
+      "hanviet": "NGƯ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fish-v1.webp",
         "width": 512,
@@ -636,6 +725,10 @@
           "vi": "Tôi ăn rau."
         }
       },
+      "hanviet": "DÃ THÁI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/vegetables-v1.webp",
         "width": 512,
@@ -661,6 +754,10 @@
           "vi": "Tôi đã mua hoa quả."
         }
       },
+      "hanviet": "QUẢ VẬT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fruit-v1.webp",
         "width": 512,
@@ -686,6 +783,10 @@
           "vi": "Tôi uống nước."
         }
       },
+      "hanviet": "THỦY",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/water-v1.webp",
         "width": 512,
@@ -711,6 +812,10 @@
           "vi": "Anh/chị có muốn cùng uống trà không?"
         }
       },
+      "hanviet": "TRÀ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/green-tea-v1.webp",
         "width": 512,
@@ -736,6 +841,10 @@
           "vi": "Tôi uống trà đen."
         }
       },
+      "hanviet": "HỒNG TRÀ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/black-tea-v1.webp",
         "width": 512,
@@ -761,6 +870,7 @@
           "vi": "Bạn có uống sữa bò không?"
         }
       },
+      "hanviet": "NGƯU NHŨ",
       "illustration": {
         "src": "/assets/illustrations/vocab/milk-v1.webp",
         "width": 512,
@@ -786,6 +896,9 @@
           "vi": "Tôi uống nước ép."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/juice-v1.webp",
         "width": 512,
@@ -811,6 +924,9 @@
           "vi": "Cùng uống bia thôi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/beer-v1.webp",
         "width": 512,
@@ -836,6 +952,7 @@
           "vi": "Tôi không uống rượu."
         }
       },
+      "hanviet": "TỬU",
       "illustration": {
         "src": "/assets/illustrations/vocab/sake-v1.webp",
         "width": 512,
@@ -861,6 +978,9 @@
           "vi": "Tôi không hút thuốc lá."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cigarettes-v1.webp",
         "width": 512,
@@ -886,6 +1006,10 @@
           "vi": "Tôi viết thư."
         }
       },
+      "hanviet": "THỦ CHỈ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/letter-v1.webp",
         "width": 512,
@@ -911,6 +1035,9 @@
           "vi": "Tôi đã viết báo cáo."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/written-report-v1.webp",
         "width": 512,
@@ -936,6 +1063,10 @@
           "vi": "Tôi đã chụp ảnh."
         }
       },
+      "hanviet": "TẢ CHÂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/photos-v1.webp",
         "width": 512,
@@ -961,6 +1092,9 @@
           "vi": "Tôi xem video."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/videotape-v1.webp",
         "width": 512,
@@ -986,6 +1120,10 @@
           "vi": "Tôi đã mua ở cửa hàng kia."
         }
       },
+      "hanviet": "ĐIẾM",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/shop-v1.webp",
         "width": 512,
@@ -1011,6 +1149,10 @@
           "vi": "Tôi chụp ảnh ở sân vườn."
         }
       },
+      "hanviet": "ĐÌNH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/garden-v1.webp",
         "width": 512,
@@ -1036,6 +1178,10 @@
           "vi": "Tôi làm bài tập về nhà."
         }
       },
+      "hanviet": "TÚC ĐỀ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/homework-v1.webp",
         "width": 512,
@@ -1061,6 +1207,9 @@
           "vi": "Cùng chơi tennis thôi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tennis-v1.webp",
         "width": 512,
@@ -1086,6 +1235,9 @@
           "vi": "Tôi không chơi bóng đá."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/soccer-v1.webp",
         "width": 512,
@@ -1111,6 +1263,7 @@
           "vi": "Tôi đi ngắm hoa anh đào."
         }
       },
+      "hanviet": "HOA KIẾN",
       "illustration": {
         "src": "/assets/illustrations/vocab/flower-viewing-v1.webp",
         "width": 512,
@@ -1136,6 +1289,10 @@
           "vi": "Bạn mua cái gì?"
         }
       },
+      "hanviet": "HÀ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-v1.webp",
         "width": 512,
@@ -1186,6 +1343,10 @@
           "vi": "Cùng nghỉ một chút thôi."
         }
       },
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/pinching-a-little-v1.webp",
         "width": 512,
@@ -1211,6 +1372,9 @@
           "vi": "Tôi luôn ăn bánh mì."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/frequency-always-v1.webp",
         "width": 512,
@@ -1236,6 +1400,11 @@
           "vi": "Thỉnh thoảng tôi xem phim."
         }
       },
+      "hanviet": "THỜI THỜI",
+      "pitch": [
+        0,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/frequency-sometimes-v1.webp",
         "width": 512,
@@ -1286,6 +1455,11 @@
           "vi": "Vâng, được đó."
         }
       },
+      "pitch": [
+        1,
+        2,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/nodding-yes-v1.webp",
         "width": 512,
@@ -1361,6 +1535,7 @@
           "vi": "Cái gì vậy? / Có chuyện gì vậy?"
         }
       },
+      "hanviet": "HÀ",
       "illustration": {
         "src": "/assets/illustrations/vocab/responding-what-is-it-v1.webp",
         "width": 512,

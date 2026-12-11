@@ -31,6 +31,10 @@
         "ta": "置[お]いた",
         "taKana": "おいた"
       },
+      "hanviet": "TRÍ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/placing-v1.webp",
         "width": 512,
@@ -69,6 +73,10 @@
         "ta": "作[つく]った",
         "taKana": "つくった"
       },
+      "hanviet": "TÁC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/making-v1.webp",
         "width": 512,
@@ -107,6 +115,10 @@
         "ta": "売[う]った",
         "taKana": "うった"
       },
+      "hanviet": "MẠI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/selling-v1.webp",
         "width": 512,
@@ -145,6 +157,10 @@
         "ta": "知[し]った",
         "taKana": "しった"
       },
+      "hanviet": "TRI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/knowing-lightbulb-v1.webp",
         "width": 512,
@@ -182,6 +198,13 @@
         "naiKana": "すまない",
         "ta": "住[す]んだ",
         "taKana": "すんだ"
+      },
+      "hanviet": "TRÚ",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Sống ở đâu: 東京[とうきょう]に〜 (dùng に, thường chia thể ～ています)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/living-at-home-v1.webp",
@@ -221,6 +244,10 @@
         "ta": "研究[けんきゅう]した",
         "taKana": "けんきゅうした"
       },
+      "hanviet": "NGHIÊN CỨU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/research-v1.webp",
         "width": 512,
@@ -246,6 +273,10 @@
           "vi": "Tôi xem tài liệu này có được không?"
         }
       },
+      "hanviet": "TƯ LIỆU",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/documents-v1.webp",
         "width": 512,
@@ -271,6 +302,9 @@
           "vi": "Tôi nhận cuốn danh mục máy ảnh có được không?"
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/catalogue-v1.webp",
         "width": 512,
@@ -296,6 +330,10 @@
           "vi": "Tôi đã nhận bảng giờ tàu chạy ở nhà ga."
         }
       },
+      "hanviet": "THỜI KHẮC BIỂU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timetable-v1.webp",
         "width": 512,
@@ -321,6 +359,10 @@
           "vi": "Tôi đã mua quần áo ở trung tâm thương mại."
         }
       },
+      "hanviet": "PHỤC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/clothes-v1.webp",
         "width": 512,
@@ -346,6 +388,10 @@
           "vi": "Đây là sản phẩm của Nhật Bản."
         }
       },
+      "hanviet": "CHẾ PHẨM",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/conveyor-products-v1.webp",
         "width": 512,
@@ -371,6 +417,9 @@
           "vi": "Tôi đang làm phần mềm máy tính."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/software-box-disc-v1.webp",
         "width": 512,
@@ -396,6 +445,7 @@
           "vi": "Tôi dùng từ điển điện tử có được không?"
         }
       },
+      "hanviet": "ĐIỆN TỬ TỪ THƯ",
       "illustration": {
         "src": "/assets/illustrations/vocab/electronic-dictionary-v1.webp",
         "width": 512,
@@ -421,6 +471,10 @@
           "vi": "Tôi đang học kinh tế ở trường đại học."
         }
       },
+      "hanviet": "KINH TẾ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/economy-growth-chart-v1.webp",
         "width": 512,
@@ -446,6 +500,10 @@
           "vi": "Bạn có biết số điện thoại của ủy ban thành phố không?"
         }
       },
+      "hanviet": "THỊ DỊCH SỞ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/city-hall-v1.webp",
         "width": 512,
@@ -471,6 +529,10 @@
           "vi": "Tôi đang dạy tiếng Anh ở trường cấp ba."
         }
       },
+      "hanviet": "CAO HIỆU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/high-school-v1.webp",
         "width": 512,
@@ -496,6 +558,10 @@
           "vi": "Ngày mai tôi sẽ đi nha sĩ."
         }
       },
+      "hanviet": "XỈ Y GIẢ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dentist-v1.webp",
         "width": 512,
@@ -521,6 +587,10 @@
           "vi": "Anh Santos vẫn còn độc thân."
         }
       },
+      "hanviet": "ĐỘC THÂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bachelor-living-alone-v1.webp",
         "width": 512,
@@ -546,6 +616,9 @@
           "vi": "\"Xin lỗi, tôi mượn cuốn từ điển này có được không?\""
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bowing-apology-v1.webp",
         "width": 512,
@@ -571,6 +644,10 @@
           "vi": "\"Mọi người, xin hãy xem tài liệu này.\""
         }
       },
+      "hanviet": "GIAI",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/friends-group-v1.webp",
         "width": 512,
@@ -609,6 +686,11 @@
         "ta": "思[おも]い 出[だ]した",
         "taKana": "おもいだした"
       },
+      "hanviet": "TƯ XUẤT",
+      "pitch": [
+        4,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/remembering-photo-v1.webp",
         "width": 512,
@@ -647,6 +729,9 @@
         "ta": "いらっしゃった",
         "taKana": "いらっしゃった"
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/honorable-presence-v1.webp",
         "width": 512,

@@ -107,6 +107,9 @@
         "ta": "かかった",
         "taKana": "かかった"
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/costing-time-and-money-v1.webp",
         "width": 512,
@@ -145,6 +148,13 @@
         "ta": "休[やす]んだ[会社[かいしゃ]を〜]",
         "taKana": "やすんだ"
       },
+      "hanviet": "HƯU",
+      "pitch": [
+        2
+      ],
+      "notes": {
+        "vi": "Nghỉ làm ở công ty: 会社[かいしゃ]を〜 (dùng trợ từ を chỉ nơi làm/công việc mình vắng mặt, không dùng で)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/day-off-work-v1.webp",
         "width": 512,
@@ -170,6 +180,9 @@
           "vi": "Tôi đã mua một quả táo."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/one-apple-v1.webp",
         "width": 512,
@@ -195,6 +208,9 @@
           "vi": "Tôi đã ăn hai quả quýt."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/two-apples-single-v1.webp",
         "width": 512,
@@ -220,6 +236,9 @@
           "vi": "Tôi đã mua ba cái bánh mì."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/three-apples-v1.webp",
         "width": 512,
@@ -245,6 +264,9 @@
           "vi": "Có bốn cái cặp."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/four-apples-v1.webp",
         "width": 512,
@@ -270,6 +292,9 @@
           "vi": "Có năm cái hộp."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/five-apples-v1.webp",
         "width": 512,
@@ -295,6 +320,9 @@
           "vi": "Có sáu cái ghế."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/six-apples-v1.webp",
         "width": 512,
@@ -320,6 +348,9 @@
           "vi": "Tôi đã mua bảy cục tẩy."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/seven-apples-v1.webp",
         "width": 512,
@@ -345,6 +376,9 @@
           "vi": "Có tám cái đồng hồ."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/eight-apples-v1.webp",
         "width": 512,
@@ -370,6 +404,9 @@
           "vi": "Có chín quả táo."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/nine-apples-v1.webp",
         "width": 512,
@@ -395,6 +432,9 @@
           "vi": "Tôi đã mua mười quả quýt."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ten-apples-v1.webp",
         "width": 512,
@@ -420,6 +460,9 @@
           "vi": "Có bao nhiêu quả táo?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-how-many-apples-v1.webp",
         "width": 512,
@@ -445,6 +488,7 @@
           "vi": "Có một học sinh."
         }
       },
+      "hanviet": "NHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/one-person-figure-v1.webp",
         "width": 512,
@@ -470,6 +514,10 @@
           "vi": "Có hai thầy giáo."
         }
       },
+      "hanviet": "NHÂN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/two-people-standing-v1.webp",
         "width": 512,
@@ -495,6 +543,10 @@
           "vi": "Ở công ty có 10 người."
         }
       },
+      "hanviet": "NHÂN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/people-in-a-row-v1.webp",
         "width": 512,
@@ -520,6 +572,10 @@
           "vi": "Có 3 chiếc ô tô."
         }
       },
+      "hanviet": "ĐÀI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/machines-and-vehicles-v1.webp",
         "width": 512,
@@ -545,6 +601,7 @@
           "vi": "Tôi đã mua 5 con tem."
         }
       },
+      "hanviet": "MAI",
       "illustration": {
         "src": "/assets/illustrations/vocab/flat-things-v1.webp",
         "width": 512,
@@ -570,6 +627,10 @@
           "vi": "Tôi chơi tennis 2 lần 1 tuần."
         }
       },
+      "hanviet": "HỒI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/knocking-three-times-v1.webp",
         "width": 512,
@@ -595,6 +656,9 @@
           "vi": "Tôi ăn táo."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/apple-v1.webp",
         "width": 512,
@@ -645,6 +709,9 @@
           "vi": "Tôi làm bánh sandwich."
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sandwich-v1.webp",
         "width": 512,
@@ -670,6 +737,9 @@
           "vi": "Tôi thích cơm cà ri."
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/curry-rice-v1.webp",
         "width": 512,
@@ -695,6 +765,9 @@
           "vi": "Tôi mua kem."
         }
       },
+      "pitch": [
+        5
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ice-cream-v1.webp",
         "width": 512,
@@ -720,6 +793,10 @@
           "vi": "Tôi đã mua tem ở bưu điện."
         }
       },
+      "hanviet": "THIẾT THỦ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/stamps-v1.webp",
         "width": 512,
@@ -745,6 +822,9 @@
           "vi": "Tôi gửi bưu thiếp."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/postcard-v1.webp",
         "width": 512,
@@ -770,6 +850,10 @@
           "vi": "Tôi cho thư vào phong bì."
         }
       },
+      "hanviet": "PHONG ĐỒNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/envelope-v1.webp",
         "width": 512,
@@ -795,6 +879,10 @@
           "vi": "Bố mẹ tôi ở Nhật Bản."
         }
       },
+      "hanviet": "LƯỠNG THÂN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/parents-v1.webp",
         "width": 512,
@@ -820,6 +908,10 @@
           "vi": "Tôi có 3 anh chị em."
         }
       },
+      "hanviet": "HUYNH ĐỆ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/siblings-v1.webp",
         "width": 512,
@@ -845,6 +937,10 @@
           "vi": "Anh trai tôi là nhân viên công ty."
         }
       },
+      "hanviet": "HUYNH",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/older-brother-v1.webp",
         "width": 512,
@@ -870,6 +966,10 @@
           "vi": "Anh trai bạn bao nhiêu tuổi?"
         }
       },
+      "hanviet": "HUYNH",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/older-brother-v1.webp",
         "width": 512,
@@ -895,6 +995,10 @@
           "vi": "Chị gái tôi học ở đại học."
         }
       },
+      "hanviet": "TỶ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/older-sister-v1.webp",
         "width": 512,
@@ -920,6 +1024,10 @@
           "vi": "Chị gái bạn ở đâu?"
         }
       },
+      "hanviet": "TỶ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/older-sister-v1.webp",
         "width": 512,
@@ -945,6 +1053,10 @@
           "vi": "Em trai tôi là học sinh."
         }
       },
+      "hanviet": "ĐỆ",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/younger-brother-v1.webp",
         "width": 512,
@@ -970,6 +1082,7 @@
           "vi": "Em trai bạn có máy ảnh không?"
         }
       },
+      "hanviet": "ĐỆ",
       "illustration": {
         "src": "/assets/illustrations/vocab/younger-brother-v1.webp",
         "width": 512,
@@ -995,6 +1108,10 @@
           "vi": "Em gái tôi hiểu tiếng Nhật."
         }
       },
+      "hanviet": "MUỘI",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/younger-sister-v1.webp",
         "width": 512,
@@ -1020,6 +1137,7 @@
           "vi": "Em gái bạn có thích tennis không?"
         }
       },
+      "hanviet": "MUỘI",
       "illustration": {
         "src": "/assets/illustrations/vocab/younger-sister-v1.webp",
         "width": 512,
@@ -1045,6 +1163,10 @@
           "vi": "Tháng sau tôi sẽ đi nước ngoài."
         }
       },
+      "hanviet": "NGOẠI QUỐC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/foreign-country-globe-v1.webp",
         "width": 512,
@@ -1070,6 +1192,11 @@
           "vi": "Tôi là du học sinh."
         }
       },
+      "hanviet": "LƯU HỌC SINH",
+      "pitch": [
+        3,
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/international-student-v1.webp",
         "width": 512,
@@ -1095,6 +1222,9 @@
           "vi": "Trong lớp học của tôi có 20 học sinh."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/school-class-v1.webp",
         "width": 512,
@@ -1120,6 +1250,10 @@
           "vi": "Mỗi ngày tôi làm việc 8 tiếng."
         }
       },
+      "hanviet": "THỜI GIAN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/duration-hours-clock-v1.webp",
         "width": 512,
@@ -1145,6 +1279,10 @@
           "vi": "Tôi ở Nhật 3 tuần."
         }
       },
+      "hanviet": "CHU GIAN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/duration-three-weeks-v1.webp",
         "width": 512,
@@ -1170,6 +1308,7 @@
           "vi": "Tôi đã học tiếng Nhật 2 tháng."
         }
       },
+      "hanviet": "NGUYỆT",
       "illustration": {
         "src": "/assets/illustrations/vocab/duration-two-months-v1.webp",
         "width": 512,
@@ -1195,6 +1334,10 @@
           "vi": "Tôi ở Nhật 1 năm."
         }
       },
+      "hanviet": "NIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/duration-one-year-seasons-v1.webp",
         "width": 512,
@@ -1245,6 +1388,10 @@
           "vi": "Bạn đã học tiếng Nhật khoảng bao lâu?"
         }
       },
+      "pitch": [
+        0,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-how-long-hourglass-v1.webp",
         "width": 512,
@@ -1270,6 +1417,7 @@
           "vi": "Tổng cộng là 1000 yên."
         }
       },
+      "hanviet": "TOÀN BỘ",
       "illustration": {
         "src": "/assets/illustrations/vocab/total-sum-bill-v1.webp",
         "width": 512,
@@ -1295,6 +1443,9 @@
           "vi": "Mọi người cùng nhau ăn cơm."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/friends-group-v1.webp",
         "width": 512,
@@ -1370,6 +1521,7 @@
           "vi": "Thời tiết đẹp quá nhỉ."
         }
       },
+      "hanviet": "THIÊN KHÍ",
       "illustration": {
         "src": "/assets/illustrations/vocab/lovely-weather-greeting-v1.webp",
         "width": 512,
@@ -1395,6 +1547,7 @@
           "vi": "Bạn ra ngoài đấy à?"
         }
       },
+      "hanviet": "XUẤT",
       "illustration": {
         "src": "/assets/illustrations/vocab/neighbor-asking-going-out-v1.webp",
         "width": 512,
@@ -1445,6 +1598,7 @@
           "vi": "\"Tôi đi đây.\" \"Bạn đi nhé.\""
         }
       },
+      "hanviet": "HÀNH",
       "illustration": {
         "src": "/assets/illustrations/vocab/seeing-off-wave-v1.webp",
         "width": 512,
@@ -1470,6 +1624,7 @@
           "vi": "Tôi đi đây."
         }
       },
+      "hanviet": "HÀNH",
       "illustration": {
         "src": "/assets/illustrations/vocab/leaving-home-wave-v1.webp",
         "width": 512,
@@ -1495,6 +1650,10 @@
           "vi": "Tôi gửi bằng đường biển."
         }
       },
+      "hanviet": "THUYỀN TIỆN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sea-mail-v1.webp",
         "width": 512,
@@ -1520,6 +1679,11 @@
           "vi": "Cho tôi gửi bằng đường hàng không."
         }
       },
+      "hanviet": "HÀNG KHÔNG TIỆN",
+      "pitch": [
+        0,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/airmail-v1.webp",
         "width": 512,
@@ -1545,6 +1709,7 @@
           "vi": "Xin nhờ bạn việc này."
         }
       },
+      "hanviet": "NGUYỆN",
       "illustration": {
         "src": "/assets/illustrations/vocab/polite-request-hands-forward-v1.webp",
         "width": 512,

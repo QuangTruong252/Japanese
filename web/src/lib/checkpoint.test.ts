@@ -1,0 +1,134 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import type { QuestionItem } from '../types/index.ts';
+import {
+  CHECKPOINT_PASS_RATIO,
+  CHECKPOINT_QUESTION_COUNT,
+  checkpointConfig,
+  isCheckpointPassed,
+  selectCheckpointQuestions,
+} from './checkpoint.ts';
+import { isDrill } from './drills.ts';
+import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
+import { summarizeSession } from './practice.ts';
+import { generateQuestions } from './questions.ts';
+
+const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
+const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_N5_LESSONS]));
+
+const isVocabGroup = (q: QuestionItem): boolean =>
+  !isDrill(q) && q.type === 'mc';
+
+const isGrammarGroup = (q: QuestionItem): boolean =>
+  (isDrill(q) && q.type !== 'matching') || q.type === 'cloze' || q.type === 'reorder';
+
+const makeMc = (id: string, lesson = 1): QuestionItem => ({
+  id,
+  type: 'mc',
+  lesson,
+  auxiliaryLessons: [lesson],
+  targetId: `vocab-01-${id}`,
+  prompt: 'test',
+  options: ['a', 'b', 'c', 'd'],
+  answer: 'a',
+});
+
+const makeCloze = (id: string, lesson = 1): QuestionItem => ({
+  id,
+  type: 'cloze',
+  lesson,
+  auxiliaryLessons: [lesson],
+  targetId: `grammar-01-${id}`,
+  prompt: 'test ___',
+  answer: 'a',
+});
+
+test('checkpointConfig trả về cấu hình đúng cho kiểm tra chốt bài', () => {
+  const cfg = checkpointConfig(5);
+  assert.equal(cfg.mode, 'lesson');
+  assert.deepEqual(cfg.lessons, [5]);
+  assert.equal(cfg.maxLearnedLesson, 5);
+  assert.deepEqual(cfg.selectedTypes, ['mc', 'cloze', 'reorder']);
+  assert.equal(cfg.questionCount, CHECKPOINT_QUESTION_COUNT);
+  assert.deepEqual(cfg.lessonSet, { lesson: 5, part: 'checkpoint' });
+});
+
+test('isCheckpointPassed yêu cầu từ 80% trở lên và kiểm tra biên hợp lệ', () => {
+  assert.equal(CHECKPOINT_PASS_RATIO, 0.8);
+  assert.equal(isCheckpointPassed(undefined), false);
+  assert.equal(isCheckpointPassed({ correct: 0, total: 0 }), false);
+  assert.equal(isCheckpointPassed({ correct: 9, total: 12 }), false);
+  assert.equal(isCheckpointPassed({ correct: 10, total: 12 }), true);
+  assert.equal(isCheckpointPassed({ correct: 12, total: 12 }), true);
+  assert.equal(isCheckpointPassed({ correct: 13, total: 12 }), false);
+  assert.equal(isCheckpointPassed({ correct: -1, total: 12 }), false);
+  assert.equal(isCheckpointPassed({ correct: 9.5, total: 10 }), false);
+});
+
+test('selectCheckpointQuestions chọn đúng 12 câu cân bằng 5 từ vựng / 7 ngữ pháp trên toàn bộ 25 bài', () => {
+  for (let lesson = 1; lesson <= 25; lesson++) {
+    const picked = selectCheckpointQuestions(pool, lesson, () => 0.42);
+    assert.equal(picked.length, CHECKPOINT_QUESTION_COUNT, `Bài ${lesson} phải đủ 12 câu`);
+    assert.ok(picked.every((q) => q.lesson === lesson));
+    assert.ok(picked.every((q) => q.type !== 'matching'), `Bài ${lesson} không được chứa matching`);
+
+    const ids = new Set(picked.map((q) => q.id));
+    assert.equal(ids.size, CHECKPOINT_QUESTION_COUNT);
+
+    const vocabCount = picked.filter(isVocabGroup).length;
+    const grammarCount = picked.filter(isGrammarGroup).length;
+    assert.equal(vocabCount, 5);
+    assert.equal(grammarCount, 7);
+  }
+});
+
+test('selectCheckpointQuestions bù chéo cả 2 chiều và khử trùng trước khi cắt', () => {
+  const synthGrammarShort: QuestionItem[] = [
+    ...Array.from({ length: 12 }, (_, i) => makeMc(`v-${i + 1}`)),
+    makeCloze('g-1'),
+    makeCloze('g-2'),
+  ];
+  const pickedFromVocab = selectCheckpointQuestions(synthGrammarShort, 1, () => 0.25);
+  assert.equal(pickedFromVocab.length, CHECKPOINT_QUESTION_COUNT);
+  assert.equal(pickedFromVocab.filter(isVocabGroup).length, 10);
+  assert.equal(pickedFromVocab.filter(isGrammarGroup).length, 2);
+
+  const synthDupBeforeLimit: QuestionItem[] = [
+    ...Array.from({ length: 12 }, () => makeMc('v-dup')),
+    ...Array.from({ length: 11 }, (_, i) => makeMc(`v-${i + 1}`)),
+  ];
+  const pickedDup = selectCheckpointQuestions(synthDupBeforeLimit, 1, () => 0.99999);
+  assert.equal(pickedDup.length, CHECKPOINT_QUESTION_COUNT);
+  assert.equal(new Set(pickedDup.map((q) => q.id)).size, CHECKPOINT_QUESTION_COUNT);
+});
+
+test('chấm điểm checkpoint qua summarizeSession đúng 12 đơn vị', () => {
+  const picked = selectCheckpointQuestions(pool, 2, () => 0.42);
+  const results = picked.map((q, idx) => ({
+    targetId: q.targetId,
+    targetType: 'vocab' as const,
+    isCorrect: idx < 10,
+    elapsedMs: 1000,
+    usedHint: false,
+    questionId: q.id,
+  }));
+  const session = summarizeSession(checkpointConfig(2), results, 60);
+  assert.equal(session.totalQuestions, 12);
+  assert.equal(session.correctCount, 10);
+  assert.equal(isCheckpointPassed({ correct: session.correctCount, total: session.totalQuestions }), true);
+});
+
+test('selectCheckpointQuestions bù chéo khi một nhóm thiếu và không trùng câu', () => {
+  const synthetic: QuestionItem[] = [
+    makeMc('v-1'),
+    makeMc('v-2'),
+    makeMc('v-1'), // trùng id để kiểm tra khử trùng lặp
+    ...Array.from({ length: 12 }, (_, i) => makeCloze(`g-${i + 1}`)),
+  ];
+
+  const picked = selectCheckpointQuestions(synthetic, 1, () => 0.25);
+  assert.equal(picked.length, CHECKPOINT_QUESTION_COUNT);
+  assert.equal(new Set(picked.map((q) => q.id)).size, CHECKPOINT_QUESTION_COUNT);
+  assert.equal(picked.filter(isVocabGroup).length, 2);
+  assert.equal(picked.filter(isGrammarGroup).length, 10);
+});

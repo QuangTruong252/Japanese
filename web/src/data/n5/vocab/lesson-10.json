@@ -30,6 +30,9 @@
         "ta": "あった",
         "taKana": "あった"
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/items-on-desk-v1.webp",
         "width": 512,
@@ -68,6 +71,9 @@
         "ta": "いた",
         "taKana": "いた"
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/living-presence-classroom-v1.webp",
         "width": 512,
@@ -93,6 +99,9 @@
           "vi": "Có nhiều loại đồ uống."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/assorted-bottles-variety-v1.webp",
         "width": 512,
@@ -118,6 +127,7 @@
           "vi": "Ở đằng kia có người đàn ông."
         }
       },
+      "hanviet": "NAM NHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/man-v1.webp",
         "width": 512,
@@ -143,6 +153,7 @@
           "vi": "Người phụ nữ kia là ai?"
         }
       },
+      "hanviet": "NỮ NHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/woman-v1.webp",
         "width": 512,
@@ -168,6 +179,10 @@
           "vi": "Có một cậu bé."
         }
       },
+      "hanviet": "NAM TỬ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/boy-v1.webp",
         "width": 512,
@@ -193,6 +208,10 @@
           "vi": "Có bé gái ở công viên."
         }
       },
+      "hanviet": "NỮ TỬ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/girl-v1.webp",
         "width": 512,
@@ -218,6 +237,10 @@
           "vi": "Có con chó ở bên ngoài."
         }
       },
+      "hanviet": "KHUYỂN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dog-v1.webp",
         "width": 512,
@@ -243,6 +266,10 @@
           "vi": "Con mèo ở trong hộp."
         }
       },
+      "hanviet": "MIÊU",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-v1.webp",
         "width": 512,
@@ -268,6 +295,9 @@
           "vi": "Ở sở thú có gấu trúc."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/panda-v1.webp",
         "width": 512,
@@ -293,6 +323,10 @@
           "vi": "Con voi to."
         }
       },
+      "hanviet": "TƯỢNG",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/elephant-v1.webp",
         "width": 512,
@@ -318,6 +352,10 @@
           "vi": "Trong vườn có cái cây."
         }
       },
+      "hanviet": "MỘC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tree-v1.webp",
         "width": 512,
@@ -343,6 +381,11 @@
           "vi": "Trên bàn có nhiều đồ vật."
         }
       },
+      "hanviet": "VẬT",
+      "pitch": [
+        2,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/everyday-miscellaneous-objects-v1.webp",
         "width": 512,
@@ -368,6 +411,10 @@
           "vi": "Không có pin cho điều khiển từ xa."
         }
       },
+      "hanviet": "ĐIỆN TRÌ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/batteries-v1.webp",
         "width": 512,
@@ -393,6 +440,10 @@
           "vi": "Trong hộp có cái gì?"
         }
       },
+      "hanviet": "TƯƠNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/box-v1.webp",
         "width": 512,
@@ -418,6 +469,10 @@
           "vi": "Công tắc điện ở đâu?"
         }
       },
+      "pitch": [
+        2,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/light-switch-v1.webp",
         "width": 512,
@@ -443,6 +498,10 @@
           "vi": "Trong tủ lạnh có hoa quả."
         }
       },
+      "hanviet": "LÃNH TÀNG KHỐ",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/refrigerator-v1.webp",
         "width": 512,
@@ -468,6 +527,9 @@
           "vi": "Trên bàn ăn có cuốn sách."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dining-table-v1.webp",
         "width": 512,
@@ -493,6 +555,9 @@
           "vi": "Dưới giường có con mèo."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bed-v1.webp",
         "width": 512,
@@ -518,6 +583,10 @@
           "vi": "Trên giá sách có bức ảnh."
         }
       },
+      "hanviet": "BẰNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/shelf-v1.webp",
         "width": 512,
@@ -543,6 +612,9 @@
           "vi": "Trước cửa có người."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/door-v1.webp",
         "width": 512,
@@ -568,6 +640,10 @@
           "vi": "Gần cửa sổ có cái bàn."
         }
       },
+      "hanviet": "SONG",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/window-v1.webp",
         "width": 512,
@@ -593,6 +669,9 @@
           "vi": "Trước nhà ga có hộp thư bưu điện."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/post-box-v1.webp",
         "width": 512,
@@ -618,6 +697,9 @@
           "vi": "Đằng kia có tòa nhà cao tầng."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tall-building-v1.webp",
         "width": 512,
@@ -643,6 +725,9 @@
           "vi": "Trong cửa hàng tiện lợi có máy ATM."
         }
       },
+      "pitch": [
+        5
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/atm-v1.webp",
         "width": 512,
@@ -668,6 +753,9 @@
           "vi": "Cửa hàng tiện lợi ở đâu?"
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/convenience-store-v1.webp",
         "width": 512,
@@ -693,6 +781,10 @@
           "vi": "Trong công viên có trẻ em."
         }
       },
+      "hanviet": "CÔNG VIÊN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/park-v1.webp",
         "width": 512,
@@ -718,6 +810,11 @@
           "vi": "Tôi uống cà phê ở quán cà phê."
         }
       },
+      "hanviet": "KHIẾT TRÀ ĐIẾM",
+      "pitch": [
+        3,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/coffee-shop-v1.webp",
         "width": 512,
@@ -743,6 +840,10 @@
           "vi": "Cửa hàng bánh mì ở gần nhà ga."
         }
       },
+      "hanviet": "ỐC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/neighborhood-shopfront-v1.webp",
         "width": 512,
@@ -768,6 +869,10 @@
           "vi": "Bến đón taxi ở đằng kia."
         }
       },
+      "hanviet": "THỪA TRƯỜNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bus-stop-v1.webp",
         "width": 512,
@@ -793,6 +898,10 @@
           "vi": "Tôi ở tỉnh Chiba."
         }
       },
+      "hanviet": "HUYỆN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/prefecture-boundary-map-v1.webp",
         "width": 512,
@@ -818,6 +927,11 @@
           "vi": "Trên bàn có cái bút."
         }
       },
+      "hanviet": "THƯỢNG",
+      "pitch": [
+        0,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-on-box-v1.webp",
         "width": 512,
@@ -843,6 +957,10 @@
           "vi": "Dưới ghế có con chó."
         }
       },
+      "hanviet": "HẠ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-under-box-v1.webp",
         "width": 512,
@@ -868,6 +986,10 @@
           "vi": "Trước mặt tôi có thầy giáo."
         }
       },
+      "hanviet": "TIỀN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-in-front-of-box-v1.webp",
         "width": 512,
@@ -893,6 +1015,10 @@
           "vi": "Phía sau nhà có ngọn núi."
         }
       },
+      "hanviet": "HẬU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-behind-box-v1.webp",
         "width": 512,
@@ -918,6 +1044,10 @@
           "vi": "Bên phải có nhà vệ sinh."
         }
       },
+      "hanviet": "HỮU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/direction-right-v1.webp",
         "width": 512,
@@ -943,6 +1073,10 @@
           "vi": "Bên trái có ngân hàng."
         }
       },
+      "hanviet": "TẢ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/direction-left-v1.webp",
         "width": 512,
@@ -968,6 +1102,10 @@
           "vi": "Trong cặp có cuốn sách."
         }
       },
+      "hanviet": "TRUNG",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-inside-box-v1.webp",
         "width": 512,
@@ -993,6 +1131,10 @@
           "vi": "Bên ngoài có ai thế?"
         }
       },
+      "hanviet": "NGOẠI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-outside-box-v1.webp",
         "width": 512,
@@ -1018,6 +1160,10 @@
           "vi": "Bên cạnh ngân hàng có bưu điện."
         }
       },
+      "hanviet": "LÂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-beside-box-v1.webp",
         "width": 512,
@@ -1043,6 +1189,11 @@
           "vi": "Gần nhà có siêu thị."
         }
       },
+      "hanviet": "CẬN",
+      "pitch": [
+        2,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-near-house-v1.webp",
         "width": 512,
@@ -1068,6 +1219,10 @@
           "vi": "Giữa hiệu sách và ngân hàng có quán cà phê."
         }
       },
+      "hanviet": "GIAN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-between-boxes-v1.webp",
         "width": 512,
@@ -1143,6 +1298,9 @@
           "vi": "Có nước mắm không?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fish-sauce-bottle-v1.webp",
         "width": 512,
@@ -1168,6 +1326,9 @@
           "vi": "Quầy bánh mì ở đâu?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/store-department-corner-v1.webp",
         "width": 512,
@@ -1193,6 +1354,7 @@
           "vi": "Nó ở trên kệ dưới cùng."
         }
       },
+      "hanviet": "HẠ",
       "illustration": {
         "src": "/assets/illustrations/vocab/cat-lowest-shelf-v1.webp",
         "width": 512,

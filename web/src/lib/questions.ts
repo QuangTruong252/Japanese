@@ -2,6 +2,8 @@ import type { Lesson, VocabWord, QuestionItem, MatchingPair } from '../types/ind
 import { containsKanji, stripFurigana, toKanaSentence } from './japanese.ts';
 import { pickDistractors, type DistractorCandidate } from './distractors.ts';
 import { drillQuestions } from './drills.ts';
+import { conjugationQuestions } from './conjugation.ts';
+import { BLANK } from './prompt-lines.ts';
 import { splitReorderBlocks } from './reorder-blocks.ts';
 
 export const CONFUSION_PARTICLES: Record<string, string[]> = {
@@ -15,6 +17,7 @@ export const CONFUSION_PARTICLES: Record<string, string[]> = {
   も: ['は', 'と', 'が', 'を', 'に'],
   から: ['まで', 'に', 'で', 'へ', 'と'],
   まで: ['から', 'に', 'へ', 'で', 'を'],
+  の: ['は', 'が', 'に', 'で', 'と'],
   や: ['と', 'も', 'の', 'に', 'で'],
 };
 
@@ -29,15 +32,42 @@ export const PARTICLE_ROMAJI: Record<string, string> = {
   も: 'mo',
   から: 'kara',
   まで: 'made',
+  の: 'no',
   や: 'ya',
 };
 
+const PRE_PARTICLE_HIRAGANA =
+  'これ|それ|あれ|どれ|ここ|そこ|あそこ|どこ|こちら|そちら|あちら|どちら|だれ|なに|いつ|さん|ちゃん|くん|わたし|あなた|かれ|かのじょ|みんな|きのう|きょう|あした|いま|まえ|うしろ|なか|そと|うえ|した|となり|ちかく|みぎ|ひだり';
+
 export const PARTICLE_PATTERN = new RegExp(
-  `(?<=\\]|[\\u30a1-\\u30f3\\u30fc])(${Object.keys(CONFUSION_PARTICLES).join('|')})(?=[ \\u30000-9\\uff10-\\uff19\\u4e00-\\u9fa5\\u3005\\u30a1-\\u30f3「])`,
+  `(?<=\\]|[\\u30a1-\\u30f3\\u30fc]|${PRE_PARTICLE_HIRAGANA})(${Object.keys(CONFUSION_PARTICLES).join('|')})(?=[ \\u30000-9\\uff10-\\uff19\\u4e00-\\u9fa5\\u3005\\u30a1-\\u30f3「])`,
   'g'
 );
 
-const BLANK = '＿＿＿';
+const PARTICLE_BANK_ORDER = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで', 'の', 'や'] as const;
+
+const buildParticleBank = (particle: string): string[] => {
+  const bank = new Set<string>([particle]);
+  for (const p of CONFUSION_PARTICLES[particle] ?? []) {
+    if (bank.size >= 6) break;
+    bank.add(p);
+  }
+  for (const p of PARTICLE_BANK_ORDER) {
+    if (bank.size >= 6) break;
+    bank.add(p);
+  }
+  const ordered: string[] = PARTICLE_BANK_ORDER.filter((p) => bank.has(p));
+  for (const p of bank) {
+    if (!ordered.includes(p)) ordered.push(p);
+  }
+  return ordered;
+};
+
+const wordTypeGroup = (type: VocabWord['type']): string =>
+  type.startsWith('verb-') ? 'verb' : type;
+
+const pickRandom = <T>(items: readonly T[], count: number): T[] =>
+  [...items].sort(() => Math.random() - 0.5).slice(0, count);
 
 export const buildAuxiliaryIndex = (vocabByLesson: Map<number, VocabWord[]>): Map<string, number> => {
   const index = new Map<string, number>();
@@ -101,17 +131,23 @@ export const generateQuestions = (
 
   // Chuẩn bị distractor pool cho từ vựng
   const allVocabCandidates: DistractorCandidate[] = [];
-  const allMeaningCandidates: { meaning: string; lesson: number }[] = [];
+  const allWordEntries: { word: string; stripped: string; meaning: string; group: string }[] = [];
 
   for (const words of vocabByLesson.values()) {
     for (const w of words) {
+      const stripped = stripFurigana(w.word);
       allVocabCandidates.push({
         kana: w.kana,
         type: w.type,
-        stripped: stripFurigana(w.word),
+        stripped,
       });
       if (w.meaning.vi) {
-        allMeaningCandidates.push({ meaning: w.meaning.vi, lesson: w.lesson });
+        allWordEntries.push({
+          word: w.word,
+          stripped,
+          meaning: w.meaning.vi,
+          group: wordTypeGroup(w.type),
+        });
       }
     }
   }
@@ -146,13 +182,29 @@ export const generateQuestions = (
         });
       }
 
+      const group = wordTypeGroup(word.type);
+
       // 1.2 MC Meaning: prompt = word with furigana, options = meaning.vi
-      const otherMeanings = allMeaningCandidates
-        .filter((c) => c.meaning !== word.meaning.vi)
-        .map((c) => c.meaning);
-      const meaningDistractors = otherMeanings
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3);
+      // Ưu tiên từ nhiễu cùng nhóm loại từ để tránh lộ đáp án theo từ loại; chỉ bổ sung nhóm khác khi thiếu.
+      const sameGroupMeanings = [
+        ...new Set(
+          allWordEntries
+            .filter((c) => c.meaning !== word.meaning.vi && c.group === group)
+            .map((c) => c.meaning)
+        ),
+      ];
+      const meaningDistractors = pickRandom(sameGroupMeanings, 3);
+      if (meaningDistractors.length < 3) {
+        const picked = new Set(meaningDistractors);
+        const otherGroupMeanings = [
+          ...new Set(
+            allWordEntries
+              .filter((c) => c.meaning !== word.meaning.vi && c.group !== group && !picked.has(c.meaning))
+              .map((c) => c.meaning)
+          ),
+        ];
+        meaningDistractors.push(...pickRandom(otherGroupMeanings, 3 - meaningDistractors.length));
+      }
 
       questions.push({
         id: `mc-mean-${targetId}`,
@@ -165,6 +217,44 @@ export const generateQuestions = (
         options: [word.meaning.vi, ...meaningDistractors].sort(),
         answer: word.meaning.vi,
       });
+
+      // 1.3 MC Việt → Nhật: prompt = meaning.vi, options = word (ưu tiên cùng nhóm loại từ)
+      if (word.meaning.vi) {
+        const sameGroupWords = new Map<string, string>();
+        for (const c of allWordEntries) {
+          if (c.stripped !== strippedWord && c.meaning !== word.meaning.vi && c.group === group && !sameGroupWords.has(c.stripped)) {
+            sameGroupWords.set(c.stripped, c.word);
+          }
+        }
+        const pickedSame = pickRandom([...sameGroupWords.entries()], 3);
+        const viJpDistractors = pickedSame.map(([, w]) => w);
+        if (viJpDistractors.length < 3) {
+          const seenStripped = new Set<string>([strippedWord, ...pickedSame.map(([s]) => s)]);
+          const otherGroupWords = new Map<string, string>();
+          for (const c of allWordEntries) {
+            if (!seenStripped.has(c.stripped) && c.meaning !== word.meaning.vi && c.group !== group && !otherGroupWords.has(c.stripped)) {
+              otherGroupWords.set(c.stripped, c.word);
+            }
+          }
+          viJpDistractors.push(...pickRandom([...otherGroupWords.values()], 3 - viJpDistractors.length));
+        }
+
+        if (viJpDistractors.length >= 1) {
+          questions.push({
+            id: `mc-vi-jp-${targetId}`,
+            type: 'mc',
+            lesson: lessonNum,
+            auxiliaryLessons: [lessonNum],
+            targetId,
+            prompt: word.meaning.vi,
+            context: 'Chọn từ tiếng Nhật đúng',
+            options: [word.word, ...viJpDistractors].sort(),
+            answer: word.word,
+            explanationJp: word.word,
+            explanationVi: `${word.kana} · ${word.meaning.vi}`,
+          });
+        }
+      }
     });
 
     // 2. Dạng Matching từ Vocab (chia từng nhóm 4-5 từ cùng bài)
@@ -211,15 +301,15 @@ export const generateQuestions = (
         const matches = [...example.jp.matchAll(PARTICLE_PATTERN)];
         matches.forEach((match, matchIdx) => {
           const particle = match[1]!;
+          // Không khoét も trong いつも khi nối với kanji phía sau.
+          if (particle === 'も' && example.jp.slice(Math.max(0, match.index! - 2), match.index!) === 'いつ') return;
           const romaji = PARTICLE_ROMAJI[particle] ?? particle;
           const targetId = `particle-${romaji}`;
           const prompt = `${example.jp.slice(0, match.index)}${BLANK}${example.jp.slice(
             match.index! + particle.length
           )}`;
 
-          const distractors = (CONFUSION_PARTICLES[particle] ?? [])
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3);
+          const distractors = pickRandom(CONFUSION_PARTICLES[particle] ?? [], 3);
 
           questions.push({
             id: `cloze-${pad2(lessonNum)}-${point.id}-${exIdx}-${matchIdx}`,
@@ -232,6 +322,7 @@ export const generateQuestions = (
             options: [particle, ...distractors].sort(),
             answer: particle,
             acceptedVariants: [particle],
+            particleBank: buildParticleBank(particle),
             explanationVi: example.translation.vi,
             explanationJp: example.jp,
           });
@@ -280,6 +371,9 @@ export const generateQuestions = (
 
   // 4. Bài tập kiểu sách (nội dung viết tay, không sinh)
   questions.push(...drillQuestions(lessons));
+
+  // 5. Bài tập chia thể động từ & tính từ theo mốc bài học
+  questions.push(...conjugationQuestions(lessons, vocabByLesson));
 
   questionsCache.set(cacheKey, questions);
   return questions;

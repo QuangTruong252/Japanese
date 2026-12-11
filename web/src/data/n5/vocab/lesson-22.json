@@ -31,6 +31,13 @@
         "ta": "着[き]た",
         "taKana": "きた"
       },
+      "hanviet": "TRƯỚC",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Mặc quần áo (ví dụ áo sơ mi hoặc áo khoác): シャツを〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-jacket-v1.webp",
         "width": 512,
@@ -68,6 +75,12 @@
         "naiKana": "はかない",
         "ta": "はいた",
         "taKana": "はいた"
+      },
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Mặc/mang phần thân dưới (quần, váy, giày, tất): ズボンを〜 / 靴[くつ]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-shoes-v1.webp",
@@ -107,6 +120,12 @@
         "ta": "かぶった",
         "taKana": "かぶった"
       },
+      "pitch": [
+        2
+      ],
+      "notes": {
+        "vi": "Đội lên đầu: 帽子[ぼうし]を〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-hat-v1.webp",
         "width": 512,
@@ -144,6 +163,12 @@
         "naiKana": "かけない",
         "ta": "かけた[眼鏡[めがね]を〜]",
         "taKana": "かけた"
+      },
+      "pitch": [
+        2
+      ],
+      "notes": {
+        "vi": "Đeo kính: 眼鏡[めがね]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-glasses-v1.webp",
@@ -183,6 +208,9 @@
         "ta": "した[ネクタイを〜]",
         "taKana": "した"
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tying-necktie-v1.webp",
         "width": 512,
@@ -221,6 +249,10 @@
         "ta": "生[う]まれた",
         "taKana": "うまれた"
       },
+      "hanviet": "SINH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/newborn-baby-v1.webp",
         "width": 512,
@@ -246,6 +278,9 @@
           "vi": "Trường của chúng tôi thì lớn."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/we-together-v1.webp",
         "width": 512,
@@ -271,6 +306,9 @@
           "vi": "Vì trời lạnh nên tôi mặc áo khoác."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/coat-v1.webp",
         "width": 512,
@@ -296,6 +334,9 @@
           "vi": "Tôi mặc chiếc áo len mà chị gái đã làm."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sweater-v1.webp",
         "width": 512,
@@ -321,6 +362,9 @@
           "vi": "Anh ấy đang mặc bộ âu phục."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/suit-v1.webp",
         "width": 512,
@@ -346,6 +390,10 @@
           "vi": "Người đang đội mũ là chị Karina."
         }
       },
+      "hanviet": "MÃO TỬ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hat-v1.webp",
         "width": 512,
@@ -371,6 +419,10 @@
           "vi": "Tôi thích người đeo kính."
         }
       },
+      "hanviet": "NHÃN KÍNH",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/glasses-v1.webp",
         "width": 512,
@@ -396,6 +448,9 @@
           "vi": "Chiếc bánh ngọt mẹ làm rất ngon."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/strawberry-cake-v1.webp",
         "width": 512,
@@ -421,6 +476,10 @@
           "vi": "Tôi ăn hộp cơm bento vợ làm."
         }
       },
+      "hanviet": "BIỆN ĐƯƠNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lunch-v1.webp",
         "width": 512,
@@ -446,6 +505,10 @@
           "vi": "Tôi đã mua một con robot mới."
         }
       },
+      "pitch": [
+        1,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/robot-v1.webp",
         "width": 512,
@@ -471,6 +534,10 @@
           "vi": "Anh ấy là người có khiếu hài hước."
         }
       },
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/humorous-storyteller-laugh-v1.webp",
         "width": 512,
@@ -496,6 +563,10 @@
           "vi": "Ngày mai tôi bận (không thuận tiện)."
         }
       },
+      "hanviet": "ĐÔ HỢP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/schedule-conflict-convenience-v1.webp",
         "width": 512,
@@ -596,6 +667,7 @@
           "vi": "Quý khách đang tìm kiếm món gì ạ?"
         }
       },
+      "hanviet": "THÁM",
       "illustration": {
         "src": "/assets/illustrations/vocab/shop-clerk-assisting-customer-v1.webp",
         "width": 512,
@@ -621,6 +693,9 @@
           "vi": "Vậy thì, xin cho tôi xem cái này."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/then-deciding-gesture-v1.webp",
         "width": 512,
@@ -646,6 +721,9 @@
           "vi": "Đây là chiếc máy ảnh được làm ở Đức."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-kore-v1.webp",
         "width": 512,
@@ -671,6 +749,10 @@
           "vi": "Căn phòng này tiền thuê nhà cao."
         }
       },
+      "hanviet": "GIA NHẪM",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/apartment-rent-envelope-key-v1.webp",
         "width": 512,
@@ -696,6 +778,9 @@
           "vi": "Trong ngôi nhà mới có phòng bếp liền phòng ăn."
         }
       },
+      "pitch": [
+        6
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dining-kitchen-v1.webp",
         "width": 512,
@@ -721,6 +806,10 @@
           "vi": "Phòng của tôi là phòng kiểu Nhật."
         }
       },
+      "hanviet": "HÒA THẤT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/japanese-style-room-v1.webp",
         "width": 512,
@@ -746,6 +835,10 @@
           "vi": "Tôi đã cất chăn đệm vào tủ âm tường."
         }
       },
+      "hanviet": "ÁP NHẬP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/oshiire-closet-v1.webp",
         "width": 512,
@@ -771,6 +864,10 @@
           "vi": "Mỗi tối tôi ngủ trên chăn đệm kiểu Nhật."
         }
       },
+      "hanviet": "BỐ ĐOÀN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/futon-v1.webp",
         "width": 512,
@@ -821,6 +918,7 @@
           "vi": "Bạn đã từng đến Vạn Lý Trường Thành chưa?"
         }
       },
+      "hanviet": "VẠN LÝ TRƯỜNG THÀNH",
       "illustration": {
         "src": "/assets/illustrations/vocab/great-wall-v1.webp",
         "width": 512,

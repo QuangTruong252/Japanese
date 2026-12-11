@@ -31,6 +31,10 @@
         "ta": "起[お]きた",
         "taKana": "おきた"
       },
+      "hanviet": "KHỞI",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wake-up-v1.webp",
         "width": 512,
@@ -69,6 +73,10 @@
         "ta": "寝[ね]た",
         "taKana": "ねた"
       },
+      "hanviet": "TẨM",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sleep-v1.webp",
         "width": 512,
@@ -107,6 +115,10 @@
         "ta": "働[はたら]いた",
         "taKana": "はたらいた"
       },
+      "hanviet": "ĐỘNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/work-v1.webp",
         "width": 512,
@@ -144,6 +156,13 @@
         "naiKana": "やすまない",
         "ta": "休[やす]んだ",
         "taKana": "やすんだ"
+      },
+      "hanviet": "HƯU",
+      "pitch": [
+        2
+      ],
+      "notes": {
+        "vi": "Nghỉ làm/nghỉ học: 会社[かいしゃ]を〜 / 学校[がっこう]を〜 (dùng trợ từ を)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/rest-v1.webp",
@@ -183,6 +202,10 @@
         "ta": "勉強[べんきょう]した",
         "taKana": "べんきょうした"
       },
+      "hanviet": "MIỄN CƯỠNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/study-v1.webp",
         "width": 512,
@@ -221,6 +244,10 @@
         "ta": "終[お]わった",
         "taKana": "おわった"
       },
+      "hanviet": "CHUNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/finishing-work-v1.webp",
         "width": 512,
@@ -246,6 +273,9 @@
           "vi": "Trung tâm thương mại mở cửa từ 10 giờ đến 8 giờ."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/department-store-v1.webp",
         "width": 512,
@@ -271,6 +301,10 @@
           "vi": "Ngân hàng mở cửa từ 9 giờ."
         }
       },
+      "hanviet": "NGÂN HÀNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bank-v1.webp",
         "width": 512,
@@ -296,6 +330,10 @@
           "vi": "Bưu điện ở phía nào?"
         }
       },
+      "hanviet": "BƯU TIỆN CỤC",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/post-office-v1.webp",
         "width": 512,
@@ -321,6 +359,10 @@
           "vi": "Thư viện mở cửa từ 9 giờ đến 5 giờ."
         }
       },
+      "hanviet": "ĐỒ THƯ QUÁN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/library-v1.webp",
         "width": 512,
@@ -346,6 +388,10 @@
           "vi": "Bảo tàng mỹ thuật nghỉ."
         }
       },
+      "hanviet": "MỸ THUẬT QUÁN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/art-museum-v1.webp",
         "width": 512,
@@ -371,6 +417,10 @@
           "vi": "Bây giờ là 4 giờ."
         }
       },
+      "hanviet": "KIM",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/looking-at-watch-now-v1.webp",
         "width": 512,
@@ -396,6 +446,10 @@
           "vi": "Bây giờ là 4 giờ."
         }
       },
+      "hanviet": "THỜI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/clock-hour-v1.webp",
         "width": 512,
@@ -421,6 +475,7 @@
           "vi": "Bây giờ là 4 giờ 5 phút."
         }
       },
+      "hanviet": "PHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/clock-minute-v1.webp",
         "width": 512,
@@ -446,6 +501,10 @@
           "vi": "Tôi ngủ lúc 10 rưỡi."
         }
       },
+      "hanviet": "BÁN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/clock-half-past-v1.webp",
         "width": 512,
@@ -471,6 +530,10 @@
           "vi": "Bây giờ là mấy giờ?"
         }
       },
+      "hanviet": "HÀ THỜI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-time-v1.webp",
         "width": 512,
@@ -496,6 +559,10 @@
           "vi": "Bây giờ là mấy giờ mấy phút?"
         }
       },
+      "hanviet": "HÀ PHÂN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-minute-v1.webp",
         "width": 512,
@@ -521,6 +588,10 @@
           "vi": "Tôi đã thức dậy lúc 9 giờ sáng."
         }
       },
+      "hanviet": "NGỌ TIỀN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/morning-sun-v1.webp",
         "width": 512,
@@ -546,6 +617,10 @@
           "vi": "Tôi học bài vào buổi chiều."
         }
       },
+      "hanviet": "NGỌ HẬU",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/afternoon-sun-v1.webp",
         "width": 512,
@@ -571,6 +646,10 @@
           "vi": "Tôi thức dậy lúc 6 giờ sáng."
         }
       },
+      "hanviet": "TRIÊU",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/morning-v1.webp",
         "width": 512,
@@ -596,6 +675,10 @@
           "vi": "Kết thúc lúc 12 giờ trưa."
         }
       },
+      "hanviet": "TRÚ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/noon-v1.webp",
         "width": 512,
@@ -621,6 +704,7 @@
           "vi": "Buổi tối tôi ngủ lúc 10 giờ."
         }
       },
+      "hanviet": "VÃN DẠ",
       "illustration": {
         "src": "/assets/illustrations/vocab/night-v1.webp",
         "width": 512,
@@ -646,6 +730,9 @@
           "vi": "Tôi đã làm việc hôm kia."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-day-day-before-yesterday-v1.webp",
         "width": 512,
@@ -671,6 +758,9 @@
           "vi": "Hôm qua tôi đã học bài."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-day-yesterday-v1.webp",
         "width": 512,
@@ -696,6 +786,9 @@
           "vi": "Hôm nay là thứ hai."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-day-today-v1.webp",
         "width": 512,
@@ -721,6 +814,9 @@
           "vi": "Ngày mai tôi không làm việc."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-day-tomorrow-v1.webp",
         "width": 512,
@@ -746,6 +842,9 @@
           "vi": "Ngày kia là ngày nghỉ."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/timeline-day-day-after-tomorrow-v1.webp",
         "width": 512,
@@ -771,6 +870,9 @@
           "vi": "Sáng nay tôi đã thức dậy lúc 6 giờ."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/brushing-teeth-morning-v1.webp",
         "width": 512,
@@ -796,6 +898,10 @@
           "vi": "Tối nay tôi sẽ học bài."
         }
       },
+      "hanviet": "KIM VÃN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/moonlit-window-v1.webp",
         "width": 512,
@@ -821,6 +927,10 @@
           "vi": "Ngày mai là ngày nghỉ."
         }
       },
+      "hanviet": "HƯU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/day-off-work-v1.webp",
         "width": 512,
@@ -846,6 +956,10 @@
           "vi": "Giờ nghỉ trưa bắt đầu từ 12 giờ."
         }
       },
+      "hanviet": "TRÚ HƯU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lunch-break-v1.webp",
         "width": 512,
@@ -871,6 +985,10 @@
           "vi": "Kỳ thi là ngày mai."
         }
       },
+      "hanviet": "THÍ NGHIỆM",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/exam-v1.webp",
         "width": 512,
@@ -896,6 +1014,11 @@
           "vi": "Cuộc họp kết thúc lúc 3 giờ."
         }
       },
+      "hanviet": "HỘI NGHỊ",
+      "pitch": [
+        1,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/meeting-room-v1.webp",
         "width": 512,
@@ -921,6 +1044,11 @@
           "vi": "Bộ phim bắt đầu từ 2 giờ chiều."
         }
       },
+      "hanviet": "ÁNH HỌA",
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/movie-v1.webp",
         "width": 512,
@@ -946,6 +1074,11 @@
           "vi": "Mỗi sáng tôi thức dậy lúc 6 giờ."
         }
       },
+      "hanviet": "MỖI TRIÊU",
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/brushing-teeth-morning-v1.webp",
         "width": 512,
@@ -971,6 +1104,11 @@
           "vi": "Mỗi tối tôi đều học bài."
         }
       },
+      "hanviet": "MỖI VÃN",
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/moonlit-window-v1.webp",
         "width": 512,
@@ -996,6 +1134,10 @@
           "vi": "Mỗi ngày tôi đều làm việc."
         }
       },
+      "hanviet": "MỖI NHẬT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/every-day-calendar-v1.webp",
         "width": 512,
@@ -1021,6 +1163,10 @@
           "vi": "Hôm nay là thứ hai."
         }
       },
+      "hanviet": "NGUYỆT DIỆU NHẬT",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/monday-moon-v1.webp",
         "width": 512,
@@ -1046,6 +1192,10 @@
           "vi": "Tôi học bài vào thứ ba."
         }
       },
+      "hanviet": "HỎA DIỆU NHẬT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tuesday-fire-v1.webp",
         "width": 512,
@@ -1071,6 +1221,10 @@
           "vi": "Thứ tư là ngày nghỉ."
         }
       },
+      "hanviet": "THỦY DIỆU NHẬT",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wednesday-water-v1.webp",
         "width": 512,
@@ -1096,6 +1250,10 @@
           "vi": "Tôi làm việc vào thứ năm."
         }
       },
+      "hanviet": "MỘC DIỆU NHẬT",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/thursday-tree-v1.webp",
         "width": 512,
@@ -1121,6 +1279,10 @@
           "vi": "Là buổi tối thứ sáu."
         }
       },
+      "hanviet": "KIM DIỆU NHẬT",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/friday-gold-v1.webp",
         "width": 512,
@@ -1146,6 +1308,10 @@
           "vi": "Thứ bảy tôi không làm việc."
         }
       },
+      "hanviet": "THỔ DIỆU NHẬT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/saturday-earth-v1.webp",
         "width": 512,
@@ -1171,6 +1337,10 @@
           "vi": "Chủ nhật là ngày nghỉ."
         }
       },
+      "hanviet": "NHẬT DIỆU NHẬT",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sunday-sun-v1.webp",
         "width": 512,
@@ -1196,6 +1366,10 @@
           "vi": "Hôm nay là thứ mấy?"
         }
       },
+      "hanviet": "HÀ DIỆU NHẬT",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/what-weekday-v1.webp",
         "width": 512,
@@ -1221,6 +1395,9 @@
           "vi": "Ngân hàng mở cửa từ 9 giờ."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/starting-point-from-v1.webp",
         "width": 512,
@@ -1296,6 +1473,7 @@
           "vi": "Vất vả nhỉ."
         }
       },
+      "hanviet": "ĐẠI BIẾN",
       "illustration": {
         "src": "/assets/illustrations/vocab/overwhelmed-work-v1.webp",
         "width": 512,
@@ -1321,6 +1499,10 @@
           "vi": "Số điện thoại là số mấy?"
         }
       },
+      "hanviet": "PHIÊN HIỆU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/number-id-tag-v1.webp",
         "width": 512,
@@ -1346,6 +1528,10 @@
           "vi": "Số điện thoại là số mấy?"
         }
       },
+      "hanviet": "HÀ PHIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-what-number-v1.webp",
         "width": 512,

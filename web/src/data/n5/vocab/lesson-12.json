@@ -18,6 +18,10 @@
           "vi": "Bài kiểm tra này dễ."
         }
       },
+      "hanviet": "GIẢN ĐƠN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/easy-v1.webp",
         "width": 512,
@@ -43,6 +47,10 @@
           "vi": "Nhà tôi gần nhà ga."
         }
       },
+      "hanviet": "CẬN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/distance-near-v1.webp",
         "width": 512,
@@ -68,6 +76,10 @@
           "vi": "Trường đại học xa nhà ga."
         }
       },
+      "hanviet": "VIỄN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/distance-far-v1.webp",
         "width": 512,
@@ -93,6 +105,10 @@
           "vi": "Tàu Shinkansen thì nhanh."
         }
       },
+      "hanviet": "TỐC TẢO",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fast-hare-v1.webp",
         "width": 512,
@@ -118,6 +134,11 @@
           "vi": "Sáng nay xe buýt đến muộn."
         }
       },
+      "hanviet": "TRÌ",
+      "pitch": [
+        0,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/slow-tortoise-v1.webp",
         "width": 512,
@@ -143,6 +164,11 @@
           "vi": "Chủ nhật thì đông người."
         }
       },
+      "hanviet": "ĐA",
+      "pitch": [
+        1,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/crowd-v1.webp",
         "width": 512,
@@ -168,6 +194,10 @@
           "vi": "Hôm nay thì ít học sinh."
         }
       },
+      "hanviet": "THIỂU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/few-students-v1.webp",
         "width": 512,
@@ -193,6 +223,10 @@
           "vi": "Mùa xuân thì ấm áp."
         }
       },
+      "hanviet": "NOÃN ÔN",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/warm-v1.webp",
         "width": 512,
@@ -218,6 +252,10 @@
           "vi": "Mùa thu thì mát mẻ."
         }
       },
+      "hanviet": "LƯƠNG",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cool-breeze-v1.webp",
         "width": 512,
@@ -243,6 +281,10 @@
           "vi": "Cái bánh này ngọt."
         }
       },
+      "hanviet": "CAM",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sweet-cake-v1.webp",
         "width": 512,
@@ -268,6 +310,10 @@
           "vi": "Món ăn Thái Lan thì cay."
         }
       },
+      "hanviet": "TÂN",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/spicy-food-v1.webp",
         "width": 512,
@@ -293,6 +339,10 @@
           "vi": "Cái cặp này nặng."
         }
       },
+      "hanviet": "TRỌNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/heavy-v1.webp",
         "width": 512,
@@ -318,6 +368,10 @@
           "vi": "Cái máy tính này nhẹ."
         }
       },
+      "hanviet": "KHINH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/light-v1.webp",
         "width": 512,
@@ -368,6 +422,11 @@
           "vi": "Trong các mùa, tôi thích mùa xuân nhất."
         }
       },
+      "hanviet": "QUÝ TIẾT",
+      "pitch": [
+        2,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/four-seasons-tree-v1.webp",
         "width": 512,
@@ -393,6 +452,10 @@
           "vi": "Tôi thích mùa xuân."
         }
       },
+      "hanviet": "XUÂN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/spring-v1.webp",
         "width": 512,
@@ -418,6 +481,10 @@
           "vi": "Mùa hè thì nóng."
         }
       },
+      "hanviet": "HẠ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/summer-v1.webp",
         "width": 512,
@@ -443,6 +510,10 @@
           "vi": "Mùa thu thì mát mẻ."
         }
       },
+      "hanviet": "THU",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/autumn-v1.webp",
         "width": 512,
@@ -468,6 +539,10 @@
           "vi": "Mùa đông thì lạnh."
         }
       },
+      "hanviet": "ĐÔNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/winter-v1.webp",
         "width": 512,
@@ -493,6 +568,10 @@
           "vi": "Hôm qua thời tiết đẹp."
         }
       },
+      "hanviet": "THIÊN KHÍ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/weather-v1.webp",
         "width": 512,
@@ -518,6 +597,10 @@
           "vi": "Hôm qua trời mưa."
         }
       },
+      "hanviet": "VŨ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/rain-v1.webp",
         "width": 512,
@@ -543,6 +626,10 @@
           "vi": "Tuyết đẹp."
         }
       },
+      "hanviet": "TUYẾT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/snow-v1.webp",
         "width": 512,
@@ -568,6 +655,10 @@
           "vi": "Hôm nay trời nhiều mây."
         }
       },
+      "hanviet": "ĐÀM",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cloudy-v1.webp",
         "width": 512,
@@ -593,6 +684,9 @@
           "vi": "Khách sạn này sạch đẹp."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hotel-v1.webp",
         "width": 512,
@@ -618,6 +712,10 @@
           "vi": "Sân bay thì xa."
         }
       },
+      "hanviet": "KHÔNG CẢNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/airport-v1.webp",
         "width": 512,
@@ -643,6 +741,10 @@
           "vi": "Mùa hè tôi đi biển."
         }
       },
+      "hanviet": "HẢI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sea-v1.webp",
         "width": 512,
@@ -668,6 +770,10 @@
           "vi": "Trên thế giới, bạn thích nơi nào nhất?"
         }
       },
+      "hanviet": "THẾ GIỚI",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/globe-v1.webp",
         "width": 512,
@@ -693,6 +799,9 @@
           "vi": "Hôm qua tôi đã tổ chức tiệc."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/party-v1.webp",
         "width": 512,
@@ -718,6 +827,10 @@
           "vi": "Lễ hội hôm qua rất náo nhiệt."
         }
       },
+      "hanviet": "TẾ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/festival-v1.webp",
         "width": 512,
@@ -743,6 +856,10 @@
           "vi": "Lẩu Sukiyaki thì ngon."
         }
       },
+      "hanviet": "THIÊU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sukiyaki-v1.webp",
         "width": 512,
@@ -768,6 +885,10 @@
           "vi": "Tôi ăn Sashimi."
         }
       },
+      "hanviet": "THÍCH THÂN",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sashimi-v1.webp",
         "width": 512,
@@ -818,6 +939,9 @@
           "vi": "Tôi đã ăn Tempura."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tempura-v1.webp",
         "width": 512,
@@ -843,6 +967,10 @@
           "vi": "Thịt lợn và thịt bò, bạn thích loại nào hơn?"
         }
       },
+      "hanviet": "ĐỒN NHỤC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/pork-v1.webp",
         "width": 512,
@@ -868,6 +996,10 @@
           "vi": "Tôi thích thịt gà."
         }
       },
+      "hanviet": "NHỤC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/chicken-meat-v1.webp",
         "width": 512,
@@ -893,6 +1025,10 @@
           "vi": "Thịt bò thì đắt."
         }
       },
+      "hanviet": "NGƯU NHỤC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/beef-v1.webp",
         "width": 512,
@@ -918,6 +1054,10 @@
           "vi": "Chanh thì chua."
         }
       },
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lemon-v1.webp",
         "width": 512,
@@ -943,6 +1083,10 @@
           "vi": "Tôi học cắm hoa Ikebana."
         }
       },
+      "hanviet": "SINH HOA",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ikebana-v1.webp",
         "width": 512,
@@ -968,6 +1112,10 @@
           "vi": "Lá phong đỏ rất đẹp."
         }
       },
+      "hanviet": "HỒNG DIỆP",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/maple-leaves-v1.webp",
         "width": 512,
@@ -993,6 +1141,9 @@
           "vi": "Cà phê và hồng trà, bạn thích loại nào hơn?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/comparing-two-choices-v1.webp",
         "width": 512,
@@ -1043,6 +1194,10 @@
           "vi": "Trong các môn thể thao, tôi thích bóng đá nhất."
         }
       },
+      "pitch": [
+        2,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/podium-number-one-trophy-v1.webp",
         "width": 512,
@@ -1068,6 +1223,9 @@
           "vi": "Nhật Bản lạnh hơn Việt Nam nhiều."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/balance-scale-tilted-far-v1.webp",
         "width": 512,
@@ -1093,6 +1251,10 @@
           "vi": "Tôi đã đi Nhật Bản lần đầu tiên."
         }
       },
+      "hanviet": "SƠ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/first-time-passport-stamp-v1.webp",
         "width": 512,
@@ -1143,6 +1305,10 @@
           "vi": "\"Bạn đã về đấy à.\""
         }
       },
+      "hanviet": "QUY",
+      "pitch": [
+        6
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/welcome-home-v1.webp",
         "width": 512,
@@ -1168,6 +1334,7 @@
           "vi": "Ồ, đông người thật đấy nhỉ."
         }
       },
+      "hanviet": "NHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/marveling-huge-crowd-v1.webp",
         "width": 512,
@@ -1193,6 +1360,7 @@
           "vi": "Tôi rất mệt."
         }
       },
+      "hanviet": "BÌ",
       "illustration": {
         "src": "/assets/illustrations/vocab/tired-v1.webp",
         "width": 512,
@@ -1218,6 +1386,10 @@
           "vi": "Lễ hội Gion là một lễ hội nổi tiếng."
         }
       },
+      "hanviet": "KỲ VIÊN TẾ",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/gion-festival-float-v1.webp",
         "width": 512,
@@ -1243,6 +1415,9 @@
           "vi": "Tôi đã đi Hồng Kông."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hong-kong-junk-boat-v1.webp",
         "width": 512,

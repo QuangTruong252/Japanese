@@ -31,6 +31,9 @@
         "ta": "できた",
         "taKana": "できた"
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/can-do-thumbs-up-v1.webp",
         "width": 512,
@@ -69,6 +72,10 @@
         "ta": "洗[あら]った",
         "taKana": "あらった"
       },
+      "hanviet": "TẨY",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/washing-hands-v1.webp",
         "width": 512,
@@ -106,6 +113,13 @@
         "naiKana": "ひかない",
         "ta": "弾[ひ]いた",
         "taKana": "ひいた"
+      },
+      "hanviet": "ĐÀN",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Chơi nhạc cụ phím/dây: ピアノを〜 / ギターを〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/playing-piano-v1.webp",
@@ -145,6 +159,10 @@
         "ta": "歌[うた]った",
         "taKana": "うたった"
       },
+      "hanviet": "CA",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/singing-v1.webp",
         "width": 512,
@@ -183,6 +201,10 @@
         "ta": "集[あつ]めた",
         "taKana": "あつめた"
       },
+      "hanviet": "TẬP",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/stamp-collection-v1.webp",
         "width": 512,
@@ -221,6 +243,10 @@
         "ta": "捨[す]てた",
         "taKana": "すてた"
       },
+      "hanviet": "XẢ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/throwing-away-v1.webp",
         "width": 512,
@@ -259,6 +285,10 @@
         "ta": "換[か]えた",
         "taKana": "かえた"
       },
+      "hanviet": "HOÁN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/currency-exchange-v1.webp",
         "width": 512,
@@ -297,6 +327,10 @@
         "ta": "運転[うんてん]した",
         "taKana": "うんてんした"
       },
+      "hanviet": "VẬN CHUYỂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/driving-v1.webp",
         "width": 512,
@@ -335,6 +369,10 @@
         "ta": "予約[よやく]した",
         "taKana": "よやくした"
       },
+      "hanviet": "DỰ ƯỚC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/booking-reservation-v1.webp",
         "width": 512,
@@ -360,6 +398,9 @@
           "vi": "Sở thích của tôi là chơi đàn piano."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/upright-piano-v1.webp",
         "width": 512,
@@ -410,6 +451,10 @@
           "vi": "Phải trả bằng tiền mặt."
         }
       },
+      "hanviet": "HIỆN KIM",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cash-wallet-v1.webp",
         "width": 512,
@@ -435,6 +480,10 @@
           "vi": "Sở thích của tôi là nghe nhạc."
         }
       },
+      "hanviet": "THÚ VỊ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hobbies-collection-v1.webp",
         "width": 512,
@@ -460,6 +509,10 @@
           "vi": "Trước khi ngủ, tôi viết nhật ký."
         }
       },
+      "hanviet": "NHẬT KÝ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/diary-v1.webp",
         "width": 512,
@@ -485,6 +538,10 @@
           "vi": "Trước khi ngủ, tôi cầu nguyện."
         }
       },
+      "hanviet": "KỲ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/praying-v1.webp",
         "width": 512,
@@ -510,6 +567,10 @@
           "vi": "Anh ấy là trưởng phòng của công ty."
         }
       },
+      "hanviet": "KHÓA TRƯỞNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/section-chief-v1.webp",
         "width": 512,
@@ -535,6 +596,10 @@
           "vi": "Trưởng ban đang ở trong phòng."
         }
       },
+      "hanviet": "BỘ TRƯỞNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/department-director-v1.webp",
         "width": 512,
@@ -560,6 +625,10 @@
           "vi": "Giám đốc không biết lái xe."
         }
       },
+      "hanviet": "XÃ TRƯỞNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/company-president-v1.webp",
         "width": 512,
@@ -585,6 +654,10 @@
           "vi": "Tôi thích động vật."
         }
       },
+      "hanviet": "ĐỘNG VẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/animals-v1.webp",
         "width": 512,
@@ -610,6 +683,10 @@
           "vi": "Bạn có biết cưỡi ngựa không?"
         }
       },
+      "hanviet": "MÃ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/horse-v1.webp",
         "width": 512,
@@ -635,6 +712,9 @@
           "vi": "Có thể đặt khách sạn trên mạng Internet."
         }
       },
+      "pitch": [
+        5
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/internet-wifi-v1.webp",
         "width": 512,
@@ -660,6 +740,10 @@
           "vi": "Tôi thích động vật. Đặc biệt là tôi thích ngựa."
         }
       },
+      "hanviet": "ĐẶC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/especially-spotlight-horse-v1.webp",
         "width": 512,
@@ -685,6 +769,9 @@
           "vi": "\"Thế cơ à, tuyệt vời quá nhỉ.\""
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/amazed-reaction-hee-v1.webp",
         "width": 512,
@@ -735,6 +822,9 @@
           "vi": "Ở Nhật Bản mãi mà không thể nhìn thấy ngựa."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/looking-far-in-vain-binoculars-v1.webp",
         "width": 512,
@@ -785,6 +875,9 @@
           "vi": "Tôi nhất định muốn đi Nhật Bản."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/eager-determination-japan-v1.webp",
         "width": 512,
@@ -810,6 +903,10 @@
           "vi": "Tôi hát bài hát của quê hương."
         }
       },
+      "hanviet": "CỐ HƯƠNG",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hometown-v1.webp",
         "width": 512,

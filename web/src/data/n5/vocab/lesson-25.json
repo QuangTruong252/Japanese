@@ -31,6 +31,11 @@
         "ta": "考[かんが]えた",
         "taKana": "かんがえた"
       },
+      "hanviet": "KHẢO",
+      "pitch": [
+        4,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/thinking-v1.webp",
         "width": 512,
@@ -68,6 +73,14 @@
         "naiKana": "つかない",
         "ta": "着[つ]いた",
         "taKana": "ついた"
+      },
+      "hanviet": "TRƯỚC",
+      "pitch": [
+        1,
+        2
+      ],
+      "notes": {
+        "vi": "Đến nơi nào: 駅[えき]に〜 / 空港[くうこう]に〜 (dùng trợ từ に)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/arriving-station-v1.webp",
@@ -107,6 +120,7 @@
         "ta": "取[と]った[年[とし]を〜]",
         "taKana": "としをとった"
       },
+      "hanviet": "THỦ",
       "illustration": {
         "src": "/assets/illustrations/vocab/growing-older-v1.webp",
         "width": 512,
@@ -145,6 +159,10 @@
         "ta": "足[た]りた",
         "taKana": "たりた"
       },
+      "hanviet": "TÚC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sufficient-exact-money-bill-v1.webp",
         "width": 512,
@@ -170,6 +188,10 @@
           "vi": "Nếu được nghỉ thì tôi sẽ về quê."
         }
       },
+      "hanviet": "ĐIỀN XÁ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/countryside-v1.webp",
         "width": 512,
@@ -195,6 +217,9 @@
           "vi": "Nếu có cơ hội, tôi muốn đi Anh."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/open-door-opportunity-v1.webp",
         "width": 512,
@@ -220,6 +245,10 @@
           "vi": "Nếu có một trăm triệu yên, tôi sẽ mua nhà."
         }
       },
+      "hanviet": "ỨC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hundred-million-money-mountain-v1.webp",
         "width": 512,
@@ -245,6 +274,9 @@
           "vi": "Giả sử nếu rảnh rỗi thì xin hãy giúp tôi."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/supposing-what-if-dream-v1.webp",
         "width": 512,
@@ -270,6 +302,10 @@
           "vi": "Dù có tra từ điển cũng không hiểu ý nghĩa."
         }
       },
+      "hanviet": "Ý VỊ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dictionary-meaning-lightbulb-v1.webp",
         "width": 512,
@@ -295,6 +331,9 @@
           "vi": "“A lô, anh Yamada phải không?”"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/phone-call-v1.webp",
         "width": 512,
@@ -320,6 +359,10 @@
           "vi": "Nếu chuyển công tác đến Tokyo thì tôi sẽ thấy buồn."
         }
       },
+      "hanviet": "CHUYỂN CẦN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/job-transfer-v1.webp",
         "width": 512,
@@ -370,6 +413,10 @@
           "vi": "Nếu rảnh thì xin hãy đến chơi."
         }
       },
+      "hanviet": "HẠ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/free-time-v1.webp",
         "width": 512,
@@ -395,6 +442,7 @@
           "vi": "Cảm ơn vì đã luôn giúp đỡ tôi suốt thời gian qua."
         }
       },
+      "hanviet": "THẾ THOẠI",
       "illustration": {
         "src": "/assets/illustrations/vocab/deep-bow-thanks-v1.webp",
         "width": 512,
@@ -433,6 +481,10 @@
         "ta": "頑張[がんば]った",
         "taKana": "がんばった"
       },
+      "hanviet": "NGOAN TRƯƠNG",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/determination-fist-v1.webp",
         "width": 512,
@@ -458,6 +510,7 @@
           "vi": "Chúc bạn luôn mạnh khỏe."
         }
       },
+      "hanviet": "NGUYÊN KHÍ",
       "illustration": {
         "src": "/assets/illustrations/vocab/waving-farewell-v1.webp",
         "width": 512,
@@ -483,6 +536,9 @@
           "vi": "Dù về Việt Nam, tôi vẫn sẽ học tiếng Nhật."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/one-pillar-pagoda-v1.webp",
         "width": 512,

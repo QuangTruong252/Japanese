@@ -31,6 +31,10 @@
         "ta": "要[い]った[ビザが〜]",
         "taKana": "いった"
       },
+      "hanviet": "YẾU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/passport-visa-stamp-v1.webp",
         "width": 512,
@@ -69,6 +73,10 @@
         "ta": "調[しら]べた",
         "taKana": "しらべた"
       },
+      "hanviet": "ĐIỀU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/looking-up-v1.webp",
         "width": 512,
@@ -107,6 +115,13 @@
         "ta": "修理[しゅうり]した",
         "taKana": "しゅうりした"
       },
+      "hanviet": "TU LÝ",
+      "pitch": [
+        1
+      ],
+      "masuPitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/repairing-bicycle-v1.webp",
         "width": 512,
@@ -132,6 +147,10 @@
           "vi": "Mình ăn bánh mì mỗi sáng."
         }
       },
+      "hanviet": "BỘC",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/self-pointing-man-v1.webp",
         "width": 512,
@@ -157,6 +176,10 @@
           "vi": "Cậu đã đi đâu ngày hôm qua vậy?"
         }
       },
+      "hanviet": "QUÂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/addressing-listener-v1.webp",
         "width": 512,
@@ -182,6 +205,10 @@
           "vi": "Cậu Miller bây giờ đang ở trong phòng."
         }
       },
+      "hanviet": "QUÂN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/calling-schoolboy-kun-v1.webp",
         "width": 512,
@@ -207,6 +234,9 @@
           "vi": "\"Cậu ăn cơm chưa?\" \"Ừ, mình ăn rồi.\""
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/nodding-yes-v1.webp",
         "width": 512,
@@ -232,6 +262,10 @@
           "vi": "\"Cậu rảnh không?\" \"Không, mình không rảnh.\""
         }
       },
+      "pitch": [
+        0,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/waving-no-v1.webp",
         "width": 512,
@@ -257,6 +291,9 @@
           "vi": "Tôi không hiểu ý nghĩa của từ này."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/words-speech-bubbles-notebook-v1.webp",
         "width": 512,
@@ -282,6 +319,10 @@
           "vi": "Tôi muốn mua áo Kimono."
         }
       },
+      "hanviet": "TRƯỚC VẬT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kimono-v1.webp",
         "width": 512,
@@ -307,6 +348,9 @@
           "vi": "Tôi đã nhận được visa Mỹ."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/visa-v1.webp",
         "width": 512,
@@ -332,6 +376,10 @@
           "vi": "Lúc đầu tôi không hiểu tiếng Nhật."
         }
       },
+      "hanviet": "SƠ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/race-track-starting-line-v1.webp",
         "width": 512,
@@ -357,6 +405,10 @@
           "vi": "Kết thúc của bộ phim thì như thế nào?"
         }
       },
+      "hanviet": "CHUNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/race-track-finish-line-v1.webp",
         "width": 512,
@@ -382,6 +434,9 @@
           "vi": "Chỗ này thì mát mẻ."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-koko-v1.webp",
         "width": 512,
@@ -407,6 +462,9 @@
           "vi": "Chỗ đó có nóng không?"
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-soko-v1.webp",
         "width": 512,
@@ -432,6 +490,9 @@
           "vi": "Chúng ta hãy nghỉ ngơi ở đằng kia nhé."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-asoko-v1.webp",
         "width": 512,
@@ -457,6 +518,9 @@
           "vi": "Biển và núi, cậu thích nơi nào hơn?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/comparing-two-choices-v1.webp",
         "width": 512,
@@ -507,6 +571,9 @@
           "vi": "Mình đã làm món cà ri, cậu ăn không?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/casual-offering-curry-v1.webp",
         "width": 512,
@@ -582,6 +649,9 @@
           "vi": "Tôi đã mua nhiều thứ ở cửa hàng bách hóa."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/assorted-bottles-variety-v1.webp",
         "width": 512,

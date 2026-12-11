@@ -31,6 +31,9 @@
         "ta": "くれた",
         "taKana": "くれた"
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/gift-for-me-v1.webp",
         "width": 512,
@@ -69,6 +72,10 @@
         "ta": "直[なお]した",
         "taKana": "なおした"
       },
+      "hanviet": "TRỰC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/repairing-bicycle-v1.webp",
         "width": 512,
@@ -107,6 +114,7 @@
         "ta": "連[つ]れて 行[い]った",
         "taKana": "つれていった"
       },
+      "hanviet": "LIÊN HÀNH",
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-child-along-v1.webp",
         "width": 512,
@@ -145,6 +153,7 @@
         "ta": "連[つ]れて 来[き]た",
         "taKana": "つれてきた"
       },
+      "hanviet": "LIÊN LAI",
       "illustration": {
         "src": "/assets/illustrations/vocab/bringing-friend-v1.webp",
         "width": 512,
@@ -183,6 +192,10 @@
         "ta": "送[おく]った[人[ひと]を〜]",
         "taKana": "おくった"
       },
+      "hanviet": "TỐNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/seeing-off-v1.webp",
         "width": 512,
@@ -221,6 +234,10 @@
         "ta": "紹介[しょうかい]した",
         "taKana": "しょうかいした"
       },
+      "hanviet": "THIỆU GIỚI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/introducing-v1.webp",
         "width": 512,
@@ -259,6 +276,13 @@
         "ta": "案内[あんない]した",
         "taKana": "あんないした"
       },
+      "hanviet": "ÁN NỘI",
+      "pitch": [
+        3
+      ],
+      "masuPitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/guiding-tourist-v1.webp",
         "width": 512,
@@ -297,6 +321,10 @@
         "ta": "説明[せつめい]した",
         "taKana": "せつめいした"
       },
+      "hanviet": "THUYẾT MINH",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/explaining-machine-v1.webp",
         "width": 512,
@@ -322,6 +350,9 @@
           "vi": "Tôi đã chỉ đường giúp cho cụ ông kia."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/elderly-man-v1.webp",
         "width": 512,
@@ -347,6 +378,9 @@
           "vi": "Cụ bà đi dạo công viên mỗi ngày."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/elderly-woman-v1.webp",
         "width": 512,
@@ -372,6 +406,10 @@
           "vi": "Bạn bè đã giúp tôi chuẩn bị cho chuyến du lịch."
         }
       },
+      "hanviet": "CHUẨN BỊ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/packing-suitcase-v1.webp",
         "width": 512,
@@ -397,6 +435,10 @@
           "vi": "Tôi đã được bạn bè giúp đỡ việc chuyển nhà."
         }
       },
+      "hanviet": "DẪN VIỆT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/moving-house-v1.webp",
         "width": 512,
@@ -422,6 +464,10 @@
           "vi": "Mẹ đã cho tôi bánh kẹo ngon."
         }
       },
+      "hanviet": "QUẢ TỬ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sweets-v1.webp",
         "width": 512,
@@ -447,6 +493,9 @@
           "vi": "Tôi đã từng ở homestay tại Nhật Bản."
         }
       },
+      "pitch": [
+        5
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/homestay-v1.webp",
         "width": 512,
@@ -472,6 +521,10 @@
           "vi": "Tôi đã làm xong toàn bộ bài tập về nhà."
         }
       },
+      "hanviet": "TOÀN BỘ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/complete-set-all-v1.webp",
         "width": 512,
@@ -497,6 +550,7 @@
           "vi": "Tôi đã tự mình nấu ăn."
         }
       },
+      "hanviet": "TỰ PHÂN",
       "illustration": {
         "src": "/assets/illustrations/vocab/tying-shoes-by-oneself-v1.webp",
         "width": 512,
@@ -547,6 +601,10 @@
           "vi": "Vào Ngày của Mẹ, tôi đã mua hoa tặng mẹ."
         }
       },
+      "hanviet": "MẪU NHẬT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/mothers-day-carnation-v1.webp",
         "width": 512,

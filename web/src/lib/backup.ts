@@ -1,8 +1,9 @@
 import { db } from './db.ts';
+import { mergeBookmarks, validateBookmarkItem } from './bookmarks.ts';
 import { validateAnswerHistoryEntry, type AnswerHistoryEntry } from './weak-points.ts';
 import { loadSettings, type AppSettings } from './settings.ts';
 import { clearAccountLink, getOwnerUserId, signOut } from './sync.ts';
-import type { PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
+import type { BookmarkItem, PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
 import { mergeTranslationSessions, TRANSLATION_CONFIG_KEY, validateTranslationSession, type TranslationSession } from './translation-session.ts';
 import { mergeComprehensionSessions, validateComprehensionSession, type ComprehensionSession } from './comprehension-session.ts';
 import type { ReadingSession } from '../types/reading.ts';
@@ -25,6 +26,7 @@ export interface ExportFile {
   comprehensionSessions: ComprehensionSession[];
   readingSessions: ReadingSession[];
   answerHistory: AnswerHistoryEntry[];
+  bookmarks?: BookmarkItem[];
 }
 
 export interface ParsedImportData {
@@ -44,6 +46,8 @@ export interface ParsedImportData {
   skippedComprehensionSessionsCount?: number;
   readingSessions?: ReadingSession[];
   answerHistory?: AnswerHistoryEntry[];
+  bookmarks?: BookmarkItem[];
+  skippedBookmarksCount?: number;
   skippedReadingSessionsCount?: number;
   skippedWritingCardsCount: number;
   skippedReviewItemsCount: number;
@@ -284,7 +288,12 @@ export function parseAndValidateImport(
 
   // Mảng đọc rỗng tường minh là yêu cầu xóa bảng đọc nên không phải "không có dữ liệu".
   const emptyReadingOnly = Array.isArray(obj.readingSessions) && rawReading.length === 0;
-  if (validReviewItems.length === 0 && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && !emptyReadingOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
+  const rawBookmarks = Array.isArray(obj.bookmarks) ? obj.bookmarks : [];
+  const validBookmarks = rawBookmarks.map(validateBookmarkItem).filter((b): b is BookmarkItem => b !== null);
+  const keepBookmarks = Array.isArray(obj.bookmarks) && (rawBookmarks.length === 0 || validBookmarks.length > 0);
+  const emptyBookmarksOnly = Array.isArray(obj.bookmarks) && rawBookmarks.length === 0;
+
+  if (validReviewItems.length === 0 && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && validBookmarks.length === 0 && !emptyReadingOnly && !emptyBookmarksOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
     return {
       ok: false,
       code: 'NO_VALID_DATA',
@@ -311,6 +320,8 @@ export function parseAndValidateImport(
       skippedComprehensionSessionsCount: rawComprehension.length - comprehension.length,
       ...(keepReading ? { readingSessions: reading } : {}),
       ...(Array.isArray(rawHistory) ? { answerHistory: answerHistory as AnswerHistoryEntry[] } : {}),
+      ...(keepBookmarks ? { bookmarks: validBookmarks } : {}),
+      skippedBookmarksCount: rawBookmarks.length - validBookmarks.length,
       skippedReadingSessionsCount: rawReading.length - reading.length,
       skippedWritingCardsCount,
       skippedReviewItemsCount,
@@ -368,7 +379,7 @@ export function mergePracticeSessions(
 }
 
 export async function createExportData(): Promise<ExportFile> {
-  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, comprehensionSessions, readingSessions, answerHistory] = await Promise.all([
+  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, comprehensionSessions, readingSessions, answerHistory, bookmarks] = await Promise.all([
     db.reviewItems.toArray(),
     db.practiceSessions.toArray(),
     db.writingCards.toArray(),
@@ -377,6 +388,7 @@ export async function createExportData(): Promise<ExportFile> {
     db.comprehensionSessions.toArray(),
     db.readingSessions.toArray(),
     db.answerHistory.toArray(),
+    db.bookmarks.toArray(),
   ]);
 
   const settings = loadSettings();
@@ -394,6 +406,7 @@ export async function createExportData(): Promise<ExportFile> {
     comprehensionSessions,
     readingSessions,
     answerHistory,
+    bookmarks,
   };
 }
 
@@ -433,7 +446,7 @@ export async function executeImport(
   let readingCount = 0;
   let readingDuplicates = 0;
 
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks], async () => {
     if (mode === 'replace') {
       await db.reviewItems.clear();
       await db.practiceSessions.clear();
@@ -509,6 +522,14 @@ export async function executeImport(
       await db.answerHistory.bulkAdd([...unique.values()].filter((entry) => !existingIds.has(entry.id)));
     }
 
+    if (importData.bookmarks !== undefined) {
+      const nextBookmarks = mode === 'replace'
+        ? importData.bookmarks
+        : mergeBookmarks(await db.bookmarks.toArray(), importData.bookmarks);
+      if (mode === 'replace') await db.bookmarks.clear();
+      await db.bookmarks.bulkPut(nextBookmarks);
+    }
+
     const pendingId =
       typeof crypto !== 'undefined' && crypto.randomUUID
         ? crypto.randomUUID()
@@ -550,7 +571,7 @@ export async function wipeAllLocalData(): Promise<void> {
 }
 
 export async function executeWipeAllData(): Promise<void> {
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks], async () => {
     await db.reviewItems.clear();
     await db.practiceSessions.clear();
     await db.pendingSync.clear();
@@ -561,6 +582,7 @@ export async function executeWipeAllData(): Promise<void> {
     await db.readingSessions.clear();
     await db.answerHistory.clear();
     await db.lessonSetResults.clear();
+    await db.bookmarks.clear();
   });
 
   if (typeof window !== 'undefined') {

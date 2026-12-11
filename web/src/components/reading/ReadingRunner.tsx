@@ -96,6 +96,27 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     finally { setBusy(false); }
   }, [busy, current.id, current.revision, current.questionIndex]);
 
+  // Nộp đáp án và sang câu kế tiếp (hoặc màn kết quả ở câu cuối) chỉ với 1 lần nhấn.
+  const submitAndAdvance = useCallback(async () => {
+    if (busy || !current.selectedOptionId) return;
+    setBusy(true);
+    setFailed(null);
+    try {
+      const submitRes = await updateReading(current.id, { type: 'submit' }, { revision: current.revision, questionIndex: current.questionIndex });
+      if (!('session' in submitRes)) {
+        setBroken(submitRes.status === 'missing' ? 'Phiên đọc không còn trên máy' : 'Phiên đọc này bị lỗi, không ghi tiếp được');
+        return;
+      }
+      const submitted = submitRes.session;
+      setWritten(submitted);
+      if (!submitted.completedAt && submitted.answers.length > submitted.questionIndex) {
+        const nextRes = await updateReading(submitted.id, { type: 'next' }, { revision: submitted.revision, questionIndex: submitted.questionIndex });
+        if ('session' in nextRes) setWritten(nextRes.session);
+      }
+    } catch { setFailed({ type: 'submit' }); }
+    finally { setBusy(false); }
+  }, [busy, current.id, current.revision, current.questionIndex, current.selectedOptionId]);
+
   const changeDisplay = (next: ReadingDisplay) => {
     // Chuỗi đang phát đã chốt tốc độ và giọng lúc bấm Nghe; dừng thay vì phát tiếp theo cài đặt cũ (người học bấm Nghe lại).
     if (next.speed !== display.speed || next.passageVoice !== display.passageVoice) stopClip();
@@ -206,7 +227,10 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
                       {!failed && (answered ? (
                         <Button ref={nextButton} size="quiz" disabled={busy} onClick={() => void send({ type: 'next' })}>Tiếp theo<ArrowRight aria-hidden="true" /></Button>
                       ) : (
-                        <Button size="quiz" disabled={!current.selectedOptionId || busy} onClick={() => void send({ type: 'submit' })}>Trả lời<ArrowRight aria-hidden="true" /></Button>
+                        <Button size="quiz" disabled={!current.selectedOptionId || busy} onClick={() => void submitAndAdvance()}>
+                          {current.questionIndex < total - 1 ? 'Tiếp theo' : 'Xem kết quả'}
+                          <ArrowRight aria-hidden="true" />
+                        </Button>
                       ))}
                     </div>
                   )}

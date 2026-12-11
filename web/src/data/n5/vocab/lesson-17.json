@@ -31,6 +31,13 @@
         "ta": "覚[おぼ]えた",
         "taKana": "おぼえた"
       },
+      "hanviet": "GIÁC",
+      "pitch": [
+        3
+      ],
+      "notes": {
+        "vi": "Ghi nhớ: 漢字[かんじ]を〜 / 言葉[ことば]を〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/memorizing-v1.webp",
         "width": 512,
@@ -68,6 +75,13 @@
         "naiKana": "わすれない",
         "ta": "忘[わす]れた",
         "taKana": "わすれた"
+      },
+      "hanviet": "VONG",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Quên gì: 傘[かさ]を〜 / 宿題[しゅくだい]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/forgotten-umbrella-v1.webp",
@@ -107,6 +121,9 @@
         "ta": "なくした",
         "taKana": "なくした"
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/losing-passport-v1.webp",
         "width": 512,
@@ -145,6 +162,10 @@
         "ta": "払[はら]った",
         "taKana": "はらった"
       },
+      "hanviet": "PHẤT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/paying-v1.webp",
         "width": 512,
@@ -182,6 +203,13 @@
         "naiKana": "かえさない",
         "ta": "返[かえ]した",
         "taKana": "かえした"
+      },
+      "hanviet": "PHẢN",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Trả lại cho ai: 友達[ともだち]に 本[ほん]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/returning-book-v1.webp",
@@ -221,6 +249,10 @@
         "ta": "出[で]かけた",
         "taKana": "でかけた"
       },
+      "hanviet": "XUẤT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/going-out-v1.webp",
         "width": 512,
@@ -258,6 +290,13 @@
         "naiKana": "ぬがない",
         "ta": "脱[ぬ]いだ",
         "taKana": "ぬいだ"
+      },
+      "hanviet": "THOÁT",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Cởi áo/giày, bỏ mũ: 靴[くつ]を〜 / コートを〜 (dùng với quần áo, giày và mũ)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-off-shoes-v1.webp",
@@ -297,6 +336,7 @@
         "ta": "持[も]って 行[い]った",
         "taKana": "もっていった"
       },
+      "hanviet": "TRÌ HÀNH",
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-item-along-v1.webp",
         "width": 512,
@@ -335,6 +375,10 @@
         "ta": "持[も]って 来[き]た",
         "taKana": "もってきた"
       },
+      "hanviet": "TRÌ LAI",
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bringing-item-v1.webp",
         "width": 512,
@@ -373,6 +417,10 @@
         "ta": "心配[しんぱい]した",
         "taKana": "しんぱいした"
       },
+      "hanviet": "TÂM PHỐI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/worrying-v1.webp",
         "width": 512,
@@ -411,6 +459,10 @@
         "ta": "残業[ざんぎょう]した",
         "taKana": "ざんぎょうした"
       },
+      "hanviet": "TÀN NGHIỆP",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/working-late-v1.webp",
         "width": 512,
@@ -449,6 +501,10 @@
         "ta": "出張[しゅっちょう]した",
         "taKana": "しゅっちょうした"
       },
+      "hanviet": "XUẤT TRƯƠNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/business-trip-v1.webp",
         "width": 512,
@@ -487,6 +543,10 @@
         "ta": "飲[の]んだ[薬[くすり]を〜]",
         "taKana": "のんだ"
       },
+      "hanviet": "ẨM",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-medicine-v1.webp",
         "width": 512,
@@ -525,6 +585,13 @@
         "ta": "入[はい]った[おふろに〜]",
         "taKana": "はいった"
       },
+      "hanviet": "NHẬP",
+      "pitch": [
+        1
+      ],
+      "notes": {
+        "vi": "Tắm bồn: おふろに〜 (dùng に, khác với シャワーを 浴[あ]びる)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-bath-v1.webp",
         "width": 512,
@@ -550,6 +617,10 @@
           "vi": "Đây là bức thư quan trọng."
         }
       },
+      "hanviet": "ĐẠI THIẾT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/precious-gift-v1.webp",
         "width": 512,
@@ -575,6 +646,10 @@
           "vi": "Tôi không sao."
         }
       },
+      "hanviet": "ĐẠI TRƯỢNG PHU",
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/okay-gesture-v1.webp",
         "width": 512,
@@ -600,6 +675,11 @@
           "vi": "Chỗ đó nguy hiểm."
         }
       },
+      "hanviet": "NGUY",
+      "pitch": [
+        0,
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/dangerous-road-v1.webp",
         "width": 512,
@@ -625,6 +705,10 @@
           "vi": "Ở đây cấm hút thuốc."
         }
       },
+      "hanviet": "CẤM YÊN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/no-smoking-sign-v1.webp",
         "width": 512,
@@ -650,6 +734,7 @@
           "vi": "Xin hãy mang thẻ bảo hiểm y tế đến."
         }
       },
+      "hanviet": "KIỆN KHANG BẢO HIỂM CHỨNG",
       "illustration": {
         "src": "/assets/illustrations/vocab/health-insurance-card-v1.webp",
         "width": 512,
@@ -675,6 +760,10 @@
           "vi": "Tôi bị sốt."
         }
       },
+      "hanviet": "NHIỆT",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fever-v1.webp",
         "width": 512,
@@ -700,6 +789,10 @@
           "vi": "Vì tôi bị ốm nên tôi sẽ đi bệnh viện."
         }
       },
+      "hanviet": "BỆNH KHÍ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fever-v1.webp",
         "width": 512,
@@ -725,6 +818,10 @@
           "vi": "Xin hãy uống thuốc."
         }
       },
+      "hanviet": "DƯỢC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/medicine-v1.webp",
         "width": 512,
@@ -750,6 +847,9 @@
           "vi": "Hàng ngày tôi đều tắm bồn."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bathtub-v1.webp",
         "width": 512,
@@ -775,6 +875,10 @@
           "vi": "Tôi cởi áo khoác ngoài ra có được không?"
         }
       },
+      "hanviet": "THƯỢNG TRƯỚC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/jacket-v1.webp",
         "width": 512,
@@ -800,6 +904,10 @@
           "vi": "Tôi đã mua quần áo lót ở trung tâm thương mại."
         }
       },
+      "hanviet": "HẠ TRƯỚC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/underwear-v1.webp",
         "width": 512,
@@ -825,6 +933,7 @@
           "vi": "Tôi sẽ nghỉ vài ngày."
         }
       },
+      "hanviet": "NHẬT",
       "illustration": {
         "src": "/assets/illustrations/vocab/calendar-two-three-days-v1.webp",
         "width": 512,
@@ -900,6 +1009,9 @@
           "vi": "Tôi bị sốt. Vì thế tôi sẽ đi bệnh viện."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cause-and-effect-fever-clinic-v1.webp",
         "width": 512,
@@ -950,6 +1062,9 @@
           "vi": "Tôi bị đau cổ họng."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sore-throat-v1.webp",
         "width": 512,
@@ -975,6 +1090,7 @@
           "vi": "Tôi bị đau đầu."
         }
       },
+      "hanviet": "THỐNG",
       "illustration": {
         "src": "/assets/illustrations/vocab/headache-v1.webp",
         "width": 512,
@@ -1000,6 +1116,9 @@
           "vi": "Vì tôi bị cảm nên tôi sẽ nghỉ ngơi."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/catching-cold-v1.webp",
         "width": 512,
@@ -1050,6 +1169,10 @@
           "vi": "\"Chúc bạn mau khỏe nhé.\""
         }
       },
+      "hanviet": "ĐẠI SỰ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/get-well-care-basket-v1.webp",
         "width": 512,

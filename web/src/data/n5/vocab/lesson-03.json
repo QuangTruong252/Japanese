@@ -18,6 +18,9 @@
           "vi": "Chỗ này là phòng học."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-koko-v1.webp",
         "width": 512,
@@ -43,6 +46,9 @@
           "vi": "Chỗ đó là nhà ăn phải không?"
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-soko-v1.webp",
         "width": 512,
@@ -68,6 +74,9 @@
           "vi": "Chỗ kia là nhà vệ sinh."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-asoko-v1.webp",
         "width": 512,
@@ -93,6 +102,9 @@
           "vi": "Nhà vệ sinh ở đâu?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-where-v1.webp",
         "width": 512,
@@ -118,6 +130,9 @@
           "vi": "Phía này là thang máy."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-koko-v1.webp",
         "width": 512,
@@ -143,6 +158,9 @@
           "vi": "Phía đó là căn phòng phải không?"
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-soko-v1.webp",
         "width": 512,
@@ -168,6 +186,9 @@
           "vi": "Phía kia là nhà vệ sinh."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/kosoado-asoko-v1.webp",
         "width": 512,
@@ -193,6 +214,9 @@
           "vi": "Thang máy ở phía nào?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-where-v1.webp",
         "width": 512,
@@ -218,6 +242,10 @@
           "vi": "Chỗ này là phòng học."
         }
       },
+      "hanviet": "GIÁO THẤT",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/classroom-v1.webp",
         "width": 512,
@@ -243,6 +271,10 @@
           "vi": "Chỗ đó là nhà ăn phải không?"
         }
       },
+      "hanviet": "THỰC ĐƯỜNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cafeteria-v1.webp",
         "width": 512,
@@ -268,6 +300,10 @@
           "vi": "Văn phòng ở phía nào?"
         }
       },
+      "hanviet": "SỰ VỤ SỞ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/office-v1.webp",
         "width": 512,
@@ -293,6 +329,7 @@
           "vi": "Phòng họp ở đâu?"
         }
       },
+      "hanviet": "HỘI NGHỊ THẤT",
       "illustration": {
         "src": "/assets/illustrations/vocab/meeting-room-v1.webp",
         "width": 512,
@@ -318,6 +355,10 @@
           "vi": "Quầy lễ tân ở đằng kia."
         }
       },
+      "hanviet": "THỤ PHÓ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/reception-desk-v1.webp",
         "width": 512,
@@ -343,6 +384,9 @@
           "vi": "Sảnh ở đây."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/lobby-v1.webp",
         "width": 512,
@@ -368,6 +412,10 @@
           "vi": "Phía đó là căn phòng phải không?"
         }
       },
+      "hanviet": "BỘ ỐC",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/room-v1.webp",
         "width": 512,
@@ -393,6 +441,7 @@
           "vi": "Xin lỗi, nhà vệ sinh ở đâu?"
         }
       },
+      "hanviet": "THỦ TẨY",
       "illustration": {
         "src": "/assets/illustrations/vocab/toilet-v1.webp",
         "width": 512,
@@ -418,6 +467,10 @@
           "vi": "Cầu thang ở phía kia."
         }
       },
+      "hanviet": "GIAI ĐOẠN",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/stairs-v1.webp",
         "width": 512,
@@ -443,6 +496,9 @@
           "vi": "Thang máy ở phía nào?"
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/elevator-v1.webp",
         "width": 512,
@@ -468,6 +524,9 @@
           "vi": "Thang cuốn ở đằng kia."
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/escalator-v1.webp",
         "width": 512,
@@ -493,6 +552,10 @@
           "vi": "Máy bán hàng tự động ở đằng kia."
         }
       },
+      "hanviet": "TỰ ĐỘNG PHIẾN MẠI CƠ",
+      "pitch": [
+        6
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/vending-machine-v1.webp",
         "width": 512,
@@ -518,6 +581,10 @@
           "vi": "Điện thoại ở đằng kia."
         }
       },
+      "hanviet": "ĐIỆN THOẠI",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/telephone-v1.webp",
         "width": 512,
@@ -543,6 +610,10 @@
           "vi": "Đất nước của bạn là ở đâu?"
         }
       },
+      "hanviet": "QUỐC",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/globe-country-v1.webp",
         "width": 512,
@@ -568,6 +639,10 @@
           "vi": "Anh/chị làm ở công ty nào?"
         }
       },
+      "hanviet": "HỘI XÃ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/company-building-v1.webp",
         "width": 512,
@@ -593,6 +668,9 @@
           "vi": "Nhà ở đâu?"
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/house-v1.webp",
         "width": 512,
@@ -618,6 +696,10 @@
           "vi": "Đôi giày này là của ai?"
         }
       },
+      "hanviet": "NGOA",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/black-shoes-v1.webp",
         "width": 512,
@@ -643,6 +725,9 @@
           "vi": "Cái cà vạt đó là của Ý."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/necktie-v1.webp",
         "width": 512,
@@ -668,6 +753,9 @@
           "vi": "Đây là rượu vang Pháp."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/wine-bottle-v1.webp",
         "width": 512,
@@ -693,6 +781,10 @@
           "vi": "Quầy bán rượu vang ở đâu?"
         }
       },
+      "hanviet": "MẠI TRƯỜNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sales-counter-v1.webp",
         "width": 512,
@@ -718,6 +810,11 @@
           "vi": "Nhà ăn ở tầng hầm."
         }
       },
+      "hanviet": "ĐỊA HẠ",
+      "pitch": [
+        1,
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/building-basement-v1.webp",
         "width": 512,
@@ -743,6 +840,7 @@
           "vi": "Văn phòng ở tầng 2."
         }
       },
+      "hanviet": "GIAI",
       "illustration": {
         "src": "/assets/illustrations/vocab/building-floors-v1.webp",
         "width": 512,
@@ -768,6 +866,7 @@
           "vi": "Phòng họp ở tầng mấy?"
         }
       },
+      "hanviet": "HÀ GIAI",
       "illustration": {
         "src": "/assets/illustrations/vocab/building-floors-v1.webp",
         "width": 512,
@@ -793,6 +892,10 @@
           "vi": "Quyển sách này giá 500 yên."
         }
       },
+      "hanviet": "VIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/yen-currency-v1.webp",
         "width": 512,
@@ -818,6 +921,9 @@
           "vi": "Chai rượu vang này giá bao nhiêu?"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-price-v1.webp",
         "width": 512,
@@ -843,6 +949,10 @@
           "vi": "Cây bút chì này giá 100 yên."
         }
       },
+      "hanviet": "BÁCH",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/number-100-v1.webp",
         "width": 512,
@@ -868,6 +978,10 @@
           "vi": "Cuốn tạp chí đó giá 1000 yên."
         }
       },
+      "hanviet": "THIÊN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/banknote-1000-v1.webp",
         "width": 512,
@@ -893,6 +1007,10 @@
           "vi": "Cái cặp này giá 1 vạn yên."
         }
       },
+      "hanviet": "VẠN",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/banknote-10000-v1.webp",
         "width": 512,
@@ -918,6 +1036,9 @@
           "vi": "Xin lỗi, nhà vệ sinh ở đâu?"
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bowing-apology-v1.webp",
         "width": 512,
@@ -943,6 +1064,9 @@
           "vi": "Xin cảm ơn rất nhiều."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/bowing-thanks-v1.webp",
         "width": 512,
@@ -968,6 +1092,9 @@
           "vi": "Xin chào quý khách."
         }
       },
+      "pitch": [
+        6
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/irasshaimase-v1.webp",
         "width": 512,
@@ -993,6 +1120,7 @@
           "vi": "Hãy cho tôi xem cái đồng hồ đó."
         }
       },
+      "hanviet": "KIẾN",
       "illustration": {
         "src": "/assets/illustrations/vocab/please-show-me-v1.webp",
         "width": 512,

@@ -305,6 +305,7 @@ test('createExportData: includes writing cards and keeps schemaVersion 1', async
   t.mock.method(db.comprehensionSessions, 'toArray', async () => []);
   t.mock.method(db.readingSessions, 'toArray', async () => []);
   t.mock.method(db.answerHistory, 'toArray', async () => []);
+  t.mock.method(db.bookmarks, 'toArray', async () => []);
   const data = await createExportData();
   assert.equal(data.schemaVersion, 1);
   assert.deepEqual(data.writingCards, writing);
@@ -325,7 +326,7 @@ for (const mode of ['replace', 'merge'] as const) {
       };
       t.mock.method(db, 'transaction', async (access: unknown, tables: unknown, run: () => Promise<unknown>) => {
         assert.equal(access, 'rw');
-        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults]);
+        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks]);
         return run();
       });
       for (const table of [db.reviewItems, db.practiceSessions, db.lessonSetResults]) {
@@ -360,7 +361,7 @@ for (const mode of ['replace', 'merge'] as const) {
 }
 
 test('executeWipeAllData: clears writing cards in the same transaction as other learning tables', async (t) => {
-  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults];
+  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks];
   let inside = false;
   t.mock.method(db, 'transaction', async (access: unknown, actual: unknown, run: () => Promise<void>) => {
     assert.equal(access, 'rw'); assert.deepEqual(actual, tables);
@@ -481,7 +482,7 @@ test('wipe clears translation sessions and the saved translation config', async 
   t.mock.method(db.comprehensionSessions, 'clear', async () => {});
   t.mock.method(db.answerHistory, 'clear', async () => {});
   const readingClear = t.mock.method(db.readingSessions, 'clear', async () => {});
-  for (const table of [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.lessonSetResults]) t.mock.method(table, 'clear', async () => {});
+  for (const table of [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.lessonSetResults, db.bookmarks]) t.mock.method(table, 'clear', async () => {});
   t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<void>) => run());
   const removed: string[] = [];
   const windowDesc = Object.getOwnPropertyDescriptor(globalThis, 'window');
@@ -514,6 +515,7 @@ test('reading backup roundtrip: xuất có readingSessions, backup cũ thiếu t
   t.mock.method(db.comprehensionSessions, 'toArray', async () => []);
   t.mock.method(db.readingSessions, 'toArray', async () => [session]);
   t.mock.method(db.answerHistory, 'toArray', async () => []);
+  t.mock.method(db.bookmarks, 'toArray', async () => []);
   const exported = await createExportData();
   assert.deepEqual(exported.readingSessions, [session]);
   const parsed = parseAndValidateImport(JSON.stringify(exported));
@@ -613,4 +615,24 @@ test('backup roundtrip giữ lessonSet của phiên luyện tập, nghe, dịch 
   assert.ok(broken.ok);
   assert.equal(broken.data.practiceSessions.length, 1);
   assert.equal(broken.data.practiceSessions[0]!.lessonSet, undefined);
+});
+
+test('bookmarks backup: giữ bản hợp lệ, đếm bản lỗi, bỏ qua nếu toàn bộ lỗi và chấp nhận mảng rỗng', () => {
+  const valid = { id: 'vocab:v1', kind: 'vocab', targetId: 'v1', lesson: 1, createdAt: '2026-12-01T10:00:00.000Z' };
+  const invalid = { id: 'bad', kind: 'unknown', targetId: '', lesson: 99, createdAt: 'bad' };
+  const base = { app: 'minna-n5', schemaVersion: 1, reviewItems: [], practiceSessions: [] };
+
+  const mixed = parseAndValidateImport(JSON.stringify({ ...base, bookmarks: [valid, invalid] }));
+  assert.ok(mixed.ok);
+  assert.deepEqual(mixed.data.bookmarks, [valid]);
+  assert.equal(mixed.data.skippedBookmarksCount, 1);
+
+  const allBad = parseAndValidateImport(JSON.stringify({ ...base, reviewItems: [createMockReviewItem()], bookmarks: [invalid] }));
+  assert.ok(allBad.ok);
+  assert.equal(allBad.data.bookmarks, undefined);
+  assert.equal(allBad.data.skippedBookmarksCount, 1);
+
+  const empty = parseAndValidateImport(JSON.stringify({ ...base, bookmarks: [] }));
+  assert.ok(empty.ok);
+  assert.deepEqual(empty.data.bookmarks, []);
 });

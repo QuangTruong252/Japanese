@@ -109,6 +109,7 @@ export function DialogueReader({
               clipId={`${dialogue.id}-${i + 1}`}
               side={line.speaker === rightRole ? 'right' : 'left'}
               pitch={rolePitch(dialogue.roles, line.speaker)}
+              bookmark={{ targetId: `${dialogue.id}-${i}`, lesson: lessonNum }}
               active={playing === i}
               className={LINE_TARGET}
             />

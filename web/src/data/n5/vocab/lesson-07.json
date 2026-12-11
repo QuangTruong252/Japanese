@@ -31,6 +31,10 @@
         "ta": "切[き]った",
         "taKana": "きった"
       },
+      "hanviet": "THIẾT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/cutting-v1.webp",
         "width": 512,
@@ -69,6 +73,10 @@
         "ta": "送[おく]った",
         "taKana": "おくった"
       },
+      "hanviet": "TỐNG",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/sending-v1.webp",
         "width": 512,
@@ -106,6 +114,12 @@
         "naiKana": "あげない",
         "ta": "あげた",
         "taKana": "あげた"
+      },
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Tặng/cho ai (từ phía mình ra): 友達[ともだち]に 花[はな]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/giving-v1.webp",
@@ -145,6 +159,12 @@
         "ta": "もらった",
         "taKana": "もらった"
       },
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Nhận từ ai: 先生[せんせい]に 本[ほん]を〜 (hoặc ～から〜)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/receiving-gift-v1.webp",
         "width": 512,
@@ -182,6 +202,13 @@
         "naiKana": "かさない",
         "ta": "貸[か]した",
         "taKana": "かした"
+      },
+      "hanviet": "THẢI",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Cho ai mượn gì: 友達[ともだち]に 傘[かさ]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/lending-book-v1.webp",
@@ -221,6 +248,13 @@
         "ta": "借[か]りた",
         "taKana": "かりた"
       },
+      "hanviet": "TÁ",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Mượn từ ai: 図書館[としょかん]で 本[ほん]を〜 / 友達[ともだち]に お 金[かね]を〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/borrowing-book-v1.webp",
         "width": 512,
@@ -258,6 +292,13 @@
         "naiKana": "おしえない",
         "ta": "教[おし]えた",
         "taKana": "おしえた"
+      },
+      "hanviet": "GIÁO",
+      "pitch": [
+        0
+      ],
+      "notes": {
+        "vi": "Dạy/chỉ cho ai: 学生[がくせい]に 日本語[にほんご]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/teaching-v1.webp",
@@ -297,6 +338,13 @@
         "ta": "習[なら]った",
         "taKana": "ならった"
       },
+      "hanviet": "TẬP",
+      "pitch": [
+        2
+      ],
+      "notes": {
+        "vi": "Học từ ai: 先生[せんせい]に 日本語[にほんご]を〜 (hoặc ～から〜)."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/learning-v1.webp",
         "width": 512,
@@ -335,6 +383,12 @@
         "ta": "かけた",
         "taKana": "かけた"
       },
+      "pitch": [
+        2
+      ],
+      "notes": {
+        "vi": "Gọi điện thoại: 友達[ともだち]に 電話[でんわ]を〜."
+      },
       "illustration": {
         "src": "/assets/illustrations/vocab/phone-call-v1.webp",
         "width": 512,
@@ -360,6 +414,10 @@
           "vi": "Tôi rửa tay."
         }
       },
+      "hanviet": "THỦ",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hand-v1.webp",
         "width": 512,
@@ -385,6 +443,9 @@
           "vi": "Tôi ăn cơm bằng đũa."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/chopsticks-v1.webp",
         "width": 512,
@@ -410,6 +471,9 @@
           "vi": "Tôi ăn cà ri bằng thìa."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/spoon-v1.webp",
         "width": 512,
@@ -435,6 +499,9 @@
           "vi": "Tôi cắt bánh mì bằng dao."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/knife-v1.webp",
         "width": 512,
@@ -460,6 +527,9 @@
           "vi": "Tôi ăn mì Ý bằng nĩa."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/fork-v1.webp",
         "width": 512,
@@ -510,6 +580,9 @@
           "vi": "Tôi viết email trên máy tính."
         }
       },
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/laptop-v1.webp",
         "width": 512,
@@ -560,6 +633,9 @@
           "vi": "Tôi gửi email cho bạn."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/email-v1.webp",
         "width": 512,
@@ -585,6 +661,11 @@
           "vi": "Tôi gửi thiệp chúc mừng năm mới cho bạn."
         }
       },
+      "hanviet": "NIÊN HẠ TRẠNG",
+      "pitch": [
+        3,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/new-year-card-v1.webp",
         "width": 512,
@@ -610,6 +691,9 @@
           "vi": "Tôi đục lỗ trên giấy bằng dụng cụ đục lỗ."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/hole-punch-v1.webp",
         "width": 512,
@@ -635,6 +719,9 @@
           "vi": "Tôi dập ghim giấy bằng cái dập ghim."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/stapler-v1.webp",
         "width": 512,
@@ -660,6 +747,9 @@
           "vi": "Tôi dán ảnh bằng băng dính trong."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/tape-v1.webp",
         "width": 512,
@@ -685,6 +775,10 @@
           "vi": "Tôi xóa chữ bằng cục tẩy."
         }
       },
+      "hanviet": "TIÊU",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/eraser-v1.webp",
         "width": 512,
@@ -710,6 +804,10 @@
           "vi": "Tôi viết tên lên giấy."
         }
       },
+      "hanviet": "CHỈ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/paper-v1.webp",
         "width": 512,
@@ -735,6 +833,10 @@
           "vi": "Tôi tặng hoa cho mẹ."
         }
       },
+      "hanviet": "HOA",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/red-flower-v1.webp",
         "width": 512,
@@ -760,6 +862,9 @@
           "vi": "Chiếc áo sơ mi đó đẹp quá nhỉ."
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/white-shirt-v1.webp",
         "width": 512,
@@ -785,6 +890,9 @@
           "vi": "Tôi tặng quà cho bố."
         }
       },
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/present-v1.webp",
         "width": 512,
@@ -810,6 +918,10 @@
           "vi": "Tôi gửi hành lý."
         }
       },
+      "hanviet": "HÀ VẬT",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/luggage-v1.webp",
         "width": 512,
@@ -835,6 +947,10 @@
           "vi": "Tôi mượn tiền của mẹ."
         }
       },
+      "hanviet": "KIM",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/money-v1.webp",
         "width": 512,
@@ -860,6 +976,10 @@
           "vi": "Tôi mua vé ở ga."
         }
       },
+      "hanviet": "THIẾT PHÙ",
+      "pitch": [
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/ticket-v1.webp",
         "width": 512,
@@ -885,6 +1005,9 @@
           "vi": "Tôi tặng quà vào dịp Giáng sinh."
         }
       },
+      "pitch": [
+        3
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/christmas-tree-v1.webp",
         "width": 512,
@@ -910,6 +1033,11 @@
           "vi": "Tôi tặng bố một chiếc áo sơ mi."
         }
       },
+      "hanviet": "PHỤ",
+      "pitch": [
+        2,
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/father-v1.webp",
         "width": 512,
@@ -935,6 +1063,10 @@
           "vi": "Tôi tặng hoa cho mẹ."
         }
       },
+      "hanviet": "MẪU",
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/mother-v1.webp",
         "width": 512,
@@ -960,6 +1092,10 @@
           "vi": "Bố của anh Tanaka là giáo viên."
         }
       },
+      "hanviet": "PHỤ",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/father-v1.webp",
         "width": 512,
@@ -985,6 +1121,10 @@
           "vi": "Mẹ của anh Tanaka là giáo viên."
         }
       },
+      "hanviet": "MẪU",
+      "pitch": [
+        2
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/mother-v1.webp",
         "width": 512,
@@ -1010,6 +1150,10 @@
           "vi": "Tôi đã gửi email rồi."
         }
       },
+      "pitch": [
+        1,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/already-done-parcel-v1.webp",
         "width": 512,
@@ -1035,6 +1179,9 @@
           "vi": "“Bạn đã gửi hành lý chưa?” “Chưa, vẫn chưa.”"
         }
       },
+      "pitch": [
+        1
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/not-yet-parcel-v1.webp",
         "width": 512,
@@ -1060,6 +1207,10 @@
           "vi": "Từ giờ tôi sẽ đến trường."
         }
       },
+      "pitch": [
+        4,
+        0
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/starting-now-leaving-v1.webp",
         "width": 512,
@@ -1110,6 +1261,9 @@
           "vi": "“Chào mừng bạn đến chơi. Xin mời vào nhà.”"
         }
       },
+      "pitch": [
+        4
+      ],
       "illustration": {
         "src": "/assets/illustrations/vocab/welcoming-guest-home-v1.webp",
         "width": 512,
@@ -1135,6 +1289,7 @@
           "vi": "Xin mời vào nhà."
         }
       },
+      "hanviet": "THƯỢNG",
       "illustration": {
         "src": "/assets/illustrations/vocab/please-come-in-genkan-v1.webp",
         "width": 512,
@@ -1160,6 +1315,7 @@
           "vi": "“Mời vào.” “Tôi xin phép.”"
         }
       },
+      "hanviet": "THẤT LỄ",
       "illustration": {
         "src": "/assets/illustrations/vocab/polite-entry-bow-v1.webp",
         "width": 512,

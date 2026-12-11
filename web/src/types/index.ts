@@ -100,6 +100,12 @@ export interface VocabWord {
   verbForms?: VerbForms;
   kanjiIds?: string[];
   audioKey?: string;
+  /** Âm Hán Việt của từ (viết hoa, vd "DU", "KẾT HÔN"). */
+  hanviet?: string;
+  /** Vị trí hạ giọng theo mora cho `kana` chính (0 = Heiban, k >= 1 = hạ sau mora k). */
+  pitch?: number[];
+  /** Trọng âm thể ～ます khi khác quy tắc mặc định (số mora - 1). */
+  masuPitch?: number[];
   notes?: LocalizedText;
   illustration?: IllustrationAsset;
 }
@@ -127,6 +133,23 @@ export interface MatchingPair {
   vi: string;
 }
 
+/** Một chỗ trống trong câu điền nhiều chỗ trống (gắn thẻ câu hỏi với nhiều lựa chọn/mục tiêu). */
+export interface FillBlankSlot {
+  index: number;
+  targetId: string;
+  choices: string[];
+  answer: string;
+  accept?: string[];
+  cueVi?: string;
+}
+
+/** Thông tin thể cần chia cho câu luyện chia động từ/tính từ. */
+export interface ConjugationMeta {
+  formLabel: string;
+  baseReading?: string;
+  groupLabel?: string;
+}
+
 export interface QuestionItem {
   id: string;
   type: ExerciseType;
@@ -148,6 +171,9 @@ export interface QuestionItem {
   explanationJp?: string;
   /** Bắt buộc khi type === 'matching'; chấm và ghi review đọc trường này, không đọc targetId. */
   pairs?: MatchingPair[];
+  blanks?: FillBlankSlot[];
+  particleBank?: string[];
+  conjugationMeta?: ConjugationMeta;
 }
 
 /** Kết quả một lượt trả lời. Dạng matching trả nhiều phần tử, bốn dạng còn lại trả một. */
@@ -174,8 +200,29 @@ export interface MatchingMistake {
   wrongWith: number[];
 }
 
-/** Một trong 5 phần của màn Bài tập bài N; gắn vào phiên để màn đó biết phần nào đã làm. */
-export type LessonSetPart = 'vocab' | 'grammar' | 'dictation' | 'comprehension' | 'translation' | 'reading';
+/** Một trong 8 phần luyện kỹ năng của màn Bài tập bài N. */
+export type PracticeLessonSetPart =
+  | 'vocab'
+  | 'particles'
+  | 'conjugation'
+  | 'grammar'
+  | 'dictation'
+  | 'comprehension'
+  | 'translation'
+  | 'reading';
+
+/** Một phần của màn Bài tập bài N (gồm 8 phần luyện và phần Kiểm tra chốt bài); gắn vào phiên để biết phần nào đã làm. */
+export type LessonSetPart = PracticeLessonSetPart | 'checkpoint';
+
+export type BookmarkKind = 'vocab' | 'grammar' | 'kanji' | 'sentence';
+
+export interface BookmarkItem {
+  id: string;
+  kind: BookmarkKind;
+  targetId: string;
+  lesson: number;
+  createdAt: string;
+}
 
 export interface LessonSetRef {
   lesson: number;
