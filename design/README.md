@@ -1,17 +1,10 @@
-# Ảnh thiết kế và sau triển khai
+# Tài liệu thiết kế MaiPace
 
-G2 của đợt v3 "Sách sống" đã được người dùng duyệt ngày 2026-10-09. Các ảnh
-`as-built-light.png` / `as-built-dark.png` ghi lại app sau triển khai tại commit
-`ae005cc` trên nhánh `feat/ui-v3-rollout`. Mockup đã duyệt vẫn được giữ để đối chiếu.
+Thư mục này lưu wireframe, mockup đã duyệt và tài liệu tham chiếu. Khi giao diện thay đổi, dùng [DESIGN.md](../DESIGN.md) làm chuẩn và gửi dev link theo [quy trình UI QA](../docs/workflow/ui-qa.md). Không cần chụp hay cập nhật ảnh sau triển khai khi đóng task hoặc release.
 
-Ảnh chụp từ app chạy tại `http://localhost:3000`, rộng 390 px, hai theme sáng/tối.
-Các trang có thanh điều hướng được chụp hết nội dung bằng cách tăng chiều cao viewport
-theo vùng cuộn; màn phiên và học từ vựng dùng viewport 390 × 900 px. Lớp phủ dev
-`nextjs-portal` được gỡ trước khi chụp. Không chỉnh sửa nội dung hay giao diện ảnh chụp.
+## Danh mục tham chiếu v3
 
-## Màn được lưu
-
-Mỗi thư mục trong bảng có một cặp `as-built-{light,dark}.png`.
+Bảng dưới ghi lại các màn và trạng thái của đợt duyệt mobile ngày 09/10/2026. Bản tablet và PC được duyệt ngày 23/10/2026. Tư liệu cũ có thể khác ứng dụng hiện tại.
 
 | Thư mục | Route / trạng thái |
 |---|---|
@@ -38,34 +31,4 @@ Mỗi thư mục trong bảng có một cặp `as-built-{light,dark}.png`.
 | `cai-dat/` | `/cai-dat` — chưa liên kết tài khoản |
 | `cai-dat/audio/` | `/cai-dat/audio` — chưa nạp gói audio |
 
-## Dữ liệu và giới hạn
-
-Các trang dùng trạng thái `normal` từ `scripts/ui-qa/seed.js` trong profile QA riêng:
-38 mục đã học, 10 mục đến hạn, không có lần quên và chưa có phiên luyện.
-Vì vậy Điểm yếu và Thống kê thể hiện trạng thái trống. Câu hỏi trong phiên được app
-chọn từ dữ liệu thật; hai ảnh theme của phiên ôn có thể là câu khác nhau.
-Hai theme của phiên luyện và thẻ từ được chụp tại cùng trạng thái, chỉ đổi lớp theme.
-
-Chụp lại các trang thường bằng `node scripts/ui-qa/shoot.mjs --route <route>`
-(route không có `/` đầu). Với phiên luyện: mở hub, chọn bài rồi bấm Bắt đầu;
-đi thẳng vào URL có thể quay về hub khi không có bản nháp. Với thẻ từ: chọn từ,
-bấm Học rồi lật thẻ. Ảnh nháp và báo cáo vẫn ở `.ui-qa/`, `.work/` và không vào git.
-
-Bộ ảnh này lưu hình thức sau G2 tại 390 px; không thay thế toàn bộ QA ở các kích thước
-và trạng thái khác. Bước Đóng chạy lại `pnpm check`; không đổi logic, không chạy lại
-test hoặc build. Những kiểm tra còn thiếu từ đợt QA trước: sync với Supabase thật,
-nạp ZIP audio thật, và màn lỗi tải câu hỏi bằng cách chặn chunk.
-
-## Tablet và PC (G2 ngày 2026-10-23)
-
-Đợt responsive (bento cho hub, sách mở cho trang nội dung, sân khấu cho phiên) thêm vào mỗi thư mục:
-
-- `mockup-rwd-pc.webp`, `mockup-rwd-tablet.webp`: mockup đã duyệt (một số phiên chỉ có bản PC).
-- `as-built-pc-{light,dark}.png` (1280 px) và `as-built-tablet-{light,dark}.png` (768 px): màn đầu của
-  app sau triển khai, cùng dữ liệu `normal` như trên, PNG nén palette.
-
-Thư mục mới: `ngu-phap/` (`/hoc/1/ngu-phap/wa-desu`), `luyen-viet/phien/` (`/luyen-viet/phien?c=あい`),
-`hoi-thoai/` (`/hoc/1/hoi-thoai/l01-hajimemashite`, bước chọn vai). Ảnh 390 px ở trên vẫn đúng: mobile không đổi,
-trừ kiểu tab Tiến độ/Thống kê ở Cá nhân.
-
-Chụp lại: `node scripts/ui-qa/as-built.mjs [thư mục,...] [base]` khi dev server đang chạy (mặc định cổng 3000).
+Các thư mục bổ sung của đợt tablet và PC gồm `ngu-phap/`, `luyen-viet/phien/` và `hoi-thoai/`.

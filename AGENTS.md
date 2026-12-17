@@ -5,7 +5,7 @@ duyệt, offline-first (dữ liệu học ở IndexedDB), giao diện tiếng Vi
 
 ## Luật luôn áp dụng
 
-1. Code và test là nguồn sự thật về hành vi; repo không có spec theo tính năng. Mơ hồ thì hỏi người
+1. Code và test là nguồn sự thật về hành vi. Spec tính năng (nếu có) mô tả mục tiêu triển khai. Mơ hồ thì hỏi người
    giao việc, không đoán.
 2. Giao diện theo `DESIGN.md`. Không sao chép pattern từ màn chưa sang v3.
 3. Không bịa tiếng Nhật: câu, từ, nghĩa lấy từ `web/src/data/n5/`.
@@ -13,6 +13,7 @@ duyệt, offline-first (dữ liệu học ở IndexedDB), giao diện tiếng Vi
 5. Làm đúng vai trò và phạm vi file trong brief. Chỉ vai trò Điều phối commit; không push hay merge
    khi người dùng chưa yêu cầu.
 6. Comment tự giải thích lý do, không trỏ tới tài liệu (tài liệu đổi, code ở lại).
+7. Khi đổi UI, Điều phối gửi link đã kiểm theo từng tình huống để dev trực tiếp đánh giá UX. Agent kiểm hồi quy theo rủi ro. Không mặc định giao worker QA hay chụp ảnh mỗi lần sửa. Đọc [quy trình UI QA](docs/workflow/ui-qa.md).
 
 ## Cần gì, đọc ở đâu
 
@@ -20,6 +21,7 @@ duyệt, offline-first (dữ liệu học ở IndexedDB), giao diện tiếng Vi
 |---|---|
 | Cấu trúc repo, routes, luồng dữ liệu | [`docs/architecture.md`](docs/architecture.md) |
 | Viết hoặc sửa code: quy ước, lệnh, test | [`docs/engineering.md`](docs/engineering.md) |
+| Tính năng Lộ trình | [Spec và phân công](docs/roadmap/spec/README.md) |
 | Giao diện | [`DESIGN.md`](DESIGN.md) |
 | Dữ liệu học, nhân vật, tiếng Nhật, audio | [`docs/data/README.md`](docs/data/README.md) |
 | Ảnh minh họa, icon | [`artwork/illustrations/README.md`](artwork/illustrations/README.md), [`artwork/icons/README.md`](artwork/icons/README.md) |

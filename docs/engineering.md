@@ -9,7 +9,7 @@ Node 24+, **chỉ dùng pnpm** (11.9.0). Chạy trong `web/`:
 | `pnpm check` | TypeScript + ESLint. Bắt buộc trước khi báo xong. |
 | `pnpm test` | `node:test` cho `src/lib/*.test.ts`. Khi đổi logic. |
 | `pnpm build` | Khi đổi cấu hình, build hoặc phụ thuộc. Không chạy khi `pnpm dev` đang chạy cùng thư mục. |
-| `pnpm dev` | Chỉ vai trò Điều phối/QA (`docs/workflow/README.md`). |
+| `pnpm dev` | Chỉ dev hoặc Điều phối quản lý server theo [quy trình UI QA](workflow/ui-qa.md). |
 
 Máy mới: `node scripts/setup.mjs` ở root (test: `node --test scripts/setup.test.mjs`).
 

@@ -12,7 +12,7 @@
 | `web/src/types/` | Kiểu dùng chung (`Lesson`, `VocabWord`, `ReviewItem`, `IllustrationAsset`…). |
 | `web/public/assets/illustrations/` | Ảnh WebP đã xuất (tạo qua `artwork/illustrations/`). |
 | `artwork/` | Nguồn và pipeline ảnh minh họa, icon. |
-| `design/<màn>/` | Mockup đã duyệt, ảnh "as-built". |
+| `design/<màn>/` | Wireframe, mockup đã duyệt và tư liệu tham chiếu cũ. |
 | `docs/` | `architecture.md`, `engineering.md`, `data/`, `workflow/`. |
 | `scripts/` | `setup.mjs` (thiết lập máy), script dữ liệu (`docs/data/README.md`), `ui-qa/` (seed, chụp, so màn hình), `orca-wait.mjs` (chờ worker). |
 | `supabase/migrations/` | Schema đồng bộ. |

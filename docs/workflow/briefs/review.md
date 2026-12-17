@@ -10,7 +10,7 @@ Vai trò: **Review** · Agent: <khác agent/model Triển khai của task này> 
 ## Tài liệu đối chiếu (chỉ giữ dòng phù hợp loại task)
 - Luôn kiểm: đúng phạm vi file, từng yêu cầu trong brief, hành vi phải giữ, không viết trùng helper/component có sẵn.
 - <Logic/DB/Sync>: `docs/engineering.md` (Dexie, sync, FSRS, test, không comment trỏ tài liệu).
-- <UI>: `DESIGN.md` §<mục> (và kết quả `.work/<task-id>/qa.md` nếu đã chụp; không đoán layout từ JSX khi đã có ảnh QA).
+- <UI> kiểm logic tương tác, trạng thái và quy ước `DESIGN.md` theo [quy trình QA](../ui-qa.md). Nêu rủi ro cần thử trên trình duyệt. Không kết luận giao diện đạt chỉ từ JSX, không đợi ảnh để review.
 - <Dữ liệu Nhật>: `docs/data/README.md` (furigana, không bịa tiếng Nhật).
 
 ## Cấm

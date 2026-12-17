@@ -65,5 +65,5 @@ Lệnh đọc `result.rateLimits` từ `orca account list --json` và in tóm t�
 | **Triển khai Tier S** (bug nhỏ, sửa UI/copy 1–3 file) | `Gemini 4 Hydrogen (med)` hoặc `Sonnet 5.5 (low–med)` | `GPT-6.2-Sol (low–med)` |
 | **Triển khai Tier M/L** (tính năng, UI v3, nội dung N5) | `Claude Sonnet 5.5 (medium)` | 1) `GPT-6.2-Sol (medium)` → 2) `Gemini 4 Neon (medium)` (hoặc `Sonnet 5.5` qua `antigravity/3p`) |
 | **Review độc lập** (Tier M/L — khác nhà cung cấp với Triển khai) | `GPT-6.2-Sol (med–high)` *(khi Claude triển khai)* | `Claude Sonnet 5.5` / `Opus 5.5 (med)` *(khi Codex triển khai)* hoặc `Gemini 4 Neon (high)` |
-| **QA trình duyệt** (chụp & soi ảnh 2 nhịp) | `GPT-6.1-Terra (medium)` | `Gemini 4 Hydrogen (medium)` |
+| **QA trình duyệt** (khi cần kiểm hồi quy hoặc tái hiện lỗi theo [UI QA](ui-qa.md)) | `GPT-6.1-Terra (medium)` | `Gemini 4 Hydrogen (medium)` |
 | **Thiết kế** (mockup khi yêu cầu, illustration, icon) | `Codex GPT-6-Luna (low)` *(giữ phong cách hiện tại)* | — |

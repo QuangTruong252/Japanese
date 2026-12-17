@@ -9,7 +9,7 @@ Vai trò: **Triển khai** · Agent: <agent/model> · Thư mục làm việc: `.
 - Bắt buộc: `docs/workflow/briefs/common.md`, `AGENTS.md`.
 - Chỉ giữ mục liên quan tới task:
   - <Logic/DB/Sync: `docs/engineering.md`>
-  - <UI: `DESIGN.md` §<mục>, mockup `design/<màn>/mockup-vN.png` (nếu có), code mẫu `web/src/components/...`>
+  - <UI: [quy trình QA](../ui-qa.md), `DESIGN.md` §<mục>, mockup `design/<màn>/mockup-vN.png` (nếu có), code mẫu `web/src/components/...`>
   - <Dữ liệu Nhật: `docs/data/README.md`>
 
 ## Phạm vi file
@@ -36,5 +36,10 @@ hook đang dùng. Giữ nguyên trừ khi mục Yêu cầu nói khác.>
 - [ ] `node --test --test-reporter=dot <file-test-liên-quan>` pass (thêm test hồi quy khi đổi logic).
 - [ ] <tiêu chí riêng của task>
 
+## Bàn giao UI cho Điều phối (bỏ nếu không đổi UI)
+- Mỗi tình huống ghi route sâu nhất, tham số/tab, dữ liệu cần có hoặc fixture, thao tác và kết quả kỳ vọng.
+- Nêu ảnh hưởng tới màn khác, giới hạn thiết bị, trạng thái chưa kiểm và khả năng ghi dữ liệu. Phân biệt route dự kiến với link đã chạy.
+- Điều phối kiểm trên bản ghép và gửi link cho dev. Không đợi ảnh hoặc worker QA để bàn giao.
+
 ## Báo cáo → `.work/<task-id>/report.md` (tối đa ~20 dòng, delta-only)
-File đã đổi · quyết định/đánh đổi · chỗ lệch brief + lý do · lệnh đã chạy + kết quả 1 dòng · mục "Cần xem trên trình duyệt" (nếu đổi UI). Không kể lại `git diff`.
+File đã đổi · quyết định/đánh đổi · chỗ lệch brief + lý do · lệnh đã chạy + kết quả 1 dòng · mục "Bàn giao UI" (nếu đổi UI). Không kể lại `git diff`.

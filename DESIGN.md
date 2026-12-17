@@ -203,11 +203,7 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | `/ca-nhan`, `/ca-nhan/thong-ke` | **v3** — G2 đã duyệt | `design/ca-nhan/` |
 | `/cai-dat`, `/cai-dat/audio` | **v3** — G2 đã duyệt | `design/cai-dat/` |
 
-G2 đợt rollout đã duyệt ngày 2026-10-09. Ảnh sáng/tối sau triển khai nằm trong các thư mục trên;
-route, trạng thái dữ liệu và cách chụp ghi tại `design/README.md`.
-
-Tablet và PC (§5): G2 đã duyệt ngày 2026-10-23 cho mọi màn trong bảng. Mỗi thư mục có thêm mockup
-`mockup-rwd-{pc,tablet}.webp` và ảnh `as-built-{pc,tablet}-{light,dark}.png` (màn đầu, 1280 và 768 px).
+G2 đợt mobile đã duyệt ngày 09/10/2026, tablet và PC ngày 23/10/2026. Xem [danh mục tham chiếu cũ](design/README.md).
 
 Luyện đọc lệch mockup có chủ ý: nút loa dùng `SpeakButton` chung (không vẽ riêng như mockup); phiên đoạn văn
 hiển thị văn bản liền, mockup `mockup-v2-doan-van-*` còn hàng đánh số nên không còn đúng ở điểm này. Header phiên
@@ -216,10 +212,15 @@ chỉ còn ở thẻ danh sách và màn kết quả. Kết quả: đáp án lê
 
 Cập nhật bảng khi màn đổi trạng thái. Không còn thành phần legacy; màn mới tham chiếu Home (`DashboardContent.tsx`) và `PaperKit.tsx`.
 
-## 12. Kiểm tra giao diện (trước khi người dùng review)
+## 12. Kiểm tra giao diện
 
-- Thực hiện theo 2 nhịp (nhịp 1 chụp `390` sáng để sửa sạch lệch trước; nhịp chốt kiểm đủ độ rộng/theme/trạng thái):
-  360, 390, 768, 1280 px; sáng và tối; mọi trạng thái dữ liệu (mới, bình thường, nhiều việc, xong,
-  đang tải, lỗi); chữ dài; furigana 1.5×; bàn phím và focus; reduced motion.
-- Đặt ảnh chụp cạnh mockup đã duyệt (`design/<màn>/`, nếu có), liệt kê mọi điểm lệch, sửa hoặc ghi lý do giữ.
-- Công cụ và quy trình: `docs/workflow/README.md` mục Kiểm tra UI.
+Điều phối gửi link theo tình huống để dev đánh giá UX ngay khi luồng dùng được. Agent kiểm hồi quy theo [mức rủi ro](docs/workflow/ui-qa.md). Không yêu cầu chụp lại từng lần sửa.
+
+Khi kiểm đầy đủ trên bản tích hợp ổn định, áp dụng các mục sau cho màn bị ảnh hưởng.
+
+- Độ rộng 360, 390, 768, 1280 px, theme sáng và tối.
+- Trạng thái mới, bình thường, nhiều việc, xong, đang tải và lỗi nếu màn hỗ trợ.
+- Chữ dài, furigana 1.5×, cuộn, vùng sticky, bàn phím, focus và reduced motion.
+- So nhãn, icon, viền, khoảng cách, màu, hình ảnh và hành vi với thiết kế đã duyệt nếu có. Sửa hoặc ghi lý do giữ điểm lệch trước G2.
+
+Khi màn đổi trạng thái, cập nhật §11. Không cần ảnh sau triển khai để chốt G2.
