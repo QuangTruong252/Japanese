@@ -5,7 +5,7 @@
 ## Vòng đời
 
 1. load theo ngày địa phương. Nếu đã có bản giao, dùng lại. Nếu chưa có, lấy template, phần việc dời đến, catalog, kết quả đã lưu và hàng đợi thật. Chờ đủ dữ liệu, không diễn giải loading là 0 thẻ.
-2. Ngân sách mặc định bằng totalMinutes nguồn. Việc tùy chọn hiện riêng. Ngày nghỉ không tạo nghĩa vụ ôn, vẫn mở được ôn tự do. Giữ nguyên ngày thi, thời lượng đề và ngày chuẩn bị. Không tự chia đề thành nhiều ngày.
+2. Ngân sách mặc định bằng totalMinutes nguồn. Trong tuần học bài, dùng weekdayMinutes từ thứ Hai đến thứ Sáu và saturdayMinutes cho thứ Bảy. Nếu thấp hơn lịch nguồn, dùng quy tắc ưu tiên và xem trước phần chưa xếp theo [05](05-recovery.md). Dư thời gian không tự tăng chỉ tiêu. Việc tùy chọn hiện riêng. Ngày nghỉ không tạo nghĩa vụ ôn, vẫn mở được ôn tự do. Giữ nguyên ngày thi, thời lượng đề và ngày chuẩn bị. Không tự chia đề thành nhiều ngày.
 3. Ưu tiên nháp đang làm, việc có hạn cố định, ôn đến hạn, việc bù đã nhận, việc chính hôm nay và cuối cùng việc thêm. Tôn trọng prerequisite trước khi sắp. Hòa thứ tự dùng vị trí nguồn rồi ID. Nếu tổng vượt ngân sách, giữ phần bắt buộc chưa xếp trong danh sách cần quyết định, không cắt mất.
 4. Tạo lô ôn theo [03](03-study.md). Thời gian thừa không tự tăng quota. Nếu không có thẻ, loại task khỏi mẫu số, hiện lý do trong chi tiết. Số đến hạn tăng sau khi đã giao chỉ hiện ở “Ôn thêm”.
 5. Phân bổ từ theo quy tắc dưới đây. Chọn kanji tương ứng sau khi đã xác định từ, gộp chữ trùng và loại chữ thiếu nguồn. Mẫu câu, hội thoại dùng đúng bài. Cho xem trước việc phụ thuộc, ghi lý do khóa và liên kết đến việc trước.

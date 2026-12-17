@@ -9,6 +9,8 @@ Q và I cung cấp trang mục lục [/lo-trinh/preview](http://localhost:3000/l
 | Ưu tiên | Link mẫu | Dev thử gì | Kỳ vọng |
 |---|---|---|---|
 | A | [Bắt đầu](http://localhost:3000/lo-trinh/bat-dau?scenario=start) | Xem tuần 1, quay lại, xác nhận | Biết rõ bắt đầu bài nào, chưa lưu trước xác nhận |
+| A | [Bản đồ](http://localhost:3000/lo-trinh?scenario=normal) | Mở chặng 1, vào tuần 1, quay lại | Giữ chặng đang xem, không co các thẻ còn lại |
+| A | [Cấu hình](http://localhost:3000/lo-trinh/cau-hinh?scenario=normal) | Đổi giới hạn, Hủy rồi Lưu | Hủy giữ giá trị cũ, Lưu không đổi lô đã giao |
 | A | [Hôm nay](http://localhost:3000/?scenario=normal) | Bấm hành động chính | Đúng 20 mục ôn, 4 mục thêm tách riêng |
 | A | [Học dở 7/15](http://localhost:3000/?scenario=resume) | Tiếp tục, học 1 từ và reload | Mở mục thứ 8, sau lưu còn 7 |
 | A | [Chỉ có 15 phút](http://localhost:3000/?scenario=busy&panel=budget) | So lịch trước/sau, hủy rồi áp dụng | Thấy chính xác phần dời và ngày nhận |

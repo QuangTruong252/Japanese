@@ -2,6 +2,10 @@
 
 Thư mục này lưu wireframe, mockup đã duyệt và tài liệu tham chiếu. Khi giao diện thay đổi, dùng [DESIGN.md](../DESIGN.md) làm chuẩn và gửi dev link theo [quy trình UI QA](../docs/workflow/ui-qa.md). Không cần chụp hay cập nhật ảnh sau triển khai khi đóng task hoặc release.
 
+## Thiết kế tính năng
+
+- [Lộ trình N4](lo-trinh/README.md) — Hai trạng thái G1, bố cục và quy tắc áp dụng giữa các màn.
+
 ## Danh mục tham chiếu v3
 
 Bảng dưới ghi lại các màn và trạng thái của đợt duyệt mobile ngày 09/10/2026. Bản tablet và PC được duyệt ngày 23/10/2026. Tư liệu cũ có thể khác ứng dụng hiện tại.

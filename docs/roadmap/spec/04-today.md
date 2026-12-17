@@ -1,26 +1,41 @@
 # 04 · Hôm nay và xem lịch
 
-[Hợp đồng](00-contract.md) · W5 · R1. Theo [DESIGN.md](../../../DESIGN.md), dùng PaperKit, một TornCard chính, giữ AppNav hiện tại. Không tạo tab điều hướng thứ sáu.
+[Hợp đồng](00-contract.md) · W5 · R1. Theo [DESIGN.md](../../../DESIGN.md) và [thiết kế G1](../../../design/lo-trinh/README.md). Dùng PaperKit, giữ AppNav hiện tại. TornCard dành cho việc tiếp theo trên Hôm nay. Không tạo tab điều hướng thứ sáu.
 
 ## Điểm vào
 
 - / khi chưa đăng ký giữ dashboard hiện tại và thêm liên kết nhỏ “Khám phá lộ trình N4”. Khi đã tham gia, thay hành động chính bằng việc kế tiếp. Giữ lối truy cập Cách luyện, nháp khác, phần bài và ôn tự do. Tránh hai khối cùng báo ôn đến hạn. Không dùng batchCount === 0 để kết luận cả ngày hoàn thành.
-- /lo-trinh mở tuần hiện tại. /lo-trinh?tuan=1&ngay=2027-01-04 mở một ngày, URL chia sẻ chỉ chứa tuần và ngày. Ngày hợp lệ quyết định tuần, sửa URL nếu mâu thuẫn. Ngoài lịch thì báo và đưa về hôm nay. Duyệt tương lai chỉ xem trước. Xem quá khứ mở kết quả, việc tồn có nút xếp bù.
+- /lo-trinh mở bản đồ tổng quan. Chạm mốc để mở chi tiết và chọn “Xem tuần 1” để vào lịch. /lo-trinh?tuan=1 mở lịch tuần tương ứng. /lo-trinh?tuan=1&ngay=2027-01-04 mở một ngày. Ngày hợp lệ quyết định tuần, sửa URL nếu mâu thuẫn. Ngoài lịch thì báo và đưa về hôm nay. Duyệt tương lai chỉ xem trước. Xem quá khứ mở kết quả, việc tồn có nút xếp bù.
+- /lo-trinh/cau-hinh mở trang cấu hình riêng từ bản đồ hoặc đăng ký. Hủy không ghi dữ liệu. Lưu trở lại màn nguồn. Tách khỏi “Đổi thời gian” chỉ áp dụng cho hôm nay theo [05](05-recovery.md).
 - /lo-trinh/bat-dau theo [01](01-plan.md). /lo-trinh/tuan/1/tong-ket theo [06](06-progress.md). Mở từ Cá nhân bằng liên kết. Khi back giữ tuần, vị trí cuộn và focus.
 
-## Wireframe chữ, ví dụ
+## Bản đồ và cấu hình
+
+Hiển thị 4 chặng lấy từ plan.phases. Chặng hiện tại tính theo tuần lịch. Với chặng hiện tại, mở đúng tuần đang học. Với chặng khác, mở tuần đầu chặng. Cho đổi tuần từ lịch, khi quay lại giữ chặng đã mở và vị trí cuộn. Khi tạm dừng, hiện trạng thái thay nhãn tuần và cho tiếp tục trong Cấu hình. Trước ngày bắt đầu hoặc đã kết thúc, không đánh dấu giả chặng đang học.
+
+| Mốc | Tên | Dòng phụ | Khi mở |
+|---|---|---|---|
+| 1 | Hoàn thành N5 | Bài 13–25 | Tuần 1–13, thi thử N5 |
+| 2 | N4 phần 1 | Bài 26–38 | Tuần 14–26, thi thử một phần |
+| 3 | N4 phần 2 | Bài 39–50 | Tuần 27–39, tổng ôn và thi thử |
+| 4 | Luyện đề | 1–2 đề mỗi tuần | Tuần 40–48, thi thử và tuần thi |
+
+Ngày mốc và tuần lấy từ lịch đang áp dụng. Tách từng mốc thành hàng riêng. Đọc ngày thi và cờ dự kiến từ enrollment hoặc plan khi xem trước. Không ghi tiến độ khi mở chặng.
+
+Cấu hình gồm mốc bắt đầu theo [01](01-plan.md), giới hạn từ mới mỗi ngày, thời lượng ngày thường và thứ Bảy, tạm dừng hoặc tiếp tục. Khi đã đăng ký, mốc bắt đầu chỉ đọc để giữ lịch sử. Thay đổi định mức áp dụng cho ngày chưa giao, không xóa nháp hay tự dời ngày thi. Lỗi lưu giữ chỉnh sửa, cho thử lại.
+
+## Wireframe Hôm nay và lịch tuần
 
 ~~~
-Hôm nay                                  Xem lịch
-Tuần 1/48 · Bài 13               1/3 việc đã xong
+Hôm nay                                  Lộ trình
 
 ┌──────────────────────────────────────────────┐
 │ Học từ vựng bài 13                           │
-│ Đã luyện 7/15 từ · còn khoảng 19 phút        │
+│ Còn khoảng 19 phút                           │
 │ [Tiếp tục học]                               │
 └──────────────────────────────────────────────┘
 
-Kế hoạch hôm nay                       Đổi thời gian
+Việc hôm nay  1/3                      Đổi thời gian
 ✓ Ôn đến hạn                       Đã luyện 20 mục
 ◉ Từ vựng                                   7/15
 ○ Luyện kanji                     Sau khi học từ
@@ -31,10 +46,9 @@ Học bù · 1 việc cần xếp lịch
 ~~~
 
 ~~~
-Lộ trình N4                         Cài đặt
-Ngày thi dự kiến · 05/12/2027
+‹ Lộ trình
 [Tuần trước]   Tuần 1/48   [Tuần sau]
-Bài 13 · 04–10/01              Xem 4 giai đoạn
+Bài 13                                  04–10/01
 T2   T3   T4   T5   T6   T7   CN
 Thứ Hai · 3 việc bắt buộc · 60 phút
 Danh sách công việc và trạng thái

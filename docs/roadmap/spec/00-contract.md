@@ -18,7 +18,8 @@ type Status = 'pending' | 'active' | 'done' | 'deferred' | 'skipped' | 'blocked'
 type Enrollment = {
   id: string, planId: string, revision: string, zone: string, start: Day,
   exam: Day, tentative: boolean, state: 'active' | 'paused' | 'ended',
-  dailyWordCap: number, version: number
+  dailyWordCap: number, weekdayMinutes: number, saturdayMinutes: number,
+  version: number
 }
 type Work = {
   id: string, originId: string, enrollmentId: string, templateId: string,
@@ -45,6 +46,10 @@ type Result<T> = { ok: true, value: T } |
 - Hợp đồng bổ sung W0 phải xuất cùng fixture. Plan gồm metadata, tuần, ngày, task, checklist có mã ổn định, milestone. Inputs gồm enrollment, template ngày, ngày hiện tại, budget, mục đến hạn có thể hỏi, tập đã học, quota còn lại, catalog, việc chuyển đến. ChangeSet gồm expectedVersion, mã yêu cầu, danh sách trước/sau, phần chưa xếp và cảnh báo. Assessment gồm mã lần tham gia, tuần, loại, phiên bản và payload theo [06](06-progress.md), [07](07-exams.md). Launch gồm workId, mode, href, targetIds và resumeKey.
 - API thuần đồng bộ: normalizePlan(raw, catalog) → Result<Plan>, composeDay(inputs) → Result<Snapshot>, selectDue(inputs) → string[], resolveLaunch(work, catalog) → Result<Launch>, previewMove(snapshot, calendar, budget) → Result<ChangeSet>, summarize(history, asOf) → Progress. Không import React, window hay Dexie trong các hàm này.
 - RoadmapStore bất đồng bộ trả Promise<Result<T>>. enroll(config), load(day), ensureDay(inputs), record(evidence, expectedVersion), apply(changeSet), saveAssessment(assessment), setState(state, expectedVersion). load trả null nếu chưa lập ngày. Hook useRoadmap(day) trả loading/error/ready và actions. Giao diện dùng cùng hook với store giả qua provider. Mọi lệnh ghi mang enrollmentId, requestId và phiên bản mong đợi của bản ghi thay đổi. Lặp request giống nhau trả kết quả cũ trước khi xét conflict. Cùng ID khác payload trả invalid. Khi conflict, đọc lại, giữ nháp và yêu cầu xác nhận lại thay đổi lịch.
+
+## Cấu hình cá nhân
+
+RoadmapStore bổ sung updateSettings(enrollmentId, changes, expectedVersion, requestId) trả Promise<Result<Enrollment>>. Cập nhật các định mức và trạng thái tạm dừng hoặc tiếp tục trong cùng transaction khi bấm Lưu. Áp dụng cùng quy tắc chuyển trạng thái với setState. Mặc định tương ứng 15 từ, 60 phút ngày thường, 90 phút thứ Bảy. Đọc bản cũ thiếu định mức thời gian bằng giá trị mặc định. Không viết lại ngày đã giao. Trước đăng ký, các lựa chọn chỉ là nháp truyền vào enroll.
 
 ## Ghi và chuyển trạng thái
 

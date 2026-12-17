@@ -4,6 +4,10 @@ Bản đề xuất v1 · 17/12/2026 · Dùng để chia brief và nghiệm thu. 
 
 **Mục tiêu** — Mở Hôm nay, biết việc quan trọng nhất, vào đúng nội dung bằng một lần bấm, tiếp tục được sau khi thoát và biết mình còn cách mục tiêu tuần bao xa. Người học tự đặt nhắc giờ trên iPhone. App không xin quyền thông báo, lập lịch, đồng bộ nhắc học hay xử lý trường giờ nhắc trong JSON.
 
+## Thiết kế đã duyệt
+
+[Bộ quy tắc giao diện và mockup G1](../../../design/lo-trinh/README.md) áp dụng cho mọi worker làm UI Lộ trình. Trang Lộ trình mặc định mở bản đồ. Cấu hình và lịch tuần có điểm vào riêng. Các bản thử trong .work/ không thay thế thiết kế đã duyệt.
+
 ## Đọc theo vai trò
 
 | Tài liệu | Quyết định chính |

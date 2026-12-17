@@ -2,6 +2,10 @@
 
 [Danh mục](README.md) · Đọc [workflow hiện hành](../../workflow/README.md) và [quy ước code](../../engineering.md). Đây là kế hoạch cho đợt triển khai sau. Không cần khởi chạy tất cả worker cùng lúc.
 
+## Sau G1
+
+Hai [mockup Lộ trình](../../../design/lo-trinh/README.md) đã duyệt. Bước kế là Wave A. Điều phối chốt dữ liệu dùng chung, nguồn tranh và quyền ghi trước khi giao Wave B. W0 định nghĩa props cho mốc, trạng thái mở, tuần đích và bản nháp cấu hình. W5 sở hữu giao diện dùng chung của nhóm màn, tái sử dụng PaperKit và AppNav. W6, W8, W9 dùng cùng quy tắc chữ, khoảng cách, màu và trạng thái. Nếu cần component xuyên nhóm, giao một owner làm trước khi các worker khác import.
+
 ## Thứ tự và phụ thuộc
 
 ~~~
@@ -27,7 +31,7 @@ Mỗi worker sở hữu cả test cùng tiền tố tại lib/*.test.ts. Đườ
 | W2 · Ngày | [02](02-daily.md), composeDay nhận selectDue qua dependency injection | lib/roadmap-daily*.ts |
 | W3 · Phiên | [03](03-study.md), selectDue, resolveLaunch, đối soát target và giảm tập còn lại | lib/roadmap-study*.ts |
 | W4 · Dữ liệu | [00](00-contract.md), RoadmapStore, helper transaction, backup, restore, reset | lib/roadmap-store*.ts, lib/db.ts, lib/backup.ts và test của backup |
-| W5 · UI chính | [01](01-plan.md), [04](04-today.md), onboarding, Today, lịch, nhận panel qua props | components/roadmap/main/ |
+| W5 · UI chính | [01](01-plan.md), [04](04-today.md), đăng ký, Hôm nay, bản đồ, mở chặng, cấu hình, lịch tuần và các điểm gắn panel | components/roadmap/main/ |
 | W6 · Học bù | [05](05-recovery.md), previewMove, kiểm invariant và panel xác nhận | lib/roadmap-recovery*.ts, components/roadmap/recovery/ |
 | W7 · Tích hợp học | [03](03-study.md), sau W3 và W4, nối runner, nháp và ghi nguyên tử | lib/roadmap-bridge*.ts, lib/practice-write.ts, lib/vocab-learning.ts và test tương ứng, các file runner/học từ Điều phối liệt kê cụ thể khi giao |
 | W8 · Tiến độ | [06](06-progress.md), summarize, checklist, tổng kết | lib/roadmap-progress*.ts, components/roadmap/progress/ |
