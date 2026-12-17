@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "title": "Lộ trình JLPT N4, từ Minna bài 13 đến kỳ thi tháng 12/2027",
+  "timezone": "Asia/Bangkok",
+  "startDate": "2027-01-04",
+  "endDate": "2027-12-05",
+  "textbook": "Minna no Nihongo",
+  "pace": "1 bài mỗi tuần",
+  "defaultReminderTime": "21:00",
+  "reminderNote": "reminderTime null trong từng ngày nghĩa là dùng defaultReminderTime. Giờ 21:00 là giờ mặc định, đổi tùy ý.",
+  "exam": {
+    "level": "N4",
+    "date": "2027-12-05",
+    "tentative": true,
+    "note": "Lịch JLPT 2027 chưa công bố (kiểm tra ngày 17/12/2026). Ngày này suy ra từ quy luật thi Chủ nhật đầu tháng 12."
+  },
+  "phases": [
+    {
+      "id": "n5",
+      "name": "Xong N5",
+      "weeks": [
+        1,
+        13
+      ],
+      "summary": "Bài 13–25, khoảng 100 kanji"
+    },
+    {
+      "id": "n4a",
+      "name": "N4 phần đầu",
+      "weeks": [
+        14,
+        26
+      ],
+      "summary": "Bài 26–38"
+    },
+    {
+      "id": "n4b",
+      "name": "N4 phần sau",
+      "weeks": [
+        27,
+        39
+      ],
+      "summary": "Bài 39–50, tuần tổng ôn cuối tháng 9"
+    },
+    {
+      "id": "practice",
+      "name": "Luyện đề và thi",
+      "weeks": [
+        40,
+        48
+      ],
+      "summary": "1–2 đề N4 mỗi tuần, thi dự kiến 5/12/2027"
+    }
+  ],
+  "selfCheckChecklist": [
+    "Đọc to toàn bộ hội thoại của bài và hiểu nghĩa không cần bản dịch",
+    "Mỗi mẫu ngữ pháp: tự đặt 3 câu đúng, đổi được sang câu hỏi và câu phủ định",
+    "Nhìn nghĩa tiếng Việt nói ra được tiếng Nhật, từ 80% số từ của bài trở lên",
+    "Đọc được kanji của bài khi nằm trong từ, viết hoặc gõ đúng",
+    "Nghe hội thoại của bài 1 lần và trả lời được câu hỏi về nội dung",
+    "Nói 30 giây có dùng mẫu câu của bài, ghi âm lại để nghe"
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "file": "weeks/week-01.json",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-10",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 13,
+      "milestones": []
+    },
+    {
+      "week": 2,
+      "file": "weeks/week-02.json",
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-17",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 14,
+      "milestones": []
+    },
+    {
+      "week": 3,
+      "file": "weeks/week-03.json",
+      "startDate": "2027-01-18",
+      "endDate": "2027-01-24",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 15,
+      "milestones": []
+    },
+    {
+      "week": 4,
+      "file": "weeks/week-04.json",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 16,
+      "milestones": []
+    },
+    {
+      "week": 5,
+      "file": "weeks/week-05.json",
+      "startDate": "2027-02-01",
+      "endDate": "2027-02-07",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 17,
+      "milestones": []
+    },
+    {
+      "week": 6,
+      "file": "weeks/week-06.json",
+      "startDate": "2027-02-08",
+      "endDate": "2027-02-14",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 18,
+      "milestones": []
+    },
+    {
+      "week": 7,
+      "file": "weeks/week-07.json",
+      "startDate": "2027-02-15",
+      "endDate": "2027-02-21",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 19,
+      "milestones": []
+    },
+    {
+      "week": 8,
+      "file": "weeks/week-08.json",
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-28",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 20,
+      "milestones": []
+    },
+    {
+      "week": 9,
+      "file": "weeks/week-09.json",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-07",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 21,
+      "milestones": []
+    },
+    {
+      "week": 10,
+      "file": "weeks/week-10.json",
+      "startDate": "2027-03-08",
+      "endDate": "2027-03-14",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 22,
+      "milestones": []
+    },
+    {
+      "week": 11,
+      "file": "weeks/week-11.json",
+      "startDate": "2027-03-15",
+      "endDate": "2027-03-21",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 23,
+      "milestones": []
+    },
+    {
+      "week": 12,
+      "file": "weeks/week-12.json",
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-28",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 24,
+      "milestones": []
+    },
+    {
+      "week": 13,
+      "file": "weeks/week-13.json",
+      "startDate": "2027-03-29",
+      "endDate": "2027-04-04",
+      "weekType": "lesson",
+      "phaseId": "n5",
+      "lesson": 25,
+      "milestones": [
+        "mock-1"
+      ]
+    },
+    {
+      "week": 14,
+      "file": "weeks/week-14.json",
+      "startDate": "2027-04-05",
+      "endDate": "2027-04-11",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 26,
+      "milestones": []
+    },
+    {
+      "week": 15,
+      "file": "weeks/week-15.json",
+      "startDate": "2027-04-12",
+      "endDate": "2027-04-18",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 27,
+      "milestones": []
+    },
+    {
+      "week": 16,
+      "file": "weeks/week-16.json",
+      "startDate": "2027-04-19",
+      "endDate": "2027-04-25",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 28,
+      "milestones": []
+    },
+    {
+      "week": 17,
+      "file": "weeks/week-17.json",
+      "startDate": "2027-04-26",
+      "endDate": "2027-05-02",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 29,
+      "milestones": []
+    },
+    {
+      "week": 18,
+      "file": "weeks/week-18.json",
+      "startDate": "2027-05-03",
+      "endDate": "2027-05-09",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 30,
+      "milestones": []
+    },
+    {
+      "week": 19,
+      "file": "weeks/week-19.json",
+      "startDate": "2027-05-10",
+      "endDate": "2027-05-16",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 31,
+      "milestones": []
+    },
+    {
+      "week": 20,
+      "file": "weeks/week-20.json",
+      "startDate": "2027-05-17",
+      "endDate": "2027-05-23",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 32,
+      "milestones": []
+    },
+    {
+      "week": 21,
+      "file": "weeks/week-21.json",
+      "startDate": "2027-05-24",
+      "endDate": "2027-05-30",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 33,
+      "milestones": []
+    },
+    {
+      "week": 22,
+      "file": "weeks/week-22.json",
+      "startDate": "2027-05-31",
+      "endDate": "2027-06-06",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 34,
+      "milestones": []
+    },
+    {
+      "week": 23,
+      "file": "weeks/week-23.json",
+      "startDate": "2027-06-07",
+      "endDate": "2027-06-13",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 35,
+      "milestones": []
+    },
+    {
+      "week": 24,
+      "file": "weeks/week-24.json",
+      "startDate": "2027-06-14",
+      "endDate": "2027-06-20",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 36,
+      "milestones": []
+    },
+    {
+      "week": 25,
+      "file": "weeks/week-25.json",
+      "startDate": "2027-06-21",
+      "endDate": "2027-06-27",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 37,
+      "milestones": [
+        "mock-2"
+      ]
+    },
+    {
+      "week": 26,
+      "file": "weeks/week-26.json",
+      "startDate": "2027-06-28",
+      "endDate": "2027-07-04",
+      "weekType": "lesson",
+      "phaseId": "n4a",
+      "lesson": 38,
+      "milestones": []
+    },
+    {
+      "week": 27,
+      "file": "weeks/week-27.json",
+      "startDate": "2027-07-05",
+      "endDate": "2027-07-11",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 39,
+      "milestones": []
+    },
+    {
+      "week": 28,
+      "file": "weeks/week-28.json",
+      "startDate": "2027-07-12",
+      "endDate": "2027-07-18",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 40,
+      "milestones": []
+    },
+    {
+      "week": 29,
+      "file": "weeks/week-29.json",
+      "startDate": "2027-07-19",
+      "endDate": "2027-07-25",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 41,
+      "milestones": []
+    },
+    {
+      "week": 30,
+      "file": "weeks/week-30.json",
+      "startDate": "2027-07-26",
+      "endDate": "2027-08-01",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 42,
+      "milestones": []
+    },
+    {
+      "week": 31,
+      "file": "weeks/week-31.json",
+      "startDate": "2027-08-02",
+      "endDate": "2027-08-08",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 43,
+      "milestones": []
+    },
+    {
+      "week": 32,
+      "file": "weeks/week-32.json",
+      "startDate": "2027-08-09",
+      "endDate": "2027-08-15",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 44,
+      "milestones": []
+    },
+    {
+      "week": 33,
+      "file": "weeks/week-33.json",
+      "startDate": "2027-08-16",
+      "endDate": "2027-08-22",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 45,
+      "milestones": []
+    },
+    {
+      "week": 34,
+      "file": "weeks/week-34.json",
+      "startDate": "2027-08-23",
+      "endDate": "2027-08-29",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 46,
+      "milestones": []
+    },
+    {
+      "week": 35,
+      "file": "weeks/week-35.json",
+      "startDate": "2027-08-30",
+      "endDate": "2027-09-05",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 47,
+      "milestones": []
+    },
+    {
+      "week": 36,
+      "file": "weeks/week-36.json",
+      "startDate": "2027-09-06",
+      "endDate": "2027-09-12",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 48,
+      "milestones": []
+    },
+    {
+      "week": 37,
+      "file": "weeks/week-37.json",
+      "startDate": "2027-09-13",
+      "endDate": "2027-09-19",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 49,
+      "milestones": []
+    },
+    {
+      "week": 38,
+      "file": "weeks/week-38.json",
+      "startDate": "2027-09-20",
+      "endDate": "2027-09-26",
+      "weekType": "lesson",
+      "phaseId": "n4b",
+      "lesson": 50,
+      "milestones": []
+    },
+    {
+      "week": 39,
+      "file": "weeks/week-39.json",
+      "startDate": "2027-09-27",
+      "endDate": "2027-10-03",
+      "weekType": "review",
+      "phaseId": "n4b",
+      "lesson": null,
+      "milestones": [
+        "mock-3"
+      ]
+    },
+    {
+      "week": 40,
+      "file": "weeks/week-40.json",
+      "startDate": "2027-10-04",
+      "endDate": "2027-10-10",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": []
+    },
+    {
+      "week": 41,
+      "file": "weeks/week-41.json",
+      "startDate": "2027-10-11",
+      "endDate": "2027-10-17",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": []
+    },
+    {
+      "week": 42,
+      "file": "weeks/week-42.json",
+      "startDate": "2027-10-18",
+      "endDate": "2027-10-24",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": []
+    },
+    {
+      "week": 43,
+      "file": "weeks/week-43.json",
+      "startDate": "2027-10-25",
+      "endDate": "2027-10-31",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": []
+    },
+    {
+      "week": 44,
+      "file": "weeks/week-44.json",
+      "startDate": "2027-11-01",
+      "endDate": "2027-11-07",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": []
+    },
+    {
+      "week": 45,
+      "file": "weeks/week-45.json",
+      "startDate": "2027-11-08",
+      "endDate": "2027-11-14",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": []
+    },
+    {
+      "week": 46,
+      "file": "weeks/week-46.json",
+      "startDate": "2027-11-15",
+      "endDate": "2027-11-21",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": [
+        "mock-4"
+      ]
+    },
+    {
+      "week": 47,
+      "file": "weeks/week-47.json",
+      "startDate": "2027-11-22",
+      "endDate": "2027-11-28",
+      "weekType": "practice",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": []
+    },
+    {
+      "week": 48,
+      "file": "weeks/week-48.json",
+      "startDate": "2027-11-29",
+      "endDate": "2027-12-05",
+      "weekType": "exam",
+      "phaseId": "practice",
+      "lesson": null,
+      "milestones": [
+        "exam"
+      ]
+    }
+  ]
+}

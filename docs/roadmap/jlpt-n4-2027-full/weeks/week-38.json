@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "week": 38,
+  "startDate": "2027-09-20",
+  "endDate": "2027-09-26",
+  "phase": {
+    "id": "n4b",
+    "name": "N4 phần sau"
+  },
+  "weekType": "lesson",
+  "lesson": {
+    "book": "Minna no Nihongo",
+    "number": 50,
+    "level": "N4",
+    "grammar": [
+      "Khiêm nhường ngữ (謙譲語)"
+    ],
+    "reviewLesson": 49
+  },
+  "communication": {
+    "situation": "Kính ngữ với cấp trên, khách hàng",
+    "examples": [
+      "資料を拝見しました。",
+      "後ほどご連絡いたします。"
+    ]
+  },
+  "milestones": [],
+  "days": [
+    {
+      "date": "2027-09-20",
+      "weekday": "mon",
+      "weekdayLabel": "Thứ 2",
+      "dayType": "study",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w38-mon-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w38-mon-2",
+          "kind": "vocab",
+          "title": "Từ vựng bài 50, nửa đầu danh sách",
+          "minutes": 35,
+          "details": "Đọc to từng từ, đoán nghĩa qua âm Hán Việt nếu có kanji, tạo thẻ Anki 2 chiều cho từng từ."
+        },
+        {
+          "id": "w38-mon-3",
+          "kind": "kanji",
+          "title": "Kanji của các từ vừa học",
+          "minutes": 10,
+          "details": "Mỗi chữ viết 3–5 lần đúng thứ tự nét, tách bộ thủ và đặt một câu chuyện ngắn để nhớ."
+        }
+      ]
+    },
+    {
+      "date": "2027-09-21",
+      "weekday": "tue",
+      "weekdayLabel": "Thứ 3",
+      "dayType": "study",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w38-tue-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w38-tue-2",
+          "kind": "vocab",
+          "title": "Từ vựng bài 50, nửa sau danh sách",
+          "minutes": 35,
+          "details": "Cách học như thứ 2. Thẻ của nửa đầu sẽ hiện lại trong phần Anki."
+        },
+        {
+          "id": "w38-tue-3",
+          "kind": "kanji",
+          "title": "Kanji của các từ vừa học",
+          "minutes": 10,
+          "details": "Mỗi chữ viết 3–5 lần, ghi âm Hán Việt bên cạnh."
+        }
+      ]
+    },
+    {
+      "date": "2027-09-22",
+      "weekday": "wed",
+      "weekdayLabel": "Thứ 4",
+      "dayType": "study",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w38-wed-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w38-wed-2",
+          "kind": "grammar",
+          "title": "Ngữ pháp bài 50",
+          "minutes": 30,
+          "details": "Đọc mẫu câu và ví dụ: Khiêm nhường ngữ (謙譲語)."
+        },
+        {
+          "id": "w38-wed-3",
+          "kind": "production",
+          "title": "Tự đặt câu",
+          "minutes": 15,
+          "details": "Mỗi mẫu ngữ pháp đặt 3 câu về bạn hoặc công việc, dùng từ mới của bài 50."
+        }
+      ]
+    },
+    {
+      "date": "2027-09-23",
+      "weekday": "thu",
+      "weekdayLabel": "Thứ 5",
+      "dayType": "study",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w38-thu-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w38-thu-2",
+          "kind": "listening",
+          "title": "Nghe hội thoại bài 50 và shadowing",
+          "minutes": 20,
+          "details": "Nghe 1 lần không nhìn chữ, rồi nói theo từng câu cho đến khi theo kịp tốc độ."
+        },
+        {
+          "id": "w38-thu-3",
+          "kind": "speaking",
+          "title": "Luyện nói tình huống công việc",
+          "minutes": 25,
+          "details": "Tình huống tháng này: Kính ngữ với cấp trên, khách hàng. Nói to mẫu câu, ghép với ngữ pháp bài 50, ghi âm 30 giây."
+        },
+        {
+          "id": "w38-thu-4",
+          "kind": "real-use",
+          "title": "Dùng 1 câu ở công ty trong tuần",
+          "minutes": 0,
+          "details": "Thử nói thật 1 câu đã luyện với đồng nghiệp người Nhật hoặc trong 朝礼.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "date": "2027-09-24",
+      "weekday": "fri",
+      "weekdayLabel": "Thứ 6",
+      "dayType": "review",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w38-fri-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w38-fri-2",
+          "kind": "review",
+          "title": "Ôn bài 49 (tuần trước)",
+          "minutes": 25,
+          "details": "Đọc lại hội thoại, làm lại các câu từng sai, đặt lại câu với mẫu ngữ pháp chưa chắc."
+        },
+        {
+          "id": "w38-fri-3",
+          "kind": "exercise",
+          "title": "Bài tập trong sách, bài 50",
+          "minutes": 20,
+          "details": "Làm phần bài tập của bài, đánh dấu câu sai để thứ 7 xem lại."
+        }
+      ]
+    },
+    {
+      "date": "2027-09-25",
+      "weekday": "sat",
+      "weekdayLabel": "Thứ 7",
+      "dayType": "selfcheck",
+      "totalMinutes": 90,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w38-sat-1",
+          "kind": "review",
+          "title": "Ôn tổng hợp bài 50",
+          "minutes": 30,
+          "details": "Từ vựng, kanji, ngữ pháp và hội thoại của cả bài."
+        },
+        {
+          "id": "w38-sat-2",
+          "kind": "selfcheck",
+          "title": "Tự chấm đầu ra của bài",
+          "minutes": 40,
+          "details": "Đi qua danh sách đầu ra bên dưới, đánh dấu mục đã đạt."
+        },
+        {
+          "id": "w38-sat-3",
+          "kind": "plan",
+          "title": "Ghi mục chưa đạt vào sổ, đưa sang tuần sau",
+          "minutes": 20,
+          "details": "Mục chưa đạt được ôn tiếp tuần sau; bài mới vẫn đi tiếp đúng lịch."
+        }
+      ],
+      "checklist": [
+        "Đọc to toàn bộ hội thoại của bài và hiểu nghĩa không cần bản dịch",
+        "Mỗi mẫu ngữ pháp: tự đặt 3 câu đúng, đổi được sang câu hỏi và câu phủ định",
+        "Nhìn nghĩa tiếng Việt nói ra được tiếng Nhật, từ 80% số từ của bài trở lên",
+        "Đọc được kanji của bài khi nằm trong từ, viết hoặc gõ đúng",
+        "Nghe hội thoại của bài 1 lần và trả lời được câu hỏi về nội dung",
+        "Nói 30 giây có dùng mẫu câu của bài, ghi âm lại để nghe"
+      ]
+    },
+    {
+      "date": "2027-09-26",
+      "weekday": "sun",
+      "weekdayLabel": "Chủ nhật",
+      "dayType": "rest",
+      "totalMinutes": 0,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w38-sun-1",
+          "kind": "catch-up",
+          "title": "Nghỉ, hoặc bù buổi bị lỡ",
+          "minutes": 0,
+          "details": "Nếu tuần này lỡ buổi nào thì học bù hôm nay.",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

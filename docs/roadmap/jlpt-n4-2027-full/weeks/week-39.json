@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "week": 39,
+  "startDate": "2027-09-27",
+  "endDate": "2027-10-03",
+  "phase": {
+    "id": "n4b",
+    "name": "N4 phần sau"
+  },
+  "weekType": "review",
+  "lesson": null,
+  "communication": {
+    "situation": "Kính ngữ với cấp trên, khách hàng",
+    "examples": [
+      "資料を拝見しました。",
+      "後ほどご連絡いたします。"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "mock-3",
+      "name": "Thi thử 3",
+      "level": "N4",
+      "scope": "Một đề N4 đủ giờ",
+      "date": "2027-10-03"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-09-27",
+      "weekday": "mon",
+      "weekdayLabel": "Thứ 2",
+      "dayType": "review",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w39-mon-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w39-mon-2",
+          "kind": "review",
+          "title": "Tổng ôn bài 26–30",
+          "minutes": 45,
+          "details": "Ngữ pháp từng bài: tự đặt 1 câu mỗi mẫu. Từ vựng: lọc thẻ hay sai trong Anki."
+        }
+      ]
+    },
+    {
+      "date": "2027-09-28",
+      "weekday": "tue",
+      "weekdayLabel": "Thứ 3",
+      "dayType": "review",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w39-tue-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w39-tue-2",
+          "kind": "review",
+          "title": "Tổng ôn bài 31–35",
+          "minutes": 45,
+          "details": "Ngữ pháp từng bài: tự đặt 1 câu mỗi mẫu. Từ vựng: lọc thẻ hay sai trong Anki."
+        }
+      ]
+    },
+    {
+      "date": "2027-09-29",
+      "weekday": "wed",
+      "weekdayLabel": "Thứ 4",
+      "dayType": "review",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w39-wed-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w39-wed-2",
+          "kind": "review",
+          "title": "Tổng ôn bài 36–40",
+          "minutes": 45,
+          "details": "Ngữ pháp từng bài: tự đặt 1 câu mỗi mẫu. Từ vựng: lọc thẻ hay sai trong Anki."
+        }
+      ]
+    },
+    {
+      "date": "2027-09-30",
+      "weekday": "thu",
+      "weekdayLabel": "Thứ 5",
+      "dayType": "review",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w39-thu-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w39-thu-2",
+          "kind": "review",
+          "title": "Tổng ôn bài 41–45",
+          "minutes": 45,
+          "details": "Ngữ pháp từng bài: tự đặt 1 câu mỗi mẫu. Từ vựng: lọc thẻ hay sai trong Anki."
+        }
+      ]
+    },
+    {
+      "date": "2027-10-01",
+      "weekday": "fri",
+      "weekdayLabel": "Thứ 6",
+      "dayType": "review",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w39-fri-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w39-fri-2",
+          "kind": "review",
+          "title": "Tổng ôn bài 46–50",
+          "minutes": 45,
+          "details": "Ngữ pháp từng bài: tự đặt 1 câu mỗi mẫu. Từ vựng: lọc thẻ hay sai trong Anki."
+        }
+      ]
+    },
+    {
+      "date": "2027-10-02",
+      "weekday": "sat",
+      "weekdayLabel": "Thứ 7",
+      "dayType": "review",
+      "totalMinutes": 90,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w39-sat-1",
+          "kind": "review",
+          "title": "Ôn sổ lỗi sai từ tháng 4 đến nay",
+          "minutes": 50,
+          "details": "Tập trung các mẫu dễ nhầm: thể bị động, sai khiến, cho nhận, kính ngữ."
+        },
+        {
+          "id": "w39-sat-2",
+          "kind": "kanji",
+          "title": "Ôn kanji N4 hay nhầm",
+          "minutes": 40,
+          "details": "Lọc các chữ sai nhiều nhất trong Anki."
+        }
+      ]
+    },
+    {
+      "date": "2027-10-03",
+      "weekday": "sun",
+      "weekdayLabel": "Chủ nhật",
+      "dayType": "mock",
+      "totalMinutes": 145,
+      "reminderTime": "08:00",
+      "tasks": [
+        {
+          "id": "w39-sun-1",
+          "kind": "mock",
+          "title": "Từ vựng (文字・語彙)",
+          "minutes": 25,
+          "details": "Thi thử 3: làm liền, bấm giờ như thi thật."
+        },
+        {
+          "id": "w39-sun-2",
+          "kind": "mock",
+          "title": "Ngữ pháp, đọc hiểu (文法・読解)",
+          "minutes": 55,
+          "details": "Thi thử 3: làm liền, bấm giờ như thi thật."
+        },
+        {
+          "id": "w39-sun-3",
+          "kind": "mock",
+          "title": "Nghe hiểu (聴解)",
+          "minutes": 35,
+          "details": "Thi thử 3: làm liền, bấm giờ như thi thật."
+        },
+        {
+          "id": "w39-sun-4",
+          "kind": "review",
+          "title": "Chấm điểm và ghi lỗi sai vào sổ",
+          "minutes": 30,
+          "details": "Chấm theo 2 phần tính điểm: Kiến thức ngôn ngữ và Đọc hiểu (gộp), Nghe hiểu. Ghi từng câu sai và lý do."
+        }
+      ],
+      "milestone": {
+        "id": "mock-3",
+        "name": "Thi thử 3",
+        "level": "N4",
+        "scope": "Một đề N4 đủ giờ"
+      }
+    }
+  ]
+}

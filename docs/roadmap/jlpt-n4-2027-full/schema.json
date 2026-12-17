@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JLPT N4 week plan",
+  "type": "object",
+  "required": ["schemaVersion", "week", "startDate", "endDate", "phase", "weekType", "lesson", "communication", "milestones", "days"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "week": {"type": "integer", "minimum": 1},
+    "startDate": {"type": "string", "format": "date"},
+    "endDate": {"type": "string", "format": "date"},
+    "phase": {"type": "object", "required": ["id", "name"], "properties": {"id": {"enum": ["n5", "n4a", "n4b", "practice"]}, "name": {"type": "string"}}},
+    "weekType": {"enum": ["lesson", "review", "practice", "exam"]},
+    "lesson": {
+      "type": ["object", "null"],
+      "required": ["book", "number", "level", "grammar", "reviewLesson"],
+      "properties": {
+        "book": {"type": "string"}, "number": {"type": "integer"}, "level": {"enum": ["N5", "N4"]},
+        "grammar": {"type": "array", "items": {"type": "string"}}, "reviewLesson": {"type": "integer"}
+      }
+    },
+    "communication": {"type": "object", "required": ["situation", "examples"], "properties": {"situation": {"type": "string"}, "examples": {"type": "array", "items": {"type": "string"}}}},
+    "milestones": {"type": "array", "items": {"$ref": "#/$defs/milestone"}},
+    "days": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/day"}}
+  },
+  "$defs": {
+    "milestone": {"type": "object", "required": ["id", "name", "level", "scope"], "properties": {
+      "id": {"type": "string"}, "name": {"type": "string"}, "level": {"enum": ["N5", "N4"]}, "scope": {"type": "string"},
+      "date": {"type": "string", "format": "date"}, "tentative": {"type": "boolean"}}},
+    "task": {"type": "object", "required": ["id", "kind", "title", "minutes", "details"], "properties": {
+      "id": {"type": "string"},
+      "kind": {"enum": ["anki", "vocab", "kanji", "grammar", "production", "listening", "speaking", "real-use", "review", "exercise", "selfcheck", "plan", "catch-up", "mock", "analysis", "reading", "prepare", "exam"]},
+      "title": {"type": "string"}, "minutes": {"type": "integer", "minimum": 0}, "details": {"type": "string"}, "optional": {"type": "boolean"}}},
+    "day": {"type": "object", "required": ["date", "weekday", "weekdayLabel", "dayType", "totalMinutes", "reminderTime", "tasks"], "properties": {
+      "date": {"type": "string", "format": "date"},
+      "weekday": {"enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]},
+      "weekdayLabel": {"type": "string"},
+      "dayType": {"enum": ["study", "review", "selfcheck", "rest", "mock", "practice", "light", "prepare", "exam"]},
+      "totalMinutes": {"type": "integer", "minimum": 0},
+      "reminderTime": {"type": ["string", "null"], "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+      "tasks": {"type": "array", "items": {"$ref": "#/$defs/task"}},
+      "checklist": {"type": "array", "items": {"type": "string"}},
+      "milestone": {"$ref": "#/$defs/milestone"},
+      "note": {"type": "string"}}}
+  }
+}

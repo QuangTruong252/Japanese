@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "week": 41,
+  "startDate": "2027-10-11",
+  "endDate": "2027-10-17",
+  "phase": {
+    "id": "practice",
+    "name": "Luyện đề và thi"
+  },
+  "weekType": "practice",
+  "lesson": null,
+  "communication": {
+    "situation": "Viết 日報 ngắn mỗi ngày",
+    "examples": [
+      "本日は〜を行いました。明日は〜を行う予定です。"
+    ]
+  },
+  "milestones": [],
+  "days": [
+    {
+      "date": "2027-10-11",
+      "weekday": "mon",
+      "weekdayLabel": "Thứ 2",
+      "dayType": "practice",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w41-mon-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w41-mon-2",
+          "kind": "analysis",
+          "title": "Phân tích lỗi sai của đề tuần trước",
+          "minutes": 45,
+          "details": "Xếp lỗi theo loại: từ vựng, kanji, ngữ pháp, đọc, nghe. Chọn 3 điểm yếu nhất cho tuần này."
+        },
+        {
+          "id": "w41-mon-9",
+          "kind": "real-use",
+          "title": "Viết 日報 ngắn sau giờ làm",
+          "minutes": 5,
+          "details": "Tình huống tháng này: Viết 日報 ngắn mỗi ngày.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "date": "2027-10-12",
+      "weekday": "tue",
+      "weekdayLabel": "Thứ 3",
+      "dayType": "practice",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w41-tue-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w41-tue-2",
+          "kind": "vocab",
+          "title": "Từ vựng và kanji N4 theo điểm yếu",
+          "minutes": 45,
+          "details": "Dùng sách luyện N4 (Soumatome hoặc Shin Kanzen Master)."
+        },
+        {
+          "id": "w41-tue-9",
+          "kind": "real-use",
+          "title": "Viết 日報 ngắn sau giờ làm",
+          "minutes": 5,
+          "details": "Tình huống tháng này: Viết 日報 ngắn mỗi ngày.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "date": "2027-10-13",
+      "weekday": "wed",
+      "weekdayLabel": "Thứ 4",
+      "dayType": "practice",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w41-wed-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w41-wed-2",
+          "kind": "grammar",
+          "title": "Ngữ pháp N4 theo điểm yếu",
+          "minutes": 45,
+          "details": "Làm bài tập dạng đề: chọn ngữ pháp, sắp xếp câu (並べ替え)."
+        },
+        {
+          "id": "w41-wed-9",
+          "kind": "real-use",
+          "title": "Viết 日報 ngắn sau giờ làm",
+          "minutes": 5,
+          "details": "Tình huống tháng này: Viết 日報 ngắn mỗi ngày.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "date": "2027-10-14",
+      "weekday": "thu",
+      "weekdayLabel": "Thứ 5",
+      "dayType": "practice",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w41-thu-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w41-thu-2",
+          "kind": "reading",
+          "title": "Đọc hiểu N4",
+          "minutes": 45,
+          "details": "Làm bài đọc ngắn và trung bình, bấm giờ."
+        },
+        {
+          "id": "w41-thu-9",
+          "kind": "real-use",
+          "title": "Viết 日報 ngắn sau giờ làm",
+          "minutes": 5,
+          "details": "Tình huống tháng này: Viết 日報 ngắn mỗi ngày.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "date": "2027-10-15",
+      "weekday": "fri",
+      "weekdayLabel": "Thứ 6",
+      "dayType": "practice",
+      "totalMinutes": 60,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w41-fri-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w41-fri-2",
+          "kind": "listening",
+          "title": "Nghe hiểu N4",
+          "minutes": 45,
+          "details": "Nghe đề mẫu ở tốc độ thật, không tua lại khi làm."
+        },
+        {
+          "id": "w41-fri-9",
+          "kind": "real-use",
+          "title": "Viết 日報 ngắn sau giờ làm",
+          "minutes": 5,
+          "details": "Tình huống tháng này: Viết 日報 ngắn mỗi ngày.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "date": "2027-10-16",
+      "weekday": "sat",
+      "weekdayLabel": "Thứ 7",
+      "dayType": "practice",
+      "totalMinutes": 130,
+      "reminderTime": "08:00",
+      "tasks": [
+        {
+          "id": "w41-sat-1",
+          "kind": "mock",
+          "title": "Một đề N4 đủ giờ",
+          "minutes": 115,
+          "details": "Từ vựng 25 phút, ngữ pháp và đọc hiểu 55 phút, nghe 35 phút."
+        },
+        {
+          "id": "w41-sat-2",
+          "kind": "review",
+          "title": "Chấm điểm và ghi lỗi vào sổ",
+          "minutes": 15,
+          "details": "Ghi điểm từng phần để so với tuần trước."
+        }
+      ]
+    },
+    {
+      "date": "2027-10-17",
+      "weekday": "sun",
+      "weekdayLabel": "Chủ nhật",
+      "dayType": "rest",
+      "totalMinutes": 0,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w41-sun-1",
+          "kind": "catch-up",
+          "title": "Nghỉ, hoặc bù buổi bị lỡ",
+          "minutes": 0,
+          "details": "",
+          "optional": true
+        }
+      ]
+    }
+  ]
+}

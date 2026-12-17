@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "week": 48,
+  "startDate": "2027-11-29",
+  "endDate": "2027-12-05",
+  "phase": {
+    "id": "practice",
+    "name": "Luyện đề và thi"
+  },
+  "weekType": "exam",
+  "lesson": null,
+  "communication": {
+    "situation": "Viết 日報, tham gia họp ngắn",
+    "examples": [
+      "本日は〜を行いました。明日は〜を行う予定です。"
+    ]
+  },
+  "milestones": [
+    {
+      "id": "exam",
+      "name": "Thi JLPT N4",
+      "level": "N4",
+      "scope": "Kỳ thi chính thức",
+      "tentative": true,
+      "date": "2027-12-05"
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-11-29",
+      "weekday": "mon",
+      "weekdayLabel": "Thứ 2",
+      "dayType": "light",
+      "totalMinutes": 35,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w48-mon-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w48-mon-2",
+          "kind": "review",
+          "title": "Ôn nhẹ sổ lỗi sai và kanji hay nhầm",
+          "minutes": 20,
+          "details": "Không học thêm nội dung mới."
+        }
+      ]
+    },
+    {
+      "date": "2027-11-30",
+      "weekday": "tue",
+      "weekdayLabel": "Thứ 3",
+      "dayType": "light",
+      "totalMinutes": 35,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w48-tue-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w48-tue-2",
+          "kind": "review",
+          "title": "Ôn nhẹ sổ lỗi sai và kanji hay nhầm",
+          "minutes": 20,
+          "details": "Không học thêm nội dung mới."
+        }
+      ]
+    },
+    {
+      "date": "2027-12-01",
+      "weekday": "wed",
+      "weekdayLabel": "Thứ 4",
+      "dayType": "light",
+      "totalMinutes": 35,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w48-wed-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w48-wed-2",
+          "kind": "review",
+          "title": "Ôn nhẹ sổ lỗi sai và kanji hay nhầm",
+          "minutes": 20,
+          "details": "Không học thêm nội dung mới."
+        }
+      ]
+    },
+    {
+      "date": "2027-12-02",
+      "weekday": "thu",
+      "weekdayLabel": "Thứ 5",
+      "dayType": "light",
+      "totalMinutes": 35,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w48-thu-anki",
+          "kind": "anki",
+          "title": "Ôn thẻ Anki đến hạn",
+          "minutes": 15,
+          "details": "Ôn cách quãng: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ."
+        },
+        {
+          "id": "w48-thu-2",
+          "kind": "review",
+          "title": "Ôn nhẹ sổ lỗi sai và kanji hay nhầm",
+          "minutes": 20,
+          "details": "Không học thêm nội dung mới."
+        }
+      ]
+    },
+    {
+      "date": "2027-12-03",
+      "weekday": "fri",
+      "weekdayLabel": "Thứ 6",
+      "dayType": "light",
+      "totalMinutes": 20,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w48-fri-1",
+          "kind": "listening",
+          "title": "Nghe 1 bài N4 để giữ tai",
+          "minutes": 20,
+          "details": ""
+        }
+      ]
+    },
+    {
+      "date": "2027-12-04",
+      "weekday": "sat",
+      "weekdayLabel": "Thứ 7",
+      "dayType": "prepare",
+      "totalMinutes": 15,
+      "reminderTime": null,
+      "tasks": [
+        {
+          "id": "w48-sat-1",
+          "kind": "prepare",
+          "title": "Chuẩn bị cho ngày thi",
+          "minutes": 15,
+          "details": "Kiểm tra phiếu dự thi, giấy tờ tùy thân, bút chì, đường đến điểm thi. Ngủ sớm."
+        }
+      ]
+    },
+    {
+      "date": "2027-12-05",
+      "weekday": "sun",
+      "weekdayLabel": "Chủ nhật",
+      "dayType": "exam",
+      "totalMinutes": 115,
+      "reminderTime": "06:30",
+      "tasks": [
+        {
+          "id": "w48-sun-1",
+          "kind": "exam",
+          "title": "Thi JLPT N4",
+          "minutes": 115,
+          "details": "Ngày thi dự kiến. Kiểm tra lại giờ và địa điểm trên phiếu dự thi."
+        }
+      ],
+      "milestone": {
+        "id": "exam",
+        "name": "Thi JLPT N4",
+        "level": "N4",
+        "scope": "Kỳ thi chính thức",
+        "tentative": true
+      }
+    }
+  ]
+}
