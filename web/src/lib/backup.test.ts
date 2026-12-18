@@ -1,5 +1,12 @@
+import 'fake-indexeddb/auto';
 import { test } from 'node:test';
-import { db } from './db.ts';
+import Dexie from 'dexie';
+import { AppDatabase, db } from './db.ts';
+import {
+  createRoadmapStore, readRoadmapHistories, replaceRoadmap, roadmapTables, validateRoadmapBackup,
+} from './roadmap-store.ts';
+import { createFixture } from './roadmap-fixtures.ts';
+import type { ChangeSignal, History } from './roadmap-contract.ts';
 import assert from 'node:assert/strict';
 import {
   parseAndValidateImport,
@@ -326,7 +333,7 @@ for (const mode of ['replace', 'merge'] as const) {
       };
       t.mock.method(db, 'transaction', async (access: unknown, tables: unknown, run: () => Promise<unknown>) => {
         assert.equal(access, 'rw');
-        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks]);
+        assert.deepEqual(tables, [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks, ...roadmapTables(db)]);
         return run();
       });
       for (const table of [db.reviewItems, db.practiceSessions, db.lessonSetResults]) {
@@ -361,7 +368,7 @@ for (const mode of ['replace', 'merge'] as const) {
 }
 
 test('executeWipeAllData: clears writing cards in the same transaction as other learning tables', async (t) => {
-  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks];
+  const tables = [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks, ...roadmapTables(db)];
   let inside = false;
   t.mock.method(db, 'transaction', async (access: unknown, actual: unknown, run: () => Promise<void>) => {
     assert.equal(access, 'rw'); assert.deepEqual(actual, tables);
@@ -635,4 +642,245 @@ test('bookmarks backup: giữ bản hợp lệ, đếm bản lỗi, bỏ qua n�
   const empty = parseAndValidateImport(JSON.stringify({ ...base, bookmarks: [] }));
   assert.ok(empty.ok);
   assert.deepEqual(empty.data.bookmarks, []);
+});
+
+// ---- Lộ trình: sao lưu, khôi phục và xóa dữ liệu qua IndexedDB thật (fake-indexeddb) ----
+
+const wipeTables = () => Promise.all(db.tables.map((table) => table.clear()));
+const seedRoadmap = (histories: History[]) => db.transaction('rw', roadmapTables(db), () => replaceRoadmap(histories, db));
+// JSON bỏ khóa undefined; so sánh trên bản đã đi qua JSON như file thật.
+const viaJson = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
+function sampleHistories(): History[] {
+  const week = createFixture('week').history!;
+  week.enrollment.state = 'ended';
+  const late = createFixture('late').history!;
+  const first = late.snapshots[0].work[0];
+  late.unplaced = [{ ...first, id: `${first.id}:u`, originId: `${first.id}:u`, targetIds: ['vocab-99-01'], completedIds: [], exemptIds: [], successorIds: [], status: 'pending', version: 1 }];
+  return viaJson([week, late]);
+}
+const roadmapListener = () => {
+  const seen: ChangeSignal[] = [];
+  const stop = createRoadmapStore({ composeDay: () => ({ ok: false, code: 'unavailable' }) }).subscribe((signal) => seen.push(signal));
+  return { seen, stop };
+};
+const roadmapRows = async () => (await Promise.all(roadmapTables(db).map((table) => table.count()))).reduce((a, b) => a + b, 0);
+const exportJson = async () => JSON.stringify(await createExportData());
+const parsedOf2 = (text: string) => {
+  const parsed = parseAndValidateImport(text);
+  assert.ok(parsed.ok, JSON.stringify(parsed));
+  return parsed.data;
+};
+
+test('roadmap backup: xuất → xóa → khôi phục thay thế giữ nguyên lịch sử, không đi vào pendingSync', async () => {
+  await wipeTables();
+  const histories = sampleHistories();
+  await seedRoadmap(histories);
+  await db.roadmapRequests.put({ id: 'only-local', signature: 's', result: 1 });
+  await db.reviewItems.put(createMockReviewItem());
+  const text = await exportJson();
+  assert.deepEqual(JSON.parse(text).roadmap, { version: 1, histories });
+  assert.ok(!text.includes('only-local'));
+  const data = parsedOf2(text);
+  assert.deepEqual(data.roadmap, histories);
+  assert.equal(data.roadmapIssue, undefined);
+
+  await executeWipeAllData();
+  assert.equal(await roadmapRows(), 0);
+  const live = roadmapListener();
+  const result = await executeImport(data, 'replace');
+  live.stop();
+  assert.equal(result.roadmapCount, 2);
+  assert.deepEqual(await readRoadmapHistories(db), histories);
+  assert.equal(await db.roadmapRequests.count(), 0);
+  assert.deepEqual(live.seen, [{ reset: true }]);
+  const [record] = await db.pendingSync.toArray();
+  assert.deepEqual(Object.keys(record.payload as object).sort(), ['kind', 'replaced', 'reviewItems', 'sessions', 'v']);
+});
+
+test('roadmap backup: bản cũ không có Lộ trình được cảnh báo và giữ nguyên dữ liệu trên máy', async () => {
+  await wipeTables();
+  const histories = sampleHistories();
+  await seedRoadmap(histories);
+  const old = { ...JSON.parse(await exportJson()), reviewItems: [createMockReviewItem()] };
+  delete old.roadmap;
+  const data = parsedOf2(JSON.stringify(old));
+  assert.deepEqual(data.roadmapIssue, { kind: 'absent' });
+  assert.equal(data.roadmap, undefined);
+  const live = roadmapListener();
+  await executeImport(data, 'replace');
+  live.stop();
+  assert.deepEqual(await readRoadmapHistories(db), histories);
+  assert.deepEqual(live.seen, []);
+});
+
+const corruptions: [string, (roadmap: { histories: History[] }) => void][] = [
+  ['trùng mã việc giữa hai lần tham gia', (r) => { r.histories[1].snapshots[0].work[0].id = r.histories[0].snapshots[0].work[0].id; r.histories[1].snapshots[0].daily.workIds[0] = r.histories[0].snapshots[0].work[0].id; }],
+  ['bằng chứng trỏ tới việc không có', (r) => { r.histories[0].evidence[0].workId = 'ghost'; }],
+  ['hoàn tác trỏ tới sự kiện không có', (r) => { r.histories[0].evidence[0].reverses = 'ghost'; }],
+  ['việc con lặp vòng', (r) => { const [a, b] = r.histories[1].snapshots[0].work; a.successorIds = [b.id]; b.successorIds = [a.id]; }],
+  ['hai lần tham gia cùng đang hoạt động', (r) => { r.histories[0].enrollment.state = 'active'; }],
+  ['đã làm nằm ngoài mục tiêu', (r) => { r.histories[1].snapshots[0].work[0].completedIds = ['vocab-99-99']; }],
+  ['việc gốc không tồn tại', (r) => { r.histories[1].snapshots[0].work[0].originId = 'ghost'; }],
+  ['việc lệch ngày đã giao', (r) => { r.histories[1].snapshots[0].work[0].day = '2027-02-02'; }],
+  ['đánh giá của lần tham gia khác', (r) => { r.histories[0].assessments[0].enrollmentId = 'fixture-late'; }],
+  ['phiên bản việc không hợp lệ', (r) => { r.histories[1].snapshots[0].work[0].version = 0; }],
+  ['checklist thiếu items', (r) => { r.histories[0].assessments[0].payload = { complete: true, confirmed: true } as never; }],
+  ['đánh giá thi có điểm danh lạ', (r) => { const a = r.histories[0].assessments[0] as { type: string; payload: unknown }; a.type = 'exam'; a.payload = { attendance: 'maybe' }; }],
+  ['hoàn tác trỏ sang việc khác', (r) => {
+    const h = r.histories[0];
+    const [first] = h.evidence;
+    const other = h.snapshots[0].work.find((w) => w.id !== first.workId)!;
+    h.evidence.push({ id: 'cross', workId: other.id, at: first.at, source: 'undo', reverses: first.id, targetIds: ['outside-target'] });
+  }],
+  ['hoàn tác cùng sự kiện hai lần', (r) => {
+    const h = r.histories[0];
+    const [first] = h.evidence;
+    for (const id of ['u1', 'u2']) h.evidence.push({ id, workId: first.workId, at: first.at, source: 'undo', reverses: first.id, targetIds: first.targetIds });
+  }],
+  ['hoàn tác đứng trước sự kiện bị đảo', (r) => {
+    const h = r.histories[0];
+    const [first] = h.evidence;
+    h.evidence.unshift({ id: 'early', workId: first.workId, at: first.at, source: 'undo', reverses: first.id, targetIds: first.targetIds });
+  }],
+  ['reverses trên nguồn không phải hoàn tác', (r) => { const [a, b] = r.histories[0].evidence; a.reverses = b.id; }],
+  ['bằng chứng ngoài tập mục tiêu của việc', (r) => { r.histories[0].evidence[0].targetIds = ['outside-target']; }],
+  ['việc chưa xếp trùng mã', (r) => { r.histories[1].unplaced[0].id = r.histories[1].snapshots[0].work[0].id; }],
+];
+for (const [name, corrupt] of corruptions) {
+  test(`roadmap backup hỏng (${name}): bỏ riêng phần Lộ trình, báo lỗi, giữ dữ liệu trên máy`, async () => {
+    await wipeTables();
+    const local = sampleHistories();
+    await seedRoadmap(local);
+    const file = { ...JSON.parse(await exportJson()), reviewItems: [createMockReviewItem()] };
+    corrupt(file.roadmap);
+    const data = parsedOf2(JSON.stringify(file));
+    assert.equal(data.roadmapIssue?.kind, 'invalid', name);
+    assert.ok(data.roadmapIssue?.detail);
+    assert.equal(data.roadmap, undefined);
+    await executeImport(data, 'replace');
+    assert.deepEqual(await readRoadmapHistories(db), local);
+  });
+}
+
+test('roadmap backup: định dạng lạ bị từ chối, bản thiếu thời lượng đọc bằng mặc định', () => {
+  for (const raw of [null, 5, { version: 2, histories: [] }, { version: 1, histories: {} }, { version: 1, histories: [null] }]) {
+    assert.equal(validateRoadmapBackup(raw).ok, false, JSON.stringify(raw));
+  }
+  const [week] = sampleHistories();
+  const old = viaJson(week) as unknown as { enrollment: Record<string, unknown> };
+  delete old.enrollment.weekdayMinutes;
+  delete old.enrollment.saturdayMinutes;
+  const checked = validateRoadmapBackup({ version: 1, histories: [old] });
+  assert.ok(checked.ok);
+  assert.deepEqual([checked.histories[0].enrollment.weekdayMinutes, checked.histories[0].enrollment.saturdayMinutes], [60, 90]);
+});
+
+test('roadmap restore lỗi giữa chừng không làm mất DB: giao dịch hoàn tác cả bảng đã xóa', async (t) => {
+  await wipeTables();
+  const local = sampleHistories();
+  await seedRoadmap(local);
+  await db.reviewItems.put(createMockReviewItem({ targetId: 'local-only' }));
+  const data = parsedOf2(await exportJson());
+  t.mock.method(db.roadmapWork, 'bulkAdd', async () => { throw new Error('QuotaExceededError'); });
+  await assert.rejects(executeImport({ ...data, roadmap: [createFixture('normal').history!] }, 'replace'));
+  t.mock.restoreAll();
+  assert.deepEqual(await readRoadmapHistories(db), local);
+  assert.deepEqual((await db.reviewItems.toArray()).map((item) => item.targetId), ['local-only']);
+});
+
+test('roadmap backup merge: chỉ thêm lần tham gia không trùng và không tạo lần đang hoạt động thứ hai', async () => {
+  await wipeTables();
+  const local = sampleHistories();
+  await seedRoadmap(local);
+  const incoming = viaJson([createFixture('mock').history!, createFixture('normal').history!, local[1]]);
+  incoming[0].enrollment.state = 'ended';
+  const result = await executeImport({ ...parsedOf2(await exportJson()), roadmap: incoming }, 'merge');
+  assert.deepEqual([result.roadmapCount, result.roadmapSkipped], [1, 2]);
+  const after = await readRoadmapHistories(db);
+  assert.deepEqual(after.map((h) => h.enrollment.id), [...local.map((h) => h.enrollment.id), 'fixture-mock']);
+});
+
+test('roadmap wipe: xóa mọi bảng Lộ trình kể cả kết quả yêu cầu và báo reset sau commit', async () => {
+  await wipeTables();
+  await seedRoadmap(sampleHistories());
+  await db.roadmapRequests.put({ id: 'r', signature: 's', result: 1 });
+  const live = roadmapListener();
+  await executeWipeAllData();
+  live.stop();
+  assert.equal(await roadmapRows(), 0);
+  assert.deepEqual(live.seen, [{ reset: true }]);
+});
+
+test('roadmap backup merge: lần tham gia đã kết thúc không che lần đang học', async () => {
+  await wipeTables();
+  const busy = createFixture('busy');
+  await seedRoadmap([busy.history!]);
+  const week = createFixture('week').history!;
+  week.enrollment.state = 'ended';
+  const result = await executeImport({ ...parsedOf2(await exportJson()), roadmap: [viaJson(week)] }, 'merge');
+  assert.equal(result.roadmapCount, 1);
+  const store = createRoadmapStore({ composeDay: () => ({ ok: false, code: 'unavailable' }) });
+  assert.equal((await store.getEnrollment() as { value: { id: string } }).value.id, 'fixture-busy');
+  const day = await store.load(busy.inputs.today);
+  assert.ok(day.ok && day.value);
+  assert.equal((await store.updateSettings('fixture-busy', { dailyWordCap: 9 }, 1, 'cap')).ok, true);
+});
+
+test('export đọc dòng ôn tập và bằng chứng Lộ trình từ cùng một thời điểm', async (t) => {
+  await wipeTables();
+  const f = createFixture('resume');
+  await seedRoadmap([f.history!]);
+  // A second connection stands in for another tab writing while the export is running.
+  const other = new AppDatabase();
+  const store = createRoadmapStore({ database: other, composeDay: () => ({ ok: false, code: 'unavailable' }) });
+  try {
+    const vocab = f.history!.snapshots[0].work.find((w) => w.mode === 'vocab')!;
+    const target = vocab.targetIds[7];
+    const event = {
+      enrollmentId: vocab.enrollmentId, workId: vocab.id, sessionId: vocab.resumeKey, id: 'answer-8', requestId: 'save-8',
+      source: 'recall' as const, at: f.inputs.now, targetIds: [target],
+    };
+    const read = db.reviewItems.toArray.bind(db.reviewItems);
+    let write: ReturnType<typeof store.recordEvidenceInTransaction> | undefined;
+    t.mock.method(db.reviewItems, 'toArray', () => {
+      // Started outside the export's zone, like a write from another tab.
+      write = Dexie.ignoreTransaction(() => store.recordEvidenceInTransaction(event, vocab.version, async (tx) => {
+        await tx.table('reviewItems').put(createMockReviewItem({ targetId: target }));
+      }));
+      return read();
+    });
+    // Without one covering transaction the roadmap read is its own, so let the write land before it.
+    const open = db.transaction.bind(db) as (...args: unknown[]) => Promise<unknown>;
+    t.mock.method(db, 'transaction', async (...args: unknown[]) => {
+      if (!Dexie.currentTransaction && !(args[1] as unknown[]).includes(db.reviewItems)) await write;
+      return open(...args);
+    });
+    const exported = await createExportData();
+    assert.ok((await write)?.ok);
+    const hasEvidence = exported.roadmap!.histories[0].evidence.some((e) => e.id === event.id);
+    const hasReview = exported.reviewItems.some((item) => item.targetId === target);
+    assert.equal(hasEvidence, hasReview);
+    // The write did commit afterwards, so a second export carries both.
+    t.mock.restoreAll();
+    const later = await createExportData();
+    assert.ok(later.roadmap!.histories[0].evidence.some((e) => e.id === event.id));
+    assert.ok(later.reviewItems.some((item) => item.targetId === target));
+  } finally {
+    other.close();
+  }
+});
+
+test('restore gặp lỗi giữa chừng với Lộ trình hợp lệ không làm mất dữ liệu đang có', async (t) => {
+  await wipeTables();
+  const local = sampleHistories();
+  await seedRoadmap(local);
+  await db.reviewItems.put(createMockReviewItem({ targetId: 'local-only' }));
+  const incoming = parsedOf2(await exportJson());
+  // Fail on the last roadmap table written, after clear and most inserts already happened.
+  t.mock.method(db.roadmapAssessments, 'bulkAdd', async () => { throw new Error('QuotaExceededError'); });
+  await assert.rejects(executeImport({ ...incoming, reviewItems: [createMockReviewItem({ targetId: 'incoming' })] }, 'replace'));
+  t.mock.restoreAll();
+  assert.deepEqual(await readRoadmapHistories(db), local);
+  assert.deepEqual((await db.reviewItems.toArray()).map((item) => item.targetId), ['local-only']);
+  assert.equal(await db.pendingSync.count(), 0);
 });

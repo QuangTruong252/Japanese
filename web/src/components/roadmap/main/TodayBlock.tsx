@@ -1,0 +1,243 @@
+'use client';
+
+import Link from 'next/link';
+import { useState, type ReactNode } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { ListRow, TornCard } from '@/components/PaperKit';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import type { Day, DayTemplate, Failure, PlanWeek, Work } from '@/lib/roadmap-contract';
+import {
+  ROUTES, WEEKDAY_SHORT, dayProgress, formatDM, formatDay, launchable, noBreak, progressText, todayView,
+  visibleWork, waitingFor, weekdayIndex, type TodayView,
+} from '@/lib/roadmap-main';
+import type { RoadmapState } from './types';
+import { BlockSkeleton, ErrorNotice, StatusMark, rowBox } from './shared';
+
+export type TodayBlockProps = {
+  state: RoadmapState;
+  today: Day;
+  /** Mẫu của hôm nay, để nhận ra ngày nghỉ. */
+  template: DayTemplate | null;
+  /** Tuần chứa hôm nay, cho dải 7 ngày. */
+  week: PlanWeek | null;
+  onRetry: () => void;
+  /** Cha tự gọi resolveLaunch và launch, kèm nháp theo resumeKey. Khối này không biết route học. */
+  onStart: (work: Work) => void;
+  startingId?: string | null;
+  startError?: Failure | null;
+  /** Việc đã dời: số lượng và ngày nhận (nếu biết). */
+  moved?: { day: Day | null };
+  /** Tổng tồn chờ xếp (mọi ngày). */
+  unplaced?: number;
+  /** Phần tồn là việc bắt buộc của chính hôm nay; chặn báo "xong" và ưu tiên lối học bù. */
+  unplacedToday?: number;
+  onRecover?: () => void;
+  onBudget?: () => void;
+  /** Link ôn thêm khi còn thẻ đến hạn sau khi xong phần ôn của ngày. */
+  extraReviewHref?: string;
+  /** Lối học tự do (Cách luyện, nháp khác, phần bài, ôn tự do) do trang chủ cung cấp. */
+  freeStudy?: ReactNode;
+};
+
+const ctaCls = cn(buttonVariants({ size: 'quiz' }), 'w-full');
+
+function Card({ title, line, children }: { title: string; line?: string | null; children?: ReactNode }) {
+  return (
+    <TornCard>
+      <h2 className="font-serif text-xl font-semibold text-foreground">{title}</h2>
+      {line && <p className="mt-1 text-muted-foreground">{line}</p>}
+      {children && <div className="mt-4">{children}</div>}
+    </TornCard>
+  );
+}
+
+function link(href: string, label: string, primary = true) {
+  return (
+    <Link href={href} className={primary ? ctaCls : cn(buttonVariants({ variant: 'outline', size: 'quiz' }), 'w-full')}>
+      {label}
+      {primary && <ArrowRight aria-hidden="true" />}
+    </Link>
+  );
+}
+
+function Main({ view, props, weekNo }: { view: TodayView; props: TodayBlockProps; weekNo: number | null }) {
+  switch (view.kind) {
+    case 'resume':
+    case 'next': {
+      const { work } = view;
+      const label = view.kind === 'resume' ? 'Tiếp tục học' : 'Bắt đầu';
+      return (
+        <Card title={work.title} line={view.minutes > 0 ? noBreak('Còn khoảng ' + view.minutes + ' phút') : null}>
+          {launchable(work) ? (
+            <button type="button" disabled={props.startingId === work.id} onClick={() => props.onStart(work)} className={ctaCls}>
+              {props.startingId === work.id ? 'Đang mở' : label}
+              <ArrowRight aria-hidden="true" />
+            </button>
+          ) : link(ROUTES.work(work.id), 'Xem việc')}
+        </Card>
+      );
+    }
+    case 'attention':
+      return (
+        <Card title="Cần xử lý" line={view.unplaced ? noBreak(view.unplaced + ' việc chờ xếp') : null}>
+          {view.blocked.length > 0
+            ? link(ROUTES.work(view.blocked[0].id), 'Xem việc')
+            : props.onRecover && (
+              <button type="button" onClick={props.onRecover} className={ctaCls}>
+                Xếp bù
+                <ArrowRight aria-hidden="true" />
+              </button>
+            )}
+        </Card>
+      );
+    case 'moved': {
+      const day = props.moved?.day;
+      return (
+        <Card title="Đã xong phần đã chọn" line={noBreak('Còn ' + view.count + ' việc chuyển' + (day ? ' sang ' + formatDM(day) : ''))} />
+      );
+    }
+    case 'done':
+      return <Card title="Đã xong kế hoạch hôm nay" />;
+    case 'rest':
+      return <Card title="Ngày nghỉ">{weekNo !== null && link(ROUTES.week(weekNo, props.today), 'Xem lịch', false)}</Card>;
+    case 'paused':
+      return <Card title="Lộ trình đang tạm dừng">{link(ROUTES.settings, 'Tiếp tục')}</Card>;
+    case 'before':
+      return <Card title={noBreak('Bắt đầu sau ' + view.days + ' ngày')}>{link(ROUTES.map, 'Xem lộ trình', false)}</Card>;
+    case 'ended':
+      return <Card title="Lộ trình đã kết thúc">{link(ROUTES.map, 'Xem lộ trình', false)}</Card>;
+    case 'unplanned':
+      return (
+        <Card title="Chưa có việc hôm nay">
+          <button type="button" onClick={props.onRetry} className={cn(buttonVariants({ variant: 'outline', size: 'quiz' }), 'w-full')}>Tải lại</button>
+        </Card>
+      );
+    case 'none':
+      return null;
+  }
+}
+
+export function TodayBlock(props: TodayBlockProps) {
+  const { state, today, template, week } = props;
+  const [more, setMore] = useState(false);
+  if (state.status === 'loading') return <BlockSkeleton />;
+  if (state.status === 'error') return <ErrorNotice error={state.error} onRetry={props.onRetry} />;
+
+  const enrollment = state.enrollment;
+  const snapshot = state.snapshot;
+  const view = todayView({ enrollment, snapshot, today, template, unplacedToday: props.unplacedToday });
+  if (view.kind === 'none') {
+    return (
+      <div className="space-y-4">
+        <Link
+          href={ROUTES.enroll}
+          className="inline-flex min-h-11 items-center rounded-full px-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Khám phá lộ trình N4
+        </Link>
+        {props.freeStudy}
+      </div>
+    );
+  }
+
+  const works = snapshot?.work ?? [];
+  const main = view.kind === 'resume' || view.kind === 'next' ? view.work : null;
+  const rows = visibleWork(works, main?.id ?? null, 3, more);
+  const { done, total } = dayProgress(works);
+  const hidden = works.length - rows.length;
+  // Tồn của hôm nay đã nằm trong thẻ chính; hàng phụ chỉ đếm tồn các ngày khác.
+  const otherUnplaced = Math.max(0, (props.unplaced ?? 0) - (props.unplacedToday ?? 0));
+  const showExtra =
+    !!props.extraReviewHref && !!snapshot && snapshot.outstandingDue > 0 && (view.kind === 'done' || view.kind === 'moved');
+
+  return (
+    <div className="space-y-8">
+      <div className="space-y-2">
+        <Main view={view} props={props} weekNo={week?.week ?? null} />
+        {props.startError && <ErrorNotice error={props.startError} />}
+      </div>
+
+      {works.length > 0 && (
+        <section aria-labelledby="today-work">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <h2 id="today-work" className="text-lg font-semibold text-foreground">
+              Việc hôm nay <span className="tabular-nums text-muted-foreground">{done}/{total}</span>
+            </h2>
+            {props.onBudget && (
+              <button
+                type="button"
+                onClick={props.onBudget}
+                className="inline-flex min-h-11 items-center rounded-full bg-secondary px-4 text-sm font-medium text-secondary-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring"
+              >
+                Đổi thời gian
+              </button>
+            )}
+          </div>
+          <ul className="space-y-2">
+            {rows.map(w => {
+              const wait = waitingFor(w, works);
+              const detail = progressText(w) ?? (w.status === 'blocked' ? w.reason ?? null : wait ? 'Sau: ' + wait.title : null);
+              return (
+                <li key={w.id}>
+                  <Link href={ROUTES.work(w.id)} className={cn(rowBox, 'items-center hover:bg-muted/60')}>
+                    <StatusMark status={w.status} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium text-foreground">{w.title}</span>
+                      {!w.required && <span className="block text-sm text-muted-foreground">Tùy chọn</span>}
+                    </span>
+                    {detail && <span className="max-w-[45%] text-right text-sm text-muted-foreground tabular-nums">{detail}</span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          {(hidden > 0 || more) && works.length > 3 && (
+            <button
+              type="button"
+              aria-expanded={more}
+              onClick={() => setMore(v => !v)}
+              className="mt-2 inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring"
+            >
+              {more ? 'Thu gọn' : noBreak('Xem thêm ' + hidden + ' việc')}
+            </button>
+          )}
+          {showExtra && snapshot && (
+            <div className="mt-2">
+              <ListRow href={props.extraReviewHref} title="Ôn thêm" detail={noBreak('Còn ' + snapshot.outstandingDue + ' mục đến hạn')} />
+            </div>
+          )}
+        </section>
+      )}
+
+      {week && (
+        <section aria-labelledby="today-week">
+          <h2 id="today-week" className="mb-3 text-lg font-semibold text-foreground">Tuần này</h2>
+          <ul className="grid grid-cols-7 gap-0.5 sm:gap-1">
+            {week.days.map(d => (
+              <li key={d.day}>
+                <Link
+                  href={ROUTES.week(week.week, d.day)}
+                  aria-current={d.day === today ? 'date' : undefined}
+                  aria-label={formatDay(d.day)}
+                  className={cn(
+                    'flex min-h-14 flex-col items-center justify-center rounded-xl border text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring',
+                    d.day === today ? 'border-primary/50 bg-accent text-primary' : 'border-border bg-card text-foreground',
+                  )}
+                >
+                  <span className="font-medium">{WEEKDAY_SHORT[weekdayIndex(d.day)]}</span>
+                  <span className="tabular-nums text-muted-foreground">{d.day.slice(8, 10)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {otherUnplaced > 0 && props.onRecover && (
+        <ListRow onClick={props.onRecover} title="Học bù" detail={noBreak(otherUnplaced + ' việc cần xếp lịch')} />
+      )}
+      {props.freeStudy}
+    </div>
+  );
+}

@@ -56,6 +56,13 @@ function setup() {
     readingSessions: { clear: async () => {}, filter: () => ({ toArray: async () => [] }) },
     answerHistory: { clear: async () => {} },
     bookmarks: { clear: async () => {} },
+    roadmapEnrollments: { clear: async () => {} },
+    roadmapDays: { clear: async () => {} },
+    roadmapWork: { clear: async () => {} },
+    roadmapUnplaced: { clear: async () => {} },
+    roadmapEvidence: { clear: async () => {} },
+    roadmapAssessments: { clear: async () => {} },
+    roadmapRequests: { clear: async () => {} },
     lessonSetResults: { clear: async () => {}, bulkPut: async () => {}, filter: () => ({ toArray: async () => [] }) },
     writingCards: {
       get: async (k: string) => writingCards.get(k),

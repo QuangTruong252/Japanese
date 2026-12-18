@@ -12,6 +12,11 @@ import { READING_SCOPE_KEY } from './reading.ts';
 import { READING_DISPLAY_KEY } from './reading-display.ts';
 import { mergeReadingSessions, validateReadingSession } from './reading-session.ts';
 import { DICTATION_SCOPE_KEY, mergeDictationSessions, validateDictationSession, type DictationSession } from './dictation-session.ts';
+import type { History } from './roadmap-contract.ts';
+import {
+  announceRoadmapReset, clearRoadmap, mergeRoadmap, readRoadmapHistories, replaceRoadmap, roadmapTables,
+  validateRoadmapBackup, type RoadmapBackup,
+} from './roadmap-store.ts';
 
 export interface ExportFile {
   schemaVersion: 1;
@@ -27,6 +32,8 @@ export interface ExportFile {
   readingSessions: ReadingSession[];
   answerHistory: AnswerHistoryEntry[];
   bookmarks?: BookmarkItem[];
+  // Absent in backups made before the roadmap existed; an empty list means "no roadmap at export".
+  roadmap?: RoadmapBackup;
 }
 
 export interface ParsedImportData {
@@ -48,6 +55,9 @@ export interface ParsedImportData {
   answerHistory?: AnswerHistoryEntry[];
   bookmarks?: BookmarkItem[];
   skippedBookmarksCount?: number;
+  // Valid roadmap histories. When missing, see roadmapIssue: the local roadmap is left untouched.
+  roadmap?: History[];
+  roadmapIssue?: { kind: 'absent' | 'invalid'; detail?: string };
   skippedReadingSessionsCount?: number;
   skippedWritingCardsCount: number;
   skippedReviewItemsCount: number;
@@ -293,7 +303,16 @@ export function parseAndValidateImport(
   const keepBookmarks = Array.isArray(obj.bookmarks) && (rawBookmarks.length === 0 || validBookmarks.length > 0);
   const emptyBookmarksOnly = Array.isArray(obj.bookmarks) && rawBookmarks.length === 0;
 
-  if (validReviewItems.length === 0 && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && validBookmarks.length === 0 && !emptyReadingOnly && !emptyBookmarksOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
+  let roadmap: History[] | undefined;
+  let roadmapIssue: ParsedImportData['roadmapIssue'];
+  if (obj.roadmap === undefined) roadmapIssue = { kind: 'absent' };
+  else {
+    const checked = validateRoadmapBackup(obj.roadmap);
+    if (checked.ok) roadmap = checked.histories;
+    else roadmapIssue = { kind: 'invalid', detail: checked.detail };
+  }
+
+  if (validReviewItems.length === 0 && !roadmap?.length && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && validBookmarks.length === 0 && !emptyReadingOnly && !emptyBookmarksOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
     return {
       ok: false,
       code: 'NO_VALID_DATA',
@@ -321,6 +340,8 @@ export function parseAndValidateImport(
       ...(keepReading ? { readingSessions: reading } : {}),
       ...(Array.isArray(rawHistory) ? { answerHistory: answerHistory as AnswerHistoryEntry[] } : {}),
       ...(keepBookmarks ? { bookmarks: validBookmarks } : {}),
+      ...(roadmap ? { roadmap } : {}),
+      ...(roadmapIssue ? { roadmapIssue } : {}),
       skippedBookmarksCount: rawBookmarks.length - validBookmarks.length,
       skippedReadingSessionsCount: rawReading.length - reading.length,
       skippedWritingCardsCount,
@@ -379,17 +400,24 @@ export function mergePracticeSessions(
 }
 
 export async function createExportData(): Promise<ExportFile> {
-  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, comprehensionSessions, readingSessions, answerHistory, bookmarks] = await Promise.all([
-    db.reviewItems.toArray(),
-    db.practiceSessions.toArray(),
-    db.writingCards.toArray(),
-    db.dictationSessions.toArray(),
-    db.translationSessions.toArray(),
-    db.comprehensionSessions.toArray(),
-    db.readingSessions.toArray(),
-    db.answerHistory.toArray(),
-    db.bookmarks.toArray(),
-  ]);
+  // One read transaction over everything exported, so a study write (FSRS row plus roadmap evidence)
+  // is either in the file completely or not at all.
+  const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, comprehensionSessions, readingSessions, answerHistory, bookmarks, roadmapHistories] = await db.transaction(
+    'r',
+    [db.reviewItems, db.practiceSessions, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.bookmarks, ...roadmapTables(db)],
+    () => Promise.all([
+      db.reviewItems.toArray(),
+      db.practiceSessions.toArray(),
+      db.writingCards.toArray(),
+      db.dictationSessions.toArray(),
+      db.translationSessions.toArray(),
+      db.comprehensionSessions.toArray(),
+      db.readingSessions.toArray(),
+      db.answerHistory.toArray(),
+      db.bookmarks.toArray(),
+      readRoadmapHistories(db),
+    ]),
+  );
 
   const settings = loadSettings();
 
@@ -407,6 +435,7 @@ export async function createExportData(): Promise<ExportFile> {
     readingSessions,
     answerHistory,
     bookmarks,
+    roadmap: { version: 1, histories: roadmapHistories },
   };
 }
 
@@ -437,7 +466,7 @@ export function isReplacePayload(mode: 'merge' | 'replace', ownerUserId: string 
 export async function executeImport(
   importData: ParsedImportData,
   mode: 'merge' | 'replace',
-): Promise<{ reviewCount: number; sessionCount: number; writingCount: number; dictationCount: number; translationCount: number; readingCount: number; readingDuplicates: number }> {
+): Promise<{ reviewCount: number; sessionCount: number; writingCount: number; dictationCount: number; translationCount: number; readingCount: number; readingDuplicates: number; roadmapCount: number; roadmapSkipped: number }> {
   let finalReviews: ReviewItem[] = [];
   let finalSessions: PracticeSession[] = [];
   let writingCount = 0;
@@ -445,8 +474,10 @@ export async function executeImport(
   let translationCount = 0;
   let readingCount = 0;
   let readingDuplicates = 0;
+  let roadmapCount = 0;
+  let roadmapSkipped = 0;
 
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks, ...roadmapTables(db)], async () => {
     if (mode === 'replace') {
       await db.reviewItems.clear();
       await db.practiceSessions.clear();
@@ -530,6 +561,18 @@ export async function executeImport(
       await db.bookmarks.bulkPut(nextBookmarks);
     }
 
+    // Roadmap data is local-only and never enters pendingSync. A backup without it keeps the local roadmap.
+    if (importData.roadmap !== undefined) {
+      if (mode === 'replace') {
+        await replaceRoadmap(importData.roadmap, db);
+        roadmapCount = importData.roadmap.length;
+      } else {
+        const merged = await mergeRoadmap(importData.roadmap, db);
+        roadmapCount = merged.added;
+        roadmapSkipped = merged.skipped;
+      }
+    }
+
     const pendingId =
       typeof crypto !== 'undefined' && crypto.randomUUID
         ? crypto.randomUUID()
@@ -548,6 +591,8 @@ export async function executeImport(
     });
   });
 
+  if (importData.roadmap !== undefined && (mode === 'replace' || roadmapCount > 0)) announceRoadmapReset();
+
   return {
     reviewCount: finalReviews.length,
     sessionCount: finalSessions.length,
@@ -556,6 +601,8 @@ export async function executeImport(
     translationCount,
     readingCount,
     readingDuplicates,
+    roadmapCount,
+    roadmapSkipped,
   };
 }
 
@@ -571,7 +618,7 @@ export async function wipeAllLocalData(): Promise<void> {
 }
 
 export async function executeWipeAllData(): Promise<void> {
-  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks], async () => {
+  await db.transaction('rw', [db.reviewItems, db.practiceSessions, db.pendingSync, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.lessonSetResults, db.bookmarks, ...roadmapTables(db)], async () => {
     await db.reviewItems.clear();
     await db.practiceSessions.clear();
     await db.pendingSync.clear();
@@ -583,7 +630,9 @@ export async function executeWipeAllData(): Promise<void> {
     await db.answerHistory.clear();
     await db.lessonSetResults.clear();
     await db.bookmarks.clear();
+    await clearRoadmap(db);
   });
+  announceRoadmapReset();
 
   if (typeof window !== 'undefined') {
     window.localStorage.removeItem(DICTATION_SCOPE_KEY);

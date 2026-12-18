@@ -5,6 +5,19 @@ import type { ComprehensionSession } from './comprehension-session.ts';
 import type { TranslationSession } from './translation-session.ts';
 import type { ReadingSession } from '../types/reading.ts';
 import type { AnswerHistoryEntry } from './weak-points.ts';
+import type { Assessment, Enrollment, Evidence, Snapshot, Work } from './roadmap-contract.ts';
+
+// Hàng lưu Lộ trình. seq giữ thứ tự ghi (Dexie sắp theo khóa chính nên không tự có), chỉ dùng nội bộ.
+export type RoadmapEnrollmentRow = Enrollment & { seq: number };
+export type RoadmapDayRow = Omit<Snapshot, 'work'> & { enrollmentId: string; day: string };
+export type RoadmapUnplacedRow = Work & { seq: number };
+export type RoadmapEvidenceRow = Evidence & { enrollmentId: string; seq: number };
+export type RoadmapAssessmentRow = Assessment & { seq: number };
+// meta.applied lists the work an apply created (id -> version right after it), so an undo can be checked against it.
+export type RoadmapRequestRow = {
+  id: string; signature: string; result: unknown;
+  meta?: { applied: { enrollmentId: string; created: Record<string, number> } };
+};
 
 export class AppDatabase extends Dexie {
   answerHistory!: Table<AnswerHistoryEntry, string>;
@@ -19,6 +32,13 @@ export class AppDatabase extends Dexie {
   pendingSync!: Table<PendingSyncRecord, string>;
   lessonSetResults!: Table<LessonSetResult, [number, string]>;
   bookmarks!: Table<BookmarkItem, string>;
+  roadmapEnrollments!: Table<RoadmapEnrollmentRow, string>;
+  roadmapDays!: Table<RoadmapDayRow, [string, string]>;
+  roadmapWork!: Table<Work, string>;
+  roadmapUnplaced!: Table<RoadmapUnplacedRow, string>;
+  roadmapEvidence!: Table<RoadmapEvidenceRow, string>;
+  roadmapAssessments!: Table<RoadmapAssessmentRow, string>;
+  roadmapRequests!: Table<RoadmapRequestRow, string>;
 
   constructor() {
     super('JapaneseLearningDB');
@@ -56,6 +76,17 @@ export class AppDatabase extends Dexie {
     this.version(9).stores({ lessonSetResults: '[lesson+part]' });
     // Sổ tay cục bộ: lưu các mục người học tự ghim, không trộn vào reviewItems hay đồng bộ tài khoản.
     this.version(10).stores({ bookmarks: 'id, kind, lesson, createdAt' });
+    // Lộ trình: chỉ ở máy này, không đồng bộ. Việc chưa xếp tách bảng riêng vì chưa thuộc ngày nào.
+    // roadmapRequests lưu kết quả theo requestId để lặp lại yêu cầu trả đúng kết quả cũ.
+    this.version(11).stores({
+      roadmapEnrollments: 'id, state',
+      roadmapDays: '[enrollmentId+day]',
+      roadmapWork: 'id, [enrollmentId+day], originId',
+      roadmapUnplaced: 'id, enrollmentId',
+      roadmapEvidence: 'id, workId, enrollmentId',
+      roadmapAssessments: 'id, [enrollmentId+week]',
+      roadmapRequests: 'id',
+    });
   }
 }
 
