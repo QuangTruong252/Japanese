@@ -141,6 +141,29 @@ test('enroll: preview shifts with the chosen start and mismatch blocks confirm',
   assert.equal(canEnroll(off, { mode: 'current', joinedOn: '2027-01-12', learnedThroughLesson: 13 }), false);
 });
 
+test('enroll: fresh start already in the past is refused, current-week join stays allowed', () => {
+  const weekRanges = [{ week: 1, start: '2027-01-04', end: '2027-01-10' }, { week: 2, start: '2027-01-11', end: '2027-01-17' }];
+  const input = { planStart: '2027-01-04', exam: '2027-12-05', weeks: 48, today: '2027-01-12', weekRanges };
+  const past = enrollCheck({ ...input, draftStart: '2027-01-04' });
+  assert.equal(past.fits, true);
+  assert.equal(past.past, true);
+  assert.equal(canEnroll(past, { mode: 'fresh' }), false);
+  assert.equal(canEnroll(past, { mode: 'current', joinedOn: '2027-01-12', learnedThroughLesson: 13 }), true);
+});
+
+test('work access: only a stale active launchable work with a valid draft may resume', () => {
+  const f = createFixture('normal');
+  const e = f.inputs.enrollment;
+  const today = '2027-01-05';
+  const old = work({ enrollmentId: e.id, day: '2027-01-04', mode: 'vocab', status: 'active' });
+  const at = (w: Work, resumable?: boolean) => workAccess({ work: w, enrollment: e, today, latestManual: null, resumable });
+  assert.deepEqual(at(old), { ok: true, action: 'none' });
+  assert.deepEqual(at(old, true), { ok: true, action: 'resume' });
+  assert.deepEqual(at({ ...old, status: 'pending' }, true), { ok: true, action: 'none' });
+  assert.deepEqual(at({ ...old, mode: 'manual' }, true), { ok: true, action: 'none' });
+  assert.deepEqual(at({ ...old, day: '2027-01-06' }, true), { ok: true, action: 'none' });
+});
+
 test('day content: rest comes from the template, not from an empty snapshot', () => {
   const f = createFixture('normal');
   const study = { ...f.inputs.template, rest: false };

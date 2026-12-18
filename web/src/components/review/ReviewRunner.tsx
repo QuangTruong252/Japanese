@@ -17,6 +17,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { QuestionCloze } from '@/components/practice/QuestionCloze';
 import { QuestionListening } from '@/components/practice/QuestionListening';
+import { QuestionMatching } from '@/components/practice/QuestionMatching';
 import { QuestionMc } from '@/components/practice/QuestionMc';
 import { QuestionReorder } from '@/components/practice/QuestionReorder';
 import { SessionResult } from '@/components/practice/SessionResult';
@@ -28,6 +29,7 @@ import {
   SessionHeader,
   SessionShell,
 } from '@/components/practice/SessionFrame';
+import { RoadmapReturn } from '@/components/roadmap/bridge/RoadmapGate';
 import { createOnce } from '@/lib/once';
 import { db } from '@/lib/db';
 import { summarizeIncorrect, summarizeSession } from '@/lib/practice';
@@ -39,6 +41,7 @@ import {
   shouldSaveDraftOnAnswer,
 } from '@/lib/practice-draft';
 import { savePracticeSession } from '@/lib/practice-write';
+import type { Admission, RoadmapBridge } from '@/lib/roadmap-bridge';
 import { describeNextReviews, resolveNextBatchPlan, type NextBatchPlanResult } from '@/lib/review-queue';
 import { DEFAULT_SETTINGS } from '@/lib/settings';
 import type {
@@ -61,6 +64,10 @@ export interface ReviewRunnerProps {
   allPoolQuestions?: QuestionItem[];
   availableAudioKeys?: Set<string>;
   dailyNewLimit?: number;
+  /** Nháp đã trả lời hết, chỉ còn chốt (reload hoặc lỗi ghi lần trước): vào thẳng màn lưu, không hỏi lại. */
+  resumeCommit?: boolean;
+  /** Phiên của một việc Lộ trình: ghi nguyên tử qua cầu, nháp riêng, không đụng nháp tự do. */
+  roadmap?: { admission: Admission; bridge: RoadmapBridge };
 }
 
 export function ReviewRunner({
@@ -75,6 +82,8 @@ export function ReviewRunner({
   allPoolQuestions,
   availableAudioKeys,
   dailyNewLimit,
+  resumeCommit = false,
+  roadmap,
 }: ReviewRunnerProps) {
   const router = useRouter();
   const [sessionId] = useState(() => initialSessionId ?? crypto.randomUUID());
@@ -86,14 +95,40 @@ export function ReviewRunner({
 
   const [sessionDuration, setSessionDuration] = useState(initialDuration);
   const [isPaused, setIsPaused] = useState(false);
-  const [isFinished, setIsFinished] = useState(false);
+  const [isFinished, setIsFinished] = useState(resumeCommit && Boolean(roadmap) && initialResults.length > 0);
+  const [exitError, setExitError] = useState<string | null>(null);
   const [savedSession, setSavedSession] = useState<PracticeSession | null>(null);
   const [nextReviewLine, setNextReviewLine] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveConflict, setSaveConflict] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   // Focus mặc định của dialog thoát nằm ở nút đầu tiên ("Bỏ phiên"); Esc rồi Space sẽ xóa phiên. Đặt focus vào nút an toàn.
   const keepGoingRef = useRef<HTMLButtonElement>(null);
   const [nextBatchPlan, setNextBatchPlan] = useState<NextBatchPlanResult | null>(null);
+  const [roadmapLeft, setRoadmapLeft] = useState(0);
+  const homeHref = roadmap ? '/' : '/on-tap';
+
+  // Nháp giữa phiên: Lộ trình giữ riêng theo lần tham gia và resumeKey; phiên tự do giữ nháp chung.
+  const persistDraft = useCallback((index: number, results: AnswerResult[], pendingCommit = false): boolean => {
+    const draft = {
+      version: PRACTICE_DRAFT_VERSION,
+      sessionId,
+      questions,
+      currentIndex: index,
+      results,
+      elapsedSec: sessionDuration,
+      savedAt: Date.now(),
+      config,
+      ...(pendingCommit ? { pendingCommit: true } : {}),
+    };
+    if (!roadmap) return savePracticeDraft(draft);
+    return roadmap.bridge.saveDraft(roadmap.admission, {
+      targetIds: roadmap.admission.launch.targetIds,
+      position: index,
+      answers: results.map((r) => ({ targetId: r.targetId, answer: r.userAnswer ?? (r.isCorrect ? '1' : '0') })),
+      payload: draft,
+    });
+  }, [config, questions, roadmap, sessionDuration, sessionId]);
 
   const saveOnceRef = useRef(createOnce<void>());
   const savedSessionRef = useRef<PracticeSession | null>(null);
@@ -164,6 +199,8 @@ export function ReviewRunner({
     const map = new Map<string, number>();
     for (const q of questions) {
       map.set(q.targetId, q.lesson);
+      // Câu ghép cặp chấm từng cặp: mỗi cặp cũng cần bài của nó khi tạo lịch ôn mới.
+      for (const pair of q.pairs ?? []) if (!map.has(pair.targetId)) map.set(pair.targetId, q.lesson);
     }
     return map;
   }, [questions]);
@@ -172,22 +209,40 @@ export function ReviewRunner({
   const saveResults = useCallback(
     async (resultsToSave: AnswerResult[]) => {
       setSaveError(null);
+      setSaveConflict(false);
       try {
         await saveOnceRef.current(async () => {
           let session = savedSessionRef.current;
           let reviewItems: ReviewItem[] = [];
 
           if (!session) {
-            const res = await savePracticeSession({
-            questions,
-            sessionId,
+            const input = {
+              questions,
               config,
               results: resultsToSave,
               lessonByTargetId,
               durationSeconds: sessionDuration,
-            });
-            session = res.session;
-            reviewItems = res.reviewItems;
+            };
+            if (roadmap) {
+              const saved = await roadmap.bridge.commitDue(roadmap.admission, input);
+              if (!saved.ok) {
+                // Thử lại cùng yêu cầu không giải được xung đột, nên nút Thử lại chuyển thành tải lại trang.
+                setSaveConflict(saved.code === 'conflict');
+                throw new Error(
+                  saved.code === 'conflict'
+                    ? 'Việc này vừa thay đổi ở nơi khác. Bấm Thử lại để tải lại trang và xem tiến độ mới.'
+                    : 'Chưa lưu được kết quả vào máy. Hãy thử lại; kết quả của phiên này chưa được ghi nhận.',
+                );
+              }
+              session = saved.value.session;
+              reviewItems = saved.value.reviewItems;
+              const covered = new Set([...saved.value.work.completedIds, ...saved.value.work.exemptIds]);
+              setRoadmapLeft(saved.value.work.targetIds.filter((id) => !covered.has(id)).length);
+            } else {
+              const res = await savePracticeSession({ ...input, sessionId });
+              session = res.session;
+              reviewItems = res.reviewItems;
+            }
             savedSessionRef.current = session;
             setSavedSession(session);
           }
@@ -196,6 +251,9 @@ export function ReviewRunner({
           if (reviewItems.length > 0) {
             setNextReviewLine(describeNextReviews(reviewItems.map((r: ReviewItem) => r.dueAt), now));
           }
+
+          // Việc Lộ trình tự chốt: lô kế do Hôm nay quyết định, không tính lô ôn tự do ở đây.
+          if (roadmap) return;
 
           // Tính toán lô tiếp theo bằng resolveNextBatchPlan
           // (khớp 100% logic useDueQueue/planReviewBatch, tính cả newTargetIds và lọc audio/câu hỏi hợp lệ)
@@ -224,6 +282,7 @@ export function ReviewRunner({
     [
       config,
       sessionId,
+      roadmap,
       lessonByTargetId,
       sessionDuration,
       allPoolQuestions,
@@ -251,16 +310,10 @@ export function ReviewRunner({
       setAnswered(true);
 
       if (shouldSaveDraftOnAnswer(currentIndex, questions.length)) {
-        savePracticeDraft({
-          version: PRACTICE_DRAFT_VERSION,
-          sessionId,
-          questions,
-          currentIndex: currentIndex + 1,
-          results: nextResults,
-          elapsedSec: sessionDuration,
-          savedAt: Date.now(),
-          config,
-        });
+        persistDraft(currentIndex + 1, nextResults);
+      } else if (roadmap) {
+        // Câu cuối của việc Lộ trình: giữ đủ kết quả ở trạng thái chờ chốt để reload hoặc lỗi ghi không mất gì.
+        persistDraft(currentIndex, nextResults, true);
       }
     },
     [
@@ -272,8 +325,8 @@ export function ReviewRunner({
       allResults,
       currentIndex,
       questions,
-      sessionDuration,
-      config,
+      persistDraft,
+      roadmap,
     ],
   );
 
@@ -348,45 +401,53 @@ export function ReviewRunner({
       return;
     }
     const resumeIndex = answered ? currentIndex + 1 : currentIndex;
-    savePracticeDraft({
-      version: PRACTICE_DRAFT_VERSION,
-          sessionId,
-      questions,
-      currentIndex: resumeIndex,
-      results: allResults,
-      elapsedSec: sessionDuration,
-      savedAt: Date.now(),
-      config,
-    });
-    router.push('/on-tap');
+    // Không điều hướng khi nháp chưa lưu được: rời đi lúc này là mất tiến độ mà người học tưởng đã lưu.
+    if (!persistDraft(resumeIndex, allResults)) {
+      setExitError('Chưa lưu được tiến độ vào máy (bộ nhớ có thể đã đầy). Phiên vẫn còn ở đây, hãy làm tiếp hoặc thử lưu lại.');
+      if (!answered && !isPaused) resumeQuestionTimer();
+      return;
+    }
+    router.push(homeHref);
   };
 
   const handleDiscardAndExit = () => {
-    clearPracticeDraft();
+    if (roadmap) roadmap.bridge.discardDraft(roadmap.admission.enrollment.id, roadmap.admission.launch.resumeKey);
+    else clearPracticeDraft();
     setExitDialogOpen(false);
-    router.push('/on-tap');
+    router.push(homeHref);
   };
 
   const handleCancelExit = () => {
     setExitDialogOpen(false);
+    setExitError(null);
     if (!answered && !isPaused) {
       resumeQuestionTimer();
     }
   };
+
+  // Nháp chờ chốt: tự thử ghi lại ngay khi vào, cùng kết quả và cùng dấu vân tay lần trước.
+  const resumedRef = useRef(false);
+  useEffect(() => {
+    if (!isFinished || !resumeCommit || resumedRef.current) return;
+    resumedRef.current = true;
+    void saveResults(allResults);
+  }, [isFinished, resumeCommit, saveResults, allResults]);
 
   // Màn hình kết quả sau khi hoàn thành lô ôn (Finding 7)
   if (isFinished) {
     const displaySession: PracticeSession =
       savedSession ?? summarizeSession(config, allResults, sessionDuration);
     const hasMore = nextBatchPlan ? nextBatchPlan.hasMore : false;
-    const isPlanLoading = savedSession === null || nextBatchPlan === null;
+    const isPlanLoading = savedSession === null || (!roadmap && nextBatchPlan === null);
 
     return (
+      <>
+      {roadmap && savedSession && <RoadmapReturn remaining={roadmapLeft} />}
       <SessionResult
         session={displaySession}
         incorrectQuestions={incorrectQuestions}
         saveError={saveError}
-        onRetrySave={() => void saveResults(allResults)}
+        onRetrySave={() => (saveConflict ? window.location.reload() : void saveResults(allResults))}
         mode="due"
         nextReviewLine={nextReviewLine}
         userAnswers={userAnswers}
@@ -396,7 +457,9 @@ export function ReviewRunner({
         onContinueReview={onStartNextBatch}
         isPlanLoading={isPlanLoading}
         blockedReason={nextBatchPlan?.blockedReason}
+        roadmap={roadmap ? { committed: savedSession !== null, remaining: roadmapLeft } : undefined}
       />
+      </>
     );
   }
 
@@ -434,6 +497,17 @@ export function ReviewRunner({
             paused={isPaused || exitDialogOpen}
           />
         );
+      case 'matching':
+        // Chỉ việc Lộ trình dựng câu ghép cặp (từng cặp là một mục nợ); ôn tự do đã lọc dạng này khỏi lô.
+        return (
+          <QuestionMatching
+            key={currentQuestion.id}
+            question={currentQuestion}
+            answered={answered}
+            onAnswer={handleAnswer}
+            paused={isPaused || exitDialogOpen}
+          />
+        );
       case 'listening':
         return (
           <QuestionListening
@@ -451,6 +525,7 @@ export function ReviewRunner({
 
   return (
     <SessionShell>
+      {exitError && <p role="alert" className="px-4 py-2 text-sm text-destructive">{exitError}</p>}
       {/* Thông báo tiếp cận cho Screen Reader */}
       <div role="status" className="sr-only">
         {`Câu ${currentIndex + 1} trên ${questions.length}`}

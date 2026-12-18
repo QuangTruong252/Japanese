@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fixtureIds } from './roadmap-fixtures.ts';
 import {
-  findScenario, scopeAnchor, parsePreviewQuery, previewAllowed, previewHref, PREVIEW_SCENARIOS, scopeHref,
+  expandedKeyOf, findScenario, previewRoutable, scopeAnchor, parsePreviewQuery, previewAllowed, previewHref, PREVIEW_SCENARIOS, scopeHref,
 } from './roadmap-preview-catalog.ts';
 
 const q = (s: string) => parsePreviewQuery(new URLSearchParams(s));
@@ -91,4 +91,19 @@ test('production guard', () => {
   env.NODE_ENV = 'production';
   try { assert.equal(previewAllowed('development'), false); assert.equal(previewAllowed(), false); }
   finally { env.NODE_ENV = saved; }
+});
+
+test('previewRoutable matches exactly the routes scopeHref can isolate', () => {
+  for (const ok of ['/', '/lo-trinh', '/lo-trinh/bat-dau', '/lo-trinh/cau-hinh', '/lo-trinh/tuan/3/tong-ket', '/lo-trinh/preview']) {
+    assert.equal(previewRoutable(ok), true, ok);
+  }
+  for (const no of ['/ca-nhan', '/on-tap', '/hoc/1', '/lo-trinh/khac', '/lo-trinh/tuan/49', '/cai-dat']) {
+    assert.equal(previewRoutable(no), false, no);
+  }
+});
+
+test('expanded-phase key is per scenario and inside the preview namespace', () => {
+  assert.notEqual(expandedKeyOf('normal'), expandedKeyOf('busy'));
+  assert.notEqual(expandedKeyOf('normal'), 'maipace.roadmap.expanded');
+  assert.ok(expandedKeyOf('normal').startsWith('maipace.roadmap-preview.v1:'));
 });

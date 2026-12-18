@@ -247,3 +247,26 @@ test('apply preserves unrelated backlog, work identity and every target exactly 
   assert.deepEqual(backlog[0], unrelated);
   assert.equal(backlog[1].version, 2);
 });
+
+test('the fake confirms a linked work by hand like the real store: whole remainder, undoable, no FSRS', async () => {
+  const f = createFixture('normal');
+  const snap = f.history!.snapshots.find(s => s.work.some(w => w.mode !== 'due' && w.mode !== 'vocab'))!;
+  const base = snap.work.find(w => w.mode !== 'due' && w.mode !== 'vocab')!;
+  Object.assign(base, { mode: 'linked', status: 'active', targetIds: ['k:1', 'k:2'], completedIds: [], exemptIds: [], resumeKey: base.id + ':s' });
+  const store = createFakeStore(f);
+  const w = value(await store.load(snap.daily.day))!.work.find(x => x.id === base.id)!;
+  const ev = (id: string, targetIds: string[], extra: Partial<EvidenceRequest> = {}): EvidenceRequest => ({
+    workId: w.id, enrollmentId: w.enrollmentId, requestId: id, id, at: f.inputs.now, source: 'manual', targetIds, ...extra,
+  });
+  assert.deepEqual(await store.record(ev('p', ['k:1']), w.version), error('invalid'));
+  assert.deepEqual(await store.record(ev('e', []), w.version), error('invalid'));
+  assert.deepEqual(await store.record(ev('x', ['k:1', 'k:9']), w.version), error('invalid'));
+  assert.deepEqual(await store.recordEvidenceInTransaction(ev('a', ['k:1', 'k:2']), w.version, async () => {}), error('invalid'));
+  const done = value(await store.record(ev('m', ['k:1', 'k:2']), w.version));
+  assert.equal(done.status, 'done');
+  assert.deepEqual(await store.record(ev('m', ['k:1', 'k:2']), w.version), { ok: true, value: done });
+  assert.deepEqual(await store.record(ev('m2', ['k:1', 'k:2']), done.version), error('invalid'));
+  const undone = value(await store.record(ev('u', ['k:1', 'k:2'], { source: 'undo', reverses: 'm' }), done.version));
+  assert.deepEqual([undone.status, undone.completedIds], ['active', []]);
+  assert.deepEqual(store.readStudy(), createFakeStore(f).readStudy());
+});

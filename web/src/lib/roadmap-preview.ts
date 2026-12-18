@@ -3,9 +3,9 @@ import type {
 } from './roadmap-contract.ts';
 import { createFakeStore, type FakeStore } from './roadmap-fake.ts';
 import { createFixture, isFixtureId, type FixtureId } from './roadmap-fixtures.ts';
-import { previewAllowed, scopeHref } from './roadmap-preview-catalog.ts';
+import { expandedKeyOf, previewAllowed, PREVIEW_NAMESPACE, scopeHref } from './roadmap-preview-catalog.ts';
 
-export const PREVIEW_NAMESPACE = 'maipace.roadmap-preview.v1';
+export { PREVIEW_NAMESPACE };
 const MAX_ENTRIES = 200;
 const MAX_CHARS = 1_500_000;
 // Every store method that can change state. Reads are never replayed.
@@ -67,7 +67,7 @@ export function clearPreviewNamespace(storage: PreviewStorage | null = defaultSt
 }
 
 export function clearPreviewScenario(id: string, storage: PreviewStorage | null = defaultStorage()) {
-  try { storage?.removeItem(keyOf(id)); } catch { /* như trên */ }
+  try { storage?.removeItem(keyOf(id)); storage?.removeItem(expandedKeyOf(id)); } catch { /* như trên */ }
 }
 
 const isObject = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);

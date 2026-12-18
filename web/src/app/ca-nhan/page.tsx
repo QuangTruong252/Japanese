@@ -20,6 +20,7 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { Accent, BentoGrid, Tile, TornCard, SectionHeader, ListRow } from '@/components/PaperKit';
 import { Illustration } from '@/components/Illustration';
 import { N5Progress } from '@/components/N5Progress';
+import { RoadmapProfileLink } from '@/components/roadmap/integration/ProfileLink';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { Furigana } from '@/components/Furigana';
 import { StatTile } from '@/components/stats/StatTile';
@@ -461,6 +462,8 @@ export default function CaNhanPage() {
           )}
         </div>
       </section>
+
+      <RoadmapProfileLink />
       </BentoGrid>
 
       {/* ========================================================

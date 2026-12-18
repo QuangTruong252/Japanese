@@ -54,7 +54,7 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
   const first = plan.weeks[0];
   const startShown = current ? plan.start : draft.start;
   const valid = Object.keys(draftErrors({ ...draft, start: startShown }, false)).length === 0;
-  const blocked = !current && !check.fits;
+  const blocked = !current && (!check.fits || check.past);
   const rows: [string, string][] = [
     ['Ngày bắt đầu', formatDay(startShown)],
     [plan.tentative ? 'Ngày thi dự kiến' : 'Ngày thi', formatDay(plan.exam)],
@@ -106,9 +106,11 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
         )}
         {blocked && (
           <p role="alert" className="rounded-xl bg-secondary/70 px-4 py-3 text-foreground">
-            {noBreak(
-              (check.slack > 0 ? 'Lịch kết thúc sớm ' : 'Lịch kết thúc muộn ') + Math.abs(check.slack) + ' ngày so với ngày thi. Đổi ngày bắt đầu.',
-            )}
+            {check.past
+              ? noBreak('Ngày bắt đầu đã qua. Đổi ngày bắt đầu hoặc chọn theo tuần hiện tại.')
+              : noBreak(
+                (check.slack > 0 ? 'Lịch kết thúc sớm ' : 'Lịch kết thúc muộn ') + Math.abs(check.slack) + ' ngày so với ngày thi. Đổi ngày bắt đầu.',
+              )}
           </p>
         )}
         <button type="button" onClick={onEditSettings} className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>

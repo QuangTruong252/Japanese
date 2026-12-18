@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 import type { Transaction } from 'dexie';
 import { db } from './db.ts';
 import type {
-  Calendar, ChangeSet, ChangeSignal, DayTemplate, EnrollConfig, EvidenceRequest, History, Result, RoadmapEngines, SettingsChanges, Work,
+  Calendar, ChangeSet, ComposedDay, ChangeSignal, DayTemplate, EnrollConfig, EvidenceRequest, History, Result, RoadmapEngines, SettingsChanges, Work,
 } from './roadmap-contract.ts';
 import { runStoreContract } from './roadmap-contract.test.ts';
 import { createFixture, type FixtureId, type RoadmapFixture } from './roadmap-fixtures.ts';
@@ -13,7 +13,7 @@ import { createComposeDay } from './roadmap-daily.ts';
 import { isReservedDay, previewMove, previewUndo, validateMove } from './roadmap-recovery.ts';
 import { todayView } from './roadmap-main.ts';
 import { resolveLaunch, selectDue } from './roadmap-study.ts';
-import { createRoadmapStore, replaceRoadmap, roadmapTables, type RoadmapStoreOptions } from './roadmap-store.ts';
+import { createRoadmapStore, replaceRoadmap, roadmapTables, validateRoadmapBackup, type RoadmapStoreOptions } from './roadmap-store.ts';
 
 function value<T>(result: Result<T>) {
   assert.ok(result.ok, JSON.stringify(result));
@@ -632,4 +632,131 @@ test('a work blocked for missing material, or one that already started, is never
   const undo: EvidenceRequest = { ...study(started, 'recall', 'v-undo'), source: 'undo', reverses: 'v1' };
   value(await store.recordEvidenceInTransaction(undo, now.version, noop));
   assert.equal(value(await store.load(f.inputs.today))!.work.find(w => w.id === kanji.id)!.status, 'pending');
+});
+
+// ---- Regression: opening a reserved day keeps old origins exact and allows new ones -----------
+
+const tampered = (edit: (day: ComposedDay, carried: Work[]) => void): RoadmapEngines['composeDay'] => inputs => {
+  const result = realCompose(inputs);
+  if (result.ok) edit(result.value, result.value.work.filter(w => inputs.incoming.some(i => i.id === w.id)));
+  return result;
+};
+
+test('opening a reserved day adds the day own planned origins, and an old origin changes in no way', async () => {
+  const cases: [string, (day: ComposedDay, carried: Work[]) => void][] = [
+    ['lost target', (_, c) => { c[0].targetIds = c[0].targetIds.slice(1); }],
+    ['extra target on an old origin', (_, c) => { c[0].targetIds = [...c[0].targetIds, 'vocab-99-99']; }],
+    ['target counted twice', (day, c) => {
+      const copy = { ...structuredClone(c[0]), id: c[0].id + ':dup' };
+      day.work.push(copy);
+      day.daily.workIds.push(copy.id);
+    }],
+    ['progress moved onto the carried piece', (_, c) => { c[0].completedIds = [c[0].targetIds[0]]; }],
+  ];
+  for (const [name, edit] of cases) {
+    const { f, store } = await reserve(tuesday, 60);
+    const bad = createRoadmapStore({ composeDay: tampered(edit), validateMove, now: clock(f) });
+    const before = value(await store.history(f.inputs.enrollment.id));
+    assert.deepEqual(await bad.ensureDay(forDay(f, tuesday, 'tue-' + name)), error('invalid'), name);
+    assert.deepEqual(value(await store.history(f.inputs.enrollment.id)), before, name);
+  }
+  // The real composer adds new origins (the Tuesday task) and keeps every old one untouched.
+  const { f, store } = await reserve(tuesday, 60);
+  const day = value(await store.ensureDay(forDay(f, tuesday, 'tue-ok')));
+  assert.ok(day.work.some(w => w.templateId === 'w01-tue-1'));
+});
+
+test('apply still matches strictly: adding a target to existing work is refused', async () => {
+  const { f, store } = await open('busy');
+  const h = value(await store.history(f.inputs.enrollment.id));
+  const day = h.snapshots[0];
+  const after = structuredClone(day);
+  after.work[0].targetIds = [...after.work[0].targetIds, 'vocab-99-99'];
+  const change: ChangeSet = {
+    enrollmentId: h.enrollment.id, requestId: 'grow', expectedVersion: h.enrollment.version,
+    before: [day], after: [after], unplaced: h.unplaced, warnings: [], moves: [],
+  };
+  assert.deepEqual(await store.apply(change), error('invalid'));
+});
+
+// ---- Linked work: the learner confirms by hand, no FSRS ---------------------------------------
+
+async function linkedDay() {
+  const ctx = await dayWithKanji();
+  const w = ctx.kanji;
+  const linked: Work = { ...w, mode: 'linked', targetIds: ['k:1', 'k:2', 'k:3'], status: 'active', reason: undefined, resumeKey: w.id + ':s', completedIds: [], exemptIds: [] };
+  await db.roadmapWork.put(linked);
+  const current = value(await ctx.store.load(ctx.f.inputs.today))!.work.find(x => x.id === w.id)!;
+  const manual = (id: string, targets = current.targetIds, extra: Partial<EvidenceRequest> = {}): EvidenceRequest => ({
+    enrollmentId: w.enrollmentId, workId: w.id, id, requestId: id, source: 'manual',
+    at: '2027-01-04T05:00:00Z', targetIds: targets, ...extra,
+  });
+  return { ...ctx, w: current, manual };
+}
+
+test('a linked work is confirmed by hand for exactly what is left, never partly, twice or by guess', async () => {
+  const { f, store, w, manual } = await linkedDay();
+  const ghost = await store.recordEvidenceInTransaction(manual('m0'), w.version, noop);
+  assert.deepEqual(ghost, error('invalid'));
+  if (w.targetIds.length > 1) assert.deepEqual(await store.record(manual('m-part', w.targetIds.slice(0, 1)), w.version), error('invalid'));
+  assert.deepEqual(await store.record(manual('m-none', []), w.version), error('invalid'));
+  assert.deepEqual(await store.record(manual('m-bad', [...w.targetIds.slice(1), 'nope']), w.version), error('invalid'));
+  assert.deepEqual(await store.record(manual('m-dup', [...w.targetIds, w.targetIds[0]]), w.version), error('invalid'));
+  const done = value(await store.record(manual('m1'), w.version));
+  assert.equal(done.status, 'done');
+  assert.deepEqual([...done.completedIds].sort(), [...w.targetIds].sort());
+  // Same request replays; a new request on a finished work or with a stale version is refused.
+  assert.deepEqual(await store.record(manual('m1'), w.version), { ok: true, value: done });
+  assert.deepEqual(await store.record(manual('m2'), done.version), error('invalid'));
+  assert.deepEqual(await store.record(manual('m3'), w.version), error('conflict'));
+  assert.equal(value(await store.load(f.inputs.today))!.work.find(x => x.id === w.id)!.status, 'done');
+});
+
+test('hand confirmation covers only what remains after an exemption, and undo returns the work to active', async () => {
+  const { store, w, manual } = await linkedDay();
+  if (w.targetIds.length < 2) return;
+  const [first, ...rest] = w.targetIds;
+  const exempt = value(await store.record(manual('ex', [first], { source: 'exemption', reason: 'Đã biết' }), w.version));
+  assert.equal(exempt.status, 'active');
+  assert.deepEqual(await store.record(manual('m-all'), exempt.version), error('invalid'));
+  const done = value(await store.record(manual('m-rest', rest), exempt.version));
+  assert.equal(done.status, 'done');
+  const undo = value(await store.record(manual('m-undo', rest, { source: 'undo', reverses: 'm-rest' }), done.version));
+  assert.equal(undo.status, 'active');
+  assert.deepEqual(undo.completedIds, []);
+  assert.deepEqual(undo.exemptIds, [first]);
+  assert.equal(value(await store.record(manual('m-again', rest), undo.version)).status, 'done');
+});
+
+test('hand confirmation never answers a due or vocab work, and undo of it needs the atomic path for neither', async () => {
+  const { store, due, vocab } = await dayWithKanji();
+  for (const work of [due, vocab]) {
+    const started = await begin(store, work);
+    const fake: EvidenceRequest = {
+      enrollmentId: work.enrollmentId, workId: work.id, id: 'f-' + work.id, requestId: 'f-' + work.id, source: 'manual',
+      at: '2027-01-04T05:00:00Z', targetIds: work.targetIds,
+    };
+    assert.deepEqual(await store.record(fake, started.version), error('invalid'));
+  }
+});
+
+test('a linked work needs to be active, and manual evidence on targets is only restorable for linked work', async () => {
+  const { store, w, manual } = await linkedDay();
+  await db.roadmapWork.put({ ...w, status: 'pending', resumeKey: undefined });
+  const pending = value(await store.load('2027-01-04'))!.work.find(x => x.id === w.id)!;
+  assert.deepEqual(await store.record(manual('m-pending'), pending.version), error('invalid'));
+  await db.roadmapWork.put({ ...pending, status: 'active', resumeKey: w.id + ':s', mode: 'checklist' });
+  const other = value(await store.load('2027-01-04'))!.work.find(x => x.id === w.id)!;
+  assert.deepEqual(await store.record(manual('m-mode'), other.version), error('invalid'));
+});
+
+test('restoring a backup rejects hand-made evidence on targets of a non-linked work and keeps the linked one', async () => {
+  const { store, f, w, manual } = await linkedDay();
+  value(await store.record(manual('m1'), w.version));
+  const h = value(await store.history(f.inputs.enrollment.id));
+  const ok = validateRoadmapBackup({ version: 1, histories: [h] });
+  assert.ok(ok.ok, JSON.stringify(ok));
+  const forged = structuredClone(h);
+  for (const day of forged.snapshots) for (const x of day.work) if (x.id === w.id) x.mode = 'checklist';
+  assert.equal(validateRoadmapBackup({ version: 1, histories: [forged] }).ok, false);
 });

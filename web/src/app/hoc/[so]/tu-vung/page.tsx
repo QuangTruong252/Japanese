@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { VocabLearningFlow } from '@/components/vocab/VocabLearningFlow';
+import { VocabWorkEntry } from '@/components/roadmap/bridge/VocabWorkEntry';
 import { AVAILABLE_N5_LESSONS, loadLesson, loadVocab, parseLessonNumber } from '@/lib/lessons';
 
 export function generateStaticParams() {
@@ -20,7 +20,7 @@ export default async function LessonVocabularyPage({
   const examples = lesson.grammar.flatMap((point) => point.examples);
 
   return (
-    <VocabLearningFlow
+    <VocabWorkEntry
       key={lessonNumber}
       lessonNumber={lessonNumber}
       lessonTitle={lesson.title.vi}

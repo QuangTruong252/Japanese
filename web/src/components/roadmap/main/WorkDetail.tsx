@@ -25,6 +25,8 @@ export type WorkDetailProps = {
   loadFailed: boolean;
   busy: boolean;
   error: Failure | null;
+  /** Việc dở của ngày trước còn nháp hợp lệ: được tiếp tục, không được ghi gì khác. */
+  resumable?: boolean;
   /**
    * Panel Tiến độ hoặc Thi thử (W8/W9) cho mode checklist/mock. Chỉ được render khi việc được phép ghi; khi có
    * panel, panel tự quyết định hoàn thành nên không có nút "Đã xong" chung.
@@ -38,9 +40,9 @@ export type WorkDetailProps = {
 };
 
 export function WorkDetail(props: WorkDetailProps) {
-  const { work, enrollment, today, evidence, guide, external, loadFailed, busy, error, panel, backHref = ROUTES.today } = props;
+  const { work, enrollment, today, evidence, guide, external, loadFailed, busy, error, panel, resumable, backHref = ROUTES.today } = props;
   const manual = work ? latestManualEvidence(evidence, work.id) : null;
-  const access = workAccess({ work, enrollment, today, latestManual: manual });
+  const access = workAccess({ work, enrollment, today, latestManual: manual, resumable });
   const bar = <TopBar href={backHref} label="Hôm nay" />;
   const shell = 'mx-auto w-full max-w-2xl px-4 pb-8 sm:px-6 lg:px-8';
 
@@ -59,7 +61,7 @@ export function WorkDetail(props: WorkDetailProps) {
   const note =
     enrollment?.state === 'paused' ? 'Lộ trình đang tạm dừng.'
     : enrollment?.state === 'ended' ? 'Lộ trình đã kết thúc.'
-    : work.day !== today ? noBreak('Việc của ngày ' + formatDM(work.day) + '. Chỉ xem.')
+    : work.day !== today ? noBreak('Việc của ngày ' + formatDM(work.day) + (access.action === 'resume' ? '. Tiếp tục phiên đang dở.' : '. Chỉ xem.'))
     : work.status === 'blocked' ? work.reason ?? 'Cần xử lý trước khi làm.'
     : work.status === 'deferred' ? 'Đã dời sang ngày khác.'
     : work.status === 'skipped' ? 'Đã bỏ qua.'

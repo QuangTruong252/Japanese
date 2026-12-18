@@ -16,6 +16,7 @@ import { LessonTabs } from './_tabs';
 import { LessonKanjiPanel } from '@/components/lesson/LessonKanjiPanel';
 import { getKanjiForLesson } from '@/lib/lesson-kanji';
 import { cn } from '@/lib/utils';
+import { LinkedWorkEntry } from '@/components/roadmap/bridge/LinkedWorkEntry';
 
 export function generateStaticParams() {
   return AVAILABLE_N5_LESSONS.map((n) => ({ so: String(n) }));
@@ -32,6 +33,9 @@ export default async function LessonDetailPage({
 
   const { lesson, vocab } = await loadLessonData(lessonNum);
   const lessonKanji = getKanjiForLesson(lessonNum);
+  const kanjiNotes = Object.fromEntries(
+    [...lessonKanji.fresh, ...lessonKanji.review].map((k) => [k.character, { hanviet: k.hanviet, meaning: k.meanings.vi[0] }]),
+  );
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-3 sm:px-6 lg:max-w-[1200px] lg:px-8">
@@ -77,6 +81,7 @@ export default async function LessonDetailPage({
         right={
           <div>
           <div>
+            <LinkedWorkEntry lesson={lessonNum} path={`/hoc/${lessonNum}`} kanji={kanjiNotes} />
             <LessonTabs
               vocab={vocab}
               lessonNum={lessonNum}

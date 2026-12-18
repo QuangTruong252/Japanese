@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { getFOUCScriptContent } from "@/lib/settings";
 import { AppNav } from "@/components/AppNav";
 import { SearchDialog } from "@/components/search/SearchDialog";
+import { ContentGate, NavGate } from "@/components/roadmap/integration/NavGate";
 import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
 
@@ -45,13 +46,12 @@ export default function RootLayout({
         className="h-dvh flex flex-col bg-background text-foreground font-sans overflow-hidden"
         suppressHydrationWarning
       >
-        <AppNav />
-        <SearchDialog />
+        <NavGate nav={<AppNav />} search={<SearchDialog />} />
         <div
           id="app-scroll-container"
           className="flex-1 flex flex-col min-w-0 max-w-full overflow-y-auto overflow-x-clip pb-28 sm:pb-32 md:pb-0 scroll-pb-28 sm:scroll-pb-32 md:scroll-pb-0 md:pl-20 lg:pl-60 overscroll-y-contain"
         >
-          <PageTransition>{children}</PageTransition>
+          <ContentGate><PageTransition>{children}</PageTransition></ContentGate>
         </div>
         <Analytics />
       </body>

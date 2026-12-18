@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { LessonSetHub } from '@/components/lesson-set/LessonSetHub';
+import { LinkedWorkEntry } from '@/components/roadmap/bridge/LinkedWorkEntry';
 import { AVAILABLE_N5_LESSONS, parseLessonNumber } from '@/lib/lessons';
 
 export function generateStaticParams() {
@@ -11,5 +12,9 @@ export default async function LessonSetPage({ params }: { params: Promise<{ so: 
   const lessonNumber = parseLessonNumber(so);
   if (lessonNumber === null) notFound();
 
-  return <LessonSetHub key={lessonNumber} lesson={lessonNumber} />;
+  return (
+    <LinkedWorkEntry block lesson={lessonNumber} path={`/hoc/${lessonNumber}/bai-tap`}>
+      <LessonSetHub key={lessonNumber} lesson={lessonNumber} />
+    </LinkedWorkEntry>
+  );
 }

@@ -111,7 +111,11 @@ export default function PreviewRoot({
   function guard(event: MouseEvent<HTMLDivElement>) {
     const anchor = (event.target as Element).closest('a[href], a[data-preview-blocked]');
     if (!anchor || anchor.closest('[data-preview-banner]')) return;
-    const scoped = session.href(anchor.getAttribute('href') ?? anchor.getAttribute('data-preview-blocked') ?? '');
+    const raw = anchor.getAttribute('href') ?? anchor.getAttribute('data-preview-blocked') ?? '';
+    const scoped = session.href(raw);
+    // Ctrl/Cmd/Shift/giữa chuột hoặc target=_blank: để trình duyệt mở tab khi href đã là đích cách ly.
+    const newTab = event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || anchor.getAttribute('target') === '_blank';
+    if (newTab && scoped !== null && scoped === anchor.getAttribute('href')) return;
     event.preventDefault();
     if (scoped === null) setNotice('Đích này chưa có trong bản thử nên đã bị chặn.');
     else { setNotice(''); router.push(scoped); }

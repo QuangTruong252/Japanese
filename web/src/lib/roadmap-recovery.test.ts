@@ -388,7 +388,8 @@ describe('undo', () => {
     const h2 = applied(h1, undo);
     const origin = work(s.snapshot, 'vocab').originId;
     assert.deepEqual(sorted(owned(h2).get(origin)!), sorted(work(s.snapshot, 'vocab').targetIds));
-    assert.equal(h2.snapshots.find(d => d.daily.day === s.today)!.work.filter(w => w.status === 'pending').length, 3);
+    assert.equal(h2.snapshots.find(d => d.daily.day === s.today)!.work.filter(w => ['pending', 'blocked'].includes(w.status)).length, 3);
+    assert.equal(h2.snapshots.find(d => d.daily.day === s.today)!.work.some(w => w.status === 'deferred'), false);
     // Undone pieces are deferred rows, so a second undo has nothing live to take.
     assert.equal(previewUndo(change, { snapshots: h2.snapshots, unplaced: h2.unplaced }, 'undo-2').ok, false);
   });
@@ -424,7 +425,8 @@ describe('undo', () => {
     const undo = value(previewUndo(change, { snapshots: h1.snapshots, unplaced: h1.unplaced }, 'u'));
     const notUndo = structuredClone(undo);
     delete notUndo.undoOf;
-    rejects(h1, notUndo, 'invalid', /direction/);
+    // The same rows without the undo mark are a plain edit of deferred work: refused.
+    rejects(h1, notUndo, 'invalid', /direction|immutable/);
     const detour = structuredClone(undo);
     detour.moves[0].to = addDays(s.today, 5);
     rejects(h1, detour, 'invalid');

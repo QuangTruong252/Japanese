@@ -365,7 +365,7 @@ function evidenceChainOk(events: Evidence[], works: Map<string, Work>) {
       if (!target || target.workId !== e.workId || target.source === 'undo' || reversed.has(target.id) ||
         fingerprint([...e.targetIds].sort()) !== fingerprint([...target.targetIds].sort())) return false;
       reversed.add(target.id);
-    } else if (e.reverses !== undefined) return false;
+    } else if (e.reverses !== undefined || (e.source === 'manual' && e.targetIds.length && w.mode !== 'linked')) return false;
     seen.set(e.id, e);
   }
   return true;
@@ -430,6 +430,32 @@ export function validateRoadmapBackup(raw: unknown): { ok: true; histories: Hist
 const settled = (w: Work) => w.status === 'done' || w.status === 'skipped';
 // W2 words a prerequisite wait as "Sau khi ..."; any other blocked reason (missing material) is not ours to lift.
 const waitsOnDependency = (w: Work) => w.dependsOn.length > 0 && (!w.reason || w.reason.startsWith('Sau khi'));
+
+/**
+ * Opening a reserved day may add work from that day's own plan, so new origins are free. Every origin that
+ * already existed must keep exactly the same (origin, target) multiset and the same completed/exempt rows:
+ * no target lost, none counted twice, none handed to a different piece's progress.
+ */
+function preservedOnOpen(previous: Work[], next: Work[]) {
+  const owned = (rows: Work[]) => {
+    const map = new Map<string, string[]>();
+    for (const w of rows) {
+      const ids = w.status === 'deferred' ? [...w.completedIds, ...w.exemptIds] : w.targetIds;
+      map.set(w.originId, [...(map.get(w.originId) ?? []), ...ids]);
+    }
+    for (const ids of map.values()) ids.sort();
+    return map;
+  };
+  const byId = new Map(next.map(w => [w.id, w]));
+  const before = owned(previous);
+  const after = owned(next);
+  return previous.every(w => {
+    const kept = byId.get(w.id);
+    return kept && kept.originId === w.originId &&
+      fingerprint(kept.completedIds) === fingerprint(w.completedIds) &&
+      fingerprint(kept.exemptIds) === fingerprint(w.exemptIds);
+  }) && [...before].every(([origin, ids]) => fingerprint(after.get(origin)) === fingerprint(ids));
+}
 
 /**
  * Keeps dependency blocking in step with the work just written, in the same transaction. A prerequisite
@@ -527,9 +553,18 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
       return old && fingerprint(old) !== fingerprint(w);
     });
     if (!touched.length) fail('invalid', 'undo-empty');
+    // A source the apply split or deferred may take its pieces back: it must list a piece that apply
+    // created, and it must still be at the version the apply saved it with.
+    const saved = new Map(((await d.roadmapRequests.get(change.undoOf!))?.result as Snapshot[] | undefined)
+      ?.flatMap(s => s.work).map(w => [w.id, w.version] as const) ?? []);
     for (const w of touched) {
       const version = applied.created[w.id];
-      if (version === undefined) fail('invalid', 'undo-target:' + w.id);
+      if (version === undefined) {
+        const kids = (stored.get(w.id)?.successorIds ?? []).filter(id => applied.created[id] !== undefined);
+        if (!kids.length) fail('invalid', 'undo-target:' + w.id);
+        if (saved.has(w.id) && stored.get(w.id)?.version !== saved.get(w.id)) fail('conflict', 'undo-stale:' + w.id);
+        continue;
+      }
       if (stored.get(w.id)?.version !== version) fail('conflict', 'undo-stale:' + w.id);
     }
   }
@@ -611,7 +646,8 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
         w.completedIds = w.completedIds.filter(id => !ids.includes(id));
         w.exemptIds = w.exemptIds.filter(id => !ids.includes(id));
         // Without a session a work stays pending even when exemptions remain; startWork sets the resumeKey.
-        w.status = w.resumeKey || w.completedIds.length ? 'active' : 'pending';
+        // A hand-confirmed linked work was active before the confirmation, so undo returns it there.
+        w.status = w.resumeKey || w.completedIds.length || (last.source === 'manual' && w.mode === 'linked') ? 'active' : 'pending';
         return;
       }
       if (event.reverses || !['pending', 'active'].includes(w.status) ||
@@ -619,8 +655,12 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
         new Set(ids).size !== ids.length || ids.some(id => !w.targetIds.includes(id) ||
           w.completedIds.includes(id) || w.exemptIds.includes(id))) fail('invalid');
       if (w.targetIds.length) {
-        if (!ids.length || (w.status !== 'active' && event.source !== 'exemption') ||
-          (event.source !== 'exemption' && event.source !== (w.mode === 'vocab' ? 'recall' : 'session'))) fail('invalid');
+        if (!ids.length || (w.status !== 'active' && event.source !== 'exemption')) fail('invalid');
+        // A linked work has no machine result, so the learner confirms it by hand: only while it is active
+        // and only for everything still left, never a partial or due/vocab answer.
+        if (event.source === 'manual' && w.mode === 'linked') {
+          if (ids.length !== w.targetIds.length - w.completedIds.length - w.exemptIds.length) fail('invalid');
+        } else if (event.source !== 'exemption' && event.source !== (w.mode === 'vocab' ? 'recall' : 'session')) fail('invalid');
       } else if (w.mode === 'due' || w.mode === 'vocab' ||
         (event.source !== 'manual' && event.source !== 'assessment')) fail('invalid');
       if (event.source === 'exemption') {
@@ -728,7 +768,7 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
         }
         h.snapshots.push(snapshot);
         h.unplaced.push(...unplaced);
-        if (!validInventory(h) || (reserved && !preserved(previous, inventory(h)))) fail('invalid');
+        if (!validInventory(h) || (reserved && !preservedOnOpen(previous, inventory(h)))) fail('invalid');
         if (reserved) await d.roadmapWork.where('[enrollmentId+day]').equals([enrollmentId, today]).delete();
         await d.roadmapDays.put(dayRow(snapshot));
         await d.roadmapWork.bulkAdd(snapshot.work);

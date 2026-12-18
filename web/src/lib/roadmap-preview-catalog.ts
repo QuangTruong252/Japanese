@@ -1,6 +1,10 @@
 import type { Day, Failure, Result } from './roadmap-contract.ts';
 import type { FixtureId } from './roadmap-fixtures.ts';
 
+export const PREVIEW_NAMESPACE = 'maipace.roadmap-preview.v1';
+/** Khóa nhớ chặng đang mở của một tình huống: nằm trong namespace thử nên Đặt lại và Thoát xóa được. */
+export const expandedKeyOf = (id: string) => PREVIEW_NAMESPACE + ':' + id + ':expanded';
+
 /** Preview chỉ chạy ngoài production. Không có đường nào bật nó bằng query hay storage. */
 export function previewAllowed(nodeEnv?: string) {
   // Môi trường thật luôn thắng tham số: tham số chỉ để thử thêm trường hợp bị tắt.
@@ -211,6 +215,11 @@ export const PREVIEW_INDEX_PATH = '/lo-trinh/preview';
 // Chỉ các route Lộ trình đã ghép vào store giả; route khác (kể cả dưới /lo-trinh) chưa cách ly được.
 const ROUTE = /^\/lo-trinh(?:\/(?:bat-dau|cau-hinh)|\/tuan\/(?:[1-9]|[1-3]\d|4[0-8])(?:\/tong-ket)?)?$/;
 
+/** Đường dẫn đã ghép vào store giả: màn Hôm nay, các route Lộ trình đã cách ly và mục lục bản thử. */
+export function previewRoutable(pathname: string): boolean {
+  return pathname === '/' || pathname === PREVIEW_INDEX_PATH || ROUTE.test(pathname);
+}
+
 /**
  * Gắn scenario vào link nội bộ của Lộ trình, hoặc trả null khi đích chưa cách ly được
  * (bài học, runner, cài đặt, URL ngoài, query lạ). Điều hướng bằng code cũng phải đi qua đây.
@@ -222,7 +231,7 @@ export function scopeHref(href: string, scenario: FixtureId): string | null {
   if (url.origin !== 'http://preview.invalid') return null;
   const path = url.pathname;
   if (path === PREVIEW_INDEX_PATH) return path;
-  if (path !== '/' && !ROUTE.test(path)) return null;
+  if (!previewRoutable(path)) return null;
   url.searchParams.set('scenario', scenario);
   // Trang đích sẽ từ chối query lạ, trùng hoặc sai; chặn sớm thay vì gắn link hỏng.
   if (!parsePreviewQuery(url.searchParams).ok) return null;

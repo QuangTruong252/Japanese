@@ -539,13 +539,124 @@ export function previewRecovery(
   return ok(toChange(calendar, r, warnings));
 }
 
+// ---- manual makeup (R1) ------------------------------------------------------------------
+
+export type ManualItem = {
+  work: Work; left: number; backlog: boolean;
+  /** Why the learner cannot pick it: a saved draft, a running session, or a fixed exam. */
+  locked: 'draft' | 'running' | 'fixed' | null;
+};
+
+const pausedOn = (e: History['enrollment'], day: Day) =>
+  (e.pauses ?? []).some(p => day >= p.start && (!p.end || day < p.end));
+
+/**
+ * Unfinished required work the learner may place by hand: the saved backlog and open work of earlier
+ * days. Days before joining and paused days are skipped. Review batches are never listed because only
+ * the current FSRS queue counts.
+ */
+export function manualCandidates(history: History, calendar: Calendar): ManualItem[] {
+  const e = history.enrollment;
+  const from = e.joinedOn ?? e.start;
+  const drafts = new Set(calendar.drafts.map(d => d.workId));
+  const rows: { w: Work; backlog: boolean }[] = [
+    ...history.unplaced.map(w => ({ w, backlog: true })),
+    ...history.snapshots
+      .filter(s => s.daily.day < calendar.today && s.daily.day >= from && !pausedOn(e, s.daily.day))
+      .sort((a, b) => (a.daily.day < b.daily.day ? -1 : 1))
+      .flatMap(s => s.work.map(w => ({ w, backlog: false }))),
+  ];
+  return rows
+    .filter(({ w }) => isOpen(w) && w.required && w.mode !== 'due' && leftMinutes(w) > 0)
+    .map(({ w, backlog }) => ({
+      work: w, left: leftMinutes(w), backlog,
+      locked: drafts.has(w.id) ? 'draft' : isFixed(w) ? 'fixed' : w.status === 'active' && w.resumeKey ? 'running' : null,
+    }));
+}
+
+/** Earlier days enter the calendar as stored snapshots only: they carry no capacity and are never a target. */
+function withHistory(history: History, calendar: Calendar): Calendar {
+  const future = new Set(calendar.days.map(d => d.template.day));
+  const past = history.snapshots.filter(s => !future.has(s.daily.day)).map(s => ({
+    template: { day: s.daily.day, week: 0, totalMinutes: 0, rest: false, tasks: [] }, snapshot: s, capacity: 0,
+  }));
+  return { ...calendar, unplaced: history.unplaced, days: [...past, ...calendar.days] };
+}
+
+export type ManualOptions = { ids: readonly string[]; to?: Day; restDays?: readonly Day[] };
+
+/**
+ * Pure preview of placing chosen backlog or past work on later days. Nothing is written. Running,
+ * fixed and drafted work is refused; work that depends on a moved piece goes along or blocks the plan.
+ */
+export function previewManual(history: History, calendar: Calendar, options: ManualOptions): Result<ChangeSet> {
+  const { today } = calendar;
+  if (!calendar.requestId || calendar.enrollmentId !== history.enrollment.id || !validDay(today) || today >= calendar.exam) {
+    return bad('invalid', 'request');
+  }
+  if (history.enrollment.state !== 'active') return bad('invalid', 'state');
+  if (calendar.expectedVersion !== history.enrollment.version) return bad('conflict', 'enrollment');
+  if (options.to) {
+    const entry = calendar.days.find(d => d.template.day === options.to);
+    if (!validDay(options.to) || options.to <= today || options.to >= calendar.exam || !entry) return bad('invalid', 'to');
+    if (entry.template.rest && !options.restDays?.includes(options.to)) return bad('invalid', 'rest-day');
+  }
+  const items = manualCandidates(history, calendar);
+  const picked: ManualItem[] = [];
+  for (const id of new Set(options.ids)) {
+    const item = items.find(x => x.work.id === id);
+    if (!item) return bad('invalid', 'item:' + id);
+    if (item.locked === 'fixed') return bad('invalid', 'fixed:' + id);
+    if (item.locked) return bad('conflict', 'running:' + id);
+    picked.push(item);
+  }
+  const empty = (warnings: string[] = []): Result<ChangeSet> => ok({
+    enrollmentId: calendar.enrollmentId, requestId: calendar.requestId, expectedVersion: calendar.expectedVersion,
+    before: [], after: [], unplaced: clone(history.unplaced), warnings, moves: [],
+  });
+  if (!picked.length) return empty();
+  const full = withHistory(history, calendar);
+  const movers: Mover[] = picked.map(({ work: w }) => ({
+    src: w, moved: remaining(w), keepRest: false, minutes: leftMinutes(w), reason: 'Học bù',
+  }));
+  const core: Core = {
+    enrollmentId: calendar.enrollmentId, requestId: calendar.requestId, createdAt: calendar.today + 'T00:00:00.000Z',
+    stored: storedMap(null, full), unplaced: history.unplaced, drafts: new Set(calendar.drafts.map(d => d.workId)),
+    slots: buildSlots(full, { after: today, restDays: options.restDays, to: options.to }),
+  };
+  let r: Relocated;
+  try { r = relocate(core, movers); } catch (e) {
+    if (e instanceof Blocked) return bad('conflict', 'running:' + e.message);
+    throw e;
+  }
+  const warnings: string[] = [];
+  if (r.missing) warnings.push(missingText(r.missing));
+  if (!r.moves.length) return empty(warnings);
+  if (nearExam(r.placedDays, calendar.exam)) warnings.push('Có việc dời vào tuần sát ngày thi');
+  return ok(toChange(calendar, r, warnings));
+}
+
+/**
+ * The calendar sent with a write. A rest day keeps its capacity only when the learner opened it and the
+ * change really moves work there; every other rest day is closed.
+ */
+export function manualOffered(calendar: Calendar, change: ChangeSet, opened: readonly Day[]): Calendar {
+  const used = new Set(change.moves.map(m => m.to).filter((d): d is Day => !!d));
+  return {
+    ...calendar,
+    days: calendar.days.map(d => (d.template.rest && !(opened.includes(d.template.day) && used.has(d.template.day))
+      ? { ...d, capacity: 0 } : d)),
+  };
+}
+
 // ---- undo -------------------------------------------------------------------------------
 
 /**
- * Reverses an applied change by moving each unstarted piece back to where the work it was split
- * from lives. History stays: the piece becomes deferred and a new piece takes its place. Each piece
- * must still be exactly as the apply left it. `current` is the stored state after the apply and
- * `expectedVersion` the Enrollment version now.
+ * Reverses an applied change. Work the apply split or deferred is put back as the row it was: the source
+ * keeps its id, place in the day and target order, takes back the targets and minutes of its pieces,
+ * and those pieces become deferred history. A source that changed since (finished, running) cannot be
+ * merged, so its pieces go back as new pieces in its day. Each piece must still be exactly as the apply
+ * left it. `current` is the stored state after the apply and `expectedVersion` the Enrollment version now.
  */
 export function previewUndo(
   applied: ChangeSet, current: { snapshots: Snapshot[]; unplaced: Work[]; expectedVersion?: number }, requestId: string,
@@ -556,9 +667,11 @@ export function previewUndo(
   const unplaced = clone(current.unplaced);
   const all = () => [...[...snaps.values()].flatMap(s => s.work), ...unplaced];
   const committed = new Map([...applied.after.flatMap(s => s.work), ...applied.unplaced].map(w => [w.id, w] as const));
+  const original = new Map(applied.before.flatMap(s => s.work).map(w => [w.id, w] as const));
   const touched = new Set<Day>();
   const moves: ChangeSet['moves'] = [];
   const counters = new Map<string, number>();
+  const groups = new Map<string, { parent: Work; kids: Work[] }>();
   for (const m of applied.moves) {
     const child = all().find(w => w.id === m.workId);
     const first = committed.get(m.workId);
@@ -569,33 +682,68 @@ export function previewUndo(
     }
     const parent = all().find(w => w.successorIds.includes(child.id));
     if (!parent) return bad('unavailable', 'origin');
-    const home = parent.day;
-    const toPlan = snaps.get(home);
-    const parentInDay = !!toPlan?.work.some(w => w.id === parent.id);
-    if (parentInDay && !toPlan) return bad('unavailable', 'origin');
-    const n = (counters.get(child.originId) ?? 0) + 1;
-    counters.set(child.originId, n);
-    const { resumeKey, ...rest } = child;
-    void resumeKey;
-    const piece: Work = {
-      ...clone(rest), id: child.originId + ':' + requestId + ':' + n, day: home,
-      targetIds: remaining(child), completedIds: [], exemptIds: [], successorIds: [], version: 1,
-      status: child.status === 'blocked' ? 'blocked' : 'pending', reason: 'Hoàn tác việc dời',
-    };
-    // Backlog goes back to backlog; a planned day gets the piece back in that day.
-    if (parentInDay) {
-      toPlan!.work.push(piece);
-      toPlan!.daily.workIds.push(piece.id);
-      touched.add(home);
-    } else unplaced.push(piece);
-    const from = [...snaps.values()].find(s => s.work.some(w => w.id === child.id));
-    if (from) touched.add(from.daily.day);
-    child.status = 'deferred';
-    child.successorIds = [...child.successorIds, piece.id];
-    moves.push({
-      workId: piece.id, from: child.day, to: parentInDay ? home : null, minutes: piece.minutes,
-      reason: piece.reason as string,
-    });
+    const group = groups.get(parent.id) ?? { parent, kids: [] };
+    group.kids.push(child);
+    groups.set(parent.id, group);
+  }
+  const dayOf = (id: string) => [...snaps.values()].find(s => s.work.some(w => w.id === id))?.daily.day ?? null;
+  for (const { parent, kids } of groups.values()) {
+    const home = dayOf(parent.id);
+    const first = committed.get(parent.id);
+    const ids = new Set(kids.map(k => k.id));
+    // The source is merged only when it is exactly as the apply left it and every live piece goes back.
+    // The store bumps the version of a source it changed, so only the content is compared.
+    const merge = !!first && stable({ ...parent, version: 0 }) === stable({ ...first, version: 0 }) && !isFixed(parent) && !hasProgress(parent) &&
+      (parent.status === 'deferred' || (['pending', 'blocked'].includes(parent.status) && !parent.resumeKey)) &&
+      all().filter(w => parent.successorIds.includes(w.id) && isOpen(w)).every(w => ids.has(w.id));
+    if (merge) {
+      const pieces = kids.flatMap(k => k.targetIds);
+      if (parent.status === 'deferred') {
+        const was = original.get(parent.id);
+        parent.status = was && ['pending', 'blocked'].includes(was.status) && !was.resumeKey ? was.status : kids[0].status;
+      } else {
+        const want = original.get(parent.id)?.targetIds ?? [];
+        const have = new Set([...parent.targetIds, ...pieces]);
+        parent.targetIds = want.length === have.size && want.every(t => have.has(t)) ? [...want] : [...parent.targetIds, ...pieces];
+        parent.minutes += kids.reduce((n, k) => n + k.minutes, 0);
+      }
+      if (home) touched.add(home);
+      for (const k of kids) {
+        const at = dayOf(k.id);
+        if (at) touched.add(at);
+        k.status = 'deferred';
+        moves.push({ workId: k.id, from: k.day, to: home, minutes: k.minutes, reason: 'Hoàn tác việc dời' });
+      }
+      continue;
+    }
+    const toPlan = home ? snaps.get(home) : undefined;
+    for (const child of kids) {
+      const n = (counters.get(child.originId) ?? 0) + 1;
+      counters.set(child.originId, n);
+      const { resumeKey, ...rest } = child;
+      void resumeKey;
+      const piece: Work = {
+        ...clone(rest), id: child.originId + ':' + requestId + ':' + n, day: parent.day,
+        targetIds: remaining(child), completedIds: [], exemptIds: [], successorIds: [], version: 1,
+        status: child.status === 'blocked' ? 'blocked' : 'pending', reason: 'Hoàn tác việc dời',
+      };
+      // Backlog goes back to backlog; a planned day gets the piece back in that day.
+      if (toPlan) {
+        // Right after its source, so what waits for the words still comes after them.
+        const at = toPlan.work.findIndex(w => w.id === parent.id) + 1 || toPlan.work.length;
+        toPlan.work.splice(at, 0, piece);
+        toPlan.daily.workIds.splice(at, 0, piece.id);
+        touched.add(parent.day);
+      } else unplaced.push(piece);
+      const from = dayOf(child.id);
+      if (from) touched.add(from);
+      child.status = 'deferred';
+      child.successorIds = [...child.successorIds, piece.id];
+      moves.push({
+        workId: piece.id, from: child.day, to: toPlan ? parent.day : null, minutes: piece.minutes,
+        reason: piece.reason as string,
+      });
+    }
   }
   // A budget the move lowered comes back when nobody changed it since.
   for (const old of applied.before) {
@@ -627,6 +775,61 @@ function snapshotShape(s: Snapshot, enrollmentId: string): boolean {
         new Set(w.targetIds).size === w.targetIds.length && new Set(covered).size === covered.length &&
         covered.every(id => w.targetIds.includes(id));
     });
+}
+
+type MergeKind = 'reopen' | 'grow' | 'close';
+
+/**
+ * How an undo may change one stored row without creating a new one: a deferred source reopens, a kept
+ * source takes its targets and minutes back, or an unstarted piece becomes deferred. Nothing else moves.
+ */
+function mergeKind(p: Work, n: Work): MergeKind | null {
+  const same = (extra: Partial<Work>) => stable({ ...n, ...extra }) === stable(p);
+  const open = ['pending', 'blocked'];
+  if (p.status === 'deferred') return open.includes(n.status) && same({ status: p.status }) ? 'reopen' : null;
+  if (!open.includes(p.status) || p.resumeKey) return null;
+  if (n.status === 'deferred') return same({ status: p.status }) ? 'close' : null;
+  if (n.status !== p.status || n.targetIds.length <= p.targetIds.length || n.minutes <= p.minutes) return null;
+  return same({ targetIds: p.targetIds, minutes: p.minutes }) ? 'grow' : null;
+}
+
+/** Checks that every reopened source takes back exactly the pieces that close, no more and no less. */
+function mergedUndo(
+  merged: { kind: MergeKind; p: { work: Work; day: Day | null }; n: { work: Work; day: Day | null } }[],
+  prev: Map<string, { work: Work; day: Day | null }>, next: Map<string, { work: Work; day: Day | null }>,
+  change: ChangeSet, calendar?: Calendar,
+): string | null {
+  const closed = new Map(merged.filter(x => x.kind === 'close').map(x => [x.p.work.id, x] as const));
+  const claimed = new Set<string>();
+  for (const src of merged) {
+    if (src.kind === 'close') continue;
+    const { p, n } = src;
+    const kids = p.work.successorIds.map(id => prev.get(id)).filter((x): x is { work: Work; day: Day | null } => !!x && isOpen(x.work));
+    if (!kids.length) return 'undo:' + p.work.id;
+    if (src.kind === 'grow' && hasProgress(p.work)) return 'undo:' + p.work.id;
+    let pieces = 0;
+    let minutes = 0;
+    const got: string[] = [];
+    for (const k of kids) {
+      const c = closed.get(k.work.id);
+      if (!c || hasProgress(k.work) || isFixed(k.work) || k.work.resumeKey || calendar?.drafts.some(d => d.workId === k.work.id) ||
+        k.work.successorIds.some(id => { const x = prev.get(id); return !x || isOpen(x.work); })) return 'undo:' + k.work.id;
+      claimed.add(k.work.id);
+      pieces += k.work.targetIds.length;
+      minutes += k.work.minutes;
+      got.push(...k.work.targetIds);
+      const move = change.moves.find(m => m.workId === k.work.id);
+      if (!move || move.from !== k.work.day || move.to !== n.day || move.minutes !== k.work.minutes || !move.reason) return 'move:' + k.work.id;
+    }
+    const gain = src.kind === 'grow' ? n.work.targetIds.length - p.work.targetIds.length : remaining(p.work).length;
+    const have = new Set<string>(src.kind === 'grow' ? n.work.targetIds : remaining(p.work));
+    if (gain !== pieces || got.some(t => !have.has(t)) || new Set(got).size !== got.length) return 'lost-target:' + p.work.id;
+    if (leftMinutes(n.work) !== (src.kind === 'grow' ? leftMinutes(p.work) : 0) + minutes) return 'minutes:' + p.work.id;
+    if (n.day !== p.day) return 'relocated:' + p.work.id;
+  }
+  // A piece that closes must go back into a source that reopens.
+  for (const id of closed.keys()) if (!claimed.has(id) || !next.has(id)) return 'undo:' + id;
+  return null;
 }
 
 /**
@@ -679,6 +882,7 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
 
   // Every earlier work survives in the same place with the same history.
   const changed: Work[] = [];
+  const joins: { kind: MergeKind; p: Loc; n: Loc }[] = [];
   for (const [id, p] of prev) {
     const n = next.get(id);
     if (!n) return reject('lost:' + id);
@@ -690,6 +894,12 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
     if (stable(n.work.completedIds) !== stable(p.work.completedIds) ||
       stable(n.work.exemptIds) !== stable(p.work.exemptIds) || stable(n.work.dependsOn) !== stable(p.work.dependsOn)) {
       return reject('progress:' + id);
+    }
+    const kind = change.undoOf ? mergeKind(p.work, n.work) : null;
+    if (kind) {
+      if (p.work.status !== 'deferred' && ((calendar?.drafts.some(d => d.workId === id)) || p.work.resumeKey)) return reject('running:' + id);
+      joins.push({ kind, p, n });
+      continue;
     }
     const pt = new Set(p.work.targetIds);
     if (!n.work.targetIds.every(t => pt.has(t))) return reject('targets:' + id);
@@ -707,9 +917,12 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
 
   // Each new work is a child of exactly one changed parent and has exactly one move row.
   const children = [...next.values()].filter(x => !prev.has(x.work.id));
-  if (children.length !== change.moves.length || new Set(change.moves.map(m => m.workId)).size !== change.moves.length) {
+  const closing = new Map(joins.filter(x => x.kind === 'close').map(x => [x.p.work.id, x] as const));
+  if (children.length + closing.size !== change.moves.length || new Set(change.moves.map(m => m.workId)).size !== change.moves.length) {
     return reject('moves');
   }
+  const mergeFail = mergedUndo(joins, prev, next, change, calendar);
+  if (mergeFail) return reject(mergeFail);
   const childOf = new Map<string, Work>();
   for (const parent of changed) {
     const old = prev.get(parent.id)!.work;

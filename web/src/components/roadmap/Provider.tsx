@@ -38,7 +38,8 @@ export type SettingsProps = PanelState & {
 export type PanelProps = PanelState & { day: Day; onClose: () => void };
 export type BudgetPanelProps = PanelProps & {
   snapshot: Snapshot; calendar: Calendar; remainingMinutes: number;
-  onApply: (change: ChangeSet) => StoreResult<Snapshot[]>;
+  /** `restDays`: ngày nghỉ người học đã đồng ý mở cho lần xác nhận này; ngày nghỉ khác luôn đóng. */
+  onApply: (change: ChangeSet, restDays?: readonly Day[]) => StoreResult<Snapshot[]>;
 };
 export type ProgressPanelProps = PanelProps & {
   history: History; progress: Progress; week: number;

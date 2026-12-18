@@ -20,9 +20,9 @@ const FAILURE: Record<Failure['code'], string> = {
   invalid: 'Phương án này chưa hợp lệ. Chọn lại.',
 };
 
-type Applied = { change: ChangeSet };
+type Applied = { change: ChangeSet; restDays: readonly Day[] };
 // The exact plan the learner confirmed, kept so a retry can never send different content.
-type Sent = { change: ChangeSet; key: string; undo: boolean };
+type Sent = { change: ChangeSet; key: string; undo: boolean; restDays: readonly Day[] };
 
 /** Chọn thời gian còn lại, xem trước việc giữ, dời và chưa có chỗ, rồi mới ghi. */
 export function BudgetPanel({
@@ -69,14 +69,14 @@ export function BudgetPanel({
     return n ? calendar.requestId + ':' + n : calendar.requestId;
   }
 
-  async function send(change: ChangeSet, undo: boolean, after: () => void) {
+  async function send(change: ChangeSet, undo: boolean, rest: readonly Day[], after: () => void) {
     if (lock.current) return;
     lock.current = true;
     setSaving(true);
     setFailure(null);
-    setSent({ change, key, undo });
+    setSent({ change, key, undo, restDays: rest });
     try {
-      const result = await onApply(change);
+      const result = await onApply(change, rest);
       if (result.ok) { setSent(null); after(); }
       else {
         setFailure(result);
@@ -91,13 +91,13 @@ export function BudgetPanel({
   function apply() {
     const checked = previewMove(snapshot, { ...calendar, requestId: requestFor() }, minutes, options);
     if (!checked.ok || !checked.value.moves.length) return setFailure(checked.ok ? { ok: false, code: 'invalid' } : checked);
-    void send(checked.value, false, () => setDone({ change: checked.value }));
+    void send(checked.value, false, restDays, () => setDone({ change: checked.value, restDays }));
   }
 
   // Retry resends the confirmed plan as it was; any other change needs a new confirmation.
   function retry() {
     if (!sent || sent.key !== key) return;
-    void send(sent.change, sent.undo, () => (sent.undo ? setUndone(true) : setDone({ change: sent.change })));
+    void send(sent.change, sent.undo, sent.restDays, () => (sent.undo ? setUndone(true) : setDone({ change: sent.change, restDays: sent.restDays })));
   }
 
   const undo = useMemo(() => {
@@ -137,7 +137,7 @@ export function BudgetPanel({
             {!undone && undo?.ok && (
               <button
                 type="button" disabled={pending}
-                onClick={() => void send(sent?.undo && sent.key === key ? sent.change : undo.value, true, () => setUndone(true))}
+                onClick={() => void send(sent?.undo && sent.key === key ? sent.change : undo.value, true, done.restDays, () => setUndone(true))}
                 className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}
               >
                 Hoàn tác

@@ -74,7 +74,13 @@ function preserved(previous: Work[], next: Work[]) {
 }
 
 export type FakeStudy = { reviewItems: string[]; pendingSync: string[]; sessions: string[] };
-type State = { study: FakeStudy; current: string | null; histories: Map<string, History> };
+// `applies` records what each apply created and saved, so an undo can only take back that apply's own
+// pieces, once. It lives in the state so a rolled-back write leaves no trace.
+type Applied = { enrollmentId: string; created: Record<string, number>; saved: Record<string, number> };
+type State = {
+  study: FakeStudy; current: string | null; histories: Map<string, History>;
+  applies: Map<string, Applied>; undone: Set<string>;
+};
 export interface FakeStore extends RoadmapStore {
   recordEvidenceInTransaction: RecordEvidenceInTransaction<FakeStudy>;
   readStudy(): FakeStudy;
@@ -110,7 +116,10 @@ export function createFakeStore(
     }
     generation++;
     queue = Promise.resolve();
-    state = { study: { reviewItems: [], pendingSync: [], sessions: [] }, current: h?.enrollment.id ?? null, histories: new Map() };
+    state = {
+      study: { reviewItems: [], pendingSync: [], sessions: [] }, current: h?.enrollment.id ?? null, histories: new Map(),
+      applies: new Map(), undone: new Set(),
+    };
     if (h) state.histories.set(h.enrollment.id, h);
     requests.clear();
     caches.forEach(cache => cache.clear());
@@ -259,15 +268,17 @@ export function createFakeStore(
         if (fingerprint(ids) !== fingerprint(last.targetIds)) return invalid;
         w.completedIds = w.completedIds.filter(id => !ids.includes(id));
         w.exemptIds = w.exemptIds.filter(id => !ids.includes(id));
-        w.status = w.resumeKey || w.completedIds.length || w.exemptIds.length ? 'active' : 'pending';
+        w.status = w.resumeKey || w.completedIds.length || w.exemptIds.length || (last.source === 'manual' && w.mode === 'linked') ? 'active' : 'pending';
       } else {
         if (event.reverses || !['pending', 'active'].includes(w.status) ||
           (w.resumeKey && event.sessionId && w.resumeKey !== event.sessionId) ||
           new Set(ids).size !== ids.length || ids.some(id => !w.targetIds.includes(id) ||
             w.completedIds.includes(id) || w.exemptIds.includes(id))) return invalid;
         if (w.targetIds.length) {
-          if (!ids.length || (w.status !== 'active' && event.source !== 'exemption') ||
-            (event.source !== 'exemption' && event.source !== (w.mode === 'vocab' ? 'recall' : 'session'))) return invalid;
+          if (!ids.length || (w.status !== 'active' && event.source !== 'exemption')) return invalid;
+          if (event.source === 'manual' && w.mode === 'linked') {
+            if (ids.length !== w.targetIds.length - w.completedIds.length - w.exemptIds.length) return invalid;
+          } else if (event.source !== 'exemption' && event.source !== (w.mode === 'vocab' ? 'recall' : 'session')) return invalid;
         } else if (w.mode === 'due' || w.mode === 'vocab' ||
           (event.source !== 'manual' && event.source !== 'assessment')) return invalid;
         if (event.source === 'exemption') {
@@ -397,6 +408,24 @@ export function createFakeStore(
           if (!checked.ok) return checked;
         }
         const previous = inventory(h);
+        if (change.undoOf) {
+          const first = draft.applies.get(change.undoOf);
+          if (!first || first.enrollmentId !== change.enrollmentId) return invalid;
+          if (draft.undone.has(change.undoOf)) return conflict;
+          const stored = new Map(previous.map(w => [w.id, w]));
+          const touched = [...after.flatMap(s => s.work), ...change.unplaced].filter(w => {
+            const old = stored.get(w.id);
+            return old && fingerprint(old) !== fingerprint(w);
+          });
+          if (!touched.length) return invalid;
+          for (const w of touched) {
+            const version = first.created[w.id];
+            if (version === undefined) {
+              if (!(stored.get(w.id)?.successorIds ?? []).some(id => first.created[id] !== undefined)) return invalid;
+              if (first.saved[w.id] !== undefined && stored.get(w.id)?.version !== first.saved[w.id]) return conflict;
+            } else if (stored.get(w.id)?.version !== version) return conflict;
+          }
+        }
         const saved = structuredClone(after);
         for (const next of saved) {
           const prior = before.find(s => s.daily.day === next.daily.day);
@@ -411,6 +440,12 @@ export function createFakeStore(
         h.snapshots = [...h.snapshots.filter(s => !days.has(s.daily.day)), ...saved];
         h.unplaced = change.unplaced;
         if (!validInventory(h) || !preserved(previous, inventory(h))) return invalid;
+        if (change.undoOf) draft.undone.add(change.undoOf);
+        draft.applies.set(change.requestId, {
+          enrollmentId: change.enrollmentId,
+          created: Object.fromEntries([...saved.flatMap(s => s.work), ...change.unplaced].filter(w => !priorWork.has(w.id)).map(w => [w.id, w.version])),
+          saved: Object.fromEntries(saved.flatMap(s => s.work).map(w => [w.id, w.version])),
+        });
         return success(saved);
       });
     },

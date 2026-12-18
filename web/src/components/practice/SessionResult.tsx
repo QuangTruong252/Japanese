@@ -46,6 +46,7 @@ export function SessionResult({
   isPlanLoading = false,
   blockedReason,
   completedQuestionIds,
+  roadmap,
 }: {
   session: PracticeSession;
   incorrectQuestions: QuestionItem[];
@@ -61,6 +62,11 @@ export function SessionResult({
   isPlanLoading?: boolean;
   blockedReason?: string | null;
   completedQuestionIds?: string[];
+  /**
+   * Kết quả của một việc Lộ trình: trạng thái là của việc đó, không phải của lô ôn tự do, và không có
+   * lối ghi nháp tự do (nó sẽ đè phiên tự do người học đang giữ).
+   */
+  roadmap?: { committed: boolean; remaining: number };
 }) {
   const router = useRouter();
   const [loadingMore, setLoadingMore] = useState(false);
@@ -101,7 +107,7 @@ export function SessionResult({
   }, [router, lessonHref, primaryLesson, practiceHref]);
 
   const handleRetryIncorrect = () => {
-    if (incorrectQuestions.length === 0) return;
+    if (incorrectQuestions.length === 0 || roadmap) return;
 
     savePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
@@ -329,7 +335,17 @@ export function SessionResult({
         )}
 
         {/* Thông báo trạng thái lô ôn tập khi không còn mục tiếp tục */}
-        {isDue && !isPlanLoading && !hasMoreDue && (
+        {roadmap && roadmap.committed && (
+          <div className="flex items-center gap-2.5 rounded-xl border border-success/30 bg-success/10 p-4 text-sm font-medium text-success">
+            <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
+            <span>
+              {roadmap.remaining > 0
+                ? `Đã ghi vào Lộ trình. Còn ${roadmap.remaining} mục của việc này chưa ôn.`
+                : 'Đã ghi vào Lộ trình. Việc này đã xong.'}
+            </span>
+          </div>
+        )}
+        {!roadmap && isDue && !isPlanLoading && !hasMoreDue && (
           <>
             {blockedReason === 'no-audio' ? (
               <div className="space-y-1 rounded-xl border border-warning/40 bg-warning/10 p-4 text-warning">
@@ -422,7 +438,7 @@ export function SessionResult({
         {/* Các dòng điều hướng */}
         <div className="space-y-2">
           {config?.source === 'weak-points' && <ListRow href="/on-tap/diem-yeu" icon={<FeatureIcon name="weak-points" />} title="V? ?i?m y?u" />}
-          {incorrectQuestions.length > 0 && (
+          {incorrectQuestions.length > 0 && !roadmap && (
             <ListRow
               icon={<FeatureIcon name="practice" />}
               title="Làm lại câu sai"

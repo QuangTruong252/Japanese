@@ -33,6 +33,8 @@ export interface PracticeDraft {
   elapsedSec: number;
   savedAt: number;
   config?: PracticeConfig;
+  /** Chỉ phiên Lộ trình: đã trả lời hết, chỉ còn chốt. Khôi phục thẳng màn lưu thay vì hỏi lại câu cuối. */
+  pendingCommit?: boolean;
 }
 
 /**
@@ -121,6 +123,7 @@ export function validatePracticeDraft(data: unknown): PracticeDraft | null {
     elapsedSec,
     savedAt,
     ...(config ? { config } : {}),
+    ...(obj.pendingCommit === true ? { pendingCommit: true } : {}),
   };
 }
 

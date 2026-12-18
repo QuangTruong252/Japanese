@@ -2,16 +2,20 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, ChevronLeft, ChevronRight, Undo2 } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { LazyMotion, MotionConfig, animate, domMax, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { KeyHints } from '@/components/practice/SessionFrame';
+import { RoadmapReturn } from '@/components/roadmap/bridge/RoadmapGate';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { db } from '@/lib/db';
 import { applyReview, Rating, type Grade } from '@/lib/fsrs';
 import { getVocabLearningTime, getVocabTargetId, saveVocabRecall, undoVocabRecall, type VocabRecallRecord } from '@/lib/vocab-learning';
 import { type RatingCounts, parseVocabDraft, readVocabDraftRaw, subscribeVocabDraft, writeVocabDraft } from '@/lib/vocab-draft';
 import { cardKeyAction } from '@/lib/session-keys';
+import type { Admission, RoadmapBridge } from '@/lib/roadmap-bridge';
+import type { Work } from '@/lib/roadmap-contract';
 import { DEFAULT_SETTINGS, getSettingsSnapshot, saveSettings, subscribeSettings } from '@/lib/settings';
 import { cn } from '@/lib/utils';
 import type { ExampleSentence, VocabWord } from '@/types';
@@ -21,11 +25,13 @@ import { VocabRatingButtons, VocabRatingHelp } from './VocabRatingButtons';
 import { VocabSelectStep } from './VocabSelectStep';
 import { RATING_OPTIONS, findExampleForWord, formatInterval, ratingKey, type VocabEntry } from './vocab-shared';
 
-interface VocabLearningFlowProps {
+export interface VocabLearningFlowProps {
   lessonNumber: number;
   lessonTitle: string;
   words: VocabWord[];
   examples: ExampleSentence[];
+  /** Việc Lộ trình: chỉ học đúng các từ còn lại, mỗi lần chấm ghi nguyên tử cùng bằng chứng. */
+  roadmap?: { admission: Admission; bridge: RoadmapBridge };
 }
 
 // Vuốt thẻ đã lật: phải = Nhớ được, trái = Quên mất. Là lối tắt, bốn nút vẫn giữ nguyên.
@@ -37,7 +43,9 @@ const QUICK_PICK_SIZES = [5, 10] as const;
 const DEFAULT_PICK_SIZE = 10;
 
 interface LastRecall {
-  record: VocabRecallRecord;
+  /** Null khi lần chấm này được phát lại từ bằng chứng đã có: thẻ trước đó không còn để hoàn tác. */
+  record: VocabRecallRecord | null;
+  evidenceId?: string;
   index: number;
   grade: Grade;
 }
@@ -47,7 +55,11 @@ export function VocabLearningFlow({
   lessonTitle,
   words,
   examples,
+  roadmap,
 }: VocabLearningFlowProps) {
+  const router = useRouter();
+  const workRef = useRef<Work | undefined>(roadmap?.admission.work);
+  const [roadmapLeft, setRoadmapLeft] = useState(0);
   const prefix = `vocab-${String(lessonNumber).padStart(2, '0')}-`;
   const storedReviewItems = useLiveQuery(
     () => db.reviewItems.where('targetId').startsWith(prefix).toArray(),
@@ -81,14 +93,23 @@ export function VocabLearningFlow({
     return new Set(pool.slice(0, size).map(({ targetId }) => targetId));
   };
   const selectedIds = pickedIds ?? pickFirst(DEFAULT_PICK_SIZE);
-  const [stage, setStage] = useState<'select' | 'study' | 'complete'>('select');
-  const [sessionWords, setSessionWords] = useState<VocabEntry[]>([]);
+  const [stage, setStage] = useState<'select' | 'study' | 'complete'>(roadmap ? 'study' : 'select');
+  // Việc Lộ trình học thẳng các từ còn lại theo index gốc, không qua bước chọn từ.
+  const [sessionWords, setSessionWords] = useState<VocabEntry[]>(() => {
+    if (!roadmap) return [];
+    const owed = new Set(roadmap.admission.launch.targetIds);
+    return entries.filter(({ targetId, word }) => owed.has(targetId) && Boolean(word.meaning.vi.trim()));
+  });
   const [currentIndex, setCurrentIndex] = useState(0);
   // true = đang xem mặt sau (đáp án); chạm thẻ lật qua lại, chấm điểm chỉ ở mặt sau.
   const [revealed, setRevealed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [ratingCounts, setRatingCounts] = useState<RatingCounts>(EMPTY_RATING_COUNTS);
+  const [saveConflict, setSaveConflict] = useState(false);
+  const [ratingCounts, setRatingCounts] = useState<RatingCounts>(() => {
+    const saved = (roadmap?.admission.draft?.payload as { counts?: RatingCounts } | null)?.counts;
+    return saved && typeof saved.again === 'number' ? saved : EMPTY_RATING_COUNTS;
+  });
   const [lastRecall, setLastRecall] = useState<LastRecall | null>(null);
   const [undoError, setUndoError] = useState<string | null>(null);
   const draftRaw = useSyncExternalStore(
@@ -101,6 +122,26 @@ export function VocabLearningFlow({
     [availableEntries, draftRaw],
   );
   const cardStartedAt = useRef(0);
+  useEffect(() => {
+    if (roadmap) cardStartedAt.current = getVocabLearningTime();
+  }, [roadmap]);
+
+  // Nháp theo từ còn lại: Lộ trình giữ riêng theo resumeKey, phiên tự do giữ nháp theo bài.
+  const persistDraft = (from: number | null, counts: RatingCounts) => {
+    if (!roadmap) return;
+    if (from === null) roadmap.bridge.discardDraft(roadmap.admission.enrollment.id, roadmap.admission.launch.resumeKey);
+    else {
+      roadmap.bridge.saveDraft(roadmap.admission, {
+        targetIds: sessionWords.slice(from).map(({ targetId }) => targetId),
+        position: 0, answers: [], payload: { counts },
+      });
+    }
+  };
+  const afterRoadmapWrite = (work: Work) => {
+    workRef.current = work;
+    const covered = new Set([...work.completedIds, ...work.exemptIds]);
+    setRoadmapLeft(work.targetIds.filter((id) => !covered.has(id)).length);
+  };
   const dragX = useMotionValue(0);
   const dragRotate = useTransform(dragX, [-240, 240], [-6, 6]);
   const studyContentRef = useRef<HTMLElement>(null);
@@ -177,11 +218,27 @@ export function VocabLearningFlow({
   });
 
   const undoLastRecall = async () => {
-    if (!lastRecall || saving) return;
+    if (!lastRecall?.record || saving) return;
     setSaving(true);
     setUndoError(null);
+    setSaveConflict(false);
     try {
-      if (!(await undoVocabRecall(lastRecall.record))) {
+      if (roadmap && workRef.current && lastRecall.evidenceId) {
+        const undone = await roadmap.bridge.undoVocab(roadmap.admission, workRef.current, {
+          record: lastRecall.record, evidenceId: lastRecall.evidenceId,
+        });
+        if (!undone.ok) {
+          if (undone.detail === 'elsewhere') setSaveConflict(true);
+          setUndoError(undone.detail === 'stale'
+            ? 'Không hoàn tác được vì từ này vừa được cập nhật ở lượt khác.'
+            : undone.detail === 'elsewhere'
+              ? 'Việc này vừa thay đổi ở nơi khác. Hãy tải lại trang để xem tiến độ mới.'
+              : 'Chưa hoàn tác được. Hãy thử lại.');
+          if (undone.detail === 'stale') setLastRecall(null);
+          return;
+        }
+        afterRoadmapWrite(undone.value);
+      } else if (!(await undoVocabRecall(lastRecall.record))) {
         setUndoError('Không hoàn tác được vì từ này vừa được cập nhật ở lượt khác.');
         setLastRecall(null);
         return;
@@ -192,11 +249,14 @@ export function VocabLearningFlow({
       setCurrentIndex(lastRecall.index);
       setRevealed(true);
       setStage('study');
-      writeVocabDraft(lessonNumber, {
-        targetIds: sessionWords.map(({ targetId }) => targetId),
-        currentIndex: lastRecall.index,
-        counts,
-      });
+      if (roadmap) persistDraft(lastRecall.index, counts);
+      else {
+        writeVocabDraft(lessonNumber, {
+          targetIds: sessionWords.map(({ targetId }) => targetId),
+          currentIndex: lastRecall.index,
+          counts,
+        });
+      }
       cardStartedAt.current = getVocabLearningTime();
       setLastRecall(null);
     } catch {
@@ -210,26 +270,44 @@ export function VocabLearningFlow({
     if (!activeWord || saving) return false;
     setSaving(true);
     setSaveError(null);
+    setSaveConflict(false);
     try {
-      const record = await saveVocabRecall({
-        targetId: activeWord.targetId,
-        lesson: lessonNumber,
-        grade,
-        elapsedMs: getVocabLearningTime() - cardStartedAt.current,
-      });
-      setLastRecall({ record, index: currentIndex, grade });
+      const elapsedMs = getVocabLearningTime() - cardStartedAt.current;
+      let record: VocabRecallRecord | null;
+      let evidenceId: string | undefined;
+      if (roadmap && workRef.current) {
+        const saved = await roadmap.bridge.rateVocab(roadmap.admission, workRef.current, {
+          targetId: activeWord.targetId, grade, elapsedMs,
+        });
+        if (!saved.ok) {
+          setSaveConflict(saved.code === 'conflict');
+          setSaveError(saved.code === 'conflict'
+            ? 'Việc này vừa thay đổi ở nơi khác. Hãy tải lại trang để xem tiến độ mới.'
+            : 'Chưa lưu được kết quả vào máy. Hãy thử lại; thẻ này chưa được ghi nhận.');
+          return false;
+        }
+        ({ record, evidenceId } = saved.value);
+        afterRoadmapWrite(saved.value.work);
+      } else {
+        record = await saveVocabRecall({ targetId: activeWord.targetId, lesson: lessonNumber, grade, elapsedMs });
+      }
+      setLastRecall({ record, evidenceId, index: currentIndex, grade });
       setUndoError(null);
       const counts = { ...ratingCounts, [ratingKey(grade)]: ratingCounts[ratingKey(grade)] + 1 };
       setRatingCounts(counts);
       if (currentIndex + 1 >= sessionWords.length) {
-        writeVocabDraft(lessonNumber, null);
+        if (roadmap) persistDraft(null, counts);
+        else writeVocabDraft(lessonNumber, null);
         setStage('complete');
       } else {
-        writeVocabDraft(lessonNumber, {
-          targetIds: sessionWords.map(({ targetId }) => targetId),
-          currentIndex: currentIndex + 1,
-          counts,
-        });
+        if (roadmap) persistDraft(currentIndex + 1, counts);
+        else {
+          writeVocabDraft(lessonNumber, {
+            targetIds: sessionWords.map(({ targetId }) => targetId),
+            currentIndex: currentIndex + 1,
+            counts,
+          });
+        }
         setCurrentIndex((index) => index + 1);
         setRevealed(false);
         cardStartedAt.current = getVocabLearningTime();
@@ -281,7 +359,7 @@ export function VocabLearningFlow({
     getSettingsSnapshot,
     () => DEFAULT_SETTINGS,
   );
-  const backHref = `/hoc/${lessonNumber}`;
+  const backHref = roadmap ? '/' : `/hoc/${lessonNumber}`;
 
   return (
     <main className="fixed inset-0 z-40 flex flex-col bg-background">
@@ -301,7 +379,7 @@ export function VocabLearningFlow({
                 variant="outline"
                 size="quiz"
                 className="px-4"
-                onClick={() => setStage('select')}
+                onClick={() => (roadmap ? router.push('/') : setStage('select'))}
                 aria-label="Thoát lượt học, kết quả từng thẻ đã được lưu"
               >
                 <ArrowLeft aria-hidden="true" />
@@ -313,7 +391,7 @@ export function VocabLearningFlow({
                 className={cn(buttonVariants({ variant: 'ghost', size: 'quiz' }), '-ml-2 px-3 text-muted-foreground')}
               >
                 <ChevronLeft aria-hidden="true" />
-                <span>Về bài {lessonNumber}</span>
+                <span>{roadmap ? 'Về Hôm nay' : `Về bài ${lessonNumber}`}</span>
               </Link>
             )}
             <div className="flex items-center gap-2">
@@ -372,7 +450,14 @@ export function VocabLearningFlow({
                     </Button>
                   )}
                 </div>
-                {undoError && <p role="alert" className="text-sm text-destructive">{undoError}</p>}
+                {undoError && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {undoError}
+                    {saveConflict && (
+                      <button type="button" className="ml-2 underline" onClick={() => window.location.reload()}>Tải lại trang</button>
+                    )}
+                  </p>
+                )}
                 <div
                   role="progressbar"
                   aria-valuemin={0}
@@ -414,21 +499,34 @@ export function VocabLearningFlow({
                 {revealed && <VocabRatingHelp />}
               </section>
 
-              {saveError && <p role="alert" className="mx-auto w-full max-w-xl text-sm text-destructive">{saveError}</p>}
+              {saveError && (
+                <p role="alert" className="mx-auto w-full max-w-xl text-sm text-destructive">
+                  {saveError}
+                  {saveConflict && (
+                    <button type="button" className="ml-2 underline" onClick={() => window.location.reload()}>Tải lại trang</button>
+                  )}
+                </p>
+              )}
             </div>
           )}
 
           {stage === 'complete' && (
             <VocabComplete
-              wordCount={sessionWords.length}
+              wordCount={roadmap ? Object.values(ratingCounts).reduce((n, c) => n + c, 0) : sessionWords.length}
               counts={ratingCounts}
               lessonNumber={lessonNumber}
-              canUndo={Boolean(lastRecall)}
+              canUndo={Boolean(lastRecall?.record)}
               saving={saving}
               undoError={undoError}
               onUndo={undoLastRecall}
-              onMore={() => setStage('select')}
+              onMore={() => (roadmap ? router.push(`/hoc/${lessonNumber}/tu-vung`) : setStage('select'))}
             />
+          )}
+          {roadmap && stage === 'complete' && <RoadmapReturn remaining={roadmapLeft} />}
+          {roadmap && stage === 'study' && !activeWord && (
+            <div className="flex flex-1 flex-col justify-center py-8">
+              <RoadmapReturn remaining={roadmap.admission.launch.targetIds.length} />
+            </div>
           )}
         </div>
       </div>

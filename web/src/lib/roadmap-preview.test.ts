@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import type { EnsureInputs, Result } from './roadmap-contract.ts';
 import { fixtureIds } from './roadmap-fixtures.ts';
+import { expandedKeyOf } from './roadmap-preview-catalog.ts';
 import {
   clearPreviewNamespace, hasPreviewSession, openPreviewSession, PREVIEW_NAMESPACE, type PreviewStorage,
 } from './roadmap-preview.ts';
@@ -248,4 +249,17 @@ test('preview sources never touch the real db, sync, backup or network', () => {
       /indexedDB|localStorage|fetch\(|XMLHttpRequest|sendBeacon|Dexie|dangerouslySetInnerHTML/,
     ]) assert.doesNotMatch(text, banned, dir + '/' + name);
   }
+});
+
+test('reset and exit also drop the scenario expanded-phase key, never the real one', async () => {
+  const storage = memory({ 'maipace.roadmap.expanded': 'n4a' });
+  const a = await open('normal', storage);
+  storage.setItem(expandedKeyOf('normal'), 'n5');
+  storage.setItem(expandedKeyOf('busy'), 'n4b');
+  await a.reset();
+  assert.equal(storage.getItem(expandedKeyOf('normal')), null);
+  assert.equal(storage.getItem(expandedKeyOf('busy')), 'n4b');
+  a.exit();
+  assert.equal(storage.getItem(expandedKeyOf('busy')), null);
+  assert.equal(storage.getItem('maipace.roadmap.expanded'), 'n4a');
 });

@@ -302,6 +302,8 @@ export type EnrollCheck = {
   slack: number;
   /** Lịch dịch kết thúc đúng ngày thi. */
   fits: boolean;
+  /** Ngày bắt đầu đã chọn nằm trước hôm nay: học từ đầu không kích hoạt được lịch đã qua. */
+  past: boolean;
   /** Tuần của lịch gốc chứa hôm nay (chỉ khi vào giữa kỳ). */
   currentWeek: number | null;
 };
@@ -315,7 +317,8 @@ export function enrollCheck(input: {
   const midTerm = today > planStart;
   const cur = midTerm ? weekRanges.find(w => today >= w.start && today <= w.end) : undefined;
   return {
-    midTerm, shift: daysBetween(planStart, draftStart), slack, fits: slack === 0, currentWeek: cur?.week ?? null,
+    midTerm, shift: daysBetween(planStart, draftStart), slack, fits: slack === 0, past: draftStart < today,
+    currentWeek: cur?.week ?? null,
   };
 }
 
@@ -324,9 +327,12 @@ export function shiftTemplate(template: DayTemplate, shift: number): DayTemplate
   return { ...template, day: addDays(template.day, shift) };
 }
 
-/** Xác nhận được khi lịch dịch khớp ngày thi, hoặc khi giữ lịch gốc và vào giữa kỳ. */
+/**
+ * Xác nhận được khi lịch dịch khớp ngày thi và chưa bắt đầu trong quá khứ, hoặc khi giữ lịch gốc và vào giữa kỳ
+ * (lúc đó ngày vào là hôm nay).
+ */
 export const canEnroll = (check: EnrollCheck, join: EnrollJoin): boolean =>
-  join.mode === 'current' ? check.midTerm && check.currentWeek !== null : check.fits;
+  join.mode === 'current' ? check.midTerm && check.currentWeek !== null : check.fits && !check.past;
 
 // ---- Chi tiết việc (?work=) ----
 
@@ -336,10 +342,12 @@ export type WorkAccess =
 
 /**
  * Link ?work= chỉ cho hành động khi đúng lần tham gia, đang hoạt động, đúng ngày hôm nay và trạng thái hợp lệ.
- * Ngày khác chỉ xem. Trả lý do ngắn để chi tiết báo thay vì tự ghi.
+ * Ngày khác chỉ xem, trừ việc đang dở còn nháp hợp lệ (chỉ được tiếp tục, không mở quyền ghi khác). Trả lý do ngắn để chi tiết báo thay vì tự ghi.
  */
 export function workAccess(input: {
   work: Work | null; enrollment: Enrollment | null; today: Day; latestManual: Evidence | null;
+  /** Việc `active` của ngày trước còn nháp hợp lệ (cùng điều kiện với thẻ Tiếp tục ở Hôm nay); do bên gọi tính. */
+  resumable?: boolean;
 }): WorkAccess {
   const { work, enrollment, today, latestManual } = input;
   if (!work) return { ok: false, reason: 'Không tìm thấy việc này.' };
@@ -347,7 +355,7 @@ export function workAccess(input: {
   if (enrollment.state !== 'active') return { ok: true, action: 'none' };
   // Ngoài kỳ (trước ngày bắt đầu hoặc sau ngày thi) chỉ xem, kể cả khi việc còn pending.
   if (today < enrollment.start || today > enrollment.exam || work.day > enrollment.exam) return { ok: true, action: 'none' };
-  if (work.day !== today) return { ok: true, action: 'none' };
+  if (work.day !== today) return { ok: true, action: input.resumable && work.day < today && work.status === 'active' && launchable(work) ? 'resume' : 'none' };
   if (work.status === 'blocked' || work.status === 'deferred' || work.status === 'skipped') return { ok: true, action: 'none' };
   if (work.status === 'done') {
     return { ok: true, action: work.mode === 'manual' && latestManual ? 'undo' : 'none' };

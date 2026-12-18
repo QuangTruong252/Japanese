@@ -6,6 +6,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, BookOpen, ChevronRight } from 'lucide-react';
 import { db } from '@/lib/db';
 import { useDueQueue } from '@/lib/use-due-queue';
+import { HomeGate } from '@/components/roadmap/integration/HomeGate';
 import { countLearnedByLesson, pickActiveLesson } from '@/lib/stats';
 import { DEFAULT_SETTINGS, getSettingsSnapshot, subscribeSettings } from '@/lib/settings';
 import { useActiveDrafts } from '@/lib/active-drafts';
@@ -37,8 +38,8 @@ const FALLBACK_COVER: IllustrationAsset = {
   alt: { vi: '' },
 };
 
-/** Hôm nay: việc cần làm tiếp và các cách luyện luôn có lối vào. */
-export function DashboardContent({
+/** Trang chủ khi chưa tham gia Lộ trình: giữ nguyên luồng cũ. */
+function LegacyDashboard({
   summaries,
   lessonExamples = {},
 }: {
@@ -130,47 +131,7 @@ export function DashboardContent({
     );
   }
 
-  const parts: PartData[] = [
-    {
-      key: 'vocab',
-      href: `/hoc/${activeLessonNum}/tu-vung`,
-      icon: 'vocab',
-      title: 'Từ vựng',
-      detail: `${activeSummary.vocabCount} từ`,
-      image: activeSummary.vocabThumb ?? SECTION_THUMB.vocab,
-    },
-    {
-      key: 'grammar',
-      href: `/hoc/${activeLessonNum}#ngu-phap`,
-      icon: 'grammar',
-      title: 'Ngữ pháp',
-      detail: `${activeSummary.grammarCount} mẫu`,
-      image: activeSummary.grammarThumb ?? SECTION_THUMB.grammar,
-    },
-    ...(activeSummary.dialogueCount > 0
-      ? [
-          {
-            key: 'dialogue',
-            href: `/hoc/${activeLessonNum}#hoi-thoai`,
-            icon: 'dialogue',
-            title: 'Hội thoại',
-            detail: `${activeSummary.dialogueCount} tình huống`,
-            image: SECTION_THUMB.dialogue,
-          } satisfies PartData,
-        ]
-      : []),
-    ...(AUDIO_IMPORT_ENABLED
-      ? [
-          {
-            key: 'listening',
-            href: `/hoc/${activeLessonNum}#nghe`,
-            icon: 'listening',
-            title: 'Luyện nghe',
-            image: SECTION_THUMB.listening,
-          } satisfies PartData,
-        ]
-      : []),
-  ];
+  const parts = buildParts(activeSummary, activeLessonNum);
 
   // Người mới chưa có mục nào: lịch toàn số 0 chỉ là nhiễu, nên ẩn hẳn.
   const showForecast = !isNewUser;
@@ -181,6 +142,7 @@ export function DashboardContent({
         <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{greeting}</h1>
         <Link href="/ca-nhan" className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring">Tiến độ <ChevronRight className="size-4" aria-hidden="true" /></Link>
       </header>
+      <Link href="/lo-trinh" className="inline-flex min-h-11 items-center rounded-full text-sm font-medium text-primary underline-offset-4 hover:underline">Khám phá lộ trình N4</Link>
 
       <BentoGrid className="mt-3 md:mt-4">
         <section aria-labelledby="home-today-heading" className="relative md:col-span-2 lg:col-span-12 xl:col-span-8">
@@ -347,6 +309,95 @@ export function DashboardContent({
       </BentoGrid>
     </main>
   );
+}
+
+/**
+ * Hôm nay. Chưa tham gia Lộ trình thì giữ nguyên trang cũ; đã tham gia thì việc kế tiếp của lộ trình thay hành
+ * động chính, còn các lối học tự do vẫn nằm bên dưới.
+ */
+export function DashboardContent(props: {
+  summaries: LessonSummary[];
+  lessonExamples?: Record<number, TodaySentenceItem[]>;
+}) {
+  return <HomeGate legacy={<LegacyDashboard {...props} />} freeStudy={<FreeStudy summaries={props.summaries} />} />;
+}
+
+/** Cách luyện, phần bài đang học và nháp dở: những lối vào không phụ thuộc lộ trình. */
+function FreeStudy({ summaries }: { summaries: LessonSummary[] }) {
+  const { learnedThroughLesson } = useSyncExternalStore(subscribeSettings, getSettingsSnapshot, () => DEFAULT_SETTINGS);
+  const vocabTargetIds = useLiveQuery(
+    () => db.reviewItems.where('targetId').startsWith('vocab-').primaryKeys(), [], [] as string[],
+  );
+  const learnedByLesson = useMemo(() => countLearnedByLesson(vocabTargetIds ?? []), [vocabTargetIds]);
+  const activeLessonNum = pickActiveLesson(summaries, learnedByLesson, learnedThroughLesson);
+  const activeSummary = summaries.find(s => s.number === activeLessonNum) ?? summaries[0];
+  const parts = activeSummary ? buildParts(activeSummary, activeLessonNum) : [];
+  return (
+    <div className="space-y-8">
+      <section aria-labelledby="free-methods-heading">
+        <div className="[&_a]:min-h-11"><SectionHeader id="free-methods-heading" title="Cách luyện" href="/luyen-tap" /></div>
+        <PracticeMethods compact lesson={activeLessonNum} />
+      </section>
+      {parts.length > 0 && (
+        <section aria-labelledby="free-parts-heading">
+          <div className="[&_a]:min-h-11"><SectionHeader id="free-parts-heading" title="Bài đang học" href={`/hoc/${activeLessonNum}`} /></div>
+          <div className="space-y-2">
+            {parts.map(part => (
+              <PartRow
+                key={part.key} href={part.href} icon={<FeatureIcon name={part.icon} />} title={part.title}
+                detail={part.detail} image={part.image}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+      <ActiveDraftRows includeVocab />
+    </div>
+  );
+}
+
+/** Các phần của bài đang học (từ vựng, ngữ pháp, hội thoại, luyện nghe). */
+function buildParts(activeSummary: LessonSummary, activeLessonNum: number): PartData[] {
+  return [    {
+      key: 'vocab',
+      href: `/hoc/${activeLessonNum}/tu-vung`,
+      icon: 'vocab',
+      title: 'Từ vựng',
+      detail: `${activeSummary.vocabCount} từ`,
+      image: activeSummary.vocabThumb ?? SECTION_THUMB.vocab,
+    },
+    {
+      key: 'grammar',
+      href: `/hoc/${activeLessonNum}#ngu-phap`,
+      icon: 'grammar',
+      title: 'Ngữ pháp',
+      detail: `${activeSummary.grammarCount} mẫu`,
+      image: activeSummary.grammarThumb ?? SECTION_THUMB.grammar,
+    },
+    ...(activeSummary.dialogueCount > 0
+      ? [
+          {
+            key: 'dialogue',
+            href: `/hoc/${activeLessonNum}#hoi-thoai`,
+            icon: 'dialogue',
+            title: 'Hội thoại',
+            detail: `${activeSummary.dialogueCount} tình huống`,
+            image: SECTION_THUMB.dialogue,
+          } satisfies PartData,
+        ]
+      : []),
+    ...(AUDIO_IMPORT_ENABLED
+      ? [
+          {
+            key: 'listening',
+            href: `/hoc/${activeLessonNum}#nghe`,
+            icon: 'listening',
+            title: 'Luyện nghe',
+            image: SECTION_THUMB.listening,
+          } satisfies PartData,
+        ]
+      : []),
+  ];
 }
 
 interface PartData {
