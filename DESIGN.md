@@ -178,6 +178,7 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | Màn | Trạng thái | Mockup |
 |---|---|---|
 | Lộ trình N4 `/lo-trinh` | **v3** — G1 duyệt 17/12/2026, tổng quan và mở chặng. Chưa triển khai | [Quy tắc chung cho các màn Lộ trình và hai mockup](design/lo-trinh/README.md) |
+| Tuần 0 `/lo-trinh/tuan-0` | **v3** — đã code 18/12/2026 theo khuôn màn Lộ trình, không có mockup riêng, chờ G2 | — |
 | Hôm nay `/`, AppNav | **v3** — nav G1 đã duyệt 2026-10-27, chờ review G2 đợt nav | `design/navigation/`, tham chiếu trước: `design/home/` |
 | `/hoc` | **v3** — G2 đã duyệt 2026-10-20 (lộ trình thẻ tranh so le, không có mockup ảnh) | `design/hoc/sketch-lo-trinh.png`, `as-built-*` |
 | `/hoc/[so]` | **v3** — G2 đã duyệt 2026-10-19 (tab Từ vựng · Ngữ pháp, lưới/danh sách) | `design/bai/mockup-v2-*` |

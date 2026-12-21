@@ -238,7 +238,8 @@ export interface LessonSetResult extends LessonSetRef {
 }
 
 export interface PracticeConfig {
-  source?: 'weak-points';
+  /** `tuan-0-test`: bài kiểm tra Tuần 0 (chấm cuối phiên); `tuan-0`: việc luyện của Tuần 0. Cả hai quay về Tuần 0. */
+  source?: 'weak-points' | 'tuan-0' | 'tuan-0-test';
   lessonSet?: LessonSetRef;
   mode: 'lesson' | 'due';
   lessons: number[];

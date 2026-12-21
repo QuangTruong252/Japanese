@@ -5,6 +5,7 @@ import { TodayBlock } from '@/components/roadmap/main/TodayBlock';
 import { BlockSkeleton, ErrorNotice } from '@/components/roadmap/main/shared';
 import { useRoadmap, type RoadmapState } from '@/components/roadmap/Provider';
 import { ManualRecovery } from '@/components/roadmap/recovery/ManualRecovery';
+import { Week0Today } from '@/components/roadmap/week0/Week0Today';
 import { useRoadmapEnv } from '@/components/roadmap/Root';
 import type { ChangeSet, Day, Failure, Work } from '@/lib/roadmap-contract';
 import {
@@ -216,6 +217,8 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
         // Bản thử không mở được dữ liệu học thật nên không có lối ôn tự do.
         extraReviewHref={!env.preview && rm.status === 'ready' && rm.snapshot.outstandingDue > 0 ? '/on-tap' : undefined}
         freeStudy={freeStudy}
+        // Tuần 0 đọc dữ liệu học thật nên không có trong bản thử.
+        beforeStart={!env.preview && enrollment ? <Week0Today today={today} start={enrollment.start} zone={env.plan.zone} /> : undefined}
       />
     </div>
   );

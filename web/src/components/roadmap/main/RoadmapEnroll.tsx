@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { buttonVariants } from '@/components/ui/button';
 import { Chip } from '@/components/PaperKit';
 import { cn } from '@/lib/utils';
@@ -29,10 +29,12 @@ export type EnrollProps = {
    */
   onConfirm: (draft: SettingsDraft, join: EnrollJoin) => void;
   backHref?: string;
+  /** Dòng thêm dưới bảng cấu hình (kiểm tra bài 1–12). */
+  extra?: ReactNode;
 };
 
 /** Màn xác nhận đăng ký: xem thử theo đúng ngày sẽ lưu, chưa ghi gì cho đến khi bấm xác nhận. */
-export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings, onConfirm, backHref = ROUTES.map }: EnrollProps) {
+export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings, onConfirm, backHref = ROUTES.map, extra }: EnrollProps) {
   const [preview, setPreview] = useState(false);
   const [midMode, setMidMode] = useState<'fresh' | 'current'>('fresh');
   const [learned, setLearned] = useState<number | null>(null);
@@ -104,6 +106,7 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
             </select>
           </div>
         )}
+        {extra}
         {blocked && (
           <p role="alert" className="rounded-xl bg-secondary/70 px-4 py-3 text-foreground">
             {check.past

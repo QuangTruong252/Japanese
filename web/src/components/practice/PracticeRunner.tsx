@@ -25,6 +25,7 @@ import type { DialogueBlankState } from './PromptDialogue';
 import { SessionResult } from './SessionResult';
 import { FeedbackPanel, KeyHints, PauseLayer, QuestionPrompt, SessionHeader, SessionShell } from './SessionFrame';
 import { lessonSetHref } from '@/lib/lesson-set';
+import { WEEK0_HREF } from '@/lib/week0-storage';
 import { savePracticeSession } from '@/lib/practice-write';
 import { createOnce } from '@/lib/once';
 import { summarizeIncorrect, summarizeSession } from '@/lib/practice';
@@ -88,10 +89,14 @@ export function PracticeRunner({
   const currentQuestion = questions[currentIndex];
   // Phiên ôn và phiên luyện dùng chung toàn bộ khung này; chỉ khác nhãn và đường thoát.
   const isDue = config.mode === 'due';
-  const isCheckpoint = config.lessonSet?.part === 'checkpoint';
+  const isWeek0Test = config.source === 'tuan-0-test';
+  // Bài kiểm tra Tuần 0 đo trình độ nên cũng không hiện đáp án giữa chừng, như kiểm tra chốt bài.
+  const isCheckpoint = config.lessonSet?.part === 'checkpoint' || isWeek0Test;
   const exitHref = config.lessonSet
     ? lessonSetHref(config.lessonSet.lesson)
-    : config.source === 'weak-points' ? '/on-tap/diem-yeu' : isDue ? '/on-tap' : '/luyen-tap';
+    : config.source === 'weak-points' ? '/on-tap/diem-yeu'
+    : config.source === 'tuan-0' || isWeek0Test ? WEEK0_HREF
+    : isDue ? '/on-tap' : '/luyen-tap';
   // Nút thoát điều hướng về trang trước: prefetch để thoát được cả khi đang mất mạng.
   useEffect(() => {
     router.prefetch(exitHref);
@@ -188,12 +193,14 @@ export function PracticeRunner({
           setNextReviewLine(describeNextReviews(reviewItems.map((item) => item.dueAt), new Date()));
           // Kết thúc phiên thành công thì không còn gì để khôi phục: xóa nháp.
           clearPracticeDraft();
+          // Kết quả bài kiểm tra Tuần 0 được chấm theo từng nhóm ở màn Tuần 0, không phải điểm tổng của phiên.
+          if (isWeek0Test) router.replace(WEEK0_HREF);
         });
       } catch (err) {
         setSaveError(err instanceof Error ? err.message : 'Lỗi lưu phiên vào cơ sở dữ liệu');
       }
     },
-    [config, lessonByTargetId, sessionDuration, questions, sessionId],
+    [config, lessonByTargetId, sessionDuration, questions, sessionId, isWeek0Test, router],
   );
 
   // Ghi nhận đáp án: PracticeRunner giữ đồng hồ và ghi đè elapsedMs khi results.length === 1

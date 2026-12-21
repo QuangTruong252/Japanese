@@ -17,6 +17,7 @@ import {
 } from '@/lib/practice-draft';
 import { checkpointConfig, isCheckpointPassed, selectCheckpointQuestions } from '@/lib/checkpoint';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
+import { WEEK0_HREF } from '@/lib/week0-storage';
 import { CHECKPOINT_PART, lessonSetHref, partPoolSizes, practiceConfig, selectPracticeQuestions, type PracticePart } from '@/lib/lesson-set';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
 import { generateQuestions } from '@/lib/questions';
@@ -297,9 +298,9 @@ export function SessionResult({
               <Button
                 size="quiz"
                 className="w-full font-semibold"
-                onClick={() => router.push(practiceHref)}
+                onClick={() => router.push(config?.source === 'tuan-0' ? WEEK0_HREF : practiceHref)}
               >
-                {config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp'}
+                {config?.source === 'tuan-0' ? 'Về Tuần 0' : config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp'}
                 <ArrowRight aria-hidden="true" />
               </Button>
             )}

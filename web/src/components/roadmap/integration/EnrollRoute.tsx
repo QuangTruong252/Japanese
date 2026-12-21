@@ -10,6 +10,7 @@ import type { EnrollConfig, Failure } from '@/lib/roadmap-contract';
 import { clearDraft, loadDraft, saveDraft } from '@/lib/roadmap-integration';
 import { defaultDraft, type EnrollJoin } from '@/lib/roadmap-main';
 import { draftStorage } from './storage';
+import { Week0Entry } from '@/components/roadmap/week0/Week0Today';
 
 /** /lo-trinh/bat-dau: xem thử tuần 1 và xác nhận. Chỉ lần xác nhận mới ghi. */
 export function EnrollRoute() {
@@ -73,6 +74,7 @@ export function EnrollRoute() {
       onEditSettings={() => { saveDraft(draftStorage(env.preview), draft); env.go('/lo-trinh/cau-hinh'); }}
       onConfirm={(chosen, join) => void confirm(chosen, join)}
       backHref={env.hrefOf('/lo-trinh')}
+      extra={env.preview ? undefined : <Week0Entry />}
     />
   );
 }

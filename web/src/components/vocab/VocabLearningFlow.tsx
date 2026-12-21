@@ -32,6 +32,8 @@ export interface VocabLearningFlowProps {
   examples: ExampleSentence[];
   /** Việc Lộ trình: chỉ học đúng các từ còn lại, mỗi lần chấm ghi nguyên tử cùng bằng chứng. */
   roadmap?: { admission: Admission; bridge: RoadmapBridge };
+  /** Chọn sẵn các từ này ở bước chọn (việc ôn từ của Tuần 0); người học vẫn đổi được. */
+  initialPicked?: readonly string[];
 }
 
 // Vuốt thẻ đã lật: phải = Nhớ được, trái = Quên mất. Là lối tắt, bốn nút vẫn giữ nguyên.
@@ -56,6 +58,7 @@ export function VocabLearningFlow({
   words,
   examples,
   roadmap,
+  initialPicked,
 }: VocabLearningFlowProps) {
   const router = useRouter();
   const workRef = useRef<Work | undefined>(roadmap?.admission.work);
@@ -86,7 +89,7 @@ export function VocabLearningFlow({
     [entriesWithProgress],
   );
   // null = chưa tự chọn: mặc định một lượt ngắn, ưu tiên từ chưa vào lịch ôn.
-  const [pickedIds, setPickedIds] = useState<Set<string> | null>(null);
+  const [pickedIds, setPickedIds] = useState<Set<string> | null>(() => (initialPicked?.length ? new Set(initialPicked) : null));
   const pickFirst = (size: number) => {
     const fresh = availableEntries.filter(({ reviewItem }) => !reviewItem);
     const pool = fresh.length >= Math.min(size, availableEntries.length) ? fresh : availableEntries;

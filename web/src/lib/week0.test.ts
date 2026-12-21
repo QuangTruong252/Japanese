@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { readWeek0Input } from '../../scripts/roadmap/build-week0-core.mjs';
+import { computeWeek0Core, renderWeek0Core, type CoreWord } from './week0-core.ts';
+import { buildTasks, buildTest, doneDays, scoreTest, todayPlan, verifyCount, type Answer, type Group, type Rating } from './week0.ts';
+import { emptyWeek0, parseWeek0 } from './week0-storage.ts';
+import type { QuestionItem } from '../types/index.ts';
+
+test('week0 core: committed list matches the N5 data', () => {
+  const text = renderWeek0Core(computeWeek0Core(readWeek0Input()));
+  assert.equal(readFileSync(new URL('../data/roadmap/week0-core.json', import.meta.url), 'utf8'), text);
+});
+
+test('week0 core: reused-later words and spoken expressions only', () => {
+  const core = computeWeek0Core({
+    vocab: [{ lesson: 1, words: [{ id: 'eki', type: 'noun' }, { id: 'hon', type: 'noun' }, { id: 'hajimemashite', type: 'expression' }, { id: 'dozo', type: 'expression' }] }],
+    tagged: [{ lesson: 13, vocabIds: ['eki'] }, { lesson: 2, vocabIds: ['hon'] }],
+    passages: [{ vocabUsed: [{ id: '1:eki' }], coverage: { vocab: { byLesson: { '1': 1, '14': 2 } } } }],
+    lessons: [{ number: 1, dialogues: [{ lines: [{ vocabIds: ['hajimemashite'] }] }] }],
+  });
+  assert.deepEqual(core, [
+    { targetId: 'vocab-01-01', lesson: 1, id: 'eki', uses: 2 },
+    { targetId: 'vocab-01-03', lesson: 1, id: 'hajimemashite', uses: 0 },
+  ]);
+});
+
+const q = (over: Partial<QuestionItem> & { id: string }): QuestionItem =>
+  ({ type: 'mc', lesson: 1, auxiliaryLessons: [], targetId: 't', prompt: 'p', answer: 'a', ...over });
+const seq = () => { let i = 0; return () => ((i++ * 7919) % 1000) / 1000; };
+
+test('week0 test: verification share and groups, no listening without a voice', () => {
+  assert.equal(verifyCount(0), 0);
+  assert.equal(verifyCount(5), 5);
+  assert.equal(verifyCount(100), 20);
+  assert.equal(verifyCount(400), 40);
+  const pool: QuestionItem[] = [
+    ...Array.from({ length: 60 }, (_, i) => q({ id: `mc-mean-vocab-01-${i}`, targetId: `vocab-01-${i}` })),
+    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i}-fill`, lesson: i + 1, targetId: `grammar-${i}-01` })),
+    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i}-fill2`, lesson: i + 1, targetId: `grammar-${i}-02` })),
+    q({ id: 'drill-d01-read-01', lesson: 2 }), q({ id: 'listening-01-x-0', type: 'listening', lesson: 1 }),
+  ];
+  const ratings: Record<string, Rating> = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`vocab-01-${i}`, i < 50 ? 'know' : 'unknown']));
+  const built = buildTest({ pool, ratings, hasVoice: false, rng: seq() });
+  const count = (g: Group) => Object.values(built.groups).filter(x => x === g).length;
+  assert.equal(count('verify'), 10);
+  assert.equal(count('grammar'), 24);
+  assert.equal(count('listening'), 0);
+  assert.equal(count('reading'), 1);
+  assert.equal(built.questions.length, 35);
+  assert.ok(built.questions.filter(x => built.groups[x.id] === 'verify').every(x => ratings[x.targetId] === 'know'));
+  assert.equal(buildTest({ pool, ratings, hasVoice: true, rng: seq() }).questions.filter(x => x.type === 'listening').length, 1);
+});
+
+const core: CoreWord[] = Array.from({ length: 40 }, (_, i) => ({
+  targetId: `vocab-${String(1 + Math.floor(i / 20)).padStart(2, '0')}-${String(i % 20 + 1).padStart(2, '0')}`, lesson: 1 + Math.floor(i / 20), id: 'w' + i, uses: 1,
+}));
+
+test('week0 score: only the core decides, rare-word misses do not make a gap', () => {
+  // 50/50 tổng thể: 36/40 từ cốt lõi "Biết" và kiểm chứng đúng cả, nhưng sai hết các câu đọc tham khảo.
+  const ratings: Record<string, Rating> = Object.fromEntries(core.map((w, i) => [w.targetId, i < 36 ? 'know' : 'unknown']));
+  const groups: Record<string, Group> = { v1: 'verify', v2: 'verify', g1: 'grammar', r1: 'reading', r2: 'reading' };
+  const answers: Answer[] = [
+    { questionId: 'v1', targetId: core[0]!.targetId, lesson: 1, isCorrect: true },
+    { questionId: 'v2', targetId: core[1]!.targetId, lesson: 1, isCorrect: true },
+    { questionId: 'g1', targetId: 'grammar-01-01', lesson: 1, isCorrect: true },
+    { questionId: 'r1', targetId: 'grammar-01-02', lesson: 1, isCorrect: false },
+    { questionId: 'r2', targetId: 'grammar-02-01', lesson: 2, isCorrect: false },
+  ];
+  const r = scoreTest({ core, ratings, groups, answers, sessionId: 's', completedAt: '2026-12-18T10:00:00.000Z' });
+  assert.equal(r.vocab.estimated, 36);
+  assert.equal(r.weakWords.length, 4);
+  assert.equal(r.verdict, 'ok');
+  assert.deepEqual(r.reading, { correct: 0, total: 2, weakLessons: [1, 2] });
+  assert.equal(r.listening, null);
+});
+
+test('week0 score: verification scales claimed words and failed checks become weak', () => {
+  const ratings: Record<string, Rating> = Object.fromEntries(core.map(w => [w.targetId, 'know']));
+  const groups: Record<string, Group> = { a: 'verify', b: 'verify', c: 'verify', d: 'verify', m: 'grammar' };
+  const answers: Answer[] = [
+    ...['a', 'b', 'c'].map((id, i) => ({ questionId: id, targetId: core[i]!.targetId, lesson: 1, isCorrect: true })),
+    { questionId: 'd', targetId: core[3]!.targetId, lesson: 1, isCorrect: false },
+    // Câu ghép cặp: một cặp sai là cả câu sai.
+    { questionId: 'm', targetId: 'grammar-02-01', lesson: 2, isCorrect: true },
+    { questionId: 'm', targetId: 'grammar-02-01', lesson: 2, isCorrect: false },
+  ];
+  const r = scoreTest({ core, ratings, groups, answers, sessionId: 's', completedAt: 'x' });
+  assert.equal(r.vocab.estimated, 30);
+  assert.deepEqual(r.weakWords, [core[3]!.targetId]);
+  assert.deepEqual(r.grammar, { correct: 0, total: 1, weak: [{ targetId: 'grammar-02-01', lesson: 2 }] });
+  assert.equal(r.verdict, 'review');
+});
+
+test('week0 plan: even daily share, missed days roll forward, recheck on the last day', () => {
+  const ratings: Record<string, Rating> = Object.fromEntries(core.map(w => [w.targetId, 'unknown']));
+  const r = scoreTest({ core, ratings, groups: {}, answers: [], sessionId: 's', completedAt: '2026-12-18T00:00:00.000Z' });
+  const tasks = buildTasks(r, [], {});
+  assert.deepEqual(tasks.map(t => t.id), ['v-1-1', 'v-1-2', 'v-2-1', 'v-2-2', 'x']);
+  const eleven = buildTasks({ ...r, weakWords: r.weakWords.slice(0, 11) }, [], {});
+  assert.deepEqual(eleven.filter(t => t.kind === 'vocab').map(t => t.targetIds.length), [6, 5]);
+  const start = '2027-01-04';
+  assert.deepEqual(todayPlan({ tasks, doneOn: new Map(), today: '2026-12-20', start, testedOn: '2026-12-18' }), { status: 'upcoming', from: '2026-12-28' });
+  const first = todayPlan({ tasks, doneOn: new Map(), today: '2026-12-28', start, testedOn: '2026-12-18' });
+  assert.equal(first.status === 'active' && first.tasks.map(t => t.id).join(), 'v-1-1');
+  // Làm xong việc hôm nay: danh sách hôm nay giữ nguyên.
+  const doneToday = new Map([['v-1-1', '2026-12-28']]);
+  const same = todayPlan({ tasks, doneOn: doneToday, today: '2026-12-28', start, testedOn: '2026-12-18' });
+  assert.equal(same.status === 'active' && same.tasks.map(t => t.id).join(), 'v-1-1');
+  // Bỏ đến ngày áp chót: phần còn lại dồn vào hai ngày cuối.
+  const late = todayPlan({ tasks, doneOn: doneToday, today: '2027-01-02', start, testedOn: '2026-12-18' });
+  assert.equal(late.status === 'active' && late.tasks.map(t => t.id).join(), 'v-1-2,v-2-1');
+  const last = todayPlan({ tasks, doneOn: doneToday, today: '2027-01-03', start, testedOn: '2026-12-18' });
+  assert.equal(last.status === 'active' && last.tasks.map(t => t.id).join(), 'v-1-2,v-2-1,v-2-2,x');
+  assert.equal(todayPlan({ tasks, doneOn: doneToday, today: '2027-01-04', start, testedOn: '2026-12-18' }).status, 'over');
+  // Kiểm tra muộn giữa tuần: tuần ngắn lại, bắt đầu từ ngày kiểm tra.
+  const short = todayPlan({ tasks, doneOn: new Map(), today: '2027-01-01', start, testedOn: '2027-01-01' });
+  assert.equal(short.status === 'active' && `${short.day}/${short.days}`, '1/3');
+});
+
+test('week0 done: vocab needs every word graded after the test, practice needs its saved session', () => {
+  const tasks = [
+    { id: 'v', kind: 'vocab' as const, lesson: 1, targetIds: ['a', 'b'], minutes: 2 },
+    { id: 'g', kind: 'grammar' as const, lesson: 1, targetIds: [], minutes: 10 },
+    { id: 'l', kind: 'listening' as const, lesson: 3, targetIds: [], minutes: 10 },
+  ];
+  const at = '2026-12-18T10:00:00.000Z';
+  const base = { tasks, completedAt: at, sessionAt: new Map<string, string>(), manual: {}, dayOf: (iso: string) => iso.slice(0, 10) };
+  assert.equal(doneDays({ ...base, reviewedAt: new Map([['a', '2026-12-29T01:00:00.000Z'], ['b', at]]) }).size, 0);
+  const done = doneDays({
+    ...base, reviewedAt: new Map([['a', '2026-12-29T01:00:00.000Z'], ['b', '2026-12-30T01:00:00.000Z']]),
+    sessionAt: new Map([['g', '2026-12-28T05:00:00.000Z']]), manual: { l: '2026-12-31' },
+  });
+  assert.deepEqual([...done], [['v', '2026-12-30'], ['g', '2026-12-28'], ['l', '2026-12-31']]);
+});
+
+test('week0 storage: corrupt or foreign data falls back to empty', () => {
+  assert.deepEqual(parseWeek0(null), emptyWeek0());
+  assert.deepEqual(parseWeek0('{bad'), emptyWeek0());
+  assert.deepEqual(parseWeek0(JSON.stringify({ ...emptyWeek0(), version: 2 })), emptyWeek0());
+  const kept = { ...emptyWeek0(), ratings: { 'vocab-01-01': 'know' } };
+  assert.deepEqual(parseWeek0(JSON.stringify(kept)), kept);
+});

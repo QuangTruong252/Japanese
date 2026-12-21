@@ -9,7 +9,7 @@ Từ Hôm nay hoặc Cá nhân chọn “Xem lộ trình N4”. Hiện ngày b�
 - Bắt đầu mặc định 04/01/2027. Cho chọn thứ Hai khác, hiển thị ngày kết thúc dự kiến. Dịch các ngày tương đối theo tuần, giữ ngày thi riêng. Nếu lệch thì báo số ngày dư/thiếu, không tự nén. R1 chỉ kích hoạt khi tuần 48 kết thúc đúng ngày thi, hoặc chọn giữ lịch gốc và vào giữa kỳ. Các phương án khác cho xem thử. Đổi ngày thi chính thức cần bản lịch mới có xem trước và giữ lịch sử.
 - Vào giữa kỳ cho chọn “Học từ đầu” với lịch phù hợp hoặc “Theo tuần hiện tại”. Trường hợp sau ghi các tuần trước là ngoài phạm vi, hỏi mốc kiến thức thực tế, không tạo nợ hồi tố hay đánh đạt. Trước ngày bắt đầu hiển thị đếm ngày và học tự do. Sau ngày thi xem tổng kết, không tạo thêm việc.
 - Xác nhận tạo một enrollment. Quay lại không nhân đôi. Tạm dừng giữ tiến độ, không giao việc mới, FSRS vẫn chạy. Tiếp tục hiển thị khoảng nghỉ và [xem trước](05-recovery.md). Kết thúc cần xác nhận, giữ lịch sử. Lịch mới có ID riêng.
-- Tuần 0 (R2) tự chọn trước khi bắt đầu. Chọn bài 1–12 đã học, tạo phiên ngắn tối đa 20 câu từ pool hiện có, chia đều các nhóm từ, ngữ pháp, nghe, đọc khi có. Báo số mẫu từng nhóm, phần thiếu ghi “Chưa đánh giá”. Chỉ kết quả học thật đi qua luồng ghi chuẩn. Đề xuất mục sai để củng cố, không dùng điểm để khóa bài 13.
+- Tuần 0 (R2) tự chọn trước khi bắt đầu: xem [10](10-week0.md).
 
 ## Nạp và đối chiếu dữ liệu
 

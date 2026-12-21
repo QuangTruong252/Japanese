@@ -38,6 +38,8 @@ export type TodayBlockProps = {
   extraReviewHref?: string;
   /** Lối học tự do (Cách luyện, nháp khác, phần bài, ôn tự do) do trang chủ cung cấp. */
   freeStudy?: ReactNode;
+  /** Thêm dưới thẻ "Bắt đầu sau N ngày" (Tuần 0). */
+  beforeStart?: ReactNode;
 };
 
 const ctaCls = cn(buttonVariants({ size: 'quiz' }), 'w-full');
@@ -104,7 +106,12 @@ function Main({ view, props, weekNo }: { view: TodayView; props: TodayBlockProps
     case 'paused':
       return <Card title="Lộ trình đang tạm dừng">{link(ROUTES.settings, 'Tiếp tục')}</Card>;
     case 'before':
-      return <Card title={noBreak('Bắt đầu sau ' + view.days + ' ngày')}>{link(ROUTES.map, 'Xem lộ trình', false)}</Card>;
+      return (
+        <>
+          <Card title={noBreak('Bắt đầu sau ' + view.days + ' ngày')}>{link(ROUTES.map, 'Xem lộ trình', false)}</Card>
+          {props.beforeStart && <div className="mt-8">{props.beforeStart}</div>}
+        </>
+      );
     case 'ended':
       return <Card title="Lộ trình đã kết thúc">{link(ROUTES.map, 'Xem lộ trình', false)}</Card>;
     case 'unplanned':

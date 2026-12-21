@@ -21,7 +21,8 @@ export function VocabWorkEntry(props: Omit<VocabLearningFlowProps, 'roadmap'>) {
 }
 
 function VocabWorkGate(props: Omit<VocabLearningFlowProps, 'roadmap'>) {
-  const workId = workQuery(useSearchParams());
+  const params = useSearchParams();
+  const workId = workQuery(params);
   const { gate, retry } = useRoadmapGate(workId, { mode: 'vocab', lesson: props.lessonNumber });
   const freeDraft = useSyncExternalStore(
     subscribeVocabDraft, () => readVocabDraftRaw(props.lessonNumber), () => null,
@@ -29,7 +30,12 @@ function VocabWorkGate(props: Omit<VocabLearningFlowProps, 'roadmap'>) {
   const [skippedFor, setSkippedFor] = useState<string | null>(null);
   const skipFree = skippedFor === workId;
 
-  if (gate.status === 'none') return <VocabLearningFlow {...props} />;
+  if (gate.status === 'none') {
+    const prefix = `vocab-${String(props.lessonNumber).padStart(2, '0')}-`;
+    // Chỉ nhận từ của đúng bài này; link sai thì bỏ qua và về bước chọn mặc định.
+    const picked = (params.get('chon') ?? '').split(',').filter(id => id.startsWith(prefix));
+    return <VocabLearningFlow {...props} initialPicked={picked} />;
+  }
   if (gate.status === 'loading') return <RoadmapLoading />;
   if (gate.status === 'error') {
     return (

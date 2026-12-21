@@ -22,6 +22,7 @@ Bản đề xuất v1 · 17/12/2026 · Dùng để chia brief và nghiệm thu. 
 | [07 · Thi thử và lỗi sai](07-exams.md) | Ghi kết quả, phân tích và luyện lại |
 | [08 · Chia việc](08-delivery.md) | Wave, file owner, mock, kiểm thử, điều kiện release |
 | [09 · Dev tự QA](09-dev-qa.md) | Preview và link theo trạng thái riêng của Lộ trình |
+| [10 · Tuần 0](10-week0.md) | Kiểm tra bài 1–12 theo phần cốt lõi, 7 ngày tổng ôn trước ngày bắt đầu |
 
 ## Cắt release theo hành trình dùng được
 
