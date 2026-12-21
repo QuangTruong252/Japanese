@@ -32,7 +32,7 @@ export type PreviewScenario = {
 };
 
 /** Thứ tự theo bảng fixture: mục lục hiện đúng thứ tự này. */
-export const PREVIEW_SCENARIOS: readonly PreviewScenario[] = [
+export const PREVIEW_SCENARIOS: readonly PreviewScenario[] = process.env.NODE_ENV === 'production' ? [] : [
   {
     id: 'start', label: 'Bắt đầu', state: 'Chưa tham gia',
     data: 'Chưa đăng ký, đã học N5 đến bài 12.', panels: [],

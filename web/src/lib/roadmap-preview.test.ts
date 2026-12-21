@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { createComposeDay } from './roadmap-daily.ts';
+import { selectDue } from './roadmap-study.ts';
 import type { EnsureInputs, Result } from './roadmap-contract.ts';
 import { fixtureIds } from './roadmap-fixtures.ts';
 import { expandedKeyOf } from './roadmap-preview-catalog.ts';
@@ -262,4 +264,23 @@ test('reset and exit also drop the scenario expanded-phase key, never the real o
   a.exit();
   assert.equal(storage.getItem(expandedKeyOf('busy')), null);
   assert.equal(storage.getItem('maipace.roadmap.expanded'), 'n4a');
+});
+
+test('start: enroll then ensureDay builds day one, survives reload, reset is clean', async () => {
+  const storage = memory();
+  const engines = { composeDay: createComposeDay(selectDue) };
+  const s = value(await openPreviewSession('start', { storage, engines }));
+  const { id: _id, version: _v, state: _s, ...config } = s.inputs.enrollment;
+  void _id; void _v; void _s;
+  const e = value(await s.store.enroll({ ...config, enrollmentId: 'e1', requestId: 'q1', expectedVersion: 0 }));
+  const day = value(await s.store.ensureDay({
+    ...s.inputs, enrollment: e, enrollmentId: e.id, requestId: 'q2', expectedVersion: e.version,
+  }));
+  assert.equal(day.daily.day, s.today);
+  assert.equal(day.work.find(w => w.mode === 'due')?.targetIds.length, 20);
+  const again = value(await openPreviewSession('start', { storage, engines }));
+  assert.equal(value(await again.store.load(s.today))?.daily.day, s.today);
+  await again.reset();
+  assert.equal(value(await again.store.getEnrollment()), null);
+  assert.equal(hasPreviewSession('start', storage), false);
 });

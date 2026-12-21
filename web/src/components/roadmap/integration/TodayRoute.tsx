@@ -11,7 +11,7 @@ import {
   keepRestOpen, dayInZone, launchReason, movedTo, planShift, staleResume, startWork, templateFor,
   unplacedOpen, waitingByDay, weekOfPlan,
 } from '@/lib/roadmap-integration';
-import { remainingMinutes } from '@/lib/roadmap-main';
+import { clockFor, remainingMinutes } from '@/lib/roadmap-main';
 import { isReservedDay } from '@/lib/roadmap-recovery';
 import { useAlive, useCalendar, useGuard, useHistory } from './hooks';
 
@@ -36,6 +36,8 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
   // ---- Lập ngày ----
   const [ensureError, setEnsureError] = useState<{ key: string; failure: Failure } | null>(null);
   const [ensureRetry, setEnsureRetry] = useState(0);
+  // Bản thử chạy theo đồng hồ cố định của tình huống, không theo giờ máy.
+  const clock = clockFor(env.preview, env.now);
   const tried = useRef(new Set<string>());
   const ensureId = useRef<{ key: string; id: string } | null>(null);
   const ensureKey = enrollment ? [enrollment.id, today, enrollment.version, ensureRetry].join(':') : null;
@@ -51,10 +53,10 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
     (async () => {
       // Một mốc cho cả lượt: ngày của mốc phải còn là hôm nay trước khi đọc và trước khi gửi, không thì bỏ lượt
       // này (đồng hồ cập nhật sẽ đổi khóa và lập lại cho đúng ngày).
-      const at = new Date();
+      const at = clock();
       if (dayInZone(at, enrollment.zone) !== today) return;
       const inputs = await env.readInputs(enrollment, history, at);
-      if (!live || dayInZone(new Date(), enrollment.zone) !== today) return;
+      if (!live || dayInZone(clock(), enrollment.zone) !== today) return;
       if (!inputs.ok) { setEnsureError({ key: ensureKey, failure: inputs }); return; }
       // Cùng ý định giữ cùng requestId qua lần thử lại để ghi lặp không nhân đôi ngày.
       const base = enrollment.id + ':' + today + ':' + enrollment.version;
@@ -211,7 +213,8 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
         unplaced={unplacedOpen(history)}
         unplacedToday={waitingByDay(history)[today] ?? 0}
         onBudget={canBudget ? () => setPanel('budget') : undefined}
-        extraReviewHref={rm.status === 'ready' && rm.snapshot.outstandingDue > 0 ? '/on-tap' : undefined}
+        // Bản thử không mở được dữ liệu học thật nên không có lối ôn tự do.
+        extraReviewHref={!env.preview && rm.status === 'ready' && rm.snapshot.outstandingDue > 0 ? '/on-tap' : undefined}
         freeStudy={freeStudy}
       />
     </div>

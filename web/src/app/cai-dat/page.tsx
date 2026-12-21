@@ -91,6 +91,7 @@ export default function SettingsPage() {
 
   // 2. Đọc thống kê dữ liệu hiện có trên máy
   const reviewCount = useLiveQuery(() => db.reviewItems.count(), []) ?? 0;
+  const roadmapCount = useLiveQuery(() => db.roadmapEnrollments.count(), []) ?? 0;
   const sessionCount = useLiveQuery(() => db.practiceSessions.count(), []) ?? 0;
   const writingCount = useLiveQuery(() => db.writingCards.count(), []) ?? 0;
   const dictationCount = useLiveQuery(() => db.dictationSessions.count(), []) ?? 0;
@@ -238,7 +239,7 @@ export default function SettingsPage() {
     );
   }
 
-  const hasAnyData = reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0 || bookmarksCount > 0;
+  const hasAnyData = roadmapCount > 0 || reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0 || bookmarksCount > 0;
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 pb-28 md:max-w-3xl md:px-6 md:pb-12 lg:max-w-[1100px] lg:px-8">
@@ -417,7 +418,7 @@ export default function SettingsPage() {
           <ActionRow
             icon={<CloudUpload />}
             title="Sao lưu dữ liệu"
-            detail={`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}${bookmarksExtra}`}
+            detail={`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}${bookmarksExtra}${roadmapCount > 0 ? ' · Lộ trình' : ''}`}
             disabled={!hasAnyData}
             onClick={handleExport}
           />

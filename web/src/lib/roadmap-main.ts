@@ -382,3 +382,15 @@ export const ROUTES = {
   week: (week: number, day?: Day) => '/lo-trinh?tuan=' + week + (day ? '&ngay=' + day : ''),
   work: (id: string) => '/lo-trinh?work=' + encodeURIComponent(id),
 } as const;
+
+/**
+ * Dòng "Ôn thêm": số thẻ đến hạn vượt lô đã giao, tách khỏi mẫu số của ngày. Chỉ thành lối vào ôn tự do khi lô
+ * đã giao xong, vì mở sớm sẽ chọn lại chính các thẻ còn dở trong lô.
+ */
+export function extraReview(works: readonly Work[], outstanding: number, href?: string) {
+  const batchDone = works.every(w => w.mode !== 'due' || w.status === 'done');
+  return { count: Math.max(0, outstanding), href: batchDone ? href : undefined };
+}
+
+/** Bản thử chạy theo đồng hồ cố định của tình huống; giờ máy sẽ làm ngày thử không bao giờ khớp "hôm nay". */
+export const clockFor = (preview: boolean, now: string) => (): Date => preview ? new Date(now) : new Date();

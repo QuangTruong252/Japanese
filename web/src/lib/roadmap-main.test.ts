@@ -4,7 +4,7 @@ import type { Enrollment, Phase, Work } from './roadmap-contract.ts';
 import { createFixture } from './roadmap-fixtures.ts';
 import {
   changedSettings, choicesFor, dayRows, dayTotals, draftErrors, draftFromEnrollment, examSlack, latestManualEvidence,
-  noBreak, phaseMilestones, canEnroll, dayContent, enrollCheck, shiftTemplate, remainingMinutes, todayView, visibleWork, weekRange, workAccess, defaultDraft,
+  noBreak, extraReview, clockFor, phaseMilestones, canEnroll, dayContent, enrollCheck, shiftTemplate, remainingMinutes, todayView, visibleWork, weekRange, workAccess, defaultDraft,
 } from './roadmap-main.ts';
 
 const work = (over: Partial<Work>): Work => ({
@@ -171,4 +171,20 @@ test('day content: rest comes from the template, not from an empty snapshot', ()
   assert.equal(dayContent(study, [], 0), 'empty');
   assert.equal(dayContent({ ...study, rest: true }, [], 0), 'rest');
   assert.equal(dayContent(study, dayRows(study, null), 0), 'list');
+});
+
+test('extra review shows 4 beyond the 20 batch but links only after the batch is done', () => {
+  const normal = createFixture('normal').preview;
+  assert.equal(normal.outstandingDue, 4);
+  const open = extraReview(normal.work, normal.outstandingDue, '/on-tap');
+  assert.deepEqual(open, { count: 4, href: undefined });
+  const due = normal.work.find(w => w.mode === 'due')!;
+  assert.equal(due.targetIds.length, 20);
+  const finished = normal.work.map(w => w.mode === 'due' ? { ...w, status: 'done' as const } : w);
+  assert.equal(extraReview(finished, 4, '/on-tap').href, '/on-tap');
+  assert.equal(extraReview(finished, 4).href, undefined);
+});
+
+test('preview clock follows the scenario day, real clock otherwise', () => {
+  assert.equal(clockFor(true, '2027-01-04T05:00:00Z')().toISOString(), '2027-01-04T05:00:00.000Z');
 });

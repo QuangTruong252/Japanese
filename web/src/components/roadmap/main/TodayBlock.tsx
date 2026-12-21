@@ -8,7 +8,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { Day, DayTemplate, Failure, PlanWeek, Work } from '@/lib/roadmap-contract';
 import {
-  ROUTES, WEEKDAY_SHORT, dayProgress, formatDM, formatDay, launchable, noBreak, progressText, todayView,
+  ROUTES, WEEKDAY_SHORT, dayProgress, extraReview, formatDM, formatDay, launchable, noBreak, progressText, todayView,
   visibleWork, waitingFor, weekdayIndex, type TodayView,
 } from '@/lib/roadmap-main';
 import type { RoadmapState } from './types';
@@ -148,8 +148,9 @@ export function TodayBlock(props: TodayBlockProps) {
   const hidden = works.length - rows.length;
   // Tồn của hôm nay đã nằm trong thẻ chính; hàng phụ chỉ đếm tồn các ngày khác.
   const otherUnplaced = Math.max(0, (props.unplaced ?? 0) - (props.unplacedToday ?? 0));
-  const showExtra =
-    !!props.extraReviewHref && !!snapshot && snapshot.outstandingDue > 0 && (view.kind === 'done' || view.kind === 'moved');
+  // Số thẻ đến hạn vượt lô đã giao luôn hiện riêng, không cộng vào mẫu số. Chỉ thành lối vào ôn tự do khi lô
+  // đã giao xong, vì mở sớm sẽ chọn lại chính các thẻ còn dở trong lô.
+  const { count: extra, href: extraHref } = extraReview(works, snapshot?.outstandingDue ?? 0, props.extraReviewHref);
 
   return (
     <div className="space-y-8">
@@ -202,9 +203,16 @@ export function TodayBlock(props: TodayBlockProps) {
               {more ? 'Thu gọn' : noBreak('Xem thêm ' + hidden + ' việc')}
             </button>
           )}
-          {showExtra && snapshot && (
+          {extra > 0 && (
             <div className="mt-2">
-              <ListRow href={props.extraReviewHref} title="Ôn thêm" detail={noBreak('Còn ' + snapshot.outstandingDue + ' mục đến hạn')} />
+              {extraHref
+                ? <ListRow href={extraHref} title="Ôn thêm" detail={noBreak('Còn ' + extra + ' mục đến hạn')} />
+                : (
+                  <p className={cn(rowBox, 'items-center')}>
+                    <span className="min-w-0 flex-1 font-medium text-foreground">Ôn thêm</span>
+                    <span className="text-sm text-muted-foreground tabular-nums">{noBreak('Còn ' + extra + ' mục đến hạn')}</span>
+                  </p>
+                )}
             </div>
           )}
         </section>
