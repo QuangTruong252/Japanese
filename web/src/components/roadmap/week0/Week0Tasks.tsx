@@ -92,9 +92,12 @@ export function Week0Tasks({ tasks, done, today }: { tasks: readonly Week0Task[]
       {conflict && (
         <div role="alert" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 text-sm">
           <span className="min-w-0 flex-1">Bạn đang có một phiên luyện dở.</span>
-          <button type="button" onClick={() => void open(conflict, true)} className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>
-            Bỏ phiên dở
-          </button>
+          <span className="flex gap-2">
+            <button type="button" onClick={() => setConflict(null)} className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 px-4')}>Hủy</button>
+            <button type="button" onClick={() => void open(conflict, true)} className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>
+              Bỏ phiên dở
+            </button>
+          </span>
         </div>
       )}
       {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}

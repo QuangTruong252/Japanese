@@ -15,6 +15,7 @@ interface VocabWordData {
   pitch?: number[];
   masuPitch?: number[];
   notes?: { vi?: string };
+  example?: { note?: { vi?: string } };
 }
 
 interface LessonVocabFile {
@@ -123,12 +124,16 @@ test('kiểm tra hồi quy QA cho Hán Việt, đồng âm, POS, masuPitch và c
   for (const { lesson, words } of lessons) {
     for (const w of words) {
       byKey.set(`${lesson}:${w.id}`, w);
-      if (w.notes?.vi) {
-        const segs = parseFurigana(w.notes.vi);
+      for (const [field, text] of [
+        ['notes.vi', w.notes?.vi],
+        ['example.note.vi', w.example?.note?.vi],
+      ] as const) {
+        if (!text) continue;
+        const segs = parseFurigana(text);
         for (const seg of segs) {
           assert.ok(
             !seg.base.includes('[') && !seg.base.includes(']'),
-            `Bài ${lesson} (${w.id}): notes.vi có ngoặc furigana vỡ ở "${seg.base}"`,
+            `Bài ${lesson} (${w.id}): ${field} có ngoặc furigana vỡ ở "${seg.base}"`,
           );
         }
       }

@@ -578,7 +578,8 @@ export function PracticeRunner({
             : currentQuestion.type === 'cloze' && currentQuestion.particleBank?.length
               ? [{ keys: `1–${Math.min(9, currentQuestion.particleBank.length)}`, label: 'Chọn trợ từ' }]
               : []),
-          { keys: 'Enter', label: 'Tiếp' },
+          // Chế độ kiểm tra tự sang câu ngay sau khi trả lời nên không có bước bấm Enter để tiếp.
+          ...(isCheckpoint ? [] : [{ keys: 'Enter', label: 'Tiếp' }]),
         ]}
       />
 

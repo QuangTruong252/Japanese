@@ -42,6 +42,7 @@ export function SessionShell({ className, children }: { className?: string; chil
 
 /** Ghi chú phím tắt ở lề phải, chỉ khi màn rộng và có chuột. Định vị theo `main` cố định của phiên. */
 export function KeyHints({ items }: { items: { keys: string; label: string }[] }) {
+  if (items.length === 0) return null;
   return (
     <aside
       aria-label="Phím tắt"

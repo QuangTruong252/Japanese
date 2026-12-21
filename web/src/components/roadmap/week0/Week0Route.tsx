@@ -74,7 +74,7 @@ export function Week0Route() {
         core: CORE, ratings: state.ratings, groups: test.groups, answers, sessionId: test.sessionId, completedAt: testSaved.createdAt,
       });
       const tasks = buildTasks(result, answers, test.groups);
-      updateWeek0(s => (s.test?.sessionId === test.sessionId && !s.result ? { ...s, result, tasks, launches: {}, manual: {} } : s));
+      updateWeek0(s => (s.test?.sessionId === test.sessionId && !s.result ? { ...s, result, tasks, launches: {}, manual: {}, vocabDone: {} } : s));
     });
   }, [state.test, state.result, state.ratings, testSaved]);
 
@@ -100,7 +100,7 @@ export function Week0Route() {
       const { questions, groups } = buildTest({ pool, ratings: state.ratings, hasVoice: voice });
       const sessionId = crypto.randomUUID();
       if (!startPractice({ sessionId, questions, source: 'tuan-0-test' }) ||
-        !updateWeek0(s => ({ ...s, test: { sessionId, groups }, result: null, tasks: [], launches: {}, manual: {} }))) throw new Error('storage');
+        !updateWeek0(s => ({ ...s, test: { sessionId, groups }, result: null, tasks: [], launches: {}, manual: {}, vocabDone: {} }))) throw new Error('storage');
       router.push(resumeHref());
     } catch {
       setError('Chưa mở được bài kiểm tra. Thử lại.');
@@ -137,9 +137,12 @@ export function Week0Route() {
       {conflict && (
         <div role="alert" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 text-sm">
           <span className="min-w-0 flex-1">Bạn đang có một phiên luyện dở.</span>
-          <button type="button" onClick={() => void startTest(true)} className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>
-            Bỏ phiên dở
-          </button>
+          <span className="flex gap-2">
+            <button type="button" onClick={() => setConflict(false)} className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 px-4')}>Hủy</button>
+            <button type="button" onClick={() => void startTest(true)} className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>
+              Bỏ phiên dở
+            </button>
+          </span>
         </div>
       )}
       {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}
@@ -190,6 +193,12 @@ export function Week0Route() {
     );
   }
 
+  const countRow = (n: number, empty: string) => (n > 0 ? noBreak(n + ' câu') : empty);
+  const fixedRows: [string, string][] = [
+    ['Ngữ pháp', countRow(data.counts.grammar, 'Chưa có câu')],
+    ['Nghe', countRow(data.counts.listening, data.hasVoice ? 'Chưa có câu' : 'Chưa có giọng tiếng Nhật')],
+    ['Đọc kanji', countRow(data.counts.reading, 'Chưa có câu')],
+  ];
   const count = (r: Rating) => CORE.filter(w => state.ratings[w.targetId] === r).length;
   if (!current) {
     const know = count('know');
@@ -200,7 +209,7 @@ export function Week0Route() {
           <Title meta={noBreak('Đã quét ' + CORE.length + ' từ')}>Bài kiểm tra bài 1–12</Title>
           <Rows rows={[
             ['Biết', String(know)], ['Không chắc', String(count('unsure'))], ['Không biết', String(count('unknown'))],
-            ['Kiểm chứng', noBreak(verifyCount(know) + ' từ')], ['Ngữ pháp', '24 câu'], ['Nghe và đọc kanji', '8 câu'],
+            ['Kiểm chứng', noBreak(verifyCount(know) + ' từ')], ...fixedRows,
           ]} />
           <div className="space-y-2">
             <button type="button" disabled={busy} onClick={() => void startTest(false)} className={cta}>
@@ -222,7 +231,7 @@ export function Week0Route() {
         <Title meta={noBreak('Tuần 0: ' + formatDM(win.from) + ' – ' + formatDM(win.to))}>Kiểm tra bài 1–12</Title>
         <Rows rows={[
           ['Quét từ cốt lõi', noBreak(CORE.length + ' từ')], ['Kiểm chứng', 'Khoảng 20% từ đã biết'],
-          ['Ngữ pháp', '24 câu'], ['Nghe và đọc kanji', '8 câu'], ['Thời gian', 'Khoảng 25 phút'],
+          ...fixedRows, ['Thời gian', 'Khoảng 25 phút'],
         ]} />
         <button type="button" onClick={() => setSweeping(true)} className={cta}>Bắt đầu<ArrowRight aria-hidden="true" /></button>
       </div>

@@ -24,7 +24,25 @@ export function verifyCount(known: number): number {
 }
 
 const isReadingDrill = (q: QuestionItem) => /^drill-d\d+-read-/.test(q.id);
-const isGrammarDrill = (q: QuestionItem) => q.id.startsWith('drill-') && !isReadingDrill(q);
+// Bỏ dạng ghép cặp khỏi bài kiểm tra vì ghép cặp báo đúng/sai ngay từng lần chạm.
+const isGrammarDrill = (q: QuestionItem) => q.id.startsWith('drill-') && !isReadingDrill(q) && q.type !== 'matching';
+const isListeningQuestion = (q: QuestionItem) => q.type === 'listening';
+
+export type TestCounts = { grammar: number; listening: number; reading: number };
+
+/** Số câu thực tế sẽ sinh cho ngữ pháp, nghe và đọc kanji theo đúng điều kiện của buildTest. */
+export function availableTestCounts(input: { pool: readonly QuestionItem[]; hasVoice: boolean }): TestCounts {
+  const grammar = Array.from({ length: 12 }, (_, i) =>
+    Math.min(2, input.pool.filter(q => q.lesson === i + 1 && isGrammarDrill(q)).length),
+  ).reduce((sum, n) => sum + n, 0);
+  const perClusterCount = (match: (q: QuestionItem) => boolean) =>
+    CLUSTERS.filter(([a, b]) => input.pool.some(q => q.lesson >= a && q.lesson <= b && match(q))).length;
+  return {
+    grammar,
+    listening: input.hasVoice ? perClusterCount(isListeningQuestion) : 0,
+    reading: perClusterCount(isReadingDrill),
+  };
+}
 
 /** Mỗi bài lấy `n` câu, ưu tiên các mục tiêu khác nhau để phủ nhiều mẫu ngữ pháp hơn. */
 function pickSpread(questions: QuestionItem[], n: number, rng: () => number): QuestionItem[] {
@@ -48,10 +66,10 @@ export function buildTest(input: {
   const verify = shuffle(known, rng).slice(0, verifyCount(known.length))
     .map(t => byId.get('mc-mean-' + t)).filter((q): q is QuestionItem => !!q);
   const grammar = Array.from({ length: 12 }, (_, i) =>
-    pickSpread(input.pool.filter(q => q.lesson === i + 1 && isGrammarDrill(q) && (q.type !== 'matching' || !!q.pairs?.length)), 2, rng)).flat();
+    pickSpread(input.pool.filter(q => q.lesson === i + 1 && isGrammarDrill(q)), 2, rng)).flat();
   const perCluster = (match: (q: QuestionItem) => boolean) => CLUSTERS.flatMap(([a, b]) =>
     shuffle(input.pool.filter(q => q.lesson >= a && q.lesson <= b && match(q)), rng).slice(0, 1));
-  const listening = input.hasVoice ? perCluster(q => q.type === 'listening') : [];
+  const listening = input.hasVoice ? perCluster(isListeningQuestion) : [];
   const reading = perCluster(isReadingDrill);
   const groups: Record<string, Group> = {};
   const tag = (qs: QuestionItem[], g: Group) => qs.forEach(q => { groups[q.id] = g; });
@@ -234,13 +252,19 @@ export function doneDays(input: {
   reviewedAt: ReadonlyMap<string, string>;
   sessionAt: ReadonlyMap<string, string>;
   manual: Readonly<Record<string, Day>>;
+  vocabDone?: Readonly<Record<string, Day>>;
   dayOf: (iso: string) => Day;
 }): Map<string, Day> {
   const out = new Map<string, Day>();
   for (const t of input.tasks) {
     if (t.kind === 'vocab') {
       const stamps = t.targetIds.map(id => input.reviewedAt.get(id));
-      if (stamps.every((s): s is string => !!s && s > input.completedAt)) out.set(t.id, input.dayOf(stamps.sort().at(-1)!));
+      if (stamps.every((s): s is string => !!s && s > input.completedAt)) {
+        const latest = input.dayOf(stamps.sort().at(-1)!);
+        const saved = input.vocabDone?.[t.id];
+        // Giữ ngày xong sớm nhất đã ghi cho kỳ này để lần ôn hoặc kiểm tra lại sau không kéo việc cũ sang hôm nay.
+        out.set(t.id, saved && saved < latest ? saved : latest);
+      }
     } else if (t.kind === 'listening') {
       if (input.manual[t.id]) out.set(t.id, input.manual[t.id]!);
     } else {
@@ -249,4 +273,24 @@ export function doneDays(input: {
     }
   }
   return out;
+}
+
+/** Ghi nhớ ngày hoàn thành đầu tiên cho việc ôn từ mới xong; trả null nếu không có gì cần cập nhật. */
+export function recordVocabDone(
+  tasks: readonly Week0Task[],
+  done: ReadonlyMap<string, Day>,
+  prev: Readonly<Record<string, Day>>,
+): Record<string, Day> | null {
+  let next: Record<string, Day> | null = null;
+  for (const t of tasks) {
+    if (t.kind !== 'vocab') continue;
+    const day = done.get(t.id);
+    if (!day) continue;
+    const saved = prev[t.id];
+    if (!saved || day < saved) {
+      next ??= { ...prev };
+      next[t.id] = day;
+    }
+  }
+  return next;
 }

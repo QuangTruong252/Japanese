@@ -46,6 +46,23 @@ const VERB_FORM_LABELS = [
   ['ta', 'Ta', 'Quá khứ'],
 ] as const;
 
+function InlineRuby({ text }: { text: string }) {
+  return (
+    <>
+      {parseFurigana(text).map((seg, i) =>
+        seg.ruby ? (
+          <ruby key={i} className="ruby-align-center">
+            {seg.base}
+            <rt className="select-none text-[0.65em] font-medium">{seg.ruby}</rt>
+          </ruby>
+        ) : (
+          <span key={i}>{seg.base}</span>
+        ),
+      )}
+    </>
+  );
+}
+
 function VerbFormsDialog({
   forms,
   showPitchAccent,
@@ -215,16 +232,7 @@ export function VocabCard({
               </p>
               {word.notes?.vi && (
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  {parseFurigana(word.notes.vi).map((seg, i) =>
-                    seg.ruby ? (
-                      <ruby key={i} className="ruby-align-center">
-                        {seg.base}
-                        <rt className="select-none text-[0.65em] font-medium">{seg.ruby}</rt>
-                      </ruby>
-                    ) : (
-                      <span key={i}>{seg.base}</span>
-                    ),
-                  )}
+                  <InlineRuby text={word.notes.vi} />
                 </p>
               )}
               <span aria-hidden="true" className="h-0.5 w-12 rounded-full bg-primary" />
@@ -256,6 +264,11 @@ export function VocabCard({
                   )}
                   {example.translation.vi.trim() && (
                     <p className="mt-1 rounded-lg border-l-2 border-primary bg-accent/60 px-3 py-2.5 text-base leading-relaxed text-foreground">{example.translation.vi}</p>
+                  )}
+                  {example.note?.vi && (
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      <InlineRuby text={example.note.vi} />
+                    </p>
                   )}
                 </div>
               ) : (

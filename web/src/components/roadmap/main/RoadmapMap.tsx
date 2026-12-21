@@ -6,6 +6,7 @@ import { Accent, BookSpread } from '@/components/PaperKit';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { Illustration } from '@/components/Illustration';
 import { buttonVariants } from '@/components/ui/button';
+import { SECTION_THUMB } from '@/lib/illustrations';
 import { cn } from '@/lib/utils';
 import type { IllustrationAsset } from '@/types';
 import type { PhaseId, Phase, Milestone } from '@/lib/roadmap-contract';
@@ -24,13 +25,20 @@ export type MapScreenProps = MapProps & {
   settingsHref?: string;
 };
 
+const PHASE_ART: Record<PhaseId, IllustrationAsset> = {
+  n5: SECTION_THUMB.grammar,
+  n4a: SECTION_THUMB.dialogue,
+  n4b: SECTION_THUMB.listening,
+  practice: SECTION_THUMB.vocab,
+};
+
 function PhaseArt({ id, asset }: { id: PhaseId; asset?: IllustrationAsset }) {
   return (
-    <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary sm:h-[4.5rem] sm:w-[5.5rem]">
+    <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
       {asset ? (
-        <Illustration asset={asset} sizes="88px" className="size-full object-cover dark:brightness-[0.88]" />
+        <Illustration asset={asset} sizes="56px" className="size-full object-contain p-0.5 dark:brightness-[0.88]" />
       ) : (
-        <FeatureIcon name={PHASE_COPY[id].art} className="size-10 text-primary" />
+        <FeatureIcon name={PHASE_COPY[id].art} className="size-8" />
       )}
     </span>
   );
@@ -67,7 +75,7 @@ function PhaseDetail({
 
 export function RoadmapMap({
   phases, paused, current, expanded, currentWeek, targetWeek, milestones, exam, tentative, onExpand, onWeek,
-  art, headerArt, backHref = ROUTES.today, settingsHref = ROUTES.settings,
+  art = PHASE_ART, headerArt, backHref = ROUTES.today, settingsHref = ROUTES.settings,
 }: MapScreenProps) {
   const wide = useWide();
   const weeks = totalWeeks(phases);
@@ -138,7 +146,7 @@ export function RoadmapMap({
                 aria-controls={panelId}
                 aria-current={isCurrent ? 'step' : undefined}
                 onClick={() => onExpand(open ? null : phase.id)}
-                className="flex min-h-[5.5rem] w-full items-center gap-3 rounded-2xl p-3 text-left outline-none transition-colors hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring"
+                className="flex min-h-[5.5rem] w-full items-center gap-3 rounded-2xl p-3 text-left outline-none transition-colors hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring lg:gap-2"
               >
                 <PhaseArt id={phase.id} asset={art?.[phase.id]} />
                 <span className="min-w-0 flex-1">

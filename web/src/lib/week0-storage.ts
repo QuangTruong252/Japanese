@@ -20,9 +20,11 @@ export type Week0State = {
   launches: Record<string, string>;
   /** Việc tự xác nhận → ngày xác nhận. */
   manual: Record<string, Day>;
+  /** Ngày hoàn thành đầu tiên của từng việc ôn từ trong kỳ này, để lần ôn/kiểm tra lại sau không kéo việc cũ sang ngày mới. */
+  vocabDone: Record<string, Day>;
 };
 
-export const emptyWeek0 = (): Week0State => ({ version: 1, ratings: {}, test: null, result: null, tasks: [], launches: {}, manual: {} });
+export const emptyWeek0 = (): Week0State => ({ version: 1, ratings: {}, test: null, result: null, tasks: [], launches: {}, manual: {}, vocabDone: {} });
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isStringMap = (v: unknown) => isRecord(v) && Object.values(v).every(x => typeof x === 'string');
@@ -33,11 +35,13 @@ export function parseWeek0(raw: string | null): Week0State {
   try {
     const v: unknown = JSON.parse(raw);
     if (!isRecord(v) || v.version !== 1 || !isStringMap(v.ratings) || !isStringMap(v.launches) || !isStringMap(v.manual) ||
+      (v.vocabDone !== undefined && !isStringMap(v.vocabDone)) ||
       !Array.isArray(v.tasks) || (v.test !== null && !(isRecord(v.test) && typeof v.test.sessionId === 'string' && isStringMap(v.test.groups))) ||
       (v.result !== null && !(isRecord(v.result) && typeof v.result.sessionId === 'string' && Array.isArray(v.result.weakWords)))) {
       return emptyWeek0();
     }
-    return v as Week0State;
+    const vocabDone = isStringMap(v.vocabDone) ? (v.vocabDone as Record<string, Day>) : {};
+    return { ...(v as Omit<Week0State, 'vocabDone'>), vocabDone };
   } catch {
     return emptyWeek0();
   }

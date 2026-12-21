@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { readWeek0Input } from '../../scripts/roadmap/build-week0-core.mjs';
 import { computeWeek0Core, renderWeek0Core, type CoreWord } from './week0-core.ts';
-import { buildTasks, buildTest, doneDays, scoreTest, todayPlan, verifyCount, type Answer, type Group, type Rating } from './week0.ts';
+import {
+  availableTestCounts, buildTasks, buildTest, doneDays, recordVocabDone, scoreTest, todayPlan, verifyCount,
+  type Answer, type Group, type Rating,
+} from './week0.ts';
 import { emptyWeek0, parseWeek0 } from './week0-storage.ts';
 import type { QuestionItem } from '../types/index.ts';
 
@@ -138,6 +141,107 @@ test('week0 storage: corrupt or foreign data falls back to empty', () => {
   assert.deepEqual(parseWeek0(null), emptyWeek0());
   assert.deepEqual(parseWeek0('{bad'), emptyWeek0());
   assert.deepEqual(parseWeek0(JSON.stringify({ ...emptyWeek0(), version: 2 })), emptyWeek0());
-  const kept = { ...emptyWeek0(), ratings: { 'vocab-01-01': 'know' } };
+  assert.deepEqual(parseWeek0(JSON.stringify({ ...emptyWeek0(), vocabDone: 123 })), emptyWeek0());
+  const kept = { ...emptyWeek0(), ratings: { 'vocab-01-01': 'know' }, vocabDone: { 'v-1-1': '2026-12-28' } };
   assert.deepEqual(parseWeek0(JSON.stringify(kept)), kept);
+  // Bản lưu version 1 cũ trước khi có vocabDone vẫn đọc được bình thường.
+  const prior = { version: 1, ratings: { 'vocab-01-01': 'know' }, test: null, result: null, tasks: [], launches: {}, manual: {} };
+  assert.deepEqual(parseWeek0(JSON.stringify(prior)), { ...emptyWeek0(), ratings: { 'vocab-01-01': 'know' } });
+});
+
+test('week0 test: excludes immediate-feedback matching and availableTestCounts matches buildTest', () => {
+  const pool: QuestionItem[] = [
+    ...Array.from({ length: 12 }, (_, i) => q({
+      id: `drill-d${String(i + 1).padStart(2, '0')}-match-01`, type: 'matching', lesson: i + 1,
+      targetId: `grammar-${i + 1}-00`, pairs: [{ targetId: `grammar-${i + 1}-00`, jp: 'a', vi: 'b' }],
+    })),
+    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i + 1}-fill-1`, lesson: i + 1, targetId: `grammar-${i + 1}-01` })),
+    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i + 1}-fill-2`, lesson: i + 1, targetId: `grammar-${i + 1}-02` })),
+    // Chỉ 3 cụm có đọc kanji (thiếu cụm 7–9), 4 cụm có nghe.
+    q({ id: 'drill-d01-read-01', lesson: 1 }),
+    q({ id: 'drill-d04-read-01', lesson: 4 }),
+    q({ id: 'drill-d11-read-01', lesson: 11 }),
+    q({ id: 'listening-01-0', type: 'listening', lesson: 1 }),
+    q({ id: 'listening-05-0', type: 'listening', lesson: 5 }),
+    q({ id: 'listening-08-0', type: 'listening', lesson: 8 }),
+    q({ id: 'listening-12-0', type: 'listening', lesson: 12 }),
+  ];
+
+  for (const hasVoice of [true, false]) {
+    const counts = availableTestCounts({ pool, hasVoice });
+    const built = buildTest({ pool, ratings: {}, hasVoice, rng: seq() });
+    const actual = (g: Group) => built.questions.filter(x => built.groups[x.id] === g).length;
+    assert.deepEqual(counts, { grammar: 24, listening: hasVoice ? 4 : 0, reading: 3 });
+    assert.equal(actual('grammar'), counts.grammar);
+    assert.equal(actual('listening'), counts.listening);
+    assert.equal(actual('reading'), counts.reading);
+    assert.ok(built.questions.every(x => x.type !== 'matching'));
+  }
+
+  // Bài chỉ có câu ghép cặp thì availableTestCounts không đếm vào ngữ pháp.
+  const onlyMatching = [q({ id: 'drill-d01-match-01', type: 'matching', lesson: 1, pairs: [{ targetId: 'g', jp: 'a', vi: 'b' }] })];
+  assert.deepEqual(availableTestCounts({ pool: onlyMatching, hasVoice: false }), { grammar: 0, listening: 0, reading: 0 });
+});
+
+test('week0 done: vocab preserves initial completion day across later reviews and Day 7 recheck', () => {
+  const tasks = [
+    { id: 'v-1-1', kind: 'vocab' as const, lesson: 1, targetIds: ['vocab-01-01', 'vocab-01-02'], minutes: 2 },
+    { id: 'v-2-1', kind: 'vocab' as const, lesson: 2, targetIds: ['vocab-02-01'], minutes: 1 },
+    { id: 'x', kind: 'recheck' as const, lesson: 0, targetIds: ['vocab-01-01', 'vocab-01-02', 'vocab-02-01'], minutes: 1 },
+  ];
+  const completedAt = '2026-12-26T02:00:00.000Z';
+  const dayOf = (iso: string) => iso.slice(0, 10);
+
+  // Ngày 1 hoàn thành v-1-1, bỏ ngày 1 cho v-2-1, hoàn thành v-2-1 vào ngày 3.
+  const day1Done = doneDays({
+    tasks, completedAt,
+    reviewedAt: new Map([['vocab-01-01', '2026-12-28T02:00:00.000Z'], ['vocab-01-02', '2026-12-28T02:01:00.000Z']]),
+    sessionAt: new Map(), manual: {}, vocabDone: {}, dayOf,
+  });
+  const saved1 = recordVocabDone(tasks, day1Done, {});
+  assert.deepEqual(saved1, { 'v-1-1': '2026-12-28' });
+  assert.equal(recordVocabDone(tasks, day1Done, saved1!), null);
+
+  // Ngày 3 hoàn thành v-2-1 và ôn lại từ của v-1-1 trên /on-tap.
+  const day3Done = doneDays({
+    tasks, completedAt,
+    reviewedAt: new Map([
+      ['vocab-01-01', '2026-12-30T03:00:00.000Z'], ['vocab-01-02', '2026-12-28T02:01:00.000Z'],
+      ['vocab-02-01', '2026-12-30T03:05:00.000Z'],
+    ]),
+    sessionAt: new Map(), manual: {}, vocabDone: saved1!, dayOf,
+  });
+  assert.equal(day3Done.get('v-1-1'), '2026-12-28');
+  assert.equal(day3Done.get('v-2-1'), '2026-12-30');
+  const saved3 = recordVocabDone(tasks, day3Done, saved1!)!;
+  assert.deepEqual(saved3, { 'v-1-1': '2026-12-28', 'v-2-1': '2026-12-30' });
+
+  // Ngày 7 hoàn thành recheck chạm lại toàn bộ 3 từ -> updatedAt chuyển sang 2027-01-03.
+  const day7Done = doneDays({
+    tasks, completedAt,
+    reviewedAt: new Map([
+      ['vocab-01-01', '2027-01-03T02:00:00.000Z'], ['vocab-01-02', '2027-01-03T02:00:00.000Z'],
+      ['vocab-02-01', '2027-01-03T02:00:00.000Z'],
+    ]),
+    sessionAt: new Map([['x', '2027-01-03T02:00:00.000Z']]),
+    manual: {}, vocabDone: saved3, dayOf,
+  });
+  assert.equal(day7Done.get('v-1-1'), '2026-12-28');
+  assert.equal(day7Done.get('v-2-1'), '2026-12-30');
+  assert.equal(day7Done.get('x'), '2027-01-03');
+  assert.equal(recordVocabDone(tasks, day7Done, saved3), null);
+
+  // Danh sách ngày 7 chỉ giữ đúng việc x, không trồi lại v-1-1 hay v-2-1.
+  const plan7 = todayPlan({ tasks, doneOn: day7Done, today: '2027-01-03', start: '2027-01-04', testedOn: '2026-12-26' });
+  assert.equal(plan7.status, 'active');
+  assert.deepEqual(plan7.tasks.map(t => t.id), ['x']);
+  assert.equal(plan7.left, 0);
+
+  // Dữ liệu thật chưa đủ điều kiện sau mốc nộp bài -> không tin vocabDone cũ (vd sau Làm lại).
+  const ungraded = doneDays({
+    tasks, completedAt: '2027-01-03T05:00:00.000Z',
+    reviewedAt: new Map([['vocab-01-01', '2027-01-03T02:00:00.000Z'], ['vocab-01-02', '2027-01-03T02:00:00.000Z']]),
+    sessionAt: new Map(), manual: {}, vocabDone: { 'v-1-1': '2026-12-28' }, dayOf,
+  });
+  assert.equal(ungraded.has('v-1-1'), false);
 });

@@ -4,12 +4,13 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
-import { PARTICLE_ROMAJI } from '@/lib/questions';
+import { PARTICLE_ROMAJI, generateQuestions } from '@/lib/questions';
 import type { Day } from '@/lib/roadmap-contract';
 import { dayInZone } from '@/lib/roadmap-integration';
-import { doneDays, type Week0Task } from '@/lib/week0';
+import { hasJapaneseVoice } from '@/lib/tts';
+import { availableTestCounts, doneDays, recordVocabDone, type TestCounts, type Week0Task } from '@/lib/week0';
 import type { CoreWord } from '@/lib/week0-core';
-import { readWeek0, serverWeek0, subscribeWeek0, type Week0State } from '@/lib/week0-storage';
+import { readWeek0, serverWeek0, subscribeWeek0, updateWeek0, type Week0State } from '@/lib/week0-storage';
 import coreFile from '@/data/roadmap/week0-core.json';
 import type { Lesson, VocabWord } from '@/types';
 
@@ -23,8 +24,8 @@ export const useWeek0 = (): Week0State => useSyncExternalStore(subscribeWeek0, r
  * undefined khi đang đọc.
  */
 export function useWeek0Done(state: Week0State, zone: string): Map<string, Day> | undefined {
-  return useLiveQuery(async () => {
-    const { result, tasks, launches, manual } = state;
+  const done = useLiveQuery(async () => {
+    const { result, tasks, launches, manual, vocabDone } = state;
     if (!result) return new Map<string, Day>();
     const ids = [...new Set(tasks.filter(t => t.kind === 'vocab').flatMap(t => t.targetIds))];
     const items = await db.reviewItems.bulkGet(ids);
@@ -32,20 +33,38 @@ export function useWeek0Done(state: Week0State, zone: string): Map<string, Day> 
     const launched = Object.entries(launches);
     const sessions = await db.practiceSessions.bulkGet(launched.map(([, sid]) => sid));
     const sessionAt = new Map(launched.flatMap(([taskId], i) => (sessions[i] ? [[taskId, sessions[i]!.createdAt] as const] : [])));
-    return doneDays({ tasks, completedAt: result.completedAt, reviewedAt, sessionAt, manual, dayOf: iso => dayInZone(new Date(iso), zone) });
+    return doneDays({ tasks, completedAt: result.completedAt, reviewedAt, sessionAt, manual, vocabDone, dayOf: iso => dayInZone(new Date(iso), zone) });
   }, [state, zone]);
+
+  useEffect(() => {
+    const sessionId = state.result?.sessionId;
+    if (!sessionId || !done) return;
+    if (!recordVocabDone(state.tasks, done, state.vocabDone)) return;
+    // Khóa theo sessionId để không ghi đè trạng thái mới sau khi người học bấm Làm lại.
+    updateWeek0(s => {
+      if (s.result?.sessionId !== sessionId) return s;
+      const merged = recordVocabDone(s.tasks, done, s.vocabDone);
+      return merged ? { ...s, vocabDone: merged } : s;
+    });
+  }, [state.result?.sessionId, state.tasks, state.vocabDone, done]);
+
+  return done;
 }
 
-export type Week0Data = { vocab: Map<number, VocabWord[]>; lessons: Lesson[] };
+export type Week0Data = { vocab: Map<number, VocabWord[]>; lessons: Lesson[]; hasVoice: boolean; counts: TestCounts };
 
-/** Từ và bài 1–12: để hiện từ khi quét và tên mẫu ngữ pháp ở kết quả. */
+/** Từ, bài 1–12 và số câu khả dụng theo đúng bộ lọc tạo đề: để hiện từ khi quét, số câu trước khi thi và tên mẫu ngữ pháp. */
 export function useWeek0Data(): { data: Week0Data | null; failed: boolean; retry: () => void } {
   const [attempt, setAttempt] = useState(0);
   const [slot, setSlot] = useState<{ attempt: number; data: Week0Data | null; failed: boolean } | null>(null);
   useEffect(() => {
     let live = true;
-    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS)])
-      .then(([vocab, lessons]) => { if (live) setSlot({ attempt, data: { vocab, lessons }, failed: false }); })
+    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS), hasJapaneseVoice()])
+      .then(([vocab, lessons, hasVoice]) => {
+        if (!live) return;
+        const counts = availableTestCounts({ pool: generateQuestions(lessons, vocab), hasVoice });
+        setSlot({ attempt, data: { vocab, lessons, hasVoice, counts }, failed: false });
+      })
       .catch(() => { if (live) setSlot({ attempt, data: null, failed: true }); });
     return () => { live = false; };
   }, [attempt]);

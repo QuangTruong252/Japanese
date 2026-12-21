@@ -16,6 +16,9 @@
         "kana": "ともだちと こうえんへ あそびに いきます。",
         "translation": {
           "vi": "Tôi đi đến công viên chơi với bạn."
+        },
+        "note": {
+          "vi": "Dùng へ (đọc là e) vì động từ chính là 行[い]きます (đi đến đâu để làm gì); nói trực tiếp «chơi ở công viên» thì dùng 公園[こうえん]で 遊[あそ]びます."
         }
       },
       "verbGroup": 1,
