@@ -1,7 +1,7 @@
 import type { PracticeConfig, QuestionItem } from '../types/index.ts';
-import { isDrill } from './drills.ts';
+import { isDrill } from './drill-kind.ts';
 import { isConjugation } from './filter.ts';
-import { CHECKPOINT_PART } from './lesson-set.ts';
+import { CHECKPOINT_PART } from './lesson-set-core.ts';
 import { buildSession, shuffle } from './practice.ts';
 
 export const CHECKPOINT_QUESTION_COUNT = 12;
@@ -16,6 +16,16 @@ export function isCheckpointPassed(score?: { correct: number; total: number }): 
   if (!Number.isInteger(correct) || !Number.isInteger(total)) return false;
   if (total <= 0 || correct < 0 || correct > total) return false;
   return correct / total >= CHECKPOINT_PASS_RATIO;
+}
+
+/**
+ * Giây/câu chỉ so sánh được giữa phiên chốt bài và bài tập tổng hợp (không `source`, không `lessonSet`).
+ * Bài kiểm tra Tuần 0, luyện điểm yếu và các phần của Bài tập bài N có độ dài và loại câu khác nhau.
+ */
+export function showsPace(config: Pick<PracticeConfig, 'source' | 'lessonSet'> | undefined, isDue: boolean): boolean {
+  if (isDue) return false;
+  if (config?.lessonSet) return config.lessonSet.part === CHECKPOINT_PART;
+  return !config?.source;
 }
 
 export function checkpointConfig(lesson: number): PracticeConfig {

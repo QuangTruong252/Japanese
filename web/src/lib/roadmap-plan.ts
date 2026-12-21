@@ -5,7 +5,7 @@ import type {
 
 export const PLAN_ID = 'jlpt-n4-2027-full';
 /** Bumps when the kind/lesson/mode mapping below changes, so the plan revision changes with it. */
-export const MAPPING_REVISION = 2;
+export const MAPPING_REVISION = 3;
 export const BUNDLE_SCHEMA = 1;
 /** This plan ID is the 48-week N4 schedule; a shorter or longer calendar is a different plan. */
 export const PLAN_WEEKS = 48;
@@ -23,7 +23,9 @@ const PHASE_IDS: readonly PhaseId[] = ['n5', 'n4a', 'n4b', 'practice'];
 const CRITERIA: readonly Criterion[] = ['dialogue', 'grammar', 'recall', 'kanji', 'listening', 'speaking'];
 
 /** Compact runtime form of the schedule: no reminders, no Japanese examples, details deduplicated. */
-export type BundleTask = { id: string; kind: Kind; title: string; text: number; minutes: number; optional?: true };
+export type BundleTask = { id: string; kind: Kind; title: string; text: number; minutes: number; optional?: true;
+  /** Bài tập của bài học tuần trước, chạy ở ngày ôn (khác bài tập của bài tuần này). */
+  previous?: true };
 export type BundleMilestone = { id: string; name: string; level: 'N5' | 'N4'; scope: string; date: string };
 export type BundleDay = {
   date: string; type: string; minutes: number; checklist?: true; milestone?: string; tasks: BundleTask[];
@@ -158,11 +160,12 @@ export function parseBundle(raw: unknown): Bundle {
         const text = int(t.text, where + ' ' + id + '.text');
         if (text >= texts.length) bad(where + ' ' + id + ': mô tả ngoài bảng texts');
         const optional = t.optional === undefined ? undefined : t.optional === true ? (true as const) : bad(where + ' ' + id + ': optional chỉ nhận true');
+        const previous = t.previous === undefined ? undefined : t.previous === true ? (true as const) : bad(where + ' ' + id + ': previous chỉ nhận true');
         const taskMinutes = int(t.minutes, where + ' ' + id + '.minutes');
         if (!optional && taskMinutes === 0) bad(where + ' ' + id + ': việc bắt buộc không được 0 phút');
         return {
           id, kind: oneOf(t.kind, KINDS, where + ' ' + id + '.kind'), title: str(t.title, where + ' ' + id + '.title'),
-          text, minutes: taskMinutes, ...(optional ? { optional } : {}),
+          text, minutes: taskMinutes, ...(optional ? { optional } : {}), ...(previous ? { previous } : {}),
         };
       });
       const required = tasks.reduce((n, t) => n + (t.optional ? 0 : t.minutes), 0);
@@ -262,7 +265,7 @@ function mapDay(
   const tasks: TaskTemplate[] = [];
   for (const t of day.tasks) {
     // Review of the previous lesson is the Friday review of a lesson week, identified by day type.
-    const reviewLesson = t.kind === 'review' && week.type === 'lesson' && day.type === 'review' ? week.lesson?.review : undefined;
+    const reviewLesson = (t.kind === 'review' || t.kind === 'exercise' && t.previous) && week.type === 'lesson' && day.type === 'review' ? week.lesson?.review : undefined;
     // Its scope is the reviewed lesson, not the lesson being studied this week.
     const lesson = reviewLesson ?? (NO_LESSON.includes(t.kind) ? null : weekLesson);
     const state = lesson === null ? null : lessonState(catalog, lesson);

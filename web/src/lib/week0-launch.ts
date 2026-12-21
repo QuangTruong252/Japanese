@@ -2,14 +2,13 @@
  * Mở các phiên của Tuần 0 bằng phiên luyện sẵn có (`/luyen-tap/phien`), nên chấm, lưu nháp và ghi lịch ôn đi qua
  * đúng một luồng chuẩn. Nháp luyện chỉ có một chỗ: có phiên dở khác thì báo để người học quyết định, không đè ngầm.
  */
-import { isKanjiReading } from './drills.ts';
-import { selectPracticeQuestions } from './lesson-set.ts';
+import { isKanjiReading } from './drill-kind.ts';
+import { selectPracticeQuestions } from './lesson-set-practice.ts';
 import { loadLessons, loadVocabMap } from './lessons.ts';
 import { shuffle } from './practice.ts';
 import {
   PRACTICE_DRAFT_VERSION, clearNewSessionRequest, loadPracticeDraft, savePracticeDraft,
 } from './practice-draft.ts';
-import { generateQuestions } from './questions.ts';
 import type { PracticeConfig, QuestionItem } from '../types/index.ts';
 import type { Week0Task } from './week0.ts';
 
@@ -17,7 +16,8 @@ export const SESSION_HREF = '/luyen-tap/phien';
 const PRACTICE_SIZE = 10;
 
 export async function loadPool(lessons: number[]): Promise<QuestionItem[]> {
-  const [data, vocab] = await Promise.all([loadLessons(lessons), loadVocabMap(lessons)]);
+  // questions.ts kéo kho drills/verbs; nạp động để màn Hôm nay không gánh khi chưa bấm luyện.
+  const [data, vocab, { generateQuestions }] = await Promise.all([loadLessons(lessons), loadVocabMap(lessons), import('./questions.ts')]);
   return generateQuestions(data, vocab);
 }
 

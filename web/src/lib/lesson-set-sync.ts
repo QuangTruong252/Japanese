@@ -1,6 +1,6 @@
 import type { LessonSetPart, LessonSetResult } from '../types/index.ts';
 import { db } from './db.ts';
-import { latestResults, parseLessonSet } from './lesson-set.ts';
+import { latestResults, parseLessonSet } from './lesson-set-core.ts';
 import type { createClient } from './supabase/client.ts';
 
 type Supabase = ReturnType<typeof createClient>;

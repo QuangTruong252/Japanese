@@ -118,7 +118,8 @@ export function WeekScreen({
           ) : <span aria-hidden="true" />}
         </div>
         <p className="mt-3 flex items-baseline justify-between gap-3 text-muted-foreground">
-          <span>{week.lesson !== null ? noBreak('Bài ' + week.lesson) : ''}</span>
+          <span>{week.lesson !== null ? noBreak('Bài ' + week.lesson) : week.weekType === 'review' && week.phase === 'n5'
+            ? noBreak(week.week === 1 ? 'Tổng ôn bài 1–14' : 'Tổng ôn N5') : ''}</span>
           <span className="tabular-nums">{weekRange(week.start, week.end)}</span>
         </p>
       </header>

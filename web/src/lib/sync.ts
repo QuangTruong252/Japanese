@@ -1,6 +1,7 @@
 import { db } from './db.ts';
 import { syncLessonSetResults } from './lesson-set-sync.ts';
-import { isSupabaseConfigured, createClient } from './supabase/client.ts';
+import { isSupabaseConfigured } from './supabase/config.ts';
+import type { createClient } from './supabase/client.ts';
 import type { Card } from 'ts-fsrs';
 import type { ExerciseType, PracticeSession, ReviewItem, TargetType } from '../types/index.ts';
 
@@ -129,11 +130,13 @@ let rerunRequested = false;
 const SYNC_DEBOUNCE_MS = 300;
 
 type SyncClient = ReturnType<typeof createClient>;
-let makeClient: () => SyncClient = createClient;
+// Nạp động: thư viện Supabase chỉ tải khi thật sự đồng bộ, không nằm trong bundle chung của mọi trang.
+const loadClient = async (): Promise<SyncClient> => (await import('./supabase/client.ts')).createClient();
+let makeClient: () => SyncClient | Promise<SyncClient> = loadClient;
 
 /** Chỉ cho test: thay client Supabase bằng bản giả. */
 export function setSyncClientFactoryForTest(factory: (() => SyncClient) | null): void {
-  makeClient = factory ?? createClient;
+  makeClient = factory ?? loadClient;
 }
 
 /**
@@ -320,9 +323,10 @@ export async function triggerSync(): Promise<boolean> {
 
   let supabase: ReturnType<typeof createClient>;
   try {
-    supabase = makeClient();
+    supabase = await makeClient();
   } catch {
-    updateSyncStatus({ state: 'unconfigured' });
+    // Đã qua kiểm cấu hình ở trên nên lỗi ở đây là nạp chunk Supabase thất bại (offline, chunk cũ sau deploy): báo offline để lượt sau thử lại.
+    updateSyncStatus({ state: 'offline', pendingCount: await db.pendingSync.count() });
     return false;
   }
 
@@ -453,7 +457,7 @@ export async function signInWithGoogle(): Promise<{ error: Error | null }> {
   }
 
   try {
-    const supabase = createClient();
+    const supabase = await loadClient();
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
@@ -475,7 +479,7 @@ export async function signInWithGoogle(): Promise<{ error: Error | null }> {
 export async function signOut(options?: { local?: boolean }): Promise<{ error: Error | null }> {
   if (!isSupabaseConfigured()) return { error: null };
   try {
-    const supabase = makeClient();
+    const supabase = await makeClient();
     let { error } = await supabase.auth.signOut(options?.local ? { scope: 'local' } : undefined);
     if (error && options?.local) {
       const { data, error: sessionError } = await supabase.auth.getSession();

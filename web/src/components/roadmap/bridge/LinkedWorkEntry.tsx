@@ -10,6 +10,8 @@ import {
   assignedKanji, createLinkedBridge, type LinkedAdmission, type LinkedBridge, type LinkedConfirmation,
 } from '@/lib/roadmap-bridge-linked';
 import type { Failure, Work } from '@/lib/roadmap-contract';
+import { CHECKPOINT_PART, LESSON_SET_PARTS, partScoresSince, workParts } from '@/lib/lesson-set-core';
+import { loadLessonSetRecords } from '@/lib/lesson-set-store';
 import { cn } from '@/lib/utils';
 import { RoadmapBlocked, RoadmapLoading, workQuery } from './RoadmapGate';
 
@@ -77,8 +79,39 @@ const CONFIRM_HELP: Record<string, string> = {
   kanji: 'Đọc và tập các chữ Kanji trên rồi tự xác nhận. Ứng dụng chưa có kết quả máy cho phần này.',
   grammar: 'Đọc các mẫu câu của bài rồi tự xác nhận. Ứng dụng chưa có kết quả máy cho phần này.',
   listening: 'Nghe và đọc hội thoại rồi tự xác nhận. Ứng dụng chưa có kết quả máy cho phần này.',
-  exercise: 'Làm bài tập như thường. Kết quả bài vẫn lưu ở phần luyện tập nhưng Lộ trình chưa đọc được, nên hãy tự xác nhận khi xong.',
+  exercise: 'Làm bài tập như thường. Điểm từng phần hiện ở trên để bạn đối chiếu, nhưng Lộ trình chưa tự ghi nhận, nên hãy tự xác nhận khi xong.',
 };
+
+const DONE_PARTS = [...LESSON_SET_PARTS.map((p) => p.part), CHECKPOINT_PART] as const;
+const DONE_TITLES: Record<string, string> = {
+  ...Object.fromEntries(LESSON_SET_PARTS.map((p) => [p.part, p.title])),
+  [CHECKPOINT_PART]: 'Kiểm tra chốt bài',
+};
+
+/**
+ * Điểm các phần ứng với việc, chỉ tính bài làm từ đầu ngày được giao (việc không nêu phần thì mọi phần),
+ * để không hiện "Đã làm" khi chưa làm. Chỉ để đối chiếu trước khi tự xác nhận.
+ */
+function useDoneParts(work: Work, enabled: boolean): string | null {
+  const [found, setFound] = useState<{ key: string; text: string } | null>(null);
+  const { lesson, templateId, day } = work;
+  const key = `${lesson}|${templateId}|${day}`;
+  useEffect(() => {
+    if (!enabled || lesson === null) return;
+    let cancelled = false;
+    void loadLessonSetRecords(lesson).then((r) => {
+      if (cancelled || !r.value) return;
+      const [y, m, d] = day.split('-').map(Number);
+      const since = new Date(y, m - 1, d).getTime();
+      const done = partScoresSince(lesson, workParts(templateId) ?? DONE_PARTS, r.value, since)
+        .map(({ part, score }) => `${DONE_TITLES[part]} ${score.correct}/${score.total}`);
+      setFound(done.length ? { key, text: `Đã làm: ${done.join(' · ')}` } : null);
+    });
+    return () => { cancelled = true; };
+  }, [lesson, templateId, day, enabled, key]);
+  // Kết quả của việc khác (đổi bài hay ngày) không được hiện lại.
+  return enabled && found?.key === key ? found.text : null;
+}
 
 function LinkedWorkPanel({ gate, notes }: { gate: Extract<Gate, { status: 'ready' }>; notes: Record<string, KanjiNote> }) {
   const { admission, bridge } = gate;
@@ -115,6 +148,7 @@ function LinkedWorkPanel({ gate, notes }: { gate: Extract<Gate, { status: 'ready
   });
 
   const kind = admission.work.kind;
+  const doneParts = useDoneParts(admission.work, kind === 'exercise');
   const confirmed = last !== null;
   return (
     <section aria-label="Việc của Lộ trình" className="mb-4 space-y-3 rounded-2xl border border-border bg-card p-4">
@@ -139,6 +173,7 @@ function LinkedWorkPanel({ gate, notes }: { gate: Extract<Gate, { status: 'ready
         </div>
       ) : (
         <div className="space-y-3">
+          {doneParts && <p className="text-sm font-semibold text-foreground">{doneParts}</p>}
           <p className="text-sm text-muted-foreground">{CONFIRM_HELP[kind] ?? 'Học xong thì tự xác nhận. Ứng dụng chưa có kết quả máy cho phần này.'}</p>
           <div className="flex flex-wrap gap-2">
             <Button size="quiz" className="font-semibold" onClick={confirm} disabled={busy}>

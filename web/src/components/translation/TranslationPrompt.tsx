@@ -1,5 +1,5 @@
 import { Furigana } from '@/components/Furigana';
-import { lessonSetHref } from '@/lib/lesson-set';
+import { lessonSetHref } from '@/lib/lesson-set-core';
 import type { TranslationDirection } from '@/lib/translation';
 import type { TranslationSession } from '@/lib/translation-session';
 import type { TranslationSentence } from '@/lib/translation-data';

@@ -6,7 +6,9 @@ import { cn } from '@/lib/utils';
 export function ForecastChart({ days, as: Heading = 'h2' }: { days: ForecastDay[]; as?: 'h2' | 'h3' }) {
   const max = Math.max(1, ...days.map((d) => d.count));
   const labels = days.map(forecastDayLabel);
-  const summary = days.map((d, i) => `${labels[i]} ${d.count}`).join(', ');
+  const summary = days
+    .map((d, i) => `${labels[i]} ${d.count}${d.later > 0 ? ` đến hạn, ${d.later} lát nữa` : ''}`)
+    .join(', ');
   return (
     <div>
       <Heading className="flex items-center gap-2 font-serif text-lg font-semibold text-foreground">
@@ -23,6 +25,7 @@ export function ForecastChart({ days, as: Heading = 'h2' }: { days: ForecastDay[
               className={cn('text-xs tabular-nums', i === 0 ? 'font-semibold text-foreground' : 'text-muted-foreground')}
             >
               {d.count}
+              {d.later > 0 && <span className="font-normal text-muted-foreground"> +{d.later}</span>}
             </span>
             <div
               className={cn(

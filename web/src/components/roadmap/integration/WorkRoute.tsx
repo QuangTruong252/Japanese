@@ -109,7 +109,7 @@ export function WorkRoute({ id }: { id: string }) {
       panel = (
         <Progress
           day={today} week={week} history={history} progress={summarize(history, today, week)}
-          onSave={a => saveWeeklyAssessment(store, a, env.now)} onClose={() => env.go('/lo-trinh?tuan=' + week)} onReload={hist.reload}
+          onSave={a => saveWeeklyAssessment(store, a, new Date().toISOString())} onClose={() => env.go('/lo-trinh?tuan=' + week)} onReload={hist.reload}
           empty={false} busy={hist.status === 'ready' && hist.refreshing} error={failure}
         />
       );

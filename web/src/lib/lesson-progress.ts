@@ -1,4 +1,4 @@
-import type { PartScore } from './lesson-set.ts';
+import type { PartScore } from './lesson-set-core.ts';
 
 export const CHECKPOINT_PASS_RATIO = 0.8;
 

@@ -2,7 +2,7 @@ import type { ReadingPassage, ReadingQuestion, ReadingSession } from '../types/r
 import { READING_DATA_VERSION, readingPassage, validateReadingPassage } from './reading-data.ts';
 import type { ReadingScope } from './reading.ts';
 import { readingPassageLesson } from './reading.ts';
-import { parseLessonSet } from './lesson-set.ts';
+import { parseLessonSet } from './lesson-set-core.ts';
 import type { LessonSetRef } from '../types/index.ts';
 
 export const READING_QUESTION_COUNT = 3;

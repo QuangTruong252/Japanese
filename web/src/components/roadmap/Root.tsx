@@ -91,7 +91,11 @@ export function useSources(): { state: SourcesState; retry: () => void } {
 export function useClock(zone: string): { now: Date; today: Day } {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const tick = () => setNow(new Date());
+    // Mọi nơi dùng `now` chỉ cần ngày; đổi object mỗi 20 giây sẽ dựng lại env và lịch 48 tuần vô ích.
+    const tick = () => setNow(prev => {
+      const next = new Date();
+      return dayInZone(next, zone) === dayInZone(prev, zone) ? prev : next;
+    });
     const timer = window.setInterval(tick, 20_000);
     document.addEventListener('visibilitychange', tick);
     window.addEventListener('focus', tick);
@@ -100,7 +104,7 @@ export function useClock(zone: string): { now: Date; today: Day } {
       document.removeEventListener('visibilitychange', tick);
       window.removeEventListener('focus', tick);
     };
-  }, []);
+  }, [zone]);
   return { now, today: dayInZone(now, zone) };
 }
 

@@ -17,7 +17,7 @@ import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import { REVIEW_COMPLETE_ART, SECTION_THUMB } from '@/lib/illustrations';
 import { Accent, TornCard, SectionHeader, ListRow, PartRow, BentoGrid, Tile } from '@/components/PaperKit';
 import { CountUp } from '@/components/PaperMotion';
-import { reviewForecast } from '@/lib/review-forecast';
+import { useDueSummary } from '@/lib/use-due-summary';
 import { ForecastChart } from '@/components/ForecastChart';
 import { Illustration } from '@/components/Illustration';
 import { FeatureIcon, type FeatureIconName } from '@/components/FeatureIcon';
@@ -59,16 +59,7 @@ function LegacyDashboard({
     [now],
     0,
   );
-  // Chỉ đọc cột dueAt qua index, và chỉ tới hết ngày thứ 7 của lịch ôn.
-  const forecastDueDates = useLiveQuery(
-    () => {
-      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7);
-      return db.reviewItems.where('dueAt').below(end).keys() as Promise<Date[]>;
-    },
-    [now],
-    [] as Date[],
-  );
-  const forecast = useMemo(() => reviewForecast(forecastDueDates ?? [], now), [forecastDueDates, now]);
+  const { forecast } = useDueSummary(now);
   const writingDuePreview = useLiveQuery(
     () => db.writingCards.where('dueAt').belowOrEqual(now).limit(3).primaryKeys(),
     [now],

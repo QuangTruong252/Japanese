@@ -17,10 +17,10 @@ import { selectDue } from './roadmap-study.ts';
 
 const value = <T>(r: Result<T>): T => { assert.ok(r.ok, JSON.stringify(r)); return r.value; };
 let sources: { plan: Plan; catalog: Catalog } | null = null;
-async function real() { return (sources ??= value(await loadRoadmapSources())); }
+async function real() { return (sources ??= value(await loadRoadmapSources('original'))); }
 
-async function setup() {
-  const { plan, catalog } = await real();
+async function setup(schedule: 'original' | 'january' = 'original') {
+  const { plan, catalog } = schedule === 'original' ? await real() : value(await loadRoadmapSources());
   await Promise.all(db.tables.map(t => t.clear()));
   let clock = new Date(plan.start + 'T05:00:00Z');
   let calendar: Calendar | undefined;
@@ -44,6 +44,29 @@ async function setup() {
   }
   return { plan, catalog, store, enrollment, open, setCalendar: (c: Calendar | undefined) => { calendar = c; } };
 }
+
+test('January schedule: week 1 is test, due cards, closing session; new vocabulary starts on 11 January', async () => {
+  const s = await setup('january');
+  const createdAt = '2027-01-02T10:00:00Z';
+  await db.reviewItems.put({
+    targetId: 'vocab-01-01', targetType: 'vocab', lesson: 1, incorrectCount: 0, correctCount: 1,
+    dueAt: new Date('2027-01-03T00:00:00Z'), fsrsCard: {} as never, updatedAt: createdAt, createdAt, recentElapsedMs: [],
+  });
+  // Thứ Hai là bài kiểm tra, chưa xếp thẻ đến hạn để không gợi nhớ trước khi đo.
+  const test = await s.open('2027-01-04');
+  assert.deepEqual(test.work.map(w => [w.kind, w.minutes]), [['exercise', 35]]);
+  assert.equal(test.outstandingDue, 1);
+  const tuesdayToFriday = await s.open('2027-01-08');
+  const due = tuesdayToFriday.work.find(w => w.mode === 'due');
+  assert.ok(due && due.required && due.targetIds.includes('vocab-01-01'));
+  assert.equal(tuesdayToFriday.work.filter(w => w.required).length, 1);
+  const saturday = await s.open('2027-01-09');
+  assert.deepEqual(saturday.work.filter(w => w.required).map(w => [w.kind, w.minutes]), [['exercise', 20], ['review', 25]]);
+  assert.deepEqual(saturday.work.filter(w => !w.required).map(w => w.kind).sort(), ['listening', 'speaking']);
+  const monday = await s.open('2027-01-11');
+  // Thẻ đến hạn đã được giao từ thứ Sáu 08/01 nên thứ Hai chỉ còn từ mới bài 15.
+  assert.equal(monday.work.find(w => w.mode === 'vocab')?.lesson, 15);
+});
 
 test('dayInZone follows the zone of the plan, not the device', () => {
   const at = new Date('2027-01-03T18:30:00Z');
@@ -337,6 +360,20 @@ test('practice-phase days keep the source minutes while study days use the perso
   assert.equal(dayBudget(e, d.day, { template: d, phase: week.phase }), d.totalMinutes);
   const study = plan.weeks[0];
   assert.equal(dayBudget(e, study.days[0].day, { template: study.days[0], phase: study.phase }), 60);
+  // Ngày thi thử nằm ở phase n5 nhưng đề có thời lượng cố định, nên không bị cắt về 60 phút.
+  const mock = plan.weeks.flatMap(w => w.days.map(x => ({ x, phase: w.phase }))).find(({ x }) => x.day === '2027-04-04')!;
+  assert.ok(mock.x.tasks.some(t => t.mode === 'mock') && mock.phase !== 'practice');
+  assert.equal(dayBudget(e, mock.x.day, { template: mock.x, phase: mock.phase }), mock.x.totalMinutes);
+});
+
+test('mock exam day places every part and the scoring task without a budget warning', async () => {
+  const s = await setup('january');
+  const snap = await s.open('2027-04-04');
+  assert.ok(snap.work.some(w => w.mode === 'mock'));
+  assert.equal(snap.daily.budget, snap.daily.originalMinutes);
+  const history = value(await s.store.history('int-1'));
+  assert.equal(unplacedOpen(history), 0);
+  assert.ok(!(snap.warnings ?? []).some(m => m.includes('vượt ngân sách')));
 });
 
 test('an opened day can be resumed the next day when its draft still matches; new work cannot', async () => {

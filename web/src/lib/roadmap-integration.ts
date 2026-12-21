@@ -141,11 +141,13 @@ export type AppReads = {
 };
 
 /**
- * Ngân sách của một ngày. Định mức cá nhân (thứ Bảy riêng) chỉ áp cho ngày học bài; ngày luyện đề giữ
- * `totalMinutes` của nguồn vì đề có thời lượng cố định. Ngày nghỉ mở riêng dùng định mức cá nhân.
+ * Ngân sách của một ngày. Định mức cá nhân (thứ Bảy riêng) chỉ áp cho ngày học bài; ngày luyện đề và ngày
+ * thi thử (có việc `mock`) giữ `totalMinutes` của nguồn vì đề có thời lượng cố định. Ngày nghỉ mở riêng dùng định mức cá nhân.
  */
 export function dayBudget(enrollment: Enrollment, day: Day, source?: { template: DayTemplate; phase: PhaseId | undefined }): number {
-  if (source && !source.template.rest && source.phase === 'practice') return source.template.totalMinutes;
+  if (source && !source.template.rest && (source.phase === 'practice' || source.template.tasks.some(t => t.mode === 'mock'))) {
+    return source.template.totalMinutes;
+  }
   return new Date(day + 'T00:00:00Z').getUTCDay() === 6 ? enrollment.saturdayMinutes : enrollment.weekdayMinutes;
 }
 

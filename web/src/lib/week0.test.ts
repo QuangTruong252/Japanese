@@ -4,10 +4,11 @@ import test from 'node:test';
 import { readWeek0Input } from '../../scripts/roadmap/build-week0-core.mjs';
 import { computeWeek0Core, renderWeek0Core, type CoreWord } from './week0-core.ts';
 import {
-  availableTestCounts, buildTasks, buildTest, doneDays, recordVocabDone, scoreTest, todayPlan, verifyCount,
+  availableTestCounts, buildTasks, buildTest, doneDays, recordVocabDone, scoreTest, testDoneEvidence, todayPlan, verifyCount, WEEK0_DAILY_CAP,
   type Answer, type Group, type Rating,
 } from './week0.ts';
 import { emptyWeek0, parseWeek0 } from './week0-storage.ts';
+import { loadPool } from './week0-launch.ts';
 import type { QuestionItem } from '../types/index.ts';
 
 test('week0 core: committed list matches the N5 data', () => {
@@ -18,8 +19,8 @@ test('week0 core: committed list matches the N5 data', () => {
 test('week0 core: reused-later words and spoken expressions only', () => {
   const core = computeWeek0Core({
     vocab: [{ lesson: 1, words: [{ id: 'eki', type: 'noun' }, { id: 'hon', type: 'noun' }, { id: 'hajimemashite', type: 'expression' }, { id: 'dozo', type: 'expression' }] }],
-    tagged: [{ lesson: 13, vocabIds: ['eki'] }, { lesson: 2, vocabIds: ['hon'] }],
-    passages: [{ vocabUsed: [{ id: '1:eki' }], coverage: { vocab: { byLesson: { '1': 1, '14': 2 } } } }],
+    tagged: [{ lesson: 15, vocabIds: ['eki'] }, { lesson: 2, vocabIds: ['hon'] }],
+    passages: [{ vocabUsed: [{ id: '1:eki' }], coverage: { vocab: { byLesson: { '1': 1, '16': 2 } } } }],
     lessons: [{ number: 1, dialogues: [{ lines: [{ vocabIds: ['hajimemashite'] }] }] }],
   });
   assert.deepEqual(core, [
@@ -32,6 +33,25 @@ const q = (over: Partial<QuestionItem> & { id: string }): QuestionItem =>
   ({ type: 'mc', lesson: 1, auxiliaryLessons: [], targetId: 't', prompt: 'p', answer: 'a', ...over });
 const seq = () => { let i = 0; return () => ((i++ * 7919) % 1000) / 1000; };
 
+test('week0: real lessons 13 and 14 participate in the sweep, test and follow-up', async () => {
+  const words = computeWeek0Core(readWeek0Input());
+  const pool = await loadPool(Array.from({ length: 14 }, (_, i) => i + 1));
+  const { questions, groups } = buildTest({ pool, ratings: {}, hasVoice: true, rng: seq() });
+  const answers = questions.map(q => ({
+    questionId: q.id, lesson: q.lesson, targetId: q.targetId, isCorrect: q.lesson < 13,
+  }));
+  const result = scoreTest({ core: words, ratings: {}, groups, answers, sessionId: 'new', completedAt: '2026-12-31T06:00:00Z' });
+  const tasks = buildTasks(result, answers, groups);
+  assert.equal(result.grammar.total, 28);
+  for (const lesson of [13, 14]) {
+    assert.ok(words.some(w => w.lesson === lesson));
+    assert.equal(questions.filter(q => q.lesson === lesson && groups[q.id] === 'grammar').length, 2);
+    assert.ok(tasks.some(t => t.lesson === lesson && t.kind === 'grammar'));
+    assert.ok(tasks.some(t => t.lesson === lesson && t.kind === 'vocab'));
+  }
+  assert.ok(tasks.some(t => t.lesson === 14 && t.kind === 'listening'));
+});
+
 test('week0 test: verification share and groups, no listening without a voice', () => {
   assert.equal(verifyCount(0), 0);
   assert.equal(verifyCount(5), 5);
@@ -39,18 +59,18 @@ test('week0 test: verification share and groups, no listening without a voice', 
   assert.equal(verifyCount(400), 40);
   const pool: QuestionItem[] = [
     ...Array.from({ length: 60 }, (_, i) => q({ id: `mc-mean-vocab-01-${i}`, targetId: `vocab-01-${i}` })),
-    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i}-fill`, lesson: i + 1, targetId: `grammar-${i}-01` })),
-    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i}-fill2`, lesson: i + 1, targetId: `grammar-${i}-02` })),
+    ...Array.from({ length: 14 }, (_, i) => q({ id: `drill-d${i}-fill`, lesson: i + 1, targetId: `grammar-${i}-01` })),
+    ...Array.from({ length: 14 }, (_, i) => q({ id: `drill-d${i}-fill2`, lesson: i + 1, targetId: `grammar-${i}-02` })),
     q({ id: 'drill-d01-read-01', lesson: 2 }), q({ id: 'listening-01-x-0', type: 'listening', lesson: 1 }),
   ];
   const ratings: Record<string, Rating> = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`vocab-01-${i}`, i < 50 ? 'know' : 'unknown']));
   const built = buildTest({ pool, ratings, hasVoice: false, rng: seq() });
   const count = (g: Group) => Object.values(built.groups).filter(x => x === g).length;
   assert.equal(count('verify'), 10);
-  assert.equal(count('grammar'), 24);
+  assert.equal(count('grammar'), 28);
   assert.equal(count('listening'), 0);
   assert.equal(count('reading'), 1);
-  assert.equal(built.questions.length, 35);
+  assert.equal(built.questions.length, 39);
   assert.ok(built.questions.filter(x => built.groups[x.id] === 'verify').every(x => ratings[x.targetId] === 'know'));
   assert.equal(buildTest({ pool, ratings, hasVoice: true, rng: seq() }).questions.filter(x => x.type === 'listening').length, 1);
 });
@@ -103,21 +123,28 @@ test('week0 plan: even daily share, missed days roll forward, recheck on the las
   const eleven = buildTasks({ ...r, weakWords: r.weakWords.slice(0, 11) }, [], {});
   assert.deepEqual(eleven.filter(t => t.kind === 'vocab').map(t => t.targetIds.length), [6, 5]);
   const start = '2027-01-04';
-  assert.deepEqual(todayPlan({ tasks, doneOn: new Map(), today: '2026-12-20', start, testedOn: '2026-12-18' }), { status: 'upcoming', from: '2026-12-28' });
-  const first = todayPlan({ tasks, doneOn: new Map(), today: '2026-12-28', start, testedOn: '2026-12-18' });
-  assert.equal(first.status === 'active' && first.tasks.map(t => t.id).join(), 'v-1-1');
+  // Tuần 1: thứ Hai 04/01 đến thứ Bảy 09/01. Kiểm tra làm sớm (trước 04/01) vẫn dùng được, việc chờ đến thứ Hai.
+  assert.deepEqual(todayPlan({ tasks, doneOn: new Map(), today: '2027-01-02', start, testedOn: '2026-12-18' }), { status: 'upcoming', from: start });
+  const vocab = Array.from({ length: 6 }, (_, i) => ({ id: 'a' + (i + 1), kind: 'vocab' as const, lesson: 1, targetIds: [], minutes: 10 }));
+  const sixDays = [...vocab, { id: 'x', kind: 'recheck' as const, lesson: 0, targetIds: [], minutes: 10 }];
+  const ids = (p: ReturnType<typeof todayPlan>) => (p.status === 'active' ? p.tasks.map(t => t.id).join() : p.status);
+  const first = todayPlan({ tasks: sixDays, doneOn: new Map(), today: '2027-01-04', start, testedOn: '2026-12-18' });
+  assert.equal(ids(first), 'a1');
+  assert.equal(first.status === 'active' && `${first.day}/${first.days}`, '1/6');
   // Làm xong việc hôm nay: danh sách hôm nay giữ nguyên.
-  const doneToday = new Map([['v-1-1', '2026-12-28']]);
-  const same = todayPlan({ tasks, doneOn: doneToday, today: '2026-12-28', start, testedOn: '2026-12-18' });
-  assert.equal(same.status === 'active' && same.tasks.map(t => t.id).join(), 'v-1-1');
-  // Bỏ đến ngày áp chót: phần còn lại dồn vào hai ngày cuối.
-  const late = todayPlan({ tasks, doneOn: doneToday, today: '2027-01-02', start, testedOn: '2026-12-18' });
-  assert.equal(late.status === 'active' && late.tasks.map(t => t.id).join(), 'v-1-2,v-2-1');
-  const last = todayPlan({ tasks, doneOn: doneToday, today: '2027-01-03', start, testedOn: '2026-12-18' });
-  assert.equal(last.status === 'active' && last.tasks.map(t => t.id).join(), 'v-1-2,v-2-1,v-2-2,x');
-  assert.equal(todayPlan({ tasks, doneOn: doneToday, today: '2027-01-04', start, testedOn: '2026-12-18' }).status, 'over');
+  const doneToday = new Map([['a1', '2027-01-04']]);
+  assert.equal(ids(todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-04', start, testedOn: '2026-12-18' })), 'a1');
+  assert.equal(ids(todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-05', start, testedOn: '2026-12-18' })), 'a2');
+  // Kiểm tra lại từ yếu chỉ vào thứ Bảy, và không bị việc khác lấp mất trần ngày.
+  const last = todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-09', start, testedOn: '2026-12-18' });
+  assert.equal(ids(last), 'a2,a3,a4,x');
+  assert.equal(todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-10', start, testedOn: '2026-12-18' }).status, 'over');
+  // Trần 45 phút/ngày: bỏ cả tuần cũng không dồn quá trần vào ngày cuối.
+  const heavy = Array.from({ length: 12 }, (_, i) => ({ id: 'h' + i, kind: 'vocab' as const, lesson: 1, targetIds: [], minutes: 10 }));
+  const heavyDay = todayPlan({ tasks: heavy, doneOn: new Map(), today: '2027-01-09', start, testedOn: '2026-12-18' });
+  assert.ok(heavyDay.status === 'active' && heavyDay.tasks.reduce((n, t) => n + t.minutes, 0) <= WEEK0_DAILY_CAP);
   // Kiểm tra muộn giữa tuần: tuần ngắn lại, bắt đầu từ ngày kiểm tra.
-  const short = todayPlan({ tasks, doneOn: new Map(), today: '2027-01-01', start, testedOn: '2027-01-01' });
+  const short = todayPlan({ tasks: sixDays, doneOn: new Map(), today: '2027-01-07', start, testedOn: '2027-01-07' });
   assert.equal(short.status === 'active' && `${short.day}/${short.days}`, '1/3');
 });
 
@@ -151,16 +178,18 @@ test('week0 storage: corrupt or foreign data falls back to empty', () => {
 
 test('week0 test: excludes immediate-feedback matching and availableTestCounts matches buildTest', () => {
   const pool: QuestionItem[] = [
-    ...Array.from({ length: 12 }, (_, i) => q({
+    ...Array.from({ length: 14 }, (_, i) => q({
       id: `drill-d${String(i + 1).padStart(2, '0')}-match-01`, type: 'matching', lesson: i + 1,
       targetId: `grammar-${i + 1}-00`, pairs: [{ targetId: `grammar-${i + 1}-00`, jp: 'a', vi: 'b' }],
     })),
-    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i + 1}-fill-1`, lesson: i + 1, targetId: `grammar-${i + 1}-01` })),
-    ...Array.from({ length: 12 }, (_, i) => q({ id: `drill-d${i + 1}-fill-2`, lesson: i + 1, targetId: `grammar-${i + 1}-02` })),
-    // Chỉ 3 cụm có đọc kanji (thiếu cụm 7–9), 4 cụm có nghe.
+    ...Array.from({ length: 14 }, (_, i) => q({ id: `drill-d${i + 1}-fill-1`, lesson: i + 1, targetId: `grammar-${i + 1}-01` })),
+    ...Array.from({ length: 14 }, (_, i) => q({ id: `drill-d${i + 1}-fill-2`, lesson: i + 1, targetId: `grammar-${i + 1}-02` })),
+    // Chỉ 4 cụm có đọc kanji (thiếu cụm 7–9), 5 cụm có nghe.
     q({ id: 'drill-d01-read-01', lesson: 1 }),
     q({ id: 'drill-d04-read-01', lesson: 4 }),
     q({ id: 'drill-d11-read-01', lesson: 11 }),
+    q({ id: 'drill-d13-read-01', lesson: 13 }),
+    q({ id: 'listening-14-0', type: 'listening', lesson: 14 }),
     q({ id: 'listening-01-0', type: 'listening', lesson: 1 }),
     q({ id: 'listening-05-0', type: 'listening', lesson: 5 }),
     q({ id: 'listening-08-0', type: 'listening', lesson: 8 }),
@@ -171,7 +200,7 @@ test('week0 test: excludes immediate-feedback matching and availableTestCounts m
     const counts = availableTestCounts({ pool, hasVoice });
     const built = buildTest({ pool, ratings: {}, hasVoice, rng: seq() });
     const actual = (g: Group) => built.questions.filter(x => built.groups[x.id] === g).length;
-    assert.deepEqual(counts, { grammar: 24, listening: hasVoice ? 4 : 0, reading: 3 });
+    assert.deepEqual(counts, { grammar: 28, listening: hasVoice ? 5 : 0, reading: 4 });
     assert.equal(actual('grammar'), counts.grammar);
     assert.equal(actual('listening'), counts.listening);
     assert.equal(actual('reading'), counts.reading);
@@ -216,23 +245,23 @@ test('week0 done: vocab preserves initial completion day across later reviews an
   const saved3 = recordVocabDone(tasks, day3Done, saved1!)!;
   assert.deepEqual(saved3, { 'v-1-1': '2026-12-28', 'v-2-1': '2026-12-30' });
 
-  // Ngày 7 hoàn thành recheck chạm lại toàn bộ 3 từ -> updatedAt chuyển sang 2027-01-03.
+  // Ngày 7 hoàn thành recheck chạm lại toàn bộ 3 từ -> updatedAt chuyển sang 2027-01-09.
   const day7Done = doneDays({
     tasks, completedAt,
     reviewedAt: new Map([
-      ['vocab-01-01', '2027-01-03T02:00:00.000Z'], ['vocab-01-02', '2027-01-03T02:00:00.000Z'],
-      ['vocab-02-01', '2027-01-03T02:00:00.000Z'],
+      ['vocab-01-01', '2027-01-09T02:00:00.000Z'], ['vocab-01-02', '2027-01-09T02:00:00.000Z'],
+      ['vocab-02-01', '2027-01-09T02:00:00.000Z'],
     ]),
-    sessionAt: new Map([['x', '2027-01-03T02:00:00.000Z']]),
+    sessionAt: new Map([['x', '2027-01-09T02:00:00.000Z']]),
     manual: {}, vocabDone: saved3, dayOf,
   });
   assert.equal(day7Done.get('v-1-1'), '2026-12-28');
   assert.equal(day7Done.get('v-2-1'), '2026-12-30');
-  assert.equal(day7Done.get('x'), '2027-01-03');
+  assert.equal(day7Done.get('x'), '2027-01-09');
   assert.equal(recordVocabDone(tasks, day7Done, saved3), null);
 
   // Danh sách ngày 7 chỉ giữ đúng việc x, không trồi lại v-1-1 hay v-2-1.
-  const plan7 = todayPlan({ tasks, doneOn: day7Done, today: '2027-01-03', start: '2027-01-04', testedOn: '2026-12-26' });
+  const plan7 = todayPlan({ tasks, doneOn: day7Done, today: '2027-01-09', start: '2027-01-04', testedOn: '2026-12-26' });
   assert.equal(plan7.status, 'active');
   assert.deepEqual(plan7.tasks.map(t => t.id), ['x']);
   assert.equal(plan7.left, 0);
@@ -244,4 +273,16 @@ test('week0 done: vocab preserves initial completion day across later reviews an
     sessionAt: new Map(), manual: {}, vocabDone: { 'v-1-1': '2026-12-28' }, dayOf,
   });
   assert.equal(ungraded.has('v-1-1'), false);
+});
+
+test('week0 test work: done by the real result, once, never over a learner undo', () => {
+  const work = { id: 'wk1', templateId: 'w01-test', status: 'pending', targetIds: [] } as never;
+  const result = { completedAt: '2026-12-30T03:00:00.000Z' };
+  const req = testDoneEvidence({ works: [work], evidence: [], result, enrollmentId: 'e' });
+  assert.deepEqual(req && [req.workId, req.source, req.at, req.targetIds], ['wk1', 'manual', result.completedAt, []]);
+  assert.equal(testDoneEvidence({ works: [work], evidence: [], result: null, enrollmentId: 'e' }), null);
+  assert.equal(testDoneEvidence({ works: [{ ...(work as object), templateId: 'w01-due-1' } as never], evidence: [], result, enrollmentId: 'e' }), null);
+  assert.equal(testDoneEvidence({ works: [{ ...(work as object), status: 'done' } as never], evidence: [], result, enrollmentId: 'e' }), null);
+  // Đã có bằng chứng (kể cả hoàn tác) thì không ghi lại.
+  assert.equal(testDoneEvidence({ works: [work], evidence: [{ id: 'u', workId: 'wk1', at: 'x', source: 'undo', targetIds: [] }], result, enrollmentId: 'e' }), null);
 });

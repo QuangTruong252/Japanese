@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils';
 import { buildTasks, buildTest, scoreTest, todayPlan, verifyCount, week0Window, type Rating, type Week0Result } from '@/lib/week0';
 import { foreignDraft, loadPool, ownDraft, resumeHref, startPractice } from '@/lib/week0-launch';
 import { emptyWeek0, updateWeek0, writeWeek0, type Week0State } from '@/lib/week0-storage';
+import { WEEK0_LAST_LESSON } from '@/lib/week0-core';
 import type { Day } from '@/lib/roadmap-contract';
 import { Week0Sweep } from './Week0Sweep';
 import { Week0Tasks } from './Week0Tasks';
@@ -49,7 +50,7 @@ function Rows({ rows }: { rows: [string, string][] }) {
   );
 }
 
-/** /lo-trinh/tuan-0: quét từ cốt lõi → bài kiểm tra → kết quả và lịch Tuần 0. Chỉ dùng dữ liệu thật. */
+/** /lo-trinh/tuan-0: quét từ cốt lõi → bài kiểm tra → kết quả và việc ôn theo kết quả. Chỉ dùng dữ liệu thật. */
 export function Week0Route() {
   const env = useRoadmapEnv();
   const { plan, today } = env;
@@ -70,8 +71,10 @@ export function Week0Route() {
     if (!test || state.result || !testSaved) return;
     void db.answerHistory.where('sessionId').equals(test.sessionId).toArray().then(rows => {
       const answers = rows.map(r => ({ questionId: r.questionId, targetId: r.targetId, lesson: r.lesson, isCorrect: r.isCorrect }));
+      // Phiên đã tạo chỉ chấm trên các từ đã quét, kể cả khi danh sách cốt lõi thay đổi.
+      const core = Object.keys(state.ratings).sort().map(targetId => ({ targetId }));
       const result = scoreTest({
-        core: CORE, ratings: state.ratings, groups: test.groups, answers, sessionId: test.sessionId, completedAt: testSaved.createdAt,
+        core, ratings: state.ratings, groups: test.groups, answers, sessionId: test.sessionId, completedAt: testSaved.createdAt,
       });
       const tasks = buildTasks(result, answers, test.groups);
       updateWeek0(s => (s.test?.sessionId === test.sessionId && !s.result ? { ...s, result, tasks, launches: {}, manual: {}, vocabDone: {} } : s));
@@ -97,10 +100,11 @@ export function Week0Route() {
     setBusy(true);
     try {
       const [pool, voice] = await Promise.all([loadPool(WEEK0_LESSONS), hasJapaneseVoice()]);
-      const { questions, groups } = buildTest({ pool, ratings: state.ratings, hasVoice: voice });
+      const ratings = Object.fromEntries(CORE.map(w => [w.targetId, state.ratings[w.targetId]]));
+      const { questions, groups } = buildTest({ pool, ratings, hasVoice: voice });
       const sessionId = crypto.randomUUID();
       if (!startPractice({ sessionId, questions, source: 'tuan-0-test' }) ||
-        !updateWeek0(s => ({ ...s, test: { sessionId, groups }, result: null, tasks: [], launches: {}, manual: {}, vocabDone: {} }))) throw new Error('storage');
+        !updateWeek0(s => ({ ...s, ratings, test: { sessionId, groups, lastLesson: WEEK0_LAST_LESSON }, result: null, tasks: [], launches: {}, manual: {}, vocabDone: {} }))) throw new Error('storage');
       router.push(resumeHref());
     } catch {
       setError('Chưa mở được bài kiểm tra. Thử lại.');
@@ -113,7 +117,7 @@ export function Week0Route() {
     return (
       <div className={shell}>
         {top}
-        <p role="status" className="mt-4 rounded-xl border border-border bg-card px-4 py-3">Tuần 0 dùng dữ liệu học thật, không có trong bản thử.</p>
+        <p role="status" className="mt-4 rounded-xl border border-border bg-card px-4 py-3">Bài kiểm tra bài 1–14 dùng dữ liệu học thật, không có trong bản thử.</p>
       </div>
     );
   }
@@ -122,7 +126,7 @@ export function Week0Route() {
       <div className={shell}>
         {top}
         <div role="alert" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm">
-          <span>Không tải được dữ liệu bài 1–12.</span>
+          <span>Không tải được dữ liệu bài 1–14.</span>
           <button type="button" onClick={retry} className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>Tải lại</button>
         </div>
       </div>
@@ -167,12 +171,14 @@ export function Week0Route() {
       <div className={shell}>
         {top}
         <div className="mx-auto max-w-xl space-y-6">
-          <Title meta={testSaved ? 'Đang chấm' : undefined}>Bài kiểm tra bài 1–12</Title>
+          <Title meta={testSaved ? 'Đang chấm' : undefined}>{'Kiểm tra bài 1–' + (state.test.lastLesson ?? 12)}</Title>
           {testSaved ? <BlockSkeleton rows={1} /> : (
             <div className="space-y-2">
               {resumable
                 ? <Link href={resumeHref()} className={cta}>Tiếp tục bài kiểm tra<ArrowRight aria-hidden="true" /></Link>
-                : <button type="button" disabled={busy} onClick={() => void startTest(false)} className={cta}>{busy ? 'Đang mở' : 'Làm lại bài kiểm tra'}</button>}
+                : current
+                  ? <button type="button" onClick={() => updateWeek0(s => ({ ...s, test: null }))} className={cta}>Quét tiếp để kiểm tra bài 1–14</button>
+                  : <button type="button" disabled={busy} onClick={() => void startTest(false)} className={cta}>{busy ? 'Đang mở' : 'Làm lại bài kiểm tra'}</button>}
               {notices}
             </div>
           )}
@@ -206,7 +212,7 @@ export function Week0Route() {
       <div className={shell}>
         {top}
         <div className="mx-auto max-w-xl space-y-6">
-          <Title meta={noBreak('Đã quét ' + CORE.length + ' từ')}>Bài kiểm tra bài 1–12</Title>
+          <Title meta={noBreak('Đã quét ' + CORE.length + ' từ')}>Kiểm tra bài 1–14</Title>
           <Rows rows={[
             ['Biết', String(know)], ['Không chắc', String(count('unsure'))], ['Không biết', String(count('unknown'))],
             ['Kiểm chứng', noBreak(verifyCount(know) + ' từ')], ...fixedRows,
@@ -228,10 +234,10 @@ export function Week0Route() {
     <div className={shell}>
       {top}
       <div className="mx-auto max-w-xl space-y-6">
-        <Title meta={noBreak('Tuần 0: ' + formatDM(win.from) + ' – ' + formatDM(win.to))}>Kiểm tra bài 1–12</Title>
+        <Title meta={noBreak('Ôn theo kết quả: ' + formatDM(win.from) + ' – ' + formatDM(win.to))}>Kiểm tra bài 1–14</Title>
         <Rows rows={[
           ['Quét từ cốt lõi', noBreak(CORE.length + ' từ')], ['Kiểm chứng', 'Khoảng 20% từ đã biết'],
-          ...fixedRows, ['Thời gian', 'Khoảng 25 phút'],
+          ...fixedRows, ['Thời gian', 'Khoảng 35 phút'],
         ]} />
         <button type="button" onClick={() => setSweeping(true)} className={cta}>Bắt đầu<ArrowRight aria-hidden="true" /></button>
       </div>
@@ -257,10 +263,10 @@ function Result({ state, result, data, today, start, enrolled, zone, onRedo }: {
   return (
     <div className="mx-auto max-w-xl space-y-8">
       <div className="space-y-4">
-        <Title meta={noBreak('Làm ngày ' + formatDay(testedOn))}>Kết quả bài 1–12</Title>
+        <Title meta={noBreak('Làm ngày ' + formatDay(testedOn))}>{'Kết quả bài 1–' + (state.test?.lastLesson ?? 12)}</Title>
         <p className={cn('flex items-center gap-1.5 font-medium', ok ? 'text-success' : 'text-foreground')}>
           {ok ? <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" /> : <AlertCircle className="size-5 shrink-0 text-warning" aria-hidden="true" />}
-          {ok ? 'Phần cốt lõi đã chắc' : 'Nên tổng ôn Tuần 0'}
+          {ok ? 'Phần cốt lõi đã chắc' : 'Nên ôn theo kết quả'}
         </p>
         <Rows rows={[
           ['Từ cốt lõi', noBreak('khoảng ' + vocab.estimated + '/' + vocab.core)],
@@ -300,7 +306,7 @@ function Result({ state, result, data, today, start, enrolled, zone, onRedo }: {
 
       <section aria-labelledby="w0-plan" className="space-y-3">
         <h2 id="w0-plan" className="text-lg font-semibold text-foreground">
-          Tuần 0 <span className="tabular-nums text-muted-foreground">{noBreak(formatDM(win.from) + ' – ' + formatDM(win.to))}</span>
+          Ôn theo kết quả <span className="tabular-nums text-muted-foreground">{noBreak(formatDM(win.from) + ' – ' + formatDM(win.to))}</span>
         </h2>
         {state.tasks.length === 0 ? (
           <p className="text-muted-foreground">Không có việc cần ôn</p>
@@ -321,7 +327,7 @@ function Result({ state, result, data, today, start, enrolled, zone, onRedo }: {
         {!enrolled && <Link href={ROUTES.enroll} className={cta}>Bắt đầu lộ trình<ArrowRight aria-hidden="true" /></Link>}
         {confirm ? (
           <div role="alert" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 text-sm">
-            <span className="min-w-0 flex-1">Làm lại sẽ thay kết quả và lịch Tuần 0.</span>
+            <span className="min-w-0 flex-1">Làm lại sẽ thay kết quả và việc ôn theo kết quả.</span>
             <span className="flex gap-2">
               <button type="button" onClick={() => setConfirm(false)} className={cn(buttonVariants({ variant: 'ghost' }), 'min-h-11 px-4')}>Hủy</button>
               <button type="button" onClick={onRedo} className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4')}>Làm lại</button>

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { loadLessons, loadVocabMap } from './lessons.ts';
-import { generateQuestions } from './questions.ts';
 import { hasJapaneseVoice } from './tts.ts';
 import type { QuestionItem } from '../types/index.ts';
 
@@ -46,8 +45,9 @@ export function useQuestionPool(lessons: number[]): {
         alive = false;
       };
     }
-    Promise.all([loadLessons(nums), loadVocabMap(nums)])
-      .then(([lessonData, vocabMap]) => {
+    // questions.ts kéo drills/verbs (~60 KB gz); nạp động để màn chỉ cần đếm hạn ôn không gánh trong bundle đầu.
+    Promise.all([loadLessons(nums), loadVocabMap(nums), import('./questions.ts')])
+      .then(([lessonData, vocabMap, { generateQuestions }]) => {
         if (!alive) return;
         setPool({ key, attempt, questions: generateQuestions(lessonData, vocabMap), failed: false });
       })

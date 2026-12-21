@@ -1,5 +1,5 @@
 import type { QuestionItem, PracticeConfig } from '../types/index.ts';
-import { isDrill, isKanjiReading } from './drills.ts';
+import { isDrill, isKanjiReading } from './drill-kind.ts';
 import { getSettingsSnapshot } from './settings.ts';
 
 export const isConjugation = (q: { id: string }): boolean => q.id.startsWith('conj-');

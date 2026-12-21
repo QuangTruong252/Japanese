@@ -16,7 +16,7 @@ import { WEEK0_LESSONS, taskTitle } from './use-week0';
 const vocabHref = (t: Week0Task) => `/hoc/${t.lesson}/tu-vung?chon=${t.targetIds.join(',')}`;
 
 /**
- * Danh sách việc Tuần 0. Học từ mở màn từ vựng với đúng các từ cần ôn; ngữ pháp, đọc kanji và kiểm tra lại mở phiên
+ * Danh sách việc ôn theo kết quả. Học từ mở màn từ vựng với đúng các từ cần ôn; ngữ pháp, đọc kanji và kiểm tra lại mở phiên
  * luyện; nghe hiểu mở Bài tập của bài và người học tự xác nhận. Việc đã xong chỉ hiện trạng thái.
  */
 export function Week0Tasks({ tasks, done, today }: { tasks: readonly Week0Task[]; done: ReadonlyMap<string, Day>; today: Day }) {

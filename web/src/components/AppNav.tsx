@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
 import { useDueClock } from '@/lib/use-due-clock';
+import { useDueSummary } from '@/lib/use-due-summary';
 import { resolveSyncBadgeState } from '@/lib/stats';
 import {
   getSyncStatusSnapshot,
@@ -15,7 +16,7 @@ import {
   subscribeSyncStatus,
   triggerSync,
 } from '@/lib/sync';
-import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { isSupabaseConfigured } from '@/lib/supabase/config';
 import {
   Search,
   Settings,
@@ -110,11 +111,7 @@ export function AppNav() {
 
   // Đếm số mục đến hạn (FSRS) theo thời gian thực
   const now = useDueClock();
-  const dueCount =
-    useLiveQuery(
-      () => db.reviewItems.where('dueAt').belowOrEqual(now).count(),
-      [now]
-    ) ?? 0;
+  const dueCount = useDueSummary(now).dueNow;
 
   // Trạng thái tài khoản & sync cho sidebar và header mobile
   const dexiePendingCount = useLiveQuery(() => db.pendingSync.count(), []) ?? 0;
@@ -126,32 +123,40 @@ export function AppNav() {
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
-    try {
-      // Chỉ đọc session cục bộ: onAuthStateChange phát INITIAL_SESSION ngay khi đăng ký, không gọi mạng getUser()
-      const supabase = createClient();
-      const {
-        data: { subscription },
-      } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (session?.user) {
-          setCurrentUser({
-            id: session.user.id,
-            email: session.user.email,
-            displayName:
-              session.user.user_metadata?.full_name ||
-              session.user.user_metadata?.name ||
-              session.user.email?.split('@')[0],
-            avatarUrl: session.user.user_metadata?.avatar_url,
-          });
-          triggerSync();
-        } else {
-          setCurrentUser(null);
-        }
+    // Nạp động để thư viện Supabase không nằm trong bundle chung; unsubscribe phải chờ nạp xong nên giữ cờ cancelled.
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+    import('@/lib/supabase/client')
+      .then(({ createClient }) => {
+        if (cancelled) return;
+        // Chỉ đọc session cục bộ: onAuthStateChange phát INITIAL_SESSION ngay khi đăng ký, không gọi mạng getUser()
+        const {
+          data: { subscription },
+        } = createClient().auth.onAuthStateChange((_event, session) => {
+          if (session?.user) {
+            setCurrentUser({
+              id: session.user.id,
+              email: session.user.email,
+              displayName:
+                session.user.user_metadata?.full_name ||
+                session.user.user_metadata?.name ||
+                session.user.email?.split('@')[0],
+              avatarUrl: session.user.user_metadata?.avatar_url,
+            });
+            triggerSync();
+          } else {
+            setCurrentUser(null);
+          }
+        });
+        unsubscribe = () => subscription.unsubscribe();
+      })
+      .catch(() => {
+        // Supabase unconfigured / unavailable
       });
-
-      return () => subscription.unsubscribe();
-    } catch {
-      // Supabase unconfigured / unavailable
-    }
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   // Theme "Theo hệ thống" phải đổi ngay khi hệ điều hành đổi sáng/tối. Đặt ở đây vì AppNav luôn mount,

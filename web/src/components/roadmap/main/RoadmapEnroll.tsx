@@ -29,7 +29,7 @@ export type EnrollProps = {
    */
   onConfirm: (draft: SettingsDraft, join: EnrollJoin) => void;
   backHref?: string;
-  /** Dòng thêm dưới bảng cấu hình (kiểm tra bài 1–12). */
+  /** Dòng thêm dưới bảng cấu hình (kiểm tra bài 1–14). */
   extra?: ReactNode;
 };
 
@@ -46,7 +46,8 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
   });
   const current = check.midTerm && midMode === 'current' && check.currentWeek !== null;
   const curWeek = check.currentWeek !== null ? plan.weeks[check.currentWeek - 1] : null;
-  const defaultLearned = Math.max(12, (curWeek?.lesson ?? 13) - 1);
+  const nextLesson = plan.weeks.find(w => w.week >= (curWeek?.week ?? 1) && w.lesson !== null)?.lesson;
+  const defaultLearned = Math.max(12, (nextLesson ?? 13) - 1);
   const learnedValue = learned ?? defaultLearned;
   const join: EnrollJoin = current
     ? { mode: 'current', joinedOn: today, learnedThroughLesson: learnedValue }
@@ -80,10 +81,10 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
           </div>
         )}
         <dl className="divide-y divide-border rounded-2xl border border-border bg-card">
-          {first.lesson !== null && !current && (
+          {!current && (
             <div className="flex min-h-11 items-center justify-between gap-3 px-4 py-2">
               <dt className="text-muted-foreground">Học từ</dt>
-              <dd className="font-medium">{noBreak('Bài ' + first.lesson)}</dd>
+              <dd className="font-medium">{noBreak(first.lesson === null ? 'Tổng ôn bài 1–14' : 'Bài ' + first.lesson)}</dd>
             </div>
           )}
           {rows.map(([k, v]) => (
@@ -144,7 +145,8 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
         </section>
 
         {error && <ErrorNotice error={error} />}
-        <div className="flex flex-wrap gap-2">
+        {/* Sticky sát trên AppNav (cùng bù padding đáy của vùng cuộn như thanh của Luyện viết), để nút không nằm dưới nav. */}
+        <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)-37px)] z-10 -mx-4 flex flex-wrap gap-2 bg-background/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:bottom-[calc(env(safe-area-inset-bottom,0px)-53px)] sm:px-6 md:bottom-0">
           <Link href={backHref} className={cn(buttonVariants({ variant: 'outline', size: 'quiz' }), 'flex-1')}>Hủy</Link>
           <button
             type="button"

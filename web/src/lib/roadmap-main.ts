@@ -1,4 +1,5 @@
 import { DEFAULT_SETTINGS } from './roadmap-contract.ts';
+import { estimateReviewMinutes } from './review-estimate.ts';
 import type {
   Day, DayTemplate, Enrollment, Evidence, Milestone, Phase, PhaseId, Snapshot, Status, SettingsChanges, Work,
 } from './roadmap-contract.ts';
@@ -103,8 +104,16 @@ export function remainingMinutes(work: Work): number {
   if (!work.targetIds.length || work.mode === 'manual' || work.mode === 'checklist' || work.mode === 'mock') {
     return work.minutes;
   }
+  // Ôn thẻ co theo số thẻ thật; khung của ngày chỉ là trần, không phải thời lượng.
+  if (work.mode === 'due') return Math.min(work.minutes, dueMinutes(left(work)));
   return Math.ceil(work.minutes * left(work) / work.targetIds.length);
 }
+
+/** Số thẻ còn lại của việc. */
+export const cardsLeft = left;
+/** Phút ước cho `count` thẻ đến hạn: cùng bảng giây với /on-tap (thẻ chọn nghĩa), không có hằng số riêng. */
+export const dueMinutes = (count: number): number =>
+  estimateReviewMinutes(Array.from({ length: count }, (_, i) => ({ type: 'mc' as const, targetId: String(i) })));
 
 /** "7/15" khi việc có mục tiêu; ngược lại null (không dựng tiến độ giả). */
 export function progressText(work: Work): string | null {
@@ -341,8 +350,8 @@ export type WorkAccess =
   | { ok: false; reason: string };
 
 /**
- * Link ?work= chỉ cho hành động khi đúng lần tham gia, đang hoạt động, đúng ngày hôm nay và trạng thái hợp lệ.
- * Ngày khác chỉ xem, trừ việc đang dở còn nháp hợp lệ (chỉ được tiếp tục, không mở quyền ghi khác). Trả lý do ngắn để chi tiết báo thay vì tự ghi.
+ * Link ?work= chỉ cho hành động khi đúng lần tham gia, đang hoạt động và trạng thái hợp lệ. Ngày tương lai chỉ xem;
+ * việc chưa làm của ngày đã qua được bắt đầu (học muộn); việc đang dở của ngày đã qua tiếp tục được nếu còn nháp hợp lệ. Trả lý do ngắn để chi tiết báo thay vì tự ghi.
  */
 export function workAccess(input: {
   work: Work | null; enrollment: Enrollment | null; today: Day; latestManual: Evidence | null;
@@ -355,7 +364,12 @@ export function workAccess(input: {
   if (enrollment.state !== 'active') return { ok: true, action: 'none' };
   // Ngoài kỳ (trước ngày bắt đầu hoặc sau ngày thi) chỉ xem, kể cả khi việc còn pending.
   if (today < enrollment.start || today > enrollment.exam || work.day > enrollment.exam) return { ok: true, action: 'none' };
-  if (work.day !== today) return { ok: true, action: input.resumable && work.day < today && work.status === 'active' && launchable(work) ? 'resume' : 'none' };
+  if (work.day !== today) {
+    if (work.day > today) return { ok: true, action: 'none' };
+    // Việc của ngày đã qua mà chưa làm vẫn học được ngay; bằng chứng ghi vào việc gốc như phiên hoàn tất muộn.
+    if (work.status === 'pending' && launchable(work)) return { ok: true, action: 'start' };
+    return { ok: true, action: input.resumable && work.status === 'active' && launchable(work) ? 'resume' : 'none' };
+  }
   if (work.status === 'blocked' || work.status === 'deferred' || work.status === 'skipped') return { ok: true, action: 'none' };
   if (work.status === 'done') {
     return { ok: true, action: work.mode === 'manual' && latestManual ? 'undo' : 'none' };

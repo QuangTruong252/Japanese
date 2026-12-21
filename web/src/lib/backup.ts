@@ -7,7 +7,7 @@ import type { BookmarkItem, PracticeSession, ReviewItem, TargetType, WritingCard
 import { mergeTranslationSessions, TRANSLATION_CONFIG_KEY, validateTranslationSession, type TranslationSession } from './translation-session.ts';
 import { mergeComprehensionSessions, validateComprehensionSession, type ComprehensionSession } from './comprehension-session.ts';
 import type { ReadingSession } from '../types/reading.ts';
-import { parseLessonSet } from './lesson-set.ts';
+import { parseLessonSet } from './lesson-set-core.ts';
 import { READING_SCOPE_KEY } from './reading.ts';
 import { READING_DISPLAY_KEY } from './reading-display.ts';
 import { mergeReadingSessions, validateReadingSession } from './reading-session.ts';

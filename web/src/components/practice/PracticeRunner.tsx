@@ -24,7 +24,7 @@ import { QuestionReorder } from './QuestionReorder';
 import type { DialogueBlankState } from './PromptDialogue';
 import { SessionResult } from './SessionResult';
 import { FeedbackPanel, KeyHints, PauseLayer, QuestionPrompt, SessionHeader, SessionShell } from './SessionFrame';
-import { lessonSetHref } from '@/lib/lesson-set';
+import { lessonSetHref } from '@/lib/lesson-set-core';
 import { WEEK0_HREF } from '@/lib/week0-storage';
 import { savePracticeSession } from '@/lib/practice-write';
 import { createOnce } from '@/lib/once';

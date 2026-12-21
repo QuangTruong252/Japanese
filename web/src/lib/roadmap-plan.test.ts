@@ -8,6 +8,9 @@ import { validateSource } from './roadmap-plan-source.ts';
 import type { SourceFiles } from './roadmap-plan-source.ts';
 import { loadCatalog, loadPlanBundle, loadRoadmapSources, lessonSource } from './roadmap-plan-data.ts';
 import { readSource, render } from '../../scripts/roadmap/build-plan.mjs';
+import { decemberActivities } from './roadmap-december.ts';
+import { loadLesson, loadVocab } from './lessons.ts';
+import { dialogueAnchorId } from './kaiwa.ts';
 
 const source = (): SourceFiles => readSource();
 const bundleOf = (files: SourceFiles = source()): Bundle => {
@@ -163,8 +166,52 @@ test('real catalog classifies N5 and external lessons and normalizes with the re
   assert.ok(sources.ok, sources.ok ? '' : sources.detail);
   assert.equal(sources.value.plan.weeks.length, 48);
   assert.equal(sources.value.catalog.revision, loaded.revision);
-  assert.equal(find(sources.value.plan, 'w01-mon-2').mode, 'vocab');
+  assert.equal(find(sources.value.plan, 'w02-mon-2').mode, 'vocab');
   assert.equal(find(sources.value.plan, 'w14-mon-2').external, true);
+});
+
+test('December finishes lesson 13 without new vocabulary and links to shipped content', async () => {
+  const lesson13 = await loadLesson(13);
+  const lesson14 = await loadLesson(14);
+  const words = await loadVocab(14);
+  assert.equal(words.length, 45);
+  assert.equal(words.slice(0, 21).filter(w => w.verbGroup).length, 21);
+  assert.deepEqual(decemberActivities('2026-12-20'), []);
+  assert.deepEqual(decemberActivities('2027-01-01'), []);
+  for (let d = 21; d <= 31; d++) {
+    const activities = decemberActivities('2026-12-' + d);
+    assert.ok(activities.length);
+    for (const [, href] of activities) {
+      if (d <= 23) assert.match(href, /^\/hoc\/13(#(dialogue-|hoi-thoai)|\/bai-tap)/);
+      else assert.ok(href.startsWith('/hoc/14'));
+      if (href.includes('#dialogue-')) assert.ok(lesson13.dialogues?.some(t => href.endsWith('#' + dialogueAnchorId(t.id, 0))));
+      if (href.includes('/ngu-phap/')) assert.ok(lesson14.grammar.some(g => href.endsWith('/' + g.id)));
+    }
+  }
+});
+
+test('January review replaces new lessons, keeps the N5 mock and the entire N4 calendar', async () => {
+  const original = await loadRoadmapSources('original');
+  const current = await loadRoadmapSources();
+  assert.ok(current.ok && original.ok);
+  const { plan } = current.value;
+  const { weeks } = plan;
+  assert.notEqual(plan.revision, original.value.plan.revision);
+  assert.deepEqual(weeks.slice(0, 13).map(w => w.lesson), [null, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, null]);
+  // Tuần 1: kiểm tra thứ Hai, ôn thẻ đến hạn thứ Ba đến thứ Sáu (thứ Hai không xếp thẻ để không gợi nhớ trước khi đo).
+  assert.deepEqual(weeks[0].days.slice(0, 5).map(d => d.tasks[0].title),
+    ['Kiểm tra bài 1–14', 'Ôn thẻ đến hạn', 'Ôn thẻ đến hạn', 'Ôn thẻ đến hạn', 'Ôn thẻ đến hạn']);
+  assert.deepEqual(weeks[0].days.slice(0, 5).map(d => d.tasks.map(t => t.mode)),
+    [['manual'], ['due'], ['due'], ['due'], ['due']]);
+  assert.equal(weeks[12].days[0].tasks[0].mode, 'due');
+  assert.equal(weeks[0].days[6].rest, true);
+  assert.equal(weeks[1].start, '2027-01-11');
+  assert.equal(find(plan, 'w02-fri-prev-listening').reviewLesson, 14);
+  const mock = original.value.plan.weeks[12].days[6];
+  // Chữa đề thuộc tuần tổng ôn, không còn gắn riêng với bài 25.
+  assert.deepEqual(weeks[12].days[6], { ...mock, tasks: mock.tasks.map(t => ({ ...t, lesson: null })) });
+  assert.deepEqual(weeks.slice(13), original.value.plan.weeks.slice(13));
+  assert.deepEqual(plan.milestones, original.value.plan.milestones);
 });
 
 test('catalog that omits a lesson used by the plan is unavailable, not silently manual', () => {

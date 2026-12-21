@@ -5,7 +5,6 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ListRow, TornCard } from '@/components/PaperKit';
 import { buttonVariants } from '@/components/ui/button';
-import { findResumableComprehension } from '@/lib/comprehension-session';
 import { useActiveDrafts } from '@/lib/active-drafts';
 import { clearNewSessionRequest } from '@/lib/practice-draft';
 import { db } from '@/lib/db';
@@ -43,7 +42,11 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
       try {
         // Phiên của Bài tập bài N nối lại từ hub bài đó, không liệt kê ở đây.
         const sessions = await db.comprehensionSessions.orderBy('updatedAt').reverse().filter((s) => !s.lessonSet).toArray();
-        return { draft: findResumableComprehension(sessions), error: false };
+        // Kiểm phiên bản dữ liệu cần kho nghe hiểu; chỉ nạp khi thật sự có phiên dở.
+        const open = sessions.filter((s) => !s.completedAt);
+        if (open.length === 0) return { draft: undefined, error: false };
+        const { findResumableComprehension } = await import('@/lib/comprehension-session');
+        return { draft: findResumableComprehension(open), error: false };
       } catch {
         return { draft: undefined, error: true };
       }

@@ -1,10 +1,10 @@
 /**
- * Từ "cốt lõi" của bài 1–12 cho Tuần 0. Không có dữ liệu tần suất, nên coi một từ là cốt lõi khi lộ trình sẽ gặp lại
- * nó: được dùng trong bài tập, nghe hoặc đọc của bài 13 trở đi, hoặc là câu giao tiếp (expression) có trong hội thoại
- * bài 1–12. Từ còn lại (tên đồ vật, địa danh riêng của từng bài) sai cũng không tính là lỗ hổng.
+ * Từ "cốt lõi" của bài 1–14 cho Tuần 0. Không có dữ liệu tần suất, nên coi một từ là cốt lõi khi lộ trình sẽ gặp lại
+ * nó: được dùng trong bài tập, nghe hoặc đọc của bài 15 trở đi, hoặc là câu giao tiếp (expression) có trong hội thoại
+ * bài 1–14. Từ còn lại (tên đồ vật, địa danh riêng của từng bài) sai cũng không tính là lỗ hổng.
  */
 
-export const WEEK0_LAST_LESSON = 12;
+export const WEEK0_LAST_LESSON = 14;
 
 export type CoreWord = { targetId: string; lesson: number; id: string; uses: number };
 

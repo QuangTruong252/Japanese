@@ -1,6 +1,6 @@
 import type { LessonSetRef } from '../types/index.ts';
 import { db } from './db.ts';
-import type { LessonSetRecords } from './lesson-set.ts';
+import type { LessonSetRecords } from './lesson-set-core.ts';
 
 export type LessonSetRecordsResult = { lesson: number; value?: LessonSetRecords; error: boolean };
 

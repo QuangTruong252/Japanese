@@ -125,6 +125,12 @@ test('describeNextReviews gom theo ngày địa phương và lấy các mốc g�
   assert.equal(describeNextReviews([], now), '');
 });
 
+test('describeNextReviews tách đến hạn ngay, lát nữa và ngày mai', () => {
+  const now = new Date(2026, 8, 17, 9, 0, 0);
+  const dates = [new Date(2026, 8, 17, 8, 0), new Date(2026, 8, 17, 20, 0), new Date(2026, 8, 18, 8, 0)];
+  assert.equal(describeNextReviews(dates, now), '1 mục đến hạn, 1 mục lát nữa, 1 mục ngày mai');
+});
+
 test('buildTargetLabels ưu tiên nguồn mang cả tiếng Nhật lẫn nghĩa', () => {
   const labels = buildTargetLabels([
     q({ id: 'mc-read-vocab-01-01', type: 'mc', targetId: 'vocab-01-01', prompt: '私', answer: 'わたし' }),

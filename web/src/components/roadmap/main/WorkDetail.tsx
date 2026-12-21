@@ -61,7 +61,7 @@ export function WorkDetail(props: WorkDetailProps) {
   const note =
     enrollment?.state === 'paused' ? 'Lộ trình đang tạm dừng.'
     : enrollment?.state === 'ended' ? 'Lộ trình đã kết thúc.'
-    : work.day !== today ? noBreak('Việc của ngày ' + formatDM(work.day) + (access.action === 'resume' ? '. Tiếp tục phiên đang dở.' : '. Chỉ xem.'))
+    : work.day !== today ? noBreak('Việc của ngày ' + formatDM(work.day) + (access.action === 'resume' ? '. Tiếp tục phiên đang dở.' : access.action === 'start' ? '. Chưa làm, học bù được.' : '. Chỉ xem.'))
     : work.status === 'blocked' ? work.reason ?? 'Cần xử lý trước khi làm.'
     : work.status === 'deferred' ? 'Đã dời sang ngày khác.'
     : work.status === 'skipped' ? 'Đã bỏ qua.'

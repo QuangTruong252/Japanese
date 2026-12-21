@@ -249,20 +249,22 @@ export function overdueDays(dueAt: Date, now: Date): number {
 export function describeNextReviews(dueDates: Date[], now: Date, maxGroups = 3): string {
   const today = startOfLocalDay(now).getTime();
   const byOffset = new Map<number, number>();
+  // Cùng định nghĩa "đến hạn" với hàng đợi (dueAt <= now): mục hẹn lát nữa trong hôm nay
+  // có nhãn riêng để không bị đọc nhầm là đã nằm trong số "đến hạn".
+  const dueNow = dueDates.filter((due) => due.getTime() <= now.getTime()).length;
 
   for (const due of dueDates) {
+    if (due.getTime() <= now.getTime()) continue;
     const offset = Math.max(0, Math.round((startOfLocalDay(due).getTime() - today) / DAY_MS));
     byOffset.set(offset, (byOffset.get(offset) ?? 0) + 1);
   }
 
-  return [...byOffset.entries()]
-    .sort((a, b) => a[0] - b[0])
-    .slice(0, maxGroups)
-    .map(([offset, count]) => {
-      const when = offset === 0 ? 'hôm nay' : offset === 1 ? 'ngày mai' : `sau ${offset} ngày`;
-      return `${count} mục ${when}`;
-    })
-    .join(', ');
+  const groups = [...byOffset.entries()].sort((a, b) => a[0] - b[0]).map(([offset, count]) => {
+    const when = offset === 0 ? 'lát nữa' : offset === 1 ? 'ngày mai' : `sau ${offset} ngày`;
+    return `${count} mục ${when}`;
+  });
+  if (dueNow > 0) groups.unshift(`${dueNow} mục đến hạn`);
+  return groups.slice(0, maxGroups).join(', ');
 }
 
 /**

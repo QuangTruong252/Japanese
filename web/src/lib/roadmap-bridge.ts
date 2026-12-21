@@ -161,8 +161,8 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
     if (work.enrollmentId !== enrollment.id) return fail('invalid', 'work');
     const today = dayIn(enrollment.zone, clock());
     if (!today) return fail('invalid', 'zone');
-    // Việc đã bắt đầu được hoàn tất muộn; việc chưa bắt đầu chỉ mở đúng ngày của nó.
-    if (work.status !== 'active' && work.day !== today) return fail('conflict', 'day');
+    // Việc của ngày đã qua học muộn được (bằng chứng ghi vào đúng việc gốc); ngày tương lai thì chưa.
+    if (work.day > today) return fail('conflict', 'day');
 
     let catalog: Catalog;
     try { catalog = await loadCatalog(); } catch { return fail('unavailable', 'catalog'); }
@@ -172,8 +172,8 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
     if (launch.mode !== expect.mode) return fail('invalid', 'mode');
     if (expect.mode === 'vocab' && work.lesson !== expect.lesson) return fail('invalid', 'lesson');
 
-    // Catalog có thể tải qua nửa đêm: việc chưa bắt đầu phải còn đúng ngày tại lúc bắt đầu phiên.
-    if (work.status === 'pending' && work.day !== dayIn(enrollment.zone, clock())) return fail('conflict', 'day');
+    // Catalog có thể tải qua nửa đêm: việc vẫn không được thuộc ngày tương lai tại lúc bắt đầu phiên.
+    if (work.status === 'pending' && work.day > (dayIn(enrollment.zone, clock()) ?? today)) return fail('conflict', 'day');
     if (work.status === 'pending') {
       const started = await store.startWork({
         enrollmentId: enrollment.id, requestId: 'start:' + work.id + ':' + work.version,

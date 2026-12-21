@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
+import { summarizeDue } from '@/lib/due-count';
 import { collectTargetIds, planReviewBatch, withDeclaredLessons } from '@/lib/review-queue';
 import { DEFAULT_SETTINGS, loadSettings } from '@/lib/settings';
 import { startOfLocalDay } from '@/lib/stats';
@@ -59,10 +60,6 @@ export function useDueQueue(): DueQueue {
     const { dailyNewLimit, reviewBatchSize, learnedThroughLesson } = loadSettings();
 
     const startToday = startOfLocalDay(now);
-    const startTomorrow = new Date(startToday);
-    startTomorrow.setDate(startTomorrow.getDate() + 1);
-    const startDayAfter = new Date(startToday);
-    startDayAfter.setDate(startDayAfter.getDate() + 2);
     // createdAt là chuỗi ISO: so chuỗi với chuỗi. So chuỗi với Date luôn ra false.
     const startTodayIso = startToday.toISOString();
 
@@ -80,13 +77,15 @@ export function useDueQueue(): DueQueue {
       dailyNewLimit,
       reviewBatchSize,
       allDueItems,
-      totalDueCount: allDueItems.length,
+      // Cùng hàm đếm với huy hiệu nav và biểu đồ 7 ngày.
+      totalDueCount: summarizeDue(all.map((item) => item.dueAt), now).dueNow,
       pendingSyncCount,
       existingTargetIds: new Set(all.map((item) => item.targetId)),
       newLoadedToday: all.filter((item) => item.createdAt >= startTodayIso).length,
-      dueTomorrowCount: all.filter(
-        (item) => item.dueAt >= startTomorrow && item.dueAt < startDayAfter,
-      ).length,
+      dueTomorrowCount: summarizeDue(
+        all.map((item) => item.dueAt),
+        now,
+      ).tomorrow,
       hasAnyReviewItem: all.length > 0,
       learnedLessons: withDeclaredLessons(
         [...new Set(all.map((item) => item.lesson))].filter((lesson) => lesson > 0),

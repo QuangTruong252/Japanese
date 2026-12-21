@@ -2,7 +2,8 @@ import type { Catalog, Plan, Result } from './roadmap-contract.ts';
 import { AVAILABLE_N5_LESSONS, loadLesson, loadVocab } from './lessons.ts';
 import { getKanjiByChar } from './lookup.ts';
 import { stripFurigana } from './japanese.ts';
-import { normalizePlan } from './roadmap-plan.ts';
+import { checkBundle, normalizePlan } from './roadmap-plan.ts';
+import { januaryPlan } from './roadmap-n5.ts';
 import { buildCatalog } from './roadmap-plan-catalog.ts';
 import type { LessonSource } from './roadmap-plan-catalog.ts';
 
@@ -31,10 +32,12 @@ export async function loadPlanBundle(): Promise<unknown> {
 }
 
 /** Plan and catalog for the root integration. */
-export async function loadRoadmapSources(): Promise<Result<{ plan: Plan; catalog: Catalog }>> {
+export async function loadRoadmapSources(schedule: 'january' | 'original' = 'january'): Promise<Result<{ plan: Plan; catalog: Catalog }>> {
   try {
     const [bundle, catalog] = await Promise.all([loadPlanBundle(), loadCatalog()]);
-    const plan = normalizePlan(bundle, catalog);
+    const base = checkBundle(bundle);
+    if (!base.ok) return base;
+    const plan = normalizePlan(schedule === 'january' ? januaryPlan(base.value) : base.value, catalog);
     return plan.ok ? { ok: true, value: { plan: plan.value, catalog } } : plan;
   } catch (error) {
     return { ok: false, code: 'unavailable', detail: error instanceof Error ? error.message : String(error) };

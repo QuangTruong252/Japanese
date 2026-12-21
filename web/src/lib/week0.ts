@@ -1,15 +1,18 @@
 /**
- * Tuần 0: kiểm tra bài 1–12 rồi tổng ôn 7 ngày ngay trước ngày bắt đầu lộ trình.
+ * Kiểm tra bài 1–14 rồi ôn theo kết quả trong tuần 1 (thứ Hai đến thứ Bảy từ ngày bắt đầu lộ trình).
  * Mọi hàm ở đây thuần: không đọc DB, không đọc đồng hồ. Bên gọi đưa ngày hôm nay và dữ liệu học thật vào.
  */
 import { addDays, daysBetween } from './roadmap-main.ts';
 import { shuffle } from './practice.ts';
-import type { Day } from './roadmap-contract.ts';
+import type { Day, Evidence, EvidenceRequest, Work } from './roadmap-contract.ts';
+import { WEEK1_TEST_ID } from './roadmap-n5.ts';
 import type { QuestionItem } from '../types/index.ts';
-import type { CoreWord } from './week0-core.ts';
+import { WEEK0_LAST_LESSON, type CoreWord } from './week0-core.ts';
 
-export const WEEK0_DAYS = 7;
-export const CLUSTERS: readonly (readonly [number, number])[] = [[1, 3], [4, 6], [7, 9], [10, 12]];
+export const WEEK0_DAYS = 6;
+/** Trần phút ôn theo kết quả mỗi ngày: cùng 15 phút ôn thẻ vẫn nằm trong 60 phút của ngày. */
+export const WEEK0_DAILY_CAP = 45;
+export const CLUSTERS: readonly (readonly [number, number])[] = [[1, 3], [4, 6], [7, 9], [10, 12], [13, WEEK0_LAST_LESSON]];
 const clusterOf = (lesson: number) => CLUSTERS.findIndex(([a, b]) => lesson >= a && lesson <= b);
 
 export type Rating = 'know' | 'unsure' | 'unknown';
@@ -32,7 +35,7 @@ export type TestCounts = { grammar: number; listening: number; reading: number }
 
 /** Số câu thực tế sẽ sinh cho ngữ pháp, nghe và đọc kanji theo đúng điều kiện của buildTest. */
 export function availableTestCounts(input: { pool: readonly QuestionItem[]; hasVoice: boolean }): TestCounts {
-  const grammar = Array.from({ length: 12 }, (_, i) =>
+  const grammar = Array.from({ length: WEEK0_LAST_LESSON }, (_, i) =>
     Math.min(2, input.pool.filter(q => q.lesson === i + 1 && isGrammarDrill(q)).length),
   ).reduce((sum, n) => sum + n, 0);
   const perClusterCount = (match: (q: QuestionItem) => boolean) =>
@@ -65,7 +68,7 @@ export function buildTest(input: {
   const known = Object.keys(input.ratings).filter(id => input.ratings[id] === 'know').sort();
   const verify = shuffle(known, rng).slice(0, verifyCount(known.length))
     .map(t => byId.get('mc-mean-' + t)).filter((q): q is QuestionItem => !!q);
-  const grammar = Array.from({ length: 12 }, (_, i) =>
+  const grammar = Array.from({ length: WEEK0_LAST_LESSON }, (_, i) =>
     pickSpread(input.pool.filter(q => q.lesson === i + 1 && isGrammarDrill(q)), 2, rng)).flat();
   const perCluster = (match: (q: QuestionItem) => boolean) => CLUSTERS.flatMap(([a, b]) =>
     shuffle(input.pool.filter(q => q.lesson >= a && q.lesson <= b && match(q)), rng).slice(0, 1));
@@ -99,7 +102,7 @@ export type Week0Result = {
   /** null = chưa đánh giá (không có câu). */
   listening: Tally | null;
   reading: (Tally & { weakLessons: number[] }) | null;
-  /** 'ok': phần cốt lõi đã chắc, Tuần 0 chỉ là bản nhẹ. */
+  /** 'ok': phần cốt lõi đã chắc, việc ôn chỉ là bản nhẹ. */
   verdict: 'ok' | 'review';
 };
 
@@ -112,7 +115,7 @@ export const OK_GRAMMAR_MISSES = 3;
  * Chỉ phần cốt lõi (từ cốt lõi, ngữ pháp) quyết định kết luận; nghe và đọc chỉ để tham khảo.
  */
 export function scoreTest(input: {
-  core: readonly CoreWord[]; ratings: Readonly<Record<string, Rating>>; groups: Readonly<Record<string, Group>>;
+  core: readonly Pick<CoreWord, 'targetId'>[]; ratings: Readonly<Record<string, Rating>>; groups: Readonly<Record<string, Group>>;
   answers: readonly Answer[]; sessionId: string; completedAt: string;
 }): Week0Result {
   const { core, ratings, groups, answers } = input;
@@ -165,7 +168,7 @@ export function scoreTest(input: {
   };
 }
 
-// ---- Việc của Tuần 0 ----
+// ---- Việc ôn theo kết quả ----
 
 export type TaskKind = 'vocab' | 'grammar' | 'reading' | 'listening' | 'recheck';
 export type Week0Task = { id: string; kind: TaskKind; lesson: number; targetIds: string[]; minutes: number };
@@ -181,7 +184,7 @@ export function buildTasks(result: Week0Result, answers: readonly Answer[], grou
   const lessonOf = (t: string) => Number(t.slice(6, 8));
   const tasks: Week0Task[] = [];
   const listenMiss = new Set(answers.filter(a => groups[a.questionId] === 'listening' && !a.isCorrect).map(a => clusterOf(a.lesson)));
-  for (let lesson = 1; lesson <= 12; lesson++) {
+  for (let lesson = 1; lesson <= WEEK0_LAST_LESSON; lesson++) {
     const words = result.weakWords.filter(t => lessonOf(t) === lesson);
     // Chia đều thay vì 10 + phần lẻ, để không có việc chỉ một từ.
     const size = Math.ceil(words.length / Math.ceil(words.length / VOCAB_CHUNK));
@@ -204,8 +207,24 @@ export function buildTasks(result: Week0Result, answers: readonly Answer[], grou
   return tasks;
 }
 
-/** 7 ngày ngay trước ngày bắt đầu lộ trình. */
-export const week0Window = (start: Day): { from: Day; to: Day } => ({ from: addDays(start, -WEEK0_DAYS), to: addDays(start, -1) });
+/**
+ * Việc kiểm tra thứ Hai khi đã có kết quả thật (làm sớm hay đúng ngày): bằng chứng thủ công có sẵn của lộ trình,
+ * với mốc là lúc nộp bài. Việc đã có bất kỳ bằng chứng nào (kể cả hoàn tác) thì để người học quyết, không ghi lại.
+ */
+export function testDoneEvidence(input: {
+  works: readonly Work[]; evidence: readonly Evidence[]; result: Pick<Week0Result, 'completedAt'> | null; enrollmentId: string;
+}): EvidenceRequest | null {
+  const { result } = input;
+  // Việc kế nhiệm (dời sang ngày khác) giữ templateId, nên chỉ xét việc còn mở.
+  const work = input.works.find(w => w.templateId === WEEK1_TEST_ID && ['pending', 'active'].includes(w.status));
+  if (!work || !result) return null;
+  if (input.evidence.some(e => e.workId === work.id)) return null;
+  const id = 'week0-test:' + work.id;
+  return { id, requestId: id, enrollmentId: input.enrollmentId, workId: work.id, at: result.completedAt, source: 'manual', targetIds: [...work.targetIds] };
+}
+
+/** Thứ Hai đến thứ Bảy của tuần 1 (Chủ nhật nghỉ). */
+export const week0Window = (start: Day): { from: Day; to: Day } => ({ from: start, to: addDays(start, WEEK0_DAYS - 1) });
 
 export type TodayPlan =
   | { status: 'upcoming'; from: Day }
@@ -215,7 +234,8 @@ export type TodayPlan =
 /**
  * Phần của hôm nay = số phút còn lại chia đều cho số ngày còn lại, nên bỏ một ngày thì việc tự dồn sang các ngày sau.
  * Tính trên việc chưa xong tính đến đầu hôm nay, để danh sách hôm nay không co lại khi làm xong từng việc.
- * Việc kiểm tra lại từ yếu chỉ vào ngày cuối. Ngày đầu có thể ngắn hơn 7 ngày nếu làm bài kiểm tra muộn.
+ * Mỗi ngày không quá WEEK0_DAILY_CAP phút; phần dư không dồn vào ngày cuối mà trở về thẻ đến hạn (FSRS).
+ * Việc kiểm tra lại từ yếu chỉ vào ngày cuối (thứ Bảy). Ngày đầu có thể ngắn hơn 6 ngày nếu làm bài kiểm tra muộn.
  */
 export function todayPlan(input: {
   tasks: readonly Week0Task[]; doneOn: ReadonlyMap<string, Day>; today: Day; start: Day; testedOn: Day;
@@ -229,14 +249,16 @@ export function todayPlan(input: {
   const pending = input.tasks.filter(t => open(t) && (t.kind !== 'recheck' || last));
   const daysLeft = daysBetween(input.today, win.to) + 1;
   const total = pending.reduce((s, t) => s + t.minutes, 0);
-  const target = Math.ceil(total / daysLeft);
-  const tasks: Week0Task[] = [];
+  const target = Math.min(Math.ceil(total / daysLeft), WEEK0_DAILY_CAP);
+  // Kiểm tra lại được giữ chỗ trước để các việc khác không lấp hết trần của ngày cuối.
+  const chosen = new Set<Week0Task>();
   let acc = 0;
-  for (const t of pending) {
-    if (tasks.length && acc >= target && t.kind !== 'recheck') continue;
-    tasks.push(t);
+  for (const t of [...pending.filter(t => t.kind === 'recheck'), ...pending.filter(t => t.kind !== 'recheck')]) {
+    if (t.kind !== 'recheck' && chosen.size && (acc >= target || acc + t.minutes > WEEK0_DAILY_CAP)) continue;
+    chosen.add(t);
     acc += t.minutes;
   }
+  const tasks = pending.filter(t => chosen.has(t));
   const left = input.tasks.filter(t => !input.doneOn.get(t.id)).length;
   return { status: 'active', day: daysBetween(from, input.today) + 1, days: daysBetween(from, win.to) + 1, tasks, left };
 }

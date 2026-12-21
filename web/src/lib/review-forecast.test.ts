@@ -4,7 +4,7 @@ import { forecastDayLabel, reviewForecast } from './review-forecast.ts';
 
 // Thứ Sáu 23/10/2026, giờ địa phương.
 const NOW = new Date(2026, 9, 23, 14, 30);
-const counts = (dates: Date[]) => reviewForecast(dates, NOW).map((d) => d.count);
+const counts = (dates: Date[]) => reviewForecast(dates, NOW).map((d) => d.count + d.later);
 
 test('mảng rỗng cho đúng 7 số 0', () => {
   assert.deepEqual(counts([]), [0, 0, 0, 0, 0, 0, 0]);
@@ -29,4 +29,10 @@ test('ngày cuối cùng tính, ngày thứ 8 bỏ qua', () => {
 test('nhãn: Hôm nay rồi thứ viết tắt', () => {
   const labels = reviewForecast([], NOW).map(forecastDayLabel);
   assert.deepEqual(labels, ['Hôm nay', 'T7', 'CN', 'T2', 'T3', 'T4', 'T5']);
+});
+
+test('ô hôm nay tách đến hạn ngay khỏi hẹn lát nữa', () => {
+  const [today] = reviewForecast([new Date(2026, 9, 23, 8), new Date(2026, 9, 23, 20)], NOW);
+  assert.equal(today.count, 1);
+  assert.equal(today.later, 1);
 });

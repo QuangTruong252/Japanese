@@ -13,7 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { db } from '@/lib/db';
 import type { DictationSession } from '@/lib/dictation-session';
 import { updateDictation } from '@/lib/dictation-store';
-import { lessonSetHref } from '@/lib/lesson-set';
+import { lessonSetHref } from '@/lib/lesson-set-core';
 import { particleHint } from '@/lib/practice-draft';
 import { hasClip, playClip, stopClip } from '@/lib/audio-clip';
 import { hasJapaneseVoice } from '@/lib/tts';

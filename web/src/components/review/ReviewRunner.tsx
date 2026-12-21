@@ -442,7 +442,6 @@ export function ReviewRunner({
 
     return (
       <>
-      {roadmap && savedSession && <RoadmapReturn remaining={roadmapLeft} />}
       <SessionResult
         session={displaySession}
         incorrectQuestions={incorrectQuestions}
@@ -458,6 +457,7 @@ export function ReviewRunner({
         isPlanLoading={isPlanLoading}
         blockedReason={nextBatchPlan?.blockedReason}
         roadmap={roadmap ? { committed: savedSession !== null, remaining: roadmapLeft } : undefined}
+        notice={roadmap && savedSession ? <RoadmapReturn remaining={roadmapLeft} /> : undefined}
       />
       </>
     );

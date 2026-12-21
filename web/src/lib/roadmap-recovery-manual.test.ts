@@ -21,7 +21,7 @@ const addDays = (day: string, n: number) =>
 let sources: { plan: Plan; catalog: Catalog } | null = null;
 
 async function harness() {
-  sources ??= value(await loadRoadmapSources());
+  sources ??= value(await loadRoadmapSources('original'));
   const { plan, catalog } = sources;
   await Promise.all(db.tables.map(t => t.clear()));
   let clock = new Date(plan.start + 'T05:00:00Z');

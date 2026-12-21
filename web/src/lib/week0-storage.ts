@@ -13,7 +13,7 @@ export type Week0State = {
   /** Bước quét từ: targetId → tự đánh giá. */
   ratings: Record<string, Rating>;
   /** Phiên kiểm tra đã dựng; chấm khi phiên này được lưu. */
-  test: { sessionId: string; groups: Record<string, Group> } | null;
+  test: { sessionId: string; groups: Record<string, Group>; lastLesson?: number } | null;
   result: Week0Result | null;
   tasks: Week0Task[];
   /** Việc luyện → phiên đã mở cho nó; việc xong khi phiên này lưu xong. */

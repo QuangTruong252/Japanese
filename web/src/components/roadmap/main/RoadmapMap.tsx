@@ -151,7 +151,7 @@ export function RoadmapMap({
                 <PhaseArt id={phase.id} asset={art?.[phase.id]} />
                 <span className="min-w-0 flex-1">
                   <span className="block font-serif text-lg leading-snug font-semibold text-foreground">{copy.title}</span>
-                  <span className="block text-base text-muted-foreground">{noBreak(copy.scope)}</span>
+                  <span className="block text-base text-muted-foreground">{noBreak(phase.id === 'n5' ? phase.summary : copy.scope)}</span>
                 </span>
                 {open && !wide ? (
                   <ChevronUp className="size-5 shrink-0 self-start text-muted-foreground" aria-hidden="true" />
@@ -193,7 +193,7 @@ export function RoadmapMap({
   const detail = shown ? (
     <section id={detailId} aria-label={PHASE_COPY[shown.id].title} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
       <h2 className="font-serif text-xl font-semibold text-foreground">{PHASE_COPY[shown.id].title}</h2>
-      <p className="mb-4 text-muted-foreground">{noBreak(PHASE_COPY[shown.id].scope)}</p>
+      <p className="mb-4 text-muted-foreground">{noBreak(shown.id === 'n5' ? shown.summary : PHASE_COPY[shown.id].scope)}</p>
       <PhaseDetail phase={shown} milestones={milestones} week={targetWeek[shown.id]} onWeek={onWeek} />
     </section>
   ) : (

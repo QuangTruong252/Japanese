@@ -159,7 +159,10 @@ test('work access: only a stale active launchable work with a valid draft may re
   const at = (w: Work, resumable?: boolean) => workAccess({ work: w, enrollment: e, today, latestManual: null, resumable });
   assert.deepEqual(at(old), { ok: true, action: 'none' });
   assert.deepEqual(at(old, true), { ok: true, action: 'resume' });
-  assert.deepEqual(at({ ...old, status: 'pending' }, true), { ok: true, action: 'none' });
+  // Việc pending của ngày đã qua học được ngay (học muộn); ngày tương lai vẫn chỉ xem.
+  assert.deepEqual(at({ ...old, status: 'pending' }), { ok: true, action: 'start' });
+  assert.deepEqual(at({ ...old, status: 'pending', mode: 'manual' }), { ok: true, action: 'none' });
+  assert.deepEqual(at({ ...old, status: 'pending', day: '2027-01-06' }), { ok: true, action: 'none' });
   assert.deepEqual(at({ ...old, mode: 'manual' }, true), { ok: true, action: 'none' });
   assert.deepEqual(at({ ...old, day: '2027-01-06' }, true), { ok: true, action: 'none' });
 });
@@ -187,4 +190,11 @@ test('extra review shows 4 beyond the 20 batch but links only after the batch is
 
 test('preview clock follows the scenario day, real clock otherwise', () => {
   assert.equal(clockFor(true, '2027-01-04T05:00:00Z')().toISOString(), '2027-01-04T05:00:00.000Z');
+});
+
+test('review minutes follow the real card count, capped by the day slot', () => {
+  const due = work({ mode: 'due', minutes: 15, targetIds: Array.from({ length: 5 }, (_, i) => 'c' + i), completedIds: [], exemptIds: [], status: 'pending' });
+  assert.equal(remainingMinutes(due), 1);
+  assert.equal(remainingMinutes({ ...due, targetIds: Array.from({ length: 80 }, (_, i) => 'c' + i) }), 11);
+  assert.equal(remainingMinutes({ ...due, minutes: 5, targetIds: Array.from({ length: 80 }, (_, i) => 'c' + i) }), 5);
 });

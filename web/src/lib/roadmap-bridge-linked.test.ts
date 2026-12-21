@@ -98,7 +98,17 @@ test('a manual-mode, done, moved, paused or stale-catalog work does not open her
     for (const w of h.snapshots[0].work) w.day = '2027-01-03';
     kanji.status = 'pending';
   });
-  assert.equal(failure(await other.bridge.open(other.kanji.id, { lesson: 13, path: KANJI_PATH })), 'conflict:day');
+  assert.ok((await other.bridge.open(other.kanji.id, { lesson: 13, path: KANJI_PATH })).ok, 'a past day opens late');
+  assert.equal((await db.roadmapWork.get(other.kanji.id))!.status, 'active');
+
+  const future = await setup((f, kanji) => {
+    const h = f.history!;
+    h.snapshots[0].daily.day = '2027-01-05';
+    for (const w of h.snapshots[0].work) w.day = '2027-01-05';
+    kanji.status = 'pending';
+  });
+  assert.equal(failure(await future.bridge.open(future.kanji.id, { lesson: 13, path: KANJI_PATH })), 'conflict:day');
+  assert.equal((await db.roadmapWork.get(future.kanji.id))!.status, 'pending');
 });
 
 test('a started work can still be finished on a later day', async () => {
@@ -182,14 +192,14 @@ test('the learner sees which Kanji were assigned', () => {
   assert.deepEqual(assignedKanji([]), []);
 });
 
-test('crossing midnight while the catalog loads does not start yesterday\'s pending linked work, but an active one finishes late', async () => {
+test('crossing midnight while the catalog loads still opens the day\'s pending linked work late, and an active one finishes late', async () => {
   const { f, store, kanji } = await setup();
   let now = new Date('2027-01-04T16:59:59.999Z'); // 23:59:59 in Asia/Bangkok
   const slow = createLinkedBridge({
     store, now: () => now, catalog: async () => { now = new Date('2027-01-04T17:00:00.001Z'); return f.inputs.catalog; },
   });
-  assert.equal(failure(await slow.open(kanji.id, { lesson: 13, path: KANJI_PATH })), 'conflict:day');
-  assert.equal((await db.roadmapWork.get(kanji.id))!.status, 'pending');
+  assert.ok((await slow.open(kanji.id, { lesson: 13, path: KANJI_PATH })).ok);
+  assert.equal((await db.roadmapWork.get(kanji.id))!.status, 'active');
 
   const started = await setup((_f, k) => { Object.assign(k, { status: 'active', resumeKey: k.id + ':session' }); });
   now = new Date('2027-01-04T16:59:59.999Z');

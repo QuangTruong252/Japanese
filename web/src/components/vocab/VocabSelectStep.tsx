@@ -62,7 +62,18 @@ export function VocabSelectStep({
     <div className="w-full min-w-0 space-y-8 py-4">
       <PageTitle title={`Học từ vựng bài ${lessonNumber}`} meta={lessonTitle} />
 
-      {draft && !loading && (
+      {/* Chưa tải xong thì cả vùng chọn (hộp nháp + danh sách) là một khung xương duy nhất, rồi được thay nguyên
+          khối: hộp nháp và danh sách cùng xuất hiện trong một khung hình, không có phần tử nào bị đẩy xuống. */}
+      {loading ? (
+        <div className="space-y-2" aria-label="Đang tải tiến độ từ vựng">
+          <Skeleton className="h-24 w-full rounded-xl" />
+          <Skeleton className="h-24 w-full rounded-xl" />
+          <Skeleton className="h-24 w-full rounded-xl" />
+          <Skeleton className="h-24 w-full rounded-xl" />
+        </div>
+      ) : (
+        <>
+      {draft && (
         <section
           aria-label="Lượt học đang dở"
           className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between"
@@ -97,14 +108,7 @@ export function VocabSelectStep({
           ))}
         </div>
 
-        {loading ? (
-          <div className="space-y-2" aria-label="Đang tải tiến độ từ vựng">
-            <Skeleton className="h-24 w-full rounded-xl" />
-            <Skeleton className="h-24 w-full rounded-xl" />
-            <Skeleton className="h-24 w-full rounded-xl" />
-          </div>
-        ) : (
-          <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-3 md:space-y-0 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-3 md:space-y-0 lg:grid-cols-3 xl:grid-cols-4">
             {entries.map(({ targetId, word, reviewItem }) => {
               const hasMeaning = Boolean(word.meaning.vi.trim());
               const selected = selectedIds.has(targetId);
@@ -164,7 +168,6 @@ export function VocabSelectStep({
               );
             })}
           </ul>
-        )}
       </section>
 
       <aside aria-label="Tóm tắt phiên học" className="sticky top-16 hidden lg:block">
@@ -181,11 +184,16 @@ export function VocabSelectStep({
         </Ticket>
       </aside>
       </div>
+        </>
+      )}
 
-      <section aria-labelledby="memory-title">
-        <SectionHeader id="memory-title" title="Theo dõi khả năng ghi nhớ" />
-        <MemoryRankings entries={entries} />
-      </section>
+      {/* Chỉ dựng khi đã tải: lúc đang tải nó sẽ nằm ngay dưới khung xương rồi bị danh sách thật đẩy xuống. */}
+      {!loading && (
+        <section aria-labelledby="memory-title">
+          <SectionHeader id="memory-title" title="Theo dõi khả năng ghi nhớ" />
+          <MemoryRankings entries={entries} />
+        </section>
+      )}
     </div>
   );
 }

@@ -288,15 +288,15 @@ test('vocab undo of a first rating resets the card with a newer row instead of d
   assert.equal((latest.payload as { reviewItems: ReviewItem[] }).reviewItems[0].updatedAt, card.updatedAt);
 });
 
-test('crossing midnight while the catalog loads does not start yesterday\'s unstarted work', async () => {
+test('crossing midnight while the catalog loads still opens the unstarted work late, on its own id', async () => {
   let now = new Date('2027-01-04T16:59:59.000Z'); // 23:59:59 in Asia/Bangkok
   const s = await dueSetup({ clock: () => now });
   const slow = createRoadmapBridge({
     catalog: async () => { now = new Date('2027-01-04T17:00:01.000Z'); return s.f.inputs.catalog; },
     now: () => now, storage: s.storage,
   });
-  assert.equal(why(await slow.open(s.w.id, { mode: 'due' })), 'conflict:day');
-  assert.equal((await db.roadmapWork.get(s.w.id))!.status, 'pending');
+  assert.equal(value(await slow.open(s.w.id, { mode: 'due' })).work.id, s.w.id);
+  assert.equal((await db.roadmapWork.get(s.w.id))!.status, 'active');
 });
 
 test('a started work can still be finished after midnight', async () => {

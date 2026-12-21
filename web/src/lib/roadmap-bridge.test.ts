@@ -110,7 +110,7 @@ test('open blocks wrong links before any write', async () => {
   assert.deepEqual(r.ok ? 'ok' : r.code + ':' + r.detail, 'conflict:revision');
 });
 
-test('open refuses a paused enrollment and yesterday\'s unstarted work', async () => {
+test('open refuses a paused enrollment and a future day, but opens yesterday\'s unstarted work on its own id', async () => {
   const paused = await open(f => { f.history!.enrollment.state = 'paused'; });
   const r = await paused.bridge.open(paused.vocabId, { mode: 'vocab', lesson: 13 });
   assert.deepEqual(r.ok ? 'ok' : r.detail, 'paused');
@@ -120,8 +120,19 @@ test('open refuses a paused enrollment and yesterday\'s unstarted work', async (
     Object.assign(f.history!.snapshots[0].work[1], { status: 'pending', completedIds: [], exemptIds: [] });
     delete f.history!.snapshots[0].work[1].resumeKey;
   });
-  const l = await late.bridge.open(late.vocabId, { mode: 'vocab', lesson: 13 });
-  assert.deepEqual(l.ok ? 'ok' : l.code + ':' + l.detail, 'conflict:day');
+  const l = value(await late.bridge.open(late.vocabId, { mode: 'vocab', lesson: 13 }));
+  assert.equal(l.work.id, late.vocabId);
+  assert.equal(l.work.status, 'active');
+  assert.equal((await db.roadmapWork.get(late.vocabId))!.status, 'active');
+  const future = await open(f => {
+    for (const w of f.history!.snapshots[0].work) w.day = '2027-01-05';
+    f.history!.snapshots[0].daily.day = '2027-01-05';
+    Object.assign(f.history!.snapshots[0].work[1], { status: 'pending', completedIds: [], exemptIds: [] });
+    delete f.history!.snapshots[0].work[1].resumeKey;
+  });
+  const fr = await future.bridge.open(future.vocabId, { mode: 'vocab', lesson: 13 });
+  assert.deepEqual(fr.ok ? 'ok' : fr.code + ':' + fr.detail, 'conflict:day');
+  assert.equal((await db.roadmapWork.get(future.vocabId))!.status, 'pending');
 });
 
 test('vocab rating is atomic, idempotent under double submit, and undoable', async () => {

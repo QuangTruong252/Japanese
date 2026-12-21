@@ -8,7 +8,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { Day, DayTemplate, Failure, PlanWeek, Work } from '@/lib/roadmap-contract';
 import {
-  ROUTES, WEEKDAY_SHORT, dayProgress, extraReview, formatDM, formatDay, launchable, noBreak, progressText, todayView,
+  ROUTES, WEEKDAY_SHORT, cardsLeft, dayProgress, extraReview, formatDM, formatDay, launchable, noBreak, progressText, todayView,
   visibleWork, waitingFor, weekdayIndex, type TodayView,
 } from '@/lib/roadmap-main';
 import type { RoadmapState } from './types';
@@ -38,8 +38,12 @@ export type TodayBlockProps = {
   extraReviewHref?: string;
   /** Lối học tự do (Cách luyện, nháp khác, phần bài, ôn tự do) do trang chủ cung cấp. */
   freeStudy?: ReactNode;
-  /** Thêm dưới thẻ "Bắt đầu sau N ngày" (Tuần 0). */
+  /** Thêm dưới thẻ "Bắt đầu sau N ngày" (ôn theo kết quả). */
   beforeStart?: ReactNode;
+  /** Dưới "Việc hôm nay": hàng đợi ôn theo kết quả của tuần 1, không tính vào tiến độ. */
+  afterWork?: ReactNode;
+  /** Việc tự xác nhận mà trang riêng làm được ngay: nút chính đi thẳng tới đó thay vì trang chi tiết việc. */
+  directLink?: (work: Work) => { href: string; label: string } | null;
 };
 
 const ctaCls = cn(buttonVariants({ size: 'quiz' }), 'w-full');
@@ -70,13 +74,18 @@ function Main({ view, props, weekNo }: { view: TodayView; props: TodayBlockProps
       const { work } = view;
       const label = view.kind === 'resume' ? 'Tiếp tục học' : 'Bắt đầu';
       return (
-        <Card title={work.title} line={view.minutes > 0 ? noBreak('Còn khoảng ' + view.minutes + ' phút') : null}>
+        <Card title={work.title} line={view.minutes > 0 ? noBreak(
+          (work.mode === 'due' && cardsLeft(work) > 0 ? cardsLeft(work) + ' thẻ · ' : '') + 'Còn khoảng ' + view.minutes + ' phút',
+        ) : null}>
           {launchable(work) ? (
             <button type="button" disabled={props.startingId === work.id} onClick={() => props.onStart(work)} className={ctaCls}>
               {props.startingId === work.id ? 'Đang mở' : label}
               <ArrowRight aria-hidden="true" />
             </button>
-          ) : link(ROUTES.work(work.id), 'Xem việc')}
+          ) : (() => {
+            const direct = props.directLink?.(work);
+            return direct ? link(direct.href, direct.label) : link(ROUTES.work(work.id), 'Xem việc');
+          })()}
         </Card>
       );
     }
@@ -108,8 +117,13 @@ function Main({ view, props, weekNo }: { view: TodayView; props: TodayBlockProps
     case 'before':
       return (
         <>
-          <Card title={noBreak('Bắt đầu sau ' + view.days + ' ngày')}>{link(ROUTES.map, 'Xem lộ trình', false)}</Card>
-          {props.beforeStart && <div className="mt-8">{props.beforeStart}</div>}
+          {/* Chỉ một dòng phụ: việc của hôm nay (nếu có) đứng trước, không bị thẻ lớn chen giữa. */}
+          <p className="text-sm text-muted-foreground">
+            {noBreak('Lộ trình bắt đầu sau ' + view.days + ' ngày')}
+            {' · '}
+            <Link href={ROUTES.map} className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">Xem lộ trình</Link>
+          </p>
+          {props.beforeStart && <div className="mt-6">{props.beforeStart}</div>}
         </>
       );
     case 'ended':
@@ -224,6 +238,7 @@ export function TodayBlock(props: TodayBlockProps) {
           )}
         </section>
       )}
+      {props.afterWork}
 
       {week && (
         <section aria-labelledby="today-week">

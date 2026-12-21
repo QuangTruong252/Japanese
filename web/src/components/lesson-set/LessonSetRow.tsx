@@ -2,7 +2,7 @@
 
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { ListRow } from '@/components/PaperKit';
-import { lessonSetHref } from '@/lib/lesson-set';
+import { lessonSetHref } from '@/lib/lesson-set-core';
 import { useLessonSet } from './useLessonSet';
 
 /** Lối vào màn Bài tập ở trang bài học; chữ phụ chỉ hiện sau khi biết bài có mấy phần. */

@@ -20,7 +20,7 @@ const addDays = (day: string, n: number) =>
 
 let sources: { plan: Plan; catalog: Catalog } | null = null;
 async function real() {
-  sources ??= value(await loadRoadmapSources());
+  sources ??= value(await loadRoadmapSources('original'));
   return sources;
 }
 

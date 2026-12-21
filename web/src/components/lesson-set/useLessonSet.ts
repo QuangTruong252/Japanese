@@ -1,9 +1,13 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { loadLessonSetRecords, type LessonSetRecordsResult } from '@/lib/lesson-set-store';
-import { nextPart, partAttempts, partCounts, partPoolSizes, partScores, visibleParts, weakestPart } from '@/lib/lesson-set';
+import { nextPart, partAttempts, partScores, visibleParts, weakestPart } from '@/lib/lesson-set-core';
+import type { PracticeLessonSetPart, QuestionItem } from '@/types';
+
+type PartCounts = Record<PracticeLessonSetPart, number>;
+type PartPoolSizes = PartCounts;
 import { useQuestionPool } from '@/lib/use-question-pool';
 
 /** Số câu từng phần, điểm lần gần nhất và phiên dở của bài N; dùng chung cho màn Bài tập và dòng lối vào ở trang bài. */
@@ -16,8 +20,20 @@ export function useLessonSet(lesson: number) {
   const retry = useCallback(() => { setAttempt((n) => n + 1); retryPool(); }, [retryPool]);
 
   const current = records?.lesson === lesson ? records : undefined;
-  const counts = useMemo(() => (pool.loading || pool.error ? null : partCounts(lesson, pool.questions)), [lesson, pool.loading, pool.error, pool.questions]);
-  const poolSizes = useMemo(() => (pool.loading || pool.error ? null : partPoolSizes(lesson, pool.questions)), [lesson, pool.loading, pool.error, pool.questions]);
+  // Đếm số câu cần kho nghe/đọc/dịch; nạp động để trang bài không gánh kho này trong bundle đầu.
+  const [sizes, setSizes] = useState<{ lesson: number; questions: QuestionItem[]; counts: PartCounts; poolSizes: PartPoolSizes } | null>(null);
+  const ready = !pool.loading && !pool.error;
+  useEffect(() => {
+    if (!ready) return;
+    let live = true;
+    import('@/lib/lesson-set').then((m) => {
+      if (live) setSizes({ lesson, questions: pool.questions, counts: m.partCounts(lesson, pool.questions), poolSizes: m.partPoolSizes(lesson, pool.questions) });
+    });
+    return () => { live = false; };
+  }, [ready, lesson, pool.questions]);
+  const fresh = ready && sizes?.lesson === lesson && sizes.questions === pool.questions ? sizes : null;
+  const counts = fresh?.counts ?? null;
+  const poolSizes = fresh?.poolSizes ?? null;
   const parts = useMemo(() => (counts ? visibleParts(counts) : []), [counts]);
   const scores = useMemo(() => (current?.value ? partScores(lesson, parts, current.value) : {}), [lesson, parts, current]);
   const attempts = useMemo(() => (current?.value ? partAttempts(lesson, parts, current.value) : {}), [lesson, parts, current]);

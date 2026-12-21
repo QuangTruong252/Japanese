@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, ArrowRight, Check, CheckCircle2, X } from 'lucide-react';
@@ -15,12 +15,12 @@ import {
   savePracticeDraft,
   PRACTICE_DRAFT_VERSION,
 } from '@/lib/practice-draft';
-import { checkpointConfig, isCheckpointPassed, selectCheckpointQuestions } from '@/lib/checkpoint';
+import { checkpointConfig, isCheckpointPassed, selectCheckpointQuestions, showsPace } from '@/lib/checkpoint';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import { WEEK0_HREF } from '@/lib/week0-storage';
-import { CHECKPOINT_PART, lessonSetHref, partPoolSizes, practiceConfig, selectPracticeQuestions, type PracticePart } from '@/lib/lesson-set';
+import { CHECKPOINT_PART, lessonSetHref } from '@/lib/lesson-set-core';
+import { practiceConfig, selectPracticeQuestions, type PracticePart } from '@/lib/lesson-set-practice';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
-import { generateQuestions } from '@/lib/questions';
 import { containsJapanese } from '@/lib/japanese';
 import { answerText, userAnswerFor } from '@/lib/practice';
 import type { MatchingMistake, PracticeConfig, PracticeSession, QuestionItem } from '@/types';
@@ -48,6 +48,7 @@ export function SessionResult({
   blockedReason,
   completedQuestionIds,
   roadmap,
+  notice,
 }: {
   session: PracticeSession;
   incorrectQuestions: QuestionItem[];
@@ -68,6 +69,8 @@ export function SessionResult({
    * lối ghi nháp tự do (nó sẽ đè phiên tự do người học đang giữ).
    */
   roadmap?: { committed: boolean; remaining: number };
+  /** Dải thông báo ở đầu nội dung; phải nằm trong lớp phủ toàn màn thì mới không bị che. */
+  notice?: ReactNode;
 }) {
   const router = useRouter();
   const [loadingMore, setLoadingMore] = useState(false);
@@ -138,8 +141,10 @@ export function SessionResult({
     setMoreError('');
     try {
       const targetLesson = config.lessonSet.lesson;
-      const [lessonData, vocabMap] = await Promise.all([loadLessons([targetLesson]), loadVocabMap([targetLesson])]);
+      const [lessonData, vocabMap, { generateQuestions }] = await Promise.all([loadLessons([targetLesson]), loadVocabMap([targetLesson]), import('@/lib/questions')]);
       const pool = generateQuestions(lessonData, vocabMap);
+      // partPoolSizes cần kho nghe/đọc/dịch; chỉ nạp khi người học bấm luyện thêm.
+      const { partPoolSizes } = await import('@/lib/lesson-set');
       let nextQuestions: QuestionItem[];
       let nextConfig: PracticeConfig;
       if (roundPart) {
@@ -172,10 +177,15 @@ export function SessionResult({
   };
 
   const minutes = Math.max(1, Math.round(session.durationSeconds / 60));
-  const durationText = `${minutes} phút`;
+  // Tốc độ chỉ có nghĩa với phiên chốt bài và bài tập tổng hợp; các phần của Bài tập bài N có độ dài khác nhau.
+  const paced = showsPace(config, isDue) && session.totalQuestions > 0 && session.durationSeconds > 0;
+  const durationText = `${minutes} phút` + (paced ? ` · ${Math.round(session.durationSeconds / session.totalQuestions)} giây/câu` : '');
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 md:max-w-[760px] pb-12 pt-3 sm:px-6">
+    // Phủ toàn màn như SessionShell: khung phiên đã ẩn menu, nên kết quả không được chừa lề cho sidebar của layout.
+    <main className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-background pb-[env(safe-area-inset-bottom,0px)]">
+    <div className="mx-auto w-full max-w-2xl px-4 md:max-w-[760px] pb-12 pt-3 sm:px-6">
+      {notice}
       {/* Thông báo tiếp cận cho Screen Reader */}
       <div role="status" className="sr-only">
         {isDue
@@ -300,7 +310,7 @@ export function SessionResult({
                 className="w-full font-semibold"
                 onClick={() => router.push(config?.source === 'tuan-0' ? WEEK0_HREF : practiceHref)}
               >
-                {config?.source === 'tuan-0' ? 'Về Tuần 0' : config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp'}
+                {config?.source === 'tuan-0' ? 'Về kiểm tra bài 1–14' : config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp'}
                 <ArrowRight aria-hidden="true" />
               </Button>
             )}
@@ -464,6 +474,7 @@ export function SessionResult({
           <ListRow href="/" icon={<FeatureIcon name="home" />} title="Về Hôm nay" />
         </div>
       </div>
+    </div>
     </main>
   );
 }

@@ -1,17 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo, useId } from 'react';
+import { useState, useEffect, useRef, useMemo, useId, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, X, CornerDownLeft, ArrowDown, ArrowUp, AlertCircle, RotateCw } from 'lucide-react';
 import { useUIStore } from '@/lib/store';
-import {
-  buildSearchIndex,
-  getCachedSearchIndex,
-  getFeatureEntries,
-  executeSearch,
-  type SearchEntry,
-  type SearchKind,
-} from '@/lib/search';
+import type { SearchEntry, SearchKind } from '@/lib/search';
 import { Furigana } from '@/components/Furigana';
 import { formatOptionalBrackets, stripFurigana } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
@@ -42,6 +35,12 @@ function navigate(router: ReturnType<typeof useRouter>, href: string) {
   }
 }
 
+// lib/search kéo cả kho từ vựng/kanji; nạp động ở lần mở hộp tìm đầu tiên để layout không phải gánh.
+type SearchApi = typeof import('@/lib/search');
+// Giữ module đã nạp ở cấp module để mở lại hộp tìm không qua khung "đang tải".
+let loadedApi: SearchApi | null = null;
+const loadSearch = () => import('@/lib/search').then((m) => (loadedApi = m));
+
 const SUGGESTIONS = ['学生', 'がくせい', 'gakusei', 'hoc sinh', 'tra cứu'];
 
 interface SearchModalInnerProps {
@@ -52,11 +51,11 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
   const router = useRouter();
   const listboxId = useId();
 
-  const cached = getCachedSearchIndex();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [entries, setEntries] = useState<SearchEntry[]>(() => cached ?? getFeatureEntries());
-  const [isLoadingIndex, setIsLoadingIndex] = useState(() => !cached);
+  const [api, setApi] = useState<SearchApi | null>(loadedApi);
+  const [entries, setEntries] = useState<SearchEntry[]>(() => loadedApi?.getCachedSearchIndex() ?? loadedApi?.getFeatureEntries() ?? []);
+  const [isLoadingIndex, setIsLoadingIndex] = useState(() => !loadedApi?.getCachedSearchIndex());
   const [hasIndexError, setHasIndexError] = useState(false);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -73,48 +72,49 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
     };
   }, []);
 
-  // 2. Nạp dữ liệu chỉ mục lazy khi modal mở (nếu chưa có cache)
-  useEffect(() => {
-    if (cached) return;
-    let active = true;
-    buildSearchIndex()
-      .then((data) => {
-        if (active) {
-          setEntries(data);
-          setIsLoadingIndex(false);
+  // 2. Nạp module tìm kiếm và chỉ mục lazy khi modal mở (chỉ mục có cache thì dùng luôn)
+  const loadIndex = useCallback((isActive: () => boolean) => {
+    loadSearch()
+      .then(async (m) => {
+        if (!isActive()) return;
+        setApi(m);
+        try {
+          const data = m.getCachedSearchIndex() ?? (await m.buildSearchIndex());
+          if (isActive()) setEntries(data);
+        } catch {
+          if (isActive()) {
+            setHasIndexError(true);
+            setEntries(m.getFeatureEntries());
+          }
         }
+        if (isActive()) setIsLoadingIndex(false);
       })
       .catch(() => {
-        if (active) {
+        if (isActive()) {
           setHasIndexError(true);
-          setEntries(getFeatureEntries());
           setIsLoadingIndex(false);
         }
       });
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    loadIndex(() => active);
     return () => {
       active = false;
     };
-  }, [cached]);
+  }, [loadIndex]);
 
   const handleRetry = () => {
     setIsLoadingIndex(true);
     setHasIndexError(false);
-    buildSearchIndex()
-      .then((data) => {
-        setEntries(data);
-        setIsLoadingIndex(false);
-      })
-      .catch(() => {
-        setHasIndexError(true);
-        setEntries(getFeatureEntries());
-        setIsLoadingIndex(false);
-      });
+    loadIndex(() => true);
   };
 
   // 3. Thực thi tìm kiếm
   const { results, totalMatches } = useMemo(() => {
-    return executeSearch(entries, query);
-  }, [entries, query]);
+    return api ? api.executeSearch(entries, query) : { results: [], totalMatches: 0 };
+  }, [api, entries, query]);
 
   // Cuộn mục active vào tầm nhìn
   useEffect(() => {

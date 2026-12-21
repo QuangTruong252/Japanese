@@ -2,18 +2,30 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { TodayBlock } from '@/components/roadmap/main/TodayBlock';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { ListRow } from '@/components/PaperKit';
+import { buttonVariants } from '@/components/ui/button';
+import { useDueSummary } from '@/lib/use-due-summary';
+import { useDueClock } from '@/lib/use-due-clock';
+import { decemberActivities } from '@/lib/roadmap-december';
+import { WEEK1_TEST_ID } from '@/lib/roadmap-n5';
 import { BlockSkeleton, ErrorNotice } from '@/components/roadmap/main/shared';
 import { useRoadmap, type RoadmapState } from '@/components/roadmap/Provider';
 import { ManualRecovery } from '@/components/roadmap/recovery/ManualRecovery';
 import { Week0Today } from '@/components/roadmap/week0/Week0Today';
+import { useWeek0 } from '@/components/roadmap/week0/use-week0';
+import { testDoneEvidence } from '@/lib/week0';
+import { WEEK0_HREF } from '@/lib/week0-storage';
 import { useRoadmapEnv } from '@/components/roadmap/Root';
 import type { ChangeSet, Day, Failure, Work } from '@/lib/roadmap-contract';
 import {
   keepRestOpen, dayInZone, launchReason, movedTo, planShift, staleResume, startWork, templateFor,
   unplacedOpen, waitingByDay, weekOfPlan,
 } from '@/lib/roadmap-integration';
-import { clockFor, remainingMinutes } from '@/lib/roadmap-main';
+import { clockFor, dueMinutes, noBreak, remainingMinutes } from '@/lib/roadmap-main';
 import { isReservedDay } from '@/lib/roadmap-recovery';
+import { cn } from '@/lib/utils';
 import { useAlive, useCalendar, useGuard, useHistory } from './hooks';
 
 const OPEN = ['pending', 'active', 'blocked'];
@@ -33,6 +45,8 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
   const shift = planShift(plan, enrollment);
   const template = templateFor(plan, shift, today);
   const rawWeek = weekOfPlan(plan, shift, today);
+  // Tổng thẻ đến hạn dùng chung với huy hiệu và /on-tap; 0 thẻ thì không hiện dòng ôn.
+  const dueCount = useDueSummary(useDueClock()).dueNow;
 
   // ---- Lập ngày ----
   const [ensureError, setEnsureError] = useState<{ key: string; failure: Failure } | null>(null);
@@ -75,6 +89,21 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, ensureKey, enrollment?.id]);
 
+  // ---- Kiểm tra đầu tuần 1 đã làm thì việc thứ Hai tự xong ----
+  const week0Result = useWeek0().result;
+  const autoDone = useRef(new Set<string>());
+  useEffect(() => {
+    if (env.preview || !enrollment || enrollment.state !== 'active' || !history) return;
+    const works = history.snapshots.flatMap(s => s.work);
+    const request = testDoneEvidence({ works, evidence: history.evidence, result: week0Result, enrollmentId: enrollment.id });
+    const work = request && works.find(w => w.id === request.workId);
+    if (!work || !request || autoDone.current.has(request.requestId)) return;
+    autoDone.current.add(request.requestId);
+    void store.record(request, work.version).then(r => { if (r.ok) hist.reload(); else autoDone.current.delete(request.requestId); });
+    // store và hist.reload đổi theo mỗi lần vẽ; việc ghi chỉ phụ thuộc lịch sử và kết quả.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [history, week0Result, enrollment?.id, enrollment?.state, env.preview]);
+
   // ---- Mở phiên ----
   const guard = useGuard();
   const alive = useAlive();
@@ -108,6 +137,8 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
     [history, today, enrollment, env],
   );
 
+  // Việc kiểm tra thứ Hai còn mở trong danh sách thì lối vào riêng của Kiểm tra bài 1–14 chỉ làm trùng.
+  const testInList = rm.status === 'ready' && rm.snapshot.work.some(w => w.templateId === WEEK1_TEST_ID && ['pending', 'active'].includes(w.status));
   const ensureHere = ensureError && ensureError.key === ensureKey ? ensureError.failure : null;
   const state: RoadmapState = ensureHere && (rm.status === 'empty' || reserved) ? { status: 'error', error: ensureHere }
     : reserved ? { status: 'loading' }
@@ -174,8 +205,34 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
     rm.snapshot.work.some(w => OPEN.includes(w.status));
   const canRecover = !!enrollment && enrollment.state === 'active' && !!history && (unplacedOpen(history) > 0 ||
     history.snapshots.some(sn => sn.daily.day < today && sn.work.some(w => OPEN.includes(w.status))));
+  const activities = !env.preview && enrollment?.state === 'active' && today < enrollment.start
+    ? decemberActivities(today) : [];
+  const rows: [string, string, string?][] = [
+    ...(activities.length > 0 && dueCount > 0
+      ? [['Ôn ' + dueCount + ' thẻ đến hạn', '/on-tap', noBreak('Khoảng ' + dueMinutes(dueCount) + ' phút')] as [string, string, string]]
+      : []),
+    ...activities,
+  ];
   return (
     <div className="space-y-3">
+      {activities.length > 0 && (
+        <section className="space-y-2" aria-label="Học trước lộ trình">
+          <h2 className="text-lg font-semibold">Mục tiêu 31/12 · Xong bài 14</h2>
+          {rows.map(([title, href, detail], i) => i === 0 ? (
+            // Việc đầu tiên là việc nên làm trước: có nút chính, các việc sau là hàng phụ.
+            <div key={href + title} className="space-y-3 rounded-xl border border-border bg-card px-4 py-3">
+              <div>
+                <p className="font-medium text-foreground">{title}</p>
+                {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
+              </div>
+              <Link href={href} className={cn(buttonVariants({ size: 'quiz' }), 'w-full')}>
+                Bắt đầu
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          ) : <ListRow key={href + title} href={href} title={title} detail={detail} />)}
+        </section>
+      )}
       {resume && (
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 text-sm">
           <span className="min-w-0 flex-1">Phiên học dở của ngày {resume.day.slice(8)}/{resume.day.slice(5, 7)}: {resume.title}</span>
@@ -217,8 +274,11 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
         // Bản thử không mở được dữ liệu học thật nên không có lối ôn tự do.
         extraReviewHref={!env.preview && rm.status === 'ready' && rm.snapshot.outstandingDue > 0 ? '/on-tap' : undefined}
         freeStudy={freeStudy}
-        // Tuần 0 đọc dữ liệu học thật nên không có trong bản thử.
+        // Hàng đợi ôn theo kết quả đọc dữ liệu học thật nên không có trong bản thử.
         beforeStart={!env.preview && enrollment ? <Week0Today today={today} start={enrollment.start} zone={env.plan.zone} /> : undefined}
+        directLink={w => (!env.preview && w.templateId === WEEK1_TEST_ID ? { href: WEEK0_HREF, label: 'Làm bài kiểm tra' } : null)}
+        afterWork={!env.preview && enrollment && rawWeek?.week === 1 && today >= enrollment.start
+          ? <Week0Today today={today} start={enrollment.start} zone={env.plan.zone} testInList={testInList} /> : undefined}
       />
     </div>
   );

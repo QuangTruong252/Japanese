@@ -37,14 +37,14 @@ import {
   resolveReviewStartAction,
   resolveReviewSyncNotice,
 } from '@/lib/review-queue';
-import { reviewForecast } from '@/lib/review-forecast';
-import { secondsPerQuestion } from '@/lib/stats';
+import { estimateReviewMinutes } from '@/lib/review-estimate';
+import { useDueSummary } from '@/lib/use-due-summary';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { useDueQueue } from '@/lib/use-due-queue';
 import { useJapaneseVoice } from '@/lib/use-question-pool';
 import { useReviewDraft } from '@/lib/use-review-draft';
 import { cn } from '@/lib/utils';
-import type { TargetType } from '@/types';
+import type { QuestionItem, TargetType } from '@/types';
 import { ReinforcementSection } from './ReinforcementSection';
 
 const TYPE_ORDER: TargetType[] = ['vocab', 'grammar', 'kanji', 'particle', 'listening'];
@@ -125,27 +125,27 @@ export default function ReviewTodayPage() {
 
   const preview = useMemo(() => {
     if (hasVoice === null || queue.loading || queue.sessionTargetIds.size === 0) {
-      return { eligibleCount: 0, excludedAudioCount: 0 };
+      return { eligibleCount: 0, excludedAudioCount: 0, questions: [] as QuestionItem[] };
     }
-    const { eligibleCount, excludedAudioCount } = buildSession(
+    const { eligibleCount, excludedAudioCount, questions } = buildSession(
       queue.questions,
       queue.config,
       audioKeys,
       queue.sessionTargetIds,
     );
-    return { eligibleCount, excludedAudioCount };
+    return { eligibleCount, excludedAudioCount, questions };
   }, [hasVoice, queue.loading, queue.questions, queue.config, queue.sessionTargetIds, audioKeys]);
 
-  // Thời gian thật mỗi câu từ các phiên gần đây để tính thời gian ôn (như Home trong DashboardContent)
-  const recentSessions = useLiveQuery(
-    () => db.practiceSessions.orderBy('createdAt').reverse().limit(20).toArray(),
-    [],
-  );
-  const batchCount = queue.sessionTargetIds.size;
+  // Ước lượng theo dạng câu thật của phiên; mục đã có `recentElapsedMs` thì dùng trung vị của chính nó.
   const minutesEstimate = useMemo(() => {
-    const spq = secondsPerQuestion(recentSessions ?? []);
-    return spq === null ? null : Math.max(1, Math.round((batchCount * spq) / 60));
-  }, [recentSessions, batchCount]);
+    if (preview.questions.length === 0) return null;
+    const measured = new Map<string, number>();
+    for (const item of queue.dueItems) {
+      const ms = [...(item.recentElapsedMs ?? [])].sort((x, y) => x - y);
+      if (ms.length > 0) measured.set(item.targetId, ms[Math.floor(ms.length / 2)] / 1000);
+    }
+    return estimateReviewMinutes(preview.questions, measured);
+  }, [preview.questions, queue.dueItems]);
 
   // Đếm số mục cần củng cố (từng sai ít nhất 1 lần)
   const weakCount = useLiveQuery(
@@ -153,19 +153,7 @@ export default function ReviewTodayPage() {
     [],
   ) ?? 0;
 
-  // Chỉ đọc cột dueAt qua index, và chỉ tới hết ngày thứ 7 của lịch ôn.
-  const forecastDueDates = useLiveQuery(
-    () => {
-      const end = new Date(queue.now.getFullYear(), queue.now.getMonth(), queue.now.getDate() + 7);
-      return db.reviewItems.where('dueAt').below(end).keys() as Promise<Date[]>;
-    },
-    [queue.now],
-    [] as Date[],
-  );
-  const forecast = useMemo(
-    () => reviewForecast(forecastDueDates ?? [], queue.now),
-    [forecastDueDates, queue.now],
-  );
+  const { forecast } = useDueSummary(queue.now);
 
   const loading = queue.loading || hasVoice === null;
   const dueCount = queue.dueItems.length;

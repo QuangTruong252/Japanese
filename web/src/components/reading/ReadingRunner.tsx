@@ -11,7 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { stopClip } from '@/lib/audio-clip';
 import { readingClipSource } from '@/lib/reading-clip';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, saveReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
-import { lessonSetHref } from '@/lib/lesson-set';
+import { lessonSetHref } from '@/lib/lesson-set-core';
 import { type ReadingAction } from '@/lib/reading-session';
 import { getReadingSession, isReadingSessionValid, updateReading } from '@/lib/reading-store';
 import { cn } from '@/lib/utils';

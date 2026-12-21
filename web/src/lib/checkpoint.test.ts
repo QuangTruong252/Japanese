@@ -7,6 +7,7 @@ import {
   checkpointConfig,
   isCheckpointPassed,
   selectCheckpointQuestions,
+  showsPace,
 } from './checkpoint.ts';
 import { isDrill } from './drills.ts';
 import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
@@ -131,4 +132,15 @@ test('selectCheckpointQuestions bù chéo khi một nhóm thiếu và không tr�
   assert.equal(new Set(picked.map((q) => q.id)).size, CHECKPOINT_QUESTION_COUNT);
   assert.equal(picked.filter(isVocabGroup).length, 2);
   assert.equal(picked.filter(isGrammarGroup).length, 10);
+});
+
+test('showsPace chỉ cho phiên chốt bài và bài tập tổng hợp', () => {
+  assert.equal(showsPace({ lessonSet: { lesson: 3, part: 'checkpoint' } }, false), true);
+  assert.equal(showsPace(undefined, false), true);
+  assert.equal(showsPace({}, false), true);
+  assert.equal(showsPace({ lessonSet: { lesson: 3, part: 'vocab' } }, false), false);
+  assert.equal(showsPace({ source: 'tuan-0-test' }, false), false);
+  assert.equal(showsPace({ source: 'tuan-0' }, false), false);
+  assert.equal(showsPace({ source: 'weak-points' }, false), false);
+  assert.equal(showsPace({}, true), false);
 });

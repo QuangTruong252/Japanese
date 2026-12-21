@@ -19,7 +19,7 @@ import {
   partScores,
   type LessonSetRecords,
   type PartScore,
-} from '@/lib/lesson-set';
+} from '@/lib/lesson-set-core';
 import {
   getLessonCompletionState,
   isCheckpointPassed,

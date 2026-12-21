@@ -4,18 +4,17 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
-import { PARTICLE_ROMAJI, generateQuestions } from '@/lib/questions';
 import type { Day } from '@/lib/roadmap-contract';
 import { dayInZone } from '@/lib/roadmap-integration';
 import { hasJapaneseVoice } from '@/lib/tts';
 import { availableTestCounts, doneDays, recordVocabDone, type TestCounts, type Week0Task } from '@/lib/week0';
-import type { CoreWord } from '@/lib/week0-core';
+import { WEEK0_LAST_LESSON, type CoreWord } from '@/lib/week0-core';
 import { readWeek0, serverWeek0, subscribeWeek0, updateWeek0, type Week0State } from '@/lib/week0-storage';
 import coreFile from '@/data/roadmap/week0-core.json';
 import type { Lesson, VocabWord } from '@/types';
 
 export const CORE: readonly CoreWord[] = (coreFile as { words: CoreWord[] }).words;
-export const WEEK0_LESSONS = Array.from({ length: 12 }, (_, i) => i + 1);
+export const WEEK0_LESSONS = Array.from({ length: WEEK0_LAST_LESSON }, (_, i) => i + 1);
 
 export const useWeek0 = (): Week0State => useSyncExternalStore(subscribeWeek0, readWeek0, serverWeek0);
 
@@ -51,19 +50,25 @@ export function useWeek0Done(state: Week0State, zone: string): Map<string, Day> 
   return done;
 }
 
-export type Week0Data = { vocab: Map<number, VocabWord[]>; lessons: Lesson[]; hasVoice: boolean; counts: TestCounts };
+export type Week0Data = {
+  vocab: Map<number, VocabWord[]>; lessons: Lesson[]; hasVoice: boolean; counts: TestCounts;
+  /** Trợ từ theo romaji → chữ Nhật, để đặt tên mẫu `particle-xx`. */
+  particles: Readonly<Record<string, string>>;
+};
 
-/** Từ, bài 1–12 và số câu khả dụng theo đúng bộ lọc tạo đề: để hiện từ khi quét, số câu trước khi thi và tên mẫu ngữ pháp. */
+/** Từ, bài 1–14 và số câu khả dụng theo đúng bộ lọc tạo đề: để hiện từ khi quét, số câu trước khi thi và tên mẫu ngữ pháp. */
 export function useWeek0Data(): { data: Week0Data | null; failed: boolean; retry: () => void } {
   const [attempt, setAttempt] = useState(0);
   const [slot, setSlot] = useState<{ attempt: number; data: Week0Data | null; failed: boolean } | null>(null);
   useEffect(() => {
     let live = true;
-    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS), hasJapaneseVoice()])
-      .then(([vocab, lessons, hasVoice]) => {
+    // Bộ sinh câu hỏi kéo theo cả kho bài luyện, nên chỉ nạp khi mở màn Kiểm tra chứ không theo trang chủ.
+    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS), hasJapaneseVoice(), import('@/lib/questions')])
+      .then(([vocab, lessons, hasVoice, { PARTICLE_ROMAJI, generateQuestions }]) => {
         if (!live) return;
         const counts = availableTestCounts({ pool: generateQuestions(lessons, vocab), hasVoice });
-        setSlot({ attempt, data: { vocab, lessons, hasVoice, counts }, failed: false });
+        const particles = Object.fromEntries(Object.entries(PARTICLE_ROMAJI).map(([jp, ro]) => [ro, jp]));
+        setSlot({ attempt, data: { vocab, lessons, hasVoice, counts, particles }, failed: false });
       })
       .catch(() => { if (live) setSlot({ attempt, data: null, failed: true }); });
     return () => { live = false; };
@@ -77,11 +82,9 @@ export function wordOf(data: Week0Data, targetId: string): VocabWord | undefined
   return data.vocab.get(Number(targetId.slice(6, 8)))?.[Number(targetId.slice(9)) - 1];
 }
 
-const PARTICLE_BY_ROMAJI = Object.fromEntries(Object.entries(PARTICLE_ROMAJI).map(([jp, ro]) => [ro, jp]));
-
 /** Nhãn mẫu ngữ pháp: `grammar-LL-NN` theo thứ tự mẫu của bài, `particle-xx` là trợ từ. */
 export function grammarLabel(data: Week0Data | null, targetId: string): string {
-  if (targetId.startsWith('particle-')) return 'Trợ từ ' + (PARTICLE_BY_ROMAJI[targetId.slice(9)] ?? targetId.slice(9));
+  if (targetId.startsWith('particle-')) return 'Trợ từ ' + (data?.particles[targetId.slice(9)] ?? targetId.slice(9));
   const lesson = data?.lessons.find(l => l.number === Number(targetId.slice(8, 10)));
   return lesson?.grammar[Number(targetId.slice(11)) - 1]?.title.vi ?? targetId;
 }

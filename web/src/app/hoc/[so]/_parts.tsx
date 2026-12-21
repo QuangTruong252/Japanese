@@ -5,7 +5,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight } from 'lucide-react';
 import { db } from '@/lib/db';
 import { useActiveDrafts } from '@/lib/active-drafts';
-import { CHECKPOINT_PART, partScore } from '@/lib/lesson-set';
+import { CHECKPOINT_PART, partScore } from '@/lib/lesson-set-core';
 import { resolveLessonNextStep } from '@/lib/lesson-progress';
 import { useLessonSet } from '@/components/lesson-set/useLessonSet';
 import { buttonVariants } from '@/components/ui/button';
