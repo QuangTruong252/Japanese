@@ -1,4 +1,5 @@
 import type { PracticeConfig, QuestionItem, ReviewItem, TargetType } from '../types/index.ts';
+import { describePracticeDraft } from './active-drafts.ts';
 import { buildSession, targetTypeFromId } from './practice.ts';
 import { startOfLocalDay } from './stats.ts';
 
@@ -413,14 +414,15 @@ export function resolveReviewStartAction(hasActiveDraft: boolean): ReviewStartAc
 }
 
 /**
- * Lời cảnh báo trong AlertDialog khi người học chọn bắt đầu phiên ôn mới dù đang có nháp dở.
+ * Lời cảnh báo khi việc sắp làm sẽ ghi đè nháp dở (phiên ôn hoặc bài tập).
+ * `info` rỗng khi nháp không còn câu nào để đếm: vẫn phải cảnh báo, chỉ bỏ phần mô tả.
  */
 export function formatDraftOverwriteWarning(
-  currentIndex: number,
-  totalQuestions: number,
+  info: Parameters<typeof describePracticeDraft>[0] | null,
+  action = 'Bắt đầu mới',
 ): string {
-  const current = Math.max(1, currentIndex + 1);
-  const total = Math.max(1, totalQuestions);
-  return `Bạn đang có một phiên ôn dở dang (câu ${current}/${total}). Bắt đầu mới sẽ thay thế và xóa bỏ bài làm dở này.`;
+  return info
+    ? `${describePracticeDraft(info)}. ${action} sẽ xóa phiên này.`
+    : `${action} sẽ xóa phiên đang dở.`;
 }
 

@@ -13,6 +13,7 @@ import { StepProgress } from '@/components/ui/progress';
 import { db } from '@/lib/db';
 import { applyReview, Rating, type Grade } from '@/lib/fsrs';
 import { getVocabLearningTime, getVocabTargetId, saveVocabRecall, undoVocabRecall, type VocabRecallRecord } from '@/lib/vocab-learning';
+import { orderForPicking } from '@/lib/vocab-pick';
 import { type RatingCounts, parseVocabDraft, readVocabDraftRaw, subscribeVocabDraft, writeVocabDraft } from '@/lib/vocab-draft';
 import { cardKeyAction } from '@/lib/session-keys';
 import type { Admission, RoadmapBridge } from '@/lib/roadmap-bridge';
@@ -82,7 +83,7 @@ export function VocabLearningFlow({
     [storedReviewItems],
   );
   const entriesWithProgress = useMemo(
-    () => entries.map((entry) => ({ ...entry, reviewItem: reviewByTargetId.get(entry.targetId) })),
+    () => orderForPicking(entries.map((entry) => ({ ...entry, reviewItem: reviewByTargetId.get(entry.targetId) }))),
     [entries, reviewByTargetId],
   );
   const availableEntries = useMemo(
@@ -91,11 +92,7 @@ export function VocabLearningFlow({
   );
   // null = chưa tự chọn: mặc định một lượt ngắn, ưu tiên từ chưa vào lịch ôn.
   const [pickedIds, setPickedIds] = useState<Set<string> | null>(() => (initialPicked?.length ? new Set(initialPicked) : null));
-  const pickFirst = (size: number) => {
-    const fresh = availableEntries.filter(({ reviewItem }) => !reviewItem);
-    const pool = fresh.length >= Math.min(size, availableEntries.length) ? fresh : availableEntries;
-    return new Set(pool.slice(0, size).map(({ targetId }) => targetId));
-  };
+  const pickFirst = (size: number) => new Set(availableEntries.slice(0, size).map(({ targetId }) => targetId));
   const selectedIds = pickedIds ?? pickFirst(DEFAULT_PICK_SIZE);
   const [stage, setStage] = useState<'select' | 'study' | 'complete'>(roadmap ? 'study' : 'select');
   // Việc Lộ trình học thẳng các từ còn lại theo index gốc, không qua bước chọn từ.
@@ -421,6 +418,7 @@ export function VocabLearningFlow({
               entries={entriesWithProgress}
               availableCount={availableEntries.length}
               selectedIds={selectedIds}
+              suggestedIds={initialPicked}
               selectedCount={selectedCount}
               presets={presets}
               loading={storedReviewItems === undefined}

@@ -5,6 +5,7 @@ import {
   findActiveVocabDraft,
   getActivePracticeDraftInfo,
   getActiveDraftsSnapshot,
+  describePracticeDraft,
 } from './active-drafts.ts';
 import type { PracticeDraft } from './practice-draft.ts';
 
@@ -328,4 +329,11 @@ test('getActivePracticeDraftInfo phân biệt nháp ôn (mode due) với nháp l
   const practice = getActivePracticeDraftInfo({ ...base, config: { ...base.config!, mode: 'lesson' } });
   assert.equal(practice?.label, 'Luyện tập');
   assert.equal(practice?.resumeHref, '/luyen-tap/phien');
+});
+
+test('describePracticeDraft nêu loại phiên và câu đang làm', () => {
+  const at = { currentQuestionIndex: 2, totalQuestions: 20 };
+  assert.equal(describePracticeDraft({ ...at, label: 'Ôn tập' }), 'Ôn tập · Câu 2/20');
+  assert.equal(describePracticeDraft({ ...at, label: 'Luyện tập' }), 'Bài tập · Câu 2/20');
+  assert.equal(describePracticeDraft({ ...at, label: 'Luyện tập' }, 'Bài 3'), 'Bài 3 · Câu 2/20');
 });

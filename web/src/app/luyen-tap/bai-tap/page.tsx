@@ -44,7 +44,8 @@ import {
   markNewSessionRequested,
   subscribePracticeDraft,
 } from '@/lib/practice-draft';
-import { getActivePracticeDraftInfo } from '@/lib/active-drafts';
+import { describePracticeDraft, getActivePracticeDraftInfo } from '@/lib/active-drafts';
+import { formatDraftOverwriteWarning } from '@/lib/review-queue';
 import { db } from '@/lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { countLearnedByLesson, pickActiveLesson, secondsPerQuestion } from '@/lib/stats';
@@ -503,7 +504,7 @@ function PracticeConfigContent() {
 
       {hasActiveDraft && draftInfo && (
         <div className="mt-5 flex flex-col gap-2 lg:hidden">
-          <ListRow onClick={handleResumeDraft} icon={<Clock />} title="Tiếp tục phiên dở" detail={`${draftLabel} · Câu ${draftInfo.currentQuestionIndex}/${draftInfo.totalQuestions}`} />
+          <ListRow onClick={handleResumeDraft} icon={<Clock />} title="Tiếp tục phiên dở" detail={describePracticeDraft(draftInfo, draftLabel)} />
           <Button variant="ghost" size="quiz" onClick={handleDiscardDraft}>Bỏ nháp</Button>
         </div>
       )}
@@ -679,7 +680,7 @@ function PracticeConfigContent() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Bỏ phiên dở câu {draftInfo ? `${draftInfo.currentQuestionIndex}/${draftInfo.totalQuestions}` : ''}?
+              Bỏ phiên dở{draftInfo ? ` (${describePracticeDraft(draftInfo)})` : ''}?
             </AlertDialogTitle>
             <AlertDialogDescription>
               Tiến độ bài làm hiện tại sẽ bị xóa hoàn toàn và không thể khôi phục.
@@ -708,9 +709,7 @@ function PracticeConfigContent() {
           <AlertDialogHeader>
             <AlertDialogTitle>Bắt đầu phiên luyện tập mới?</AlertDialogTitle>
             <AlertDialogDescription>
-              Bạn đang có một {draft?.config?.mode === 'due' ? 'phiên ôn tập' : 'phiên luyện'} dở dang (câu{' '}
-              {draft ? draft.currentIndex + 1 : 1}/{draft?.questions.length ?? 0}
-              ). Bắt đầu mới sẽ thay thế và xóa bỏ bài làm dở này.
+              {formatDraftOverwriteWarning(draftInfo)}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

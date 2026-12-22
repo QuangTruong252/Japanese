@@ -214,6 +214,12 @@ export function getFeatureEntries(): SearchEntry[] {
   });
 }
 
+// "học sinh, sinh viên" là hai nghĩa: gõ đúng một nghĩa phải tính là khớp chính xác.
+function senseKeys(meaning: string): string[] {
+  const senses = meaning.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+  return senses.length > 1 ? senses.flatMap((s) => [s.toLowerCase(), normalizeSearchText(s)]) : [];
+}
+
 /**
  * Xây dựng chỉ mục tìm kiếm tĩnh.
  * Nạp bất đồng bộ khi mở hộp thoại lần đầu, lưu cache singleton.
@@ -268,6 +274,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
         romaji.toLowerCase(),
         viNorm,
         w.meaning.vi.toLowerCase(),
+        ...senseKeys(w.meaning.vi),
       ];
 
       if (w.verbForms) {
@@ -316,6 +323,8 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
           patternPlain.toLowerCase(),
           patternNorm,
           normalizeSearchText(g.explanation.vi),
+          // Câu gõ có dấu chỉ so bản có dấu, nên phần giải thích cũng cần bản này.
+          stripFurigana(g.explanation.vi).toLowerCase(),
         ],
       });
     }
@@ -377,6 +386,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
         dictRomaji.toLowerCase(),
         meaningNorm,
         v.meaning.vi.toLowerCase(),
+        ...senseKeys(v.meaning.vi),
         `nhom ${v.group}`,
       ],
     });
@@ -397,20 +407,46 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
         t.title.vi.toLowerCase(),
         t.title.en?.toLowerCase() ?? '',
         normalizeSearchText(t.description.vi),
+        t.description.vi.toLowerCase(),
         t.slug,
       ],
     });
   }
 
+  // Chuẩn NFC một lần ở đây để mỗi phím gõ không phải chuẩn hóa lại từng khóa.
+  for (const entry of entries) entry.keys = entry.keys.map((k) => k.normalize('NFC'));
+
   cachedSearchIndex = entries;
   return entries;
 }
 
+// 1 chính xác, 2 đầu khóa, 3 đầu một từ bên trong khóa, 4 giữa từ; 0 là không khớp.
+function matchRank(keys: string[], needles: string[], maxRank: number): number {
+  let best = 0;
+  for (const key of keys) {
+    if (!key) continue;
+    for (const needle of needles) {
+      if (!needle) continue;
+      for (let at = key.indexOf(needle); at !== -1; at = key.indexOf(needle, at + 1)) {
+        const rank =
+          at === 0 ? (key === needle ? 1 : 2) : /[\s\p{P}\p{S}]/u.test(key[at - 1]!) ? 3 : 4;
+        if (rank <= maxRank && (best === 0 || rank < best)) best = rank;
+        if (best === 1) return best;
+      }
+    }
+  }
+  return best;
+}
+
 /**
  * Thực thi tìm kiếm trên tập chỉ mục:
- * 1. Khớp cả bản chuẩn hóa và bản đã đổi sang kana bằng wanakana
- * 2. Xếp hạng 3 mức: chính xác > đầu chuỗi > chứa trong chuỗi
- * 3. Phân nhóm theo thứ tự cố định, tối đa 5 mục/nhóm, tối đa 20 mục tổng cộng
+ * 1. Xếp hạng 4 mức: chính xác > đầu khóa > đầu một từ bên trong khóa > giữa từ
+ * 2. Tính năng không khớp giữa từ (câu 1 ký tự chỉ khớp đầu khóa), luôn so cả bản bỏ dấu
+ * 3. Câu gõ có dấu tiếng Việt: nội dung chỉ so bản có dấu, không khớp giữa từ; không ra mục nào
+ *    thì so lại bằng bản bỏ dấu (người gõ đặt dấu kiểu khác, "hoà"/"hòa")
+ * 4. Câu không dấu, romaji, kana, kanji: so cả bản đổi sang kana bằng wanakana, được khớp giữa từ
+ * 5. Nhóm có mức khớp tốt nhất đứng trước, bằng nhau theo KIND_ORDER; tối đa 5 mục/nhóm
+ *    (tính năng 4), tối đa 20 mục tổng cộng
  */
 export function executeSearch(
   entries: SearchEntry[],
@@ -421,79 +457,41 @@ export function executeSearch(
     return { results: [], totalMatches: 0 };
   }
 
-  const qRaw = trimmed.toLowerCase();
+  const qRaw = trimmed.normalize('NFC').toLowerCase().replace(/\s+/g, ' ');
   const qNorm = normalizeSearchText(trimmed);
-  const qKana = wanakana.toKana(qRaw);
+  const accented = qRaw !== qNorm;
+  const loose = [qRaw, qNorm, wanakana.toKana(qRaw)];
+  const featureMaxRank = trimmed.length < 2 ? 2 : 3;
 
-  const tier1: SearchEntry[] = [];
-  const tier2: SearchEntry[] = [];
-  const tier3: SearchEntry[] = [];
-
-  for (const entry of entries) {
-    let rank = 0;
-
-    for (const key of entry.keys) {
-      if (!key) continue;
-
-      // Tier 1: Khớp chính xác
-      if (key === qNorm || key === qKana || key === qRaw) {
-        rank = 1;
-        break;
-      }
-
-      // Tier 2: Khớp đầu chuỗi
-      if (
-        (qNorm && key.startsWith(qNorm)) ||
-        (qKana && key.startsWith(qKana)) ||
-        key.startsWith(qRaw)
-      ) {
-        if (rank === 0 || rank > 2) rank = 2;
-      }
-
-      // Tier 3: Khớp chứa trong chuỗi
-      // Đối với nhóm tính năng, bỏ qua substring matching khi query < 2 ký tự để tránh chiếm chỗ học liệu
-      else if (
-        !(entry.kind === 'feature' && trimmed.length < 2) &&
-        ((qNorm && key.includes(qNorm)) ||
-          (qKana && key.includes(qKana)) ||
-          key.includes(qRaw))
-      ) {
-        if (rank === 0) rank = 3;
-      }
+  const ranked: Array<{ entry: SearchEntry; rank: number }> = [];
+  const collect = (features: boolean, needles: string[], maxRank: number) => {
+    for (const entry of entries) {
+      if ((entry.kind === 'feature') !== features) continue;
+      const rank = matchRank(entry.keys, needles, maxRank);
+      if (rank) ranked.push({ entry, rank });
     }
+  };
 
-    if (rank === 1) tier1.push(entry);
-    else if (rank === 2) tier2.push(entry);
-    else if (rank === 3) tier3.push(entry);
+  collect(true, loose, featureMaxRank);
+  const featureCount = ranked.length;
+  if (accented) collect(false, [qRaw], 3);
+  if (ranked.length === featureCount) collect(false, loose, 4);
+
+  // sort ổn định: cùng mức khớp thì giữ thứ tự chỉ mục
+  ranked.sort((a, b) => a.rank - b.rank);
+
+  // Thứ tự chèn vào Map chính là thứ tự nhóm trước khi xét KIND_ORDER
+  const grouped = new Map<SearchKind, { rank: number; items: SearchEntry[] }>();
+  for (const { entry, rank } of ranked) {
+    const group = grouped.get(entry.kind);
+    if (!group) grouped.set(entry.kind, { rank, items: [entry] });
+    else if (group.items.length < MAX_PER_GROUP[entry.kind]) group.items.push(entry);
   }
 
-  const allMatched = [...tier1, ...tier2, ...tier3];
-  const totalMatches = allMatched.length;
+  const results = [...grouped]
+    .sort(([a, x], [b, y]) => x.rank - y.rank || KIND_ORDER.indexOf(a) - KIND_ORDER.indexOf(b))
+    .flatMap(([, group]) => group.items)
+    .slice(0, 20);
 
-  // Gom nhóm theo thứ tự KIND_ORDER
-  const grouped = new Map<SearchKind, SearchEntry[]>();
-  for (const kind of KIND_ORDER) {
-    grouped.set(kind, []);
-  }
-
-  for (const entry of allMatched) {
-    const list = grouped.get(entry.kind);
-    const limit = MAX_PER_GROUP[entry.kind] ?? 5;
-    if (list && list.length < limit) {
-      list.push(entry);
-    }
-  }
-
-  // Ghép kết quả theo thứ tự nhóm cố định
-  const results: SearchEntry[] = [];
-  for (const kind of KIND_ORDER) {
-    const items = grouped.get(kind) ?? [];
-    for (const item of items) {
-      if (results.length < 20) {
-        results.push(item);
-      }
-    }
-  }
-
-  return { results, totalMatches };
+  return { results, totalMatches: ranked.length };
 }

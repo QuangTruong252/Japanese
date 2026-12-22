@@ -31,6 +31,7 @@ export function VocabSelectStep({
   entries,
   availableCount,
   selectedIds,
+  suggestedIds = [],
   selectedCount,
   presets,
   loading,
@@ -47,6 +48,7 @@ export function VocabSelectStep({
   entries: VocabEntry[];
   availableCount: number;
   selectedIds: Set<string>;
+  suggestedIds?: readonly string[];
   selectedCount: number;
   presets: Preset[];
   loading: boolean;
@@ -58,6 +60,64 @@ export function VocabSelectStep({
   onResumeDraft: () => void;
   onDiscardDraft: () => void;
 }) {
+  const renderWord = ({ targetId, word }: VocabEntry) => {
+    const hasMeaning = Boolean(word.meaning.vi.trim());
+    const selected = selectedIds.has(targetId);
+    return (
+      <li key={targetId}>
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={selected}
+          disabled={!hasMeaning}
+          aria-label={`${selected ? 'Bỏ chọn' : 'Chọn'} ${formatOptionalBrackets(stripFurigana(word.word))}, ${hasMeaning ? word.meaning.vi : 'chưa có bản dịch'}`}
+          onClick={() => onToggle(targetId)}
+          className={cn(
+            'flex min-h-[76px] w-full items-center gap-4 rounded-xl border bg-card px-4 py-3 md:h-full md:gap-3 md:px-3 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+            selected ? 'border-primary/40 bg-accent/40' : 'border-border',
+          )}
+        >
+          {word.illustration && (
+            <Illustration
+              asset={word.illustration}
+              sizes="64px"
+              className="hidden size-14 shrink-0 rounded-lg object-contain md:block"
+            />
+          )}
+          <span
+            aria-hidden="true"
+            className={cn(
+              'flex size-7 shrink-0 items-center justify-center rounded-lg border-2 md:order-last md:size-6 md:rounded-full',
+              selected ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground/50 bg-card',
+            )}
+          >
+            {selected && <Check className="size-5" />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="jp jp-vocab block text-lg font-medium">
+              <Furigana text={word.word} />
+              {word.verbForms && (
+                <span className="ml-2 text-sm font-normal text-muted-foreground">
+                  (Masu: {formatOptionalBrackets(stripFurigana(word.verbForms.masu))})
+                </span>
+              )}
+            </span>
+            <span className="block text-sm text-muted-foreground">
+              {hasMeaning ? word.meaning.vi : 'Chưa có bản dịch tiếng Việt'}
+            </span>
+          </span>
+        </button>
+      </li>
+    );
+  };
+  const isSuggested = ({ targetId }: VocabEntry) => suggestedIds.includes(targetId);
+  const groups = [
+    // Từ được chọn sẵn qua link ôn thường là từ đã học: tách lên đầu để không khuất dưới nhóm chưa học.
+    { title: 'Cần ôn', items: entries.filter(isSuggested) },
+    { title: 'Chưa học', items: entries.filter((entry) => !isSuggested(entry) && !entry.reviewItem) },
+    { title: 'Đã học', items: entries.filter((entry) => !isSuggested(entry) && entry.reviewItem) },
+  ].filter(({ items }) => items.length > 0);
+
   return (
     <div className="w-full min-w-0 space-y-8 py-4">
       <PageTitle title={`Học từ vựng bài ${lessonNumber}`} meta={lessonTitle} />
@@ -108,66 +168,18 @@ export function VocabSelectStep({
           ))}
         </div>
 
-        <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-3 md:space-y-0 lg:grid-cols-3 xl:grid-cols-4">
-            {entries.map(({ targetId, word, reviewItem }) => {
-              const hasMeaning = Boolean(word.meaning.vi.trim());
-              const selected = selectedIds.has(targetId);
-              const attempts = reviewItem ? reviewItem.correctCount + reviewItem.incorrectCount : 0;
-              const progressText = reviewItem
-                ? `${getAccuracy(reviewItem)}% nhớ đúng · ${reviewItem.incorrectCount} lần quên`
-                : 'Chưa có lượt luyện hoặc ôn';
-              return (
-                <li key={targetId}>
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={selected}
-                    disabled={!hasMeaning}
-                    aria-label={`${selected ? 'Bỏ chọn' : 'Chọn'} ${formatOptionalBrackets(stripFurigana(word.word))}`}
-                    onClick={() => onToggle(targetId)}
-                    className={cn(
-                      'flex min-h-[76px] w-full items-center gap-4 rounded-xl border bg-card px-4 py-3 md:h-full md:gap-3 md:px-3 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
-                      selected ? 'border-primary/40 bg-accent/40' : 'border-border',
-                    )}
-                  >
-                    {word.illustration && (
-                      <Illustration
-                        asset={word.illustration}
-                        sizes="64px"
-                        className="hidden size-14 shrink-0 rounded-lg object-contain md:block"
-                      />
-                    )}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'flex size-7 shrink-0 items-center justify-center rounded-lg border-2 md:order-last md:size-6 md:rounded-full',
-                        selected ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground/50 bg-card',
-                      )}
-                    >
-                      {selected && <Check className="size-5" />}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="jp jp-vocab block text-lg font-medium">
-                        <Furigana text={word.word} />
-                        {word.verbForms && (
-                          <span className="ml-2 text-sm font-normal text-muted-foreground">
-                            (Masu: {formatOptionalBrackets(stripFurigana(word.verbForms.masu))})
-                          </span>
-                        )}
-                      </span>
-                      {!hasMeaning && <span className="block text-sm text-muted-foreground">Chưa có bản dịch tiếng Việt</span>}
-                      {hasMeaning && (
-                        <span className="hidden text-sm text-muted-foreground md:block">{word.meaning.vi}</span>
-                      )}
-                      <span className="mt-1 block text-sm text-muted-foreground md:hidden">
-                        {attempts > 0 ? `${progressText} · ôn ${formatDate(reviewItem!.dueAt)}` : progressText}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+        {groups.map(({ title, items }) => (
+          <div key={title}>
+            {groups.length > 1 && (
+              <h3 className="mb-3 font-semibold">
+                {title} <span className="text-sm font-normal text-muted-foreground">· {items.length}</span>
+              </h3>
+            )}
+            <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-3 md:space-y-0 lg:grid-cols-3 xl:grid-cols-4">
+              {items.map(renderWord)}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <aside aria-label="Tóm tắt phiên học" className="sticky top-16 hidden lg:block">

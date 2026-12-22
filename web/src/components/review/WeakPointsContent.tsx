@@ -1,5 +1,6 @@
 'use client';
 
+import { ReplaceDraftDialog, type PendingReplace } from '@/components/practice/ReplaceDraftDialog';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -23,7 +24,6 @@ import { BackLink, Chip } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { TARGET_TYPE_LABEL } from '@/components/review/TargetTypeBadge';
 import { cn } from '@/lib/utils';
 import type { QuestionItem, TargetType } from '@/types';
@@ -57,10 +57,9 @@ export function WeakPointsContent() {
   const { learnedThroughLesson } = useSyncExternalStore(subscribeSettings, getSettingsSnapshot, () => DEFAULT_SETTINGS);
   const [attempt, setAttempt] = useState(0);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [pendingQuestions, setPendingQuestions] = useState<QuestionItem[] | null>(null);
+  const [pendingReplace, setPendingReplace] = useState<PendingReplace | null>(null);
   const [startError, setStartError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
-  const keepDraftRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listScroll = useRef(0);
   const priorId = useRef<string | null>(null);
@@ -148,8 +147,10 @@ export function WeakPointsContent() {
     router.push(`/luyen-tap/phien?resume=${encodeURIComponent(sessionId)}`);
   };
   const requestPractice = (savedAt: number) => {
-    if (loadPracticeDraft()) setPendingQuestions(practiceQuestions);
-    else startPractice(practiceQuestions, savedAt);
+    if (loadPracticeDraft()) {
+      const questions = practiceQuestions;
+      setPendingReplace({ action: 'Bắt đầu luyện điểm yếu', confirm: () => startPractice(questions, Date.now()) });
+    } else startPractice(practiceQuestions, savedAt);
   };
   const retry = () => { setAttempt((n) => n + 1); pool.retry(); };
   const listHref = queryHref({ item: null });
@@ -230,11 +231,7 @@ export function WeakPointsContent() {
       <Dialog open={filterOpen} onOpenChange={setFilterOpen}><DialogContent><DialogHeader><DialogTitle>Lọc điểm yếu</DialogTitle><DialogDescription>Chọn loại nội dung.</DialogDescription></DialogHeader><div className="flex flex-wrap gap-2">
         {(['all', ...TYPES] as const).map((type) => <Chip key={type} pressed={filter === type} onClick={() => { router.replace(queryHref({ type: type === 'all' ? null : type }), { scroll: false }); setFilterOpen(false); }}>{type === 'all' ? 'Tất cả' : TARGET_TYPE_LABEL[type]}</Chip>)}
       </div></DialogContent></Dialog>
-      <AlertDialog open={pendingQuestions !== null} onOpenChange={(open) => { if (!open) setPendingQuestions(null); }}><AlertDialogContent initialFocus={keepDraftRef}><AlertDialogHeader><AlertDialogTitle>Bạn có phiên đang dở</AlertDialogTitle><AlertDialogDescription>Tiếp tục phiên cũ hoặc thay bằng phiên luyện điểm yếu.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter>
-        <Button variant="ghost" onClick={() => setPendingQuestions(null)}>Quay lại</Button>
-        <Button variant="outline" onClick={() => { const next = pendingQuestions; setPendingQuestions(null); if (next) startPractice(next, Date.now()); }}>Thay phiên cũ</Button>
-        <Button ref={keepDraftRef} onClick={() => { const draft = loadPracticeDraft(); setPendingQuestions(null); clearNewSessionRequest(); if (draft) router.push(`${draft.config?.mode === 'due' ? '/on-tap/phien' : '/luyen-tap/phien'}?resume=${Date.now()}`); }}>Học tiếp</Button>
-      </AlertDialogFooter></AlertDialogContent></AlertDialog>
+      <ReplaceDraftDialog pending={pendingReplace} onClose={() => setPendingReplace(null)} />
     </main>
   );
 }

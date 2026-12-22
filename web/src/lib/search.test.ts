@@ -158,23 +158,39 @@ test('executeSearch ưu tiên xếp hạng chính xác > đầu chuỗi > chứa
   assert.equal(searchRes.results[2]?.id, '3');
 });
 
-test('executeSearch tuân thủ thứ tự nhóm cố định và giới hạn 5 mục/nhóm, tối đa 20 mục', async () => {
+test('executeSearch tuân thủ nhóm liền nhau, xếp theo mức khớp rồi KIND_ORDER, giới hạn 5 mục/nhóm, tối đa 20 mục', async () => {
   const index = await buildSearchIndex();
 
   // Tìm một từ phổ biến xuất hiện trong nhiều nhóm
   const res = executeSearch(index, 'a');
   assert.ok(res.results.length <= 20);
 
-  // Kiểm tra thứ tự nhóm trong kết quả xuất hiện đúng:
-  // feature -> vocab -> grammar -> kanji -> verb -> table -> lesson
-  const kindOrder = ['feature', 'vocab', 'grammar', 'kanji', 'verb', 'table', 'lesson'];
-  let lastKindIndex = -1;
+  // Mỗi nhóm phải liền một khối
+  const seen = res.results.map((r) => r.kind).filter((k, i, all) => k !== all[i - 1]);
+  assert.equal(new Set(seen).size, seen.length, 'Các mục cùng kind phải liền nhau');
 
-  for (const item of res.results) {
-    const currentKindIndex = kindOrder.indexOf(item.kind);
-    assert.ok(currentKindIndex >= lastKindIndex, 'Thứ tự nhóm không được đảo ngược');
-    lastKindIndex = currentKindIndex;
-  }
+  // Nhóm khớp tốt hơn đứng trước; bằng mức thì theo KIND_ORDER
+  const mock = (id: string, kind: SearchEntry['kind'], key: string): SearchEntry => ({
+    id,
+    kind,
+    label: id,
+    sublabel: '',
+    keys: [key],
+    href: '/',
+  });
+  const ordered = executeSearch(
+    [
+      mock('lesson-mid', 'lesson', 'xxneko'),
+      mock('table-exact', 'table', 'neko'),
+      mock('kanji-prefix', 'kanji', 'nekoda'),
+      mock('vocab-prefix', 'vocab', 'nekoya'),
+    ],
+    'neko'
+  );
+  assert.deepEqual(
+    ordered.results.map((r) => r.id),
+    ['table-exact', 'vocab-prefix', 'kanji-prefix', 'lesson-mid']
+  );
 
   // Kiểm tra không nhóm nào vượt quá 5 mục
   const countsByKind: Record<string, number> = {};
@@ -292,4 +308,51 @@ test('executeSearch giới hạn nhóm tính năng tối đa 4 mục, không là
   assert.ok(resGakusei.results.length > 0);
 });
 
+test('executeSearch "ăn": từ đúng nghĩa đứng đầu, không khớp "ăn" bên trong "bảng"', async () => {
+  const index = await buildSearchIndex();
+  const res = executeSearch(index, 'ăn');
 
+  assert.equal(res.results[0]?.id, 'vocab-06-tabemasu');
+  // Chỉ còn tính năng khớp đầu từ ("đáp án" trong alias không dấu), không còn do "bảng"
+  assert.deepEqual(
+    res.results.filter((r) => r.kind === 'feature').map((r) => r.id),
+    ['feature-bai-tap']
+  );
+  // Luật cũ ra 643 mục, luật mới đo được 18
+  assert.ok(res.totalMatches < 50, `totalMatches: ${res.totalMatches}`);
+});
+
+test('executeSearch: có hay không dấu đều ra đúng mục, kể cả đặt dấu kiểu khác', async () => {
+  const index = await buildSearchIndex();
+
+  for (const query of ['học sinh', 'hoc sinh', 'học sinh'.normalize('NFD')]) {
+    assert.ok(executeSearch(index, query).results.some((r) => r.id === 'vocab-01-gakusei'), query);
+  }
+
+  // Dữ liệu viết "hòa nhạc"; gõ "hoà nhạc" phải lùi về so bản bỏ dấu
+  for (const query of ['hòa nhạc', 'hoà nhạc']) {
+    assert.ok(executeSearch(index, query).results.some((r) => r.id === 'vocab-09-konsaato'), query);
+  }
+
+  for (const [query, id] of [
+    ['bài tập', 'feature-bai-tap'],
+    ['tra cứu', 'feature-tra-cuu'],
+    ['thống kê', 'feature-thong-ke'],
+  ] as const) {
+    assert.equal(executeSearch(index, query).results[0]?.id, id, query);
+  }
+});
+
+test('executeSearch: tính năng khớp đầu từ nhưng không khớp giữa từ', () => {
+  const features = getFeatureEntries();
+  assert.ok(executeSearch(features, 'kanji').results.some((r) => r.id === 'feature-kanji'));
+  assert.equal(executeSearch(features, 'anji').totalMatches, 0);
+  assert.ok(!executeSearch(features, 'ăn').results.some((r) => r.id === 'feature-bang'));
+});
+
+test('gõ đúng một trong nhiều nghĩa là khớp chính xác: học sinh ra 学生 trước kanji 生', async () => {
+  const index = await buildSearchIndex();
+  for (const query of ['học sinh', 'hoc sinh', 'sinh viên']) {
+    assert.equal(executeSearch(index, query).results[0]?.id, 'vocab-01-gakusei', query);
+  }
+});

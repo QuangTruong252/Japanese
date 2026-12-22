@@ -42,6 +42,7 @@ import { useDueSummary } from '@/lib/use-due-summary';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { useDueQueue } from '@/lib/use-due-queue';
 import { useJapaneseVoice } from '@/lib/use-question-pool';
+import { useActiveDrafts } from '@/lib/active-drafts';
 import { useReviewDraft } from '@/lib/use-review-draft';
 import { cn } from '@/lib/utils';
 import type { QuestionItem, TargetType } from '@/types';
@@ -92,6 +93,8 @@ export default function ReviewTodayPage() {
   const queue = useDueQueue();
   const hasVoice = useJapaneseVoice();
   const { draft, clearDraft } = useReviewDraft();
+  // Bài tập dùng chung khóa nháp với phiên ôn: phải biết cả nháp đó để hỏi trước khi ghi đè.
+  const { practiceDraft } = useActiveDrafts();
   const isOnline = useOnlineStatus();
 
   // Trạng thái Supabase Auth chỉ đọc session cục bộ (onAuthStateChange), không gọi mạng getUser
@@ -115,6 +118,7 @@ export default function ReviewTodayPage() {
   const [confirmNewSessionOpen, setConfirmNewSessionOpen] = useState(false);
   const [confirmDiscardOpen, setConfirmDiscardOpen] = useState(false);
   const startAction = resolveReviewStartAction(hasActiveDraft);
+  const [overwriteWarning, setOverwriteWarning] = useState('');
 
   const audioKeys = useMemo(() => new Set(hasVoice ? ['tts'] : []), [hasVoice]);
   const labels = useMemo(() => buildTargetLabels(queue.questions), [queue.questions]);
@@ -167,12 +171,13 @@ export default function ReviewTodayPage() {
 
   const handleStartClick = useCallback(() => {
     if (!canStart) return;
-    if (hasActiveDraft) {
+    if (hasActiveDraft || practiceDraft) {
+      setOverwriteWarning(formatDraftOverwriteWarning(practiceDraft));
       setConfirmNewSessionOpen(true);
       return;
     }
     router.push('/on-tap/phien');
-  }, [canStart, hasActiveDraft, router, setConfirmNewSessionOpen]);
+  }, [canStart, hasActiveDraft, practiceDraft, router, setConfirmNewSessionOpen]);
 
   const handleConfirmNewSession = useCallback(() => {
     setConfirmNewSessionOpen(false);
@@ -617,10 +622,7 @@ export default function ReviewTodayPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Bắt đầu phiên ôn tập mới?</AlertDialogTitle>
             <AlertDialogDescription>
-              {formatDraftOverwriteWarning(
-                draft?.currentIndex ?? 0,
-                draft?.questions.length ?? 0,
-              )}
+              {overwriteWarning}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

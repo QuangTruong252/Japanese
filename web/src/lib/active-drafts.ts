@@ -75,6 +75,14 @@ export function findActiveVocabDraft(storage?: Storage): ActiveVocabDraft | null
   return null;
 }
 
+/** Tên phiên đang dở, để người học biết phiên nào sẽ tiếp tục hoặc bị xóa. */
+export function describePracticeDraft(
+  info: Pick<ActivePracticeDraftInfo, 'label' | 'currentQuestionIndex' | 'totalQuestions'>,
+  name: string = info.label === 'Ôn tập' ? 'Ôn tập' : 'Bài tập',
+): string {
+  return `${name} · Câu ${info.currentQuestionIndex}/${info.totalQuestions}`;
+}
+
 /**
  * Chuyển đổi PracticeDraft thô thành ActivePracticeDraftInfo nếu phiên chưa hoàn thành.
  */

@@ -1,11 +1,11 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, AudioLines, Check, Puzzle } from 'lucide-react';
+import { ReplaceDraftDialog, type PendingReplace } from '@/components/practice/ReplaceDraftDialog';
 import { FeatureIcon, type FeatureIconName } from '@/components/FeatureIcon';
 import { Accent, BackLink, BookSpread, PageTitle, PartRow, TornCard } from '@/components/PaperKit';
-import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitleBar } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -89,9 +89,8 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   // Phần luyện tập đang chờ người học quyết định có thay nháp luyện tập đang dở hay không.
-  const [pendingPart, setPendingPart] = useState<PracticePart | typeof CHECKPOINT_PART | null>(null);
+  const [pendingReplace, setPendingReplace] = useState<PendingReplace | null>(null);
   const [readingPickerOpen, setReadingPickerOpen] = useState(false);
-  const keepDraftRef = useRef<HTMLButtonElement>(null);
 
   const lessonReadings = useMemo(() => readingsForLesson(lesson), [lesson]);
   const readingStatusByPassage = useMemo(() => {
@@ -131,7 +130,13 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
   function startPractice(part: PracticePart | typeof CHECKPOINT_PART, replace: boolean) {
     const draft = loadPracticeDraft();
     const sameSet = draft?.config?.lessonSet?.lesson === lesson && draft.config.lessonSet.part === part;
-    if (draft && !sameSet && !replace) { setPendingPart(part); return; }
+    if (draft && !sameSet && !replace) {
+      setPendingReplace({
+        action: `Bắt đầu phần ${TITLES[part]}`,
+        confirm: () => { try { startPractice(part, true); } catch { setError('Không lưu được phiên. Hãy thử lại.'); } },
+      });
+      return;
+    }
     if (!sameSet) {
       const questions = part === 'checkpoint'
         ? selectCheckpointQuestions(set.pool.questions, lesson)
@@ -340,28 +345,7 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
         </DialogContent>
       </Dialog>
 
-      <AlertDialog open={pendingPart !== null} onOpenChange={(open) => { if (!open) setPendingPart(null); }}>
-        <AlertDialogContent size="lg" initialFocus={keepDraftRef}>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Bạn có phiên đang dở</AlertDialogTitle>
-            <AlertDialogDescription>Tiếp tục phiên cũ hoặc thay bằng phần {pendingPart ? TITLES[pendingPart] : ''}.</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <Button variant="ghost" onClick={() => setPendingPart(null)}>Quay lại</Button>
-            <Button variant="outline" onClick={() => {
-              const part = pendingPart;
-              setPendingPart(null);
-              if (part) try { startPractice(part, true); } catch { setError('Không lưu được phiên. Hãy thử lại.'); }
-            }}>Thay phiên cũ</Button>
-            <Button ref={keepDraftRef} onClick={() => {
-              const draft = loadPracticeDraft();
-              setPendingPart(null);
-              clearNewSessionRequest();
-              if (draft) router.push(`${draft.config?.mode === 'due' ? '/on-tap/phien' : '/luyen-tap/phien'}?resume=${Date.now()}`);
-            }}>Học tiếp</Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ReplaceDraftDialog pending={pendingReplace} onClose={() => setPendingReplace(null)} />
     </main>
   );
 }

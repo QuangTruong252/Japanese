@@ -5,7 +5,7 @@ import { ArrowRight, Clock } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ListRow, TornCard } from '@/components/PaperKit';
 import { buttonVariants } from '@/components/ui/button';
-import { useActiveDrafts } from '@/lib/active-drafts';
+import { describePracticeDraft, useActiveDrafts } from '@/lib/active-drafts';
 import { clearNewSessionRequest } from '@/lib/practice-draft';
 import { db } from '@/lib/db';
 
@@ -71,7 +71,7 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
           onClick={clearNewSessionRequest}
           icon={<Clock />}
           title="Phiên đang dở"
-          detail={`${practiceDraft.label === 'Ôn tập' ? 'Ôn tập' : 'Bài tập'} · Câu ${practiceDraft.currentQuestionIndex}/${practiceDraft.totalQuestions}`}
+          detail={describePracticeDraft(practiceDraft)}
         />
       ))}
       {dictation?.error && <p role="alert" className="text-sm text-destructive">Không đọc được nháp nghe. Hãy tải lại trang.</p>}

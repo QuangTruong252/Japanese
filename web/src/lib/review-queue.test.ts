@@ -526,12 +526,19 @@ test('resolveReviewStartAction: hạ nút Bắt đầu xuống outline và yêu 
   assert.equal(noDraft.requiresConfirmation, false);
 });
 
-test('formatDraftOverwriteWarning: định dạng chính xác số câu 1-based và tổng câu cho cảnh báo đè nháp', () => {
-  const warning = formatDraftOverwriteWarning(1, 5);
+test('formatDraftOverwriteWarning: nói rõ phiên nào sẽ mất', () => {
   assert.equal(
-    warning,
-    'Bạn đang có một phiên ôn dở dang (câu 2/5). Bắt đầu mới sẽ thay thế và xóa bỏ bài làm dở này.',
+    formatDraftOverwriteWarning({ label: 'Ôn tập', currentQuestionIndex: 2, totalQuestions: 20 }),
+    'Ôn tập · Câu 2/20. Bắt đầu mới sẽ xóa phiên này.',
   );
+  assert.equal(
+    formatDraftOverwriteWarning(
+      { label: 'Luyện tập', currentQuestionIndex: 2, totalQuestions: 10 },
+      'Bắt đầu phần Từ vựng',
+    ),
+    'Bài tập · Câu 2/10. Bắt đầu phần Từ vựng sẽ xóa phiên này.',
+  );
+  assert.equal(formatDraftOverwriteWarning(null), 'Bắt đầu mới sẽ xóa phiên đang dở.');
 });
 
 

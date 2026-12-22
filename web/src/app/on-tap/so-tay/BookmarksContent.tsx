@@ -7,11 +7,12 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Play, X } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
 import { Chip, PageTitle } from '@/components/PaperKit';
+import { ReplaceDraftDialog, type PendingReplace } from '@/components/practice/ReplaceDraftDialog';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { listBookmarks, removeBookmark } from '@/lib/bookmarks';
 import { containsJapanese } from '@/lib/japanese';
-import { clearNewSessionRequest, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
+import { clearNewSessionRequest, loadPracticeDraft, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
 import { useQuestionPool } from '@/lib/use-question-pool';
 import type { BookmarkKind, QuestionItem } from '@/types';
 
@@ -49,6 +50,7 @@ export function BookmarksContent({ catalog }: { catalog: Record<string, Bookmark
   const router = useRouter();
   const [filter, setFilter] = useState<'all' | BookmarkKind>('all');
   const [starting, setStarting] = useState(false);
+  const [pendingReplace, setPendingReplace] = useState<PendingReplace | null>(null);
 
   const items = useLiveQuery(() => listBookmarks(), [], undefined);
 
@@ -100,8 +102,7 @@ export function BookmarksContent({ catalog }: { catalog: Record<string, Bookmark
     [allItems, filter],
   );
 
-  const handlePracticeSavedVocab = () => {
-    if (starting || vocabPracticeQuestions.length === 0) return;
+  const startSavedVocab = () => {
     setStarting(true);
     const now = Date.now();
     const saved = savePracticeDraft({
@@ -126,6 +127,12 @@ export function BookmarksContent({ catalog }: { catalog: Record<string, Bookmark
     }
     clearNewSessionRequest();
     router.push(`/luyen-tap/phien?resume=${now}`);
+  };
+
+  const handlePracticeSavedVocab = () => {
+    if (starting || vocabPracticeQuestions.length === 0) return;
+    if (loadPracticeDraft()) setPendingReplace({ action: 'Ôn các từ đã lưu', confirm: startSavedVocab });
+    else startSavedVocab();
   };
 
   return (
@@ -239,6 +246,7 @@ export function BookmarksContent({ catalog }: { catalog: Record<string, Bookmark
           )}
         </div>
       )}
+      <ReplaceDraftDialog pending={pendingReplace} onClose={() => setPendingReplace(null)} />
     </main>
   );
 }
