@@ -15,6 +15,7 @@ import { SpeakButton } from '@/components/SpeakButton';
 import { StrokeBox, type StrokeBoxHandle } from '@/components/writing/StrokeBox';
 import { StrokeSteps } from '@/components/lookup/StrokeSteps';
 import { buttonVariants } from '@/components/ui/button';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 
 const TABS: { type: KanaType; sample: string; label: string }[] = [
@@ -136,34 +137,20 @@ export function KanaChart({ header }: { header: ReactNode }) {
   const left = (
     <div className="space-y-6">
       {header}
-      <div className="space-y-8">
-      <div
-        role="tablist"
-        aria-label="Chọn bảng chữ cái"
-        className="grid w-full max-w-sm grid-cols-2 gap-1 rounded-xl border border-border bg-secondary p-1"
-      >
+      <Tabs value={activeTab} onValueChange={handleTab} className="space-y-8">
+      <TabsList aria-label="Chọn bảng chữ cái" className="w-full max-w-sm">
         {TABS.map((tab) => (
-          <button
-            key={tab.type}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.type}
-            onClick={() => handleTab(tab.type)}
-            className={cn(
-              'flex min-h-11 select-none items-center justify-center gap-2 rounded-lg text-sm font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring',
-              activeTab === tab.type
-                ? 'bg-card text-foreground shadow-xs'
-                : 'text-muted-foreground hover:text-foreground',
-            )}
-          >
+          <TabsTab key={tab.type} value={tab.type} className="flex select-none items-center justify-center gap-2">
             <span className="jp text-base font-bold text-primary" lang="ja">
               {tab.sample}
             </span>
             <span>{tab.label}</span>
-          </button>
+          </TabsTab>
         ))}
-      </div>
+      </TabsList>
 
+      {/* Một panel cho cả hai bảng; `key` dựng lại nó theo tab để liên kết tab–panel luôn đúng. */}
+      <TabsPanel key={activeTab} value={activeTab} className="space-y-8 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring">
       {groups.map((group) => {
         const isThreeCol = group.columns.length === 3;
         const gridClass = cn('grid gap-1.5 sm:gap-2', isThreeCol ? 'mx-auto max-w-sm grid-cols-3' : 'grid-cols-5');
@@ -236,7 +223,8 @@ export function KanaChart({ header }: { header: ReactNode }) {
           </section>
         );
       })}
-      </div>
+      </TabsPanel>
+      </Tabs>
     </div>
   );
 

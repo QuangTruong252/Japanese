@@ -6,6 +6,7 @@ import { ArrowRight, Check, X } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
 import { SoftScene, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
+import { StepProgress } from '@/components/ui/progress';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { DialogueBubble } from '@/components/dialogue/DialogueBubble';
@@ -110,17 +111,7 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
           </Button>
           {state.phase === 'session' && (
             <>
-              <div
-                role="progressbar"
-                aria-label="Tiến độ hội thoại"
-                aria-valuemin={0}
-                aria-valuemax={view.total}
-                aria-valuenow={view.count}
-                aria-valuetext={`Câu ${view.count} trên ${view.total}`}
-                className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
-              >
-                <div className="h-full origin-left bg-primary" style={{ transform: `scaleX(${view.count / view.total})` }} />
-              </div>
+              <StepProgress step={view.count} done={view.count} total={view.total} label="Tiến độ hội thoại" className="flex-1" />
               <span className="text-sm tabular-nums text-muted-foreground">{view.progress}</span>
             </>
           )}

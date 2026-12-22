@@ -10,6 +10,7 @@ import { ComprehensionResults } from '@/components/comprehension/ComprehensionRe
 import { CorrectAnswerText, ListenControls, NumberAnswer, OptionChoices, TranscriptCard, useComprehensionLines } from '@/components/comprehension/ComprehensionParts';
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { comprehensionItem, isComprehensionCorrect } from '@/lib/comprehension';
 import { comprehensionBackHref, createFreeComprehensionSession, createLessonComprehensionSession, isComprehensionSessionOutdated, type ComprehensionSession } from '@/lib/comprehension-session';
@@ -96,16 +97,7 @@ function SessionView({ session }: { session: ComprehensionSession }) {
         >
           <X className="size-5" aria-hidden="true" />
         </Button>
-        <div
-          role="progressbar"
-          aria-valuemin={1}
-          aria-valuemax={total}
-          aria-valuenow={session.index + 1}
-          aria-valuetext={`Câu ${session.index + 1} trên ${total}`}
-          className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
-        >
-          <div className="h-full origin-left bg-primary transition-transform duration-250 ease-smooth-out" style={{ transform: `scaleX(${session.answers.length / total})` }} />
-        </div>
+        <StepProgress step={session.index + 1} done={session.answers.length} total={total} label="Tiến độ bài nghe" className="flex-1" />
         <span className="shrink-0 text-sm font-semibold tabular-nums text-muted-foreground">{session.index + 1}/{total}</span>
       </div>
       <Question key={`${session.id}:${session.index}`} session={session} busy={busy} run={run} />

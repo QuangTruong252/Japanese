@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Tabs } from '@base-ui/react/tabs';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, CircleCheck, Clock } from 'lucide-react';
 import { FeatureIcon } from '@/components/FeatureIcon';
@@ -199,27 +199,23 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
               </div>
             )}
 
-            <Tabs.Root value={tab} onValueChange={(v) => setTab(v as Tab)}>
+            <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
               {/* Bảng kana dài hơn một màn: thanh tab dính ngay dưới thanh quay lại để đổi Hiragana/Katakana ở bất cứ đâu. */}
               <div className="sticky top-11 z-10 -mx-4 bg-background/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
-                <Tabs.List className="grid w-full max-w-md grid-cols-3 gap-1 rounded-xl border border-border bg-secondary p-1">
+                <TabsList className="w-full max-w-md">
                   {TABS.map(({ type, sample, label }) => (
-                    <Tabs.Tab
-                      key={type}
-                      value={type}
-                      className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-[active]:border-border data-[active]:bg-card data-[active]:font-semibold data-[active]:text-primary data-[active]:shadow-xs"
-                    >
+                    <TabsTab key={type} value={type} className="flex items-center justify-center gap-2">
                       <span className="jp text-base font-bold text-primary" lang="ja">
                         {sample}
                       </span>
                       {label}
-                    </Tabs.Tab>
+                    </TabsTab>
                   ))}
-                </Tabs.List>
+                </TabsList>
               </div>
 
               {KANA_TABS.map(({ type }) => (
-                <Tabs.Panel key={type} value={type} className="mt-6 space-y-8 outline-none">
+                <TabsPanel key={type} value={type} className="mt-6 space-y-8 outline-none">
                   <StatusLegend />
                   {groupsOf(type).map((group) => (
                     <section key={group.id} aria-labelledby={`write-group-${type}-${group.id}`}>
@@ -310,10 +306,10 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
                       </div>
                     </section>
                   ))}
-                </Tabs.Panel>
+                </TabsPanel>
               ))}
 
-              <Tabs.Panel value="kanji" className="mt-6 space-y-8 outline-none">
+              <TabsPanel value="kanji" className="mt-6 space-y-8 outline-none">
                 <StatusLegend />
                 {kanjiGroups.map((group) => {
                   const chars = group.cells.map((c) => c.char);
@@ -381,8 +377,8 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
                     </section>
                   );
                 })}
-              </Tabs.Panel>
-            </Tabs.Root>
+              </TabsPanel>
+            </Tabs>
           </div>
         }
         right={

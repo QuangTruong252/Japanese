@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { X } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
 import { RoleAvatar } from '@/components/dialogue/RoleAvatar';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { getCharacter } from '@/lib/characters';
 import { stripFurigana } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
@@ -19,26 +20,24 @@ export function CharacterSheet({ id, onClose }: { id: string | null; onClose: ()
 
   return (
     // Không phủ, không khóa cuộn: trang phía sau vẫn nhìn rõ; chạm ra ngoài thì đóng.
-    <DialogPrimitive.Root open={id !== null} modal={false} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogPrimitive.Portal>
-        <DialogPrimitive.Popup className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-[760px] flex-col items-center gap-4 overflow-y-auto rounded-t-3xl border-t border-border bg-background shadow-[0_-8px_24px_rgb(0_0_0/0.18)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] outline-none motion-safe:duration-250 motion-safe:data-open:animate-in motion-safe:data-open:slide-in-from-bottom motion-safe:data-closed:animate-out motion-safe:data-closed:slide-out-to-bottom sm:p-6">
-          <span aria-hidden="true" className="-mt-2 h-1.5 w-12 rounded-full bg-muted" />
-          <DialogPrimitive.Close
-            aria-label="Đóng"
-            className="sticky top-0 z-10 -mb-11 flex size-11 self-end items-center justify-center rounded-full border border-border bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring"
-          >
-            <X className="size-5" aria-hidden="true" />
-          </DialogPrimitive.Close>
-          <RoleAvatar role={{ id: shown, name: character.name }} size={48} sizes="(min-width: 768px) 330px, 275px" className="mt-2 size-40 md:size-48" />
-          <DialogPrimitive.Title className="text-center" aria-label={stripFurigana(character.name)}>
-            <Furigana text={character.name} zoomable={false} className="jp-display text-4xl font-semibold" />
-          </DialogPrimitive.Title>
-          <p className="-mt-2 text-center font-serif text-lg text-muted-foreground">{character.roleVi}</p>
-          <span aria-hidden="true" className="h-1 w-10 rounded-full bg-primary/30" />
-          <p className="max-w-prose text-base leading-relaxed text-foreground md:text-lg">{character.bioVi}</p>
-        </DialogPrimitive.Popup>
-      </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+    <Sheet open={id !== null} modal={false} onOpenChange={(open) => { if (!open) onClose(); }}>
+      <SheetContent className="max-h-[90dvh] items-center gap-4 overflow-y-auto p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6">
+        <span aria-hidden="true" className="-mt-2 h-1.5 w-12 rounded-full bg-muted" />
+        <DialogPrimitive.Close
+          aria-label="Đóng"
+          className="sticky top-0 z-10 -mb-11 flex size-11 self-end items-center justify-center rounded-full border border-border bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        >
+          <X className="size-5" aria-hidden="true" />
+        </DialogPrimitive.Close>
+        <RoleAvatar role={{ id: shown, name: character.name }} size={48} sizes="(min-width: 768px) 330px, 275px" className="mt-2 size-40 md:size-48" />
+        <DialogPrimitive.Title className="text-center" aria-label={stripFurigana(character.name)}>
+          <Furigana text={character.name} zoomable={false} className="jp-display text-4xl font-semibold" />
+        </DialogPrimitive.Title>
+        <p className="-mt-2 text-center font-serif text-lg text-muted-foreground">{character.roleVi}</p>
+        <span aria-hidden="true" className="h-1 w-10 rounded-full bg-primary/30" />
+        <p className="max-w-prose text-base leading-relaxed text-foreground md:text-lg">{character.bioVi}</p>
+      </SheetContent>
+    </Sheet>
   );
 }
 

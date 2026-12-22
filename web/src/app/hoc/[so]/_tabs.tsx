@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { Tabs } from '@base-ui/react/tabs';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { LayoutGrid, List, SlidersHorizontal, Table2 } from 'lucide-react';
 import { BookmarkButton } from '@/components/BookmarkButton';
@@ -414,22 +414,18 @@ export function LessonTabs({
   };
 
   return (
-    <Tabs.Root ref={rootRef} value={tab} onValueChange={(v) => onTabChange(v as TabValue)} className="scroll-mt-11">
+    <Tabs ref={rootRef} value={tab} onValueChange={(v) => onTabChange(v as TabValue)} className="scroll-mt-11">
       <div
         ref={barRef}
         className="sticky top-11 z-10 -mx-4 border-b border-border bg-background/95 px-4 py-2 backdrop-blur sm:mx-0 sm:px-0"
       >
-        <Tabs.List className="grid auto-cols-fr grid-flow-col rounded-xl border border-border bg-secondary p-1">
+        <TabsList>
           {tabs.map(({ value, label }) => (
-            <Tabs.Tab
-              key={value}
-              value={value}
-              className="min-h-11 rounded-lg border border-transparent text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring data-[active]:border-border data-[active]:bg-card data-[active]:font-semibold data-[active]:text-primary data-[active]:shadow-xs"
-            >
+            <TabsTab key={value} value={value}>
               {label}
-            </Tabs.Tab>
+            </TabsTab>
           ))}
-        </Tabs.List>
+        </TabsList>
         {tab === 'tu-vung' && (
           <div className="mt-1 flex min-h-11 items-center justify-between gap-2">
             {showFilterChips ? (
@@ -536,7 +532,7 @@ export function LessonTabs({
         )}
       </div>
 
-      <Tabs.Panel value="tu-vung" keepMounted className="mt-4 outline-none">
+      <TabsPanel value="tu-vung" keepMounted className="mt-4 outline-none">
         {view === 'grid' ? (
           <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
             {vocab.map((w, i) => {
@@ -659,27 +655,27 @@ export function LessonTabs({
             {FILTERS.find((f) => f.value === filter)?.empty}
           </p>
         )}
-      </Tabs.Panel>
-      <Tabs.Panel value="ngu-phap" keepMounted className="mx-auto mt-4 max-w-3xl outline-none">
+      </TabsPanel>
+      <TabsPanel value="ngu-phap" keepMounted className="mx-auto mt-4 max-w-3xl outline-none">
         {grammar}
-      </Tabs.Panel>
+      </TabsPanel>
       {hasDialogues && (
-        <Tabs.Panel value="hoi-thoai" keepMounted className="mx-auto mt-4 max-w-3xl space-y-4 outline-none">
+        <TabsPanel value="hoi-thoai" keepMounted className="mx-auto mt-4 max-w-3xl space-y-4 outline-none">
           {dialogues.map((d) => (
             <DialogueReader key={d.id} dialogue={d} lessonNum={lessonNum} active={tab === 'hoi-thoai'} />
           ))}
-        </Tabs.Panel>
+        </TabsPanel>
       )}
       {kanji && (
-        <Tabs.Panel value="kanji" keepMounted className="mx-auto mt-4 max-w-3xl outline-none">
+        <TabsPanel value="kanji" keepMounted className="mx-auto mt-4 max-w-3xl outline-none">
           {kanji}
-        </Tabs.Panel>
+        </TabsPanel>
       )}
       {listening && (
-        <Tabs.Panel value="nghe" keepMounted className="mx-auto mt-4 max-w-3xl outline-none">
+        <TabsPanel value="nghe" keepMounted className="mx-auto mt-4 max-w-3xl outline-none">
           {listening}
-        </Tabs.Panel>
+        </TabsPanel>
       )}
-    </Tabs.Root>
+    </Tabs>
   );
 }

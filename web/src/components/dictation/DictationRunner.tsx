@@ -8,6 +8,7 @@ import { Furigana } from '@/components/Furigana';
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { JpInput } from '@/components/practice/JpInput';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { db } from '@/lib/db';
@@ -114,9 +115,7 @@ function DictationQuestion({ session }: { session: DictationSession }) {
     <>
       <header className="flex h-16 shrink-0 items-center gap-4">
         <Link href={backHref(session)} aria-label="Thoát bài nghe" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 shrink-0 rounded-full')}><X aria-hidden="true" /></Link>
-        <div role="progressbar" aria-label="Tiến độ bài nghe" aria-valuemin={0} aria-valuemax={session.sentences.length} aria-valuenow={session.answers.length} className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-          <div className="h-full origin-left bg-primary" style={{ transform: `scaleX(${session.answers.length / session.sentences.length})` }} />
-        </div>
+        <StepProgress step={session.index + 1} done={session.answers.length} total={session.sentences.length} label="Tiến độ bài nghe" className="flex-1" />
         <span className="text-sm font-semibold tabular-nums text-muted-foreground">{session.index + 1}/{session.sentences.length}</span>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto pb-6">

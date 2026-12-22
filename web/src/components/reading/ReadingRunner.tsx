@@ -7,6 +7,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ALargeSmall, ArrowRight, ChevronDown, ChevronLeft, ChevronUp, X } from 'lucide-react';
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { stopClip } from '@/lib/audio-clip';
 import { readingClipSource } from '@/lib/reading-clip';
@@ -153,16 +154,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
             <h1 className="line-clamp-2 min-w-0 flex-1 font-serif text-lg font-semibold leading-tight sm:text-xl">{passage.titleVi}</h1>
             <span className="shrink-0 text-sm font-semibold tabular-nums text-muted-foreground">{current.questionIndex + 1}/{total}</span>
           </div>
-          <div
-            role="progressbar"
-            aria-valuenow={current.questionIndex + 1}
-            aria-valuemin={1}
-            aria-valuemax={total}
-            aria-valuetext={`Câu ${current.questionIndex + 1} trên ${total}`}
-            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted"
-          >
-            <div className="h-full origin-left bg-primary ease-smooth-out motion-safe:transition-transform motion-safe:duration-250" style={{ transform: `scaleX(${current.answers.length / total})` }} />
-          </div>
+          <StepProgress step={current.questionIndex + 1} done={current.answers.length} total={total} label="Tiến độ bài đọc" className="mt-1.5" />
         </div>
         <Button type="button" variant="ghost" size="icon" className={cn(chrome, 'bg-secondary text-foreground')} aria-label="Cài đặt đọc" onClick={() => setSheet(true)}>
           <ALargeSmall className="size-5" aria-hidden="true" />

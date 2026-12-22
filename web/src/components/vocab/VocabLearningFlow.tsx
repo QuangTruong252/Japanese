@@ -9,6 +9,7 @@ import { LazyMotion, MotionConfig, animate, domMax, useMotionValue, useTransform
 import { KeyHints } from '@/components/practice/SessionFrame';
 import { RoadmapReturn } from '@/components/roadmap/bridge/RoadmapGate';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { StepProgress } from '@/components/ui/progress';
 import { db } from '@/lib/db';
 import { applyReview, Rating, type Grade } from '@/lib/fsrs';
 import { getVocabLearningTime, getVocabTargetId, saveVocabRecall, undoVocabRecall, type VocabRecallRecord } from '@/lib/vocab-learning';
@@ -461,19 +462,14 @@ export function VocabLearningFlow({
                     )}
                   </p>
                 )}
-                <div
-                  role="progressbar"
-                  aria-valuemin={0}
-                  aria-valuemax={sessionWords.length}
-                  aria-valuenow={currentIndex}
-                  aria-label={`Đã đánh giá ${currentIndex} trên ${sessionWords.length} từ`}
-                  className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
-                >
-                  <div
-                    className="h-full origin-left bg-primary transition-transform duration-250 ease-smooth-out"
-                    style={{ transform: `scaleX(${currentIndex / Math.max(1, sessionWords.length)})` }}
-                  />
-                </div>
+                <StepProgress
+                  step={currentIndex}
+                  done={currentIndex}
+                  total={sessionWords.length}
+                  label="Tiến độ học từ"
+                  valueText={`Đã đánh giá ${currentIndex} trên ${sessionWords.length} từ`}
+                  className="w-full"
+                />
               </div>
 
               <section

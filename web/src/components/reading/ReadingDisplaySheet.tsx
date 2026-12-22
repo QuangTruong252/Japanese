@@ -1,8 +1,7 @@
 'use client';
 
-import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
-import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Sheet, SheetBody, SheetContent, SheetFooter, SheetHeader } from '@/components/ui/sheet';
 import { PASSAGE_VOICES, READING_BACKGROUNDS, READING_FONTS, READING_SPEEDS, type ReadingDisplay } from '@/lib/reading-display';
 import { cn } from '@/lib/utils';
 import { SWATCH } from './display';
@@ -27,17 +26,11 @@ export function ReadingDisplaySheet({ open, onOpenChange, display, onChange }: {
   onChange: (display: ReadingDisplay) => void;
 }) {
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
-      <DialogPrimitive.Portal>
-        {/* Khung cố định gồm đầu (tiêu đề, nút đóng) và chân (Xong); chỉ phần giữa cuộn, nên màn thấp vẫn luôn đóng được. */}
-        <DialogPrimitive.Popup className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[75dvh] w-full max-w-[760px] flex-col rounded-t-3xl bg-background outline-none motion-safe:duration-250 motion-safe:data-open:animate-in motion-safe:data-open:slide-in-from-bottom motion-safe:data-closed:animate-out motion-safe:data-closed:slide-out-to-bottom">
-          <div className="flex shrink-0 items-center justify-between gap-3 px-5 pt-3 pb-2 sm:px-6">
-            <DialogPrimitive.Title className="font-serif text-2xl font-semibold">Cài đặt đọc</DialogPrimitive.Title>
-            <DialogPrimitive.Close aria-label="Đóng" className="-mr-2 grid size-11 place-items-center rounded-full text-muted-foreground hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-none">
-              <X aria-hidden="true" className="size-5" />
-            </DialogPrimitive.Close>
-          </div>
-          <div className="scroll-fade flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pb-2 sm:px-6">
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      {/* Thấp hơn mặc định để bài đọc phía trên còn thấy được khi chỉnh. */}
+      <SheetContent className="max-h-[75dvh]">
+        <SheetHeader title="Cài đặt đọc" />
+        <SheetBody>
           <div>
             <label htmlFor="reading-font-size" className={legend}>Cỡ chữ</label>
             <input
@@ -106,13 +99,11 @@ export function ReadingDisplaySheet({ open, onOpenChange, display, onChange }: {
               ))}
             </div>
           </fieldset>
-
-          </div>
-          <div className="shrink-0 border-t border-border px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
-            <Button size="quiz" className="w-full" onClick={() => onOpenChange(false)}>Xong</Button>
-          </div>
-        </DialogPrimitive.Popup>
-      </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+        </SheetBody>
+        <SheetFooter>
+          <Button size="quiz" className="w-full" onClick={() => onOpenChange(false)}>Xong</Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
   );
 }

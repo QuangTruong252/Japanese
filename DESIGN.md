@@ -1,7 +1,7 @@
 # MaiPace — Ngôn ngữ thị giác v3 "Sách sống"
 
 Chuẩn giao diện **duy nhất** của app. Giá trị token nằm ở `web/src/app/globals.css`; thành phần
-ở `web/src/components/PaperKit.tsx` và `FeatureIcon.tsx`. Tham chiếu thị giác đã triển khai:
+ở `web/src/components/PaperKit.tsx`, `FeatureIcon.tsx` và `web/src/components/ui/`. Tham chiếu thị giác đã triển khai:
 `design/home/as-built-light.png`, `as-built-dark.png`. Màn cũ khác file này thì file này đúng.
 
 ## 1. Tinh thần
@@ -23,16 +23,20 @@ Không thêm màu mới.
 | `muted-foreground` | Chữ phụ, số liệu (đạt ≥ 4.5:1) |
 | `accent` / `accent-foreground` | Sakura: ô icon, vùng nhấn nhẹ |
 | `border` | Viền mảnh |
-| `success`, `warning`, `info`, `destructive` | Phản hồi; **luôn kèm icon** (✓, ✕…), màu không tự mang nghĩa. Ô đáp án chỉ hiện icon; chữ "Đúng"/"Chưa đúng" nằm ở `sr-only` |
+| `success`, `warning`, `info`, `destructive` | Phản hồi; dùng làm chữ được trên `background`, `card` và nền 15% của chính nó (`bg-warning/15 text-warning`); **luôn kèm icon** (✓, ✕…), màu không tự mang nghĩa. Ô đáp án chỉ hiện icon; chữ "Đúng"/"Chưa đúng" nằm ở `sr-only` |
 | `verb-1..3`, `chart-1..5` | Nhóm động từ, biểu đồ |
 
-Bản tối có bộ giá trị riêng trong `.dark` (không đảo màu tự động).
+Bản tối có bộ giá trị riêng trong `.dark` (không đảo màu tự động). `.theme-light` giữ một vùng ở bản sáng khi app đang tối
+(nền đọc Giấy ngà, Trắng); hai bộ sáng dùng chung một khối trong `globals.css`, sửa một chỗ.
+
+Chữ phụ dùng `text-muted-foreground` nguyên độ đậm. Không giảm bằng `/80` hay `/60`: bản sáng còn 3.8:1 và 2.5:1.
+Chỉ dấu phân cách trang trí (`aria-hidden`) được nhạt hơn.
 
 ## 3. Chữ
 
 | Vai trò | Font | Cách dùng |
 |---|---|---|
-| Hiển thị (lời chào, tiêu đề lớn) | Noto Serif | `font-serif`, `text-2xl sm:text-3xl font-semibold` |
+| Hiển thị (lời chào, tiêu đề lớn) | Noto Serif | `type-page`, `type-title`, `type-subtitle` |
 | Câu tiếng Nhật hiển thị lớn | Shippori Mincho | `Furigana` + class `jp-display`, `text-2xl sm:text-3xl font-bold` |
 | Giao diện, nhãn, nút, thân | Be Vietnam Pro | mặc định (`font-sans`) |
 | Tiếng Nhật cỡ nhỏ (bảng, thẻ, danh sách) | Hiragino / Noto Sans JP | class `jp` (`font-jp`, line-height 2) |
@@ -40,8 +44,22 @@ Bản tối có bộ giá trị riêng trong `.dark` (không đảo màu tự đ
 `Furigana` tự gắn `jp` lên phần tử bên trong, nên `jp-display` và cỡ chữ phải truyền **vào prop `className` của `Furigana`**,
 không đặt ở thẻ cha (đặt ở thẻ cha thì chữ vẫn ra font sans).
 
-Cỡ thường dùng: tiêu đề mục `text-lg font-semibold`; thân `text-base`; số liệu và chữ phụ
-`text-sm text-muted-foreground`. Font tự host qua `@fontsource` (offline-first); không gọi Google Fonts.
+**Vai chữ giao diện** (utility trong `globals.css`, không kèm màu):
+
+| Class | Dùng cho | Giá trị |
+|---|---|---|
+| `type-page` | Tiêu đề màn (`h1`, đã có trong `PageTitle`) | serif 24 px, 30 px từ `sm` |
+| `type-title` | Tiêu đề thẻ hành động chính, sheet, màn kết quả | serif 24 px |
+| `type-subtitle` | Tiêu đề thẻ, khối trong trang | serif 20 px |
+| `type-section` | Đầu mỗi mục (đã có trong `SectionHeader`) | sans 18 px |
+| `text-base` | Thân | sans 16 px |
+| `text-sm text-muted-foreground` | Số liệu, chữ phụ | sans 14 px |
+| `text-xs` | Nhãn trong viên thuốc, trục biểu đồ, nguồn; nhỏ nhất được dùng | sans 12 px |
+
+Chữ Nhật nhỏ, luôn kèm `jp`: `jp-example` (20 px, câu ví dụ), `jp-vocab` (18 px, từ trong danh sách).
+`cn` không nhận ra các tên này nên không gỡ khi trùng: cần cỡ khác thì bỏ vai chữ, viết thẳng `text-*`.
+
+Font tự host qua `@fontsource` (offline-first); không gọi Google Fonts.
 
 ## 4. Luật chữ (toàn app)
 
@@ -63,7 +81,8 @@ hay `line-clamp` nội dung học. Icon và chevron giữ kích thước, bám d
 
 ## 5. Bố cục
 
-- Mobile trước, kiểm ở 360 và 390 px. Vùng nội dung: `mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8`.
+- Mobile trước, kiểm ở 360 và 390 px. Vùng nội dung: `page-shell` (rộng tối đa 1024 px, lề ngang 16/24/32 px). Màn tổng quan
+  thêm `page-shell-wide` (1200 px từ `lg`); màn một cột thêm `max-w-3xl`.
 - Khung (`AppNav` + layout lo; trang cuộn trong `#app-scroll-container`, không phải `window`):
   - `< md` (dưới 768): thanh đầu gồm logo, tìm kiếm và hồ sơ; hồ sơ mở Tiến độ, Thống kê, Tài khoản, Cài đặt. Thanh dưới gồm Hôm nay · Học bài · Luyện tập · Ôn tập · Tra cứu.
   - `md` (768–1023): rail trái 80 px (icon trên nhãn; tìm, giao diện, cài đặt, hồ sơ ở đáy).
@@ -77,7 +96,21 @@ hay `line-clamp` nội dung học. Icon và chevron giữ kích thước, bám d
 - Mật độ: **thấp** ở màn phiên (một việc một màn); **vừa** ở tổng quan và bài học; **cao** ở tra cứu, danh sách,
   bảng, thống kê, cài đặt (hàng 44–56 px, lưới dày, chi tiết cạnh danh sách trên PC thay vì rời trang).
 - Kiểm 768, 1024 (hẹp nhất có sidebar) và 1280. Nút và ô không kéo giãn quá ~640 px.
-- Khoảng cách: giữa các mục `space-y-8`; giữa các dòng `space-y-2`; trong thẻ `p-5 sm:p-6`.
+- Khoảng cách, chỉ dùng các bậc này (không đặt tên riêng để `cn` vẫn gỡ được khi nơi gọi ghi đè, ví dụ `p-0` trên `Tile`):
+
+  | Chỗ | Bậc |
+  |---|---|
+  | Icon với chữ, trong viên thuốc | `gap-1.5` |
+  | Giữa các dòng, chip | `space-y-2` / `gap-2` |
+  | Icon với nội dung trong dòng; tiêu đề mục với nội dung | `gap-3` / `mb-3` |
+  | Các khối trong một thẻ; ô lưới ở `md` | `gap-4` |
+  | Khối lớn trong trang mật độ cao | `space-y-6` |
+  | Giữa các mục | `space-y-8` |
+  | Trong dòng / trong thẻ | `px-4 py-3` / `p-5 sm:p-6` |
+- Bo góc theo cỡ khối: ô icon, nút nhỏ `rounded-lg` (10 px); dòng, nút chính, ô nhập `rounded-xl` (14 px); `Tile`, popover
+  `rounded-2xl` (16 px); sheet `rounded-t-3xl` (24 px); chip, nút tròn `rounded-full`.
+- Độ nổi: mặc định phẳng, chỉ có viền. `shadow-xs` cho ô đang chọn; `shadow-tile` cho `Tile`; `shadow-lg` cho popover;
+  `shadow-panel` cho khối cố định ở đáy; `shadow-sheet` cho sheet. Không viết `shadow-[…]` mới.
 - Vùng chạm tối thiểu 44 px. Không lồng thẻ trong thẻ.
 - Thanh cuộn ẩn ở mọi phần tử bằng một quy tắc chung (`globals.css`), cuộn chuột/chạm/bàn phím vẫn chạy; không gắn class ẩn từng chỗ. Vùng cuộn dọc của màn phiên và sheet thêm `scroll-fade`: mép trên/dưới mờ dần chỉ khi còn nội dung theo hướng đó (trình duyệt chưa hỗ trợ thì không mờ). Vùng cuộn focus được dùng vòng focus `ring-inset` vì mặt nạ mờ cắt phần vẽ ra ngoài khung.
 
@@ -86,7 +119,12 @@ Luyện tập là danh mục phương thức, Bài tập là màn cấu hình ri
 phương thức trên các tùy chọn cấu hình mobile. Hội thoại giữ ngữ cảnh bài học, tra cứu và ôn theo lịch
 có đích chính riêng. Nhãn phụ “Chép chính tả” dùng để phân biệt Nghe mỗi ngày với Nghe chọn đáp án.
 
-## 6. Thành phần (`PaperKit.tsx`)
+## 6. Thành phần
+
+**Mặt giấy.** `surface` (viền mảnh, nền `card`, bo 14 px) là nền của mọi dòng, ô chọn và khối nhỏ; dùng được trên `div`,
+link, nút, `label`. Trước khi tự ghép `surface`, xem `ListRow`, `PartRow`, `Tile` đã đủ chưa.
+
+Trong `PaperKit.tsx`:
 
 | Thành phần | Dùng khi | Ghi chú |
 |---|---|---|
@@ -95,7 +133,7 @@ có đích chính riêng. Nhãn phụ “Chép chính tả” dùng để phân 
 | `TornCard` | **Một** hành động chính của màn | Mép giấy xé mềm lồi lõm cả 4 cạnh (mask 9 mảnh) kèm viền xơ sáng, quầng accent góc trên phải. Bản tối là giấy Kraft tối (nền `oklch(0.255 0.026 62)`, quầng `oklch(0.32 0.04 60 / 0.5)`, xơ `oklch(0.33 0.03 62)`; chữ ≥ 5.7:1). Nhãn nhỏ trong thẻ: serif đỏ dạng `/ Hôm nay /`. |
 | `SectionHeader` | Đầu mỗi mục | Tiêu đề sans + nút viên thuốc tùy chọn ("Xem tất cả ›"). |
 | `ListRow` | Việc phụ, danh sách điều hướng | Ô icon 36 px (icon 24 px), tiêu đề, chữ phụ, chevron; cả dòng là link. |
-| `PartRow` | Các phần của bài | Ô icon 40 px, tiêu đề + số liệu cùng hàng (số liệu `text-sm text-muted-foreground/80`), ảnh nhỏ 48 px trong khung `bg-secondary`. |
+| `PartRow` | Các phần của bài | Ô icon 40 px, tiêu đề + số liệu cùng hàng (số liệu `text-sm text-muted-foreground`), ảnh nhỏ 48 px trong khung `bg-secondary`. |
 | `ListRow` (nút) | Việc phải chạy trước khi đi tiếp | Như `ListRow` nhưng không có `href` → render `<button>` (ví dụ ghi nháp rồi mới điều hướng). |
 | `PageTitle` | Đầu màn không có tranh | Nút quay lại (`BackLink`) cho trang con, tiêu đề serif, một dòng số liệu. Màn có tranh thì dùng `SoftScene` + `PaperCloud` như Home. |
 | `BackLink` | Quay lại từ trang con | Chữ nhỏ xám `‹ …` trên thanh cao 44 px dính đầu vùng cuộn (`sticky top-0`, nền `background/95`), luôn bấm được dù đã cuộn xa. Màn có tranh đặt nó trước `SoftScene`. Thanh dính khác trên cùng trang đặt `top-11` để nằm dưới. |
@@ -106,11 +144,18 @@ có đích chính riêng. Nhãn phụ “Chép chính tả” dùng để phân 
 | `Ticket` | Hành động chính dạng "vé" (tạo phiên) | Như `TornCard` + đường đục lỗ và nhãn `/ … /`. Thay cho `TornCard`, không dùng cả hai trên một màn. |
 | `Kbd` | Gợi ý phím tắt | Chỉ hiện khi có chuột (`hover:hover`), trừ `always`. |
 | `CountUp` (`PaperMotion.tsx`) | Số lớn ở ô số liệu | Chạy một lần khi hiện; giảm chuyển động thì hiện ngay. |
-| Segmented tabs (`app/hoc/[so]/_tabs.tsx`) | Chia nội dung một trang dài thành vài phần ngang hàng | Track nền `secondary` viền mảnh, ô bằng nhau cao 44 px, nhãn chỉ chữ (không số, không icon); ô chọn nền `card` chữ đỏ đậm, không nền đỏ đặc. Dính đầu vùng cuộn, dưới `BackLink` (`sticky top-11`, nền `background/95`); thanh phụ của panel (số liệu + nút icon) dính cùng. Panel ẩn vẫn render; hash URL chọn tab. |
+| `Tabs`, `TabsList`, `TabsTab`, `TabsPanel` (`ui/tabs.tsx`) | Chia nội dung một trang dài thành vài phần ngang hàng | Track nền `secondary` viền mảnh, ô bằng nhau cao 44 px, nhãn chỉ chữ (không số, không icon); ô chọn nền `card` chữ đỏ đậm, không nền đỏ đặc. Phím mũi tên chuyển ô, Enter chọn. Mỗi tab là một URL riêng thì dùng link trong `nav`. Ở Chi tiết bài: dính đầu vùng cuộn, dưới `BackLink` (`sticky top-11`, nền `background/95`); thanh phụ của panel (số liệu + nút icon) dính cùng. Panel ẩn vẫn render; hash URL chọn tab. |
 
 Thành phần dùng chung khác:
+- `Sheet` (`ui/sheet.tsx`): tờ giấy trượt từ đáy, rộng tối đa 760 px, không phủ nền. Ghép `SheetContent` > `SheetHeader` +
+  `SheetBody` (phần cuộn) + `SheetFooter` (nút chốt, tùy chọn). Trang phía sau vẫn cần dùng (tra từ, hồ sơ) thì
+  `modal={false}`. Việc phải trả lời mới đi tiếp thì dùng `AlertDialog`, không dùng sheet.
+- `StepProgress` (`ui/progress.tsx`): thanh tiến độ phiên học, cao 6 px. `step` là câu đang làm, `done` là số câu đã xong; đếm từ hay chữ thì truyền `valueText`.
+  Phần trăm của một việc dài (bài học, tải gói) dùng `Progress`.
+- `SettingSwitch`, `SegmentedControl` (`components/settings/`): bật tắt; chọn một trong vài giá trị ngắn.
 - Nút chính: `buttonVariants({ size: 'quiz' })` (cao 48 px, `rounded-xl`, đỏ son), chữ + `ArrowRight`.
-  Nút phụ: `outline` hoặc `ghost`. Không tạo button mới.
+  Nút phụ: `outline` hoặc `ghost`; xóa dữ liệu: `destructive`. Các cỡ khác của `Button` thấp hơn 44 px, dùng trên màn
+  chạm phải thêm `min-h-11`. Không tạo button mới.
 - `VerbGroupBadge`: nhóm động từ = viên thuốc nền `secondary`, chấm màu `verb-N`, chữ màu chữ chính (màu verb-N không đủ tương phản làm chữ).
 - `SpeakButton`: tròn 44 px, nền `secondary`, viền, icon `primary` (truyền qua `className`).
 - `SearchTrigger variant="bar"`: ô tìm; nút "Bảng tra" nằm trong ô, mép phải.
@@ -159,11 +204,14 @@ Thành phần dùng chung khác:
 
 ## 9. Chuyển động
 
+**Thời lượng:** `duration-150` cho phản hồi tại chỗ (hover, nhấn, bật tắt, đóng lớp phủ); `duration-250` cho thứ di chuyển hoặc
+xuất hiện (sheet, hộp thoại, chuyển trang, thanh tiến độ), kèm `ease-smooth-out`. Không thêm bậc khác.
+
 Chỉ để phản hồi và một chút sức sống "sách sống"; mọi chuyển động tắt khi `prefers-reduced-motion: reduce`, hiệu ứng
 hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform`/`opacity`, không làm nhảy bố cục.
 - Có sẵn: chuyển trang (`PageTransition`), rung báo sai `animate-jp-shake`, lật thẻ flashcard, easing `ease-smooth-out`.
 - Màn rộng: vệt sáng theo chuột trên `Tile interactive` (`.spotlight`), nghiêng nhẹ ≤ 4° khi hover bìa (`.tilt-hover`),
-  số chạy một lần (`CountUp`), các mục hiện dần (`.stagger-in`, tối đa 8 bậc), hai tờ giấy lệch sau thẻ (`.paper-stack`,
+  số chạy một lần (`CountUp`), hai tờ giấy lệch sau thẻ (`.paper-stack`,
   tĩnh).
 - Không dùng: nền WebGL, hiệu ứng con trỏ toàn trang, kính mờ, gooey, animation lặp vô hạn.
 
@@ -213,6 +261,20 @@ không dùng ảnh bìa (người dùng chọn bỏ để nhường chỗ cho b�
 chỉ còn ở thẻ danh sách và màn kết quả. Kết quả: đáp án lên đầu, hai nút cuối dính đáy, không còn khối "Nguồn".
 
 Cập nhật bảng khi màn đổi trạng thái. Không còn thành phần legacy; màn mới tham chiếu Home (`DashboardContent.tsx`) và `PaperKit.tsx`.
+
+### Mẫu cũ còn trong màn
+
+Token và thành phần ở §2–§6 đã có trong code; các màn dưới đây còn viết tay. Sửa màn nào thì chuyển màn đó, xong thì xóa dòng.
+
+| Còn viết tay | Thay bằng | Ở đâu |
+|---|---|---|
+| `rounded-xl border border-border bg-card` | `surface` | Khoảng 95 chỗ, hầu hết các màn |
+| `mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8` | `page-shell` | Đầu hầu hết các trang |
+| Tiêu đề ghép `font-serif text-2xl/xl font-semibold`, `text-lg font-semibold` | `type-*` | Khoảng 90 tiêu đề |
+| Công tắc tự dựng | Phần nút của `SettingSwitch` | `KanjiGrid` |
+| `shadow-[…]` | `shadow-tile`, `shadow-panel` | `RoadmapMap`, `ReadingRunner` |
+| `duration-200` | `duration-150` hoặc `duration-250` | 6 chỗ |
+| Vòng focus `ring-ring/50`, `ring-primary/60` | `ring-ring` (§10) | `ui/button`, `ui/toggle`, vài màn |
 
 ## 12. Kiểm tra giao diện
 

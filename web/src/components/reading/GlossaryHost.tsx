@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { ChevronLeft, X } from 'lucide-react';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { stripFurigana } from '@/lib/japanese';
 import { glossaryWidth } from '@/lib/reading-glossary-width';
 import { cn } from '@/lib/utils';
@@ -71,28 +72,26 @@ function GlossarySheet({ entry, choices, trigger, onChoose, onBack, onClose, rat
 }) {
   return (
     // Không phủ, không khóa cuộn, chạm ngoài không đóng: người học chạm từ khác để đổi nội dung sheet.
-    <DialogPrimitive.Root open modal={false} disablePointerDismissal onOpenChange={(next) => { if (!next) onClose(); }}>
-      <DialogPrimitive.Portal>
-        <DialogPrimitive.Popup
-          finalFocus={{ current: trigger }}
-          aria-label={entry ? entryDialogLabel(entry) : 'Chọn mục cần tra'}
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[85dvh] w-full max-w-[760px] flex-col rounded-t-3xl border-t border-border bg-background shadow-[0_-8px_24px_rgb(0_0_0/0.18)] pb-[max(0.5rem,env(safe-area-inset-bottom))] text-foreground outline-none motion-safe:duration-250 motion-safe:data-open:animate-in motion-safe:data-open:slide-in-from-bottom"
-        >
-          <div className="relative flex h-14 shrink-0 items-center justify-center">
-            <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-muted" />
-            {onBack && (
-              <button type="button" onClick={onBack} aria-label="Về danh sách" className="absolute left-3 flex size-11 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring">
-                <ChevronLeft className="size-5" aria-hidden="true" />
-              </button>
-            )}
-            <DialogPrimitive.Close aria-label="Đóng" className="absolute right-3 flex size-11 items-center justify-center rounded-full bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring">
-              <X className="size-5" aria-hidden="true" />
-            </DialogPrimitive.Close>
-          </div>
-          {entry ? <GlossaryEntryBody key={entry.id} entry={entry} rate={rate} /> : <ChooserList entries={choices} onChoose={onChoose} />}
-        </DialogPrimitive.Popup>
-      </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+    <Sheet open modal={false} disablePointerDismissal onOpenChange={(next) => { if (!next) onClose(); }}>
+      <SheetContent
+        finalFocus={{ current: trigger }}
+        aria-label={entry ? entryDialogLabel(entry) : 'Chọn mục cần tra'}
+        className="pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      >
+        <div className="relative flex h-14 shrink-0 items-center justify-center">
+          <span aria-hidden="true" className="h-1.5 w-12 rounded-full bg-muted" />
+          {onBack && (
+            <button type="button" onClick={onBack} aria-label="Về danh sách" className="absolute left-3 flex size-11 items-center justify-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring">
+              <ChevronLeft className="size-5" aria-hidden="true" />
+            </button>
+          )}
+          <DialogPrimitive.Close aria-label="Đóng" className="absolute right-3 flex size-11 items-center justify-center rounded-full bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring">
+            <X className="size-5" aria-hidden="true" />
+          </DialogPrimitive.Close>
+        </div>
+        {entry ? <GlossaryEntryBody key={entry.id} entry={entry} rate={rate} /> : <ChooserList entries={choices} onChoose={onChoose} />}
+      </SheetContent>
+    </Sheet>
   );
 }
 

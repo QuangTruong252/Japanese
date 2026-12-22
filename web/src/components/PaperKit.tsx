@@ -110,7 +110,7 @@ export function PageTitle({ title, meta, back }: { title: ReactNode; meta?: Reac
     <>
       {back && <BackLink {...back} />}
       <header className={back ? undefined : 'pt-2'}>
-        <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{title}</h1>
+        <h1 className="type-page text-foreground">{title}</h1>
         {meta && <p className="mt-1 text-sm text-muted-foreground">{meta}</p>}
       </header>
     </>
@@ -170,7 +170,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <h2 id={id} className="text-lg font-semibold text-foreground">
+      <h2 id={id} className="type-section text-foreground">
         {title}
       </h2>
       {href && (
@@ -206,7 +206,7 @@ export function ListRow({
   className?: string;
 }) {
   const rowClass = cn(
-    'flex min-h-14 w-full items-start gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring',
+    'surface flex min-h-14 w-full items-start gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring',
     className,
   );
   const body = (
@@ -287,7 +287,7 @@ export function Tile({
   children: ReactNode;
 }) {
   const cls = cn(
-    'relative rounded-2xl border border-border bg-card shadow-[0_6px_16px_-6px_color-mix(in_oklch,var(--foreground)_12%,transparent)]',
+    'relative rounded-2xl border border-border bg-card shadow-tile',
     !bleed && 'p-5 lg:p-6',
     full && 'md:col-span-2',
     span && TILE_SPAN[span],
@@ -429,7 +429,7 @@ export function PartRow({
   trailing?: ReactNode;
 }) {
   const rowClass =
-    'flex min-h-16 w-full items-center gap-3 rounded-xl border border-border bg-card p-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring';
+    'surface flex min-h-16 w-full items-center gap-3 p-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring';
   const body = (
     <>
       <span
@@ -440,7 +440,7 @@ export function PartRow({
       </span>
       <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
         <span className="font-medium text-foreground">{title}</span>
-        {detail && <span className="text-sm text-muted-foreground/80">{detail}</span>}
+        {detail && <span className="text-sm text-muted-foreground">{detail}</span>}
       </span>
       {trailing}
       {image && (

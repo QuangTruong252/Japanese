@@ -6,6 +6,7 @@ import { Furigana } from '@/components/Furigana';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Kbd, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
+import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PromptDialogue, type DialogueBlankState } from '@/components/practice/PromptDialogue';
 import { FadeScroll } from '@/components/practice/FadeScroll';
@@ -99,19 +100,7 @@ export function SessionHeader({
         <X className="size-5" aria-hidden="true" />
       </Button>
 
-      <div
-        role="progressbar"
-        aria-valuenow={index + 1}
-        aria-valuemin={1}
-        aria-valuemax={total}
-        aria-valuetext={`Câu ${index + 1} trên ${total}`}
-        className="mx-1 h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
-      >
-        <div
-          className="h-full origin-left bg-primary transition-transform duration-250 ease-smooth-out"
-          style={{ transform: `scaleX(${Math.min(1, Math.max(0, progress))})` }}
-        />
-      </div>
+      <StepProgress step={index + 1} done={progress * total} total={total} label="Tiến độ phiên" className="mx-1 flex-1" />
 
       <Button
         type="button"

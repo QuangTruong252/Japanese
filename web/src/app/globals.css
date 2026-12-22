@@ -26,7 +26,6 @@
      Noto khi lần đầu gặp chữ Nhật (giật lúc chuyển trang). Máy khác vẫn dùng Noto. */
   --font-jp: 'Hiragino Sans', 'Noto Sans JP Variable', 'Yu Gothic', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', monospace;
-  --font-heading: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
 
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -68,12 +67,19 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 
+  /* Độ nổi: ba bậc, theo vị trí của lớp giấy. Sinh utility `shadow-tile`, `shadow-panel`, `shadow-sheet`. */
+  --shadow-tile: 0 6px 16px -6px color-mix(in oklch, var(--foreground) 12%, transparent);
+  --shadow-panel: 0 -4px 16px rgb(0 0 0 / 0.08);
+  --shadow-sheet: 0 -8px 24px rgb(0 0 0 / 0.18);
+
   /* Chuyển động. Sinh utility `ease-smooth-out`, `animate-jp-shake`. */
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-jp-shake: jp-shake 300ms ease-in-out;
 }
 
-:root {
+/* `.theme-light` giữ một vùng ở bản sáng khi app đang tối (nền đọc Giấy ngà, Trắng). */
+:root,
+.theme-light {
   /* Phố giấy (06/10/2026): màu lấy từ bộ minh họa màu nước — giấy ngà, mực sumi ấm (hue ~65),
      đỏ son, rêu, gỗ, chàm. */
   --background: oklch(0.975 0.014 85);        /* #fbf6ec */
@@ -88,19 +94,18 @@
   --secondary-foreground: oklch(0.26 0.014 65);
   --muted: oklch(0.945 0.02 82);
   --muted-foreground: oklch(0.5 0.02 70);     /* #6b6157 · 5.6:1 */
-  --accent: oklch(0.945 0.028 32);            /* sakura #ffe7e1 */
+  --accent: oklch(0.955 0.028 32);            /* sakura · chữ primary trên nền này 4.5:1 */
   --accent-foreground: oklch(0.42 0.11 32);
   --destructive: oklch(0.52 0.18 22);         /* #ba2936 · 5.6:1 */
   --border: oklch(0.885 0.024 80);            /* #e2d8c8 */
   --input: oklch(0.885 0.024 80);
   --ring: oklch(0.55 0.165 32);
-  --radius: 0.625rem;
 
-  /* Phản hồi ngữ nghĩa — đã kiểm tra đạt ≥ 4.5:1 trên background và card nên
-     dùng trực tiếp làm màu chữ được, không chỉ làm màu nền. */
+  /* Phản hồi ngữ nghĩa — đạt ≥ 4.5:1 trên background, card và trên nền 15% của chính nó
+     (`bg-warning/15 text-warning`), nên dùng trực tiếp làm màu chữ được. */
   --success: oklch(0.5 0.1 140);              /* rêu #427138 · 5.4:1 */
   --success-foreground: oklch(0.99 0.007 85);
-  --warning: oklch(0.55 0.11 65);             /* gỗ #9d621e · 4.6:1 */
+  --warning: oklch(0.505 0.11 65);            /* gỗ · 5.6:1 */
   --warning-foreground: oklch(0.99 0.007 85);
   --info: oklch(0.5 0.09 245);                /* chàm #326893 · 5.5:1 */
   --info-foreground: oklch(0.99 0.007 85);
@@ -118,8 +123,16 @@
   --chart-3: #6e9441;  /* rêu   */
   --chart-4: #8d3d67;  /* mận   */
   --chart-5: #ac7d1b;  /* ochre */
+}
 
+/* Không thuộc bảng màu nên không nằm trong `.theme-light`: đặt lại ở đó sẽ mất cỡ furigana người học đã chọn. */
+:root {
+  --radius: 0.625rem;
   --furigana-scale: 1;
+}
+
+.theme-light {
+  color-scheme: light;
 }
 
 .dark {
@@ -138,7 +151,7 @@
   --muted-foreground: oklch(0.72 0.018 80);   /* #aba498 · 7.5:1 */
   --accent: oklch(0.3 0.04 32);
   --accent-foreground: oklch(0.9 0.03 32);
-  --destructive: oklch(0.68 0.16 22);         /* #ea6a6a · 6:1 */
+  --destructive: oklch(0.69 0.16 22);         /* 5.6:1 trên card */
   --border: oklch(0.31 0.012 65);
   --input: oklch(0.31 0.012 65);
   --ring: oklch(0.68 0.15 32);
@@ -195,6 +208,34 @@
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
+}
+
+/* Vai chữ giao diện. Không kèm màu (mặc định thừa hưởng `foreground`). `cn` không biết các tên này nên không gỡ
+   được chúng khi trùng: cần cỡ khác thì bỏ vai chữ và viết thẳng `text-*`, không chồng lên. */
+@utility type-page {
+  @apply font-serif text-2xl font-semibold tracking-tight sm:text-3xl;
+}
+@utility type-title {
+  @apply font-serif text-2xl font-semibold;
+}
+@utility type-subtitle {
+  @apply font-serif text-xl font-semibold;
+}
+@utility type-section {
+  @apply text-lg font-semibold;
+}
+
+/* Mặt giấy: dòng, ô chọn, khối nhỏ. Dùng được cho div, link, button, label nên là utility chứ không phải component. */
+@utility surface {
+  @apply rounded-xl border border-border bg-card;
+}
+
+/* Khung trang. `page-shell-wide` thêm vào màn tổng quan để nới tới 1200 px từ `lg`. */
+@utility page-shell {
+  @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
+}
+@utility page-shell-wide {
+  @apply lg:max-w-[1200px];
 }
 
 /* v3 "Sách sống". Mép giấy xé quanh tranh: dải giấy rách phủ lên mép, chừa một viền xơ sáng như lõi
@@ -364,11 +405,6 @@ html.hide-translations .translation:active {
 }
 
 /* Bậc chữ Nhật. Luôn đi kèm class `jp`. */
-.jp-quiz {
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-
 .jp-example {
   font-size: 1.25rem;
   font-weight: 400;
@@ -409,13 +445,6 @@ input[type="search"]::-webkit-search-decoration {
   }
 }
 
-/* Chuyển động nhẹ cho thẻ giấy (màn rộng). Chỉ transform/opacity/background, không đổi bố cục. */
-@media (prefers-reduced-motion: no-preference) {
-  .stagger-in > * {
-    animation: stagger-in 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    animation-delay: calc(min(var(--i, 0), 7) * 50ms);
-  }
-}
 /* Hai tờ giấy lệch sau thẻ: trang trí tĩnh, không phải chuyển động, nên giữ cả khi giảm chuyển động. */
 .paper-stack {
   position: relative;
@@ -437,12 +466,7 @@ input[type="search"]::-webkit-search-decoration {
 .paper-stack::after {
   transform: rotate(2deg);
 }
-@keyframes stagger-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
+/* Chuyển động nhẹ cho thẻ giấy (màn rộng). Chỉ transform/opacity/background, không đổi bố cục. */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .spotlight::after {
     content: "";
