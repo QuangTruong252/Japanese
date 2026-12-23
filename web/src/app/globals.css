@@ -283,7 +283,8 @@
 /* Khối giấy đè lên phần dưới tranh: mép xé là dải ngay phía trên khối, cùng màu khối. */
 .paper-tear-above::before,
 .paper-tear-above::after {
-  inset: auto 0 100%;
+  /* Lấn 1px vào mảnh giấy: khi bề cao lẻ pixel, khe giữa hai lớp lộ tranh thành vệt sáng. */
+  inset: auto 0 calc(100% - 1px);
   height: 1.25rem;
 }
 .paper-tear-above::before {
