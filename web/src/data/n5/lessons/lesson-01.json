@@ -26,7 +26,7 @@
       ],
       "explanation": {
         "en": "The particle は (read \"wa\") marks the topic of the sentence: what we are talking about. です works like the verb \"to be\" and always comes last. It is the polite way of stating something about the topic.",
-        "vi": "Trợ từ は (đọc là 'wa') đánh dấu chủ đề của câu — điều mà chúng ta đang nói tới. です đứng ở cuối câu mang tính khẳng định lịch sự, tương đương với 'là' trong tiếng Việt."
+        "vi": "Dùng để giới thiệu, hoặc nói ai là ai, cái gì là cái gì."
       },
       "examples": [
         {
@@ -74,8 +74,58 @@
             "en": "I am a company employee.",
             "vi": "Tôi là nhân viên công ty."
           }
+        },
+        {
+          "jp": "マイさんは 学生[がくせい]です。",
+          "marks": [
+            {
+              "text": "マイさん",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "学生[がくせい]",
+              "slot": "N2"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Mai is a student.",
+            "vi": "Mai là sinh viên."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *は* N2 *です*"
+        ],
+        "usage": [
+          {
+            "text": "は trong mẫu này đọc là \"wa\", không đọc là \"ha\"."
+          },
+          {
+            "text": "です đặt ở cuối câu, nghe lịch sự."
+          },
+          {
+            "text": "Đã rõ đang nói về ai thì bỏ được N1 は.",
+            "example": {
+              "jp": "学生[がくせい]です。",
+              "vi": "Tôi là sinh viên."
+            }
+          },
+          {
+            "text": "Nói tuổi hay quốc tịch cũng dùng mẫu này.",
+            "example": {
+              "jp": "マイさんは ベトナム人[じん]です。",
+              "vi": "Mai là người Việt Nam."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/office-self-introduction-v1.webp",
         "width": 800,
@@ -100,7 +150,7 @@
       ],
       "explanation": {
         "en": "じゃありません is the polite negative of です: \"is not / am not\". In formal or written contexts ではありません is used instead, with the same meaning.",
-        "vi": "じゃありません là dạng phủ định lịch sự của です, mang nghĩa 'không phải là'. Trong văn viết hoặc hoàn cảnh trang trọng, người ta dùng ではありません."
+        "vi": "Dùng để nói ai đó hoặc cái gì đó không phải là N2."
       },
       "examples": [
         {
@@ -125,8 +175,102 @@
             "en": "Mr. Santos is not a student.",
             "vi": "Anh Santos không phải là sinh viên."
           }
+        },
+        {
+          "jp": "私[わたし]は 医者[いしゃ]じゃありません。",
+          "marks": [
+            {
+              "text": "私[わたし]",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "医者[いしゃ]",
+              "slot": "N2"
+            },
+            {
+              "text": "じゃありません"
+            }
+          ],
+          "translation": {
+            "en": "I am not a doctor.",
+            "vi": "Tôi không phải là bác sĩ."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんは 先生[せんせい]じゃありません。 会社員[かいしゃいん]です。",
+          "marks": [
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "先生[せんせい]",
+              "slot": "N2"
+            },
+            {
+              "text": "じゃありません"
+            },
+            {
+              "text": "会社員[かいしゃいん]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "Mr. Tanaka is not a teacher. He is a company employee.",
+            "vi": "Anh Tanaka không phải là giáo viên. Anh ấy là nhân viên công ty."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *は* N2 *じゃありません*"
+        ],
+        "table": {
+          "headers": [
+            "Khẳng định",
+            "Phủ định"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "学生[がくせい]*です*。",
+                  "学生[がくせい]*じゃありません*。"
+                ],
+                [
+                  "医者[いしゃ]*です*。",
+                  "医者[いしゃ]*じゃありません*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Đổi です ở cuối câu thành じゃありません, phần trước giữ nguyên."
+          },
+          {
+            "text": "Khi viết hoặc nói trang trọng thì dùng ではありません.",
+            "example": {
+              "jp": "私[わたし]は 医者[いしゃ]ではありません。",
+              "vi": "Tôi không phải là bác sĩ."
+            }
+          },
+          {
+            "text": "Trả lời \"không phải\" thì nói いいえ trước.",
+            "example": {
+              "jp": "学生[がくせい]ですか。…いいえ、 学生[がくせい]じゃありません。",
+              "vi": "Bạn là sinh viên à? — Không, tôi không phải là sinh viên."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/not-a-student-but-a-worker-v1.webp",
         "width": 800,
@@ -151,7 +295,7 @@
       ],
       "explanation": {
         "en": "To ask a question you just add the particle か at the end of the sentence; the word order does not change and Japanese uses no question mark. The intonation rises at the end. You answer with はい (yes) or いいえ (no).",
-        "vi": "Để đặt câu hỏi, chỉ cần thêm trợ từ か vào cuối câu. Trật tự từ không thay đổi và tiếng Nhật không dùng dấu hỏi chấm. Lên giọng ở cuối câu. Trả lời bằng はい (vâng, đúng) hoặc いいえ (không, không phải)."
+        "vi": "Thêm か vào cuối câu để biến câu kể thành câu hỏi."
       },
       "examples": [
         {
@@ -192,8 +336,79 @@
             "en": "Yes, he is American.",
             "vi": "Vâng, là người Mỹ."
           }
+        },
+        {
+          "jp": "あの 方[かた]は どなたですか。…森[もり]先生[せんせい]です。",
+          "marks": [
+            {
+              "text": "あの 方[かた]",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "どなた",
+              "slot": "N2"
+            },
+            {
+              "text": "ですか"
+            }
+          ],
+          "translation": {
+            "en": "Who is that person? — That's Professor Mori.",
+            "vi": "Vị kia là ai ạ? — Là thầy Mori."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *は* N2 *ですか*",
+          "Từ để hỏi + *ですか*"
+        ],
+        "table": {
+          "headers": [
+            "Câu kể",
+            "Câu hỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "学生[がくせい]です。",
+                  "学生[がくせい]です*か*。"
+                ],
+                [
+                  "あの 人[ひと]は マイさんです。",
+                  "あの 人[ひと]は 誰[だれ]です*か*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thứ tự các từ không đổi. Đọc lên giọng ở か."
+          },
+          {
+            "text": "Câu hỏi lịch sự thường kết thúc bằng dấu 。 chứ không cần dấu hỏi."
+          },
+          {
+            "text": "Hỏi \"có phải không\" thì trả lời bằng はい hoặc いいえ.",
+            "example": {
+              "jp": "マイさんは 先生[せんせい]ですか。…いいえ、 学生[がくせい]です。",
+              "vi": "Mai là giáo viên à? — Không, là sinh viên."
+            }
+          },
+          {
+            "text": "Hỏi bằng từ để hỏi như 誰[だれ] thì trả lời thẳng, không nói はい, いいえ.",
+            "example": {
+              "jp": "あの 人[ひと]は 誰[だれ]ですか。…田中[たなか]さんです。",
+              "vi": "Người kia là ai vậy? — Là anh Tanaka."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/asking-if-american-v1.webp",
         "width": 800,
@@ -218,7 +433,7 @@
       ],
       "explanation": {
         "en": "The particle も replaces は when what is said about the new topic is the same as what was said about the previous one: it means \"also, too\".",
-        "vi": "Trợ từ も mang nghĩa là 'cũng', dùng để thay thế cho は khi vị ngữ có cùng nội dung với câu đã nói trước đó."
+        "vi": "Dùng khi điều vừa nói về người này cũng đúng với người khác: \"… cũng\"."
       },
       "examples": [
         {
@@ -243,8 +458,76 @@
             "en": "Mr. Gupta is a company employee too.",
             "vi": "Anh Gupta cũng là nhân viên công ty."
           }
+        },
+        {
+          "jp": "マイさんは 学生[がくせい]です。 私[わたし]も 学生[がくせい]です。",
+          "marks": [
+            {
+              "text": "私[わたし]",
+              "slot": "N1"
+            },
+            {
+              "text": "も"
+            },
+            {
+              "text": "学生[がくせい]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "Mai is a student. I am a student too.",
+            "vi": "Mai là sinh viên. Tôi cũng là sinh viên."
+          }
+        },
+        {
+          "jp": "あの 人[ひと]も 先生[せんせい]ですか。…はい、 先生[せんせい]です。",
+          "marks": [
+            {
+              "text": "あの 人[ひと]",
+              "slot": "N1"
+            },
+            {
+              "text": "も"
+            },
+            {
+              "text": "先生[せんせい]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "Is that person a teacher too? — Yes, a teacher.",
+            "vi": "Người kia cũng là giáo viên à? — Vâng, là giáo viên."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *も* N2 です"
+        ],
+        "usage": [
+          {
+            "text": "も thay chỗ は, không dùng cả hai cùng lúc.",
+            "compare": {
+              "right": "田中[たなか]さんも 会社員[かいしゃいん]です。",
+              "wrong": "田中[たなか]さんはも 会社員[かいしゃいん]です。"
+            }
+          },
+          {
+            "text": "Phải có một câu cùng ý ở trước thì mới dùng も.",
+            "example": {
+              "jp": "マイさんは 学生[がくせい]です。 私[わたし]も 学生[がくせい]です。",
+              "vi": "Mai là sinh viên. Tôi cũng là sinh viên."
+            }
+          },
+          {
+            "text": "Nếu câu trả lời là không phải thì quay về dùng は.",
+            "example": {
+              "jp": "田中[たなか]さんも 学生[がくせい]ですか。…いいえ、 田中[たなか]さんは 学生[がくせい]じゃありません。",
+              "vi": "Anh Tanaka cũng là sinh viên à? — Không, anh Tanaka không phải là sinh viên."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/also-company-employee-v1.webp",
         "width": 800,
@@ -258,7 +541,7 @@
       "id": "no",
       "title": {
         "en": "N1 の N2 — belonging",
-        "vi": "N1 の N2 — Thuộc về, sở hữu"
+        "vi": "N1 の N2 — Người của công ty, trường học"
       },
       "pattern": {
         "vi": "N1 の N2"
@@ -269,7 +552,7 @@
       ],
       "explanation": {
         "en": "The particle の joins two nouns: the first one narrows down or classifies the second. Here it shows the organisation someone belongs to.",
-        "vi": "Trợ từ の dùng để nối hai danh từ, trong đó N1 định nghĩa, giới hạn hoặc phân loại cho N2. Ở bài 1, の dùng để chỉ tổ chức, công ty hoặc đoàn thể mà một người trực thuộc."
+        "vi": "Nối hai danh từ để nói một người thuộc công ty, trường học hay tổ chức nào."
       },
       "examples": [
         {
@@ -291,8 +574,72 @@
             "en": "Mr. Miller is an IMC employee.",
             "vi": "Anh Miller là nhân viên của công ty IMC."
           }
+        },
+        {
+          "jp": "森[もり]先生[せんせい]は 大学[だいがく]の 先生[せんせい]です。",
+          "marks": [
+            {
+              "text": "大学[だいがく]",
+              "slot": "N1"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "先生[せんせい]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "Professor Mori is a university teacher.",
+            "vi": "Thầy Mori là giáo viên đại học."
+          }
+        },
+        {
+          "jp": "あの 人[ひと]は 病院[びょういん]の 医者[いしゃ]です。",
+          "marks": [
+            {
+              "text": "病院[びょういん]",
+              "slot": "N1"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "医者[いしゃ]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "That person is a doctor at the hospital.",
+            "vi": "Người kia là bác sĩ của bệnh viện."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nơi (N1) + *の* + người (N2)"
+        ],
+        "usage": [
+          {
+            "text": "Thứ tự ngược với tiếng Việt: nơi đứng trước, người đứng sau.",
+            "compare": {
+              "right": "マイさんは 大学[だいがく]の 学生[がくせい]です。",
+              "wrong": "マイさんは 学生[がくせい]の 大学[だいがく]です。"
+            }
+          },
+          {
+            "text": "Bệnh viện, trường học, công ty nào cũng nói theo cách này.",
+            "example": {
+              "jp": "病院[びょういん]の 医者[いしゃ]です。",
+              "vi": "Tôi là bác sĩ của bệnh viện."
+            }
+          },
+          {
+            "text": "の còn nhiều cách dùng khác, sẽ học ở bài 2 và bài 3."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/company-badge-employee-v1.webp",
         "width": 800,
@@ -317,7 +664,7 @@
       ],
       "explanation": {
         "en": "さん is added to other people's surname or name to show respect; it works for men and women alike. It is never used with your own name. With small children ちゃん is used, and くん with young boys.",
-        "vi": "さん được thêm vào sau họ hoặc tên của người nghe hoặc người thứ ba để thể hiện sự lịch sự và tôn trọng. Tuyệt đối không dùng さん sau tên của chính bản thân mình."
+        "vi": "Thêm sau tên người khác để gọi lịch sự. Tùy người mà dịch là anh, chị, ông, bà."
       },
       "examples": [
         {
@@ -335,8 +682,71 @@
             "en": "This is Mr. Santos.",
             "vi": "Đây là anh Santos."
           }
+        },
+        {
+          "jp": "田中[たなか]さんは 会社員[かいしゃいん]です。",
+          "marks": [
+            {
+              "text": "田中[たなか]",
+              "slot": "Họ/Tên"
+            },
+            {
+              "text": "さん"
+            }
+          ],
+          "translation": {
+            "en": "Mr. Tanaka is a company employee.",
+            "vi": "Anh Tanaka là nhân viên công ty."
+          }
+        },
+        {
+          "jp": "あの 人[ひと]は マイさんです。",
+          "marks": [
+            {
+              "text": "マイ",
+              "slot": "Họ/Tên"
+            },
+            {
+              "text": "さん"
+            }
+          ],
+          "translation": {
+            "en": "That person is Mai.",
+            "vi": "Người kia là Mai."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Họ hoặc tên + *さん*"
+        ],
+        "usage": [
+          {
+            "text": "Không thêm さん vào tên của chính mình.",
+            "compare": {
+              "right": "私[わたし]は マイです。",
+              "wrong": "私[わたし]は マイさんです。"
+            }
+          },
+          {
+            "text": "Với trẻ em thường dùng 〜ちゃん thay cho 〜さん."
+          },
+          {
+            "text": "Với thầy cô thì gọi 先生[せんせい], không gọi さん.",
+            "example": {
+              "jp": "森[もり]先生[せんせい]ですか。",
+              "vi": "Có phải thầy Mori không ạ?"
+            }
+          },
+          {
+            "text": "Khi biết tên người nghe thì gọi tên + さん, hạn chế nói あなた.",
+            "example": {
+              "jp": "マイさんは 学生[がくせい]ですか。",
+              "vi": "Mai là sinh viên à?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/introducing-mr-santos-v1.webp",
         "width": 800,

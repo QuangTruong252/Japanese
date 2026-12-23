@@ -56,7 +56,7 @@ test('không trùng câu sau chuẩn hóa; ví dụ từ vựng không lặp ví
   for (const sentence of TRANSLATION_SENTENCES) {
     if (sentence.source.kind === 'vocab') assert.ok(!grammarKeys.has(compact(sentence.jp)), `${sentence.id}: trùng ví dụ ngữ pháp`);
   }
-  assert.equal(TRANSLATION_SENTENCES.filter((sentence) => sentence.source.kind === 'grammar').length, 165);
+  assert.equal(TRANSLATION_SENTENCES.filter((sentence) => sentence.source.kind === 'grammar').length, 379);
   assert.equal(TRANSLATION_SENTENCES.filter((sentence) => sentence.source.kind === 'vocab').length, 887);
 });
 
@@ -129,6 +129,6 @@ test('dữ liệu đã commit khớp bản sinh lại từ nguồn (đổi vocab
 test('số câu theo mốc bài', () => {
   const counts = [1, 5, 10, 15, 25].map((scope) => TRANSLATION_SENTENCES.filter((sentence) => sentence.minimumLesson <= scope).length);
   console.log('translation: số câu theo mốc 1/5/10/15/25 =', counts.join(' / '));
-  assert.deepEqual(counts, [31, 241, 499, 729, 1052]);
+  assert.deepEqual(counts, [39, 288, 593, 859, 1266]);
   assert.ok(TRANSLATION_SENTENCES.every((sentence) => sentence.minimumLesson >= 1 && sentence.minimumLesson <= 25));
 });

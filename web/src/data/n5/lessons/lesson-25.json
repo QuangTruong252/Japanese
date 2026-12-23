@@ -15,7 +15,7 @@
       "id": "tara",
       "title": {
         "en": "V たら、〜 — \"if / when\"",
-        "vi": "Câu điều kiện: 〜たら、S — «Nếu… thì…»"
+        "vi": "〜たら — «Nếu … thì …»"
       },
       "pattern": {
         "en": "V たら、S ／ A-かったら ／ N・A-な だったら",
@@ -30,7 +30,7 @@
       ],
       "explanation": {
         "en": "Adding ら to the た form makes the conditional: お 金[かね]が あったら、 旅行[りょこう]します (if I had money, I'd travel). It works with adjectives (安[やす]かったら) and nouns (雨[あめ]だったら) too.",
-        "vi": "Mẫu câu điều kiện giả định phổ biến nhất: thêm ら vào sau thể quá khứ ngắn (thể た/だ). Mang nghĩa 'nếu giả sử vế trước xảy ra thì vế sau sẽ diễn ra'. Vế sau có thể dùng câu yêu cầu, nhờ vả, ý chí."
+        "vi": "Dùng để nói nếu điều trước xảy ra thì sẽ làm gì, hoặc sẽ thế nào."
       },
       "examples": [
         {
@@ -50,7 +50,7 @@
           ],
           "translation": {
             "en": "If you have time, come and visit us.",
-            "vi": "Nếu có thời gian, hãy đến nhà tôi chơi nhé."
+            "vi": "Nếu có thời gian, hãy đến chơi nhé."
           }
         },
         {
@@ -70,10 +70,101 @@
           ],
           "translation": {
             "en": "If it rains, I won't go.",
-            "vi": "Nếu trời mưa thì tôi sẽ không đi."
+            "vi": "Nếu trời mưa thì tôi không đi."
+          }
+        },
+        {
+          "jp": "安[やす]かったら、 パソコンを 買[か]いたいです。",
+          "marks": [
+            {
+              "text": "安[やす]",
+              "slot": "A-"
+            },
+            {
+              "text": "かったら"
+            },
+            {
+              "text": "パソコンを 買[か]いたいです",
+              "slot": "S"
+            }
+          ],
+          "translation": {
+            "en": "If it's cheap, I want to buy a computer.",
+            "vi": "Nếu rẻ thì tôi muốn mua máy tính."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Thể た (của V, A, N) + *ら*、 câu"
+        ],
+        "table": {
+          "headers": [
+            "Thể thông thường, đã qua",
+            "Thêm ら"
+          ],
+          "groups": [
+            {
+              "label": "Động từ",
+              "rows": [
+                [
+                  "降[ふ]った",
+                  "降[ふ]った*ら*"
+                ],
+                [
+                  "降[ふ]らなかった",
+                  "降[ふ]らなかった*ら*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi い",
+              "rows": [
+                [
+                  "安[やす]かった",
+                  "安[やす]かった*ら*"
+                ],
+                [
+                  "安[やす]くなかった",
+                  "安[やす]くなかった*ら*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi な, danh từ",
+              "rows": [
+                [
+                  "暇[ひま]だった",
+                  "暇[ひま]だった*ら*"
+                ],
+                [
+                  "雨[あめ]じゃなかった",
+                  "雨[あめ]じゃなかった*ら*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Nhìn giống thể quá khứ, nhưng nói về việc chưa xảy ra vẫn dùng được."
+          },
+          {
+            "text": "いい đổi thành よかったら.",
+            "example": {
+              "jp": "よかったら、 いっしょに 行[い]きませんか。",
+              "vi": "Nếu bạn thích thì đi cùng nhé?"
+            }
+          },
+          {
+            "text": "Vế sau có thể nhờ, rủ, nói ý muốn. と ở bài 23 thì không được.",
+            "compare": {
+              "right": "雨[あめ]が 降[ふ]ったら、 迎[むか]えに 来[き]て ください。",
+              "wrong": "雨[あめ]が 降[ふ]ると、 迎[むか]えに 来[き]て ください。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/come-visit-if-free-v1.webp",
         "width": 800,
@@ -87,7 +178,7 @@
       "id": "tara-temporal",
       "title": {
         "en": "V たら — \"when\" something is finished",
-        "vi": "V1 たら、V2 — Điều kiện thời gian («Sau khi làm xong V1 thì…»)"
+        "vi": "V たら、〜 — «Khi … xong thì …»"
       },
       "pattern": {
         "en": "V1 たら、V2 (future)",
@@ -99,7 +190,7 @@
       ],
       "explanation": {
         "en": "たら also says V2 will happen once V1 is complete: 10 時[じ]に なったら、 出[で]かけましょう (when it gets to ten, let's go out).",
-        "vi": "Dùng để diễn tả một sự việc V1 chắc chắn sẽ xảy ra trong tương lai, và ngay sau khi V1 hoàn tất thì hành động V2 sẽ được thực hiện ('khi/sau khi làm xong... thì sẽ...')."
+        "vi": "Dùng cho việc chắc chắn sẽ xảy ra: xong việc đó thì làm việc tiếp theo."
       },
       "examples": [
         {
@@ -119,10 +210,94 @@
           ],
           "translation": {
             "en": "When I go back to my country, I'll work at my father's company.",
-            "vi": "Sau khi trở về nước, tôi sẽ làm việc ở công ty của bố tôi."
+            "vi": "Về nước rồi, tôi sẽ làm việc ở công ty của bố."
+          }
+        },
+        {
+          "jp": "駅[えき]に 着[つ]いたら、 電話[でんわ]してください。",
+          "marks": [
+            {
+              "text": "駅[えき]に 着[つ]い",
+              "slot": "V1"
+            },
+            {
+              "text": "たら"
+            },
+            {
+              "text": "電話[でんわ]してください",
+              "slot": "V2"
+            }
+          ],
+          "translation": {
+            "en": "Please call me when you get to the station.",
+            "vi": "Đến ga thì gọi điện cho tôi nhé."
+          }
+        },
+        {
+          "jp": "昼[ひる]ごはんを 食[た]べたら、 出[で]かけましょう。",
+          "marks": [
+            {
+              "text": "昼[ひる]ごはんを 食[た]べ",
+              "slot": "V1"
+            },
+            {
+              "text": "たら"
+            },
+            {
+              "text": "出[で]かけましょう",
+              "slot": "V2"
+            }
+          ],
+          "translation": {
+            "en": "Let's go out after lunch.",
+            "vi": "Ăn trưa xong thì mình đi nhé."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V1 thể た + *ら*、 V2 (việc sẽ làm)"
+        ],
+        "table": {
+          "headers": [
+            "Nghĩa",
+            "Câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Nếu (chưa chắc xảy ra)",
+                  "雨[あめ]が 降[ふ]っ*たら*、 行[い]きません。"
+                ],
+                [
+                  "Khi (chắc chắn xảy ra)",
+                  "10 時[じ]に なっ*たら*、 出[で]かけましょう。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Dịch là \"khi\" hay \"nếu\" tùy việc đó có chắc chắn xảy ra không."
+          },
+          {
+            "text": "Không dùng もし trong trường hợp này.",
+            "compare": {
+              "right": "10 時[じ]に なったら、 出[で]かけましょう。",
+              "wrong": "もし 10 時[じ]に なったら、 出[で]かけましょう。"
+            }
+          },
+          {
+            "text": "Hay dùng để hẹn hoặc dặn người khác.",
+            "example": {
+              "jp": "仕事[しごと]が 終[お]わったら、 飲[の]みに 行[い]きませんか。",
+              "vi": "Xong việc đi uống không?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/return-home-family-company-v1.webp",
         "width": 800,
@@ -136,7 +311,7 @@
       "id": "temo",
       "title": {
         "en": "V ても、〜 — \"even if\"",
-        "vi": "Câu điều kiện nhượng bộ: 〜ても、S — «Dù… thì vẫn…»"
+        "vi": "〜ても — «Dù … cũng …»"
       },
       "pattern": {
         "vi": "V ても ／ A-くても ／ N・A-な でも、S"
@@ -150,7 +325,7 @@
       ],
       "explanation": {
         "en": "〜ても expresses concession: the result goes against what you would expect. 雨[あめ]が 降[ふ]っても、 洗濯[せんたく]します (even if it rains, I'll do the laundry); 安[やす]くても 買[か]いません; 便利[べんり]でも 使[つか]いません.",
-        "vi": "Biểu thị quan hệ nhượng bộ trái ngược: dù điều kiện ở vế trước có xảy ra đi chăng nữa thì kết quả ở vế sau vẫn không thay đổi ('cho dù... thì vẫn...')."
+        "vi": "Dùng khi điều trước có xảy ra thì kết quả sau vẫn không đổi."
       },
       "examples": [
         {
@@ -170,10 +345,122 @@
           ],
           "translation": {
             "en": "I work even on Sundays.",
-            "vi": "Cho dù là chủ nhật thì tôi vẫn làm việc."
+            "vi": "Dù là Chủ nhật tôi vẫn làm việc."
+          }
+        },
+        {
+          "jp": "雨[あめ]が 降[ふ]っても、 出[で]かけます。",
+          "marks": [
+            {
+              "text": "雨[あめ]が 降[ふ]っ",
+              "slot": "V"
+            },
+            {
+              "text": "ても"
+            },
+            {
+              "text": "出[で]かけます",
+              "slot": "S"
+            }
+          ],
+          "translation": {
+            "en": "I'll go out even if it rains.",
+            "vi": "Dù trời mưa tôi vẫn ra ngoài."
+          }
+        },
+        {
+          "jp": "高[たか]くても、 この 辞書[じしょ]を 買[か]います。",
+          "marks": [
+            {
+              "text": "高[たか]",
+              "slot": "A-"
+            },
+            {
+              "text": "くても"
+            },
+            {
+              "text": "この 辞書[じしょ]を 買[か]います",
+              "slot": "S"
+            }
+          ],
+          "translation": {
+            "en": "I'll buy this dictionary even if it's expensive.",
+            "vi": "Dù đắt tôi vẫn mua quyển từ điển này."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể て + *も*、 câu",
+          "A-い (bỏ い) + *くても*、 câu",
+          "A-な ／ N + *でも*、 câu"
+        ],
+        "table": {
+          "headers": [
+            "Nếu: たら",
+            "Dù: ても"
+          ],
+          "groups": [
+            {
+              "label": "Động từ",
+              "rows": [
+                [
+                  "雨[あめ]が 降[ふ]っ*たら*、 行[い]きません。",
+                  "雨[あめ]が 降[ふ]っ*ても*、 行[い]きます。"
+                ],
+                [
+                  "時間[じかん]が なかっ*たら*、 食[た]べません。",
+                  "時間[じかん]が なく*ても*、 食[た]べます。"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ",
+              "rows": [
+                [
+                  "安[やす]*かったら*、 買[か]います。",
+                  "安[やす]*くても*、 買[か]いません。"
+                ],
+                [
+                  "便利[べんり]*だったら*、 使[つか]います。",
+                  "便利[べんり]*でも*、 使[つか]いません。"
+                ]
+              ]
+            },
+            {
+              "label": "Danh từ",
+              "rows": [
+                [
+                  "雨[あめ]*だったら*、 休[やす]みます。",
+                  "雨[あめ]*でも*、 休[やす]みません。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Kết quả ở vế sau ngược với điều người ta thường nghĩ."
+          },
+          {
+            "text": "Phủ định thì ない đổi thành なくても.",
+            "example": {
+              "jp": "時間[じかん]が なくても、 朝[あさ]ごはんを 食[た]べます。",
+              "vi": "Dù không có thời gian tôi vẫn ăn sáng."
+            }
+          },
+          {
+            "text": "Ở bài 15, てもいいです nghĩa là \"… cũng được\". Chữ も ở đây cùng ý \"cũng, vẫn\"."
+          },
+          {
+            "text": "Tính từ đuôi い thì dùng くても, không dùng いでも.",
+            "compare": {
+              "right": "高[たか]くても、 買[か]います。",
+              "wrong": "高[たか]いでも、 買[か]います。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/work-on-sunday-v1.webp",
         "width": 800,
@@ -187,7 +474,7 @@
       "id": "moshi",
       "title": {
         "en": "もし — flagging a hypothesis",
-        "vi": "もし 〜たら、S — «Giả sử nếu như…»"
+        "vi": "もし 〜たら — «Nếu …», báo trước là đang giả sử"
       },
       "pattern": {
         "vi": "もし 〜たら、S"
@@ -197,7 +484,7 @@
       ],
       "explanation": {
         "en": "もし announces from the start that the sentence is hypothetical and reinforces the 〜たら: もし1 億円[おくえん]あったら、 何[なに]を したいですか.",
-        "vi": "Phó từ もし đặt ở đầu câu để nhấn mạnh tính chất giả định của điều kiện ('Giả sử nếu như... thì...')."
+        "vi": "Đặt ở đầu câu để người nghe biết ngay là mình đang giả sử."
       },
       "examples": [
         {
@@ -216,10 +503,75 @@
           ],
           "translation": {
             "en": "If I had a hundred million yen, I'd want to travel to lots of countries.",
-            "vi": "Giả sử nếu có 100 triệu yên, tôi muốn đi du lịch thật nhiều quốc gia."
+            "vi": "Nếu có 100 triệu yên, tôi muốn đi du lịch nhiều nước."
+          }
+        },
+        {
+          "jp": "もし あした 雨[あめ]だったら、 うちに います。",
+          "marks": [
+            {
+              "text": "もし"
+            },
+            {
+              "text": "たら"
+            },
+            {
+              "text": "うちに います",
+              "slot": "S"
+            }
+          ],
+          "translation": {
+            "en": "If it rains tomorrow, I'll stay home.",
+            "vi": "Nếu mai mưa thì tôi ở nhà."
+          }
+        },
+        {
+          "jp": "もし 道[みち]が わからなかったら、 電話[でんわ]してください。",
+          "marks": [
+            {
+              "text": "もし"
+            },
+            {
+              "text": "たら"
+            },
+            {
+              "text": "電話[でんわ]してください",
+              "slot": "S"
+            }
+          ],
+          "translation": {
+            "en": "If you can't find the way, please call me.",
+            "vi": "Nếu không biết đường thì gọi điện cho tôi nhé."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*もし* + 〜*たら*、 câu"
+        ],
+        "usage": [
+          {
+            "text": "Có もし hay không thì nghĩa vẫn vậy. もし chỉ làm rõ thêm ý \"nếu\"."
+          },
+          {
+            "text": "もし không đứng một mình. Phía sau phải có mẫu \"nếu\" như たら.",
+            "compare": {
+              "right": "もし 時間[じかん]が あったら、 行[い]きます。",
+              "wrong": "もし 時間[じかん]が あります、 行[い]きます。"
+            }
+          },
+          {
+            "text": "Hay dùng cho chuyện khó xảy ra, chuyện mơ ước.",
+            "example": {
+              "jp": "もし 1 年[ねん] 休[やす]みが あったら、 何[なに]を したいですか。",
+              "vi": "Nếu được nghỉ một năm, bạn muốn làm gì?"
+            }
+          },
+          {
+            "text": "Việc chắc chắn sẽ xảy ra thì không dùng もし."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/if-i-had-money-v1.webp",
         "width": 800,
@@ -233,7 +585,7 @@
       "id": "sujeto-subordinada",
       "title": {
         "en": "The subject of the subordinate clause",
-        "vi": "Chủ ngữ trong mệnh đề phụ: S1 (chủ ngữ が) とき／たら／ても、S2"
+        "vi": "N が 〜とき／たら／ても — Người làm ở vế trước đi với が"
       },
       "pattern": {
         "en": "S1 (subject が) とき／たら／ても、S2",
@@ -245,7 +597,7 @@
       ],
       "explanation": {
         "en": "When the subordinate clause has a different subject from the main clause, it is marked with が: 友達[ともだち]が 来[く]るまえに、 部屋[へや]を 掃除[そうじ]します.",
-        "vi": "Trong một câu phức có mệnh đề phụ chỉ thời gian hoặc điều kiện (とき, たら, ても), chủ ngữ của mệnh đề phụ đó luôn đi kèm với trợ từ が, không dùng は."
+        "vi": "Hai vế có hai người khác nhau thì người ở vế trước (とき, たら, ても…) đi với が."
       },
       "examples": [
         {
@@ -264,10 +616,104 @@
           ],
           "translation": {
             "en": "When my wife is ill, I take time off work.",
-            "vi": "Khi vợ tôi bị ốm, tôi sẽ xin nghỉ làm ở công ty."
+            "vi": "Khi vợ tôi ốm, tôi nghỉ làm."
+          }
+        },
+        {
+          "jp": "友達[ともだち]が 来[く]るとき、 部屋[へや]を 掃除[そうじ]します。",
+          "marks": [
+            {
+              "text": "友達[ともだち]",
+              "slot": "S1"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "来[く]る",
+              "slot": "S1"
+            },
+            {
+              "text": "とき"
+            },
+            {
+              "text": "部屋[へや]を 掃除[そうじ]します",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "When a friend is coming, I clean my room.",
+            "vi": "Lúc bạn sắp đến chơi, tôi dọn phòng."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんが 来[こ]なくても、 パーティーを 始[はじ]めます。",
+          "marks": [
+            {
+              "text": "田中[たなか]さん",
+              "slot": "S1"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "来[こ]なく",
+              "slot": "S1"
+            },
+            {
+              "text": "ても"
+            },
+            {
+              "text": "パーティーを 始[はじ]めます",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "Even if Mr. Tanaka doesn't come, we'll start the party.",
+            "vi": "Dù anh Tanaka không đến, chúng ta vẫn bắt đầu tiệc."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *が* 〜とき ／ 〜と ／ 〜たら ／ 〜ても、 (N2 *は*) câu"
+        ],
+        "table": {
+          "headers": [
+            "Một người làm cả hai việc",
+            "Hai người khác nhau"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "*私[わたし]は* 駅[えき]に 着[つ]いたら、 電話[でんわ]します。",
+                  "*友達[ともだち]が* 来[き]たら、 私[わたし]は 出[で]かけます。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Dùng は ở vế trước thì người nghe dễ hiểu nhầm là người đó làm cả hai việc.",
+            "compare": {
+              "right": "母[はは]が 来[き]たら、 私[わたし]は 料理[りょうり]を 作[つく]ります。",
+              "wrong": "母[はは]は 来[き]たら、 私[わたし]は 料理[りょうり]を 作[つく]ります。"
+            }
+          },
+          {
+            "text": "Vế có から (vì) thì dùng は được.",
+            "example": {
+              "jp": "妻[つま]は 病気[びょうき]ですから、 私[わたし]が 料理[りょうり]を 作[つく]ります。",
+              "vi": "Vợ tôi bị bệnh nên tôi nấu ăn."
+            }
+          },
+          {
+            "text": "Giống bài 22: người làm việc trong phần tả danh từ cũng đi với が."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/day-off-still-life-v1.webp",
         "width": 800,

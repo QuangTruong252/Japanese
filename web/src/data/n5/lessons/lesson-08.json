@@ -15,14 +15,14 @@
       "id": "adjetivos",
       "title": {
         "en": "The two kinds of adjective",
-        "vi": "Tính từ tiếng Nhật (đuôi い và đuôi な)"
+        "vi": "Tính từ đuôi い và tính từ đuôi な — Hai loại tính từ"
       },
       "pattern": {
         "vi": "Tính từ đuôi い ／ Tính từ đuôi な"
       },
       "explanation": {
         "en": "Japanese has -い adjectives (大[おお]きい, 高[たか]い) and -な adjectives (きれい[な], 有名[ゆうめい][な]). They behave differently when modifying nouns and when conjugating, so it pays to memorise each adjective together with its type.",
-        "vi": "Tiếng Nhật có hai nhóm tính từ: Tính từ đuôi い (kết thúc bằng nguyên âm い như 高い, 寒い) và Tính từ đuôi な (như きれい, 静か, 親切 - khi đứng trước danh từ sẽ thêm な)."
+        "vi": "Tiếng Nhật có hai loại tính từ. Mỗi loại đổi đuôi một kiểu, nên học từ nào nhớ luôn loại đó."
       },
       "examples": [
         {
@@ -34,7 +34,7 @@
           ],
           "translation": {
             "en": "Mount Fuji is tall.",
-            "vi": "Núi Phú Sĩ rất cao."
+            "vi": "Núi Phú Sĩ cao."
           }
         },
         {
@@ -46,10 +46,75 @@
           ],
           "translation": {
             "en": "Cherry blossoms are beautiful.",
-            "vi": "Hoa anh đào rất đẹp."
+            "vi": "Hoa anh đào đẹp."
+          }
+        },
+        {
+          "jp": "マイさんは 元気[げんき]です。",
+          "marks": [
+            {
+              "text": "元気[げんき]"
+            }
+          ],
+          "translation": {
+            "en": "Mai is lively and well.",
+            "vi": "Mai khỏe mạnh, vui tươi."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Tính từ đuôi い: 高[たか]*い*、 寒[さむ]*い*、 おもしろ*い*",
+          "Tính từ đuôi な: 静[しず]か*[な]*、 親切[しんせつ]*[な]*、 有名[ゆうめい]*[な]*"
+        ],
+        "table": {
+          "headers": [
+            "Loại",
+            "Đứng trước danh từ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "高[たか]*い*",
+                  "高[たか]*い* 山[やま]"
+                ],
+                [
+                  "新[あたら]し*い*",
+                  "新[あたら]し*い* 車[くるま]"
+                ],
+                [
+                  "静[しず]か*[な]*",
+                  "静[しず]か*な* 町[まち]"
+                ],
+                [
+                  "有名[ゆうめい]*[な]*",
+                  "有名[ゆうめい]*な* 山[やま]"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Tính từ đuôi い luôn kết thúc bằng chữ い."
+          },
+          {
+            "text": "きれい và 有名[ゆうめい] có âm cuối là い nhưng thuộc loại đuôi な. Phải nhớ riêng.",
+            "compare": {
+              "right": "きれいな 花[はな]です。",
+              "wrong": "きれい 花[はな]です。"
+            }
+          },
+          {
+            "text": "Trong từ điển, chữ な không được ghi vì chỉ hiện ra khi đứng trước danh từ.",
+            "example": {
+              "jp": "この 町[まち]は 静[しず]かです。",
+              "vi": "Thị trấn này yên tĩnh."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/fuji-is-tall-v1.webp",
         "width": 800,
@@ -63,7 +128,7 @@
       "id": "predicado-adjetivo",
       "title": {
         "en": "N は A です — the adjective as predicate",
-        "vi": "N は A-な[な] です ／ N は A-い です — Vị ngữ tính từ"
+        "vi": "N は A です — «N thì …», tả bằng tính từ"
       },
       "pattern": {
         "vi": "N は A-な[な] です ／ N は A-い です"
@@ -75,7 +140,7 @@
       ],
       "explanation": {
         "en": "As a predicate, both types are followed by です. The -な adjective drops the な: 静[しず]かです. The negative differs: -な adjectives use じゃありません (静[しず]かじゃありません) and -い adjectives change 〜い to 〜くないです (高[たか]くないです). The negative of いい is よくないです.",
-        "vi": "Khi làm vị ngữ: Tính từ đuôi い giữ nguyên đuôi い + です; phủ định là bỏ い thêm くないです. Tính từ đuôi な bỏ な + です; phủ định là じゃありません."
+        "vi": "Dùng tính từ ở cuối câu để tả người, đồ vật, nơi chốn."
       },
       "examples": [
         {
@@ -97,8 +162,8 @@
             }
           ],
           "translation": {
-            "en": "Is it cold in Beijing now? …Yes, it's cold.",
-            "vi": "Bắc Kinh bây giờ có lạnh không? …Vâng, lạnh lắm."
+            "en": "Is it cold in Beijing now? — Yes, it's cold.",
+            "vi": "Bắc Kinh bây giờ có lạnh không? — Có, lạnh."
           }
         },
         {
@@ -123,8 +188,95 @@
             "en": "This room is not quiet.",
             "vi": "Căn phòng này không yên tĩnh."
           }
+        },
+        {
+          "jp": "この カメラは 新[あたら]しくないです。",
+          "marks": [
+            {
+              "text": "この カメラ",
+              "slot": "N"
+            },
+            {
+              "text": "新[あたら]し",
+              "slot": "A-い"
+            },
+            {
+              "text": "くないです"
+            }
+          ],
+          "translation": {
+            "en": "This camera is not new.",
+            "vi": "Máy ảnh này không mới."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N は A-い *です* ／ A-な *です*",
+          "N は A-い (bỏ い) + *くないです* ／ A-な + *じゃありません*"
+        ],
+        "table": {
+          "headers": [
+            "Khẳng định",
+            "Phủ định"
+          ],
+          "groups": [
+            {
+              "label": "Tính từ đuôi い",
+              "rows": [
+                [
+                  "高[たか]い*です*",
+                  "高[たか]*くないです*"
+                ],
+                [
+                  "新[あたら]しい*です*",
+                  "新[あたら]し*くないです*"
+                ],
+                [
+                  "いい*です*",
+                  "*よくないです*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi な",
+              "rows": [
+                [
+                  "静[しず]か*です*",
+                  "静[しず]か*じゃありません*"
+                ],
+                [
+                  "きれい*です*",
+                  "きれい*じゃありません*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Tính từ đuôi な đứng trước です thì bỏ な.",
+            "compare": {
+              "right": "この 町[まち]は 静[しず]かです。",
+              "wrong": "この 町[まち]は 静[しず]かなです。"
+            }
+          },
+          {
+            "text": "Tính từ đuôi い không dùng じゃありません.",
+            "compare": {
+              "right": "この 本[ほん]は 高[たか]くないです。",
+              "wrong": "この 本[ほん]は 高[たか]いじゃありません。"
+            }
+          },
+          {
+            "text": "いい là từ đặc biệt: phủ định là よくないです.",
+            "example": {
+              "jp": "この 辞書[じしょ]は あまり よくないです。",
+              "vi": "Quyển từ điển này không tốt lắm."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/beijing-is-cold-v1.webp",
         "width": 800,
@@ -138,7 +290,7 @@
       "id": "adjetivo-sustantivo",
       "title": {
         "en": "A + N — the adjective before the noun",
-        "vi": "A-な[な] N ／ A-い N — Tính từ bổ nghĩa cho danh từ"
+        "vi": "A-な[な] N ／ A-い N — Tính từ đứng trước danh từ"
       },
       "pattern": {
         "vi": "A-な[な] N ／ A-い N"
@@ -150,7 +302,7 @@
       ],
       "explanation": {
         "en": "When modifying a noun directly, -な adjectives keep the な (きれいな 花[はな]) and -い adjectives are used as they are (新[あたら]しい 車[くるま]).",
-        "vi": "Để bổ nghĩa cho danh từ: Tính từ đuôi な giữ nguyên đuôi な rồi ghép trực tiếp trước danh từ (親切な先生). Tính từ đuôi い giữ nguyên đuôi い rồi ghép trực tiếp trước danh từ (高い山)."
+        "vi": "Đặt tính từ trước danh từ để nói rõ là người, đồ vật như thế nào."
       },
       "examples": [
         {
@@ -170,7 +322,7 @@
           ],
           "translation": {
             "en": "Mr. Watt is a kind teacher.",
-            "vi": "Thầy Watt là một người thầy tốt bụng."
+            "vi": "Thầy Watt là người thầy tốt bụng."
           }
         },
         {
@@ -189,8 +341,57 @@
             "en": "Mount Fuji is a tall mountain.",
             "vi": "Núi Phú Sĩ là một ngọn núi cao."
           }
+        },
+        {
+          "jp": "きのう おもしろい 映画[えいが]を 見[み]ました。",
+          "marks": [
+            {
+              "text": "おもしろい",
+              "slot": "A-い"
+            },
+            {
+              "text": "映画[えいが]",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "I saw an interesting movie yesterday.",
+            "vi": "Hôm qua tôi đã xem một bộ phim hay."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "A-い + N",
+          "A-な + *な* + N"
+        ],
+        "usage": [
+          {
+            "text": "Thứ tự ngược tiếng Việt: tính từ đứng trước danh từ."
+          },
+          {
+            "text": "Tính từ đuôi い giữ nguyên, không thêm の hay な.",
+            "compare": {
+              "right": "新[あたら]しい 車[くるま]です。",
+              "wrong": "新[あたら]しいの 車[くるま]です。"
+            }
+          },
+          {
+            "text": "Tính từ đuôi な thì phải có な.",
+            "compare": {
+              "right": "有名[ゆうめい]な 人[ひと]です。",
+              "wrong": "有名[ゆうめい] 人[ひと]です。"
+            }
+          },
+          {
+            "text": "Muốn nói \"không …\" thì phủ định ở cuối câu.",
+            "example": {
+              "jp": "ここは 有名[ゆうめい]な 大学[だいがく]じゃありません。",
+              "vi": "Đây không phải là trường đại học nổi tiếng."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/kind-teacher-v1.webp",
         "width": 800,
@@ -204,7 +405,7 @@
       "id": "ga-pero",
       "title": {
         "en": "〜が、〜 — \"but\"",
-        "vi": "S1 が、S2 — Liên từ nối «nhưng»"
+        "vi": "S1 が、S2 — «… nhưng …»"
       },
       "pattern": {
         "vi": "S1 が、S2"
@@ -215,7 +416,7 @@
       ],
       "explanation": {
         "en": "が joins two sentences with a contrasting sense: 日本[にほん]の 食[た]べ 物[もの]はおいしいですが、 高[たか]いです.",
-        "vi": "Liên từ が đặt ở cuối vế câu thứ nhất để nối hai mệnh đề có ý nghĩa tương phản hoặc đối lập nhau ('nhưng, tuy nhiên')."
+        "vi": "Nối hai câu có ý trái nhau: \"… nhưng …\"."
       },
       "examples": [
         {
@@ -237,8 +438,76 @@
             "en": "Japanese food is delicious, but expensive.",
             "vi": "Đồ ăn Nhật Bản ngon nhưng đắt."
           }
+        },
+        {
+          "jp": "日本語[にほんご]は 難[むずか]しいですが、 おもしろいです。",
+          "marks": [
+            {
+              "text": "日本語[にほんご]は 難[むずか]しいです",
+              "slot": "S1"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "おもしろいです",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "Japanese is difficult but interesting.",
+            "vi": "Tiếng Nhật khó nhưng thú vị."
+          }
+        },
+        {
+          "jp": "この 車[くるま]は 古[ふる]いですが、 いいです。",
+          "marks": [
+            {
+              "text": "この 車[くるま]は 古[ふる]いです",
+              "slot": "S1"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "いいです",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "This car is old but good.",
+            "vi": "Chiếc xe này cũ nhưng tốt."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Câu 1 + *が*、 câu 2"
+        ],
+        "usage": [
+          {
+            "text": "が đặt ở cuối câu thứ nhất, sau です hoặc ます. Dấu phẩy đứng sau が.",
+            "compare": {
+              "right": "寮[りょう]は 古[ふる]いですが、 きれいです。",
+              "wrong": "寮[りょう]は 古[ふる]いです、 が きれいです。"
+            }
+          },
+          {
+            "text": "Câu すみませんが… không có nghĩa \"nhưng\". Nó chỉ mở đầu trước khi hỏi hoặc nhờ.",
+            "example": {
+              "jp": "すみませんが、 トイレは どこですか。",
+              "vi": "Xin lỗi, nhà vệ sinh ở đâu ạ?"
+            }
+          },
+          {
+            "text": "Hai ý cùng khen hoặc cùng chê thì không dùng が mà dùng そして.",
+            "example": {
+              "jp": "この 町[まち]は きれいです。 そして、 静[しず]かです。",
+              "vi": "Thị trấn này đẹp, và lại yên tĩnh."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/delicious-but-expensive-v1.webp",
         "width": 800,
@@ -252,7 +521,7 @@
       "id": "totemo-amari",
       "title": {
         "en": "とても／あまり — \"very\" and \"not very\"",
-        "vi": "とても A ／ あまり A (phủ định) — Phó từ chỉ mức độ"
+        "vi": "とても ／ あまり — «Rất …» và «không … lắm»"
       },
       "pattern": {
         "en": "とても A ／ あまり A (negative)",
@@ -263,7 +532,7 @@
       ],
       "explanation": {
         "en": "とても intensifies in affirmative sentences (とても 大[おお]きい, very big). あまり only appears with a negative: あまり 有名[ゆうめい]じゃありません (it isn't very famous).",
-        "vi": "とても mang nghĩa 'rất', đi với câu khẳng định. あまり mang nghĩa 'không... lắm', luôn đi với thể phủ định của tính từ hoặc động từ."
+        "vi": "とても nghĩa là \"rất\". あまり đi với câu phủ định, nghĩa là \"không … lắm\"."
       },
       "examples": [
         {
@@ -300,8 +569,69 @@
             "en": "This book isn't very interesting.",
             "vi": "Cuốn sách này không thú vị lắm."
           }
+        },
+        {
+          "jp": "きょうは とても 寒[さむ]いです。",
+          "marks": [
+            {
+              "text": "とても"
+            },
+            {
+              "text": "寒[さむ]い",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "It's very cold today.",
+            "vi": "Hôm nay rất lạnh."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*とても* + A (khẳng định)",
+          "*あまり* + A (phủ định)"
+        ],
+        "table": {
+          "headers": [
+            "Rất",
+            "Không … lắm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "*とても* 寒[さむ]いです。",
+                  "*あまり* 寒[さむ]*くないです*。"
+                ],
+                [
+                  "*とても* 静[しず]かです。",
+                  "*あまり* 静[しず]か*じゃありません*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Sau あまり, câu phải ở dạng phủ định.",
+            "compare": {
+              "right": "あまり 高[たか]くないです。",
+              "wrong": "あまり 高[たか]いです。"
+            }
+          },
+          {
+            "text": "あまり đi được với động từ: \"không làm mấy\".",
+            "example": {
+              "jp": "お 酒[さけ]は あまり 飲[の]みません。",
+              "vi": "Rượu thì tôi không uống mấy."
+            }
+          },
+          {
+            "text": "とても thường chỉ đi với tính từ. Nói \"ăn nhiều\" thì dùng たくさん (bài 9)."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/lively-town-v1.webp",
         "width": 800,
@@ -325,7 +655,7 @@
       ],
       "explanation": {
         "en": "It asks the listener's impression of something they have already experienced: 日本[にほん]の 生活[せいかつ]は どうですか (how is life in Japan?).",
-        "vi": "Mẫu câu dùng để hỏi cảm nhận, ấn tượng hoặc ý kiến của đối phương về một sự vật, việc làm hoặc địa điểm."
+        "vi": "Dùng để hỏi cảm nhận hoặc ý kiến của người nghe về một thứ họ đã biết, đã trải qua."
       },
       "examples": [
         {
@@ -343,11 +673,67 @@
             }
           ],
           "translation": {
-            "en": "How is work? …It's busy, but interesting.",
-            "vi": "Công việc thế nào rồi? …Bận rộn nhưng rất thú vị."
+            "en": "How is work? — It's busy, but interesting.",
+            "vi": "Công việc thế nào? — Bận nhưng thú vị."
+          }
+        },
+        {
+          "jp": "大学[だいがく]の 食堂[しょくどう]は どうですか。…安[やす]いです。そして、おいしいです。",
+          "marks": [
+            {
+              "text": "大学[だいがく]の 食堂[しょくどう]",
+              "slot": "N"
+            },
+            {
+              "text": "は どうですか"
+            }
+          ],
+          "translation": {
+            "en": "How is the university cafeteria? — It's cheap and good.",
+            "vi": "Nhà ăn của trường thế nào? — Rẻ và ngon."
+          }
+        },
+        {
+          "jp": "日本語[にほんご]の 勉強[べんきょう]は どうですか。…難[むずか]しいですが、おもしろいです。",
+          "marks": [
+            {
+              "text": "日本語[にほんご]の 勉強[べんきょう]",
+              "slot": "N"
+            },
+            {
+              "text": "は どうですか"
+            }
+          ],
+          "translation": {
+            "en": "How are your Japanese studies? — Difficult but interesting.",
+            "vi": "Việc học tiếng Nhật thế nào? — Khó nhưng thú vị."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N *は* *どうですか*"
+        ],
+        "usage": [
+          {
+            "text": "Thường trả lời bằng tính từ.",
+            "example": {
+              "jp": "寮[りょう]は どうですか。…きれいですが、 小[ちい]さいです。",
+              "vi": "Ký túc xá thế nào? — Sạch nhưng nhỏ."
+            }
+          },
+          {
+            "text": "Mời ai ăn uống thì dùng いかがですか, lịch sự hơn どうですか.",
+            "example": {
+              "jp": "お 茶[ちゃ]は いかがですか。",
+              "vi": "Mời bạn dùng trà nhé?"
+            }
+          },
+          {
+            "text": "Muốn người nghe tả một thứ mình chưa biết thì dùng どんな."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/how-is-work-v1.webp",
         "width": 800,
@@ -372,7 +758,7 @@
       ],
       "explanation": {
         "en": "どんな + noun asks for a description; the answer uses an adjective: 奈良[なら]は どんな 町[まち]ですか。… 古[ふる]い 町[まち]です.",
-        "vi": "どんな đứng trước một danh từ, dùng để hỏi về tính chất, đặc điểm hoặc trạng thái chi tiết của sự vật, người hoặc địa điểm đó."
+        "vi": "Dùng để nhờ người nghe tả một người, một nơi hoặc một thứ mình chưa biết."
       },
       "examples": [
         {
@@ -397,11 +783,95 @@
             }
           ],
           "translation": {
-            "en": "What kind of town is Nara? …It's an old town.",
-            "vi": "Nara là một thành phố như thế nào? …Là một thành phố cổ kính."
+            "en": "What kind of town is Nara? — It's an old town.",
+            "vi": "Nara là thành phố như thế nào? — Là một thành phố cổ."
+          }
+        },
+        {
+          "jp": "森[もり]先生[せんせい]は どんな 先生[せんせい]ですか。…とても 親切[しんせつ]な 先生[せんせい]です。",
+          "marks": [
+            {
+              "text": "森[もり]先生[せんせい]",
+              "slot": "N1"
+            },
+            {
+              "text": "どんな"
+            },
+            {
+              "text": "先生[せんせい]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "What kind of teacher is Professor Mori? — A very kind one.",
+            "vi": "Thầy Mori là người thầy như thế nào? — Là người thầy rất tốt bụng."
+          }
+        },
+        {
+          "jp": "そこは どんな 所[ところ]ですか。…にぎやかな 所[ところ]です。",
+          "marks": [
+            {
+              "text": "そこ",
+              "slot": "N1"
+            },
+            {
+              "text": "どんな"
+            },
+            {
+              "text": "所[ところ]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "What kind of place is it? — A lively place.",
+            "vi": "Chỗ đó là nơi như thế nào? — Là nơi nhộn nhịp."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 は *どんな* N2 ですか"
+        ],
+        "table": {
+          "headers": [
+            "Câu hỏi",
+            "Khi nào hỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "奈良[なら]は *どんな* 町[まち]ですか。",
+                  "Mình chưa biết Nara, nhờ tả"
+                ],
+                [
+                  "奈良[なら]は *どう*ですか。",
+                  "Người nghe đang ở hoặc đã đến, hỏi cảm nhận"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Sau どんな phải có danh từ.",
+            "compare": {
+              "right": "どんな 人[ひと]ですか。",
+              "wrong": "どんなですか。"
+            }
+          },
+          {
+            "text": "Trả lời bằng tính từ + danh từ đó.",
+            "example": {
+              "jp": "田中[たなか]さんは どんな 人[ひと]ですか。…親切[しんせつ]な 人[ひと]です。",
+              "vi": "Anh Tanaka là người thế nào? — Là người tốt bụng."
+            }
+          },
+          {
+            "text": "N2 là từ chung: 人[ひと], 町[まち], 所[ところ], 会社[かいしゃ]…"
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/nara-old-town-v1.webp",
         "width": 800,
@@ -415,14 +885,14 @@
       "id": "sou-desu-ne-8",
       "title": {
         "en": "そうですね — buying time",
-        "vi": "そうですね… — Cách nói ngập ngừng khi suy nghĩ"
+        "vi": "そうですね… — «Để xem nào…», khi đang nghĩ"
       },
       "pattern": {
         "vi": "そうですね…"
       },
       "explanation": {
         "en": "Said with a thoughtful intonation, そうですね also buys you time while you think of an answer, like \"well… let me see…\".",
-        "vi": "Khi người nói cần chút thời gian để suy nghĩ trước khi đưa ra câu trả lời cho đối phương, có thể nói kéo dài: 'そうですね…' (À, để xem nào...)."
+        "vi": "Nói khi cần một chút thời gian để nghĩ trước khi trả lời."
       },
       "examples": [
         {
@@ -433,11 +903,55 @@
             }
           ],
           "translation": {
-            "en": "How is life in Japan? …Well… it's fun.",
-            "vi": "Cuộc sống ở Nhật Bản thế nào? …À xem nào, rất vui."
+            "en": "How is life in Japan? — Well… it's fun.",
+            "vi": "Cuộc sống ở Nhật thế nào? — Để xem nào… Vui ạ."
+          }
+        },
+        {
+          "jp": "日本[にほん]の 食[た]べ物[もの]は どうですか。…そうですね。おいしいですが、 高[たか]いです。",
+          "marks": [
+            {
+              "text": "そうですね"
+            }
+          ],
+          "translation": {
+            "en": "How is Japanese food? — Let me see… Delicious but expensive.",
+            "vi": "Đồ ăn Nhật thế nào? — Để xem nào… Ngon nhưng đắt."
+          }
+        },
+        {
+          "jp": "大学[だいがく]は どうですか。…そうですね。 忙[いそが]しいですが、 楽[たの]しいです。",
+          "marks": [
+            {
+              "text": "そうですね"
+            }
+          ],
+          "translation": {
+            "en": "How is university? — Let me see… Busy but fun.",
+            "vi": "Trường đại học thế nào? — Để xem nào… Bận nhưng vui."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*そうですね*……、 câu trả lời"
+        ],
+        "usage": [
+          {
+            "text": "Kéo dài chữ ね, giọng đi ngang, không lên giọng."
+          },
+          {
+            "text": "Khác với bài 5: ở đó そうですね nghĩa là \"đúng vậy nhỉ\", nói để đồng tình.",
+            "example": {
+              "jp": "きょうは 寒[さむ]いですね。…そうですね。",
+              "vi": "Hôm nay lạnh nhỉ. — Đúng vậy nhỉ."
+            }
+          },
+          {
+            "text": "Đừng im lặng khi đang nghĩ. Nói câu này để người nghe biết mình sắp trả lời."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/life-in-japan-fun-v1.webp",
         "width": 800,

@@ -15,14 +15,14 @@
       "id": "forma-diccionario",
       "title": {
         "en": "The dictionary form",
-        "vi": "Cách chia thể từ điển (辞書形) của động từ"
+        "vi": "Thể từ điển của động từ"
       },
       "pattern": {
         "vi": "書[か]きます→書[か]く ／ 食[た]べます→食[た]べる ／ します→する ／ 来[き]ます→来[く]る"
       },
       "explanation": {
         "en": "This is the form verbs appear in in dictionaries. Group I: the -i syllable becomes -u (書[か]きます → 書[か]く, 飲[の]みます → 飲[の]む). Group II: add る (食[た]べる). Group III: する and 来[く]る.",
-        "vi": "Thể từ điển (辞書形) là dạng cơ bản của động từ trong từ điển. Nhóm I: đổi âm hàng -i thành âm hàng -u; Nhóm II: bỏ ます thêm る; Nhóm III: する, くる."
+        "vi": "Là dạng ghi trong từ điển. Dùng để ghép với các mẫu ở bài này và nhiều mẫu sau."
       },
       "examples": [
         {
@@ -39,8 +39,129 @@
             "en": "To swim, to wait (in dictionary form).",
             "vi": "Bơi (oyogimasu → oyogu) ／ Chờ (machimasu → matsu)."
           }
+        },
+        {
+          "jp": "歌[うた]います → 歌[うた]う ／ 捨[す]てます → 捨[す]てる",
+          "marks": [
+            {
+              "text": "歌[うた]う"
+            },
+            {
+              "text": "捨[す]てる"
+            }
+          ],
+          "translation": {
+            "en": "To sing (utaimasu → utau) ／ to throw away (sutemasu → suteru).",
+            "vi": "Hát (utaimasu → utau) ／ Vứt (sutemasu → suteru)."
+          }
+        },
+        {
+          "jp": "運転[うんてん]します → 運転[うんてん]する ／ 来[き]ます → 来[く]る",
+          "marks": [
+            {
+              "text": "運転[うんてん]する"
+            },
+            {
+              "text": "来[く]る"
+            }
+          ],
+          "translation": {
+            "en": "To drive (unten-shimasu → unten-suru) ／ to come (kimasu → kuru).",
+            "vi": "Lái xe (unten-shimasu → unten-suru) ／ Đến (kimasu → kuru)."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: âm hàng i → âm hàng u ／ Nhóm 2: ます → *る* ／ Nhóm 3: *する*、 *来[く]る*"
+        ],
+        "table": {
+          "headers": [
+            "Thể ます",
+            "Thể từ điển"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1",
+              "rows": [
+                [
+                  "書[か]*き*ます",
+                  "書[か]*く*"
+                ],
+                [
+                  "泳[およ]*ぎ*ます",
+                  "泳[およ]*ぐ*"
+                ],
+                [
+                  "話[はな]*し*ます",
+                  "話[はな]*す*"
+                ],
+                [
+                  "待[ま]*ち*ます",
+                  "待[ま]*つ*"
+                ],
+                [
+                  "遊[あそ]*び*ます",
+                  "遊[あそ]*ぶ*"
+                ],
+                [
+                  "飲[の]*み*ます",
+                  "飲[の]*む*"
+                ],
+                [
+                  "帰[かえ]*り*ます",
+                  "帰[かえ]*る*"
+                ],
+                [
+                  "買[か]*い*ます",
+                  "買[か]*う*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2",
+              "rows": [
+                [
+                  "食[た]べ*ます*",
+                  "食[た]べ*る*"
+                ],
+                [
+                  "見[み]*ます*",
+                  "見[み]*る*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "*します*",
+                  "*する*"
+                ],
+                [
+                  "*来[き]ます*",
+                  "*来[く]る*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Trước khi đổi phải biết động từ thuộc nhóm nào. 帰[かえ]る kết thúc bằng る nhưng thuộc nhóm 1."
+          },
+          {
+            "text": "来[き]ます đọc là \"ki\", còn 来[く]る đọc là \"ku\"."
+          },
+          {
+            "text": "Từ bài này, thể từ điển hay đứng trước こと và まえに.",
+            "example": {
+              "jp": "寝[ね]る まえに、 日記[にっき]を 書[か]きます。",
+              "vi": "Trước khi ngủ tôi viết nhật ký."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/swim-and-wait-v1.webp",
         "width": 800,
@@ -54,7 +175,7 @@
       "id": "dekimasu",
       "title": {
         "en": "N／V こと が できます — ability",
-        "vi": "N が できます ／ V (từ điển) こと が できます — Khả năng, năng lực"
+        "vi": "N が できます ／ V ことが できます — «Có thể …», «biết …»"
       },
       "pattern": {
         "en": "N が できます ／ V (dict.) こと が できます",
@@ -66,11 +187,11 @@
       ],
       "explanation": {
         "en": "できます expresses ability or possibility. The object can be a noun (日本語[にほんご]が できます) or a verb nominalised with こと: 漢字[かんじ]を 読[よ]む ことが できます.",
-        "vi": "Dùng để biểu thị khả năng có thể làm được một việc gì đó (do năng lực bản thân hoặc do hoàn cảnh cho phép). Danh từ hóa động từ bằng cấu trúc: V (thể từ điển) + こと."
+        "vi": "Dùng để nói biết làm việc gì, hoặc được phép, có điều kiện làm việc gì."
       },
       "examples": [
         {
-          "jp": "ミラーさんは 日本語[にほんご]が 話[はな]せますか。… 日本語[にほんご]を 話[はな]すことができます。",
+          "jp": "ミラーさんは 日本語[にほんご]を 話[はな]すことができますか。…はい、できます。",
           "marks": [
             {
               "text": "話[はな]す",
@@ -81,8 +202,8 @@
             }
           ],
           "translation": {
-            "en": "Mr. Miller can speak Japanese.",
-            "vi": "Anh Miller có thể nói tiếng Nhật được không? …Có, anh ấy có thể nói tiếng Nhật."
+            "en": "Can Mr. Miller speak Japanese? — Yes, he can.",
+            "vi": "Anh Miller có nói được tiếng Nhật không? — Có, anh ấy nói được."
           }
         },
         {
@@ -100,8 +221,73 @@
             "en": "You can pay by card.",
             "vi": "Bạn có thể thanh toán bằng thẻ."
           }
+        },
+        {
+          "jp": "マイさんは 運転[うんてん]ができますか。…いいえ、できません。",
+          "marks": [
+            {
+              "text": "運転[うんてん]",
+              "slot": "N"
+            },
+            {
+              "text": "ができます"
+            }
+          ],
+          "translation": {
+            "en": "Can Mai drive? — No, she can't.",
+            "vi": "Mai có biết lái xe không? — Không, Mai không biết."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N *が* *できます*",
+          "V thể từ điển + *ことが* *できます*"
+        ],
+        "table": {
+          "headers": [
+            "Có thể",
+            "Không thể"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "運転[うんてん]*が* *できます*。",
+                  "運転[うんてん]*が* *できません*。"
+                ],
+                [
+                  "泳[およ]ぐ *ことが* *できます*。",
+                  "泳[およ]ぐ *ことが* *できません*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "N là tên việc làm, môn chơi, ngôn ngữ: 運転[うんてん], テニス, 日本語[にほんご]…",
+            "example": {
+              "jp": "日本語[にほんご]が できますか。…はい、 少[すこ]し できます。",
+              "vi": "Bạn biết tiếng Nhật không? — Có, tôi biết một chút."
+            }
+          },
+          {
+            "text": "Không chỉ nói về khả năng của mình, mà cả việc một nơi cho phép hay không.",
+            "example": {
+              "jp": "ここで 切符[きっぷ]を 買[か]う ことが できます。",
+              "vi": "Ở đây có thể mua vé."
+            }
+          },
+          {
+            "text": "Trước ことができます phải là thể từ điển.",
+            "compare": {
+              "right": "泳[およ]ぐ ことが できます。",
+              "wrong": "泳[およ]ぎます ことが できます。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/speaking-japanese-v1.webp",
         "width": 800,
@@ -127,7 +313,7 @@
       ],
       "explanation": {
         "en": "To give your hobby you can use a noun (趣味[しゅみ]は 音楽[おんがく]です) or a verb with こと, which is more precise: 趣味[しゅみ]は 音楽[おんがく]を 聞[き]く ことです.",
-        "vi": "Dùng để giới thiệu về sở thích cá nhân. Khi sở thích là một hành động cụ thể, ta dùng V (thể từ điển) + こと です."
+        "vi": "Dùng để nói sở thích của mình."
       },
       "examples": [
         {
@@ -148,8 +334,71 @@
             "en": "My hobby is taking photos.",
             "vi": "Sở thích của tôi là chụp ảnh."
           }
+        },
+        {
+          "jp": "趣味[しゅみ]は 何[なん]ですか。…音楽[おんがく]です。",
+          "marks": [
+            {
+              "text": "趣味[しゅみ]は"
+            },
+            {
+              "text": "音楽[おんがく]",
+              "slot": "N"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "What is your hobby? — Music.",
+            "vi": "Sở thích của bạn là gì? — Là âm nhạc."
+          }
+        },
+        {
+          "jp": "マイさんの 趣味[しゅみ]は 歌[うた]を 聞[き]くことです。",
+          "marks": [
+            {
+              "text": "趣味[しゅみ]は"
+            },
+            {
+              "text": "聞[き]く",
+              "slot": "V"
+            },
+            {
+              "text": "ことです"
+            }
+          ],
+          "translation": {
+            "en": "Mai's hobby is listening to songs.",
+            "vi": "Sở thích của Mai là nghe các bài hát."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "趣味[しゅみ]*は* N *です*",
+          "趣味[しゅみ]*は* V thể từ điển + *こと* *です*"
+        ],
+        "usage": [
+          {
+            "text": "Sở thích là một việc làm thì phải thêm こと sau động từ.",
+            "compare": {
+              "right": "趣味[しゅみ]は 本[ほん]を 読[よ]む ことです。",
+              "wrong": "趣味[しゅみ]は 本[ほん]を 読[よ]みます。"
+            }
+          },
+          {
+            "text": "Dùng động từ thì nói được rõ hơn chỉ dùng danh từ.",
+            "example": {
+              "jp": "趣味[しゅみ]は 動物[どうぶつ]の 写真[しゃしん]を 撮[と]る ことです。",
+              "vi": "Sở thích của tôi là chụp ảnh động vật."
+            }
+          },
+          {
+            "text": "Hỏi sở thích thì nói 趣味[しゅみ]は 何[なん]ですか."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/hobby-photography-v1.webp",
         "width": 800,
@@ -163,7 +412,7 @@
       "id": "mae-ni",
       "title": {
         "en": "V (dict.)／N の／period まえに — \"before\"",
-        "vi": "V (từ điển) まえに、V2 ／ N の まえに — «Trước khi làm…»"
+        "vi": "V まえに ／ N の まえに — «Trước khi …»"
       },
       "pattern": {
         "en": "V (dict.) まえに、V2 ／ N の まえに ／ length of time まえに",
@@ -177,7 +426,7 @@
       ],
       "explanation": {
         "en": "まえに means \"before\": 寝[ね]る まえに 本[ほん]を 読[よ]みます (I read before going to sleep), 食事[しょくじ]の まえに (before the meal), 1 年[ねん] まえに (a year ago).",
-        "vi": "Diễn tả hành động V2 diễn ra trước một hành động V1, một sự kiện N hoặc một khoảng thời gian. Chú ý: động từ trước まえに luôn ở thể từ điển, bất kể thời của cả câu."
+        "vi": "Dùng để nói làm việc gì trước một việc khác, hoặc cách đây bao lâu."
       },
       "examples": [
         {
@@ -197,10 +446,92 @@
           ],
           "translation": {
             "en": "I studied Japanese before coming to Japan.",
-            "vi": "Trước khi sang Nhật Bản, tôi đã học tiếng Nhật."
+            "vi": "Trước khi sang Nhật, tôi đã học tiếng Nhật."
+          }
+        },
+        {
+          "jp": "会議[かいぎ]のまえに、 資料[しりょう]を コピーします。",
+          "marks": [
+            {
+              "text": "会議[かいぎ]",
+              "slot": "N"
+            },
+            {
+              "text": "のまえに"
+            }
+          ],
+          "translation": {
+            "en": "I copy the materials before the meeting.",
+            "vi": "Trước cuộc họp tôi photo tài liệu."
+          }
+        },
+        {
+          "jp": "2 年[ねん]まえに 結婚[けっこん]しました。",
+          "marks": [
+            {
+              "text": "2 年[ねん]",
+              "slot": "khoảng thời gian"
+            },
+            {
+              "text": "まえに"
+            }
+          ],
+          "translation": {
+            "en": "I got married two years ago.",
+            "vi": "Tôi kết hôn cách đây hai năm."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V1 thể từ điển + *まえに*、 V2",
+          "N + *の* *まえに*、 V2",
+          "Khoảng thời gian + *まえに*、 V"
+        ],
+        "table": {
+          "headers": [
+            "Đứng trước まえに",
+            "Ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Động từ",
+                  "寝[ね]る *まえに*"
+                ],
+                [
+                  "Danh từ",
+                  "食事[しょくじ]*の* *まえに*"
+                ],
+                [
+                  "Khoảng thời gian",
+                  "3 年[ねん]*まえに*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Dù kể chuyện đã qua, động từ trước まえに vẫn giữ thể từ điển.",
+            "compare": {
+              "right": "日本[にほん]へ 来[く]る まえに、 勉強[べんきょう]しました。",
+              "wrong": "日本[にほん]へ 来[き]ました まえに、 勉強[べんきょう]しました。"
+            }
+          },
+          {
+            "text": "Khoảng thời gian thì gắn thẳng, không thêm の: \"cách đây …\".",
+            "example": {
+              "jp": "1 時間[じかん]まえに 来[き]ました。",
+              "vi": "Tôi đến cách đây một tiếng."
+            }
+          },
+          {
+            "text": "まえに là \"trước khi\", ngược với てから ở bài 16 là \"sau khi\"."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/study-before-japan-v1.webp",
         "width": 800,
@@ -214,7 +545,7 @@
       "id": "nakanaka",
       "title": {
         "en": "なかなか — \"not so easily\"",
-        "vi": "なかなか + Phủ định — «Mãi mà không… / Khó lòng mà…»"
+        "vi": "なかなか + phủ định — «Mãi mà không …»"
       },
       "pattern": {
         "en": "なかなか + negative",
@@ -222,7 +553,7 @@
       },
       "explanation": {
         "en": "With a negative verb, なかなか says something doesn't happen as easily as you'd like: なかなか 日本人[にほんじん]に 会[あ]えません.",
-        "vi": "Phó từ なかなか kết hợp với động từ thể phủ định để diễn tả ý sự việc khó có thể xảy ra hoặc không dễ dàng đạt được như mong đợi."
+        "vi": "Dùng khi một việc khó xảy ra hoặc mãi chưa được như mình mong."
       },
       "examples": [
         {
@@ -237,10 +568,64 @@
           ],
           "translation": {
             "en": "In Japan you don't often get to see horses.",
-            "vi": "Ở Nhật Bản, khó lòng mà nhìn thấy ngựa."
+            "vi": "Ở Nhật khó mà nhìn thấy ngựa."
+          }
+        },
+        {
+          "jp": "バスがなかなか 来[き]ません。",
+          "marks": [
+            {
+              "text": "なかなか"
+            },
+            {
+              "text": "ません"
+            }
+          ],
+          "translation": {
+            "en": "The bus just won't come.",
+            "vi": "Mãi mà xe buýt không đến."
+          }
+        },
+        {
+          "jp": "忙[いそが]しいですから、 なかなか 友達[ともだち]に 会[あ]うことが できません。",
+          "marks": [
+            {
+              "text": "なかなか"
+            },
+            {
+              "text": "できません"
+            }
+          ],
+          "translation": {
+            "en": "I'm busy, so I can hardly ever see my friends.",
+            "vi": "Vì bận nên mãi tôi không gặp được bạn."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*なかなか* + V phủ định"
+        ],
+        "usage": [
+          {
+            "text": "Động từ phải ở dạng phủ định, hay gặp nhất là できません.",
+            "compare": {
+              "right": "漢字[かんじ]を なかなか 覚[おぼ]える ことが できません。",
+              "wrong": "漢字[かんじ]を なかなか 覚[おぼ]える ことが できます。"
+            }
+          },
+          {
+            "text": "Dùng khi chờ mãi mà chưa thấy.",
+            "example": {
+              "jp": "友達[ともだち]が なかなか 来[き]ません。",
+              "vi": "Đợi mãi mà bạn tôi không đến."
+            }
+          },
+          {
+            "text": "Khác với 全然[ぜんぜん] (hoàn toàn không): なかなか là có cố, có chờ mà chưa được."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/no-horses-in-city-v1.webp",
         "width": 800,
@@ -254,7 +639,7 @@
       "id": "zehi",
       "title": {
         "en": "ぜひ — \"by all means\"",
-        "vi": "ぜひ + Mong muốn / Lời mời — «Nhất định…»"
+        "vi": "ぜひ — «Nhất định …», khi rất muốn hoặc thật lòng mời"
       },
       "pattern": {
         "en": "ぜひ + wish/invitation",
@@ -262,7 +647,7 @@
       },
       "explanation": {
         "en": "ぜひ strengthens wishes and invitations: ぜひ 遊[あそ]びに 来[き]てください (do come and visit us).",
-        "vi": "Phó từ ぜひ kết hợp với các mẫu câu bày tỏ nguyện vọng (~たい, ほしい) hoặc lời mời rủ để nhấn mạnh sự tha thiết, nhiệt tình ('nhất định muốn làm / nhất định hãy đến')."
+        "vi": "Thêm vào câu để nói mình rất muốn, hoặc rất mong người nghe làm."
       },
       "examples": [
         {
@@ -274,10 +659,65 @@
           ],
           "translation": {
             "en": "I really want to go to Hokkaido.",
-            "vi": "Tôi nhất định muốn đi Hokkaido một chuyến."
+            "vi": "Tôi rất muốn đi Hokkaido."
+          }
+        },
+        {
+          "jp": "ぜひ 馬[うま]に 乗[の]りたいです。",
+          "marks": [
+            {
+              "text": "ぜひ"
+            },
+            {
+              "text": "たいです"
+            }
+          ],
+          "translation": {
+            "en": "I really want to ride a horse.",
+            "vi": "Tôi rất muốn cưỡi ngựa."
+          }
+        },
+        {
+          "jp": "ぜひ この 本[ほん]を 読[よ]んでください。",
+          "marks": [
+            {
+              "text": "ぜひ"
+            },
+            {
+              "text": "でください"
+            }
+          ],
+          "translation": {
+            "en": "Please do read this book.",
+            "vi": "Nhất định hãy đọc quyển sách này nhé."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*ぜひ* + V *たいです* ／ *欲[ほ]しいです*",
+          "*ぜひ* + V *てください*"
+        ],
+        "usage": [
+          {
+            "text": "Dùng khi mời người khác thử, đến chơi, đến xem.",
+            "example": {
+              "jp": "ぜひ うちへ 来[き]て ください。",
+              "vi": "Nhất định hãy đến nhà tôi chơi nhé."
+            }
+          },
+          {
+            "text": "Không dùng cho việc bắt buộc. \"Nhất định phải làm\" thì dùng なければなりません.",
+            "compare": {
+              "right": "薬[くすり]を 飲[の]まなければ なりません。",
+              "wrong": "ぜひ 薬[くすり]を 飲[の]まなければ なりません。"
+            }
+          },
+          {
+            "text": "Trả lời lời mời thì chỉ cần nói ええ、 ぜひ."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/hokkaido-dream-trip-v1.webp",
         "width": 800,

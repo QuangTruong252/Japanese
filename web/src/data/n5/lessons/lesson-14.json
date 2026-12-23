@@ -23,7 +23,7 @@
       },
       "explanation": {
         "en": "Japanese verbs fall into three groups according to how they conjugate. Group I: the syllable before ます ends in -i (書[か]きます, 飲[の]みます). Group II: it ends in -e, or in -i for a few like 見[み]ます・います (食[た]べます, 起[お]きます). Group III: します and 来[き]ます. Knowing the group is essential for building the て form.",
-        "vi": "Động từ tiếng Nhật chia thành 3 nhóm: Nhóm I (trước ます là âm hàng -i), Nhóm II (trước ます là âm hàng -e hoặc một số từ đặc biệt hàng -i), Nhóm III (gồm します và 来ます)."
+        "vi": "Động từ tiếng Nhật chia làm 3 nhóm. Biết nhóm thì mới đổi được sang thể て và các thể khác."
       },
       "examples": [
         {
@@ -43,8 +43,103 @@
             "en": "To write (I), to eat (II), to do (III).",
             "vi": "Viết (Nhóm I) ・ Ăn (Nhóm II) ・ Làm (Nhóm III)."
           }
+        },
+        {
+          "jp": "飲[の]みます（I）・ 見[み]ます（II）・ 来[き]ます（III）",
+          "marks": [
+            {
+              "text": "飲[の]みます"
+            },
+            {
+              "text": "見[み]ます"
+            },
+            {
+              "text": "来[き]ます"
+            }
+          ],
+          "translation": {
+            "en": "To drink (I) ・ to see (II) ・ to come (III).",
+            "vi": "Uống (nhóm 1) ・ Xem (nhóm 2) ・ Đến (nhóm 3)."
+          }
+        },
+        {
+          "jp": "帰[かえ]ります（I）・ 起[お]きます（II）・ 勉強[べんきょう]します（III）",
+          "marks": [
+            {
+              "text": "帰[かえ]ります"
+            },
+            {
+              "text": "起[お]きます"
+            },
+            {
+              "text": "勉強[べんきょう]します"
+            }
+          ],
+          "translation": {
+            "en": "To go home (I) ・ to get up (II) ・ to study (III).",
+            "vi": "Về (nhóm 1) ・ Thức dậy (nhóm 2) ・ Học (nhóm 3)."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1 ／ Nhóm 2 ／ Nhóm 3"
+        ],
+        "table": {
+          "headers": [
+            "Cách nhận ra (nhìn trước ます)",
+            "Ví dụ"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1",
+              "rows": [
+                [
+                  "Âm hàng i: ki, shi, chi, ri, mi…",
+                  "書[か]*き*ます、 飲[の]*み*ます"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2",
+              "rows": [
+                [
+                  "Âm hàng e: be, se, e…",
+                  "食[た]*べ*ます、 見[み]*せ*ます"
+                ],
+                [
+                  "Một số từ có âm hàng i",
+                  "見[み]ます、 起[お]*き*ます、 借[か]*り*ます"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "します và 来[き]ます (cả từ ghép)",
+                  "*します*、 *来[き]ます*、 勉強[べんきょう]*します*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thấy âm hàng e trước ます thì chắc chắn là nhóm 2."
+          },
+          {
+            "text": "Thấy âm hàng i thì đa số là nhóm 1. Vài từ thuộc nhóm 2 phải học thuộc: 見[み]ます, います, 起[お]きます, 借[か]ります."
+          },
+          {
+            "text": "Từ ghép với します cũng là nhóm 3.",
+            "example": {
+              "jp": "毎日[まいにち] 勉強[べんきょう]します。",
+              "vi": "Hằng ngày tôi học bài. (勉強[べんきょう]します là nhóm 3)"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/verbs-write-eat-do-v1.webp",
         "width": 800,
@@ -65,7 +160,7 @@
       },
       "explanation": {
         "en": "In group I the ending changes with the syllable: き→いて (書[か]いて), ぎ→いで (急[いそ]いで), み・び・に→んで (飲[の]んで, 呼[よ]んで), い・ち・り→って (買[か]って, 待[ま]って, 取[と]って), し→して (話[はな]して). 行[い]きます is an exception: 行[い]って. Group II simply swaps ます for て (食[た]べて) and group III gives して・来[き]て.",
-        "vi": "Động từ chuyển sang thể て tùy theo nhóm: Nhóm I biến đổi theo âm cuối (い/ち/り→って, み/び/に→んで, き→いて, ぎ→いで, し→して); Nhóm II bỏ ます thêm て; Nhóm III: して, きて."
+        "vi": "Thể て là dạng dùng để ghép với nhiều mẫu câu: nhờ ai làm, đang làm, xin phép…"
       },
       "examples": [
         {
@@ -77,10 +172,133 @@
           ],
           "translation": {
             "en": "Wait a moment.",
-            "vi": "Hãy đợi một chút."
+            "vi": "Đợi một chút."
+          }
+        },
+        {
+          "jp": "すぐ 来[き]て。",
+          "marks": [
+            {
+              "text": "来[き]て"
+            }
+          ],
+          "translation": {
+            "en": "Come right away.",
+            "vi": "Đến ngay đi."
+          }
+        },
+        {
+          "jp": "早[はや]く 食[た]べて。",
+          "marks": [
+            {
+              "text": "食[た]べて"
+            }
+          ],
+          "translation": {
+            "en": "Hurry up and eat.",
+            "vi": "Ăn nhanh lên."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: đổi đuôi theo bảng ／ Nhóm 2: ます → *て* ／ Nhóm 3: *して*、 *来[き]て*"
+        ],
+        "table": {
+          "headers": [
+            "Thể ます",
+            "Thể て"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1",
+              "rows": [
+                [
+                  "買[か]*い*ます",
+                  "買[か]*って*"
+                ],
+                [
+                  "待[ま]*ち*ます",
+                  "待[ま]*って*"
+                ],
+                [
+                  "取[と]*り*ます",
+                  "取[と]*って*"
+                ],
+                [
+                  "飲[の]*み*ます",
+                  "飲[の]*んで*"
+                ],
+                [
+                  "呼[よ]*び*ます",
+                  "呼[よ]*んで*"
+                ],
+                [
+                  "書[か]*き*ます",
+                  "書[か]*いて*"
+                ],
+                [
+                  "急[いそ]*ぎ*ます",
+                  "急[いそ]*いで*"
+                ],
+                [
+                  "話[はな]*し*ます",
+                  "話[はな]*して*"
+                ],
+                [
+                  "行[い]*き*ます (đặc biệt)",
+                  "行[い]*って*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2",
+              "rows": [
+                [
+                  "食[た]べ*ます*",
+                  "食[た]べ*て*"
+                ],
+                [
+                  "見[み]*ます*",
+                  "見[み]*て*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "*します*",
+                  "*して*"
+                ],
+                [
+                  "来[き]*ます*",
+                  "来[き]*て*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Nhớ theo nhóm âm: い, ち, り → って. み, び, に → んで. き → いて. ぎ → いで. し → して."
+          },
+          {
+            "text": "行[い]きます là ngoại lệ duy nhất của âm き.",
+            "compare": {
+              "right": "行[い]って ください。",
+              "wrong": "行[い]いて ください。"
+            }
+          },
+          {
+            "text": "Chỉ nói thể て rồi dừng là nhờ thân mật, dùng với bạn bè, người nhà.",
+            "example": {
+              "jp": "これ、 見[み]て。",
+              "vi": "Nhìn cái này này."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/wait-a-moment-v1.webp",
         "width": 800,
@@ -104,7 +322,7 @@
       ],
       "explanation": {
         "en": "The て form + ください asks or instructs politely: 住所[じゅうしょ]を 教[おし]えてください (please tell me your address).",
-        "vi": "Mẫu câu dùng để yêu cầu, nhờ vả hoặc chỉ dẫn người nghe làm một việc gì đó một cách lịch sự ('Xin hãy... / Làm ơn...')."
+        "vi": "Dùng để nhờ, chỉ dẫn hoặc mời người nghe làm gì một cách lịch sự."
       },
       "examples": [
         {
@@ -120,7 +338,7 @@
           ],
           "translation": {
             "en": "Excuse me, could you tell me how to read this kanji?",
-            "vi": "Xin lỗi, làm ơn hãy chỉ cho tôi cách đọc chữ Hán này."
+            "vi": "Xin lỗi, hãy chỉ cho tôi cách đọc chữ Hán này."
           }
         },
         {
@@ -138,8 +356,51 @@
             "en": "Turn right at the traffic light.",
             "vi": "Hãy rẽ phải ở cột đèn giao thông."
           }
+        },
+        {
+          "jp": "ここに 住所[じゅうしょ]を 書[か]いてください。",
+          "marks": [
+            {
+              "text": "書[か]い",
+              "slot": "V"
+            },
+            {
+              "text": "てください"
+            }
+          ],
+          "translation": {
+            "en": "Please write your address here.",
+            "vi": "Hãy viết địa chỉ vào đây."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể て + *ください*"
+        ],
+        "usage": [
+          {
+            "text": "Nhờ người khác thì nên mở đầu bằng すみませんが."
+          },
+          {
+            "text": "Mời ai làm điều tốt cho họ cũng dùng được.",
+            "example": {
+              "jp": "どうぞ 座[すわ]って ください。",
+              "vi": "Mời anh ngồi."
+            }
+          },
+          {
+            "text": "Tránh dùng để nhờ người trên làm việc cho mình, vì dễ nghe như ra lệnh. Cách nhờ lịch sự hơn học ở bài 26."
+          },
+          {
+            "text": "Xin một món đồ thì dùng N を ください, không có て.",
+            "example": {
+              "jp": "水[みず]を ください。",
+              "vi": "Cho tôi nước."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/kanji-ask-help-v1.webp",
         "width": 800,
@@ -163,7 +424,7 @@
       ],
       "explanation": {
         "en": "〜ています says the action is happening right now: 雨[あめ]が 降[ふ]っています (it's raining), ミラーさんは 今[いま] 電話[でんわ]を かけています.",
-        "vi": "Mẫu câu biểu thị hành động đang diễn ra tại thời điểm nói ('đang làm gì')."
+        "vi": "Dùng để nói một việc đang diễn ra ngay lúc này: \"đang …\"."
       },
       "examples": [
         {
@@ -185,11 +446,93 @@
             }
           ],
           "translation": {
-            "en": "Is it raining now? …No, it isn't.",
-            "vi": "Bây giờ trời có đang mưa không? …Không, trời không mưa."
+            "en": "Is it raining now? — No, it isn't.",
+            "vi": "Bây giờ trời có đang mưa không? — Không, không mưa."
+          }
+        },
+        {
+          "jp": "マイさんは 今[いま] 友達[ともだち]と テニスを しています。",
+          "marks": [
+            {
+              "text": "し",
+              "slot": "V"
+            },
+            {
+              "text": "ています"
+            }
+          ],
+          "translation": {
+            "en": "Mai is playing tennis with a friend now.",
+            "vi": "Mai đang chơi quần vợt với bạn."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんは 今[いま] 休[やす]んでいます。",
+          "marks": [
+            {
+              "text": "休[やす]ん",
+              "slot": "V"
+            },
+            {
+              "text": "でいます"
+            }
+          ],
+          "translation": {
+            "en": "Mr. Tanaka is resting now.",
+            "vi": "Bây giờ anh Tanaka đang nghỉ."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể て + *います*"
+        ],
+        "table": {
+          "headers": [
+            "Khẳng định",
+            "Phủ định"
+          ],
+          "groups": [
+            {
+              "label": "Bây giờ",
+              "rows": [
+                [
+                  "食[た]べて *います*",
+                  "食[た]べて *いません*"
+                ]
+              ]
+            },
+            {
+              "label": "Lúc đó",
+              "rows": [
+                [
+                  "食[た]べて *いました*",
+                  "食[た]べて *いませんでした*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "ます một mình nói về thói quen hoặc việc sẽ làm. Đang làm thì dùng ています.",
+            "example": {
+              "jp": "今[いま] 晩[ばん]ごはんを 食[た]べて います。",
+              "vi": "Tôi đang ăn tối."
+            }
+          },
+          {
+            "text": "Hỏi đang làm gì thì dùng 何[なに]を して いますか.",
+            "example": {
+              "jp": "今[いま] 何[なに]を して いますか。…手紙[てがみ]を 書[か]いて います。",
+              "vi": "Bạn đang làm gì? — Tôi đang viết thư."
+            }
+          },
+          {
+            "text": "ています còn có cách dùng khác, sẽ học ở bài 15."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/rain-from-window-v1.webp",
         "width": 800,
@@ -203,7 +546,7 @@
       "id": "mashou-ka",
       "title": {
         "en": "V ましょうか — offering help",
-        "vi": "V ましょうか — Đề nghị giúp đỡ"
+        "vi": "V ましょうか — «Để tôi … nhé?», đề nghị giúp"
       },
       "pattern": {
         "vi": "V ましょうか"
@@ -213,7 +556,7 @@
       ],
       "explanation": {
         "en": "ましょうか offers to do something for the listener: 手伝[てつだ]いましょうか (shall I help you?). You accept with お 願[ねが]いします and decline with けっこうです.",
-        "vi": "Dùng khi người nói chủ động đề nghị làm một việc gì đó giúp cho đối phương ('Tôi làm giúp bạn nhé?')."
+        "vi": "Dùng khi thấy người nghe cần giúp và mình muốn làm giúp họ."
       },
       "examples": [
         {
@@ -228,11 +571,67 @@
             }
           ],
           "translation": {
-            "en": "Shall I carry your luggage? …Yes, please, thank you.",
-            "vi": "Để tôi xách hành lý giúp bạn nhé? …Cảm ơn bạn. Làm phiền bạn giúp tôi."
+            "en": "Shall I carry your luggage? — Yes, please, thank you.",
+            "vi": "Để tôi xách hành lý giúp nhé? — Cảm ơn bạn. Nhờ bạn nhé."
+          }
+        },
+        {
+          "jp": "手伝[てつだ]いましょうか。…ありがとうございます。 お 願[ねが]いします。",
+          "marks": [
+            {
+              "text": "手伝[てつだ]い",
+              "slot": "V"
+            },
+            {
+              "text": "ましょうか"
+            }
+          ],
+          "translation": {
+            "en": "Shall I help you? — Thank you, please do.",
+            "vi": "Để tôi giúp nhé? — Cảm ơn bạn. Nhờ bạn nhé."
+          }
+        },
+        {
+          "jp": "地図[ちず]を かきましょうか。…すみません。 お 願[ねが]いします。",
+          "marks": [
+            {
+              "text": "かき",
+              "slot": "V"
+            },
+            {
+              "text": "ましょうか"
+            }
+          ],
+          "translation": {
+            "en": "Shall I draw you a map? — Thank you, please.",
+            "vi": "Để tôi vẽ bản đồ nhé? — Làm phiền bạn. Nhờ bạn nhé."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V *ましょうか*"
+        ],
+        "usage": [
+          {
+            "text": "Người làm là mình, không phải người nghe.",
+            "example": {
+              "jp": "窓[まど]を 開[あ]けましょうか。",
+              "vi": "Để tôi mở cửa sổ nhé? (người nói là người mở)"
+            }
+          },
+          {
+            "text": "Nhận lời giúp thì nói お 願[ねが]いします. Từ chối thì nói いいえ、 けっこうです.",
+            "example": {
+              "jp": "エアコンを つけましょうか。…いいえ、 けっこうです。",
+              "vi": "Để tôi bật điều hòa nhé? — Không cần đâu ạ."
+            }
+          },
+          {
+            "text": "Khác với ませんか ở bài 6: ませんか rủ người nghe cùng làm."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/offer-carry-luggage-v1.webp",
         "width": 800,
@@ -246,7 +645,7 @@
       "id": "ga-fenomeno",
       "title": {
         "en": "N が V — describing what you notice",
-        "vi": "N が V — Hiện tượng tự nhiên / Trạng thái khách quan"
+        "vi": "N が V — Nói điều mình đang thấy"
       },
       "pattern": {
         "vi": "N が V"
@@ -257,7 +656,7 @@
       ],
       "explanation": {
         "en": "When you describe something just as you perceive it, without making it the topic, the subject takes が: 雨[あめ]が 降[ふ]っています.",
-        "vi": "Trợ từ が được dùng để chỉ chủ ngữ trong câu miêu tả trực tiếp một hiện tượng tự nhiên hoặc tình huống thực tế đang diễn ra (như mưa rơi, tuyết rơi)."
+        "vi": "Dùng が khi tả lại điều mắt vừa thấy, tai vừa nghe: mưa rơi, có người đến…"
       },
       "examples": [
         {
@@ -277,10 +676,94 @@
           ],
           "translation": {
             "en": "Oh! It's snowing!",
-            "vi": "Ơ kìa? Tuyết đang rơi đấy nhé."
+            "vi": "Ơ? Tuyết đang rơi kìa."
+          }
+        },
+        {
+          "jp": "雨[あめ]が 降[ふ]っていますから、タクシーで 行[い]きましょう。",
+          "marks": [
+            {
+              "text": "雨[あめ]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "降[ふ]っています",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "It's raining, so let's go by taxi.",
+            "vi": "Trời đang mưa nên mình đi taxi nhé."
+          }
+        },
+        {
+          "jp": "子[こ]どもが 遊[あそ]んでいます。",
+          "marks": [
+            {
+              "text": "子[こ]ども",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "遊[あそ]んでいます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Children are playing.",
+            "vi": "Bọn trẻ đang chơi."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N *が* V"
+        ],
+        "table": {
+          "headers": [
+            "Khi nào",
+            "Câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Vừa nhìn thấy, báo cho người nghe",
+                  "雨[あめ]*が* 降[ふ]って います。"
+                ],
+                [
+                  "Nói tiếp về thứ cả hai đã biết",
+                  "雨[あめ]*は* まだ 降[ふ]って いますか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Hay dùng với mưa, tuyết và những việc xảy ra trước mắt.",
+            "example": {
+              "jp": "バスが 来[き]ましたよ。",
+              "vi": "Xe buýt đến rồi kìa."
+            }
+          },
+          {
+            "text": "Trong mẫu này không thay が bằng は khi mới báo tin lần đầu."
+          },
+          {
+            "text": "Thường đi với よ ở cuối để báo cho người nghe.",
+            "example": {
+              "jp": "雨[あめ]が 降[ふ]って いますよ。",
+              "vi": "Trời đang mưa đấy."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/surprise-snowfall-v1.webp",
         "width": 800,
@@ -294,14 +777,14 @@
       "id": "sumimasen-ga",
       "title": {
         "en": "すみませんが — leading into a request",
-        "vi": "すみませんが、〜てください — Mở lời nhờ vả nhẹ nhàng"
+        "vi": "すみませんが、〜 — Xin lỗi trước khi nhờ"
       },
       "pattern": {
         "vi": "すみませんが、〜てください"
       },
       "explanation": {
         "en": "すみませんが softens the start of a request (\"excuse me, but…\"). It isn't a real apology, just politeness.",
-        "vi": "Dùng すみませんが (xin lỗi nhưng...) ở đầu câu làm câu đệm nhẹ nhàng trước khi đưa ra lời nhờ vả hoặc yêu cầu."
+        "vi": "Nói trước khi nhờ hoặc hỏi người khác, để câu nghe nhẹ nhàng hơn."
       },
       "examples": [
         {
@@ -316,10 +799,65 @@
           ],
           "translation": {
             "en": "Sorry, could you pass me the salt?",
-            "vi": "Xin lỗi, làm ơn lấy giùm tôi lọ muối."
+            "vi": "Xin lỗi, lấy giúp tôi lọ muối."
+          }
+        },
+        {
+          "jp": "すみませんが、ちょっと 手伝[てつだ]ってください。",
+          "marks": [
+            {
+              "text": "すみませんが"
+            },
+            {
+              "text": "てください"
+            }
+          ],
+          "translation": {
+            "en": "Excuse me, please help me a little.",
+            "vi": "Xin lỗi, giúp tôi một chút với."
+          }
+        },
+        {
+          "jp": "すみませんが、もう少[すこ]し ゆっくり 話[はな]してください。",
+          "marks": [
+            {
+              "text": "すみませんが"
+            },
+            {
+              "text": "てください"
+            }
+          ],
+          "translation": {
+            "en": "Excuse me, please speak a little more slowly.",
+            "vi": "Xin lỗi, hãy nói chậm hơn một chút giúp tôi."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*すみませんが*、 V thể て + *ください*",
+          "*すみませんが*、 câu hỏi"
+        ],
+        "usage": [
+          {
+            "text": "が ở đây không có nghĩa là \"nhưng\", chỉ nối sang câu nhờ."
+          },
+          {
+            "text": "Dùng được cả khi hỏi người lạ: hỏi đường, hỏi giờ.",
+            "example": {
+              "jp": "すみませんが、 今[いま] 何時[なんじ]ですか。",
+              "vi": "Xin lỗi, bây giờ là mấy giờ ạ?"
+            }
+          },
+          {
+            "text": "Mời người khác ăn, ngồi, vào nhà thì dùng どうぞ, không dùng すみませんが.",
+            "example": {
+              "jp": "どうぞ、 入[はい]って ください。",
+              "vi": "Mời bạn vào."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/pass-the-salt-v1.webp",
         "width": 800,

@@ -15,11 +15,11 @@
       "id": "o-transitivo",
       "title": {
         "en": "N を V — the direct object",
-        "vi": "N を V (tha động từ) — Trợ từ chỉ đối tượng tác động"
+        "vi": "N を V — Ăn gì, uống gì, xem gì…"
       },
       "pattern": {
         "en": "N を V (transitive)",
-        "vi": "N を V (tha động từ)"
+        "vi": "N を V"
       },
       "slots": [
         "N",
@@ -27,7 +27,7 @@
       ],
       "explanation": {
         "en": "The particle を marks the direct object of a transitive verb: ジュースを 飲[の]みます (I drink juice).",
-        "vi": "Trợ từ を (đọc là 'o') đứng sau danh từ để chỉ đối tượng trực tiếp (tân ngữ) chịu tác động của tha động từ."
+        "vi": "Dùng để nói ăn gì, uống gì, đọc gì… Thứ được ăn, uống, đọc đứng trước を."
       },
       "examples": [
         {
@@ -69,8 +69,59 @@
             "en": "I take photos.",
             "vi": "Tôi chụp ảnh."
           }
+        },
+        {
+          "jp": "毎朝[まいあさ] 新聞[しんぶん]を 読[よ]みます。",
+          "marks": [
+            {
+              "text": "新聞[しんぶん]",
+              "slot": "N"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "読[よ]みます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I read the newspaper every morning.",
+            "vi": "Mỗi sáng tôi đọc báo."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N + *を* + V"
+        ],
+        "usage": [
+          {
+            "text": "を đọc là \"o\" và chỉ dùng làm trợ từ."
+          },
+          {
+            "text": "Thứ tự ngược tiếng Việt: món đồ đứng trước, động từ đứng cuối.",
+            "compare": {
+              "right": "水[みず]を 飲[の]みます。",
+              "wrong": "飲[の]みます 水[みず]を。"
+            }
+          },
+          {
+            "text": "Hỏi làm gì, ăn gì… thì dùng 何[なに]を.",
+            "example": {
+              "jp": "朝[あさ] 何[なに]を 食[た]べますか。…パンを 食[た]べます。",
+              "vi": "Buổi sáng bạn ăn gì? — Tôi ăn bánh mì."
+            }
+          },
+          {
+            "text": "Không ăn, không uống gì cả thì nói 何[なに]も, bỏ を.",
+            "example": {
+              "jp": "けさ 何[なに]も 食[た]べませんでした。",
+              "vi": "Sáng nay tôi không ăn gì cả."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/eating-bread-v1.webp",
         "width": 800,
@@ -94,7 +145,7 @@
       ],
       "explanation": {
         "en": "します with を covers many activities: sports (サッカーを します), tasks (宿題[しゅくだい]を します) or meetings. Its meaning depends on the noun.",
-        "vi": "Động từ します mang nghĩa rộng: chơi môn thể thao, tham gia sự kiện, làm công việc hoặc nhiệm vụ cụ thể."
+        "vi": "します nghĩa là \"làm\". Đi với tên môn thể thao thì nghĩa là \"chơi\"."
       },
       "examples": [
         {
@@ -134,8 +185,72 @@
             "en": "I do my homework.",
             "vi": "Tôi làm bài tập về nhà."
           }
+        },
+        {
+          "jp": "日曜日[にちようび] 友達[ともだち]と サッカーを します。",
+          "marks": [
+            {
+              "text": "サッカー",
+              "slot": "N"
+            },
+            {
+              "text": "を します"
+            }
+          ],
+          "translation": {
+            "en": "I play soccer with my friends on Sunday.",
+            "vi": "Chủ nhật tôi đá bóng với bạn."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N + *を* + *します*"
+        ],
+        "table": {
+          "headers": [
+            "N là gì",
+            "Ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Môn thể thao",
+                  "サッカー*を* *します*"
+                ],
+                [
+                  "Việc phải làm",
+                  "宿題[しゅくだい]*を* *します*"
+                ],
+                [
+                  "Dịp gặp gỡ, vui chơi",
+                  "お 花見[はなみ]*を* *します*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Những từ như 勉強[べんきょう]します nói liền được, không cần を."
+          },
+          {
+            "text": "Đã có N を ở trước thì nói 勉強[べんきょう]します, không thêm を lần nữa.",
+            "compare": {
+              "right": "日本語[にほんご]を 勉強[べんきょう]します。",
+              "wrong": "日本語[にほんご]を 勉強[べんきょう]を します。"
+            }
+          },
+          {
+            "text": "Phủ định và quá khứ đổi ở します.",
+            "example": {
+              "jp": "きのう 宿題[しゅくだい]を しませんでした。",
+              "vi": "Hôm qua tôi không làm bài tập."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/playing-tennis-v1.webp",
         "width": 800,
@@ -156,7 +271,7 @@
       },
       "explanation": {
         "en": "It asks about the activity. It can be combined with time and place: 日曜日[にちようび] 何[なに]を しますか.",
-        "vi": "Mẫu câu hỏi dùng để hỏi đối phương sẽ làm hành động gì vào một thời điểm nhất định."
+        "vi": "Dùng để hỏi người khác làm gì, sẽ làm gì hoặc đã làm gì."
       },
       "examples": [
         {
@@ -170,11 +285,63 @@
             }
           ],
           "translation": {
-            "en": "What are you doing on Monday? …I'm going to Tokyo.",
-            "vi": "Thứ hai bạn sẽ làm gì? …Tôi sẽ đi Tokyo."
+            "en": "What are you doing on Monday? — I'm going to Tokyo.",
+            "vi": "Thứ Hai bạn làm gì? — Tôi đi Tokyo."
+          }
+        },
+        {
+          "jp": "きのう 何[なに]を しましたか。…うちで ビデオを 見[み]ました。",
+          "marks": [
+            {
+              "text": "何[なに]を しましたか"
+            }
+          ],
+          "translation": {
+            "en": "What did you do yesterday? — I watched a video at home.",
+            "vi": "Hôm qua bạn làm gì? — Tôi xem video ở nhà."
+          }
+        },
+        {
+          "jp": "あしたの 晩[ばん] 何[なに]を しますか。…レポートを 書[か]きます。",
+          "marks": [
+            {
+              "text": "何[なに]を しますか"
+            }
+          ],
+          "translation": {
+            "en": "What will you do tomorrow night? — I'll write a report.",
+            "vi": "Tối mai bạn làm gì? — Tôi viết báo cáo."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "(Thời gian) + 何[なに]*を* *しますか* ／ *しましたか*"
+        ],
+        "usage": [
+          {
+            "text": "Trả lời bằng động từ nào cũng được, không bắt buộc phải có します.",
+            "example": {
+              "jp": "日曜日[にちようび] 何[なに]を しますか。…本[ほん]を 読[よ]みます。",
+              "vi": "Chủ nhật bạn làm gì? — Tôi đọc sách."
+            }
+          },
+          {
+            "text": "Hỏi việc đã qua thì dùng しましたか.",
+            "example": {
+              "jp": "きのう 何[なに]を しましたか。…テニスを しました。",
+              "vi": "Hôm qua bạn làm gì? — Tôi chơi quần vợt."
+            }
+          },
+          {
+            "text": "Có thể thêm は sau thời gian khi muốn hỏi riêng về lúc đó.",
+            "example": {
+              "jp": "あしたは 何[なに]を しますか。",
+              "vi": "Còn ngày mai thì bạn làm gì?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/what-will-you-do-monday-v1.webp",
         "width": 800,
@@ -188,14 +355,14 @@
       "id": "nan-nani",
       "title": {
         "en": "なん and なに — two readings of 何",
-        "vi": "何[なん]／何[なに] — Phân biệt Nan và Nani"
+        "vi": "何[なん]／何[なに] — Khi nào đọc «nan», khi nào đọc «nani»"
       },
       "pattern": {
         "vi": "何[なん] + âm d, t, n, số đếm ／ 何[なに] + trợ từ を, が..."
       },
       "explanation": {
         "en": "何 is read なん before です, before words starting with t/d/n, and when counting (何[なん] 時[じ]). Otherwise it is read なに: 何[なに]を 買[か]いますか.",
-        "vi": "Cả hai đều viết là 何 (cái gì). Đọc là なん khi đứng trước các từ bắt đầu bằng âm d, t, n hoặc các lượng từ đếm. Đọc là なに trong các trường hợp còn lại hoặc đứng trước trợ từ を."
+        "vi": "Cùng một chữ, nghĩa là \"cái gì\", nhưng có hai cách đọc tùy âm đứng ngay sau."
       },
       "examples": [
         {
@@ -219,10 +386,71 @@
           ],
           "translation": {
             "en": "What are you going to buy?",
-            "vi": "Bạn sẽ mua cái gì?"
+            "vi": "Bạn mua gì?"
+          }
+        },
+        {
+          "jp": "何[なん]時[じ]に 起[お]きますか。",
+          "marks": [
+            {
+              "text": "何[なん]"
+            }
+          ],
+          "translation": {
+            "en": "What time do you get up?",
+            "vi": "Bạn dậy lúc mấy giờ?"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*何[なん]* + âm t, d, n ／ từ đếm",
+          "*何[なに]* + を ／ が ／ も"
+        ],
+        "table": {
+          "headers": [
+            "Đọc \"nan\"",
+            "Đọc \"nani\""
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "*何[なん]*ですか",
+                  "*何[なに]*を しますか"
+                ],
+                [
+                  "*何[なん]*の 本[ほん]ですか",
+                  "*何[なに]*も 食[た]べません"
+                ],
+                [
+                  "*何[なん]*時[じ]ですか",
+                  "*何[なに]*を 買[か]いますか"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Trước です, の và trước các từ đếm như 時[じ], 歳[さい], 階[かい] thì đọc \"nan\".",
+            "example": {
+              "jp": "それは 何[なん]の 雑誌[ざっし]ですか。",
+              "vi": "Đó là tạp chí về gì vậy?"
+            }
+          },
+          {
+            "text": "Trước を, が, も thì đọc \"nani\".",
+            "example": {
+              "jp": "何[なに]も 飲[の]みませんでした。",
+              "vi": "Tôi không uống gì cả."
+            }
+          },
+          {
+            "text": "Hỏi bằng gì thì nên đọc 何[なん]で. Đọc \"nani de\" cũng không sai."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/what-is-that-v1.webp",
         "width": 800,
@@ -236,7 +464,7 @@
       "id": "de-lugar",
       "title": {
         "en": "N (place) で V — the place of the action",
-        "vi": "địa điểm で V — Trợ từ chỉ nơi diễn ra hành động"
+        "vi": "Nơi chốn で V — Làm việc gì ở đâu"
       },
       "pattern": {
         "en": "place で V",
@@ -248,7 +476,7 @@
       ],
       "explanation": {
         "en": "で marks the place where an action happens (unlike へ, which marks direction): 食堂[しょくどう]で 昼[ひる]ごはんを 食[た]べます.",
-        "vi": "Trợ từ で đứng sau danh từ chỉ nơi chốn để biểu thị địa điểm nơi hành động diễn ra."
+        "vi": "Dùng để nói làm một việc ở đâu."
       },
       "examples": [
         {
@@ -270,8 +498,92 @@
             "en": "I buy the newspaper at the station.",
             "vi": "Tôi mua báo ở nhà ga."
           }
+        },
+        {
+          "jp": "図書館[としょかん]で 本[ほん]を 読[よ]みます。",
+          "marks": [
+            {
+              "text": "図書館[としょかん]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "本[ほん]を 読[よ]みます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I read books at the library.",
+            "vi": "Tôi đọc sách ở thư viện."
+          }
+        },
+        {
+          "jp": "食堂[しょくどう]で 昼[ひる]ごはんを 食[た]べました。",
+          "marks": [
+            {
+              "text": "食堂[しょくどう]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "昼[ひる]ごはんを 食[た]べました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I had lunch at the cafeteria.",
+            "vi": "Tôi đã ăn trưa ở nhà ăn."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nơi chốn + *で* + V"
+        ],
+        "table": {
+          "headers": [
+            "Đi đến đâu: へ",
+            "Làm gì ở đâu: で"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "図書館[としょかん]*へ* 行[い]きます。",
+                  "図書館[としょかん]*で* 勉強[べんきょう]します。"
+                ],
+                [
+                  "スーパー*へ* 行[い]きます。",
+                  "スーパー*で* 肉[にく]を 買[か]います。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Với 行[い]きます, 来[き]ます, 帰[かえ]ります thì dùng へ, không dùng で.",
+            "compare": {
+              "right": "学校[がっこう]へ 行[い]きます。",
+              "wrong": "学校[がっこう]で 行[い]きます。"
+            }
+          },
+          {
+            "text": "Hỏi làm ở đâu thì dùng どこで.",
+            "example": {
+              "jp": "どこで 写真[しゃしん]を 撮[と]りましたか。…庭[にわ]で 撮[と]りました。",
+              "vi": "Bạn chụp ảnh ở đâu? — Tôi chụp ở vườn."
+            }
+          },
+          {
+            "text": "で ở bài 5 đi với tên xe, nghĩa là \"bằng\". Nhìn từ đứng trước là phân biệt được."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/buying-newspaper-at-station-v1.webp",
         "width": 800,
@@ -285,7 +597,7 @@
       "id": "masen-ka",
       "title": {
         "en": "V ませんか — inviting",
-        "vi": "V ませんか — Lời rủ rê, mời mọc lịch sự"
+        "vi": "V ませんか — «… không?», rủ hoặc mời"
       },
       "pattern": {
         "vi": "V ませんか"
@@ -295,7 +607,7 @@
       ],
       "explanation": {
         "en": "The negative form with か is a gentle invitation: いっしょに 行[い]きませんか (won't you come along?). It is politer than asking directly with ますか because it takes the listener's wishes into account.",
-        "vi": "Dùng để rủ rê hoặc mời đối phương cùng thực hiện một hành động nào đó. Thể hiện sự tôn trọng ý kiến của người nghe ('Bạn có muốn cùng... không?')."
+        "vi": "Dùng để rủ hoặc mời người khác một cách lịch sự, để họ tự quyết định."
       },
       "examples": [
         {
@@ -310,11 +622,67 @@
             }
           ],
           "translation": {
-            "en": "Shall we have a beer together? …Yes, good idea.",
-            "vi": "Bạn có muốn cùng uống bia không? …Vâng, hay quá nhỉ."
+            "en": "Shall we have a beer together? — Yes, good idea.",
+            "vi": "Bạn uống bia cùng tôi không? — Vâng, hay đấy."
+          }
+        },
+        {
+          "jp": "いっしょに 京都[きょうと]へ 行[い]きませんか。…ええ、いいですね。",
+          "marks": [
+            {
+              "text": "行[い]き",
+              "slot": "V"
+            },
+            {
+              "text": "ませんか"
+            }
+          ],
+          "translation": {
+            "en": "Would you like to go to Kyoto together? — Yes, that sounds good.",
+            "vi": "Bạn đi Kyoto cùng tôi không? — Ừ, hay đấy."
+          }
+        },
+        {
+          "jp": "土曜日[どようび] 映画[えいが]を 見[み]ませんか。…すみません、 土曜日[どようび]は 働[はたら]きます。",
+          "marks": [
+            {
+              "text": "見[み]",
+              "slot": "V"
+            },
+            {
+              "text": "ませんか"
+            }
+          ],
+          "translation": {
+            "en": "Shall we see a movie on Saturday? — Sorry, I work on Saturday.",
+            "vi": "Thứ Bảy đi xem phim không? — Xin lỗi, thứ Bảy tôi đi làm."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "(いっしょに) + V *ませんか*"
+        ],
+        "usage": [
+          {
+            "text": "Hình thức là phủ định nhưng nghĩa là mời, không phải hỏi \"bạn không làm à?\"."
+          },
+          {
+            "text": "Nhận lời thì nói ええ、 いいですね hoặc dùng ましょう.",
+            "example": {
+              "jp": "いっしょに テニスを しませんか。…ええ、 しましょう。",
+              "vi": "Mình chơi quần vợt cùng nhau không? — Ừ, chơi đi."
+            }
+          },
+          {
+            "text": "Rủ bằng ませんか nghe nhẹ nhàng, lịch sự hơn ますか.",
+            "example": {
+              "jp": "いっしょに 昼[ひる]ごはんを 食[た]べませんか。",
+              "vi": "Mình ăn trưa cùng nhau không?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/invite-to-drink-beer-v1.webp",
         "width": 800,
@@ -328,7 +696,7 @@
       "id": "mashou",
       "title": {
         "en": "V ましょう — \"let's\"",
-        "vi": "V ましょう — Lời đề nghị cùng làm"
+        "vi": "V ましょう — «… nhé», cùng làm"
       },
       "pattern": {
         "vi": "V ましょう"
@@ -338,7 +706,7 @@
       ],
       "explanation": {
         "en": "It proposes doing something together, assuming the listener will agree, or accepts an invitation: ロビーで 会[あ]いましょう.",
-        "vi": "Dùng để đề xuất làm một việc gì đó ('Chúng ta hãy cùng làm... nhé') hoặc đáp lại lời rủ rê V ませんか với thái độ chủ động, nhiệt tình."
+        "vi": "Dùng để đề nghị cùng làm việc gì, hoặc để vui vẻ nhận lời rủ."
       },
       "examples": [
         {
@@ -354,10 +722,82 @@
           ],
           "translation": {
             "en": "Let's meet at ten at the station.",
-            "vi": "Chúng ta hãy gặp nhau ở nhà ga lúc 10 giờ nhé."
+            "vi": "10 giờ mình gặp nhau ở ga nhé."
+          }
+        },
+        {
+          "jp": "いっしょに 昼[ひる]ごはんを 食[た]べましょう。",
+          "marks": [
+            {
+              "text": "食[た]べ",
+              "slot": "V"
+            },
+            {
+              "text": "ましょう"
+            }
+          ],
+          "translation": {
+            "en": "Let's have lunch together.",
+            "vi": "Mình cùng ăn trưa nhé."
+          }
+        },
+        {
+          "jp": "あした いっしょに 勉強[べんきょう]しましょう。",
+          "marks": [
+            {
+              "text": "ましょう"
+            }
+          ],
+          "translation": {
+            "en": "Let's study together tomorrow.",
+            "vi": "Mai mình cùng học nhé."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V *ましょう*"
+        ],
+        "table": {
+          "headers": [
+            "Khi nào",
+            "Cách nói"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Hỏi xem người kia có muốn không",
+                  "行[い]き*ませんか*。"
+                ],
+                [
+                  "Cả hai gần như đã đồng ý",
+                  "行[い]き*ましょう*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Mới bắt đầu rủ thì nên dùng ませんか. Dùng ましょう ngay thì nghe như đã quyết giúp người kia."
+          },
+          {
+            "text": "Nhận lời rủ thì lặp lại động từ ở dạng ましょう.",
+            "example": {
+              "jp": "ちょっと 休[やす]みませんか。…ええ、 休[やす]みましょう。",
+              "vi": "Nghỉ một chút không? — Ừ, nghỉ đi."
+            }
+          },
+          {
+            "text": "Hay dùng để chốt giờ và chỗ hẹn.",
+            "example": {
+              "jp": "9 時[じ]に ロビーで 会[あ]いましょう。",
+              "vi": "9 giờ gặp nhau ở sảnh nhé."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/meet-at-station-v1.webp",
         "width": 800,
@@ -371,7 +811,7 @@
       "id": "ka-tema",
       "title": {
         "en": "〜か — picking up a topic",
-        "vi": "S か — Nhắc lại để xác nhận chủ đề"
+        "vi": "〜ですか — Nhắc lại điều vừa nghe"
       },
       "pattern": {
         "vi": "S か"
@@ -381,7 +821,7 @@
       ],
       "explanation": {
         "en": "か at the end also confirms that you have understood a suggestion before answering: お 花見[はなみ]ですか。いいですね。",
-        "vi": "Dùng trợ từ か lặp lại từ hoặc cụm từ mà người đối thoại vừa nói để xác nhận lại thông tin hoặc chuẩn bị đưa ra phản hồi."
+        "vi": "Nhắc lại từ người kia vừa nói rồi mới trả lời, như \"… à?\" trong tiếng Việt."
       },
       "examples": [
         {
@@ -396,11 +836,63 @@
             }
           ],
           "translation": {
-            "en": "Shall we go and see the cherry blossom? …Cherry blossom? What a good idea!",
-            "vi": "Bạn có muốn đi ngắm hoa anh đào cùng không? …Ngắm hoa anh đào à? Tuyệt quá nhỉ."
+            "en": "Shall we go and see the cherry blossom? — Cherry blossom? What a good idea!",
+            "vi": "Mình đi ngắm hoa anh đào không? — Ngắm hoa à? Hay đấy."
+          }
+        },
+        {
+          "jp": "土曜日[どようび] テニスを しませんか。…土曜日[どようび]ですか。 いいですね。",
+          "marks": [
+            {
+              "text": "土曜日[どようび]です",
+              "slot": "S"
+            },
+            {
+              "text": "か"
+            }
+          ],
+          "translation": {
+            "en": "How about tennis on Saturday? — Saturday? Sounds good.",
+            "vi": "Thứ Bảy chơi quần vợt không? — Thứ Bảy à? Được đấy."
+          }
+        },
+        {
+          "jp": "すみません、 銀行[ぎんこう]は どこですか。…銀行[ぎんこう]ですか。 あそこです。",
+          "marks": [
+            {
+              "text": "銀行[ぎんこう]です",
+              "slot": "S"
+            },
+            {
+              "text": "か"
+            }
+          ],
+          "translation": {
+            "en": "Excuse me, where is the bank? — The bank? It's over there.",
+            "vi": "Xin lỗi, ngân hàng ở đâu ạ? — Ngân hàng à? Ở đằng kia."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Từ vừa nghe + *ですか*"
+        ],
+        "usage": [
+          {
+            "text": "Không phải câu hỏi thật, nên đọc xuống giọng ở か."
+          },
+          {
+            "text": "Dùng để có thêm chút thời gian nghĩ, hoặc cho thấy mình đang nghe.",
+            "example": {
+              "jp": "日曜日[にちようび] 会[あ]いませんか。…日曜日[にちようび]ですか。 いいですね。",
+              "vi": "Chủ nhật gặp nhau không? — Chủ nhật à? Được đấy."
+            }
+          },
+          {
+            "text": "Chỉ nhắc lại phần chính, không cần nhắc cả câu."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/cherry-blossom-picnic-v1.webp",
         "width": 800,

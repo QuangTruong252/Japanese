@@ -1,6 +1,6 @@
 # Tập câu Nghe mỗi ngày
 
-`web/src/data/n5/dictation.json` là danh sách cho phép, rà ngày 2026-11-05 (bản đầu 2026-10-27 có
+`web/src/data/n5/dictation.json` là danh sách cho phép, rà ngày 2026-12-23 (bản đầu 2026-10-27 có
 44 câu). Hiện có 217 câu nguyên văn, mỗi bài 1–25 có 7–11 câu của chính nó; không có tên riêng chưa học,
 chữ số, ngoặc tùy chọn, ngoặc kép hoặc chữ Hán thiếu furigana. Câu ngoài danh sách chưa được dùng cho
 bài nghe.

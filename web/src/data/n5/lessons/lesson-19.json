@@ -15,14 +15,14 @@
       "id": "forma-ta",
       "title": {
         "en": "The た form",
-        "vi": "Cách chia thể た (Ta) của động từ"
+        "vi": "Thể た của động từ"
       },
       "pattern": {
         "vi": "書[か]いて→書[か]いた ／ 飲[の]んで→飲[の]んだ ／ 食[た]べて→食[た]べた"
       },
       "explanation": {
         "en": "The た form is the plain past, made by changing the て／で of the て form to た／だ: 行[い]って → 行[い]った, 飲[の]んで → 飲[の]んだ.",
-        "vi": "Thể た là dạng thông thường (ngắn) của thời quá khứ. Quy tắc biến đổi hoàn toàn tương tự thể て: chỗ nào là て thì đổi thành た, chỗ nào là で thì đổi thành だ."
+        "vi": "Thể た là dạng ngắn cho việc đã qua. Dùng để ghép với các mẫu ở bài này."
       },
       "examples": [
         {
@@ -36,8 +36,111 @@
             "en": "To eat → て form → た form.",
             "vi": "Ăn: tabemasu → tabete → tabeta."
           }
+        },
+        {
+          "jp": "登[のぼ]ります → 登[のぼ]って → 登[のぼ]った",
+          "marks": [
+            {
+              "text": "登[のぼ]った"
+            }
+          ],
+          "translation": {
+            "en": "To climb: noborimasu → nobotte → nobotta.",
+            "vi": "Leo: noborimasu → nobotte → nobotta."
+          }
+        },
+        {
+          "jp": "遊[あそ]びます → 遊[あそ]んで → 遊[あそ]んだ",
+          "marks": [
+            {
+              "text": "遊[あそ]んだ"
+            }
+          ],
+          "translation": {
+            "en": "To play: asobimasu → asonde → asonda.",
+            "vi": "Chơi: asobimasu → asonde → asonda."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Thể て: *て* → *た*、 *で* → *だ*"
+        ],
+        "table": {
+          "headers": [
+            "Thể て",
+            "Thể た"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1",
+              "rows": [
+                [
+                  "書[か]い*て*",
+                  "書[か]い*た*"
+                ],
+                [
+                  "行[い]っ*て*",
+                  "行[い]っ*た*"
+                ],
+                [
+                  "飲[の]ん*で*",
+                  "飲[の]ん*だ*"
+                ],
+                [
+                  "話[はな]し*て*",
+                  "話[はな]し*た*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2",
+              "rows": [
+                [
+                  "食[た]べ*て*",
+                  "食[た]べ*た*"
+                ],
+                [
+                  "見[み]*て*",
+                  "見[み]*た*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "し*て*",
+                  "し*た*"
+                ],
+                [
+                  "来[き]*て*",
+                  "来[き]*た*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Đã thuộc thể て thì chỉ cần thay chữ cuối."
+          },
+          {
+            "text": "で đổi thành だ, không đổi thành た.",
+            "compare": {
+              "right": "飲[の]んだ ことが あります。",
+              "wrong": "飲[の]んた ことが あります。"
+            }
+          },
+          {
+            "text": "Ghép thể た với các mẫu khác thành câu lịch sự.",
+            "example": {
+              "jp": "お 寺[てら]に 泊[と]まった ことが あります。",
+              "vi": "Tôi đã từng trọ ở chùa."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/finished-meal-v1.webp",
         "width": 800,
@@ -51,7 +154,7 @@
       "id": "ta-koto-ga-arimasu",
       "title": {
         "en": "V た ことが あります — experiences",
-        "vi": "V た ことが あります — Nói về kinh nghiệm, trải nghiệm từng làm"
+        "vi": "V た ことが あります — «Đã từng …»"
       },
       "pattern": {
         "vi": "V た ことが あります"
@@ -61,7 +164,7 @@
       ],
       "explanation": {
         "en": "It says you have had the experience at some point: 馬[うま]に 乗[の]ったことが あります (I have ridden a horse). The negative with 一度[いちど]も means \"never\": 一度[いちど]も 食[た]べたことが ありません.",
-        "vi": "Dùng để nói về trải nghiệm, việc từng làm trong quá khứ ('đã từng làm gì'). Phủ định là: V た ことが ありません (chưa từng làm bao giờ)."
+        "vi": "Dùng để nói trước đây đã từng làm việc gì, dù chỉ một lần."
       },
       "examples": [
         {
@@ -76,11 +179,83 @@
             }
           ],
           "translation": {
-            "en": "Have you ever been to Hokkaido? …No, never.",
-            "vi": "Bạn đã từng đi Hokkaido chưa? …Chưa, tôi chưa từng đi một lần nào cả."
+            "en": "Have you ever been to Hokkaido? — No, never.",
+            "vi": "Bạn đã từng đi Hokkaido chưa? — Chưa, chưa lần nào."
+          }
+        },
+        {
+          "jp": "馬[うま]に 乗[の]ったことがあります。",
+          "marks": [
+            {
+              "text": "乗[の]った",
+              "slot": "V"
+            },
+            {
+              "text": "ことがあります"
+            }
+          ],
+          "translation": {
+            "en": "I have ridden a horse.",
+            "vi": "Tôi đã từng cưỡi ngựa."
+          }
+        },
+        {
+          "jp": "私[わたし]は 一度[いちど]も 山[やま]に 登[のぼ]ったことがありません。",
+          "marks": [
+            {
+              "text": "登[のぼ]った",
+              "slot": "V"
+            },
+            {
+              "text": "ことがありません"
+            }
+          ],
+          "translation": {
+            "en": "I have never climbed a mountain.",
+            "vi": "Tôi chưa leo núi lần nào."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể た + *ことが* *あります*"
+        ],
+        "table": {
+          "headers": [
+            "Đã từng",
+            "Chưa từng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "富士山[ふじさん]に 登[のぼ]った *ことが* *あります*。",
+                  "富士山[ふじさん]に 登[のぼ]った *ことが* *ありません*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Nói rõ lúc nào đã làm thì dùng ました như bình thường, không dùng mẫu này.",
+            "compare": {
+              "right": "きのう 映画[えいが]を 見[み]ました。",
+              "wrong": "きのう 映画[えいが]を 見[み]た ことが あります。"
+            }
+          },
+          {
+            "text": "Hỏi thì thêm か. Trả lời ngắn: はい、 あります hoặc いいえ、 ありません.",
+            "example": {
+              "jp": "すもうを 見[み]た ことが ありますか。…はい、 一度[いちど] あります。",
+              "vi": "Bạn đã xem sumo bao giờ chưa? — Rồi, tôi xem một lần."
+            }
+          },
+          {
+            "text": "\"Chưa một lần nào\" thì thêm 一度[いちど]も."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/never-been-hokkaido-v1.webp",
         "width": 800,
@@ -94,7 +269,7 @@
       "id": "tari-tari",
       "title": {
         "en": "V1 たり、V2 たり します — listing activities",
-        "vi": "V1 たり、V2 たり します — Liệt kê hành động tiêu biểu"
+        "vi": "V たり、V たり します — «Nào là … nào là …»"
       },
       "pattern": {
         "vi": "V1 たり、V2 たり します"
@@ -105,7 +280,7 @@
       ],
       "explanation": {
         "en": "It lists activities as examples, in no particular order (unlike the て form): 日曜日[にちようび]は テニスを したり、 映画[えいが]を 見[み]たり します.",
-        "vi": "Dùng để liệt kê tiêu biểu một vài hành động đại diện trong số nhiều việc mà người nói làm ('nào là làm V1, nào là làm V2...'). Thời của câu đặt ở đuôi します / しました cuối cùng."
+        "vi": "Kể vài việc tiêu biểu trong số nhiều việc đã làm hoặc hay làm, không cần theo thứ tự."
       },
       "examples": [
         {
@@ -131,10 +306,100 @@
           ],
           "translation": {
             "en": "On my days off I clean, do the laundry and so on.",
-            "vi": "Vào ngày nghỉ tôi thường dọn dẹp, giặt giũ và làm những việc tương tự."
+            "vi": "Ngày nghỉ tôi dọn nhà, giặt đồ…"
+          }
+        },
+        {
+          "jp": "日曜日[にちようび]は テニスを したり、 映画[えいが]を 見[み]たりします。",
+          "marks": [
+            {
+              "text": "テニスを し",
+              "slot": "V1"
+            },
+            {
+              "text": "たり、"
+            },
+            {
+              "text": "映画[えいが]を 見[み]",
+              "slot": "V2"
+            },
+            {
+              "text": "たりします"
+            }
+          ],
+          "translation": {
+            "en": "On Sundays I play tennis, watch movies and so on.",
+            "vi": "Chủ nhật tôi chơi quần vợt, xem phim…"
+          }
+        },
+        {
+          "jp": "きのうは 本[ほん]を 読[よ]んだり、 音楽[おんがく]を 聞[き]いたりしました。",
+          "marks": [
+            {
+              "text": "本[ほん]を 読[よ]ん",
+              "slot": "V1"
+            },
+            {
+              "text": "だり、"
+            },
+            {
+              "text": "音楽[おんがく]を 聞[き]い",
+              "slot": "V2"
+            },
+            {
+              "text": "たりしました"
+            }
+          ],
+          "translation": {
+            "en": "Yesterday I read books, listened to music and so on.",
+            "vi": "Hôm qua tôi đọc sách, nghe nhạc…"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V1 thể た + *り*、 V2 thể た + *り* *します*"
+        ],
+        "table": {
+          "headers": [
+            "Nối bằng て",
+            "Nối bằng たり"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "本[ほん]を 読[よ]ん*で*、 寝[ね]ます。",
+                  "本[ほん]を 読[よ]ん*だり*、 寝[ね]*たり* *します*。"
+                ],
+                [
+                  "Đọc sách xong rồi ngủ",
+                  "Lúc thì đọc sách, lúc thì ngủ"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Cuối câu có します. Chuyện đã qua thì đổi thành しました.",
+            "example": {
+              "jp": "きのうは テレビを 見[み]たり、 音楽[おんがく]を 聞[き]いたり しました。",
+              "vi": "Hôm qua tôi xem tivi, nghe nhạc…"
+            }
+          },
+          {
+            "text": "Không quên たり và します ở động từ cuối.",
+            "compare": {
+              "right": "掃除[そうじ]したり、 洗濯[せんたく]したり します。",
+              "wrong": "掃除[そうじ]したり、 洗濯[せんたく]します。"
+            }
+          },
+          {
+            "text": "Giống や ở bài 10 (kể vài thứ), nhưng dùng cho động từ."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/days-off-chores-v1.webp",
         "width": 800,
@@ -148,7 +413,7 @@
       "id": "narimasu",
       "title": {
         "en": "〜く／〜に なります — changes of state",
-        "vi": "Biến đổi trạng thái: 〜くなります ／ 〜になります — «Trở nên, trở thành»"
+        "vi": "〜く なります ／ 〜に なります — «Trở nên …», «trở thành …»"
       },
       "pattern": {
         "vi": "A-い → 〜く なります ／ A-な[な] → 〜に なります ／ N に なります"
@@ -160,7 +425,7 @@
       ],
       "explanation": {
         "en": "なります expresses a change: 寒[さむ]く なります (it gets cold), 元気[げんき]に なります (to get better), 25 歳[さい]に なります (to turn 25).",
-        "vi": "Biểu thị sự biến đổi sang một trạng thái mới: Tính từ đuôi い bỏ い thêm くなります; Tính từ đuôi な và Danh từ thêm になります ('trở nên... / trở thành...')."
+        "vi": "Dùng để nói một điều thay đổi so với trước."
       },
       "examples": [
         {
@@ -176,7 +441,7 @@
           ],
           "translation": {
             "en": "Your Japanese has got much better!",
-            "vi": "Tiếng Nhật của bạn đã trở nên giỏi hơn rồi đấy nhỉ!"
+            "vi": "Tiếng Nhật của bạn giỏi lên rồi nhỉ."
           }
         },
         {
@@ -191,11 +456,87 @@
             }
           ],
           "translation": {
-            "en": "It will soon start getting hot.",
-            "vi": "Trời sắp sửa trở nên ấm áp rồi."
+            "en": "It will soon get warm.",
+            "vi": "Trời sắp ấm lên rồi."
+          }
+        },
+        {
+          "jp": "マイさんは 先生[せんせい]に なりたいですか。",
+          "marks": [
+            {
+              "text": "先生[せんせい]",
+              "slot": "N"
+            },
+            {
+              "text": "に なり"
+            }
+          ],
+          "translation": {
+            "en": "Do you want to become a teacher, Mai?",
+            "vi": "Mai có muốn trở thành giáo viên không?"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "A-い (bỏ い) + *く* *なります*",
+          "A-な ／ N + *に* *なります*"
+        ],
+        "table": {
+          "headers": [
+            "Trước khi đổi",
+            "Đã đổi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "寒[さむ]*い*",
+                  "寒[さむ]*く* *なりました*"
+                ],
+                [
+                  "*いい*",
+                  "*よく* *なりました*"
+                ],
+                [
+                  "元気[げんき]*[な]*",
+                  "元気[げんき]*に* *なりました*"
+                ],
+                [
+                  "医者[いしゃ]",
+                  "医者[いしゃ]*に* *なりました*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Đã thay đổi rồi thì dùng なりました. Sẽ thay đổi thì dùng なります."
+          },
+          {
+            "text": "Tính từ đuôi い không đi với に.",
+            "compare": {
+              "right": "高[たか]く なりました。",
+              "wrong": "高[たか]いに なりました。"
+            }
+          },
+          {
+            "text": "Hay đi với だんだん (dần dần) và もうすぐ (sắp).",
+            "example": {
+              "jp": "だんだん 日本語[にほんご]が おもしろく なりました。",
+              "vi": "Dần dần tôi thấy tiếng Nhật thú vị."
+            }
+          },
+          {
+            "text": "Nói tuổi và nghề nghiệp cũng dùng になります.",
+            "example": {
+              "jp": "弟[おとうと]は 10 歳[さい]に なりました。",
+              "vi": "Em trai tôi đã 10 tuổi."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/getting-better-japanese-v1.webp",
         "width": 800,

@@ -25,7 +25,7 @@
       ],
       "explanation": {
         "en": "The て form + も いいです expresses permission: 写真[しゃしん]を 撮[と]っても いいですか (may I take photos?). You grant it with どうぞ or ええ、いいですよ.",
-        "vi": "Mẫu câu dùng để xin phép làm một điều gì đó ('Tôi làm... có được không?'). Trả lời cho phép: ええ、いいですよ / どうぞ; từ chối khéo: すみません、ちょっと...."
+        "vi": "Dùng để xin phép làm việc gì: \"Tôi … được không?\"."
       },
       "examples": [
         {
@@ -43,11 +43,70 @@
             }
           ],
           "translation": {
-            "en": "May I smoke? …Yes, go ahead.",
-            "vi": "Tôi hút thuốc ở đây có được không? …Vâng, được chứ ạ."
+            "en": "May I smoke? — Yes, go ahead.",
+            "vi": "Tôi hút thuốc được không? — Vâng, được ạ."
+          }
+        },
+        {
+          "jp": "この カタログを もらってもいいですか。…ええ、どうぞ。",
+          "marks": [
+            {
+              "text": "もらっ",
+              "slot": "V"
+            },
+            {
+              "text": "てもいいですか"
+            }
+          ],
+          "translation": {
+            "en": "May I take this catalog? — Yes, please.",
+            "vi": "Tôi lấy quyển catalog này được không? — Vâng, mời bạn."
+          }
+        },
+        {
+          "jp": "窓[まど]を 開[あ]けてもいいですか。…すみません、ちょっと……。",
+          "marks": [
+            {
+              "text": "開[あ]け",
+              "slot": "V"
+            },
+            {
+              "text": "てもいいですか"
+            }
+          ],
+          "translation": {
+            "en": "May I open the window? — I'm sorry, but…",
+            "vi": "Tôi mở cửa sổ được không? — Xin lỗi, hơi bất tiện ạ…"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể て + *も* *いいですか*"
+        ],
+        "usage": [
+          {
+            "text": "Đồng ý thì nói ええ、 いいですよ hoặc どうぞ.",
+            "example": {
+              "jp": "ここに 座[すわ]っても いいですか。…ええ、 どうぞ。",
+              "vi": "Tôi ngồi đây được không? — Vâng, mời bạn."
+            }
+          },
+          {
+            "text": "Không đồng ý thì nói すみません、 ちょっと…… cho nhẹ nhàng."
+          },
+          {
+            "text": "Bỏ か thì thành câu cho phép: \"… cũng được\".",
+            "example": {
+              "jp": "ここで 写真[しゃしん]を 撮[と]っても いいです。",
+              "vi": "Ở đây chụp ảnh được."
+            }
+          },
+          {
+            "text": "Nhờ người khác làm thì dùng てください. Mẫu này là mình xin làm."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/ask-permission-terrace-v1.webp",
         "width": 800,
@@ -61,7 +120,7 @@
       "id": "tewa-ikemasen",
       "title": {
         "en": "V ては いけません — prohibition",
-        "vi": "V ては いけません — Cấm chỉ («Không được làm…»)"
+        "vi": "V ては いけません — «Không được …»"
       },
       "pattern": {
         "vi": "V ては いけません"
@@ -71,7 +130,7 @@
       ],
       "explanation": {
         "en": "〜ては いけません forbids: ここで 遊[あそ]んでは いけません (you mustn't play here). It is the negative answer to 〜てもいいですか.",
-        "vi": "Mẫu câu dùng để biểu thị sự cấm đoán, không cho phép làm một việc gì đó ('Không được phép...'). Thường dùng trong quy định, luật lệ hoặc người lớn nói với trẻ con."
+        "vi": "Dùng để cấm một việc: nội quy, luật lệ, hoặc bố mẹ, thầy cô nói với trẻ."
       },
       "examples": [
         {
@@ -92,8 +151,60 @@
             "en": "You mustn't take photos here.",
             "vi": "Không được chụp ảnh ở đây."
           }
+        },
+        {
+          "jp": "ここに 車[くるま]を 止[と]めてはいけません。",
+          "marks": [
+            {
+              "text": "止[と]め",
+              "slot": "V"
+            },
+            {
+              "text": "てはいけません"
+            }
+          ],
+          "translation": {
+            "en": "You must not park here.",
+            "vi": "Không được đỗ xe ở đây."
+          }
+        },
+        {
+          "jp": "子[こ]どもは お 酒[さけ]を 飲[の]んではいけません。",
+          "marks": [
+            {
+              "text": "飲[の]ん",
+              "slot": "V"
+            },
+            {
+              "text": "ではいけません"
+            }
+          ],
+          "translation": {
+            "en": "Children must not drink alcohol.",
+            "vi": "Trẻ em không được uống rượu."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể て + *は* *いけません*"
+        ],
+        "usage": [
+          {
+            "text": "は đọc là \"wa\"."
+          },
+          {
+            "text": "Không dùng để nói với người trên. Với họ thì dùng câu nhẹ hơn, học ở bài 17."
+          },
+          {
+            "text": "Được hỏi てもいいですか mà là quy định cấm thì trả lời いいえ、 いけません.",
+            "example": {
+              "jp": "ここに 車[くるま]を 止[と]めても いいですか。…いいえ、 いけません。",
+              "vi": "Đỗ xe ở đây được không? — Không được."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/no-photos-museum-v1.webp",
         "width": 800,
@@ -107,7 +218,7 @@
       "id": "te-imasu-estado",
       "title": {
         "en": "V て います — resulting states",
-        "vi": "V て います (trạng thái tồn tại / kết quả)"
+        "vi": "V て います — Việc đã xảy ra và vẫn còn như vậy"
       },
       "pattern": {
         "en": "V て います (state)",
@@ -118,7 +229,7 @@
       ],
       "explanation": {
         "en": "With certain verbs, 〜ています describes not an action in progress but the resulting state: 結婚[けっこん]しています (I'm married), 知[し]っています (I know), 住[す]んでいます (I live in…). The negative of 知[し]っています is 知[し]りません.",
-        "vi": "Diễn tả trạng thái tĩnh là kết quả còn lưu lại của một hành động đã xảy ra trong quá khứ, như kết hôn (結婚しています), sinh sống (住んでいます), biết (知っています). Chú ý: phủ định của 知っています là 知りません."
+        "vi": "Dùng cho việc đã xảy ra và bây giờ vẫn còn: đã kết hôn, đang sống ở, có biết…"
       },
       "examples": [
         {
@@ -149,11 +260,86 @@
             }
           ],
           "translation": {
-            "en": "Do you know Mr. Tanaka's phone number? …No, I don't.",
-            "vi": "Bạn có biết số điện thoại của anh Tanaka không? …Không, tôi không biết."
+            "en": "Do you know Mr. Tanaka's phone number? — No, I don't.",
+            "vi": "Bạn có biết số điện thoại của anh Tanaka không? — Không, tôi không biết."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんは カメラを 持[も]っています。",
+          "marks": [
+            {
+              "text": "持[も]っ",
+              "slot": "V"
+            },
+            {
+              "text": "ています"
+            }
+          ],
+          "translation": {
+            "en": "Mr. Tanaka has a camera.",
+            "vi": "Anh Tanaka có máy ảnh."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể て + *います*"
+        ],
+        "table": {
+          "headers": [
+            "Động từ",
+            "Câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Kết hôn",
+                  "結婚[けっこん]*して* *います*。"
+                ],
+                [
+                  "Sống ở",
+                  "京都[きょうと]に 住[す]*んで* *います*。"
+                ],
+                [
+                  "Biết",
+                  "電話番号[でんわばんごう]を 知[し]*って* *います*。"
+                ],
+                [
+                  "Có, mang theo",
+                  "傘[かさ]を 持[も]*って* *います*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Không phải lúc nào cũng dịch là \"đang\": 結婚[けっこん]して います là \"đã có gia đình\"."
+          },
+          {
+            "text": "Phủ định của 知[し]って います là 知[し]りません.",
+            "compare": {
+              "right": "いいえ、 知[し]りません。",
+              "wrong": "いいえ、 知[し]って いません。"
+            }
+          },
+          {
+            "text": "Nơi mình sống đi với に, không đi với で.",
+            "compare": {
+              "right": "寮[りょう]に 住[す]んで います。",
+              "wrong": "寮[りょう]で 住[す]んで います。"
+            }
+          },
+          {
+            "text": "Hỏi đã có gia đình chưa thì dùng 結婚[けっこん]して いますか.",
+            "example": {
+              "jp": "結婚[けっこん]して いますか。…いいえ、 独身[どくしん]です。",
+              "vi": "Anh có gia đình chưa? — Chưa, tôi còn độc thân."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/living-in-osaka-v1.webp",
         "width": 800,
@@ -167,7 +353,7 @@
       "id": "te-imasu-habitual",
       "title": {
         "en": "V て います — what someone does habitually",
-        "vi": "N は 〜を V て います — Nghề nghiệp hoặc thói quen lâu dài"
+        "vi": "V て います — Nghề nghiệp, việc làm đều đặn"
       },
       "pattern": {
         "vi": "N は 〜を V て います"
@@ -178,7 +364,7 @@
       ],
       "explanation": {
         "en": "〜ています also describes someone's job or regular activity: IMCは ソフトを 作[つく]っています (IMC makes software), 妹[いもうと]は 銀行[ぎんこう]で 働[はたら]いています.",
-        "vi": "Dùng thể V ています để nói về công việc, nghề nghiệp hoặc một thói quen được lặp đi lặp lại trong một thời gian dài."
+        "vi": "Dùng cho nghề nghiệp, việc học, việc làm đều đặn trong một thời gian dài."
       },
       "examples": [
         {
@@ -204,10 +390,70 @@
           ],
           "translation": {
             "en": "My older sister teaches English at a high school.",
-            "vi": "Chị gái tôi đang dạy tiếng Anh ở trường trung học phổ thông."
+            "vi": "Chị tôi dạy tiếng Anh ở trường cấp ba."
+          }
+        },
+        {
+          "jp": "私[わたし]は 大学[だいがく]で 経済[けいざい]を 研究[けんきゅう]しています。",
+          "marks": [
+            {
+              "text": "私[わたし]",
+              "slot": "N"
+            },
+            {
+              "text": "研究[けんきゅう]し",
+              "slot": "V"
+            },
+            {
+              "text": "ています"
+            }
+          ],
+          "translation": {
+            "en": "I am researching economics at a university.",
+            "vi": "Tôi đang nghiên cứu kinh tế ở trường đại học."
+          }
+        },
+        {
+          "jp": "スーパーで ベトナムの コーヒーを 売[う]っています。",
+          "marks": [
+            {
+              "text": "売[う]っ",
+              "slot": "V"
+            },
+            {
+              "text": "ています"
+            }
+          ],
+          "translation": {
+            "en": "They sell Vietnamese coffee at the supermarket.",
+            "vi": "Ở siêu thị có bán cà phê Việt Nam."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "(Nơi chốn *で*) + V thể て + *います*"
+        ],
+        "usage": [
+          {
+            "text": "Lúc nói có thể không đang làm việc đó.",
+            "example": {
+              "jp": "田中[たなか]さんは ソフトの 会社[かいしゃ]で 働[はたら]いて います。",
+              "vi": "Anh Tanaka làm ở công ty phần mềm."
+            }
+          },
+          {
+            "text": "Hỏi nghề nghiệp thì nói お 仕事[しごと]は 何[なん]ですか hoặc お 仕事[しごと]は 何[なに]を して いますか."
+          },
+          {
+            "text": "Cũng dùng cho việc cửa hàng bán gì, công ty làm ra gì.",
+            "example": {
+              "jp": "あの 店[みせ]で 花[はな]を 売[う]って います。",
+              "vi": "Cửa hàng kia có bán hoa."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/sister-teaching-english-v1.webp",
         "width": 800,

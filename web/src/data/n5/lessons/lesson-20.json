@@ -15,7 +15,7 @@
       "id": "estilos",
       "title": {
         "en": "Polite style and plain style",
-        "vi": "Thể lịch sự (丁寧形) và Thể thông thường (普通形)"
+        "vi": "Thể lịch sự và thể thông thường — Hai cách nói"
       },
       "pattern": {
         "en": "です・ます ↔ plain form (だ, 行[い]く, 高[たか]い…)",
@@ -23,7 +23,7 @@
       },
       "explanation": {
         "en": "The polite style (です・ます) is used with strangers, with superiors and in formal situations. The plain style uses the plain forms of verbs and adjectives (行[い]く, 行[い]かない, 行[い]った, 高[たか]い, 静[しず]かだ) and belongs to family and friends.",
-        "vi": "Tiếng Nhật chia phong cách giao tiếp thành hai thể chính: Thể lịch sự (丁寧形 - kết thúc bằng です/ます) và Thể thông thường (普通形 - dùng dạng ngắn như từ điển, thể ない, thể た, だ)."
+        "vi": "Cùng một nghĩa, tiếng Nhật có hai cách nói: lịch sự (です, ます) và ngắn gọn (thể thông thường)."
       },
       "examples": [
         {
@@ -37,11 +37,145 @@
             }
           ],
           "translation": {
-            "en": "Are you going to Tokyo tomorrow? …Yes, I am.",
-            "vi": "Ngày mai cậu có đi Tokyo không? …Ừ, có đi chứ."
+            "en": "Are you going to Tokyo tomorrow? — Yes, I am.",
+            "vi": "Mai cậu đi Tokyo à? — Ừ, đi."
+          }
+        },
+        {
+          "jp": "きのう 何[なに] した？…うちで 本[ほん]を 読[よ]んだ。",
+          "marks": [
+            {
+              "text": "した"
+            },
+            {
+              "text": "読[よ]んだ"
+            }
+          ],
+          "translation": {
+            "en": "What did you do yesterday? — I read at home.",
+            "vi": "Hôm qua cậu làm gì? — Tớ đọc sách ở nhà."
+          }
+        },
+        {
+          "jp": "きょうは 忙[いそが]しい？…ううん、 忙[いそが]しくない。",
+          "marks": [
+            {
+              "text": "忙[いそが]しい"
+            },
+            {
+              "text": "忙[いそが]しくない"
+            }
+          ],
+          "translation": {
+            "en": "Are you busy today? — No, I'm not.",
+            "vi": "Hôm nay cậu bận không? — Không, không bận."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V *ます* → V thể từ điển ／ ない ／ た ／ *なかった*",
+          "A-い *です* → A-い",
+          "A-な ／ N *です* → A-な ／ N + *だ*"
+        ],
+        "table": {
+          "headers": [
+            "Lịch sự",
+            "Thông thường"
+          ],
+          "groups": [
+            {
+              "label": "Động từ",
+              "rows": [
+                [
+                  "行[い]き*ます*",
+                  "行[い]*く*"
+                ],
+                [
+                  "行[い]き*ません*",
+                  "行[い]*かない*"
+                ],
+                [
+                  "行[い]き*ました*",
+                  "行[い]*った*"
+                ],
+                [
+                  "行[い]き*ませんでした*",
+                  "行[い]*かなかった*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi い",
+              "rows": [
+                [
+                  "高[たか]い*です*",
+                  "高[たか]*い*"
+                ],
+                [
+                  "高[たか]くない*です*",
+                  "高[たか]*くない*"
+                ],
+                [
+                  "高[たか]かった*です*",
+                  "高[たか]*かった*"
+                ],
+                [
+                  "高[たか]くなかった*です*",
+                  "高[たか]*くなかった*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi な và danh từ",
+              "rows": [
+                [
+                  "暇[ひま]*です*",
+                  "暇[ひま]*だ*"
+                ],
+                [
+                  "暇[ひま]*じゃありません*",
+                  "暇[ひま]*じゃない*"
+                ],
+                [
+                  "暇[ひま]*でした*",
+                  "暇[ひま]*だった*"
+                ],
+                [
+                  "暇[ひま]*じゃありませんでした*",
+                  "暇[ひま]*じゃなかった*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Tính từ đuôi い không bao giờ thêm だ.",
+            "compare": {
+              "right": "この 本[ほん]は おもしろい。",
+              "wrong": "この 本[ほん]は おもしろいだ。"
+            }
+          },
+          {
+            "text": "あります đổi thành ある, ありません đổi thành ない.",
+            "example": {
+              "jp": "あした 時間[じかん] ある？…ううん、 ない。",
+              "vi": "Mai có thời gian không? — Không."
+            }
+          },
+          {
+            "text": "Các mẫu ghép cũng đổi phần cuối: ています thành ている, たいです thành たい.",
+            "example": {
+              "jp": "今[いま] 何[なに] して いる？",
+              "vi": "Đang làm gì đấy?"
+            }
+          },
+          {
+            "text": "Thể thông thường còn dùng để viết nhật ký và để ghép với các mẫu ở bài 21, 22."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/casual-friends-walking-v1.webp",
         "width": 800,
@@ -55,7 +189,7 @@
       "id": "uso-estilos",
       "title": {
         "en": "When to use each style",
-        "vi": "Phạm vi sử dụng thể lịch sự và thể thông thường"
+        "vi": "Khi nào nói lịch sự, khi nào nói thân mật"
       },
       "pattern": {
         "en": "polite: superiors/strangers ／ plain: friends/family",
@@ -63,7 +197,7 @@
       },
       "explanation": {
         "en": "Using the plain style with the wrong person is rude; using the polite style with close friends sounds distant. When in doubt, the polite style is always the safe choice. きみ, ぼく and 〜くん are informal ways of addressing people.",
-        "vi": "Thể lịch sự dùng khi nói chuyện với cấp trên, người lớn tuổi, người lạ hoặc trong môi trường trang trọng. Thể thông thường dùng trong giao tiếp thân mật với bạn bè, đồng nghiệp thân thiết hoặc gia đình."
+        "vi": "Nhìn vào quan hệ với người nghe để chọn cách nói."
       },
       "examples": [
         {
@@ -80,8 +214,88 @@
             "en": "Yes and no have plain versions too.",
             "vi": "Đồng ý: hai → un ／ Từ chối: iie → uun."
           }
+        },
+        {
+          "jp": "日本語[にほんご] 難[むずか]しい？…うん、 難[むずか]しい。",
+          "marks": [
+            {
+              "text": "うん"
+            }
+          ],
+          "translation": {
+            "en": "Is Japanese hard? — Yeah, it is.",
+            "vi": "Tiếng Nhật khó không? — Ừ, khó."
+          }
+        },
+        {
+          "jp": "もう 帰[かえ]る？…ううん、まだ 帰[かえ]らない。",
+          "marks": [
+            {
+              "text": "ううん"
+            }
+          ],
+          "translation": {
+            "en": "Are you going home now? — No, not yet.",
+            "vi": "Cậu về chưa? — Chưa, tớ chưa về."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Người lạ, người trên, công việc → *です* ／ *ます*",
+          "Bạn bè, người nhà → thể thông thường"
+        ],
+        "table": {
+          "headers": [
+            "Lịch sự",
+            "Thân mật"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "*はい*",
+                  "*うん*"
+                ],
+                [
+                  "*いいえ*",
+                  "*ううん*"
+                ],
+                [
+                  "お 茶[ちゃ]を 飲[の]み*ますか*。",
+                  "お 茶[ちゃ] 飲[の]*む*？"
+                ],
+                [
+                  "そうです*か*。",
+                  "*そう*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chưa chắc nên nói kiểu nào thì cứ nói lịch sự."
+          },
+          {
+            "text": "Mới gặp thì nói lịch sự, thân rồi mới chuyển sang nói thân mật."
+          },
+          {
+            "text": "Trong một câu chuyện nên giữ một kiểu, không lẫn hai kiểu.",
+            "example": {
+              "jp": "あした 行[い]く？…うん、 行[い]く。",
+              "vi": "Mai cậu đi à? — Ừ, đi."
+            }
+          },
+          {
+            "text": "Với bạn bè, con trai hay xưng 僕[ぼく]. Con gái thường xưng 私[わたし].",
+            "example": {
+              "jp": "僕[ぼく]も 行[い]く。",
+              "vi": "Tớ cũng đi."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/nod-and-shake-head-v1.webp",
         "width": 800,
@@ -95,7 +309,7 @@
       "id": "conversacion-informal",
       "title": {
         "en": "Features of casual conversation",
-        "vi": "Đặc điểm hội thoại thể thông thường (bỏ trợ từ, ngữ điệu hỏi, けど)"
+        "vi": "Nói thân mật: bỏ trợ từ, bỏ か, dùng けど"
       },
       "pattern": {
         "en": "particles dropped, か → intonation, けど",
@@ -103,40 +317,96 @@
       },
       "explanation": {
         "en": "In casual speech the か of questions is dropped (with rising intonation: 行[い]く？), particles like は・を fall away, and が (but) is usually said as けど. The い of 〜ている is also dropped: 持[も]ってる.",
-        "vi": "Trong hội thoại thân mật: các trợ từ は, が, を thường được lược bỏ; câu hỏi không dùng trợ từ か mà lên giọng ở cuối câu; liên từ が (nhưng) được thay bằng けど."
+        "vi": "Khi nói với bạn bè, câu thường ngắn hơn: bớt trợ từ, không có か ở câu hỏi."
       },
       "examples": [
         {
-          "jp": "ご 飯[はん][を] 食[た]べた？…ううん、まだ。",
+          "jp": "ごはん[を] 食[た]べた？…ううん、まだ。",
           "marks": [
             {
               "text": "[を]"
-            },
-            {
-              "text": "？"
             }
           ],
           "translation": {
-            "en": "Have you eaten? …No, not yet.",
-            "vi": "Cậu ăn cơm chưa? …Chưa, tớ vẫn chưa."
+            "en": "Have you eaten? — No, not yet.",
+            "vi": "Cậu ăn cơm chưa? — Chưa."
           }
         },
         {
-          "jp": "その 傘[かさ]、いいけど、 高[たか]かった？",
+          "jp": "その 時計[とけい]、 高[たか]かった？",
           "marks": [
             {
-              "text": "けど"
-            },
-            {
-              "text": "？"
+              "text": "高[たか]かった？"
             }
           ],
           "translation": {
-            "en": "That umbrella is nice — was it expensive?",
-            "vi": "Cây dù đó đẹp đấy chứ, mà có đắt không cậu?"
+            "en": "Was that watch expensive?",
+            "vi": "Cái đồng hồ đó có đắt không?"
+          }
+        },
+        {
+          "jp": "この カレー[は]、 辛[から]いけど、おいしいね。",
+          "marks": [
+            {
+              "text": "けど"
+            }
+          ],
+          "translation": {
+            "en": "This curry is spicy, but it's good.",
+            "vi": "Món cà ri này cay nhưng ngon nhỉ."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Bỏ *は* ／ *が* ／ *を* ／ *へ*",
+          "Câu hỏi: bỏ *か*、 lên giọng ở cuối",
+          "*が* (nhưng) → *けど*"
+        ],
+        "table": {
+          "headers": [
+            "Lịch sự",
+            "Thân mật"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "ごはん*を* 食[た]べました*か*。",
+                  "ごはん 食[た]べた？"
+                ],
+                [
+                  "元気[げんき]です*か*。",
+                  "元気[げんき]？"
+                ],
+                [
+                  "高[たか]いです*が*、 おいしいです。",
+                  "高[たか]い*けど*、 おいしい。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Không bỏ に, で, から, まで, と, vì bỏ đi thì khó hiểu."
+          },
+          {
+            "text": "Hỏi với danh từ và tính từ đuôi な thì bỏ luôn だ.",
+            "compare": {
+              "right": "きょう 暇[ひま]？",
+              "wrong": "きょう 暇[ひま]だか？"
+            }
+          },
+          {
+            "text": "Trả lời cũng nên bỏ だ, hoặc thêm よ cho nhẹ. Chỉ nói 〜だ nghe hơi cộc.",
+            "example": {
+              "jp": "あした 休[やす]み？…うん、 休[やす]み。",
+              "vi": "Mai cậu nghỉ à? — Ừ, nghỉ."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/not-eaten-yet-v1.webp",
         "width": 800,

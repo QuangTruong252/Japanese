@@ -22,11 +22,11 @@
       },
       "explanation": {
         "en": "In group I the syllable before ます changes from -i to -a and ない is added (書[か]きます → 書[か]かない; 買[か]います → 買[か]わない). Group II swaps ます for ない (食[た]べない) and group III gives しない and 来[こ]ない.",
-        "vi": "Thể ない là dạng phủ định ngắn (thông thường) của động từ. Nhóm I: chuyển âm hàng -i trước ます sang hàng -a rồi thêm ない (lưu ý: い đổi thành わ); Nhóm II: bỏ ます thêm ない; Nhóm III: しない, こない."
+        "vi": "Thể ない là dạng phủ định ngắn của động từ. Dùng để ghép với các mẫu ở bài này."
       },
       "examples": [
         {
-          "jp": "行[い]く → 行[い]かない ／ 飲[の]む → 飲[の]まない",
+          "jp": "行[い]きます → 行[い]かない ／ 飲[の]みます → 飲[の]まない",
           "marks": [
             {
               "text": "行[い]かない"
@@ -36,11 +36,139 @@
             }
           ],
           "translation": {
-            "en": "To go → not to go / to drink → not to drink.",
+            "en": "To go → not to go ／ to drink → not to drink.",
             "vi": "Đi → không đi ／ Uống → không uống."
+          }
+        },
+        {
+          "jp": "忘[わす]れます → 忘[わす]れない ／ 出[で]かけます → 出[で]かけない",
+          "marks": [
+            {
+              "text": "忘[わす]れない"
+            },
+            {
+              "text": "出[で]かけない"
+            }
+          ],
+          "translation": {
+            "en": "To forget → not to forget ／ to go out → not to go out.",
+            "vi": "Quên → không quên ／ Ra ngoài → không ra ngoài."
+          }
+        },
+        {
+          "jp": "残業[ざんぎょう]します → 残業[ざんぎょう]しない ／ 来[き]ます → 来[こ]ない",
+          "marks": [
+            {
+              "text": "残業[ざんぎょう]しない"
+            },
+            {
+              "text": "来[こ]ない"
+            }
+          ],
+          "translation": {
+            "en": "To work overtime → not to work overtime ／ to come → not to come.",
+            "vi": "Làm thêm giờ → không làm thêm giờ ／ Đến → không đến."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: âm hàng i → âm hàng a + *ない* ／ Nhóm 2: ます → *ない* ／ Nhóm 3: *しない*、 *来[こ]ない*"
+        ],
+        "table": {
+          "headers": [
+            "Thể ます",
+            "Thể ない"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1",
+              "rows": [
+                [
+                  "書[か]*き*ます",
+                  "書[か]*かない*"
+                ],
+                [
+                  "急[いそ]*ぎ*ます",
+                  "急[いそ]*がない*"
+                ],
+                [
+                  "話[はな]*し*ます",
+                  "話[はな]*さない*"
+                ],
+                [
+                  "待[ま]*ち*ます",
+                  "待[ま]*たない*"
+                ],
+                [
+                  "呼[よ]*び*ます",
+                  "呼[よ]*ばない*"
+                ],
+                [
+                  "飲[の]*み*ます",
+                  "飲[の]*まない*"
+                ],
+                [
+                  "帰[かえ]*り*ます",
+                  "帰[かえ]*らない*"
+                ],
+                [
+                  "買[か]*い*ます",
+                  "買[か]*わない*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2",
+              "rows": [
+                [
+                  "食[た]べ*ます*",
+                  "食[た]べ*ない*"
+                ],
+                [
+                  "見[み]*ます*",
+                  "見[み]*ない*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "*します*",
+                  "*しない*"
+                ],
+                [
+                  "*来[き]ます*",
+                  "*来[こ]ない*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "い đổi thành わ, không đổi thành あ.",
+            "compare": {
+              "right": "買[か]わないで ください。",
+              "wrong": "買[か]あないで ください。"
+            }
+          },
+          {
+            "text": "来[き]ます đọc là \"ki\", nhưng 来[こ]ない đọc là \"ko\"."
+          },
+          {
+            "text": "Riêng あります thì thể ない là ない, không phải あらない."
+          },
+          {
+            "text": "Ghép với các mẫu khác mới thành câu lịch sự.",
+            "example": {
+              "jp": "忘[わす]れないで ください。",
+              "vi": "Xin đừng quên."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/decline-cup-of-tea-v1.webp",
         "width": 800,
@@ -54,7 +182,7 @@
       "id": "naide-kudasai",
       "title": {
         "en": "V ないで ください — \"please don't\"",
-        "vi": "V ない で ください — Yêu cầu không làm gì («Xin đừng…»)"
+        "vi": "V ないで ください — «Xin đừng …»"
       },
       "pattern": {
         "vi": "V ない で ください"
@@ -64,7 +192,7 @@
       ],
       "explanation": {
         "en": "It asks someone not to do something: ここで 写真[しゃしん]を 撮[と]らないでください. It can also show concern: 心配[しんぱい]しないでください (don't worry).",
-        "vi": "Mẫu câu dùng để yêu cầu, nhắc nhở hoặc khuyên bảo đối phương không được làm một việc gì đó một cách lịch sự."
+        "vi": "Dùng để nhờ hoặc nhắc người khác đừng làm việc gì."
       },
       "examples": [
         {
@@ -82,8 +210,64 @@
             "en": "Please don't smoke here.",
             "vi": "Xin đừng hút thuốc ở đây."
           }
+        },
+        {
+          "jp": "切符[きっぷ]を なくさないでください。",
+          "marks": [
+            {
+              "text": "なくさ",
+              "slot": "V"
+            },
+            {
+              "text": "ないでください"
+            }
+          ],
+          "translation": {
+            "en": "Please don't lose your ticket.",
+            "vi": "Xin đừng làm mất vé."
+          }
+        },
+        {
+          "jp": "ここに 荷物[にもつ]を 置[お]かないでください。",
+          "marks": [
+            {
+              "text": "置[お]か",
+              "slot": "V"
+            },
+            {
+              "text": "ないでください"
+            }
+          ],
+          "translation": {
+            "en": "Please don't leave your luggage here.",
+            "vi": "Xin đừng để đồ ở đây."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể ない + *で* *ください*"
+        ],
+        "usage": [
+          {
+            "text": "Cũng dùng để động viên, an ủi.",
+            "example": {
+              "jp": "大丈夫[だいじょうぶ]ですから、 心配[しんぱい]しないで ください。",
+              "vi": "Không sao đâu, bạn đừng lo."
+            }
+          },
+          {
+            "text": "Nhẹ hơn てはいけません ở bài 15, vì là lời nhờ chứ không phải lệnh cấm."
+          },
+          {
+            "text": "Muốn người khác làm thì dùng てください. Đừng làm thì dùng ないでください.",
+            "compare": {
+              "right": "ここに 入[はい]らないで ください。",
+              "wrong": "ここに 入[はい]りませんで ください。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/no-smoking-request-v1.webp",
         "width": 800,
@@ -97,7 +281,7 @@
       "id": "nakereba-narimasen",
       "title": {
         "en": "V なければ なりません — obligation",
-        "vi": "V なければ なりません — Nghĩa vụ bắt buộc («Phải làm…»)"
+        "vi": "V なければ なりません — «Phải …»"
       },
       "pattern": {
         "en": "V (ない form) なければ なりません",
@@ -108,7 +292,7 @@
       ],
       "explanation": {
         "en": "It expresses obligation (\"have to\"), with no negative sense despite the form: 薬[くすり]を 飲[の]まなければ なりません (I have to take the medicine).",
-        "vi": "Bỏ い ở thể ない rồi thêm ければなりません để diễn tả một hành động bắt buộc phải thực hiện, không phụ thuộc vào ý muốn của người nói ('phải làm gì')."
+        "vi": "Dùng để nói một việc bắt buộc phải làm, dù mình có muốn hay không."
       },
       "examples": [
         {
@@ -124,10 +308,93 @@
           ],
           "translation": {
             "en": "I have to study kanji every day.",
-            "vi": "Mỗi ngày tôi đều phải học chữ Hán."
+            "vi": "Ngày nào tôi cũng phải học chữ Hán."
+          }
+        },
+        {
+          "jp": "あした 早[はや]く 起[お]きなければなりません。",
+          "marks": [
+            {
+              "text": "起[お]き",
+              "slot": "V"
+            },
+            {
+              "text": "なければなりません"
+            }
+          ],
+          "translation": {
+            "en": "I have to get up early tomorrow.",
+            "vi": "Ngày mai tôi phải dậy sớm."
+          }
+        },
+        {
+          "jp": "ここで 靴[くつ]を 脱[ぬ]がなければなりません。",
+          "marks": [
+            {
+              "text": "脱[ぬ]が",
+              "slot": "V"
+            },
+            {
+              "text": "なければなりません"
+            }
+          ],
+          "translation": {
+            "en": "You have to take off your shoes here.",
+            "vi": "Ở đây phải cởi giày."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể ない, bỏ い + *ければ* *なりません*"
+        ],
+        "table": {
+          "headers": [
+            "Thể ない",
+            "Phải làm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "行[い]かない",
+                  "行[い]か*なければ* *なりません*"
+                ],
+                [
+                  "覚[おぼ]えない",
+                  "覚[おぼ]え*なければ* *なりません*"
+                ],
+                [
+                  "しない",
+                  "し*なければ* *なりません*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Nhìn có hai chỗ phủ định nhưng nghĩa là \"phải làm\"."
+          },
+          {
+            "text": "Không dùng để bảo người trên phải làm gì. Muốn nhờ thì dùng てください."
+          },
+          {
+            "text": "Lý do bắt buộc thường nói trước bằng から.",
+            "example": {
+              "jp": "病気[びょうき]ですから、 薬[くすり]を 飲[の]まなければ なりません。",
+              "vi": "Vì bị bệnh nên tôi phải uống thuốc."
+            }
+          },
+          {
+            "text": "Chỗ hay sai là bỏ sót chữ け.",
+            "compare": {
+              "right": "帰[かえ]らなければ なりません。",
+              "wrong": "帰[かえ]らなれば なりません。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/daily-kanji-study-v1.webp",
         "width": 800,
@@ -141,7 +408,7 @@
       "id": "nakutemo-ii",
       "title": {
         "en": "V なくても いいです — \"you don't have to\"",
-        "vi": "V なくても いいです — Không cần phải làm («Không làm cũng được»)"
+        "vi": "V なくても いいです — «Không … cũng được»"
       },
       "pattern": {
         "en": "V (ない form) なくても いいです",
@@ -152,7 +419,7 @@
       ],
       "explanation": {
         "en": "It says the action isn't necessary: あした 来[こ]なくても いいです (you don't have to come tomorrow).",
-        "vi": "Bỏ い ở thể ない rồi thêm くてもいいです để diễn tả một việc không bắt buộc phải thực hiện ('không cần làm... cũng được')."
+        "vi": "Dùng để nói một việc không cần phải làm."
       },
       "examples": [
         {
@@ -170,8 +437,92 @@
             "en": "You don't have to hand in the report.",
             "vi": "Không cần nộp báo cáo cũng được."
           }
+        },
+        {
+          "jp": "靴[くつ]を 脱[ぬ]がなくてもいいです。",
+          "marks": [
+            {
+              "text": "脱[ぬ]が",
+              "slot": "V"
+            },
+            {
+              "text": "なくてもいいです"
+            }
+          ],
+          "translation": {
+            "en": "You don't have to take off your shoes.",
+            "vi": "Không cần cởi giày cũng được."
+          }
+        },
+        {
+          "jp": "熱[ねつ]が ありませんから、 薬[くすり]を 飲[の]まなくてもいいです。",
+          "marks": [
+            {
+              "text": "飲[の]ま",
+              "slot": "V"
+            },
+            {
+              "text": "なくてもいいです"
+            }
+          ],
+          "translation": {
+            "en": "You have no fever, so you don't need to take medicine.",
+            "vi": "Vì không sốt nên không uống thuốc cũng được."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể ない, bỏ い + *くても* *いいです*"
+        ],
+        "table": {
+          "headers": [
+            "Cách nói",
+            "Nghĩa"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "行[い]か*なければ* *なりません*。",
+                  "Phải đi"
+                ],
+                [
+                  "行[い]か*なくても* *いいです*。",
+                  "Không đi cũng được"
+                ],
+                [
+                  "行[い]っ*ても* *いいです*。",
+                  "Đi cũng được"
+                ],
+                [
+                  "行[い]っ*ては* *いけません*。",
+                  "Không được đi"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thêm か để hỏi xem có được bỏ qua việc đó không.",
+            "example": {
+              "jp": "あした 来[こ]なくても いいですか。",
+              "vi": "Ngày mai tôi không đến có được không?"
+            }
+          },
+          {
+            "text": "Không phải lời cấm. Muốn cấm thì dùng てはいけません hoặc ないでください."
+          },
+          {
+            "text": "Trước ても thì ない đổi thành なく.",
+            "compare": {
+              "right": "払[はら]わなくても いいです。",
+              "wrong": "払[はら]わないても いいです。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/no-report-needed-v1.webp",
         "width": 800,
@@ -185,18 +536,18 @@
       "id": "objeto-tema",
       "title": {
         "en": "N は — making the object the topic",
-        "vi": "N は (đưa tân ngữ lên làm chủ đề)"
+        "vi": "N は V — Đưa món đồ lên đầu câu: «… thì»"
       },
       "pattern": {
         "en": "N は (topicalised object)",
-        "vi": "N は (tân ngữ làm chủ đề)"
+        "vi": "N は V"
       },
       "slots": [
         "N"
       ],
       "explanation": {
         "en": "The object of the sentence can become the topic with は so you can talk about it: 荷物[にもつ]は ロッカーに 入[い]れてください (as for your luggage, please put it in the locker).",
-        "vi": "Để nhấn mạnh tân ngữ trực tiếp, người ta thay trợ từ を bằng は và đưa danh từ đó lên đầu câu làm chủ đề của lời nói."
+        "vi": "Muốn nói riêng về một thứ thì đưa nó lên đầu câu và đổi を thành は."
       },
       "examples": [
         {
@@ -212,10 +563,86 @@
           ],
           "translation": {
             "en": "Did you bring your insurance card?",
-            "vi": "Thẻ bảo hiểm y tế thì bạn đã mang theo chưa?"
+            "vi": "Bạn có mang theo thẻ bảo hiểm không?"
+          }
+        },
+        {
+          "jp": "薬[くすり]は 食[た]べてから、飲[の]んでください。",
+          "marks": [
+            {
+              "text": "薬[くすり]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            }
+          ],
+          "translation": {
+            "en": "As for the medicine, please take it after eating.",
+            "vi": "Thuốc thì hãy uống sau khi ăn."
+          }
+        },
+        {
+          "jp": "本[ほん]は あした 返[かえ]さなければなりません。",
+          "marks": [
+            {
+              "text": "本[ほん]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            }
+          ],
+          "translation": {
+            "en": "As for the book, I have to return it tomorrow.",
+            "vi": "Sách thì ngày mai tôi phải trả."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N *を* V → N *は* V"
+        ],
+        "table": {
+          "headers": [
+            "Bình thường: を",
+            "Nói riêng về nó: は"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "ここに 荷物[にもつ]*を* 置[お]かないで ください。",
+                  "荷物[にもつ]*は* ここに 置[お]かないで ください。"
+                ],
+                [
+                  "レポート*を* 書[か]きましたか。",
+                  "レポート*は* 書[か]きましたか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Có thể dịch は là \"… thì\".",
+            "example": {
+              "jp": "上着[うわぎ]は ここで 脱[ぬ]いで ください。",
+              "vi": "Áo khoác thì xin cởi ở đây."
+            }
+          },
+          {
+            "text": "Đã có は thì bỏ を, không dùng cả hai.",
+            "compare": {
+              "right": "薬[くすり]は 飲[の]みましたか。",
+              "wrong": "薬[くすり]をは 飲[の]みましたか。"
+            }
+          },
+          {
+            "text": "Hay dùng khi hỏi hoặc nhắc về thứ cả hai người đều biết."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/insurance-card-check-v1.webp",
         "width": 800,
@@ -229,7 +656,7 @@
       "id": "made-ni",
       "title": {
         "en": "N (time) までに V — deadline",
-        "vi": "thời gian までに V — Hạn chót hoàn thành hành động"
+        "vi": "Thời gian までに V — «Trước …», «chậm nhất là …»"
       },
       "pattern": {
         "en": "time までに V",
@@ -241,7 +668,7 @@
       ],
       "explanation": {
         "en": "までに marks the deadline the action must happen by: 土曜日[どようび]までに 本[ほん]を 返[かえ]さなければ なりません. Don't confuse it with まで (up until, continuously).",
-        "vi": "Trợ từ までに biểu thị giới hạn thời gian (hạn chót) mà trước thời điểm đó một hành động đơn lẻ phải được hoàn thành."
+        "vi": "Dùng để nói hạn chót: việc đó phải xong trước lúc đó."
       },
       "examples": [
         {
@@ -261,10 +688,94 @@
           ],
           "translation": {
             "en": "The meeting will be over by five.",
-            "vi": "Cuộc họp sẽ kết thúc trước 5 giờ."
+            "vi": "Cuộc họp sẽ xong trước 5 giờ."
+          }
+        },
+        {
+          "jp": "土曜日[どようび]までに 本[ほん]を 返[かえ]してください。",
+          "marks": [
+            {
+              "text": "土曜日[どようび]",
+              "slot": "thời gian"
+            },
+            {
+              "text": "までに"
+            },
+            {
+              "text": "返[かえ]してください",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Please return the book by Saturday.",
+            "vi": "Hãy trả sách chậm nhất là thứ Bảy."
+          }
+        },
+        {
+          "jp": "8 時[じ]までに 会社[かいしゃ]へ 行[い]かなければなりません。",
+          "marks": [
+            {
+              "text": "8 時[じ]",
+              "slot": "thời gian"
+            },
+            {
+              "text": "までに"
+            },
+            {
+              "text": "行[い]かなければなりません",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I have to be at the office by 8.",
+            "vi": "Tôi phải đến công ty trước 8 giờ."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Thời gian + *までに* + V"
+        ],
+        "table": {
+          "headers": [
+            "まで: kéo dài đến",
+            "までに: hạn chót"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "5 時[じ]*まで* 働[はたら]きます。",
+                  "5 時[じ]*までに* 帰[かえ]ります。"
+                ],
+                [
+                  "Làm suốt cho đến 5 giờ",
+                  "Về lúc nào cũng được, miễn là trước 5 giờ"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Đi với việc chỉ làm một lần: nộp, trả, về, đến…",
+            "compare": {
+              "right": "金曜日[きんようび]までに 本[ほん]を 返[かえ]します。",
+              "wrong": "金曜日[きんようび]まで 本[ほん]を 返[かえ]します。"
+            }
+          },
+          {
+            "text": "Hỏi hạn chót thì dùng いつまでに hoặc 何時[なんじ]までに.",
+            "example": {
+              "jp": "いつまでに お 金[かね]を 払[はら]わなければ なりませんか。",
+              "vi": "Tôi phải trả tiền trước ngày nào?"
+            }
+          },
+          {
+            "text": "Hay đi với なければなりません và てください."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/meeting-ends-by-five-v1.webp",
         "width": 800,

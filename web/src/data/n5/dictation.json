@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-05-v2",
+  "version": "2026-12-23-v3",
   "vocabulary": {
     "1:watashi": {
       "lesson": 1,
@@ -83,6 +83,13 @@
       "id": "kasa",
       "word": "傘[かさ]",
       "kana": "かさ",
+      "verbForms": null
+    },
+    "2:tokei": {
+      "lesson": 2,
+      "id": "tokei",
+      "word": "時計[とけい]",
+      "kana": "とけい",
       "verbForms": null
     },
     "3:koko": {
@@ -813,13 +820,6 @@
       "id": "ii",
       "word": "いい（よい）",
       "kana": "いい",
-      "verbForms": null
-    },
-    "20:kedo": {
-      "lesson": 20,
-      "id": "kedo",
-      "word": "〜けど",
-      "kana": "けど",
       "verbForms": null
     },
     "8:takai": {
@@ -3053,7 +3053,7 @@
         "1:watashi",
         "1:kaishain"
       ],
-      "grammarSnapshot": "a0c41593dbdd5a626a7843d8b765ed02dfaa566c3eafc621c0bcd0af7e04d6b1"
+      "grammarSnapshot": "72ba967107e0750a423bba2c0c2d1787f5f3e8c4508363f68a5b526a2c7bede9"
     },
     {
       "id": "l01-desu-ka-1",
@@ -3068,7 +3068,7 @@
         "1:amerika",
         "1:jin"
       ],
-      "grammarSnapshot": "5968b70c93bb08bbe36185390d3b22c16c12ac51ad135b9c3ed133f590deb157"
+      "grammarSnapshot": "7039f7854dc70047627d36a0857ef3b3ad2d4a803c7088db16ed63d106cc3bba"
     },
     {
       "id": "l02-kore-sore-are-0",
@@ -3082,7 +3082,7 @@
         "2:kore",
         "2:jisho"
       ],
-      "grammarSnapshot": "d01eeda45b086ac418813cbf995d4966ae517bc833e00277fd8d33b071e3a54f"
+      "grammarSnapshot": "1795720227cf56e4faa999d774ef87023ff4a8039394ce4a72ba5c0d8fcf806b"
     },
     {
       "id": "l02-kore-sore-are-1",
@@ -3096,7 +3096,7 @@
         "2:sore",
         "2:boorupen"
       ],
-      "grammarSnapshot": "d01eeda45b086ac418813cbf995d4966ae517bc833e00277fd8d33b071e3a54f"
+      "grammarSnapshot": "1795720227cf56e4faa999d774ef87023ff4a8039394ce4a72ba5c0d8fcf806b"
     },
     {
       "id": "l02-kore-sore-are-2",
@@ -3111,7 +3111,7 @@
         "1:watashi",
         "2:kaban"
       ],
-      "grammarSnapshot": "d01eeda45b086ac418813cbf995d4966ae517bc833e00277fd8d33b071e3a54f"
+      "grammarSnapshot": "1795720227cf56e4faa999d774ef87023ff4a8039394ce4a72ba5c0d8fcf806b"
     },
     {
       "id": "l02-no-posesion-1",
@@ -3126,7 +3126,7 @@
         "1:watashi",
         "2:kasa"
       ],
-      "grammarSnapshot": "e43a1acb6e55264d17c5700efc75e069a40cf95f0ec3e2ad9be336740bd82892"
+      "grammarSnapshot": "92921f7852355aa1f5ed32f1111777540d5ade141a8bd80870436da0824a0989"
     },
     {
       "id": "l03-koko-soko-asoko-0",
@@ -3140,7 +3140,7 @@
         "3:koko",
         "3:kaigishitsu"
       ],
-      "grammarSnapshot": "dfc25850bc97702db7e55a109090b12ecde3b028027bc7127ffba0cbbc6acccf"
+      "grammarSnapshot": "a22d7e590f459ee13b17316e418a9825fa0cff94cf04ac22f5be70db7ca7b0cf"
     },
     {
       "id": "l03-wa-lugar-desu-0",
@@ -3154,7 +3154,7 @@
         "3:denwa",
         "3:jimusho"
       ],
-      "grammarSnapshot": "ec6bd3459d5975c067c748c504c33b4a9b5249315422260081fd218ffcb88ce1"
+      "grammarSnapshot": "cd1bc2cd7515ba45c62f8d446da3e9cad4da57202d6eba33f345a49c9a1a6e2b"
     },
     {
       "id": "l03-doko-dochira-0",
@@ -3168,7 +3168,7 @@
         "3:toire",
         "3:doko"
       ],
-      "grammarSnapshot": "4ecbe205b8c0cb4e2a893295f511ed866d33d56be91647f1b9234fa01ac281a8"
+      "grammarSnapshot": "98f8dc9255b9a2fd4fb19ba6e742537b8536c36b11ba4de33edaf64a02e20721"
     },
     {
       "id": "l04-verbos-masu-0",
@@ -3177,12 +3177,12 @@
       "grammarId": "verbos-masu",
       "exampleIndex": 0,
       "jp": "毎日[まいにち] 勉強[べんきょう]します。",
-      "vi": "Hàng ngày tôi đều học bài.",
+      "vi": "Hằng ngày tôi học bài.",
       "vocabulary": [
         "4:mainichi",
         "4:benkyou-shimasu"
       ],
-      "grammarSnapshot": "8f806940df8b3436a3cee9184ffb6b3c803ae0492e4ebf0413b4157a9df171fd"
+      "grammarSnapshot": "31024b32ec793196660ce4022be8f65ec28c24c2d13c30f377d8e5b8cac58661"
     },
     {
       "id": "l04-verbos-masu-1",
@@ -3196,7 +3196,7 @@
         "4:kinou",
         "4:hatarakimasu"
       ],
-      "grammarSnapshot": "8f806940df8b3436a3cee9184ffb6b3c803ae0492e4ebf0413b4157a9df171fd"
+      "grammarSnapshot": "31024b32ec793196660ce4022be8f65ec28c24c2d13c30f377d8e5b8cac58661"
     },
     {
       "id": "l05-e-ikimasu-1",
@@ -3205,12 +3205,12 @@
       "grammarId": "e-ikimasu",
       "exampleIndex": 1,
       "jp": "うちへ 帰[かえ]ります。",
-      "vi": "Tôi trở về nhà.",
+      "vi": "Tôi về nhà.",
       "vocabulary": [
         "3:uchi",
         "5:kaerimasu"
       ],
-      "grammarSnapshot": "9c715ca08e28eaaa25ca2199694583778c02730a2c4d0714441f761eb7360b12"
+      "grammarSnapshot": "84d5228ad29a36929f3fcec40eccfd64c74c0627616b1ce339db5a7c7d30bc3d"
     },
     {
       "id": "l05-de-vehiculo-0",
@@ -3225,7 +3225,7 @@
         "3:kaisha",
         "5:ikimasu"
       ],
-      "grammarSnapshot": "5e82746ca757a241671e643d660d8d4895813f8230e4b36614e3610de2c7f64b"
+      "grammarSnapshot": "01d1fe4acbe4baaa6bf02bde2318ad66ed962bd33febc8cbbcabad37e3466d0b"
     },
     {
       "id": "l06-o-transitivo-0",
@@ -3239,7 +3239,7 @@
         "6:pan",
         "6:tabemasu"
       ],
-      "grammarSnapshot": "1c7c586845dc83634bc74240b4b3d0cd3c0b22a12e67b9a14ea1a23aea8fd73e"
+      "grammarSnapshot": "aff0f9aa7ff63e882b0267cfe67abc76fac2b41e3dfe9953f6bfa06cb40f02a0"
     },
     {
       "id": "l06-o-transitivo-1",
@@ -3253,7 +3253,7 @@
         "6:shashin",
         "6:torimasu"
       ],
-      "grammarSnapshot": "1c7c586845dc83634bc74240b4b3d0cd3c0b22a12e67b9a14ea1a23aea8fd73e"
+      "grammarSnapshot": "aff0f9aa7ff63e882b0267cfe67abc76fac2b41e3dfe9953f6bfa06cb40f02a0"
     },
     {
       "id": "l06-o-shimasu-0",
@@ -3267,7 +3267,7 @@
         "6:tenisu",
         "6:shimasu"
       ],
-      "grammarSnapshot": "b39a24542cd9a80465cc9394971eb4507648bd2d4d070011b614fd9c7e191ebd"
+      "grammarSnapshot": "bda24ed5387952db13c71ccaa2c3e73aa7afb74ac2b98d5bd0543921488a2cfc"
     },
     {
       "id": "l06-de-lugar-0",
@@ -3282,7 +3282,7 @@
         "2:shinbun",
         "6:kaimasu"
       ],
-      "grammarSnapshot": "37b101e942e7b79b375b4bc3953a822044501f9497e9c9ef36139d8110fb97c0"
+      "grammarSnapshot": "96e20fe5111f3b98280d970750ff295b63141ff861cba6a1acf7e81e12cb1259"
     },
     {
       "id": "l07-de-instrumento-0",
@@ -3296,7 +3296,7 @@
         "7:hashi",
         "6:tabemasu"
       ],
-      "grammarSnapshot": "88c6a125a3d5a95ed29e8a70526a9b236994a6ff16cecef8c06e2593de7460a2"
+      "grammarSnapshot": "15dace8a6734cecab76cb4a7e3750ab1594ae067509f7cea3f71bb3e838e578e"
     },
     {
       "id": "l07-de-instrumento-1",
@@ -3311,7 +3311,7 @@
         "6:tegami",
         "6:kakimasu"
       ],
-      "grammarSnapshot": "88c6a125a3d5a95ed29e8a70526a9b236994a6ff16cecef8c06e2593de7460a2"
+      "grammarSnapshot": "15dace8a6734cecab76cb4a7e3750ab1594ae067509f7cea3f71bb3e838e578e"
     },
     {
       "id": "l08-predicado-adjetivo-1",
@@ -3326,7 +3326,7 @@
         "3:heya",
         "8:shizuka"
       ],
-      "grammarSnapshot": "7664c55d03b44f6072b7e2059895bc7732c67cddf86688d6f32b1ef176b008fd"
+      "grammarSnapshot": "a23a12d4f384b2e4248c53f19e4b0f707b49d182f2cb7380ba3ab2b35c742fa5"
     },
     {
       "id": "l08-totemo-amari-1",
@@ -3342,7 +3342,7 @@
         "8:amari",
         "8:omoshiroi"
       ],
-      "grammarSnapshot": "ed5533ebca1670c95921ed293afa00560b44761a0971b3d56777daf585a835d1"
+      "grammarSnapshot": "de28dffe7b66c530cb2cf83911cf9fb229de8697bf7e6263593512f1614af915"
     },
     {
       "id": "l09-ga-objeto-1",
@@ -3351,12 +3351,12 @@
       "grammarId": "ga-objeto",
       "exampleIndex": 1,
       "jp": "日本語[にほんご]がわかります。",
-      "vi": "Tôi hiểu được tiếng Nhật.",
+      "vi": "Tôi hiểu tiếng Nhật.",
       "vocabulary": [
         "2:nihongo",
         "9:wakarimasu"
       ],
-      "grammarSnapshot": "259862529749d091b3f484da4afcdb2690d35fa6d5a281155a37d399cefe81e5"
+      "grammarSnapshot": "f75d77d2383fbfd2d714fb24631babda75a33feb02bbfdd8cb3b3b51427a94fa"
     },
     {
       "id": "l09-adverbios-grado-0",
@@ -3365,13 +3365,13 @@
       "grammarId": "adverbios-grado",
       "exampleIndex": 0,
       "jp": "英語[えいご]がよくわかります。",
-      "vi": "Tôi hiểu rất rõ tiếng Anh.",
+      "vi": "Tôi hiểu rõ tiếng Anh.",
       "vocabulary": [
         "2:eigo",
         "9:yoku",
         "9:wakarimasu"
       ],
-      "grammarSnapshot": "f01aef105b1676ac90970470d0384f97939662a32fcaeefa5f5238f047a2b9a6"
+      "grammarSnapshot": "240fd3d5843c97e9e8af9544b857be2d25caac8a01bf7c31eea691aacb39a9a1"
     },
     {
       "id": "l10-arimasu-imasu-0",
@@ -3387,7 +3387,7 @@
         "6:shashin",
         "9:arimasu"
       ],
-      "grammarSnapshot": "732fa072a8a251dd304e54e98c8e3bd5b70cc699885c85c46a1e476ebb076e4b"
+      "grammarSnapshot": "842e6767d52e001429533aaff94ed43bc2d4bc5c14c1584626df29cb824c8a5d"
     },
     {
       "id": "l10-arimasu-imasu-1",
@@ -3396,13 +3396,13 @@
       "grammarId": "arimasu-imasu",
       "exampleIndex": 1,
       "jp": "庭[にわ]に 犬[いぬ]がいます。",
-      "vi": "Trong sân có một chú chó.",
+      "vi": "Trong sân có một con chó.",
       "vocabulary": [
         "6:niwa",
         "10:inu",
         "10:imasu"
       ],
-      "grammarSnapshot": "732fa072a8a251dd304e54e98c8e3bd5b70cc699885c85c46a1e476ebb076e4b"
+      "grammarSnapshot": "842e6767d52e001429533aaff94ed43bc2d4bc5c14c1584626df29cb824c8a5d"
     },
     {
       "id": "l10-posiciones-1",
@@ -3419,7 +3419,7 @@
         "6:tegami",
         "9:arimasu"
       ],
-      "grammarSnapshot": "d7b17c798f3d94e261eee14ed9b939d57e531676a3903b4afc89179dc71707d6"
+      "grammarSnapshot": "2fbb4b0a1d1771521891a7b4a5fbb1fdb0d4cbc065f590e735c9d375c9fbe9a8"
     },
     {
       "id": "l11-numerales-0",
@@ -3428,13 +3428,13 @@
       "grammarId": "numerales",
       "exampleIndex": 0,
       "jp": "みかんをよっつ 買[か]いました。",
-      "vi": "Tôi đã mua 4 quả quýt.",
+      "vi": "Tôi đã mua bốn quả quýt.",
       "vocabulary": [
         "11:mikan",
         "11:yottsu",
         "6:kaimasu"
       ],
-      "grammarSnapshot": "35c9f414f8de6c7ff3f3815c2d7f8096351cc4e774f31ffdf2d48db6fd3f5799"
+      "grammarSnapshot": "ee30b46d62b07c9e557bfa27e8c148e5f978a8f0d8d15828a891e1b41e69de02"
     },
     {
       "id": "l12-pasado-nominal-0",
@@ -3448,7 +3448,7 @@
         "4:kinou",
         "12:ame"
       ],
-      "grammarSnapshot": "ecd91987e42ed8b8691a2c0c1b4e824649df73dda5a811c69334e945dae8004e"
+      "grammarSnapshot": "8f513ed9ba395a7718c6c85f22bcfdf93c195a4e4a7aa859f76b73c7c3fbcc42"
     },
     {
       "id": "l12-pasado-adjetivo-i-0",
@@ -3462,7 +3462,7 @@
         "9:ryokou",
         "8:tanoshii"
       ],
-      "grammarSnapshot": "b513df64cac08ae12518830df8a12180e466cc722abcbe3a018bfc37a139cda9"
+      "grammarSnapshot": "08b5e9523b91d460b7025044a02db21adaf00d04e80314893811b2158f20fcf1"
     },
     {
       "id": "l13-hoshii-0",
@@ -3471,13 +3471,13 @@
       "grammarId": "hoshii",
       "exampleIndex": 0,
       "jp": "私[わたし]は 友達[ともだち]が 欲[ほ]しいです。",
-      "vi": "Tôi muốn có bạn bè.",
+      "vi": "Tôi muốn có bạn.",
       "vocabulary": [
         "1:watashi",
         "5:tomodachi",
         "13:hoshii"
       ],
-      "grammarSnapshot": "c9489ac4682cfd46f5b54c65480889dea9dc4f3d20f2203745f222966f8f1db7"
+      "grammarSnapshot": "b44de820d11e734cc5d592f906b53c71efcba2c9ed8d3f31d5f8d87915b7b6c4"
     },
     {
       "id": "l13-tai-desu-0",
@@ -3486,12 +3486,12 @@
       "grammarId": "tai-desu",
       "exampleIndex": 0,
       "jp": "てんぷらを 食[た]べたいです。",
-      "vi": "Tôi muốn ăn món tempura.",
+      "vi": "Tôi muốn ăn tempura.",
       "vocabulary": [
         "12:tenpura",
         "6:tabemasu"
       ],
-      "grammarSnapshot": "4237fb02a7ae95a70ccee7b69f558809b3e6323330dbe7462ffe7e55f3625fc0"
+      "grammarSnapshot": "a5679e114f1d4c7e4d270da3a5084e488a8b947e98c4fe9d88692c9bed4c0f48"
     },
     {
       "id": "l14-forma-te-0",
@@ -3500,12 +3500,12 @@
       "grammarId": "forma-te",
       "exampleIndex": 0,
       "jp": "ちょっと 待[ま]って。",
-      "vi": "Hãy đợi một chút.",
+      "vi": "Đợi một chút.",
       "vocabulary": [
         "6:chotto",
         "14:machimasu"
       ],
-      "grammarSnapshot": "5932de882e443220b2bd7ad1795aee16afddb792eff0079d112adb98c814c40f"
+      "grammarSnapshot": "fbe7c8f69b0ca678a125af5d4697a9d7013d43cc3809c0441b04c5283c569715"
     },
     {
       "id": "l15-te-imasu-habitual-0",
@@ -3514,14 +3514,14 @@
       "grammarId": "te-imasu-habitual",
       "exampleIndex": 0,
       "jp": "姉[あね]は 高校[こうこう]で 英語[えいご]を 教[おし]えています。",
-      "vi": "Chị gái tôi đang dạy tiếng Anh ở trường trung học phổ thông.",
+      "vi": "Chị tôi dạy tiếng Anh ở trường cấp ba.",
       "vocabulary": [
         "11:ane",
         "15:koukou",
         "2:eigo",
         "7:oshiemasu"
       ],
-      "grammarSnapshot": "872164e03d399460eaa4b04d624897bef8ab11070db3c31a1ca12bedb3b43907"
+      "grammarSnapshot": "b9b2dbe9c5b6cc136b4ffe84897a59553233d7c2bfbc27d146468f5416bd7e00"
     },
     {
       "id": "l16-te-encadenar-0",
@@ -3530,14 +3530,14 @@
       "grammarId": "te-encadenar",
       "exampleIndex": 0,
       "jp": "日曜日[にちようび]は 買[か]い物[もの]して、 映画[えいが]を 見[み]ました。",
-      "vi": "Chủ nhật tôi đã đi mua sắm rồi xem phim.",
+      "vi": "Chủ nhật tôi đi mua sắm rồi xem phim.",
       "vocabulary": [
         "4:nichiyoubi",
         "13:kaimono-shimasu",
         "4:eiga",
         "6:mimasu"
       ],
-      "grammarSnapshot": "d07f881e713b3b04f740fc58d3ba890bf0b04da299b9f257fc4e6abf36aea164"
+      "grammarSnapshot": "fc718b321d04fb82235962e530624c337c523fbccdab5a9a0a51cf17774ebd19"
     },
     {
       "id": "l17-naide-kudasai-0",
@@ -3552,7 +3552,7 @@
         "6:tabako",
         "6:suimasu"
       ],
-      "grammarSnapshot": "51a05a2cb2727c4445632dfa02d7be3f3a21b4d559e80c3e7762ed2d578ea697"
+      "grammarSnapshot": "8c457660867597421072611350199ea755843bd8091b18f479fae61f0ad30c47"
     },
     {
       "id": "l18-dekimasu-1",
@@ -3567,7 +3567,7 @@
         "17:haraimasu",
         "18:dekimasu"
       ],
-      "grammarSnapshot": "ce68d0f51ed7b39eda7ec4c71aa76fa53d4c29f8024acee5fa77a221bd81da16"
+      "grammarSnapshot": "cd93ce6fd65e80d39cd013cd72bc903c8f23bf96eaa88efff5124dbe7f6b8e95"
     },
     {
       "id": "l19-narimasu-1",
@@ -3576,30 +3576,28 @@
       "grammarId": "narimasu",
       "exampleIndex": 1,
       "jp": "もうすぐ 暖[あたた]かくなります。",
-      "vi": "Trời sắp sửa trở nên ấm áp rồi.",
+      "vi": "Trời sắp ấm lên rồi.",
       "vocabulary": [
         "19:mousugu",
         "12:atatakai",
         "19:narimasu"
       ],
-      "grammarSnapshot": "22848377c59af44051bff38a958a2f24ba06189f9005c268f66fe7a77ed61c0e"
+      "grammarSnapshot": "7c5f6d34df834d3142e9b585b2924ab892d518aec4bc63157b3470d9ddcfc366"
     },
     {
-      "id": "l20-conversacion-informal-1",
+      "id": "l20-conversacion-informal-1-v2",
       "lesson": 20,
       "minimumLesson": 20,
       "grammarId": "conversacion-informal",
       "exampleIndex": 1,
-      "jp": "その 傘[かさ]、いいけど、 高[たか]かった？",
-      "vi": "Cây dù đó đẹp đấy chứ, mà có đắt không cậu?",
+      "jp": "その 時計[とけい]、 高[たか]かった？",
+      "vi": "Cái đồng hồ đó có đắt không?",
       "vocabulary": [
         "2:sono",
-        "2:kasa",
-        "8:ii",
-        "20:kedo",
+        "2:tokei",
         "8:takai"
       ],
-      "grammarSnapshot": "32cdc548fd9e08b9679b64f73c90dbc33c9cc3bdd3a671b965b83782066f70e9"
+      "grammarSnapshot": "bb2a48937bf1b7aa3e35b784462cdbbcfe43cc6a3c3bd1df10d81c0b7a41fff1"
     },
     {
       "id": "l21-to-omoimasu-0",
@@ -3608,14 +3606,14 @@
       "grammarId": "to-omoimasu",
       "exampleIndex": 0,
       "jp": "日本[にほん]は 物価[ぶっか]が 高[たか]いと 思[おも]います。",
-      "vi": "Tôi nghĩ rằng vật giá ở Nhật Bản rất đắt đỏ.",
+      "vi": "Tôi nghĩ vật giá ở Nhật cao.",
       "vocabulary": [
         "1:nihon",
         "21:bukka",
         "8:takai",
         "21:omoimasu"
       ],
-      "grammarSnapshot": "46c295468a0af9c94e63551d65f75302aabcff13966eb648bd1c9aaa68efeb0f"
+      "grammarSnapshot": "5914a4104d1d0cd8b41bb97b5b1b9ba4037fcce1f81d0fce33b790e75ac228c4"
     },
     {
       "id": "l22-oracion-modificadora-0",
@@ -3624,14 +3622,14 @@
       "grammarId": "oracion-modificadora",
       "exampleIndex": 0,
       "jp": "これは 母[はは]が 作[つく]ったケーキです。",
-      "vi": "Đây là chiếc bánh kem mà mẹ tôi đã làm.",
+      "vi": "Đây là bánh kem mẹ tôi làm.",
       "vocabulary": [
         "2:kore",
         "7:haha",
         "15:tsukurimasu",
         "22:keeki"
       ],
-      "grammarSnapshot": "30d83c619c47ab45206fb8c1cfb750c70578abbbc408a3d7b3ef1ca554d83142"
+      "grammarSnapshot": "a19514dbe09a8cda2407b2215fd6607cf262788074d13cf7004a48d1a92d3934"
     },
     {
       "id": "l23-toki-0",
@@ -3646,7 +3644,7 @@
         "2:koohii",
         "6:nomimasu"
       ],
-      "grammarSnapshot": "615769ea5fed992e285e1ad044b81e5e841143935435a46151a73a08d6a489a2"
+      "grammarSnapshot": "9ded87d447c769d943e5d317338da718d0d75da032e1fd5fc7d86961a716161b"
     },
     {
       "id": "l24-te-agemasu-0",
@@ -3655,7 +3653,7 @@
       "grammarId": "te-agemasu",
       "exampleIndex": 0,
       "jp": "私[わたし]は 妹[いもうと]に 宿題[しゅくだい]を 教[おし]えてあげました。",
-      "vi": "Tôi đã giảng bài tập giúp cho em gái tôi.",
+      "vi": "Tôi giảng bài tập cho em gái.",
       "vocabulary": [
         "1:watashi",
         "11:imouto",
@@ -3663,7 +3661,7 @@
         "7:oshiemasu",
         "7:agemasu"
       ],
-      "grammarSnapshot": "52de4540e658b5dfdc8974f4254c528915f3e12d4f95cec5f6327426e0db37ef"
+      "grammarSnapshot": "f5bb8e8d08b631d7056a7b214c6453cd4ca6526793e9a2c127642c647d93ce67"
     },
     {
       "id": "l25-tara-1",
@@ -3672,12 +3670,12 @@
       "grammarId": "tara",
       "exampleIndex": 1,
       "jp": "雨[あめ]だったら、 行[い]きません。",
-      "vi": "Nếu trời mưa thì tôi sẽ không đi.",
+      "vi": "Nếu trời mưa thì tôi không đi.",
       "vocabulary": [
         "12:ame",
         "5:ikimasu"
       ],
-      "grammarSnapshot": "423e6ba11c5ac11b977bd79826c24207e958778a17fb3a9a810205c0fc1393f7"
+      "grammarSnapshot": "2d65fb68143ae88bc7a8692d7f380e231c3ea7627654771c550498fbc7d6ab15"
     },
     {
       "id": "l25-temo-0",
@@ -3686,12 +3684,12 @@
       "grammarId": "temo",
       "exampleIndex": 0,
       "jp": "日曜日[にちようび]でも 働[はたら]きます。",
-      "vi": "Cho dù là chủ nhật thì tôi vẫn làm việc.",
+      "vi": "Dù là Chủ nhật tôi vẫn làm việc.",
       "vocabulary": [
         "4:nichiyoubi",
         "4:hatarakimasu"
       ],
-      "grammarSnapshot": "82ac1587dd449cc2fa6553c7cbb1e7408f0a3c71b204727f3129be29c88622e9"
+      "grammarSnapshot": "2c60e02bf17401da03d7a0444a5d6456f166a1688f56396140bce7938d47e029"
     },
     {
       "id": "l01-v-ano-kata",
@@ -4140,7 +4138,7 @@
         "6:shukudai",
         "6:shimasu"
       ],
-      "grammarSnapshot": "b39a24542cd9a80465cc9394971eb4507648bd2d4d070011b614fd9c7e191ebd"
+      "grammarSnapshot": "bda24ed5387952db13c71ccaa2c3e73aa7afb74ac2b98d5bd0543921488a2cfc"
     },
     {
       "id": "l06-v-biiru",
@@ -4318,7 +4316,7 @@
         "8:oishii",
         "8:takai"
       ],
-      "grammarSnapshot": "93b051153f92d7ef1f3bd5218f697a9b03cb52ddab018a9a6420f41eb2032575"
+      "grammarSnapshot": "4a4863be81cda0850dd75a315fcd6beb490b084a934202b409ace85f5a8cfb8b"
     },
     {
       "id": "l08-v-dou",
@@ -4687,7 +4685,7 @@
         "5:senshuu",
         "8:hima"
       ],
-      "grammarSnapshot": "ecd91987e42ed8b8691a2c0c1b4e824649df73dda5a811c69334e945dae8004e"
+      "grammarSnapshot": "8f513ed9ba395a7718c6c85f22bcfdf93c195a4e4a7aa859f76b73c7c3fbcc42"
     },
     {
       "id": "l12-v-hajimete",
@@ -5131,13 +5129,13 @@
       "grammarId": "nakereba-narimasen",
       "exampleIndex": 0,
       "jp": "毎日[まいにち] 漢字[かんじ]を 勉強[べんきょう]しなければなりません。",
-      "vi": "Mỗi ngày tôi đều phải học chữ Hán.",
+      "vi": "Ngày nào tôi cũng phải học chữ Hán.",
       "vocabulary": [
         "4:mainichi",
         "9:kanji",
         "4:benkyou-shimasu"
       ],
-      "grammarSnapshot": "b6956df998d757c28c120f710859446242d0ecb54c7258a3646407703befaf1d"
+      "grammarSnapshot": "7958bf20b44eb5eb914d6d97bad0cfaba6a54c24ba12a539694840e10b3f7b6b"
     },
     {
       "id": "l17-v-kaze",
@@ -5660,7 +5658,7 @@
       "grammarId": "to-condicional",
       "exampleIndex": 1,
       "jp": "この 道[みち]をまっすぐ 行[い]くと、 駅[えき]があります。",
-      "vi": "Hễ đi thẳng con đường này thì sẽ thấy nhà ga.",
+      "vi": "Đi thẳng đường này là thấy nhà ga.",
       "vocabulary": [
         "2:kono",
         "23:michi",
@@ -5669,7 +5667,7 @@
         "5:eki",
         "9:arimasu"
       ],
-      "grammarSnapshot": "eea7224125ba6ddc14ed47d88fdf5a65231c67af59374eb834ff3f613f8ce0cb"
+      "grammarSnapshot": "6d6bbf0da24cd5b9f4eb235efc067dc2485e6bb91ad58a5c9fee069cca8b017c"
     },
     {
       "id": "l23-v-houryuuji",

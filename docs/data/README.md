@@ -3,6 +3,7 @@
 Dữ liệu N5 nằm ở `web/src/data/n5/` (JSON, sửa trực tiếp): `lessons/` (bài, ngữ pháp, ví dụ, hội thoại, cover),
 `vocab/` (từ vựng theo bài), `kanji/` (mỗi chữ một file), `verbs/`, `reference/` (bảng tham chiếu).
 Dữ liệu N4 (từ bài 26) nằm ở `web/src/data/n4/`, cùng cấu trúc; quy chuẩn soạn, duyệt và các bước thêm bài: [`n4.md`](n4.md).
+Ngữ pháp N5 và N4 viết theo cùng một luật: mục 3 và 4 của [`n4.md`](n4.md), test `web/src/lib/n4-content.test.ts` kiểm cả hai cấp.
 Kiểu dữ liệu: `web/src/types/`. Đây là nội dung tự biên soạn cho mục đích cá nhân: sửa lỗi khi phát
 hiện; không bịa số trang hay liên kết audio.
 

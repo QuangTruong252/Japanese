@@ -22,7 +22,7 @@
       },
       "explanation": {
         "en": "Place demonstratives: ここ (here, near the speaker), そこ (there, near the listener), あそこ (over there, far from both). こちら・そちら・あちら are their polite forms and also indicate direction.",
-        "vi": "Đại từ chỉ địa điểm: ここ (chỗ này, gần người nói), そこ (chỗ đó, gần người nghe), あそこ (chỗ kia, xa cả hai). こちら, そちら, あちら là các từ chỉ phương hướng đồng thời là dạng trang trọng hơn của chỉ nơi chốn."
+        "vi": "Dùng để chỉ nơi chốn: chỗ này là ここ, chỗ người nghe là そこ, chỗ kia là あそこ."
       },
       "examples": [
         {
@@ -48,8 +48,69 @@
             "en": "The toilet is over there.",
             "vi": "Nhà vệ sinh ở đằng kia."
           }
+        },
+        {
+          "jp": "エレベーターは そこです。",
+          "marks": [
+            {
+              "text": "そこ"
+            }
+          ],
+          "translation": {
+            "en": "The elevator is right there.",
+            "vi": "Thang máy ở ngay chỗ đó."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*ここ* ／ *そこ* ／ *あそこ* + は N です",
+          "N は *ここ* ／ *そこ* ／ *あそこ* です"
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Lịch sự hơn"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "*ここ*",
+                  "*こちら*"
+                ],
+                [
+                  "*そこ*",
+                  "*そちら*"
+                ],
+                [
+                  "*あそこ*",
+                  "*あちら*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Hai người đứng cùng một chỗ thì chỗ đó là ここ với cả hai."
+          },
+          {
+            "text": "こちら, そちら, あちら vừa chỉ nơi, vừa chỉ hướng: \"phía này, phía đó, phía kia\".",
+            "example": {
+              "jp": "受付[うけつけ]は あちらです。",
+              "vi": "Quầy lễ tân ở đằng kia ạ."
+            }
+          },
+          {
+            "text": "Giới thiệu một người thì cũng dùng こちら.",
+            "example": {
+              "jp": "こちらは 田中[たなか]さんです。",
+              "vi": "Đây là anh Tanaka."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/koko-soko-asoko-v1.webp",
         "width": 800,
@@ -78,7 +139,7 @@
       ],
       "explanation": {
         "en": "With a place as the predicate, です says where something or someone is. It is the simplest way to locate things without using existence verbs yet.",
-        "vi": "Cấu trúc dùng để nói về vị trí nơi chốn của đồ vật, phòng ban hoặc một người nào đó."
+        "vi": "Dùng để nói đồ vật, phòng hay một người đang ở đâu."
       },
       "examples": [
         {
@@ -126,8 +187,55 @@
             "en": "Mr. Yamada is in the dining room.",
             "vi": "Anh Yamada ở nhà ăn."
           }
+        },
+        {
+          "jp": "受付[うけつけ]は 1 階[かい]です。",
+          "marks": [
+            {
+              "text": "受付[うけつけ]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "1 階[かい]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "The reception desk is on the first floor.",
+            "vi": "Quầy lễ tân ở tầng 1."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N *は* nơi chốn + *です*"
+        ],
+        "usage": [
+          {
+            "text": "です ở đây dịch là \"ở\", không phải \"là\"."
+          },
+          {
+            "text": "Vật, nơi chốn và người đều dùng được mẫu này.",
+            "example": {
+              "jp": "マイさんは 教室[きょうしつ]です。",
+              "vi": "Mai ở trong lớp học."
+            }
+          },
+          {
+            "text": "Nói tầng mấy cũng dùng mẫu này.",
+            "example": {
+              "jp": "食堂[しょくどう]は 地下[ちか]です。",
+              "vi": "Nhà ăn ở tầng hầm."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/telephone-in-office-v1.webp",
         "width": 800,
@@ -151,7 +259,7 @@
       ],
       "explanation": {
         "en": "どこ asks about a place and どちら is its polite form (also \"which of two\"). どちら is also used to ask politely about someone's country, company or school.",
-        "vi": "どこ dùng để hỏi địa điểm. どちら lịch sự hơn, vừa dùng để hỏi phương hướng, vừa dùng để hỏi tên công ty, trường học hoặc quốc gia trực thuộc."
+        "vi": "Dùng để hỏi ở đâu. どちら lịch sự hơn どこ."
       },
       "examples": [
         {
@@ -197,8 +305,80 @@
             "en": "Which company do you work for? / Where is your company?",
             "vi": "Bạn làm việc ở công ty nào? / Công ty của bạn ở đâu?"
           }
+        },
+        {
+          "jp": "お 国[くに]は どちらですか。…ベトナムです。",
+          "marks": [
+            {
+              "text": "国[くに]",
+              "slot": "N"
+            },
+            {
+              "text": "どちら"
+            }
+          ],
+          "translation": {
+            "en": "Which country are you from? — Vietnam.",
+            "vi": "Bạn là người nước nào ạ? — Việt Nam."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N *は* *どこ* ／ *どちら* *ですか*"
+        ],
+        "table": {
+          "headers": [
+            "Muốn hỏi",
+            "Cách hỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Ở đâu",
+                  "トイレは *どこ*ですか。"
+                ],
+                [
+                  "Ở đâu (lịch sự)",
+                  "受付[うけつけ]は *どちら*ですか。"
+                ],
+                [
+                  "Nước nào (lịch sự)",
+                  "お 国[くに]は *どちら*ですか。"
+                ],
+                [
+                  "Công ty, trường nào",
+                  "会社[かいしゃ]は *どちら*ですか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Hỏi tên công ty, trường, nước của ai đó thì dùng どこ hoặc どちら, không dùng 何[なん].",
+            "compare": {
+              "right": "お 国[くに]は どちらですか。",
+              "wrong": "お 国[くに]は 何[なん]ですか。"
+            }
+          },
+          {
+            "text": "どちら còn dùng để hỏi hướng nào, phía nào.",
+            "example": {
+              "jp": "エレベーターは どちらですか。",
+              "vi": "Thang máy ở phía nào ạ?"
+            }
+          },
+          {
+            "text": "Muốn hỏi người lạ thì nói すみません trước.",
+            "example": {
+              "jp": "すみません、 トイレは どこですか。",
+              "vi": "Xin lỗi, nhà vệ sinh ở đâu ạ?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/where-is-the-restroom-v1.webp",
         "width": 800,
@@ -212,7 +392,7 @@
       "id": "no-origen",
       "title": {
         "en": "N1 の N2 — origin and brand",
-        "vi": "N1 の N2 — Xuất xứ và thương hiệu"
+        "vi": "N1 の N2 — Hàng của nước nào, hãng nào"
       },
       "pattern": {
         "vi": "N1 の N2"
@@ -223,7 +403,7 @@
       ],
       "explanation": {
         "en": "Here の expresses the country or company a product comes from: 日本[にほん]の 車[くるま] is \"a Japanese car\".",
-        "vi": "Khi N1 là tên quốc gia hoặc công ty sản xuất, mẫu câu dùng để chỉ nguồn gốc xuất xứ hoặc nhãn hiệu của món đồ N2. Từ để hỏi là どこの N2."
+        "vi": "Dùng để nói món đồ được làm ở nước nào hoặc do hãng nào làm ra."
       },
       "examples": [
         {
@@ -253,11 +433,78 @@
             }
           ],
           "translation": {
-            "en": "Where is this computer from? …It's a Japanese computer.",
-            "vi": "Đây là máy tính của nước nào/hãng nào? …Là máy tính của Nhật Bản."
+            "en": "Where is this computer from? — It's a Japanese computer.",
+            "vi": "Đây là máy tính của nước nào? — Của Nhật."
+          }
+        },
+        {
+          "jp": "これは ドイツの 車[くるま]です。",
+          "marks": [
+            {
+              "text": "ドイツ",
+              "slot": "N1"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "車[くるま]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "This is a German car.",
+            "vi": "Đây là ô tô của Đức."
+          }
+        },
+        {
+          "jp": "その ネクタイは どこのですか。…フランスのです。",
+          "marks": [
+            {
+              "text": "どこの"
+            },
+            {
+              "text": "フランス",
+              "slot": "N1"
+            },
+            {
+              "text": "の"
+            }
+          ],
+          "translation": {
+            "en": "Where is that tie from? — France.",
+            "vi": "Cà vạt đó của nước nào? — Của Pháp."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nước hoặc hãng + *の* + đồ vật"
+        ],
+        "usage": [
+          {
+            "text": "Hỏi hàng của nước nào, hãng nào thì dùng どこの.",
+            "example": {
+              "jp": "これは どこの ワインですか。…フランスの ワインです。",
+              "vi": "Đây là rượu vang nước nào? — Rượu vang Pháp."
+            }
+          },
+          {
+            "text": "Đã rõ đang nói về món gì thì bỏ được danh từ phía sau.",
+            "example": {
+              "jp": "この 時計[とけい]は どこのですか。…日本[にほん]のです。",
+              "vi": "Đồng hồ này của nước nào? — Của Nhật."
+            }
+          },
+          {
+            "text": "Đừng nhầm với 誰[だれ]の là hỏi đồ của ai.",
+            "example": {
+              "jp": "それは 誰[だれ]の 車[くるま]ですか。",
+              "vi": "Đó là ô tô của ai vậy?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/japanese-made-computer-v1.webp",
         "width": 800,
@@ -271,14 +518,14 @@
       "id": "ko-so-a-do",
       "title": {
         "en": "The こ／そ／あ／ど series",
-        "vi": "Hệ thống đại từ こ／そ／あ／ど"
+        "vi": "Bộ từ こ／そ／あ／ど — Này, đó, kia, nào"
       },
       "pattern": {
-        "vi": "これ・それ・あれ・どれ ／ ここ・そこ・あそこ・どこ …"
+        "vi": "これ・それ・あれ ／ ここ・そこ・あそこ・どこ …"
       },
       "explanation": {
         "en": "Japanese demonstratives form a regular four-way system: こ〜 (near the speaker), そ〜 (near the listener), あ〜 (far from both) and ど〜 (question). Once you know the pattern, learning a new column is instant.",
-        "vi": "Hệ thống từ chỉ thị trong tiếng Nhật được chia thành 4 nhóm theo cự ly: こ (gần người nói), そ (gần người nghe), あ (xa cả hai người), ど (từ để hỏi nghi vấn)."
+        "vi": "Nhìn chữ đầu là đoán được nghĩa: こ gần mình, そ gần người nghe, あ xa cả hai, ど để hỏi."
       },
       "examples": [
         {
@@ -292,11 +539,90 @@
             }
           ],
           "translation": {
-            "en": "Which way is the lift? …Over there.",
-            "vi": "Thang máy ở phía nào vậy? …Ở phía đằng kia."
+            "en": "Which way is the lift? — Over there.",
+            "vi": "Thang máy ở phía nào vậy? — Ở đằng kia."
+          }
+        },
+        {
+          "jp": "ここは 教室[きょうしつ]です。 食堂[しょくどう]は あそこです。",
+          "marks": [
+            {
+              "text": "ここ"
+            },
+            {
+              "text": "あそこ"
+            }
+          ],
+          "translation": {
+            "en": "This is the classroom. The cafeteria is over there.",
+            "vi": "Đây là lớp học. Nhà ăn ở đằng kia."
+          }
+        },
+        {
+          "jp": "この 靴[くつ]は いくらですか。",
+          "marks": [
+            {
+              "text": "この"
+            }
+          ],
+          "translation": {
+            "en": "How much are these shoes?",
+            "vi": "Đôi giày này bao nhiêu tiền?"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*こ*〜 (này) ／ *そ*〜 (đó) ／ *あ*〜 (kia) ／ *ど*〜 (nào)"
+        ],
+        "table": {
+          "headers": [
+            "Dùng để chỉ",
+            "Cả bộ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Đồ vật",
+                  "*これ* ・ *それ* ・ *あれ*"
+                ],
+                [
+                  "Đồ vật, người (có danh từ theo sau)",
+                  "*この* ・ *その* ・ *あの*"
+                ],
+                [
+                  "Nơi chốn",
+                  "*ここ* ・ *そこ* ・ *あそこ* ・ *どこ*"
+                ],
+                [
+                  "Hướng, nơi chốn (lịch sự)",
+                  "*こちら* ・ *そちら* ・ *あちら* ・ *どちら*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Từ chỉ nơi xa là あそこ, có thêm chữ そ.",
+            "compare": {
+              "right": "あそこです。",
+              "wrong": "あこです。"
+            }
+          },
+          {
+            "text": "Hỏi nơi chốn bằng どこ thì hay trả lời bằng ここ, そこ hoặc あそこ.",
+            "example": {
+              "jp": "会議室[かいぎしつ]は どこですか。…あそこです。",
+              "vi": "Phòng họp ở đâu vậy? — Ở đằng kia."
+            }
+          },
+          {
+            "text": "どれ (cái nào) và どの (… nào) sẽ học ở bài 16."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/elevator-over-there-v1.webp",
         "width": 800,
@@ -310,7 +636,7 @@
       "id": "o-cortesia-3",
       "title": {
         "en": "お〜 with the listener's words",
-        "vi": "お〜 đi với từ liên quan đến người nghe"
+        "vi": "お〜 — Nói về quê, công việc, nhà của người nghe"
       },
       "pattern": {
         "vi": "お + N"
@@ -320,7 +646,7 @@
       ],
       "explanation": {
         "en": "The prefix お appears in words like お 国[くに] (your country) to speak respectfully about what belongs to the listener.",
-        "vi": "Thêm tiền tố お trước các từ chỉ sự vật liên quan đến người nghe (như quê hương, công việc, gia đình) để bày tỏ sự tôn kính và lịch sự."
+        "vi": "Thêm お trước từ nói về đất nước, tên, công việc… của người nghe để tỏ ý lịch sự."
       },
       "examples": [
         {
@@ -335,11 +661,71 @@
             }
           ],
           "translation": {
-            "en": "Which country are you from? …From the United States.",
-            "vi": "Đất nước của bạn là nước nào? …Là nước Mỹ."
+            "en": "Which country are you from? — From the United States.",
+            "vi": "Bạn là người nước nào ạ? — Mỹ."
+          }
+        },
+        {
+          "jp": "お 名前[なまえ]は？…田中[たなか]です。",
+          "marks": [
+            {
+              "text": "お"
+            },
+            {
+              "text": "名前[なまえ]",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "May I have your name? — I'm Tanaka.",
+            "vi": "Anh tên là gì ạ? — Tôi là Tanaka."
+          }
+        },
+        {
+          "jp": "お 国[くに]は ベトナムですか。…はい、 ベトナムです。",
+          "marks": [
+            {
+              "text": "お"
+            },
+            {
+              "text": "国[くに]",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "Are you from Vietnam? — Yes, I am.",
+            "vi": "Bạn đến từ Việt Nam ạ? — Vâng, từ Việt Nam."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*お* + N (của người nghe)"
+        ],
+        "usage": [
+          {
+            "text": "Nói về mình thì bỏ お.",
+            "example": {
+              "jp": "お 国[くに]は どちらですか。…国[くに]は ベトナムです。",
+              "vi": "Bạn là người nước nào ạ? — Nước tôi là Việt Nam."
+            }
+          },
+          {
+            "text": "Không phải từ nào cũng thêm được お. Ví dụ 会社[かいしゃ] thì để nguyên.",
+            "compare": {
+              "right": "会社[かいしゃ]は どちらですか。",
+              "wrong": "お 会社[かいしゃ]は どちらですか。"
+            }
+          },
+          {
+            "text": "Có từ quen dùng với お dù không nói về người nghe, như お 手洗[てあら]い.",
+            "example": {
+              "jp": "お 手洗[てあら]いは 2 階[かい]です。",
+              "vi": "Nhà vệ sinh ở tầng 2."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/where-are-you-from-v1.webp",
         "width": 800,

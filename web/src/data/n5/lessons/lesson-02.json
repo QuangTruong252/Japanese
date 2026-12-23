@@ -25,7 +25,7 @@
       ],
       "explanation": {
         "en": "These are demonstrative pronouns that work like nouns. これ points at something near the speaker, それ at something near the listener, and あれ at something far from both.",
-        "vi": "Các đại từ chỉ thị đồ vật: これ (cái này, gần người nói), それ (cái đó, gần người nghe), あれ (cái kia, xa cả người nói lẫn người nghe)."
+        "vi": "Dùng để chỉ vào đồ vật: gần mình là これ, gần người nghe là それ, xa cả hai là あれ."
       },
       "examples": [
         {
@@ -95,6 +95,54 @@
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*これ* ／ *それ* ／ *あれ* + は N です"
+        ],
+        "table": {
+          "headers": [
+            "Đồ vật ở đâu",
+            "Cách nói"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Gần người nói",
+                  "*これ*は 本[ほん]です。"
+                ],
+                [
+                  "Gần người nghe",
+                  "*それ*は 本[ほん]です。"
+                ],
+                [
+                  "Xa cả hai người",
+                  "*あれ*は 本[ほん]です。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "これ, それ, あれ đứng một mình, không gắn danh từ ngay sau."
+          },
+          {
+            "text": "Người kia hỏi これ (gần họ) thì mình trả lời bằng それ.",
+            "example": {
+              "jp": "これは 何[なん]ですか。…それは 辞書[じしょ]です。",
+              "vi": "Đây là cái gì vậy? — Đó là quyển từ điển."
+            }
+          },
+          {
+            "text": "Không dùng これ, それ, あれ để chỉ người khác, nghe bất lịch sự.",
+            "example": {
+              "jp": "あの 人[ひと]は 誰[だれ]ですか。",
+              "vi": "Người kia là ai vậy?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/kore-sore-are-v1.webp",
         "width": 800,
@@ -121,7 +169,7 @@
       ],
       "explanation": {
         "en": "Unlike これ・それ・あれ, these forms never stand alone: they always accompany a noun. Distance works the same way: この (speaker), その (listener), あの (far from both).",
-        "vi": "この, その, あの là từ hạn định bổ nghĩa trực tiếp cho danh từ đi liền phía sau, theo khoảng cách tương ứng: gần người nói (この), gần người nghe (その), xa cả hai (あの)."
+        "vi": "Dùng để nói rõ là món đồ nào, người nào: \"… này\", \"… đó\", \"… kia\"."
       },
       "examples": [
         {
@@ -155,8 +203,72 @@
             "en": "Who is that person over there?",
             "vi": "Người kia là ai vậy?"
           }
+        },
+        {
+          "jp": "その かばんは 誰[だれ]のですか。",
+          "marks": [
+            {
+              "text": "その"
+            },
+            {
+              "text": "かばん",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "Whose bag is that?",
+            "vi": "Cái cặp đó là của ai vậy?"
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*この* ／ *その* ／ *あの* + N"
+        ],
+        "table": {
+          "headers": [
+            "Đứng một mình",
+            "Đi với danh từ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "*これ*は 私[わたし]のです。",
+                  "*この* 本[ほん]は 私[わたし]のです。"
+                ],
+                [
+                  "*それ*は 誰[だれ]のですか。",
+                  "*その* 傘[かさ]は 誰[だれ]のですか。"
+                ],
+                [
+                  "*あれ*は 車[くるま]です。",
+                  "*あの* 車[くるま]は 日本[にほん]のです。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Sau この, その, あの luôn phải có danh từ.",
+            "compare": {
+              "right": "この 傘[かさ]は 私[わたし]のです。",
+              "wrong": "これ 傘[かさ]は 私[わたし]のです。"
+            }
+          },
+          {
+            "text": "Khoảng cách giống これ, それ, あれ: gần mình, gần người nghe, xa cả hai."
+          },
+          {
+            "text": "Chỉ người thì nói あの 人[ひと]. Muốn lịch sự hơn thì nói あの 方[かた].",
+            "example": {
+              "jp": "あの 方[かた]は どなたですか。",
+              "vi": "Vị kia là ai ạ?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/this-book-is-mine-v1.webp",
         "width": 800,
@@ -177,7 +289,7 @@
       },
       "explanation": {
         "en": "To answer \"is N N?\" questions you use そう with です: はい、そうです (yes, that's right) or いいえ、そうじゃありません (no, it isn't). You can also answer with いいえ、違[ちが]います.",
-        "vi": "Trong câu hỏi danh từ vị ngữ, người ta thường dùng そうです để trả lời khẳng định ('đúng vậy') hoặc そうじゃありません (hoặc 違います) để trả lời phủ định ('không phải vậy')."
+        "vi": "Dùng để trả lời gọn câu hỏi \"có phải là N không?\", khỏi nhắc lại danh từ."
       },
       "examples": [
         {
@@ -188,8 +300,8 @@
             }
           ],
           "translation": {
-            "en": "Is that a diary? …Yes, it is.",
-            "vi": "Đó có phải là sổ tay không? …Vâng, đúng vậy."
+            "en": "Is that a diary? — Yes, it is.",
+            "vi": "Đó có phải là sổ tay không? — Vâng, đúng vậy."
           }
         },
         {
@@ -200,11 +312,49 @@
             }
           ],
           "translation": {
-            "en": "Is that a notebook? …No, it isn't.",
-            "vi": "Đó có phải là vở ghi không? …Không, không phải vậy."
+            "en": "Is that a notebook? — No, it isn't.",
+            "vi": "Đó có phải là vở không? — Không, không phải."
+          }
+        },
+        {
+          "jp": "あの 人[ひと]は 学生[がくせい]ですか。…いいえ、 違[ちが]います。 先生[せんせい]です。",
+          "marks": [
+            {
+              "text": "違[ちが]います"
+            }
+          ],
+          "translation": {
+            "en": "Is that person a student? — No, a teacher.",
+            "vi": "Người kia là sinh viên à? — Không phải. Là giáo viên."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "はい、 *そうです*",
+          "いいえ、 *そうじゃありません*",
+          "いいえ、 *違[ちが]います*"
+        ],
+        "usage": [
+          {
+            "text": "Chỉ dùng cho câu hỏi kết thúc bằng danh từ + ですか."
+          },
+          {
+            "text": "違[ちが]います nghĩa là \"không phải\", hay dùng hơn そうじゃありません.",
+            "example": {
+              "jp": "それは テレビですか。…いいえ、 違[ちが]います。",
+              "vi": "Đó là tivi à? — Không, không phải."
+            }
+          },
+          {
+            "text": "Trả lời \"không phải\" rồi thì nên nói luôn đáp án đúng.",
+            "example": {
+              "jp": "これは 手帳[てちょう]ですか。…いいえ、 違[ちが]います。 ノートです。",
+              "vi": "Đây là sổ tay à? — Không phải. Là vở."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/yes-its-a-notebook-v1.webp",
         "width": 800,
@@ -229,7 +379,7 @@
       ],
       "explanation": {
         "en": "This offers two options and asks the listener to pick one. You do not answer with はい or いいえ, but by saying the right option directly.",
-        "vi": "Mẫu câu dùng để hỏi người nghe lựa chọn giữa hai hay nhiều phương án. Khi trả lời, người nói nêu thẳng phương án lựa chọn mà không dùng はい hay いいえ."
+        "vi": "Đưa ra hai khả năng để người nghe chọn một: \"là N1 hay là N2?\"."
       },
       "examples": [
         {
@@ -251,11 +401,81 @@
             }
           ],
           "translation": {
-            "en": "Is this a 9 or a 7? …It's a 9.",
-            "vi": "Đây là số '9' hay số '7'? …Là số '9'."
+            "en": "Is this a 9 or a 7? — It's a 9.",
+            "vi": "Đây là số '9' hay số '7'? — Là số '9'."
+          }
+        },
+        {
+          "jp": "それは ボールペンですか、 シャープペンシルですか。…ボールペンです。",
+          "marks": [
+            {
+              "text": "ボールペン",
+              "slot": "N1"
+            },
+            {
+              "text": "ですか"
+            },
+            {
+              "text": "シャープペンシル",
+              "slot": "N2"
+            },
+            {
+              "text": "ですか"
+            }
+          ],
+          "translation": {
+            "en": "Is that a ballpoint pen or a mechanical pencil? — A ballpoint pen.",
+            "vi": "Đó là bút bi hay bút chì kim? — Là bút bi."
+          }
+        },
+        {
+          "jp": "これは 雑誌[ざっし]ですか、 本[ほん]ですか。…雑誌[ざっし]です。",
+          "marks": [
+            {
+              "text": "雑誌[ざっし]",
+              "slot": "N1"
+            },
+            {
+              "text": "ですか"
+            },
+            {
+              "text": "本[ほん]",
+              "slot": "N2"
+            },
+            {
+              "text": "ですか"
+            }
+          ],
+          "translation": {
+            "en": "Is this a magazine or a book? — A magazine.",
+            "vi": "Đây là tạp chí hay sách? — Là tạp chí."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *ですか*、 N2 *ですか*"
+        ],
+        "usage": [
+          {
+            "text": "Lặp lại ですか ở cả hai vế, lên giọng ở mỗi vế."
+          },
+          {
+            "text": "Trả lời thẳng đáp án, không nói はい hay いいえ.",
+            "compare": {
+              "right": "本[ほん]ですか、 雑誌[ざっし]ですか。…雑誌[ざっし]です。",
+              "wrong": "本[ほん]ですか、 雑誌[ざっし]ですか。…はい、 雑誌[ざっし]です。"
+            }
+          },
+          {
+            "text": "Hỏi về người cũng dùng được.",
+            "example": {
+              "jp": "あの 人[ひと]は 学生[がくせい]ですか、 先生[せんせい]ですか。…先生[せんせい]です。",
+              "vi": "Người kia là sinh viên hay giáo viên? — Là giáo viên."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/this-one-or-that-one-cards-v1.webp",
         "width": 800,
@@ -269,7 +489,7 @@
       "id": "no-posesion",
       "title": {
         "en": "N1 の N2 — possession and content",
-        "vi": "N1 の N2 — Sở hữu và nội dung"
+        "vi": "N1 の N2 — Đồ của ai, sách về cái gì"
       },
       "pattern": {
         "vi": "N1 の N2"
@@ -280,7 +500,7 @@
       ],
       "explanation": {
         "en": "As well as ownership (私[わたし]の 本[ほん], my book), の says what something is about: コンピューターの 本[ほん] is \"a computer book\".",
-        "vi": "Trợ từ の biểu thị N1 giải thích nội dung cho N2 (sách về cái gì) hoặc N1 là chủ sở hữu của N2 (đồ của ai)."
+        "vi": "Dùng để nói đồ vật là của ai, hoặc sách, tạp chí… viết về cái gì."
       },
       "examples": [
         {
@@ -322,8 +542,81 @@
             "en": "This is my umbrella.",
             "vi": "Đây là chiếc ô của tôi."
           }
+        },
+        {
+          "jp": "それは 車[くるま]の 雑誌[ざっし]です。",
+          "marks": [
+            {
+              "text": "車[くるま]",
+              "slot": "N1"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "雑誌[ざっし]",
+              "slot": "N2"
+            }
+          ],
+          "translation": {
+            "en": "That is a car magazine.",
+            "vi": "Đó là tạp chí về ô tô."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Người + *の* + đồ vật",
+          "Nội dung + *の* + sách, tạp chí…"
+        ],
+        "table": {
+          "headers": [
+            "Cách nói",
+            "Nghĩa"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "私[わたし]*の* 本[ほん]",
+                  "Sách của tôi"
+                ],
+                [
+                  "日本語[にほんご]*の* 本[ほん]",
+                  "Sách tiếng Nhật"
+                ],
+                [
+                  "車[くるま]*の* 雑誌[ざっし]",
+                  "Tạp chí về ô tô"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thứ tự ngược tiếng Việt: chủ của đồ vật hoặc nội dung đứng trước.",
+            "compare": {
+              "right": "私[わたし]の かばんです。",
+              "wrong": "かばんの 私[わたし]です。"
+            }
+          },
+          {
+            "text": "Hỏi của ai thì dùng 誰[だれ]の.",
+            "example": {
+              "jp": "これは 誰[だれ]の 傘[かさ]ですか。",
+              "vi": "Đây là ô của ai vậy?"
+            }
+          },
+          {
+            "text": "Hỏi sách về cái gì thì dùng 何[なん]の.",
+            "example": {
+              "jp": "それは 何[なん]の 本[ほん]ですか。…車[くるま]の 本[ほん]です。",
+              "vi": "Đó là sách về gì vậy? — Sách về ô tô."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/computer-book-v1.webp",
         "width": 800,
@@ -337,7 +630,7 @@
       "id": "no-sustituto",
       "title": {
         "en": "の replacing the noun",
-        "vi": "の thay thế cho danh từ"
+        "vi": "N の — «Cái của N», khỏi nhắc lại danh từ"
       },
       "pattern": {
         "vi": "N1 の"
@@ -347,7 +640,7 @@
       ],
       "explanation": {
         "en": "When the noun is already understood, の stands in for it so you don't have to repeat it: あれは 私[わたし]のです (that one is mine).",
-        "vi": "Khi danh từ N2 đã rõ ràng trong ngữ cảnh, có thể lược bỏ N2 và chỉ giữ lại N1 の mang nghĩa là 'cái của N1'. Lưu ý: không dùng thay thế khi N2 là người."
+        "vi": "Khi đã rõ đang nói về món đồ nào, chỉ cần nói \"của ai\", không nhắc lại món đồ."
       },
       "examples": [
         {
@@ -369,11 +662,87 @@
             }
           ],
           "translation": {
-            "en": "Whose is that bag over there? …It's mine.",
-            "vi": "Chiếc cặp kia là của ai vậy? …Là của tôi."
+            "en": "Whose is that bag over there? — It's mine.",
+            "vi": "Chiếc cặp kia là của ai vậy? — Là của tôi."
+          }
+        },
+        {
+          "jp": "この 手帳[てちょう]は マイさんのです。",
+          "marks": [
+            {
+              "text": "マイさん",
+              "slot": "N1"
+            },
+            {
+              "text": "の"
+            }
+          ],
+          "translation": {
+            "en": "This notebook is Mai's.",
+            "vi": "Quyển sổ tay này là của Mai."
+          }
+        },
+        {
+          "jp": "それは 田中[たなか]さんのですか。…いいえ、 違[ちが]います。",
+          "marks": [
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N1"
+            },
+            {
+              "text": "の"
+            }
+          ],
+          "translation": {
+            "en": "Is that Mr. Tanaka's? — No, it isn't.",
+            "vi": "Cái đó là của anh Tanaka à? — Không, không phải."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Người + *の* (bỏ danh từ phía sau)"
+        ],
+        "table": {
+          "headers": [
+            "Nói đủ",
+            "Nói gọn"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "私[わたし]の かばんです。",
+                  "私[わたし]*の*です。"
+                ],
+                [
+                  "誰[だれ]の 傘[かさ]ですか。",
+                  "誰[だれ]*の*ですか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chỉ bỏ danh từ khi nó vừa được nhắc đến hoặc đang ở trước mặt."
+          },
+          {
+            "text": "Không bỏ danh từ chỉ người.",
+            "compare": {
+              "right": "マイさんは 大学[だいがく]の 学生[がくせい]です。",
+              "wrong": "マイさんは 大学[だいがく]のです。"
+            }
+          },
+          {
+            "text": "Phủ định thì nói のじゃありません.",
+            "example": {
+              "jp": "それは 私[わたし]のじゃありません。",
+              "vi": "Cái đó không phải của tôi."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/whose-bag-is-that-v1.webp",
         "width": 800,
@@ -387,7 +756,7 @@
       "id": "o-cortesia",
       "title": {
         "en": "お〜 — the polite prefix",
-        "vi": "お〜 — Tiền tố lịch sự"
+        "vi": "お〜 — Thêm お cho lịch sự"
       },
       "pattern": {
         "vi": "お + N"
@@ -397,7 +766,7 @@
       ],
       "explanation": {
         "en": "The prefix お is added to certain words to sound more polite, especially when talking about the listener's things: お 土産[みやげ] (souvenir), お 名前[なまえ] (your name).",
-        "vi": "Thêm tiền tố お trước một số danh từ để thể hiện thái độ tôn kính, lịch thiệp của người nói."
+        "vi": "Thêm お trước một số danh từ để nói lịch sự hơn."
       },
       "examples": [
         {
@@ -412,11 +781,67 @@
             }
           ],
           "translation": {
-            "en": "This is a souvenir (for you).",
-            "vi": "Đây là quà lưu niệm (tặng bạn)."
+            "en": "This is a gift for you.",
+            "vi": "Đây là quà tặng bạn."
+          }
+        },
+        {
+          "jp": "お 名前[なまえ]は？…マイです。",
+          "marks": [
+            {
+              "text": "お"
+            },
+            {
+              "text": "名前[なまえ]",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "May I have your name? — I'm Mai.",
+            "vi": "Bạn tên là gì ạ? — Tôi là Mai."
+          }
+        },
+        {
+          "jp": "これは 日本[にほん]の お 土産[みやげ]です。",
+          "marks": [
+            {
+              "text": "お"
+            },
+            {
+              "text": "土産[みやげ]",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "This is a souvenir from Japan.",
+            "vi": "Đây là quà từ Nhật Bản."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*お* + N"
+        ],
+        "usage": [
+          {
+            "text": "Chỉ một số từ dùng được お. Gặp từ nào thì nhớ từ đó."
+          },
+          {
+            "text": "Khi hỏi về tên, đất nước, công việc của người nghe thì nên thêm お.",
+            "example": {
+              "jp": "お 名前[なまえ]は？",
+              "vi": "Bạn tên là gì ạ?"
+            }
+          },
+          {
+            "text": "Từ mượn viết bằng katakana hầu như không thêm お.",
+            "compare": {
+              "right": "コーヒーです。",
+              "wrong": "おコーヒーです。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/souvenir-gift-v1.webp",
         "width": 800,
@@ -437,7 +862,7 @@
       },
       "explanation": {
         "en": "With falling intonation it shows that you have taken in some new information: \"oh really? I see\". Don't confuse it with the genuine question そうですか↗.",
-        "vi": "Dùng để biểu thị sự tiếp nhận khi vừa nghe một thông tin mới mà mình chưa biết trước đó."
+        "vi": "Dùng để đáp lại khi vừa nghe một điều mình chưa biết: \"Vậy à\"."
       },
       "examples": [
         {
@@ -448,11 +873,55 @@
             }
           ],
           "translation": {
-            "en": "Is this umbrella yours? …No, it isn't. …Oh, I see.",
-            "vi": "Chiếc ô này có phải của bạn không? …Không, không phải. …Thế à."
+            "en": "Is this umbrella yours? — No, it isn't. — Oh, I see.",
+            "vi": "Chiếc ô này có phải của bạn không? — Không, không phải. — Thế à."
+          }
+        },
+        {
+          "jp": "あの 人[ひと]は 先生[せんせい]ですか。…いいえ、 学生[がくせい]です。…そうですか。",
+          "marks": [
+            {
+              "text": "そうですか"
+            }
+          ],
+          "translation": {
+            "en": "Is that person a teacher? — No, a student. — I see.",
+            "vi": "Người kia là giáo viên à? — Không, là sinh viên. — Vậy à."
+          }
+        },
+        {
+          "jp": "これは 日本[にほん]の 車[くるま]です。…そうですか。",
+          "marks": [
+            {
+              "text": "そうですか"
+            }
+          ],
+          "translation": {
+            "en": "This is a Japanese car. — Oh, is it?",
+            "vi": "Đây là ô tô của Nhật. — Vậy à."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*そうですか*。"
+        ],
+        "usage": [
+          {
+            "text": "Không phải câu hỏi. Đọc xuống giọng ở cuối."
+          },
+          {
+            "text": "Đừng nhầm với そうです. Câu đó nghĩa là \"đúng vậy\", để xác nhận điều người kia hỏi."
+          },
+          {
+            "text": "Nói một mình câu này là đủ, không cần thêm gì.",
+            "example": {
+              "jp": "これは マイさんの 本[ほん]です。…そうですか。",
+              "vi": "Đây là sách của Mai đấy. — Vậy à."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/umbrella-not-mine-v1.webp",
         "width": 800,

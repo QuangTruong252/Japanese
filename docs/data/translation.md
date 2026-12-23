@@ -10,13 +10,13 @@ câu **có sẵn** trong dữ liệu. Không câu nào được tạo, sửa hay
 
 | Đã học đến | Câu đủ điều kiện |
 |---|---:|
-| Bài 1 | 31 |
-| Bài 5 | 241 |
-| Bài 10 | 499 |
-| Bài 15 | 729 |
-| Bài 25 | 1052 |
+| Bài 1 | 39 |
+| Bài 5 | 288 |
+| Bài 10 | 593 |
+| Bài 15 | 859 |
+| Bài 25 | 1266 |
 
-Tổng 1052 câu: 165 ví dụ ngữ pháp và 887 ví dụ từ vựng. `web/src/lib/translation-data.ts` chỉ nạp và
+Tổng 1266 câu: 379 ví dụ ngữ pháp và 887 ví dụ từ vựng. `web/src/lib/translation-data.ts` chỉ nạp và
 xuất danh sách; bộ chọn và hàm chấm thuộc giai đoạn sau.
 
 ## Mỗi câu ghi gì

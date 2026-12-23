@@ -7,7 +7,25 @@ import { AVAILABLE_LESSONS, loadLesson, loadVocab } from './lessons.ts';
 import { ALLOWED, FORM_LESSON, buildScope, outOfScope, verbForms, wordsUpTo } from './scope-check.test-helpers.ts';
 import type { GrammarPoint } from '../types/index.ts';
 
-const N4_LESSONS = AVAILABLE_LESSONS.filter((n) => n > LAST_N5_LESSON);
+/** Tên riêng và ký hiệu trong ví dụ ngữ pháp N5: không phải từ phải học, vài tên đã gắn với tranh minh họa. */
+const N5_NAMES = [
+  'マイク', 'ミラー', 'サントス', 'グプタ', 'IMC', '山田', '木村', 'ワット', '佐藤',
+  '東京', '京都', '大阪', '奈良', '神戸', '梅田', '北海道', '千葉', 'ディズニーランド', '富士山', 'ペキン', 'イタリア',
+  'I', 'II', 'III',
+];
+/**
+ * Từ N5 hợp lệ mà bộ tách từ không nhận ra: từ đã học đứng ở dạng khác (泳ぎに, 遊びに, お名前), cách đọc giờ,
+ * từ kuromoji gộp sai (何で, 時に) và câu chào dùng làm lời trích.
+ */
+const N5_WORDS = [
+  { from: 4, words: ['時に', 'よじ', 'しちじ', 'くじ', 'ごふん', 'じゅっぷん', '何で'] },
+  { from: 7, words: ['Gracias', 'flower'] },
+  { from: 13, words: ['泳ぎ', '遊び', '買い物', 'のど', '渇き', '名前', '注文'] },
+  { from: 20, words: ['ない', 'おやすみなさい'] },
+  { from: 21, words: ['気', 'そろそろ'] },
+];
+/** Từ học nguyên cụm nên không tính thể động từ bên trong: 歩いて (bài 5), な trong ひらがな. */
+const N5_PHRASES = ['歩いて', 'ひらがな'];
 
 /** Từ trừu tượng người học đọc không ra ý. Thay bằng: khi nào dùng, nói thế nào. */
 const ABSTRACT = ['ngầm', 'sắc thái', 'hàm ý', 'ngữ khí', 'biểu thị', 'chủ đề', 'đối tượng', 'mệnh đề', 'có thể hiểu là'];
@@ -47,29 +65,32 @@ test('guideProblems bắt các lỗi giải thích đã từng gặp', () => {
   assert.match(guideProblems(point([ok])).join(), /3–5 ý/u);
 });
 
-test('bài N4: lời giải thích ngữ pháp ngắn, chia phần, không dùng từ khó hiểu', async () => {
-  for (const n of N4_LESSONS) {
+test('lời giải thích ngữ pháp ngắn, chia phần, không dùng từ khó hiểu', async () => {
+  for (const n of AVAILABLE_LESSONS) {
     for (const point of (await loadLesson(n)).grammar) assert.deepEqual(guideProblems(point), [], `bài ${n} ${point.id}`);
   }
 });
 
-test('bài N4: mỗi điểm ngữ pháp có ít nhất 3 ví dụ và xuất hiện trong hội thoại', async () => {
-  for (const n of N4_LESSONS) {
+test('mỗi điểm ngữ pháp có ít nhất 3 ví dụ; bài N4 còn phải xuất hiện trong hội thoại', async () => {
+  for (const n of AVAILABLE_LESSONS) {
     const { grammar, dialogues = [] } = await loadLesson(n);
     const spoken = new Set(dialogues.flatMap((d) => d.lines.flatMap((l) => l.grammarIds ?? [])));
     for (const { id, examples } of grammar) {
       assert.ok(examples.length >= 3, `bài ${n} ${id}: cần ít nhất 3 ví dụ`);
-      assert.ok(spoken.has(id), `bài ${n} ${id}: chưa có trong hội thoại nào`);
+      if (n > LAST_N5_LESSON) assert.ok(spoken.has(id), `bài ${n} ${id}: chưa có trong hội thoại nào`);
     }
   }
 });
 
-test('bài N4: mọi câu ví dụ chỉ dùng từ và thể động từ đã học', async () => {
+test('câu ví dụ ngữ pháp (mọi bài) và từ vựng (N4) chỉ dùng từ và thể động từ đã học', async () => {
   const problems: string[] = [];
-  for (const n of N4_LESSONS) {
-    const scope = buildScope(await wordsUpTo(n), ALLOWED.filter((a) => a.from <= n).map((a) => a.token), n);
+  for (const n of AVAILABLE_LESSONS) {
+    const allowed = ALLOWED.filter((a) => a.from <= n).map((a) => a.token);
+    if (n <= LAST_N5_LESSON) allowed.push(...N5_NAMES, ...N5_WORDS.filter((w) => w.from <= n).flatMap((w) => w.words));
+    const scope = buildScope(await wordsUpTo(n), allowed, n);
+    if (n <= LAST_N5_LESSON) scope.phrases.push(...N5_PHRASES);
     const check = (jp: string, at: string) => {
-      const text = stripFurigana(jp.replaceAll('*', '')).replace(/[ 　]/gu, '');
+      const text = stripFurigana(jp.replaceAll('*', '')).replace(/[ 　[\]]/gu, '');
       const outside = outOfScope(text, scope);
       if (outside.length) problems.push(`bài ${n} ${at}: "${text}" có từ chưa học: ${outside.join(', ')}`);
       for (const { form, surface } of verbForms(text, scope.phrases)) {
@@ -87,7 +108,7 @@ test('bài N4: mọi câu ví dụ chỉ dùng từ và thể động từ đã 
         check(splitMixedText(cell).filter((p) => p.japanese).map((p) => p.text).join(''), `${id} bảng`);
       }
     }
-    for (const word of await loadVocab(n)) if (word.example) check(word.example.jp, `từ ${word.id}`);
+    if (n > LAST_N5_LESSON) for (const word of await loadVocab(n)) if (word.example) check(word.example.jp, `từ ${word.id}`);
   }
   assert.deepEqual(problems, []);
 });

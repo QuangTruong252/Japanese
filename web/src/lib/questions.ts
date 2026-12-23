@@ -6,20 +6,56 @@ import { conjugationQuestions } from './conjugation.ts';
 import { BLANK } from './prompt-lines.ts';
 import { splitReorderBlocks } from './reorder-blocks.ts';
 
+/**
+ * Lựa chọn sai cho từng trợ từ, ưu tiên theo thứ tự. Chỉ để những trợ từ điền vào là sai, hoặc lệch với bản dịch hiện
+ * kèm câu hỏi. Vì vậy は không đi với が và を: `これが 辞書です`, `お酒は 飲みません` đều đúng và dịch ra giống nhau.
+ */
 export const CONFUSION_PARTICLES: Record<string, string[]> = {
-  は: ['が', 'も', 'を', 'に', 'で'],
-  が: ['は', 'を', 'に', 'も', 'で'],
-  を: ['が', 'に', 'で', 'は', 'へ'],
-  に: ['で', 'へ', 'を', 'が', 'と'],
-  で: ['に', 'を', 'へ', 'は', 'と'],
-  へ: ['に', 'で', 'まで', 'を', 'から'],
-  と: ['や', 'に', 'も', 'で', 'は'],
+  は: ['も', 'に', 'で', 'と', 'へ', 'から'],
+  が: ['を', 'に', 'も', 'で', 'と', 'へ'],
+  を: ['が', 'に', 'で', 'へ', 'と', 'まで', 'の', 'から'],
+  に: ['で', 'を', 'が', 'と', 'まで', 'も', 'の'],
+  で: ['に', 'を', 'へ', 'と', 'が', 'まで'],
+  へ: ['を', 'で', 'から', 'と', 'が'],
+  と: ['や', 'に', 'も', 'で', 'の'],
   も: ['は', 'と', 'が', 'を', 'に'],
   から: ['まで', 'に', 'で', 'へ', 'と'],
-  まで: ['から', 'に', 'へ', 'で', 'を'],
+  まで: ['から', 'に', 'へ', 'で', 'を', 'と', 'が'],
   の: ['は', 'が', 'に', 'で', 'と'],
-  や: ['と', 'も', 'の', 'に', 'で'],
+  や: ['と', 'も', 'の', 'に', 'で', 'が'],
 };
+
+/**
+ * Chỗ trống có hơn một đáp án đúng: [đáp án trong câu, trợ từ cũng đúng, phần đứng ngay sau, phần đứng ngay trước].
+ * So trên câu đã bỏ furigana và dấu cách. Trợ từ cũng đúng thì gõ vào được tính đúng và không hiện làm lựa chọn sai.
+ */
+const ALSO_CORRECT: [string, string[], RegExp, RegExp?][] = [
+  ['は', ['に'], /^(?![^。、がは]*です)/, /(曜日|の日|今晩|今夜|夏)$/],
+  ['は', ['で'], /^/, /外$/],
+  ['が', ['を'], /^(食べられる|弾ける|書きにくい)/],
+  ['を', ['が'], /^([^。、]*たい|過ぎ)/],
+  ['を', ['で'], /^(散歩|右へ|左へ|曲)/],
+  ['を', ['で'], /^話/, /語$/],
+  ['を', ['から'], /^(降り|出[てまるた])/],
+  ['を', ['に', 'へ'], /^(旅行|ご?案内)/],
+  ['を', ['に'], /^[^。、]*(寝させ|休ませ|出張させ)/],
+  ['に', ['へ'], /^(着|入れ|招待)/],
+  ['に', ['へ', 'まで'], /^戻/, /[^時]$/],
+  ['に', ['と'], /^(会[いうえっ]|相談|な[らりるっ])/, /[^覧]$/],
+  ['に', ['を'], /^登/],
+  ['に', ['で'], /^(終わ|倒れ|大きい木が倒れ|メモ|車を止め)/],
+  ['に', ['から'], /^([^。、に]*を(もら|いただ|借り)|習|[^。、に]*を(習|頼まれ))/],
+  ['で', ['を'], /^(話|泳)/],
+  ['で', ['を'], /^書/, /字$/],
+  ['で', ['が'], /^/, /自分$/],
+  ['で', ['に'], /^見/, /夢$/],
+  ['へ', ['に'], /^/],
+  ['まで', ['に', 'へ'], /^(どうやって)?行/],
+  ['や', ['と'], /^[^。、]*など/],
+];
+
+/** Sau từ để hỏi chỉ dùng が, nên ở đó は là lựa chọn sai thật. */
+const AFTER_QUESTION_WORD = /(誰|だれ|何|なに|いつ|どこ|どれ|どちら|(どんな|どの)[^。、はがをにでへとも]*)$/;
 
 export const PARTICLE_ROMAJI: Record<string, string> = {
   は: 'wa',
@@ -46,21 +82,17 @@ export const PARTICLE_PATTERN = new RegExp(
 
 const PARTICLE_BANK_ORDER = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで', 'の', 'や'] as const;
 
-const buildParticleBank = (particle: string): string[] => {
-  const bank = new Set<string>([particle]);
-  for (const p of CONFUSION_PARTICLES[particle] ?? []) {
-    if (bank.size >= 6) break;
-    bank.add(p);
-  }
-  for (const p of PARTICLE_BANK_ORDER) {
-    if (bank.size >= 6) break;
-    bank.add(p);
-  }
-  const ordered: string[] = PARTICLE_BANK_ORDER.filter((p) => bank.has(p));
-  for (const p of bank) {
-    if (!ordered.includes(p)) ordered.push(p);
-  }
-  return ordered;
+/** Trợ từ khác cũng đúng ở chỗ trống này, và ô chọn gồm đáp án cùng năm lựa chọn sai. */
+const particleChoices = (particle: string, before: string, after: string): { alsoCorrect: string[]; bank: string[] } => {
+  const plain = (text: string) => stripFurigana(text).replace(/[ 　]/g, '');
+  const [left, right] = [plain(before), plain(after)];
+  const alsoCorrect = ALSO_CORRECT.filter(
+    ([answer, , next, previous]) => answer === particle && next.test(right) && (!previous || previous.test(left)),
+  ).flatMap(([, others]) => others);
+  const wrong = CONFUSION_PARTICLES[particle]!.filter((p) => !alsoCorrect.includes(p));
+  if (particle === 'が' && AFTER_QUESTION_WORD.test(left)) wrong.unshift('は');
+  const bank = [particle, ...wrong.slice(0, 5)];
+  return { alsoCorrect, bank: PARTICLE_BANK_ORDER.filter((p) => bank.includes(p)) };
 };
 
 const wordTypeGroup = (type: VocabWord['type']): string =>
@@ -305,11 +337,11 @@ export const generateQuestions = (
           if (particle === 'も' && example.jp.slice(Math.max(0, match.index! - 2), match.index!) === 'いつ') return;
           const romaji = PARTICLE_ROMAJI[particle] ?? particle;
           const targetId = `particle-${romaji}`;
-          const prompt = `${example.jp.slice(0, match.index)}${BLANK}${example.jp.slice(
-            match.index! + particle.length
-          )}`;
-
-          const distractors = pickRandom(CONFUSION_PARTICLES[particle] ?? [], 3);
+          const before = example.jp.slice(0, match.index);
+          const after = example.jp.slice(match.index! + particle.length);
+          const prompt = `${before}${BLANK}${after}`;
+          const { alsoCorrect, bank } = particleChoices(particle, before, after);
+          const distractors = pickRandom(bank.filter((p) => p !== particle), 3);
 
           questions.push({
             id: `cloze-${pad2(lessonNum)}-${point.id}-${exIdx}-${matchIdx}`,
@@ -321,8 +353,8 @@ export const generateQuestions = (
             context: example.translation.vi,
             options: [particle, ...distractors].sort(),
             answer: particle,
-            acceptedVariants: [particle],
-            particleBank: buildParticleBank(particle),
+            acceptedVariants: [particle, ...alsoCorrect],
+            particleBank: bank,
             explanationVi: example.translation.vi,
             explanationJp: example.jp,
           });

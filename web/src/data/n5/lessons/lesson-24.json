@@ -15,7 +15,7 @@
       "id": "kuremasu",
       "title": {
         "en": "くれます — \"to give (to me)\"",
-        "vi": "N1 は 私[わたし]に N2 を くれます — Ai đó cho/tặng tôi cái gì"
+        "vi": "N は 私[わたし]に N を くれます — «… cho tôi»"
       },
       "pattern": {
         "vi": "N1 は 私[わたし]に N2 を くれます"
@@ -26,7 +26,7 @@
       ],
       "explanation": {
         "en": "くれます is used when someone gives something to the speaker or their family: 佐藤[さとう]さんは 私[わたし]に お 菓子[かし]を くれました. あげます can never be used in that direction.",
-        "vi": "Động từ くれます dùng khi người khác tặng hoặc cho chính bản thân người nói (hoặc người thân trong gia đình người nói) một món đồ N2."
+        "vi": "Dùng khi người khác cho mình hoặc cho người nhà mình cái gì."
       },
       "examples": [
         {
@@ -57,8 +57,99 @@
             "en": "Mr. Yamada gave me flowers.",
             "vi": "Anh Yamada đã tặng hoa cho tôi."
           }
+        },
+        {
+          "jp": "田中[たなか]さんは 妹[いもうと]に お 菓子[かし]をくれました。",
+          "marks": [
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "お 菓子[かし]",
+              "slot": "N2"
+            },
+            {
+              "text": "をくれました"
+            }
+          ],
+          "translation": {
+            "en": "Mr. Tanaka gave my little sister some sweets.",
+            "vi": "Anh Tanaka cho em gái tôi bánh kẹo."
+          }
+        },
+        {
+          "jp": "すてきな シャツですね。…ありがとうございます。 姉[あね]が くれました。",
+          "marks": [
+            {
+              "text": "姉[あね]",
+              "slot": "N1"
+            },
+            {
+              "text": "くれました"
+            }
+          ],
+          "translation": {
+            "en": "Nice shirt. — Thank you. My sister gave it to me.",
+            "vi": "Áo đẹp quá. — Cảm ơn bạn. Chị tôi cho đấy."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Người cho *は* (私[わたし]*に*) N *を* *くれます*"
+        ],
+        "table": {
+          "headers": [
+            "Ai cho ai",
+            "Động từ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Mình cho người khác",
+                  "*あげます*"
+                ],
+                [
+                  "Người khác cho mình",
+                  "*くれます*"
+                ],
+                [
+                  "Mình nhận từ người khác",
+                  "*もらいます*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Người khác cho mình thì không dùng あげます.",
+            "compare": {
+              "right": "友達[ともだち]は 私[わたし]に 本[ほん]を くれました。",
+              "wrong": "友達[ともだち]は 私[わたし]に 本[ほん]を あげました。"
+            }
+          },
+          {
+            "text": "私[わたし]に thường được bỏ vì nghe là hiểu.",
+            "example": {
+              "jp": "母[はは]が この 時計[とけい]を くれました。",
+              "vi": "Mẹ tôi cho tôi cái đồng hồ này."
+            }
+          },
+          {
+            "text": "Cho người nhà mình cũng dùng くれます.",
+            "example": {
+              "jp": "友達[ともだち]は 弟[おとうと]に 本[ほん]を くれました。",
+              "vi": "Bạn tôi cho em trai tôi quyển sách."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/given-flowers-v1.webp",
         "width": 800,
@@ -72,7 +163,7 @@
       "id": "te-agemasu",
       "title": {
         "en": "V て あげます — doing a favour",
-        "vi": "V て あげます — Làm việc gì giúp cho ai"
+        "vi": "V て あげます — «Làm … cho ai»"
       },
       "pattern": {
         "vi": "V て あげます"
@@ -82,7 +173,7 @@
       ],
       "explanation": {
         "en": "〜てあげます expresses doing something for someone else's benefit: 私[わたし]は 木村[きむら]さんに 本[ほん]を 貸[か]してあげました. Said straight to the person it can sound condescending, so it is avoided with superiors.",
-        "vi": "Diễn tả hành động người nói làm một điều gì đó với mục đích giúp đỡ đối phương. Cần chú ý khi dùng với người lớn tuổi vì có thể tạo cảm giác ban ơn."
+        "vi": "Dùng khi mình làm giúp người khác một việc."
       },
       "examples": [
         {
@@ -98,10 +189,71 @@
           ],
           "translation": {
             "en": "I helped my little sister with her homework.",
-            "vi": "Tôi đã giảng bài tập giúp cho em gái tôi."
+            "vi": "Tôi giảng bài tập cho em gái."
+          }
+        },
+        {
+          "jp": "友達[ともだち]に 私[わたし]の 町[まち]を 案内[あんない]してあげました。",
+          "marks": [
+            {
+              "text": "案内[あんない]し",
+              "slot": "V"
+            },
+            {
+              "text": "てあげました"
+            }
+          ],
+          "translation": {
+            "en": "I showed a friend around my town.",
+            "vi": "Tôi đã dẫn bạn đi thăm thị trấn của tôi."
+          }
+        },
+        {
+          "jp": "弟[おとうと]の 自転車[じてんしゃ]を 直[なお]してあげました。",
+          "marks": [
+            {
+              "text": "直[なお]し",
+              "slot": "V"
+            },
+            {
+              "text": "てあげました"
+            }
+          ],
+          "translation": {
+            "en": "I fixed my little brother's bicycle.",
+            "vi": "Tôi đã sửa xe đạp cho em trai."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "(Mình は) + người được giúp + *に* ／ *を* + V thể て + *あげます*",
+          "(Mình は) + người được giúp + *の* N を + V thể て + *あげます*"
+        ],
+        "usage": [
+          {
+            "text": "Dùng khi kể chuyện mình giúp bạn bè, người nhà.",
+            "example": {
+              "jp": "おばあさんに 道[みち]を 教[おし]えて あげました。",
+              "vi": "Tôi đã chỉ đường cho một bà cụ."
+            }
+          },
+          {
+            "text": "Nói thẳng với người trên thì nghe như kể công. Hãy dùng ましょうか.",
+            "example": {
+              "jp": "荷物[にもつ]を 持[も]ちましょうか。",
+              "vi": "Để tôi xách hành lý giúp ạ."
+            }
+          },
+          {
+            "text": "Người được giúp đi với trợ từ của chính động từ đó: 友達[ともだち]を 手伝[てつだ]う, 友達[ともだち]に 教[おし]える.",
+            "example": {
+              "jp": "友達[ともだち]を 駅[えき]まで 送[おく]って あげました。",
+              "vi": "Tôi đưa bạn ra ga."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/teach-little-sister-v1.webp",
         "width": 800,
@@ -115,7 +267,7 @@
       "id": "te-moraimasu",
       "title": {
         "en": "V て もらいます — receiving a favour",
-        "vi": "N1 は N2 に V て もらいます — Nhận được sự giúp đỡ từ ai"
+        "vi": "N に V て もらいます — «Được … làm giúp», nhờ ai làm"
       },
       "pattern": {
         "vi": "N1 は N2 に V て もらいます"
@@ -127,7 +279,7 @@
       ],
       "explanation": {
         "en": "〜てもらいます expresses receiving the favour, with gratitude: 私[わたし]は 山田[やまだ]さんに 図書館[としょかん]の 電話番号[でんわばんごう]を 教[おし]えてもらいました.",
-        "vi": "Biểu thị việc chủ ngữ N1 nhận được một hành động giúp đỡ từ người N2, đồng thời hàm chứa lòng biết ơn đối với người đã giúp đỡ mình."
+        "vi": "Dùng khi mình được ai đó làm giúp, thường là do mình nhờ."
       },
       "examples": [
         {
@@ -150,10 +302,84 @@
           ],
           "translation": {
             "en": "A friend helped me with the move.",
-            "vi": "Tôi đã được một người bạn giúp đỡ dọn nhà."
+            "vi": "Tôi được bạn giúp chuyển nhà."
+          }
+        },
+        {
+          "jp": "私[わたし]は 田中[たなか]さんに 荷物[にもつ]を 持[も]ってもらいました。",
+          "marks": [
+            {
+              "text": "私[わたし]",
+              "slot": "N1"
+            },
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "持[も]っ",
+              "slot": "V"
+            },
+            {
+              "text": "てもらいました"
+            }
+          ],
+          "translation": {
+            "en": "I had Mr. Tanaka carry my luggage.",
+            "vi": "Tôi được anh Tanaka xách hành lý giúp."
+          }
+        },
+        {
+          "jp": "先生[せんせい]に レポートを 直[なお]してもらいました。",
+          "marks": [
+            {
+              "text": "先生[せんせい]",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "直[なお]し",
+              "slot": "V"
+            },
+            {
+              "text": "てもらいました"
+            }
+          ],
+          "translation": {
+            "en": "I had my teacher correct my report.",
+            "vi": "Tôi được thầy sửa báo cáo cho."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "(Mình は) + người giúp + *に* + V thể て + *もらいます*"
+        ],
+        "usage": [
+          {
+            "text": "Người giúp đi với に, không đi với が. Chủ của câu là mình.",
+            "compare": {
+              "right": "私[わたし]は 友達[ともだち]に 手伝[てつだ]って もらいました。",
+              "wrong": "私[わたし]は 友達[ともだち]が 手伝[てつだ]って もらいました。"
+            }
+          },
+          {
+            "text": "Hỏi ai giúp thì dùng 誰[だれ]に.",
+            "example": {
+              "jp": "誰[だれ]に 日本語[にほんご]を 教[おし]えて もらいましたか。…森[もり]先生[せんせい]に 教[おし]えて もらいました。",
+              "vi": "Ai dạy bạn tiếng Nhật? — Thầy Mori dạy tôi."
+            }
+          },
+          {
+            "text": "Cho thấy mình biết ơn người đó. Việc gây phiền cho mình thì không dùng mẫu này."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/friends-help-move-v1.webp",
         "width": 800,
@@ -167,7 +393,7 @@
       "id": "te-kuremasu",
       "title": {
         "en": "V て くれます — a favour done for me",
-        "vi": "N は（私[わたし]に）V て くれます — Ai đó làm việc gì giúp cho tôi"
+        "vi": "N は V て くれます — «… làm giúp tôi»"
       },
       "pattern": {
         "vi": "N は（私[わたし]に）V て くれます"
@@ -178,7 +404,7 @@
       ],
       "explanation": {
         "en": "〜てくれます highlights that someone did the favour of their own accord for the speaker: 母[はは]は（私[わたし]に）セーターを 送[おく]ってくれました. The 私[わたし]に is usually left out.",
-        "vi": "Diễn tả hành động mà một người nào đó làm việc tốt giúp đỡ người nói (hoặc người trong gia đình người nói) với lòng biết ơn từ phía người nhận."
+        "vi": "Dùng khi người khác làm giúp mình một việc."
       },
       "examples": [
         {
@@ -201,10 +427,93 @@
           ],
           "translation": {
             "en": "Ms. Sato drew me a map.",
-            "vi": "Chị Sato đã vẽ bản đồ giúp cho tôi."
+            "vi": "Chị Sato vẽ bản đồ cho tôi."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんは 私[わたし]に ゴルフを 教[おし]えてくれました。",
+          "marks": [
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "教[おし]え",
+              "slot": "V"
+            },
+            {
+              "text": "てくれました"
+            }
+          ],
+          "translation": {
+            "en": "Mr. Tanaka taught me golf.",
+            "vi": "Anh Tanaka đã dạy tôi chơi golf."
+          }
+        },
+        {
+          "jp": "友達[ともだち]が 引[ひ]っ越[こ]しを 手伝[てつだ]ってくれました。",
+          "marks": [
+            {
+              "text": "友達[ともだち]",
+              "slot": "N"
+            },
+            {
+              "text": "手伝[てつだ]っ",
+              "slot": "V"
+            },
+            {
+              "text": "てくれました"
+            }
+          ],
+          "translation": {
+            "en": "A friend helped me move.",
+            "vi": "Bạn tôi đã giúp tôi chuyển nhà."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Người giúp *は* ／ *が* (私[わたし]*に*) V thể て + *くれます*"
+        ],
+        "table": {
+          "headers": [
+            "もらいます: chủ của câu là mình",
+            "くれます: chủ của câu là người giúp"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "私[わたし]は 友達[ともだち]*に* 手伝[てつだ]って *もらいました*。",
+                  "友達[ともだち]*が* 手伝[てつだ]って *くれました*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Có くれました thì người nghe biết việc đó làm cho mình và mình biết ơn.",
+            "example": {
+              "jp": "兄[あに]が 自転車[じてんしゃ]を 直[なお]して くれました。",
+              "vi": "Anh tôi sửa xe đạp giúp tôi."
+            }
+          },
+          {
+            "text": "Hay dùng khi người đó tự làm giúp. Mình nhờ thì hay dùng てもらいます."
+          },
+          {
+            "text": "Hỏi ai làm giúp thì dùng 誰[だれ]が.",
+            "example": {
+              "jp": "誰[だれ]が 手伝[てつだ]って くれましたか。…友達[ともだち]が 手伝[てつだ]って くれました。",
+              "vi": "Ai đã giúp bạn? — Bạn tôi đã giúp."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/drew-me-a-map-v1.webp",
         "width": 800,
@@ -218,7 +527,7 @@
       "id": "wa-ga-v",
       "title": {
         "en": "N1 は N2 が V — が inside the sentence",
-        "vi": "N1 は N2 が V て くれました — Nhấn mạnh người đã làm giúp"
+        "vi": "N1 は N2 が V て くれました — Món này là ai làm cho mình"
       },
       "pattern": {
         "vi": "N1 は N2 が V て くれました"
@@ -230,7 +539,7 @@
       ],
       "explanation": {
         "en": "When the person who did the favour is new information, they are marked with が: 誰[だれ]が 手伝[てつだ]ってくれましたか。… 母[はは]が 手伝[てつだ]ってくれました.",
-        "vi": "Khi muốn nhấn mạnh chính N2 là người đã tự tay làm món đồ hoặc hành động N1 giúp mình, trợ từ が được đặt sau người thực hiện N2."
+        "vi": "Dùng khi đang nói về một món đồ, một việc và muốn cho biết ai đã làm nó cho mình."
       },
       "examples": [
         {
@@ -260,10 +569,98 @@
           ],
           "translation": {
             "en": "My wife made the bento for me.",
-            "vi": "Cơm hộp này là do chính vợ tôi đã làm giúp cho tôi."
+            "vi": "Cơm hộp là vợ tôi làm cho."
+          }
+        },
+        {
+          "jp": "この 写真[しゃしん]は 田中[たなか]さんが 撮[と]ってくれました。",
+          "marks": [
+            {
+              "text": "この 写真[しゃしん]",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N2"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "撮[と]っ",
+              "slot": "V"
+            },
+            {
+              "text": "てくれました"
+            }
+          ],
+          "translation": {
+            "en": "Mr. Tanaka took this photo for me.",
+            "vi": "Bức ảnh này là anh Tanaka chụp cho tôi."
+          }
+        },
+        {
+          "jp": "パーティーの 準備[じゅんび]は 母[はは]が 手伝[てつだ]ってくれました。",
+          "marks": [
+            {
+              "text": "パーティーの 準備[じゅんび]",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "母[はは]",
+              "slot": "N2"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "手伝[てつだ]っ",
+              "slot": "V"
+            },
+            {
+              "text": "てくれました"
+            }
+          ],
+          "translation": {
+            "en": "My mother helped me prepare for the party.",
+            "vi": "Việc chuẩn bị tiệc thì mẹ đã giúp tôi."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *は* người giúp *が* V thể て + *くれました*"
+        ],
+        "usage": [
+          {
+            "text": "Món đồ lên đầu câu đi với は. Người giúp đi với が vì đó là điều người nghe chưa biết.",
+            "compare": {
+              "right": "この 料理[りょうり]は 母[はは]が 作[つく]って くれました。",
+              "wrong": "この 料理[りょうり]は 母[はは]は 作[つく]って くれました。"
+            }
+          },
+          {
+            "text": "Hỏi ai làm thì dùng 誰[だれ]が.",
+            "example": {
+              "jp": "この 写真[しゃしん]は 誰[だれ]が 撮[と]って くれましたか。…友達[ともだち]が 撮[と]って くれました。",
+              "vi": "Ảnh này ai chụp cho bạn? — Bạn tôi chụp cho."
+            }
+          },
+          {
+            "text": "Mình nhờ người đó làm thì dùng てもらいました và に.",
+            "example": {
+              "jp": "この 写真[しゃしん]は 友達[ともだち]に 撮[と]って もらいました。",
+              "vi": "Ảnh này tôi nhờ bạn chụp cho."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/wife-made-bento-v1.webp",
         "width": 800,

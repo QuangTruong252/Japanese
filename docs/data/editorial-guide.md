@@ -12,6 +12,7 @@ Tài liệu này quy định các nguyên tắc biên tập, chuẩn hóa ngôn 
 
 2. **Chính xác với cấp độ N5:**
    - Thuật ngữ ngữ pháp và giải thích được thiết kế phù hợp với người mới bắt đầu học tiếng Nhật, tránh dùng các thuật ngữ ngôn ngữ học quá hàn lâm trừ khi có giải thích đi kèm.
+   - Phần ngữ pháp người học đọc theo mục 3 của [`n4.md`](n4.md). Bảng thuật ngữ bên dưới dành cho người soạn; các từ như "chủ đề", "đối tượng" không đưa vào phần giải thích.
    - Phân biệt rõ sự khác nhau giữa các cặp trợ từ hay nhầm lẫn (`は` vs `が`, `に` vs `で`, `から` vs `までに`).
 
 3. **Bảo toàn tính toàn vẹn:**

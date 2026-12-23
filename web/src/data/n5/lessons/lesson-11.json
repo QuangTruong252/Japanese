@@ -15,15 +15,15 @@
       "id": "numerales",
       "title": {
         "en": "Numerals: ひとつ、ふたつ… and counter suffixes",
-        "vi": "Số từ đếm đồ vật và số từ đếm người/con vật/đồ vật"
+        "vi": "Cách đếm: ひとつ〜とお, 〜人[にん], 〜台[だい], 〜枚[まい]"
       },
       "pattern": {
         "en": "ひとつ〜とお ／ number + 人[にん]・台[だい]・枚[まい]…",
         "vi": "ひとつ〜とお ／ số đếm + 人[にん]・台[だい]・枚[まい]…"
       },
       "explanation": {
-        "en": "To count generic objects you use the native series ひとつ〜とお (up to ten). From eleven on, or for specific categories, you use suffixes: 〜人[にん] (people; ひとり and ふたり are irregular), 〜台[だい] (machines and vehicles), 〜枚[まい] (flat things), 〜回[かい] (times).",
-        "vi": "Đếm đồ vật thuần Nhật từ 1 đến 10 dùng: ひとつ, ふたつ, みっつ... từ 11 trở lên dùng số đếm thường. Đếm người: 1 người (ひとり), 2 người (ふたり), 3 người trở lên (số đếm + にん). Đếm máy móc/xe cộ dùng 台 (dai), đếm vật mỏng dùng 枚 (mai)."
+        "en": "To count generic objects you use the native series ひとつ〜とお (up to ten); from eleven on you use plain numbers. Specific categories have their own counters: 〜人[にん] (people; ひとり and ふたり are irregular), 〜台[だい] (machines and vehicles), 〜枚[まい] (flat things), 〜回[かい] (times).",
+        "vi": "Mỗi loại đồ vật có một từ đếm riêng. Đồ vật thông thường đếm bằng ひとつ, ふたつ…"
       },
       "examples": [
         {
@@ -35,7 +35,7 @@
           ],
           "translation": {
             "en": "I bought four mandarins.",
-            "vi": "Tôi đã mua 4 quả quýt."
+            "vi": "Tôi đã mua bốn quả quýt."
           }
         },
         {
@@ -47,10 +47,82 @@
           ],
           "translation": {
             "en": "There are two foreign students.",
-            "vi": "Có 2 sinh viên nước ngoài."
+            "vi": "Có hai sinh viên người nước ngoài."
+          }
+        },
+        {
+          "jp": "車[くるま]が 2 台[だい] あります。",
+          "marks": [
+            {
+              "text": "台[だい]"
+            }
+          ],
+          "translation": {
+            "en": "There are two cars.",
+            "vi": "Có hai chiếc ô tô."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*ひとつ* 〜 *とお* (đồ vật, từ 1 đến 10)",
+          "Số + *人[にん]* ／ *台[だい]* ／ *枚[まい]* ／ *回[かい]*"
+        ],
+        "table": {
+          "headers": [
+            "Đếm cái gì",
+            "Cách đếm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Đồ vật, món ăn",
+                  "*ひとつ*、 *ふたつ*、 *みっつ*"
+                ],
+                [
+                  "Người",
+                  "*1人[ひとり]*、 *2人[ふたり]*、 3 *人[にん]*"
+                ],
+                [
+                  "Máy móc, xe",
+                  "1 *台[だい]*、 2 *台[だい]*"
+                ],
+                [
+                  "Vật mỏng: giấy, áo, vé",
+                  "1 *枚[まい]*、 2 *枚[まい]*"
+                ],
+                [
+                  "Số lần",
+                  "1 *回[かい]*、 2 *回[かい]*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Một người và hai người đọc riêng là ひとり, ふたり. Từ ba người trở lên mới dùng 人[にん].",
+            "compare": {
+              "right": "学生[がくせい]が 2人[ふたり] います。",
+              "wrong": "学生[がくせい]が 2 人[にん] います。"
+            }
+          },
+          {
+            "text": "Từ 11 cái trở lên thì nói số thường, không thêm つ."
+          },
+          {
+            "text": "Không biết từ đếm riêng thì cứ dùng ひとつ, ふたつ… cho đồ vật."
+          },
+          {
+            "text": "Hỏi số lượng thì dùng いくつ, 何人[なんにん], 何台[なんだい], 何枚[なんまい].",
+            "example": {
+              "jp": "りんごを いくつ 買[か]いましたか。…みっつ 買[か]いました。",
+              "vi": "Bạn mua mấy quả táo? — Tôi mua ba quả."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/bought-four-mandarins-v1.webp",
         "width": 800,
@@ -64,7 +136,7 @@
       "id": "uso-cuantificador",
       "title": {
         "en": "Where the quantifier goes",
-        "vi": "Vị trí của lượng từ trong câu: N を + lượng từ + V"
+        "vi": "N を + số lượng + V — Số lượng đặt ở đâu trong câu"
       },
       "pattern": {
         "en": "N を + quantity + V",
@@ -77,7 +149,7 @@
       ],
       "explanation": {
         "en": "The quantifier normally goes right before the verb, with no particle: りんごをふたつ 食[た]べました. It is not placed between the noun and its particle.",
-        "vi": "Trong tiếng Nhật, số lượng từ thường đặt ngay trước động từ mà nó bổ nghĩa (sau trợ từ を, が...), không đặt trước danh từ như trong tiếng Việt."
+        "vi": "Số lượng đứng ngay trước động từ, sau を hoặc が."
       },
       "examples": [
         {
@@ -101,10 +173,89 @@
           ],
           "translation": {
             "en": "Five stamps, please.",
-            "vi": "Xin cho tôi 5 con tem."
+            "vi": "Cho tôi 5 con tem."
+          }
+        },
+        {
+          "jp": "サンドイッチを ふたつ 買[か]いました。",
+          "marks": [
+            {
+              "text": "サンドイッチ",
+              "slot": "N"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "ふたつ",
+              "slot": "lượng từ"
+            },
+            {
+              "text": "買[か]いました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I bought two sandwiches.",
+            "vi": "Tôi đã mua hai cái bánh kẹp."
+          }
+        },
+        {
+          "jp": "兄弟[きょうだい]が 3 人[にん] います。",
+          "marks": [
+            {
+              "text": "兄弟[きょうだい]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "3 人[にん]",
+              "slot": "lượng từ"
+            },
+            {
+              "text": "います",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I have three brothers and sisters.",
+            "vi": "Tôi có ba anh chị em."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N *を* ／ *が* + số lượng + V"
+        ],
+        "usage": [
+          {
+            "text": "Tiếng Việt nói \"mua ba quả táo\". Tiếng Nhật nói theo thứ tự: táo, ba quả, mua."
+          },
+          {
+            "text": "Sau số lượng không thêm を hay が.",
+            "compare": {
+              "right": "りんごを みっつ 買[か]いました。",
+              "wrong": "りんごを みっつを 買[か]いました。"
+            }
+          },
+          {
+            "text": "Gọi món thì dùng N を + số lượng + ください, hoặc お 願[ねが]いします.",
+            "example": {
+              "jp": "コーヒーを ふたつ お 願[ねが]いします。",
+              "vi": "Cho tôi hai cà phê."
+            }
+          },
+          {
+            "text": "Khoảng thời gian cũng đứng trước động từ, không thêm に.",
+            "example": {
+              "jp": "日本[にほん]に 3 か月[げつ] います。",
+              "vi": "Tôi ở Nhật ba tháng."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/five-stamps-v1.webp",
         "width": 800,
@@ -118,7 +269,7 @@
       "id": "duracion-kai",
       "title": {
         "en": "Period に 〜回[かい] — frequency",
-        "vi": "khoảng thời gian に − 回[かい] V — Tần suất hành động"
+        "vi": "Khoảng thời gian に 〜回[かい] — «… lần mỗi …»"
       },
       "pattern": {
         "en": "period に − 回[かい] V",
@@ -130,7 +281,7 @@
       ],
       "explanation": {
         "en": "To express frequency you give the period with に and the number of times with 〜回[かい]: 1か 月[げつ]に2 回[かい] 映画[えいが]を 見[み]ます (I see a film twice a month).",
-        "vi": "Cấu trúc diễn tả tần suất thực hiện một hành động trong một khoảng thời gian nhất định ('Mỗi... làm... lần')."
+        "vi": "Dùng để nói trong một ngày, một tuần, một tháng làm việc đó mấy lần."
       },
       "examples": [
         {
@@ -153,10 +304,80 @@
           ],
           "translation": {
             "en": "I play tennis once a week.",
-            "vi": "Một tuần tôi chơi tennis một lần."
+            "vi": "Mỗi tuần tôi chơi quần vợt một lần."
+          }
+        },
+        {
+          "jp": "1 か月[げつ]に 2 回[かい] 母[はは]に 電話[でんわ]を かけます。",
+          "marks": [
+            {
+              "text": "1 か月[げつ]",
+              "slot": "khoảng thời gian"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "回[かい]"
+            },
+            {
+              "text": "電話[でんわ]を かけます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I call my mother twice a month.",
+            "vi": "Mỗi tháng tôi gọi điện cho mẹ hai lần."
+          }
+        },
+        {
+          "jp": "1 年[ねん]に 1 回[かい] 国[くに]へ 帰[かえ]ります。",
+          "marks": [
+            {
+              "text": "1 年[ねん]",
+              "slot": "khoảng thời gian"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "回[かい]"
+            },
+            {
+              "text": "帰[かえ]ります",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I go back to my country once a year.",
+            "vi": "Mỗi năm tôi về nước một lần."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Khoảng thời gian + *に* + số + *回[かい]* + V"
+        ],
+        "usage": [
+          {
+            "text": "Khoảng thời gian đứng trước, số lần đứng sau.",
+            "compare": {
+              "right": "1 週間[しゅうかん]に 2 回[かい] テニスを します。",
+              "wrong": "2 回[かい]に 1 週間[しゅうかん] テニスを します。"
+            }
+          },
+          {
+            "text": "Hỏi mấy lần thì dùng 何回[なんかい].",
+            "example": {
+              "jp": "1 か月[げつ]に 何回[なんかい] 映画[えいが]を 見[み]ますか。…2 回[かい]ぐらい 見[み]ます。",
+              "vi": "Mỗi tháng bạn xem phim mấy lần? — Khoảng hai lần."
+            }
+          },
+          {
+            "text": "に này không chỉ thời điểm như \"lúc 6 giờ\", mà nghĩa là \"trong vòng, mỗi\"."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/tennis-once-a-week-v1.webp",
         "width": 800,
@@ -182,7 +403,7 @@
       ],
       "explanation": {
         "en": "ぐらい after a quantity means \"about\" (30 分[ぷん]ぐらい, about half an hour). だけ means \"only\": 1 人[ひとり]だけ (only one person). どのくらい asks how long something takes; duration is expressed with 〜時間[じかん], 〜週間[しゅうかん], 〜か 月[げつ], 〜年[ねん].",
-        "vi": "ぐらい đặt sau lượng từ để biểu thị con số ước chừng, xấp xỉ ('khoảng'). だけ đặt sau danh từ hoặc lượng từ để biểu thị sự giới hạn duy nhất ('chỉ')."
+        "vi": "ぐらい đặt sau số lượng: \"khoảng\". だけ đặt sau danh từ hoặc số lượng: \"chỉ\"."
       },
       "examples": [
         {
@@ -197,8 +418,8 @@
             }
           ],
           "translation": {
-            "en": "How long does it take from Osaka to Tokyo? …About two and a half hours.",
-            "vi": "Từ Osaka đến Tokyo mất bao lâu? …Mất khoảng 2 tiếng rưỡi."
+            "en": "How long does it take from Osaka to Tokyo? — About two and a half hours.",
+            "vi": "Từ Osaka đến Tokyo mất bao lâu? — Mất khoảng 2 tiếng rưỡi."
           }
         },
         {
@@ -214,10 +435,71 @@
           ],
           "translation": {
             "en": "I only have Sundays off.",
-            "vi": "Ngày nghỉ chỉ có chủ nhật."
+            "vi": "Ngày nghỉ chỉ có Chủ nhật."
+          }
+        },
+        {
+          "jp": "クラスに 留学生[りゅうがくせい]が 20 人[にん]ぐらい います。",
+          "marks": [
+            {
+              "text": "20 人[にん]",
+              "slot": "lượng từ"
+            },
+            {
+              "text": "ぐらい"
+            }
+          ],
+          "translation": {
+            "en": "There are about 20 international students in the class.",
+            "vi": "Trong lớp có khoảng 20 du học sinh."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Số lượng + *ぐらい*",
+          "N ／ số lượng + *だけ*"
+        ],
+        "table": {
+          "headers": [
+            "Cách nói",
+            "Nghĩa"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "10 人[にん]*ぐらい*",
+                  "Khoảng 10 người"
+                ],
+                [
+                  "10 人[にん]*だけ*",
+                  "Chỉ 10 người"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Hỏi mất bao lâu thì dùng どのくらい かかりますか.",
+            "example": {
+              "jp": "駅[えき]から 大学[だいがく]まで どのくらい かかりますか。…30 分[ぷん]ぐらい かかります。",
+              "vi": "Từ ga đến trường mất bao lâu? — Mất khoảng 30 phút."
+            }
+          },
+          {
+            "text": "ぐらい và くらい là một, dùng cái nào cũng được."
+          },
+          {
+            "text": "Câu có だけ vẫn ở dạng khẳng định. Khác với \"chỉ có … thôi\" kiểu phủ định sẽ học ở bài 27.",
+            "example": {
+              "jp": "外国人[がいこくじん]の 社員[しゃいん]は 1人[ひとり]だけ います。",
+              "vi": "Nhân viên người nước ngoài chỉ có một người."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/about-two-and-half-hours-v1.webp",
         "width": 800,

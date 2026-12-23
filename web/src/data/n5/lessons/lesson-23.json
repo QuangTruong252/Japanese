@@ -15,7 +15,7 @@
       "id": "toki",
       "title": {
         "en": "〜とき、〜 — \"when\"",
-        "vi": "Khi, lúc: …とき、S"
+        "vi": "〜とき — «Khi …», «lúc …»"
       },
       "pattern": {
         "en": "V (dict./ない/た)・A-い・A-な[な]・N の + とき、S",
@@ -30,7 +30,7 @@
       ],
       "explanation": {
         "en": "とき turns a clause into a time frame: 図書館[としょかん]で 本[ほん]を 借[か]りるとき、カードが 要[い]ります. Before とき the verb takes the plain form; -な adjectives keep な and nouns take の.",
-        "vi": "Mẫu câu dùng để liên kết hai mệnh đề chỉ thời điểm: 'Khi / Lúc việc... xảy ra thì...'. Danh từ nối với とき bằng の, tính từ đuôi な giữ nguyên な."
+        "vi": "Dùng để nói làm gì hoặc xảy ra gì vào lúc nào."
       },
       "examples": [
         {
@@ -70,10 +70,96 @@
           ],
           "translation": {
             "en": "When you're free, why don't you come over?",
-            "vi": "Khi rảnh rỗi, bạn có muốn đến nhà tôi chơi không?"
+            "vi": "Khi nào rảnh, bạn đến nhà tôi chơi nhé?"
+          }
+        },
+        {
+          "jp": "道[みち]を 渡[わた]るとき、 車[くるま]に 気[き]をつけてください。",
+          "marks": [
+            {
+              "text": "道[みち]を 渡[わた]る",
+              "slot": "V"
+            },
+            {
+              "text": "とき"
+            }
+          ],
+          "translation": {
+            "en": "Watch out for cars when you cross the street.",
+            "vi": "Khi qua đường hãy chú ý xe cộ."
+          }
+        },
+        {
+          "jp": "子[こ]どものとき、 京都[きょうと]に 住[す]んでいました。",
+          "marks": [
+            {
+              "text": "子[こ]ども",
+              "slot": "N"
+            },
+            {
+              "text": "とき"
+            }
+          ],
+          "translation": {
+            "en": "I lived in Kyoto when I was a child.",
+            "vi": "Hồi nhỏ tôi sống ở Kyoto."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V (thể thông thường) ／ A-い + *とき*、 câu",
+          "A-な + *な* + *とき*、 câu",
+          "N + *の* + *とき*、 câu"
+        ],
+        "table": {
+          "headers": [
+            "Loại từ",
+            "Nối với とき"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Động từ",
+                  "使[つか]う *とき* ／ 使[つか]わない *とき*"
+                ],
+                [
+                  "Tính từ đuôi い",
+                  "寂[さび]しい *とき*"
+                ],
+                [
+                  "Tính từ đuôi な",
+                  "暇[ひま]*な* *とき*"
+                ],
+                [
+                  "Danh từ",
+                  "子[こ]ども*の* *とき*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Tính từ và danh từ trước とき thường giữ nguyên, dù câu kể chuyện đã qua.",
+            "example": {
+              "jp": "子[こ]どもの とき、 よく 川[かわ]で 泳[およ]ぎました。",
+              "vi": "Hồi nhỏ tôi hay bơi ở sông."
+            }
+          },
+          {
+            "text": "Danh từ phải có の.",
+            "compare": {
+              "right": "病気[びょうき]の とき、 学校[がっこう]を 休[やす]みます。",
+              "wrong": "病気[びょうき] とき、 学校[がっこう]を 休[やす]みます。"
+            }
+          },
+          {
+            "text": "\"Khi … thì …\": sau とき chỉ cần dấu 、, không thêm từ nào cho chữ \"thì\"."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/coffee-when-sleepy-v1.webp",
         "width": 800,
@@ -87,7 +173,7 @@
       "id": "toki-aspecto",
       "title": {
         "en": "V (dict.) とき ／ V た とき — before or after",
-        "vi": "Phân biệt V (thể từ điển) とき và V た とき"
+        "vi": "V るとき ／ V たとき — Trước khi xong hay sau khi xong"
       },
       "pattern": {
         "en": "行[い]く とき ／ 行[い]った とき",
@@ -98,7 +184,7 @@
       ],
       "explanation": {
         "en": "With the dictionary form, the main action happens before the subordinate one is complete (国[くに]へ 帰[かえ]るとき、かばんを 買[か]いました: I bought it before going back); with the た form, afterwards (帰[かえ]ったとき: once I had arrived).",
-        "vi": "V (từ điển) とき nghĩa là hành động V chưa hoàn thành tại thời điểm đó ('trước khi/trong khi đi'); V た とき nghĩa là hành động V đã hoàn tất rồi mới làm hành động tiếp theo ('sau khi đã đến')."
+        "vi": "Nhìn xem lúc đó việc đứng trước とき đã xong chưa. Chưa xong dùng thể từ điển, xong rồi dùng thể た."
       },
       "examples": [
         {
@@ -114,10 +200,87 @@
           ],
           "translation": {
             "en": "When I was in Paris, I bought this painting.",
-            "vi": "Hồi đến Paris (khi đã ở Paris rồi), tôi đã mua bức tranh này."
+            "vi": "Lúc ở Paris, tôi đã mua bức tranh này."
+          }
+        },
+        {
+          "jp": "パリへ 行[い]くとき、この かばんを 買[か]いました。",
+          "marks": [
+            {
+              "text": "行[い]く",
+              "slot": "V"
+            },
+            {
+              "text": "とき"
+            }
+          ],
+          "translation": {
+            "en": "I bought this bag when I was about to go to Paris.",
+            "vi": "Lúc sắp đi Paris, tôi đã mua cái túi này. (mua trước khi đến)"
+          }
+        },
+        {
+          "jp": "パリへ 行[い]ったとき、この かばんを 買[か]いました。",
+          "marks": [
+            {
+              "text": "行[い]った",
+              "slot": "V"
+            },
+            {
+              "text": "とき"
+            }
+          ],
+          "translation": {
+            "en": "I bought this bag when I was in Paris.",
+            "vi": "Lúc ở Paris, tôi đã mua cái túi này. (mua sau khi đến)"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *とき* (chưa xong)",
+          "V thể た + *とき* (đã xong)"
+        ],
+        "table": {
+          "headers": [
+            "Cách nói",
+            "Lúc đó"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "うちへ *帰[かえ]る* とき、 ケーキを 買[か]いました。",
+                  "Chưa về đến nhà, mua trên đường"
+                ],
+                [
+                  "うちへ *帰[かえ]った* とき、 ケーキを 食[た]べました。",
+                  "Đã về đến nhà rồi mới ăn"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chọn る hay た là dựa vào việc nào xảy ra trước, không phải vì chuyện đã qua."
+          },
+          {
+            "text": "Câu chào cũng theo cách này: ra khỏi nhà dùng る, về đến nhà dùng た.",
+            "example": {
+              "jp": "うちへ 帰[かえ]った とき、 「ただいま」と 言[い]います。",
+              "vi": "Khi về đến nhà, người Nhật nói \"Tadaima\"."
+            }
+          },
+          {
+            "text": "Chưa ngủ mà nói thì dùng 寝[ね]る とき, không dùng 寝[ね]た とき.",
+            "compare": {
+              "right": "寝[ね]る とき、 電気[でんき]を 消[け]します。",
+              "wrong": "寝[ね]た とき、 電気[でんき]を 消[け]します。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/bought-painting-paris-v1.webp",
         "width": 800,
@@ -131,7 +294,7 @@
       "id": "to-condicional",
       "title": {
         "en": "V (dict.) と、〜 — natural condition",
-        "vi": "V (thể từ điển) と、S — Điều kiện tất yếu («Hễ… thì…»)"
+        "vi": "V と、〜 — «Hễ … thì …»"
       },
       "pattern": {
         "en": "V (dictionary form) と、S",
@@ -143,7 +306,7 @@
       ],
       "explanation": {
         "en": "と says a result follows automatically or naturally: この ボタンを 押[お]すと、お 釣[つ]りが 出[で]ます (press this button and the change comes out). It is used for machines, directions and facts of nature.",
-        "vi": "Biểu thị quan hệ điều kiện tự nhiên, tất yếu: hễ vế trước xảy ra thì vế sau chắc chắn sẽ xảy ra (hoạt động máy móc, chỉ đường, quy luật tự nhiên). Vế sau không dùng câu mệnh lệnh, nhờ vả."
+        "vi": "Dùng khi việc trước xảy ra thì việc sau tự xảy ra: bấm nút, chỉ đường, thời tiết…"
       },
       "examples": [
         {
@@ -163,7 +326,7 @@
           ],
           "translation": {
             "en": "Turn this and the volume goes up.",
-            "vi": "Hễ vặn cái này thì âm thanh sẽ to lên."
+            "vi": "Vặn cái này thì tiếng to lên."
           }
         },
         {
@@ -183,10 +346,61 @@
           ],
           "translation": {
             "en": "Go straight along this street and you'll reach the station.",
-            "vi": "Hễ đi thẳng con đường này thì sẽ thấy nhà ga."
+            "vi": "Đi thẳng đường này là thấy nhà ga."
+          }
+        },
+        {
+          "jp": "春[はる]に なると、 桜[さくら]が きれいです。",
+          "marks": [
+            {
+              "text": "春[はる]に なる",
+              "slot": "V"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "桜[さくら]が きれいです",
+              "slot": "S"
+            }
+          ],
+          "translation": {
+            "en": "When spring comes, the cherry blossoms are beautiful.",
+            "vi": "Cứ đến mùa xuân là hoa anh đào đẹp."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển ／ thể ない + *と*、 câu"
+        ],
+        "usage": [
+          {
+            "text": "Hay dùng để chỉ cách dùng máy và chỉ đường.",
+            "example": {
+              "jp": "この ボタンを 押[お]すと、 お 釣[つ]りが 出[で]ます。",
+              "vi": "Bấm nút này thì tiền thừa ra."
+            }
+          },
+          {
+            "text": "Dạng phủ định cũng dùng được: \"nếu không … thì\".",
+            "example": {
+              "jp": "電気[でんき]を つけないと、 暗[くら]いです。",
+              "vi": "Không bật đèn thì tối."
+            }
+          },
+          {
+            "text": "Vế sau không nhờ, rủ hay nói ý muốn của mình. Khi đó dùng たら (bài 25).",
+            "compare": {
+              "right": "右[みぎ]へ 曲[ま]がると、 銀行[ぎんこう]が あります。",
+              "wrong": "右[みぎ]へ 曲[ま]がると、 銀行[ぎんこう]で 待[ま]って ください。"
+            }
+          },
+          {
+            "text": "Trước と không dùng thể た, kể cả khi kể chuyện đã qua."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/turn-dial-louder-v1.webp",
         "width": 800,
@@ -200,7 +414,7 @@
       "id": "ga-adjetivo",
       "title": {
         "en": "N が A — describing what you notice",
-        "vi": "N が Tính từ — Trợ từ が chỉ thuộc tính của chủ thể"
+        "vi": "N が A — Nói cỡ, tiếng, độ sáng… thế nào"
       },
       "pattern": {
         "vi": "N が 大[おお]きい／小[ちい]さい…"
@@ -210,7 +424,7 @@
       ],
       "explanation": {
         "en": "When describing a situation as you perceive it, the subject takes が: 音[おと]が 小[ちい]さいです (the sound is low).",
-        "vi": "Trợ từ が được dùng để chỉ bộ phận, thông số hoặc tính chất của chủ thể đang được miêu tả trực tiếp (như kích cỡ, âm lượng, màu sắc)."
+        "vi": "Dùng để nói điểm đang có vấn đề hoặc đáng chú ý: cỡ nhỏ, tiếng to, phòng tối…"
       },
       "examples": [
         {
@@ -229,10 +443,70 @@
           ],
           "translation": {
             "en": "The size is small.",
-            "vi": "Kích cỡ hơi nhỏ."
+            "vi": "Cỡ này nhỏ."
+          }
+        },
+        {
+          "jp": "音[おと]が 大[おお]きいですから、 テレビを 消[け]してください。",
+          "marks": [
+            {
+              "text": "音[おと]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            }
+          ],
+          "translation": {
+            "en": "The sound is loud, so please turn off the TV.",
+            "vi": "Tiếng to quá, tắt tivi giúp tôi."
+          }
+        },
+        {
+          "jp": "この 部屋[へや]は 窓[まど]が 小[ちい]さいです。",
+          "marks": [
+            {
+              "text": "窓[まど]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            }
+          ],
+          "translation": {
+            "en": "This room has a small window.",
+            "vi": "Phòng này cửa sổ nhỏ."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N + *が* + A です"
+        ],
+        "usage": [
+          {
+            "text": "Hay dùng khi máy móc trục trặc hoặc khi thử quần áo, giày dép.",
+            "example": {
+              "jp": "音[おと]が 小[ちい]さいです。",
+              "vi": "Tiếng nhỏ quá."
+            }
+          },
+          {
+            "text": "Nói rõ của cái gì thì thêm phần 〜は ở trước, như mẫu N1 は N2 が A ở bài 16.",
+            "example": {
+              "jp": "この シャツは サイズが 大[おお]きいです。",
+              "vi": "Cái áo này cỡ hơi to."
+            }
+          },
+          {
+            "text": "Nói đã đổi khác thì dùng くなります, になります.",
+            "example": {
+              "jp": "ここを 回[まわ]すと、 音[おと]が 小[ちい]さく なります。",
+              "vi": "Vặn chỗ này thì tiếng nhỏ lại."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/jacket-too-small-v1.webp",
         "width": 800,
@@ -246,7 +520,7 @@
       "id": "o-movimiento",
       "title": {
         "en": "N を V — moving through a place",
-        "vi": "địa điểm を Đi/Băng qua/Rẽ — Trợ từ を chỉ phạm vi chuyển động"
+        "vi": "Nơi chốn を V — Đi qua, đi dọc, rẽ"
       },
       "pattern": {
         "vi": "địa điểm を 歩[ある]きます／渡[わた]ります／曲[ま]がります"
@@ -256,7 +530,7 @@
       ],
       "explanation": {
         "en": "を marks the space you move through with verbs of motion: 道[みち]を 歩[ある]きます (to walk along the street), 橋[はし]を 渡[わた]ります (to cross the bridge), 角[かど]を 曲[ま]がります (to turn the corner).",
-        "vi": "Trợ từ を đứng sau danh từ chỉ không gian hoặc con đường nơi chủ thể di chuyển xuyên qua, đi bộ (歩きます), băng qua (渡ります) hoặc rẽ (曲がります)."
+        "vi": "Dùng を với nơi mình đi qua: đi trên đường, qua cầu, rẽ ở góc, dạo trong công viên."
       },
       "examples": [
         {
@@ -275,10 +549,94 @@
           ],
           "translation": {
             "en": "Turn right at the second corner.",
-            "vi": "Hãy rẽ phải ở khúc cua thứ hai."
+            "vi": "Hãy rẽ phải ở góc thứ hai."
+          }
+        },
+        {
+          "jp": "あの 橋[はし]を 渡[わた]ると、 駅[えき]があります。",
+          "marks": [
+            {
+              "text": "あの 橋[はし]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "を"
+            }
+          ],
+          "translation": {
+            "en": "Cross that bridge and you'll find the station.",
+            "vi": "Qua cây cầu kia là có nhà ga."
+          }
+        },
+        {
+          "jp": "毎朝[まいあさ] 公園[こうえん]を 散歩[さんぽ]します。",
+          "marks": [
+            {
+              "text": "公園[こうえん]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "を"
+            }
+          ],
+          "translation": {
+            "en": "I take a walk in the park every morning.",
+            "vi": "Mỗi sáng tôi đi dạo trong công viên."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nơi chốn + *を* + 歩[ある]きます ／ 渡[わた]ります ／ 曲[ま]がります ／ 散歩[さんぽ]します"
+        ],
+        "table": {
+          "headers": [
+            "Cách nói",
+            "Nghĩa"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "道[みち]*を* 渡[わた]ります",
+                  "Băng qua đường"
+                ],
+                [
+                  "橋[はし]*を* 渡[わた]ります",
+                  "Đi qua cầu"
+                ],
+                [
+                  "角[かど]*を* 曲[ま]がります",
+                  "Rẽ ở góc đường"
+                ],
+                [
+                  "公園[こうえん]*を* 散歩[さんぽ]します",
+                  "Đi dạo trong công viên"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Đi dạo, đi qua công viên thì dùng を. Làm việc khác ở đó như chơi, đọc sách thì dùng で.",
+            "example": {
+              "jp": "公園[こうえん]で 本[ほん]を 読[よ]みます。",
+              "vi": "Tôi đọc sách ở công viên."
+            }
+          },
+          {
+            "text": "Hướng rẽ đi với へ: 右[みぎ]へ, 左[ひだり]へ.",
+            "example": {
+              "jp": "あの 角[かど]を 左[ひだり]へ 曲[ま]がって ください。",
+              "vi": "Hãy rẽ trái ở góc kia."
+            }
+          },
+          {
+            "text": "を ở bài 16 là rời khỏi một nơi. を ở đây là đi qua nơi đó."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/turn-right-second-corner-v1.webp",
         "width": 800,

@@ -15,7 +15,7 @@
       "id": "oracion-modificadora",
       "title": {
         "en": "The clause that modifies the noun",
-        "vi": "Mệnh đề bổ nghĩa cho danh từ: S (thể thông thường) + N"
+        "vi": "Câu + N — «N mà …», tả danh từ bằng cả câu"
       },
       "pattern": {
         "en": "S (plain form) + N",
@@ -27,7 +27,7 @@
       ],
       "explanation": {
         "en": "A whole clause can go in front of a noun to describe it, always in the plain form: ミラーさんが 住[す]んでいる 家[いえ] (the house Mr. Miller lives in), 京都[きょうと]へ 行[い]く 人[ひと] (the people going to Kyoto). The subject inside the clause is marked with が.",
-        "vi": "Trong tiếng Nhật, mệnh đề bổ ngữ luôn đứng trước danh từ mà nó bổ nghĩa và động từ/tính từ trong mệnh đề đó luôn chia ở thể thông thường. Chủ ngữ của mệnh đề bổ ngữ đi với trợ từ が."
+        "vi": "Dùng cả một câu để nói rõ là người nào, cái nào: \"cái bánh mà mẹ tôi làm\"."
       },
       "examples": [
         {
@@ -44,7 +44,7 @@
           ],
           "translation": {
             "en": "This is the cake my mother made.",
-            "vi": "Đây là chiếc bánh kem mà mẹ tôi đã làm."
+            "vi": "Đây là bánh kem mẹ tôi làm."
           }
         },
         {
@@ -61,10 +61,90 @@
           ],
           "translation": {
             "en": "Who is the person wearing glasses?",
-            "vi": "Người đang đeo kính kia là ai vậy?"
+            "vi": "Người đang đeo kính là ai vậy?"
+          }
+        },
+        {
+          "jp": "パリで 買[か]った 帽子[ぼうし]をなくしました。",
+          "marks": [
+            {
+              "text": "パリで 買[か]った",
+              "slot": "S"
+            },
+            {
+              "text": "帽子[ぼうし]",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "I lost the hat I bought in Paris.",
+            "vi": "Tôi làm mất cái mũ mua ở Paris."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Câu ở thể thông thường + N"
+        ],
+        "table": {
+          "headers": [
+            "Muốn nói",
+            "Tiếng Nhật"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Người đang đọc sách",
+                  "*本[ほん]を* *読[よ]んで* *いる* 人[ひと]"
+                ],
+                [
+                  "Người không đến",
+                  "*来[こ]ない* 人[ひと]"
+                ],
+                [
+                  "Quyển sách mua hôm qua",
+                  "*きのう* *買[か]った* 本[ほん]"
+                ],
+                [
+                  "Người tóc dài",
+                  "*髪[かみ]が* *長[なが]い* 人[ひと]"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thứ tự ngược tiếng Việt: phần tả đứng trước, danh từ đứng sau.",
+            "compare": {
+              "right": "母[はは]が 作[つく]った ケーキです。",
+              "wrong": "ケーキ 母[はは]が 作[つく]ったです。"
+            }
+          },
+          {
+            "text": "Không thêm の hay từ nào có nghĩa \"mà\" vào giữa.",
+            "compare": {
+              "right": "きのう 買[か]った 本[ほん]です。",
+              "wrong": "きのう 買[か]ったの 本[ほん]です。"
+            }
+          },
+          {
+            "text": "Người làm việc trong phần tả đi với が, không đi với は.",
+            "example": {
+              "jp": "これは 友達[ともだち]が 撮[と]った 写真[しゃしん]です。",
+              "vi": "Đây là ảnh bạn tôi chụp."
+            }
+          },
+          {
+            "text": "Cả cụm dùng như một danh từ: đứng trước は, が, を… đều được.",
+            "example": {
+              "jp": "きのう 買[か]った 本[ほん]を 読[よ]んで います。",
+              "vi": "Tôi đang đọc quyển sách mua hôm qua."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/cake-mother-made-v1.webp",
         "width": 800,
@@ -78,7 +158,7 @@
       "id": "v-dicc-tiempo",
       "title": {
         "en": "V (dict.) 時間[じかん]／約束[やくそく]／用事[ようじ]",
-        "vi": "V (thể từ điển) + 時間／約束／用事 — Thời gian / Cuộc hẹn / Công việc để làm gì"
+        "vi": "V + 時間[じかん]／約束[やくそく]／用事[ようじ] — Thời gian để…, hẹn…, việc phải…"
       },
       "pattern": {
         "en": "V (dictionary form) + 時間[じかん]・約束[やくそく]・用事[ようじ]",
@@ -89,7 +169,7 @@
       ],
       "explanation": {
         "en": "The same pattern works with abstract nouns: 朝[あさ]ごはんを 食[た]べる 時間[じかん]が ありません (I have no time to eat breakfast), 友達[ともだち]と 会[あ]う 約束[やくそく]が あります.",
-        "vi": "Dùng thể từ điển đứng trước các danh từ chỉ thời gian (時間), cuộc hẹn (約束), việc bận (用事) để nói về thời gian hoặc lịch trình thực hiện một hành động."
+        "vi": "Đặt động từ trước \"thời gian\", \"cuộc hẹn\", \"việc bận\" để nói rõ là để làm gì."
       },
       "examples": [
         {
@@ -105,10 +185,90 @@
           ],
           "translation": {
             "en": "I have no time to read the newspaper.",
-            "vi": "Tôi không có thời gian để đọc báo."
+            "vi": "Tôi không có thời gian đọc báo."
+          }
+        },
+        {
+          "jp": "朝[あさ]ごはんを 食[た]べる 時間[じかん]がありませんでした。",
+          "marks": [
+            {
+              "text": "食[た]べる",
+              "slot": "V"
+            },
+            {
+              "text": "時間[じかん]"
+            }
+          ],
+          "translation": {
+            "en": "I had no time to eat breakfast.",
+            "vi": "Tôi không có thời gian ăn sáng."
+          }
+        },
+        {
+          "jp": "あした 友達[ともだち]と 映画[えいが]を 見[み]る 約束[やくそく]があります。",
+          "marks": [
+            {
+              "text": "見[み]る",
+              "slot": "V"
+            },
+            {
+              "text": "約束[やくそく]"
+            }
+          ],
+          "translation": {
+            "en": "I have plans to see a movie with a friend tomorrow.",
+            "vi": "Mai tôi có hẹn đi xem phim với bạn."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *時間[じかん]* ／ *約束[やくそく]* ／ *用事[ようじ]*"
+        ],
+        "table": {
+          "headers": [
+            "Cách nói",
+            "Nghĩa"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "食[た]べる *時間[じかん]*",
+                  "Thời gian để ăn"
+                ],
+                [
+                  "会[あ]う *約束[やくそく]*",
+                  "Hẹn gặp"
+                ],
+                [
+                  "出[で]かける *用事[ようじ]*",
+                  "Việc phải ra ngoài"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Trước các từ này dùng thể từ điển, không dùng thể ます.",
+            "compare": {
+              "right": "本[ほん]を 読[よ]む 時間[じかん]が ありません。",
+              "wrong": "本[ほん]を 読[よ]みます 時間[じかん]が ありません。"
+            }
+          },
+          {
+            "text": "Không thêm từ nào có nghĩa \"để\" vào giữa."
+          },
+          {
+            "text": "Hay dùng để từ chối khéo.",
+            "example": {
+              "jp": "すみません。 友達[ともだち]に 会[あ]う 約束[やくそく]が あります。",
+              "vi": "Xin lỗi, tôi có hẹn gặp bạn rồi."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/no-time-for-newspaper-v1.webp",
         "width": 800,
@@ -122,7 +282,7 @@
       "id": "mashou-ka-22",
       "title": {
         "en": "V ましょうか — deciding together",
-        "vi": "V ましょうか — Lời đề nghị, hỏi ý kiến cùng hành động"
+        "vi": "V ましょうか — «Mình … nhé?», hỏi ý để cùng quyết"
       },
       "pattern": {
         "vi": "V ましょうか"
@@ -132,7 +292,7 @@
       ],
       "explanation": {
         "en": "Here ましょうか suggests settling something between the two of you: 何時[なんじ]ごろ 行[い]きましょうか (about what time shall we go?).",
-        "vi": "Dùng để hỏi ý kiến người đối thoại xem nên cùng nhau làm việc gì ở đâu hoặc vào lúc nào ('Chúng mình cùng làm... nhé?')."
+        "vi": "Dùng khi đã hẹn làm chung và muốn cùng quyết làm ở đâu, lúc nào, làm gì."
       },
       "examples": [
         {
@@ -147,11 +307,87 @@
             }
           ],
           "translation": {
-            "en": "Where shall we meet? …Let's meet at the station.",
-            "vi": "Chúng ta sẽ gặp nhau ở đâu đây? …Hãy gặp nhau ở nhà ga nhé."
+            "en": "Where shall we meet? — Let's meet at the station.",
+            "vi": "Mình gặp nhau ở đâu nhỉ? — Gặp ở ga nhé."
+          }
+        },
+        {
+          "jp": "何時[なんじ]に 出[で]かけましょうか。…9 時[じ]に 出[で]かけましょう。",
+          "marks": [
+            {
+              "text": "出[で]かけ",
+              "slot": "V"
+            },
+            {
+              "text": "ましょうか"
+            }
+          ],
+          "translation": {
+            "en": "What time shall we leave? — Let's leave at 9.",
+            "vi": "Mấy giờ mình đi nhỉ? — 9 giờ đi nhé."
+          }
+        },
+        {
+          "jp": "そろそろ 帰[かえ]りましょうか。…ええ、 帰[かえ]りましょう。",
+          "marks": [
+            {
+              "text": "帰[かえ]り",
+              "slot": "V"
+            },
+            {
+              "text": "ましょうか"
+            }
+          ],
+          "translation": {
+            "en": "Shall we head home? — Yes, let's.",
+            "vi": "Mình về thôi nhỉ? — Ừ, về thôi."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "(Từ để hỏi) + V *ましょうか*"
+        ],
+        "table": {
+          "headers": [
+            "Bài 14",
+            "Bài 22"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "荷物[にもつ]を 持[も]ち*ましょうか*。",
+                  "どこで 会[あ]い*ましょうか*。"
+                ],
+                [
+                  "Mình làm giúp người nghe",
+                  "Hai người cùng làm"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Trả lời thường dùng ましょう.",
+            "example": {
+              "jp": "何[なに]を 食[た]べましょうか。…すき焼[や]きを 食[た]べましょう。",
+              "vi": "Mình ăn gì đây? — Ăn sukiyaki đi."
+            }
+          },
+          {
+            "text": "Để người nghe quyết thì hỏi どう しましょうか.",
+            "example": {
+              "jp": "日曜日[にちようび]は どう しましょうか。",
+              "vi": "Chủ nhật mình làm gì nhỉ?"
+            }
+          },
+          {
+            "text": "Chưa biết người kia có muốn không thì hỏi ませんか trước, rồi mới dùng mẫu này."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/meet-at-station-v1.webp",
         "width": 800,

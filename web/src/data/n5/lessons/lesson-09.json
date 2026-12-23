@@ -15,7 +15,7 @@
       "id": "ga-objeto",
       "title": {
         "en": "N が あります／わかります／好[す]きです…",
-        "vi": "N が あります／わかります／好[す]きです… — Trợ từ が với đối tượng"
+        "vi": "N が あります／わかります／好[す]きです… — Những từ đi với が, không đi với を"
       },
       "pattern": {
         "vi": "N が あります／わかります／好[す]きです／嫌[きら]いです／上手[じょうず]です／下手[へた]です"
@@ -25,7 +25,7 @@
       ],
       "explanation": {
         "en": "Certain predicates mark their object with が instead of を: to have (あります), to understand (わかります), to like (好[す]きです), to dislike (嫌[きら]いです), to be good at (上手[じょうず]です) and to be bad at (下手[へた]です).",
-        "vi": "Với các động từ chỉ sự sở hữu (あります), năng lực (わかります) và các tính từ chỉ sở thích/khả năng (好き, 嫌い, 上手, 下手), đối tượng của câu đi với trợ từ が chứ không dùng を."
+        "vi": "Với \"có\", \"hiểu\", \"thích\", \"ghét\", \"giỏi\", \"kém\" thì thứ được nói đến đi với が."
       },
       "examples": [
         {
@@ -63,33 +63,90 @@
           ],
           "translation": {
             "en": "I understand Japanese.",
-            "vi": "Tôi hiểu được tiếng Nhật."
+            "vi": "Tôi hiểu tiếng Nhật."
           }
         },
         {
-          "jp": "ミラーさんはワインが 上手[じょうず]じゃありません。",
+          "jp": "田中[たなか]さんは 野球[やきゅう]が 上手[じょうず]じゃありません。",
           "marks": [
             {
-              "text": "ワイン",
+              "text": "野球[やきゅう]",
               "slot": "N"
             },
             {
-              "text": "が"
-            },
-            {
-              "text": "上手[じょうず]"
+              "text": "が 上手[じょうず]"
             }
           ],
           "translation": {
-            "en": "Mr. Miller isn't much of a wine drinker.",
-            "vi": "Anh Miller không giỏi uống rượu vang cho lắm."
-          },
-          "note": {
-            "en": "上手／下手 are used for skills; 好き is used for likes.",
-            "vi": "上手／下手 dùng để nói về năng lực, sở trường; còn 好き dùng để nói về sở thích."
+            "en": "Mr. Tanaka is not good at baseball.",
+            "vi": "Anh Tanaka chơi bóng chày không giỏi."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N + *が* + あります ／ わかります",
+          "N + *が* + 好[す]きです ／ 嫌[きら]いです ／ 上手[じょうず]です ／ 下手[へた]です"
+        ],
+        "table": {
+          "headers": [
+            "Nghĩa",
+            "Câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Có",
+                  "時間[じかん]*が* あります。"
+                ],
+                [
+                  "Hiểu",
+                  "漢字[かんじ]*が* わかります。"
+                ],
+                [
+                  "Thích",
+                  "音楽[おんがく]*が* 好[す]きです。"
+                ],
+                [
+                  "Ghét",
+                  "お 酒[さけ]*が* 嫌[きら]いです。"
+                ],
+                [
+                  "Giỏi",
+                  "歌[うた]*が* 上手[じょうず]です。"
+                ],
+                [
+                  "Kém",
+                  "ダンス*が* 下手[へた]です。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Trong tiếng Việt là \"thích cái gì\", nên rất dễ dùng nhầm を.",
+            "compare": {
+              "right": "野菜[やさい]が 好[す]きです。",
+              "wrong": "野菜[やさい]を 好[す]きです。"
+            }
+          },
+          {
+            "text": "好[す]き và 嫌[きら]い là tính từ đuôi な, nên phủ định dùng じゃありません.",
+            "example": {
+              "jp": "私[わたし]は お 酒[さけ]が 好[す]きじゃありません。",
+              "vi": "Tôi không thích rượu."
+            }
+          },
+          {
+            "text": "Khen người khác thì dùng 上手[じょうず]. Nói về mình thì tránh dùng, nghe như tự khen."
+          },
+          {
+            "text": "嫌[きら]い nghe khá mạnh. Muốn nói nhẹ thì dùng あまり 好[す]きじゃありません."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/likes-italian-food-v1.webp",
         "width": 800,
@@ -103,7 +160,7 @@
       "id": "donna-9",
       "title": {
         "en": "どんな N — narrowing down a preference",
-        "vi": "どんな N が 好[す]きですか — Hỏi loại N ưa thích"
+        "vi": "どんな N が 好[す]きですか — Hỏi thích loại nào"
       },
       "pattern": {
         "vi": "どんな N が 好[す]きですか"
@@ -113,7 +170,7 @@
       ],
       "explanation": {
         "en": "どんな asks for the specific type within a category: どんなスポーツが 好[す]きですか (what sport do you like?).",
-        "vi": "Mẫu câu dùng để hỏi chi tiết xem đối phương yêu thích thể loại hoặc loại hình cụ thể nào trong một nhóm danh từ N lớn."
+        "vi": "Dùng để hỏi người nghe thích loại nào: loại nhạc nào, món nào, môn thể thao nào…"
       },
       "examples": [
         {
@@ -134,11 +191,80 @@
             }
           ],
           "translation": {
-            "en": "What music do you like? …I like classical music.",
-            "vi": "Bạn thích thể loại âm nhạc nào? …Tôi thích nhạc cổ điển."
+            "en": "What music do you like? — I like classical music.",
+            "vi": "Bạn thích nhạc gì? — Tôi thích nhạc cổ điển."
+          }
+        },
+        {
+          "jp": "どんな スポーツが 好[す]きですか。…サッカーが 好[す]きです。",
+          "marks": [
+            {
+              "text": "どんな"
+            },
+            {
+              "text": "スポーツ",
+              "slot": "N"
+            },
+            {
+              "text": "が 好[す]きですか"
+            }
+          ],
+          "translation": {
+            "en": "What sports do you like? — I like soccer.",
+            "vi": "Bạn thích môn thể thao nào? — Tôi thích bóng đá."
+          }
+        },
+        {
+          "jp": "どんな 料理[りょうり]が 好[す]きですか。…日本[にほん]の 料理[りょうり]が 好[す]きです。",
+          "marks": [
+            {
+              "text": "どんな"
+            },
+            {
+              "text": "料理[りょうり]",
+              "slot": "N"
+            },
+            {
+              "text": "が 好[す]きですか"
+            }
+          ],
+          "translation": {
+            "en": "What kind of food do you like? — I like Japanese food.",
+            "vi": "Bạn thích món ăn nào? — Tôi thích món Nhật."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*どんな* N *が* 好[す]きですか"
+        ],
+        "usage": [
+          {
+            "text": "N là tên cả nhóm, như 音楽[おんがく], スポーツ, 飲[の]み物[もの]."
+          },
+          {
+            "text": "Trả lời bằng tên một loại cụ thể trong nhóm đó.",
+            "example": {
+              "jp": "どんな 飲[の]み物[もの]が 好[す]きですか。…コーヒーが 好[す]きです。",
+              "vi": "Bạn thích đồ uống nào? — Tôi thích cà phê."
+            }
+          },
+          {
+            "text": "Khác với bài 8: ở đó どんな dùng để nhờ tả \"như thế nào\".",
+            "example": {
+              "jp": "森[もり]先生[せんせい]は どんな 人[ひと]ですか。…親切[しんせつ]な 人[ひと]です。",
+              "vi": "Thầy Mori là người thế nào? — Là người tốt bụng."
+            }
+          },
+          {
+            "text": "Đi được với 嫌[きら]い, 上手[じょうず] và cả động từ.",
+            "example": {
+              "jp": "どんな スポーツを しますか。",
+              "vi": "Bạn chơi môn thể thao nào?"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/favorite-music-classical-v1.webp",
         "width": 800,
@@ -152,7 +278,7 @@
       "id": "adverbios-grado",
       "title": {
         "en": "よく／だいたい／たくさん／少[すこ]し／あまり／全然[ぜんぜん]",
-        "vi": "Phó từ chỉ mức độ với động từ và tính từ"
+        "vi": "よく, だいたい, 少[すこ]し… — Hiểu, có, làm nhiều hay ít"
       },
       "pattern": {
         "en": "adverb + V／A",
@@ -165,7 +291,7 @@
       ],
       "explanation": {
         "en": "Adverbs of degree and quantity: よく (well/a lot), だいたい (more or less), たくさん (a lot), 少[すこ]し (a little); あまり and 全然[ぜんぜん] require a negative predicate (あまりわかりません, 全然[ぜんぜん]わかりません).",
-        "vi": "よく (rõ, tốt), だいたい (đại khái), たくさん (nhiều), すこし (một ít) dùng với câu khẳng định. あまり (không... lắm), ぜんぜん (hoàn toàn không) luôn đi với thể phủ định."
+        "vi": "Đặt trước động từ hoặc tính từ để nói nhiều hay ít, rõ hay không rõ."
       },
       "examples": [
         {
@@ -182,7 +308,7 @@
           ],
           "translation": {
             "en": "I understand English well.",
-            "vi": "Tôi hiểu rất rõ tiếng Anh."
+            "vi": "Tôi hiểu rõ tiếng Anh."
           }
         },
         {
@@ -201,8 +327,85 @@
             "en": "I don't drink alcohol at all.",
             "vi": "Tôi hoàn toàn không uống rượu."
           }
+        },
+        {
+          "jp": "ひらがなは だいたい わかります。",
+          "marks": [
+            {
+              "text": "だいたい"
+            },
+            {
+              "text": "わかります",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I understand most hiragana.",
+            "vi": "Hiragana thì tôi hiểu gần hết."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*よく* ／ *だいたい* ／ *たくさん* ／ *少[すこ]し* + V (khẳng định)",
+          "*あまり* ／ *全然[ぜんぜん]* + V (phủ định)"
+        ],
+        "table": {
+          "headers": [
+            "Mức độ",
+            "Câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Rất rõ",
+                  "*よく* わかります。"
+                ],
+                [
+                  "Đại khái",
+                  "*だいたい* わかります。"
+                ],
+                [
+                  "Một chút",
+                  "*少[すこ]し* わかります。"
+                ],
+                [
+                  "Không … lắm",
+                  "*あまり* わかり*ません*。"
+                ],
+                [
+                  "Hoàn toàn không",
+                  "*全然[ぜんぜん]* わかり*ません*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "たくさん nói về số lượng, đi với あります, 食[た]べます, 買[か]います…",
+            "example": {
+              "jp": "お 金[かね]が たくさん あります。",
+              "vi": "Tôi có nhiều tiền."
+            }
+          },
+          {
+            "text": "あまり và 全然[ぜんぜん] đi với câu phủ định.",
+            "compare": {
+              "right": "全然[ぜんぜん] わかりません。",
+              "wrong": "全然[ぜんぜん] わかります。"
+            }
+          },
+          {
+            "text": "少[すこ]し đi với tính từ thì nghĩa là \"hơi\".",
+            "example": {
+              "jp": "この 部屋[へや]は 少[すこ]し 寒[さむ]いです。",
+              "vi": "Phòng này hơi lạnh."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/understand-english-well-v1.webp",
         "width": 800,
@@ -227,7 +430,7 @@
       ],
       "explanation": {
         "en": "から joins the reason (S1) to the result (S2): 時間[じかん]が ありませんから、 新聞[しんぶん]を 読[よ]みません. The reason can also come afterwards, as an answer to どうして.",
-        "vi": "Trợ từ から đứng sau mệnh đề S1 để chỉ nguyên nhân, lý do dẫn tới kết quả hoặc hành động được nêu trong mệnh đề S2 phía sau."
+        "vi": "Nói lý do trước, rồi mới nói việc: \"Vì … nên …\"."
       },
       "examples": [
         {
@@ -249,8 +452,72 @@
             "en": "Since I have no time, I don't watch television.",
             "vi": "Vì không có thời gian nên tôi không xem tivi."
           }
+        },
+        {
+          "jp": "きょうは 子[こ]どもの 誕生日[たんじょうび]ですから、 早[はや]く 帰[かえ]ります。",
+          "marks": [
+            {
+              "text": "きょうは 子[こ]どもの 誕生日[たんじょうび]です",
+              "slot": "S1"
+            },
+            {
+              "text": "から"
+            },
+            {
+              "text": "早[はや]く 帰[かえ]ります",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "It's my child's birthday today, so I'm going home early.",
+            "vi": "Hôm nay là sinh nhật con tôi nên tôi về sớm."
+          }
+        },
+        {
+          "jp": "日本[にほん]の 歌[うた]が 好[す]きですから、 日本語[にほんご]を 勉強[べんきょう]します。",
+          "marks": [
+            {
+              "text": "日本[にほん]の 歌[うた]が 好[す]きです",
+              "slot": "S1"
+            },
+            {
+              "text": "から"
+            },
+            {
+              "text": "日本語[にほんご]を 勉強[べんきょう]します",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "I like Japanese songs, so I study Japanese.",
+            "vi": "Vì tôi thích các bài hát Nhật nên tôi học tiếng Nhật."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Lý do + *から*、 việc"
+        ],
+        "usage": [
+          {
+            "text": "から đặt ở cuối câu nêu lý do, không đặt ở đầu như chữ \"vì\" trong tiếng Việt.",
+            "compare": {
+              "right": "暑[あつ]いですから、 ビールを 飲[の]みます。",
+              "wrong": "から 暑[あつ]いです、 ビールを 飲[の]みます。"
+            }
+          },
+          {
+            "text": "Có thể nói việc trước, rồi nói lý do ở câu sau.",
+            "example": {
+              "jp": "きょうは うちへ 帰[かえ]ります。 用事[ようじ]が ありますから。",
+              "vi": "Hôm nay tôi về nhà. Vì tôi có việc bận."
+            }
+          },
+          {
+            "text": "から ở bài 4 đứng sau giờ hay nơi chốn thì nghĩa là \"từ\". Đứng sau です, ます thì nghĩa là \"vì\"."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/no-time-no-tv-v1.webp",
         "width": 800,
@@ -270,8 +537,8 @@
         "vi": "どうして〜か。…〜から"
       },
       "explanation": {
-        "en": "どうして asks for the reason; the answer ends in から: どうして 来[き]ませんでしたか。… 忙[いそが]しかったですから.",
-        "vi": "Từ nghi vấn どうして dùng để hỏi nguyên nhân, lý do ('Tại sao?'). Khi trả lời lý do, luôn kết thúc câu bằng から ('Vì...')."
+        "en": "どうして asks for the reason; the answer ends in から: どうして 来[き]ませんでしたか。… 用事[ようじ]が ありましたから.",
+        "vi": "Dùng để hỏi lý do. Câu trả lời kết thúc bằng から."
       },
       "examples": [
         {
@@ -288,11 +555,71 @@
             }
           ],
           "translation": {
-            "en": "Why aren't you drinking? …Because I have work tomorrow.",
-            "vi": "Tại sao bạn không uống rượu? …Vì ngày mai tôi có công việc."
+            "en": "Why aren't you drinking? — Because I have work tomorrow.",
+            "vi": "Sao bạn không uống rượu? — Vì mai tôi phải đi làm."
+          }
+        },
+        {
+          "jp": "どうして けさ 新聞[しんぶん]を 読[よ]みませんでしたか。…時間[じかん]がありませんでしたから。",
+          "marks": [
+            {
+              "text": "どうして"
+            },
+            {
+              "text": "か"
+            },
+            {
+              "text": "から"
+            }
+          ],
+          "translation": {
+            "en": "Why didn't you read the paper this morning? — Because I had no time.",
+            "vi": "Sao sáng nay bạn không đọc báo? — Vì tôi không có thời gian."
+          }
+        },
+        {
+          "jp": "どうして 日本語[にほんご]を 勉強[べんきょう]しますか。…日本[にほん]が 好[す]きですから。",
+          "marks": [
+            {
+              "text": "どうして"
+            },
+            {
+              "text": "か"
+            },
+            {
+              "text": "から"
+            }
+          ],
+          "translation": {
+            "en": "Why do you study Japanese? — Because I like Japan.",
+            "vi": "Sao bạn học tiếng Nhật? — Vì tôi thích Nhật Bản."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*どうして* + câu *か* → Lý do + *から*"
+        ],
+        "usage": [
+          {
+            "text": "Trả lời thì chỉ cần nêu lý do rồi thêm から, không phải nói lại cả câu."
+          },
+          {
+            "text": "Hỏi lại ngắn gọn lý do của điều vừa nghe thì nói どうしてですか.",
+            "example": {
+              "jp": "あしたは 休[やす]みます。…どうしてですか。…用事[ようじ]が ありますから。",
+              "vi": "Mai tôi nghỉ. — Sao vậy? — Vì tôi có việc bận."
+            }
+          },
+          {
+            "text": "Được rủ mà không đi thì nên nói lý do kèm すみません.",
+            "example": {
+              "jp": "すみません、 時間[じかん]が ありませんから。",
+              "vi": "Xin lỗi, vì tôi không có thời gian."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/why-dont-you-drink-v1.webp",
         "width": 800,

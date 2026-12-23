@@ -4,7 +4,7 @@
 // translation-data.test.ts import buildTranslation() để biết dữ liệu đã commit còn khớp bản sinh lại hay không.
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,7 +35,7 @@ const conjugating = (token) => token.pos === '動詞' || token.pos === '形容�
 
 // Tên riêng đã đọc thủ công trong các ví dụ (kana hoặc chữ Hán có furigana đủ). Không tin nhãn 固有名詞 của kuromoji:
 // nó từng gắn nhãn sai 金 (お金) và 夏海 (夏 + 海).
-export const PROPER_NAMES = ['マイク', 'ミラー', 'サントス', 'マリア', 'ワット', 'ペキン', 'ハノイ', 'イタリア', 'ディズニーランド',
+export const PROPER_NAMES = ['マイ', 'マイク', 'ミラー', 'サントス', 'マリア', 'ワット', 'ペキン', 'ハノイ', 'イタリア', 'ディズニーランド',
   'テレサ', 'グプタ', 'カリナ', '東京', '山田', '木村', '田中', '京都', '甲子園', '富士山', '奈良', '千葉', '大阪', '神戸', '梅田', '大学前', '北海道'];
 // Danh từ chức năng do chính mẫu ngữ pháp dạy, không nằm trong vocab: の thay danh từ (bài 2), こと (18), とき (23).
 export const GRAMMAR_NOUNS = { の: 2, こと: 18, とき: 23 };
@@ -317,6 +317,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   // Mỗi câu một dòng: diff gọn, file nhỏ hơn nhiều so với thụt dòng đầy đủ.
   const lines = output.sentences.map((sentence) => `    ${JSON.stringify(sentence)}`).join(',\n');
   writeFileSync(path.join(data, 'translation.json'), `{\n  "version": ${JSON.stringify(output.version)},\n  "properNames": ${JSON.stringify(output.properNames)},\n  "sentences": [\n${lines}\n  ]\n}\n`);
+  mkdirSync(path.join(root, '.work/20261027-translation-reflex'), { recursive: true });
   writeFileSync(path.join(root, '.work/20261027-translation-reflex/build-log.json'), `${JSON.stringify(log, null, 2)}\n`);
   console.log({ grammarCount: log.grammarCount, vocabCount: log.total - log.grammarCount, dupes: log.dupes, rejected: log.rejected.length, names: log.names.length });
 }

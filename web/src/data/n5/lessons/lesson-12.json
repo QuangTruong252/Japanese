@@ -15,7 +15,7 @@
       "id": "pasado-nominal",
       "title": {
         "en": "Past of noun sentences and -な adjectives",
-        "vi": "Thời quá khứ của Danh từ và Tính từ đuôi な"
+        "vi": "N ／ A-な でした — Nói chuyện đã qua với danh từ, tính từ đuôi な"
       },
       "pattern": {
         "vi": "N／A-な でした ／ じゃありませんでした"
@@ -26,7 +26,7 @@
       ],
       "explanation": {
         "en": "The past of です is でした and the past of じゃありません is じゃありませんでした. It works the same for nouns and -な adjectives: 雨[あめ]でした (it was rainy), 暇[ひま]じゃありませんでした (I wasn't free).",
-        "vi": "Thời quá khứ: khẳng định đổi です thành でした; phủ định đổi じゃありません thành じゃありませんでした (hoặc ではありませんでした)."
+        "vi": "Dùng để nói một việc, một trạng thái đã qua với danh từ và tính từ đuôi な."
       },
       "examples": [
         {
@@ -60,8 +60,83 @@
             "en": "I wasn't free last week.",
             "vi": "Tuần trước tôi không rảnh."
           }
+        },
+        {
+          "jp": "お 祭[まつ]りは にぎやかでした。",
+          "marks": [
+            {
+              "text": "にぎやか",
+              "slot": "A-な"
+            },
+            {
+              "text": "でした"
+            }
+          ],
+          "translation": {
+            "en": "The festival was lively.",
+            "vi": "Lễ hội rất nhộn nhịp."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N ／ A-な + *でした*",
+          "N ／ A-な + *じゃありませんでした*"
+        ],
+        "table": {
+          "headers": [
+            "Hiện tại",
+            "Đã qua"
+          ],
+          "groups": [
+            {
+              "label": "Danh từ",
+              "rows": [
+                [
+                  "雨[あめ]*です*",
+                  "雨[あめ]*でした*"
+                ],
+                [
+                  "雨[あめ]*じゃありません*",
+                  "雨[あめ]*じゃありませんでした*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi な",
+              "rows": [
+                [
+                  "静[しず]か*です*",
+                  "静[しず]か*でした*"
+                ],
+                [
+                  "静[しず]か*じゃありません*",
+                  "静[しず]か*じゃありませんでした*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Phủ định đã qua: chỉ cần thêm でした vào sau じゃありません."
+          },
+          {
+            "text": "Tiếng Việt không đổi \"là\" theo thời gian, nên hay quên đổi です.",
+            "compare": {
+              "right": "きのうは 休[やす]みでした。",
+              "wrong": "きのうは 休[やす]みです。"
+            }
+          },
+          {
+            "text": "Viết hoặc nói trang trọng thì dùng ではありませんでした.",
+            "example": {
+              "jp": "きのうは 雨[あめ]ではありませんでした。",
+              "vi": "Hôm qua trời không mưa."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/rainy-yesterday-v1.webp",
         "width": 800,
@@ -75,7 +150,7 @@
       "id": "pasado-adjetivo-i",
       "title": {
         "en": "Past of -い adjectives",
-        "vi": "Thời quá khứ của Tính từ đuôi い"
+        "vi": "A-い → 〜かったです ／ 〜くなかったです — Nói chuyện đã qua với tính từ đuôi い"
       },
       "pattern": {
         "vi": "A-い → 〜かったです ／ 〜くなかったです"
@@ -85,7 +160,7 @@
       ],
       "explanation": {
         "en": "-い adjectives conjugate the past themselves: 暑[あつ]い → 暑[あつ]かったです (it was hot), 暑[あつ]くなかったです (it wasn't hot). The past of いい is よかったです.",
-        "vi": "Tính từ đuôi い ở quá khứ: bỏ い thêm かったです (khẳng định); bỏ い thêm くなかったです (phủ định). Chú ý riêng いい đổi thành よかった / よくなかった."
+        "vi": "Dùng để nói cảm nhận hoặc trạng thái đã qua với tính từ đuôi い."
       },
       "examples": [
         {
@@ -119,8 +194,77 @@
             "en": "The weather wasn't good.",
             "vi": "Thời tiết không được tốt."
           }
+        },
+        {
+          "jp": "きのうは 寒[さむ]くなかったです。",
+          "marks": [
+            {
+              "text": "寒[さむ]",
+              "slot": "A-い"
+            },
+            {
+              "text": "くなかったです"
+            }
+          ],
+          "translation": {
+            "en": "It wasn't cold yesterday.",
+            "vi": "Hôm qua trời không lạnh."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "A-い (bỏ い) + *かったです*",
+          "A-い (bỏ い) + *くなかったです*"
+        ],
+        "table": {
+          "headers": [
+            "Hiện tại",
+            "Đã qua"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "暑[あつ]*いです*",
+                  "暑[あつ]*かったです*"
+                ],
+                [
+                  "暑[あつ]*くないです*",
+                  "暑[あつ]*くなかったです*"
+                ],
+                [
+                  "*いいです*",
+                  "*よかったです*"
+                ],
+                [
+                  "*よくないです*",
+                  "*よくなかったです*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Không thêm でした vào sau tính từ đuôi い.",
+            "compare": {
+              "right": "旅行[りょこう]は 楽[たの]しかったです。",
+              "wrong": "旅行[りょこう]は 楽[たの]しいでした。"
+            }
+          },
+          {
+            "text": "いい đổi thành よかったです, không có dạng いかったです."
+          },
+          {
+            "text": "Hỏi đã thấy thế nào thì dùng どうでしたか.",
+            "example": {
+              "jp": "パーティーは どうでしたか。…とても 楽[たの]しかったです。",
+              "vi": "Bữa tiệc thế nào? — Rất vui."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/fun-trip-photos-v1.webp",
         "width": 800,
@@ -146,7 +290,7 @@
       ],
       "explanation": {
         "en": "より marks what you compare against: この 車[くるま]は あの 車[くるま]より 大[おお]きいです (this car is bigger than that one).",
-        "vi": "Cấu trúc so sánh tính chất giữa hai sự vật: 'N1 thì A hơn N2'. Danh từ sau より là đối tượng làm chuẩn để so sánh."
+        "vi": "Dùng để nói N1 hơn N2 về điểm nào đó."
       },
       "examples": [
         {
@@ -178,8 +322,92 @@
             "en": "The plane is faster than the ship.",
             "vi": "Máy bay nhanh hơn tàu thủy."
           }
+        },
+        {
+          "jp": "きょうは きのうより 寒[さむ]いです。",
+          "marks": [
+            {
+              "text": "きょう",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "きのう",
+              "slot": "N2"
+            },
+            {
+              "text": "より"
+            },
+            {
+              "text": "寒[さむ]い",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Today is colder than yesterday.",
+            "vi": "Hôm nay lạnh hơn hôm qua."
+          }
+        },
+        {
+          "jp": "この 部屋[へや]は 私[わたし]の 部屋[へや]より 大[おお]きいです。",
+          "marks": [
+            {
+              "text": "この 部屋[へや]",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "私[わたし]の 部屋[へや]",
+              "slot": "N2"
+            },
+            {
+              "text": "より"
+            },
+            {
+              "text": "大[おお]きい",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "This room is bigger than mine.",
+            "vi": "Phòng này to hơn phòng tôi."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *は* N2 *より* A です"
+        ],
+        "usage": [
+          {
+            "text": "Thứ đem ra so đứng ngay trước より. Tính từ giữ nguyên, không cần từ \"hơn\"."
+          },
+          {
+            "text": "Chênh nhiều thì thêm ずっと, chênh ít thì thêm 少[すこ]し.",
+            "example": {
+              "jp": "東京[とうきょう]は 京都[きょうと]より ずっと 大[おお]きいです。",
+              "vi": "Tokyo lớn hơn Kyoto nhiều."
+            }
+          },
+          {
+            "text": "Không dùng とても trong câu so sánh.",
+            "compare": {
+              "right": "新幹線[しんかんせん]は バスより ずっと 速[はや]いです。",
+              "wrong": "新幹線[しんかんせん]は バスより とても 速[はや]いです。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/airplane-faster-than-ship-v1.webp",
         "width": 800,
@@ -193,7 +421,7 @@
       "id": "dochira-ga",
       "title": {
         "en": "N1 と N2 と どちらが A ですか — comparing two",
-        "vi": "N1 と N2 と どちらが A ですか — Câu hỏi so sánh giữa hai đối tượng"
+        "vi": "N1 と N2 と どちらが A ですか — Hỏi trong hai thứ, cái nào hơn"
       },
       "pattern": {
         "vi": "N1 と N2 と どちらが A ですか。…N の ほうが A です"
@@ -206,7 +434,7 @@
       ],
       "explanation": {
         "en": "To ask which of two things is more…, you use どちら, whatever the category. You answer with 〜の ほうが: サッカーと 野球[やきゅう]と どちらが おもしろいですか。…サッカーの ほうが おもしろいです. If they are equal: どちらも (both).",
-        "vi": "Dùng để hỏi so sánh xem giữa N1 và N2 cái nào có tính chất A hơn. Khi trả lời dùng cấu trúc: 'N の ほうが A です' (N thì A hơn)."
+        "vi": "Đưa ra hai thứ rồi hỏi thứ nào hơn. Trả lời bằng N の ほうが."
       },
       "examples": [
         {
@@ -249,11 +477,124 @@
             }
           ],
           "translation": {
-            "en": "Which do you prefer, summer or winter? …I prefer summer.",
-            "vi": "Giữa mùa hè và mùa đông bạn thích mùa nào hơn? …Tôi thích mùa hè hơn."
+            "en": "Which do you prefer, summer or winter? — I prefer summer.",
+            "vi": "Mùa hè và mùa đông, bạn thích mùa nào hơn? — Tôi thích mùa hè hơn."
+          }
+        },
+        {
+          "jp": "電車[でんしゃ]と バスと どちらが 速[はや]いですか。…電車[でんしゃ]の ほうが 速[はや]いです。",
+          "marks": [
+            {
+              "text": "電車[でんしゃ]",
+              "slot": "N1"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "バス",
+              "slot": "N2"
+            },
+            {
+              "text": "と どちらが"
+            },
+            {
+              "text": "速[はや]い",
+              "slot": "A"
+            },
+            {
+              "text": "ですか"
+            },
+            {
+              "text": "電車[でんしゃ]",
+              "slot": "N"
+            },
+            {
+              "text": "の ほうが"
+            },
+            {
+              "text": "速[はや]い",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Which is faster, the train or the bus? — The train is.",
+            "vi": "Tàu điện và xe buýt, cái nào nhanh hơn? — Tàu điện nhanh hơn."
+          }
+        },
+        {
+          "jp": "コーヒーと 紅茶[こうちゃ]と どちらが いいですか。…紅茶[こうちゃ]の ほうが いいです。",
+          "marks": [
+            {
+              "text": "コーヒー",
+              "slot": "N1"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "紅茶[こうちゃ]",
+              "slot": "N2"
+            },
+            {
+              "text": "と どちらが"
+            },
+            {
+              "text": "いい",
+              "slot": "A"
+            },
+            {
+              "text": "ですか"
+            },
+            {
+              "text": "紅茶[こうちゃ]",
+              "slot": "N"
+            },
+            {
+              "text": "の ほうが"
+            },
+            {
+              "text": "いい",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Which would you like, coffee or tea? — Tea, please.",
+            "vi": "Bạn dùng cà phê hay hồng trà? — Tôi chọn hồng trà."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *と* N2 *と* *どちらが* A ですか",
+          "N の *ほうが* A です"
+        ],
+        "usage": [
+          {
+            "text": "Chỉ có hai thứ thì dùng どちら, dù là người, đồ vật, nơi chốn hay thời gian.",
+            "compare": {
+              "right": "春[はる]と 秋[あき]と どちらが 好[す]きですか。",
+              "wrong": "春[はる]と 秋[あき]と いつが 好[す]きですか。"
+            }
+          },
+          {
+            "text": "Hai thứ như nhau thì trả lời どちらも.",
+            "example": {
+              "jp": "肉[にく]と 魚[さかな]と どちらが 好[す]きですか。…どちらも 好[す]きです。",
+              "vi": "Thịt và cá, bạn thích cái nào hơn? — Tôi thích cả hai."
+            }
+          },
+          {
+            "text": "Trả lời có thể bỏ phần đã rõ, chỉ cần nói 〜の ほうが 好[す]きです."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/summer-or-winter-v1.webp",
         "width": 800,
@@ -267,7 +608,7 @@
       "id": "ichiban",
       "title": {
         "en": "N（の 中[なか]）で 〜が いちばん A です — superlative",
-        "vi": "N（の 中[なか]）で 何／どこ／誰／いつ が いちばん A ですか — So sánh nhất"
+        "vi": "N で 何[なに]が いちばん A ですか — Cái nào nhất"
       },
       "pattern": {
         "vi": "N（の 中[なか]）で 何[なに]／どこ／誰[だれ]／いつ が いちばん A ですか"
@@ -278,7 +619,7 @@
       ],
       "explanation": {
         "en": "いちばん expresses the superlative within a group: 日本[にほん] 料理[りょうり]（の 中[なか]）で 何[なに]が いちばん おいしいですか. The question word changes depending on whether you ask about a thing, a place, a person or a time.",
-        "vi": "Cấu trúc so sánh nhất trong một phạm vi N ('Trong số N, cái nào/ở đâu/ai/khi nào là A nhất?'). Trả lời bằng: '...がいちばん A です'."
+        "vi": "Dùng để hỏi trong cả nhóm, cái nào, nơi nào, ai, khi nào là nhất."
       },
       "examples": [
         {
@@ -316,11 +657,129 @@
             }
           ],
           "translation": {
-            "en": "When is it coldest in the year? …In February.",
-            "vi": "Trong một năm khi nào lạnh nhất? …Tháng 2 là lạnh nhất."
+            "en": "When is it coldest in the year? — In February.",
+            "vi": "Trong một năm, lúc nào lạnh nhất? — Tháng 2 lạnh nhất."
+          }
+        },
+        {
+          "jp": "日本[にほん]の 料理[りょうり]の 中[なか]で 何[なに]がいちばん おいしいですか。…てんぷらがいちばん おいしいです。",
+          "marks": [
+            {
+              "text": "日本[にほん]の 料理[りょうり]",
+              "slot": "N"
+            },
+            {
+              "text": "の 中[なか]で 何[なに]がいちばん"
+            },
+            {
+              "text": "おいしい",
+              "slot": "A"
+            },
+            {
+              "text": "ですか"
+            },
+            {
+              "text": "がいちばん"
+            },
+            {
+              "text": "おいしい",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Which Japanese dish is the most delicious? — Tempura.",
+            "vi": "Trong các món Nhật, món nào ngon nhất? — Tempura ngon nhất."
+          }
+        },
+        {
+          "jp": "クラスで 誰[だれ]がいちばん 歌[うた]が 上手[じょうず]ですか。…マイさんがいちばん 上手[じょうず]です。",
+          "marks": [
+            {
+              "text": "クラス",
+              "slot": "N"
+            },
+            {
+              "text": "で 誰[だれ]がいちばん"
+            },
+            {
+              "text": "上手[じょうず]",
+              "slot": "A"
+            },
+            {
+              "text": "ですか"
+            },
+            {
+              "text": "がいちばん"
+            },
+            {
+              "text": "上手[じょうず]",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Who is the best singer in the class? — Mai is.",
+            "vi": "Trong lớp ai hát hay nhất? — Mai hát hay nhất."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N (の 中[なか])*で* + từ để hỏi + *が* *いちばん* A ですか"
+        ],
+        "table": {
+          "headers": [
+            "Hỏi về",
+            "Từ để hỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Đồ vật, món ăn",
+                  "*何[なに]*が いちばん 好[す]きですか。"
+                ],
+                [
+                  "Nơi chốn",
+                  "*どこ*が いちばん きれいですか。"
+                ],
+                [
+                  "Người",
+                  "*誰[だれ]*が いちばん 上手[じょうず]ですか。"
+                ],
+                [
+                  "Thời gian",
+                  "*いつ*が いちばん 暑[あつ]いですか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Trong hai thứ thì dùng どちら. Từ ba thứ trở lên mới dùng いちばん."
+          },
+          {
+            "text": "Từ để hỏi đi với が, câu trả lời cũng đi với が.",
+            "example": {
+              "jp": "家族[かぞく]で 誰[だれ]が いちばん 忙[いそが]しいですか。…母[はは]が いちばん 忙[いそが]しいです。",
+              "vi": "Trong nhà ai bận nhất? — Mẹ tôi bận nhất."
+            }
+          },
+          {
+            "text": "Phạm vi đi với で, không đi với に.",
+            "compare": {
+              "right": "世界[せかい]で いちばん 高[たか]い 山[やま]です。",
+              "wrong": "世界[せかい]に いちばん 高[たか]い 山[やま]です。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/coldest-month-v1.webp",
         "width": 800,
@@ -334,7 +793,7 @@
       "id": "no-sustituto-12",
       "title": {
         "en": "A の — \"the (adjective) one\"",
-        "vi": "の thay thế cho danh từ sau tính từ"
+        "vi": "A の — «Cái … », khỏi nhắc lại danh từ"
       },
       "pattern": {
         "vi": "A-い／A-な の"
@@ -345,7 +804,7 @@
       ],
       "explanation": {
         "en": "の also stands in for the noun after an adjective, so you don't repeat it: 大[おお]きいのを ください (the big one, please).",
-        "vi": "Dùng の thay cho danh từ đã được nhắc trước đó để tránh lặp từ (ví dụ: 黒い本 → 黒いの cuốn màu đen)."
+        "vi": "Khi đã rõ đang nói về món gì, dùng tính từ + の thay cho cả cụm."
       },
       "examples": [
         {
@@ -360,11 +819,92 @@
             }
           ],
           "translation": {
-            "en": "Which bag is it? …The black one.",
-            "vi": "Chiếc cặp như thế nào vậy? …Là chiếc màu đen."
+            "en": "What kind of bag is it? — A black one.",
+            "vi": "Cái cặp như thế nào? — Cái màu đen."
+          }
+        },
+        {
+          "jp": "どちらの かばんが いいですか。…小[ちい]さいのがいいです。",
+          "marks": [
+            {
+              "text": "小[ちい]さい",
+              "slot": "A-い"
+            },
+            {
+              "text": "の"
+            }
+          ],
+          "translation": {
+            "en": "Which bag would you like? — The small one.",
+            "vi": "Bạn thích cái cặp nào hơn? — Tôi thích cái nhỏ."
+          }
+        },
+        {
+          "jp": "どんな 傘[かさ]が いいですか。…きれいなのがいいです。",
+          "marks": [
+            {
+              "text": "きれい",
+              "slot": "A-な"
+            },
+            {
+              "text": "の"
+            }
+          ],
+          "translation": {
+            "en": "What kind of umbrella would you like? — A pretty one.",
+            "vi": "Bạn thích ô như thế nào? — Tôi thích cái đẹp."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "A-い + *の*",
+          "A-な + *な* + *の*"
+        ],
+        "table": {
+          "headers": [
+            "Nói đủ",
+            "Nói gọn"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "赤[あか]い シャツ",
+                  "赤[あか]い*の*"
+                ],
+                [
+                  "きれいな シャツ",
+                  "きれいな*の*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chỉ thêm の khi thay cho danh từ. Còn danh từ ở đó thì không thêm.",
+            "compare": {
+              "right": "黒[くろ]い かばんです。",
+              "wrong": "黒[くろ]いの かばんです。"
+            }
+          },
+          {
+            "text": "Ở bài 2, の thay danh từ sau tên người. Ở đây の đứng sau tính từ.",
+            "example": {
+              "jp": "それは 私[わたし]のです。",
+              "vi": "Cái đó là của tôi."
+            }
+          },
+          {
+            "text": "Hay dùng khi mua sắm, chọn đồ.",
+            "example": {
+              "jp": "大[おお]きいのを ください。",
+              "vi": "Cho tôi cái to."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/the-black-one-v1.webp",
         "width": 800,

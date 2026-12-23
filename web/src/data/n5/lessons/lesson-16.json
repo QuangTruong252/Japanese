@@ -15,20 +15,20 @@
       "id": "te-encadenar",
       "title": {
         "en": "V1 て、V2 — actions in sequence",
-        "vi": "Nối các hành động và tính từ: V1 て、V2 て… ／ A-くて／A-で"
+        "vi": "V て、V て… ／ A-くて ／ A-で — Nối nhiều việc, nhiều tính chất"
       },
       "pattern": {
-        "vi": "V1 て、V2 て、… ／ A-くて／A-なで、〜"
+        "vi": "V1 て、V2 て、… ／ A-い → 〜くて ／ A-な[な] → 〜で"
       },
       "slots": [
         "V1",
         "V2",
-        "A-",
+        "A-い",
         "A-な"
       ],
       "explanation": {
         "en": "The て form chains actions in chronological order: 朝[あさ] 起[お]きて、シャワーを 浴[あ]びて、 会社[かいしゃ]へ 行[い]きます. Adjectives chain too: -い ones with 〜くて (安[やす]くておいしい), and -な ones and nouns with で (ハンサムで 親切[しんせつ]です).",
-        "vi": "Dùng thể て để nối các hành động diễn ra theo trình tự thời gian ('làm V1 rồi làm V2'). Để nối tính từ: tính từ đuôi い đổi thành 〜くて, tính từ đuôi な đổi thành 〜で."
+        "vi": "Nối nhiều việc làm lần lượt, hoặc nối nhiều đặc điểm, trong cùng một câu."
       },
       "examples": [
         {
@@ -48,7 +48,7 @@
           ],
           "translation": {
             "en": "On Sunday I went shopping and saw a film.",
-            "vi": "Chủ nhật tôi đã đi mua sắm rồi xem phim."
+            "vi": "Chủ nhật tôi đi mua sắm rồi xem phim."
           }
         },
         {
@@ -64,10 +64,95 @@
           ],
           "translation": {
             "en": "Nara is a quiet, beautiful town.",
-            "vi": "Nara là một thành phố yên tĩnh và xinh đẹp."
+            "vi": "Nara là thành phố yên tĩnh và đẹp."
+          }
+        },
+        {
+          "jp": "この 部屋[へや]は 明[あか]るくて、 広[ひろ]いです。",
+          "marks": [
+            {
+              "text": "明[あか]る",
+              "slot": "A-い"
+            },
+            {
+              "text": "くて、"
+            }
+          ],
+          "translation": {
+            "en": "This room is bright and spacious.",
+            "vi": "Phòng này sáng và rộng."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V1 thể て、 V2 thể て、… V cuối",
+          "A-い (bỏ い) + *くて*、 …",
+          "A-な ／ N + *で*、 …"
+        ],
+        "table": {
+          "headers": [
+            "Câu rời",
+            "Nối lại"
+          ],
+          "groups": [
+            {
+              "label": "Động từ",
+              "rows": [
+                [
+                  "起[お]きます。 シャワーを 浴[あ]びます。",
+                  "起[お]き*て*、 シャワーを 浴[あ]びます。"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi い",
+              "rows": [
+                [
+                  "若[わか]いです。 元気[げんき]です。",
+                  "若[わか]*くて*、 元気[げんき]です。"
+                ],
+                [
+                  "いいです。 安[やす]いです。",
+                  "*よくて*、 安[やす]いです。"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ đuôi な, danh từ",
+              "rows": [
+                [
+                  "静[しず]かです。 きれいです。",
+                  "静[しず]か*で*、 きれいです。"
+                ],
+                [
+                  "学生[がくせい]です。 19 歳[さい]です。",
+                  "学生[がくせい]*で*、 19 歳[さい]です。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chỉ động từ hoặc tính từ cuối câu cho biết việc đã qua hay chưa.",
+            "example": {
+              "jp": "けさ ジョギングを して、 シャワーを 浴[あ]びました。",
+              "vi": "Sáng nay tôi chạy bộ rồi tắm vòi sen."
+            }
+          },
+          {
+            "text": "Kể nhiều việc thì phải theo đúng thứ tự trước sau."
+          },
+          {
+            "text": "Một ý khen, một ý chê thì không nối kiểu này mà dùng が.",
+            "compare": {
+              "right": "この 部屋[へや]は 広[ひろ]いですが、 暗[くら]いです。",
+              "wrong": "この 部屋[へや]は 広[ひろ]くて、 暗[くら]いです。"
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/shopping-then-movie-v1.webp",
         "width": 800,
@@ -81,7 +166,7 @@
       "id": "te-kara",
       "title": {
         "en": "V1 てから、V2 — \"after…\"",
-        "vi": "V1 てから、V2 — «Sau khi làm V1 thì làm V2»"
+        "vi": "V1 てから、V2 — «Làm V1 xong rồi mới V2»"
       },
       "pattern": {
         "vi": "V1 てから、V2"
@@ -92,7 +177,7 @@
       ],
       "explanation": {
         "en": "〜てから stresses that the second action happens once the first is finished: 仕事[しごと]が 終[お]わってから、 泳[およ]ぎに 行[い]きます.",
-        "vi": "Biểu thị hành động V2 được tiến hành sau khi hành động V1 đã hoàn thành trọn vẹn. Thời của cả câu được quyết định ở động từ cuối cùng V2."
+        "vi": "Dùng khi muốn nói rõ việc 1 phải xong trước rồi mới đến việc 2."
       },
       "examples": [
         {
@@ -112,10 +197,94 @@
           ],
           "translation": {
             "en": "After putting the money in, press the button.",
-            "vi": "Sau khi nhét tiền vào thì hãy nhấn nút."
+            "vi": "Cho tiền vào rồi hãy bấm nút."
+          }
+        },
+        {
+          "jp": "宿題[しゅくだい]を してから、 テレビを 見[み]ます。",
+          "marks": [
+            {
+              "text": "宿題[しゅくだい]を し",
+              "slot": "V1"
+            },
+            {
+              "text": "てから"
+            },
+            {
+              "text": "テレビを 見[み]ます",
+              "slot": "V2"
+            }
+          ],
+          "translation": {
+            "en": "I watch TV after doing my homework.",
+            "vi": "Làm bài tập xong tôi mới xem tivi."
+          }
+        },
+        {
+          "jp": "シャワーを 浴[あ]びてから、 寝[ね]ます。",
+          "marks": [
+            {
+              "text": "シャワーを 浴[あ]び",
+              "slot": "V1"
+            },
+            {
+              "text": "てから"
+            },
+            {
+              "text": "寝[ね]ます",
+              "slot": "V2"
+            }
+          ],
+          "translation": {
+            "en": "I go to bed after taking a shower.",
+            "vi": "Tắm vòi sen xong tôi mới đi ngủ."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V1 thể て + *から*、 V2"
+        ],
+        "table": {
+          "headers": [
+            "Cách nối",
+            "Khi nào dùng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "お 金[かね]を 入[い]れ*て*、 ボタンを 押[お]します。",
+                  "Kể lần lượt các việc"
+                ],
+                [
+                  "お 金[かね]を 入[い]れ*てから*、 ボタンを 押[お]します。",
+                  "Nói rõ phải cho tiền vào trước"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Việc đã qua hay chưa thì chỉ đổi ở động từ cuối.",
+            "example": {
+              "jp": "大学[だいがく]を 出[で]てから、 会社[かいしゃ]に 入[はい]りました。",
+              "vi": "Ra trường xong tôi vào làm công ty."
+            }
+          },
+          {
+            "text": "Trong một câu chỉ dùng てから một lần."
+          },
+          {
+            "text": "Trước から phải là thể て. Dùng ますから thì thành \"vì\".",
+            "example": {
+              "jp": "晩[ばん]ごはんを 食[た]べてから、 勉強[べんきょう]します。",
+              "vi": "Ăn tối xong tôi mới học bài."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/coin-then-button-v1.webp",
         "width": 800,
@@ -129,7 +298,7 @@
       "id": "wa-ga",
       "title": {
         "en": "N1 は N2 が A — describing a part",
-        "vi": "N1 は N2 が A です — Miêu tả đặc điểm bộ phận"
+        "vi": "N1 は N2 が A です — Tả một điểm của người, đồ vật, nơi chốn"
       },
       "pattern": {
         "vi": "N1 は N2 が A です"
@@ -141,7 +310,7 @@
       ],
       "explanation": {
         "en": "To describe a feature of part of the topic you use は…が…: 大阪[おおさか]は 食[た]べ 物[もの]が おいしいです (the food in Osaka is delicious), マリアさんは 髪[かみ]が 長[なが]いです.",
-        "vi": "N1 là chủ đề của câu (người, động vật, địa điểm), N2 là một bộ phận, thuộc tính hoặc đặc điểm nổi bật gắn liền với N1, và A là tính từ miêu tả đặc điểm đó."
+        "vi": "Dùng để tả một bộ phận hoặc một điểm của ai, của nơi nào: tóc dài, đồ ăn ngon…"
       },
       "examples": [
         {
@@ -171,10 +340,101 @@
           ],
           "translation": {
             "en": "Mr. Miller is tall.",
-            "vi": "Anh Miller có vóc dáng cao ráo."
+            "vi": "Anh Miller cao."
+          }
+        },
+        {
+          "jp": "象[ぞう]は 鼻[はな]が 長[なが]いです。",
+          "marks": [
+            {
+              "text": "象[ぞう]",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "鼻[はな]",
+              "slot": "N2"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "長[なが]い",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Elephants have long trunks.",
+            "vi": "Voi có vòi dài."
+          }
+        },
+        {
+          "jp": "日本[にほん]は 山[やま]が 多[おお]いです。",
+          "marks": [
+            {
+              "text": "日本[にほん]",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "山[やま]",
+              "slot": "N2"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "多[おお]い",
+              "slot": "A"
+            },
+            {
+              "text": "です"
+            }
+          ],
+          "translation": {
+            "en": "Japan has many mountains.",
+            "vi": "Nhật Bản có nhiều núi."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N1 *は* N2 *が* A です"
+        ],
+        "usage": [
+          {
+            "text": "N1 là người hoặc nơi được nói đến. N2 là một phần của N1."
+          },
+          {
+            "text": "Tiếng Việt nói \"tóc của chị Mai dài\", tiếng Nhật thường nói \"chị Mai thì tóc dài\".",
+            "example": {
+              "jp": "マイさんの お 姉[ねえ]さんは 髪[かみ]が 長[なが]いです。",
+              "vi": "Chị của Mai tóc dài."
+            }
+          },
+          {
+            "text": "Nói về sức khỏe của mình cũng dùng mẫu này.",
+            "example": {
+              "jp": "私[わたし]は 目[め]が 悪[わる]いです。",
+              "vi": "Mắt tôi kém."
+            }
+          },
+          {
+            "text": "Tả nhiều điểm thì nối bằng くて hoặc で.",
+            "example": {
+              "jp": "この 町[まち]は 緑[みどり]が 多[おお]くて、 静[しず]かです。",
+              "vi": "Thị trấn này nhiều cây xanh và yên tĩnh."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/tall-coworker-v1.webp",
         "width": 800,
@@ -188,7 +448,7 @@
       "id": "o-salir",
       "title": {
         "en": "N を 出[で]ます／降[お]ります — the point you leave from",
-        "vi": "N を V (rời khỏi / xuống xe) — Trợ từ を chỉ điểm xuất phát"
+        "vi": "Nơi chốn を V — Rời khỏi, xuống xe"
       },
       "pattern": {
         "en": "N を V (to leave, to get off)",
@@ -200,7 +460,7 @@
       ],
       "explanation": {
         "en": "を also marks the place you leave or get off: 電車[でんしゃ]を 降[お]ります (to get off the train), 大学[だいがく]を 出[で]ます (to graduate).",
-        "vi": "Trợ từ を đứng sau danh từ chỉ nơi chốn biểu thị điểm xuất phát, địa điểm mà chủ thể rời khỏi (xuống tàu/xe: 電車を降ります, rời khỏi nhà: うちを出ます)."
+        "vi": "Dùng để nói ra khỏi nhà, xuống xe, rời một nơi."
       },
       "examples": [
         {
@@ -222,8 +482,96 @@
             "en": "Get off the train at Umeda.",
             "vi": "Hãy xuống tàu điện ở ga Umeda."
           }
+        },
+        {
+          "jp": "毎朝[まいあさ] 7 時[じ]に うちを 出[で]ます。",
+          "marks": [
+            {
+              "text": "うち",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "出[で]ます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I leave home at 7 every morning.",
+            "vi": "Mỗi sáng tôi ra khỏi nhà lúc 7 giờ."
+          }
+        },
+        {
+          "jp": "バスを 降[お]りて、 歩[ある]いて 行[い]きます。",
+          "marks": [
+            {
+              "text": "バス",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "降[お]りて",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I get off the bus and walk.",
+            "vi": "Tôi xuống xe buýt rồi đi bộ."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nơi chốn ／ xe + *を* + 出[で]ます ／ 降[お]ります"
+        ],
+        "table": {
+          "headers": [
+            "Vào, lên: に",
+            "Ra, xuống: を"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "電車[でんしゃ]*に* 乗[の]ります。",
+                  "電車[でんしゃ]*を* 降[お]ります。"
+                ],
+                [
+                  "部屋[へや]*に* 入[はい]ります。",
+                  "部屋[へや]*を* 出[で]ます。"
+                ],
+                [
+                  "大学[だいがく]*に* 入[はい]ります。",
+                  "大学[だいがく]*を* 出[で]ます。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "大学[だいがく]を 出[で]ます nghĩa là tốt nghiệp đại học.",
+            "example": {
+              "jp": "去年[きょねん] 大学[だいがく]を 出[で]ました。",
+              "vi": "Năm ngoái tôi tốt nghiệp đại học."
+            }
+          },
+          {
+            "text": "Xuống ở ga nào thì ga đó đi với で, còn xe đi với を.",
+            "example": {
+              "jp": "次[つぎ]の 駅[えき]で 電車[でんしゃ]を 降[お]ります。",
+              "vi": "Tôi xuống tàu ở ga tiếp theo."
+            }
+          },
+          {
+            "text": "を này không có nghĩa \"ăn cái gì, xem cái gì\", mà chỉ nơi mình rời khỏi."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/get-off-train-v1.webp",
         "width": 800,
@@ -247,7 +595,7 @@
       ],
       "explanation": {
         "en": "どうやって asks about the manner or procedure; the answer chains the steps with the て form.",
-        "vi": "Dùng để hỏi phương thức, cách làm một việc gì đó hoặc chỉ dẫn đường đi từ điểm này đến điểm khác."
+        "vi": "Dùng để hỏi cách làm việc gì, hoặc cách đi đến đâu."
       },
       "examples": [
         {
@@ -265,11 +613,73 @@
             }
           ],
           "translation": {
-            "en": "How do you get to the university? …From Kyoto station I take bus 16 and get off at Daigaku-mae.",
-            "vi": "Đi đến trường đại học bằng cách nào vậy? …Từ ga Kyoto bạn lên xe buýt số 16 rồi xuống ở trạm Daigaku-mae."
+            "en": "How do you get to the university? — From Kyoto station I take bus 16 and get off at Daigaku-mae.",
+            "vi": "Đi đến trường đại học thế nào? — Từ ga Kyoto lên xe buýt số 16 rồi xuống ở Daigaku-mae."
+          }
+        },
+        {
+          "jp": "この 料理[りょうり]は どうやって 作[つく]りますか。",
+          "marks": [
+            {
+              "text": "どうやって"
+            },
+            {
+              "text": "作[つく]り",
+              "slot": "V"
+            },
+            {
+              "text": "ますか"
+            }
+          ],
+          "translation": {
+            "en": "How do you make this dish?",
+            "vi": "Món này nấu thế nào?"
+          }
+        },
+        {
+          "jp": "お 寺[てら]まで どうやって 行[い]きますか。…駅[えき]の 前[まえ]で バスに 乗[の]ってください。",
+          "marks": [
+            {
+              "text": "どうやって"
+            },
+            {
+              "text": "行[い]き",
+              "slot": "V"
+            },
+            {
+              "text": "ますか"
+            }
+          ],
+          "translation": {
+            "en": "How do I get to the temple? — Take a bus from in front of the station.",
+            "vi": "Đi đến chùa thế nào ạ? — Bạn lên xe buýt ở trước nhà ga."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*どうやって* + V *ますか*"
+        ],
+        "usage": [
+          {
+            "text": "Trả lời thường kể từng bước bằng thể て.",
+            "example": {
+              "jp": "この カードは どうやって 使[つか]いますか。…ここに 入[い]れて、 この ボタンを 押[お]します。",
+              "vi": "Thẻ này dùng thế nào? — Cho vào đây rồi bấm nút này."
+            }
+          },
+          {
+            "text": "Khác với どう (thế nào) để hỏi cảm nhận.",
+            "example": {
+              "jp": "日本語[にほんご]の 勉強[べんきょう]は どうですか。",
+              "vi": "Việc học tiếng Nhật thế nào?"
+            }
+          },
+          {
+            "text": "Chỉ hỏi đi bằng xe gì thì dùng 何[なん]で là đủ. どうやって hỏi cả đường đi."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/station-bus-university-v1.webp",
         "width": 800,
@@ -283,7 +693,7 @@
       "id": "dore-dono",
       "title": {
         "en": "どれ／どの N — \"which\" (of three or more)",
-        "vi": "どれ ／ どの N — Xác định đối tượng trong nhóm từ 3 trở lên"
+        "vi": "どれ ／ どの N — «Cái nào?», «… nào?»"
       },
       "pattern": {
         "vi": "どれ ／ どの N"
@@ -293,7 +703,7 @@
       ],
       "explanation": {
         "en": "To choose among three or more options you use どれ (on its own) or どの + noun: どれが 私[わたし]の 傘[かさ]ですか, どの 人[ひと]が 山田[やまだ]さんですか.",
-        "vi": "どれ (cái nào) và どの N (N nào) dùng để hỏi nhằm lựa chọn một đối tượng cụ thể trong một nhóm gồm ba đối tượng trở lên."
+        "vi": "Dùng để hỏi chọn một trong ba thứ trở lên."
       },
       "examples": [
         {
@@ -308,11 +718,80 @@
             }
           ],
           "translation": {
-            "en": "Which one is Mr. Miller? …That tall one.",
-            "vi": "Anh Miller là người nào? …Là cái người cao ráo đằng kia kìa."
+            "en": "Which one is Mr. Miller? — That tall one.",
+            "vi": "Anh Miller là người nào? — Là người cao kia."
+          }
+        },
+        {
+          "jp": "マイさんの 傘[かさ]は どれですか。…あの 青[あお]い 傘[かさ]です。",
+          "marks": [
+            {
+              "text": "どれ"
+            }
+          ],
+          "translation": {
+            "en": "Which umbrella is Mai's? — That blue one.",
+            "vi": "Ô của Mai là cái nào? — Cái ô màu xanh kia."
+          }
+        },
+        {
+          "jp": "どの バスに 乗[の]りますか。…16 番[ばん]の バスです。",
+          "marks": [
+            {
+              "text": "どの"
+            },
+            {
+              "text": "バス",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "Which bus do you take? — The number 16.",
+            "vi": "Bạn lên chuyến xe buýt nào? — Xe số 16."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*どれ* ですか",
+          "*どの* + N ですか"
+        ],
+        "table": {
+          "headers": [
+            "Đứng một mình",
+            "Đi với danh từ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "マイさんの かばんは *どれ*ですか。",
+                  "*どの* かばんが マイさんのですか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chỉ có hai thứ để chọn thì dùng どちら.",
+            "example": {
+              "jp": "コーヒーと 紅茶[こうちゃ]と どちらが いいですか。",
+              "vi": "Cà phê và hồng trà, bạn chọn thứ nào?"
+            }
+          },
+          {
+            "text": "どの phải có danh từ theo sau, giống この, その, あの.",
+            "compare": {
+              "right": "どの 傘[かさ]ですか。",
+              "wrong": "どのですか。"
+            }
+          },
+          {
+            "text": "Hỏi người nào trong nhóm thì dùng どの 人[ひと], không dùng どれ."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/pick-out-tall-person-v1.webp",
         "width": 800,

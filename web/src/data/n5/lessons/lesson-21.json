@@ -15,7 +15,7 @@
       "id": "to-omoimasu",
       "title": {
         "en": "Plain form と 思[おも]います — \"I think that\"",
-        "vi": "S (thể thông thường) と 思[おも]います — Bày tỏ suy nghĩ, ý kiến cá nhân"
+        "vi": "と 思[おも]います — «Tôi nghĩ là …»"
       },
       "pattern": {
         "en": "S (plain form) と 思[おも]います",
@@ -26,7 +26,7 @@
       ],
       "explanation": {
         "en": "The content of the opinion goes in the plain form followed by と 思[おも]います: あした 雨[あめ]が 降[ふ]ると 思[おも]います. With nouns and -な adjectives you add だ: 便利[べんり]だと 思[おも]います.",
-        "vi": "Dùng để bày tỏ quan điểm, phỏng đoán hoặc suy nghĩ cá nhân của người nói ('Tôi nghĩ rằng...'). Mệnh đề đứng trước trợ từ と luôn chia ở thể thông thường."
+        "vi": "Dùng để nói ý kiến của mình, hoặc nói điều mình đoán."
       },
       "examples": [
         {
@@ -45,7 +45,7 @@
           ],
           "translation": {
             "en": "I think the cost of living in Japan is high.",
-            "vi": "Tôi nghĩ rằng vật giá ở Nhật Bản rất đắt đỏ."
+            "vi": "Tôi nghĩ vật giá ở Nhật cao."
           }
         },
         {
@@ -64,10 +64,85 @@
           ],
           "translation": {
             "en": "I think Mr. Miller has already gone home.",
-            "vi": "Tôi nghĩ rằng anh Miller đã về nhà rồi."
+            "vi": "Tôi nghĩ anh Miller về rồi."
+          }
+        },
+        {
+          "jp": "たぶん あした 雨[あめ]が 降[ふ]ると 思[おも]います。",
+          "marks": [
+            {
+              "text": "たぶん あした 雨[あめ]が 降[ふ]る",
+              "slot": "S"
+            },
+            {
+              "text": "と 思[おも]います"
+            }
+          ],
+          "translation": {
+            "en": "I think it will probably rain tomorrow.",
+            "vi": "Tôi nghĩ có lẽ ngày mai trời mưa."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Câu ở thể thông thường + *と* *思[おも]います*"
+        ],
+        "table": {
+          "headers": [
+            "Loại từ",
+            "Ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Động từ",
+                  "雨[あめ]が 降[ふ]る*と* *思[おも]います*。"
+                ],
+                [
+                  "Tính từ đuôi い",
+                  "おもしろい*と* *思[おも]います*。"
+                ],
+                [
+                  "Tính từ đuôi な",
+                  "便利[べんり]*だと* *思[おも]います*。"
+                ],
+                [
+                  "Danh từ",
+                  "いい 人[ひと]*だと* *思[おも]います*。"
+                ],
+                [
+                  "Phủ định",
+                  "来[こ]ない*と* *思[おも]います*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Tính từ đuôi な và danh từ phải có だ trước と.",
+            "compare": {
+              "right": "東京[とうきょう]は 便利[べんり]だと 思[おも]います。",
+              "wrong": "東京[とうきょう]は 便利[べんり]と 思[おも]います。"
+            }
+          },
+          {
+            "text": "Hỏi ý kiến về cái gì thì dùng について どう 思[おも]いますか.",
+            "example": {
+              "jp": "日本[にほん]の 交通[こうつう]に ついて どう 思[おも]いますか。…便利[べんり]だと 思[おも]います。",
+              "vi": "Bạn nghĩ sao về giao thông ở Nhật? — Tôi thấy tiện."
+            }
+          },
+          {
+            "text": "Đồng ý với người khác thì nói 私[わたし]も そう 思[おも]います."
+          },
+          {
+            "text": "Đoán thì hay thêm たぶん (có lẽ) hoặc きっと (chắc chắn)."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/prices-high-v1.webp",
         "width": 800,
@@ -81,19 +156,19 @@
       "id": "to-iimasu",
       "title": {
         "en": "「〜」と 言[い]います — quoting",
-        "vi": "Trích dẫn lời nói: 「…」と 言いました ／ S (thông thường) と 言いました"
+        "vi": "と 言[い]います — Kể lại ai đó nói gì"
       },
       "pattern": {
-        "en": "「direct quote」と 言[い]いました ／ S (plain) と 言[い]っていました",
-        "vi": "「trích dẫn trực tiếp」と 言[い]いました ／ S (thể thông thường) と 言[い]っていました"
+        "en": "「direct quote」と 言[い]いました ／ S (plain) と 言[い]いました",
+        "vi": "「trích dẫn trực tiếp」と 言[い]いました ／ S (thể thông thường) と 言[い]いました"
       },
       "slots": [
         "trích dẫn trực tiếp",
         "S"
       ],
       "explanation": {
-        "en": "と marks what was said. A direct quote goes in Japanese quotation marks 「」; an indirect quote goes in the plain form: 田中[たなか]さんは 来[く]ると 言[い]っていました.",
-        "vi": "Dùng để trích dẫn lời nói của ai đó ('nói rằng...'). Trích dẫn trực tiếp đặt nguyên văn trong ngoặc 「 」; trích dẫn gián tiếp dùng thể thông thường trước trợ từ と."
+        "en": "と marks what was said. A direct quote goes in Japanese quotation marks 「」; an indirect quote goes in the plain form: 田中[たなか]さんは あした 来[く]ると 言[い]いました.",
+        "vi": "Dùng để kể lại lời người khác, hoặc nói trong trường hợp nào thì nói câu gì."
       },
       "examples": [
         {
@@ -112,10 +187,90 @@
           ],
           "translation": {
             "en": "Before going to sleep you say \"oyasuminasai\".",
-            "vi": "Trước khi đi ngủ, người ta sẽ nói «Chúc ngủ ngon»."
+            "vi": "Trước khi ngủ, người Nhật nói \"Oyasuminasai\"."
+          }
+        },
+        {
+          "jp": "マイさんは 来週[らいしゅう] 試験[しけん]が あると 言[い]いました。",
+          "marks": [
+            {
+              "text": "来週[らいしゅう] 試験[しけん]が ある",
+              "slot": "S"
+            },
+            {
+              "text": "と 言[い]いました"
+            }
+          ],
+          "translation": {
+            "en": "Mai said there is an exam next week.",
+            "vi": "Mai nói là tuần sau có thi."
+          }
+        },
+        {
+          "jp": "ごはんを 食[た]べるまえに、 「いただきます」と 言[い]います。",
+          "marks": [
+            {
+              "text": "いただきます",
+              "slot": "trích dẫn trực tiếp"
+            },
+            {
+              "text": "と 言[い]います"
+            }
+          ],
+          "translation": {
+            "en": "Before a meal, people say \"Itadakimasu\".",
+            "vi": "Trước khi ăn cơm, người Nhật nói \"Itadakimasu\"."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "「nguyên lời nói」 + *と* *言[い]います* ／ *言[い]いました*",
+          "Câu ở thể thông thường + *と* *言[い]いました*"
+        ],
+        "table": {
+          "headers": [
+            "Kể nguyên lời",
+            "Kể lại ý"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "「あした 来[き]ます」*と* 言[い]いました。",
+                  "あした 来[く]る*と* 言[い]いました。"
+                ],
+                [
+                  "「忙[いそが]しいです」*と* 言[い]いました。",
+                  "忙[いそが]しい*と* 言[い]いました。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Nguyên lời nói thì để trong ngoặc 「 」 và không đổi gì cả."
+          },
+          {
+            "text": "Kể lại ý thì đổi về thể thông thường. Tính từ đuôi な và danh từ cần có だ.",
+            "example": {
+              "jp": "田中[たなか]さんは 野球[やきゅう]が 好[す]きだと 言[い]いました。",
+              "vi": "Anh Tanaka nói là anh ấy thích bóng chày."
+            }
+          },
+          {
+            "text": "Nói với ai thì người đó đi với に.",
+            "example": {
+              "jp": "先生[せんせい]に 「ありがとうございました」と 言[い]いました。",
+              "vi": "Tôi đã nói với thầy: \"Em cảm ơn thầy ạ.\""
+            }
+          },
+          {
+            "text": "Hỏi nói gì thì dùng 何[なん]と 言[い]いますか."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/say-goodnight-v1.webp",
         "width": 800,
@@ -129,7 +284,7 @@
       "id": "deshou",
       "title": {
         "en": "〜でしょう？ — asking for confirmation",
-        "vi": "S (thể thông thường) でしょう？ — Xác nhận sự đồng thuận"
+        "vi": "でしょう？ — «… đúng không?»"
       },
       "pattern": {
         "en": "S (plain form) でしょう？",
@@ -140,7 +295,7 @@
       ],
       "explanation": {
         "en": "でしょう with rising intonation asks the listener to confirm something you both know: あしたのパーティー、 行[い]くでしょう？",
-        "vi": "Đọc lên giọng ở cuối câu, dùng khi người nói tin rằng người nghe cũng đồng ý với ý kiến của mình và muốn tìm kiếm sự xác nhận ('...đúng không? / ...phải không nhỉ?')."
+        "vi": "Dùng khi nghĩ người nghe cũng biết hoặc cũng đồng ý, và muốn họ xác nhận."
       },
       "examples": [
         {
@@ -155,11 +310,98 @@
             }
           ],
           "translation": {
-            "en": "Hokkaido must have been cold, right? …No, it wasn't that cold.",
-            "vi": "Hokkaido chắc là lạnh lắm đúng không? …Không, cũng không lạnh đến mức thế đâu."
+            "en": "Hokkaido must have been cold, right? — No, it wasn't that cold.",
+            "vi": "Hokkaido lạnh lắm đúng không? — Không, không lạnh đến thế."
+          }
+        },
+        {
+          "jp": "きのう サッカーの 試合[しあい]が あったでしょう？…ええ、 ありました。",
+          "marks": [
+            {
+              "text": "試合[しあい]が あった",
+              "slot": "S"
+            },
+            {
+              "text": "でしょう"
+            }
+          ],
+          "translation": {
+            "en": "There was a soccer match yesterday, wasn't there? — Yes, there was.",
+            "vi": "Hôm qua có trận bóng đá đúng không? — Vâng, có."
+          }
+        },
+        {
+          "jp": "この カレー、 おいしいでしょう？…ええ、とても おいしいです。",
+          "marks": [
+            {
+              "text": "おいしい",
+              "slot": "S"
+            },
+            {
+              "text": "でしょう"
+            }
+          ],
+          "translation": {
+            "en": "This curry is good, isn't it? — Yes, very good.",
+            "vi": "Món cà ri này ngon đúng không? — Vâng, ngon lắm."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Câu ở thể thông thường + *でしょう*？"
+        ],
+        "table": {
+          "headers": [
+            "Loại từ",
+            "Ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Động từ",
+                  "あした 行[い]く*でしょう*？"
+                ],
+                [
+                  "Tính từ đuôi い",
+                  "寒[さむ]い*でしょう*？"
+                ],
+                [
+                  "Tính từ đuôi な",
+                  "便利[べんり]*でしょう*？"
+                ],
+                [
+                  "Danh từ",
+                  "あしたは 休[やす]み*でしょう*？"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Lên giọng ở cuối câu."
+          },
+          {
+            "text": "Tính từ đuôi な và danh từ gắn thẳng vào でしょう, không có だ.",
+            "compare": {
+              "right": "この 花[はな]、 きれいでしょう？",
+              "wrong": "この 花[はな]、 きれいだでしょう？"
+            }
+          },
+          {
+            "text": "Khác với ですか: chưa biết thì hỏi ですか, đã đoán được thì dùng mẫu này.",
+            "example": {
+              "jp": "あしたは 休[やす]みでしょう？…はい、 休[やす]みです。",
+              "vi": "Mai được nghỉ đúng không? — Vâng, được nghỉ."
+            }
+          },
+          {
+            "text": "Với người trên thì hạn chế dùng, vì dễ nghe như ép họ đồng ý."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/cold-hokkaido-confirm-v1.webp",
         "width": 800,
@@ -173,7 +415,7 @@
       "id": "de-lugar-evento",
       "title": {
         "en": "N1 (place) で N2 が あります — events",
-        "vi": "địa điểm で sự kiện が あります — Nơi diễn ra sự kiện, lễ hội"
+        "vi": "Nơi chốn で N が あります — Nơi có trận đấu, lễ hội, bữa tiệc…"
       },
       "pattern": {
         "en": "place で event が あります",
@@ -185,7 +427,7 @@
       ],
       "explanation": {
         "en": "あります also means \"to take place\": 大阪[おおさか]で お 祭[まつ]りが あります (there's a festival in Osaka).",
-        "vi": "Khi danh từ là một sự kiện (trận đấu bóng đá, buổi hòa nhạc, lễ hội, bữa tiệc), trợ từ で được dùng sau địa điểm để biểu thị nơi tổ chức hoặc diễn ra sự kiện đó."
+        "vi": "Dùng で để nói một trận đấu, lễ hội, bữa tiệc, cuộc họp… được tổ chức ở đâu."
       },
       "examples": [
         {
@@ -211,10 +453,100 @@
           ],
           "translation": {
             "en": "There's a Japan–Brazil football match in Tokyo.",
-            "vi": "Ở Tokyo sẽ có trận đấu bóng đá giữa Nhật Bản và Brazil."
+            "vi": "Ở Tokyo có trận bóng đá giữa Nhật Bản và Brazil."
+          }
+        },
+        {
+          "jp": "あした 大学[だいがく]で コンサートが あります。",
+          "marks": [
+            {
+              "text": "大学[だいがく]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "コンサート",
+              "slot": "sự kiện"
+            },
+            {
+              "text": "が あります"
+            }
+          ],
+          "translation": {
+            "en": "There will be a concert at the university tomorrow.",
+            "vi": "Ngày mai ở trường có buổi hòa nhạc."
+          }
+        },
+        {
+          "jp": "日曜日[にちようび]に 神社[じんじゃ]で お 祭[まつ]りが あります。",
+          "marks": [
+            {
+              "text": "神社[じんじゃ]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "お 祭[まつ]り",
+              "slot": "sự kiện"
+            },
+            {
+              "text": "が あります"
+            }
+          ],
+          "translation": {
+            "en": "There is a festival at the shrine on Sunday.",
+            "vi": "Chủ nhật có lễ hội ở đền."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nơi chốn + *で* + sự kiện + *が* あります"
+        ],
+        "table": {
+          "headers": [
+            "Đồ vật: に",
+            "Sự kiện: で"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "会議室[かいぎしつ]*に* テレビが あります。",
+                  "会議室[かいぎしつ]*で* 会議[かいぎ]が あります。"
+                ],
+                [
+                  "公園[こうえん]*に* 木[き]が あります。",
+                  "公園[こうえん]*で* お 祭[まつ]りが あります。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "あります ở đây nghĩa là \"diễn ra\", không phải \"nằm ở đó\"."
+          },
+          {
+            "text": "Sự kiện thì dùng で. Đồ vật mới dùng に như bài 10.",
+            "compare": {
+              "right": "公園[こうえん]で お 祭[まつ]りが あります。",
+              "wrong": "公園[こうえん]に お 祭[まつ]りが あります。"
+            }
+          },
+          {
+            "text": "Hỏi tổ chức ở đâu thì dùng どこで.",
+            "example": {
+              "jp": "パーティーは どこで ありますか。…寮[りょう]で あります。",
+              "vi": "Bữa tiệc tổ chức ở đâu? — Ở ký túc xá."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/soccer-match-stadium-v1.webp",
         "width": 800,
@@ -228,7 +560,7 @@
       "id": "demo-nomimasen-ka",
       "title": {
         "en": "N でも 飲[の]みませんか — suggesting with an example",
-        "vi": "N でも V ませんか — Đưa ra gợi ý tiêu biểu nhẹ nhàng"
+        "vi": "N でも V ませんか — «… hay gì đó không?»"
       },
       "pattern": {
         "vi": "N でも V ませんか"
@@ -239,7 +571,7 @@
       ],
       "explanation": {
         "en": "でも after a noun offers it as one example among others when inviting: ビールでも 飲[の]みませんか (shall we have a beer or something?).",
-        "vi": "Trợ từ でも được gắn sau danh từ N để đưa ra một ví dụ tiêu biểu nhẹ nhàng khi rủ rê, gợi ý ('hay là dùng thử... hay gì đó chẳng hạn?')."
+        "vi": "Dùng để rủ nhẹ nhàng: nêu một thứ làm ví dụ, người nghe chọn thứ khác cũng được."
       },
       "examples": [
         {
@@ -262,10 +594,83 @@
           ],
           "translation": {
             "en": "Shall we have a tea or something?",
-            "vi": "Chúng ta cùng đi uống một tách trà hay thứ gì đó không?"
+            "vi": "Mình uống trà hay gì đó không?"
+          }
+        },
+        {
+          "jp": "暑[あつ]いですね。 ビールでも 飲[の]みませんか。",
+          "marks": [
+            {
+              "text": "ビール",
+              "slot": "N"
+            },
+            {
+              "text": "でも"
+            },
+            {
+              "text": "飲[の]み",
+              "slot": "V"
+            },
+            {
+              "text": "ませんか"
+            }
+          ],
+          "translation": {
+            "en": "It's hot, isn't it? Shall we have a beer or something?",
+            "vi": "Nóng nhỉ. Uống bia hay gì đó không?"
+          }
+        },
+        {
+          "jp": "週末[しゅうまつ] 映画[えいが]でも 見[み]ませんか。",
+          "marks": [
+            {
+              "text": "映画[えいが]",
+              "slot": "N"
+            },
+            {
+              "text": "でも"
+            },
+            {
+              "text": "見[み]",
+              "slot": "V"
+            },
+            {
+              "text": "ませんか"
+            }
+          ],
+          "translation": {
+            "en": "How about a movie or something this weekend?",
+            "vi": "Cuối tuần xem phim hay gì đó không?"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "N + *でも* + V *ませんか*"
+        ],
+        "usage": [
+          {
+            "text": "でも thay cho を hoặc が, không dùng cùng lúc.",
+            "compare": {
+              "right": "コーヒーでも 飲[の]みませんか。",
+              "wrong": "コーヒーをでも 飲[の]みませんか。"
+            }
+          },
+          {
+            "text": "でも này không có nghĩa là \"nhưng\"."
+          },
+          {
+            "text": "Dùng khi trời nóng, khi mệt, khi rảnh… để rủ nghỉ hoặc làm gì đó.",
+            "example": {
+              "jp": "疲[つか]れましたね。 ちょっと コーヒーでも 飲[の]みませんか。",
+              "vi": "Mệt nhỉ. Mình uống cà phê hay gì đó không?"
+            }
+          },
+          {
+            "text": "Dùng được với việc khác, không chỉ ăn uống."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/invite-for-tea-v1.webp",
         "width": 800,
@@ -279,7 +684,7 @@
       "id": "nai-to",
       "title": {
         "en": "V ないと…… — \"I'd better…\"",
-        "vi": "V (thể ない) ないと…… — Lời nói lấp lửng («Phải làm… thôi»)"
+        "vi": "V ないと…… — «Phải … thôi»"
       },
       "pattern": {
         "en": "V (ない form) ないと……",
@@ -290,7 +695,7 @@
       ],
       "explanation": {
         "en": "A shortened colloquial version of 〜なければ なりません: もう 帰[かえ]らないと…… (I'd better be going now).",
-        "vi": "Là cách nói rút gọn thân mật của '...なければなりません' trong văn nói hàng ngày, biểu thị ý 'phải làm việc gì đó ngay thôi'."
+        "vi": "Cách nói ngắn của \"phải làm\", dùng khi trò chuyện."
       },
       "examples": [
         {
@@ -306,10 +711,82 @@
           ],
           "translation": {
             "en": "I'd better be going now.",
-            "vi": "Tôi phải về bây giờ thôi kẻo muộn……"
+            "vi": "Tôi phải về thôi…"
+          }
+        },
+        {
+          "jp": "あした 試験[しけん]ですから、 勉強[べんきょう]しないと……。",
+          "marks": [
+            {
+              "text": "勉強[べんきょう]し",
+              "slot": "V"
+            },
+            {
+              "text": "ないと……"
+            }
+          ],
+          "translation": {
+            "en": "I have an exam tomorrow, so I have to study.",
+            "vi": "Mai thi rồi nên tôi phải học thôi…"
+          }
+        },
+        {
+          "jp": "もう 8 時[じ]ですね。 急[いそ]がないと……。",
+          "marks": [
+            {
+              "text": "急[いそ]が",
+              "slot": "V"
+            },
+            {
+              "text": "ないと……"
+            }
+          ],
+          "translation": {
+            "en": "It's already 8. I have to hurry.",
+            "vi": "8 giờ rồi nhỉ. Phải nhanh lên thôi…"
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "V thể ない + *と*……"
+        ],
+        "table": {
+          "headers": [
+            "Nói đủ",
+            "Nói ngắn"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "帰[かえ]らなければ なりません。",
+                  "帰[かえ]ら*ないと*……。"
+                ],
+                [
+                  "勉強[べんきょう]しなければ なりません。",
+                  "勉強[べんきょう]し*ないと*……。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Phần bị bỏ ở sau là \"thì không được\", \"thì gay\". Không cần nói ra."
+          },
+          {
+            "text": "Hay dùng khi xin phép ra về hoặc nhớ ra việc phải làm.",
+            "example": {
+              "jp": "もう 10 時[じ]ですね。 帰[かえ]らないと……。",
+              "vi": "10 giờ rồi nhỉ. Tôi phải về thôi…"
+            }
+          },
+          {
+            "text": "Khi viết hoặc nói trang trọng thì dùng なければなりません."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/must-leave-now-v1.webp",
         "width": 800,

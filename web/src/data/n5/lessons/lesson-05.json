@@ -26,7 +26,7 @@
       ],
       "explanation": {
         "en": "The particle へ (read \"e\") marks the direction of movement with the verbs to go, to come and to return.",
-        "vi": "Trợ từ へ (đọc là 'e') đứng sau danh từ chỉ nơi chốn để biểu thị phương hướng hoặc đích đến của hành động di chuyển với các động từ: 行きます (đi), 来ます (đến), 帰ります (trở về)."
+        "vi": "Dùng để nói đi đâu, đến đâu, về đâu."
       },
       "examples": [
         {
@@ -64,10 +64,74 @@
           ],
           "translation": {
             "en": "I'm going back home.",
-            "vi": "Tôi trở về nhà."
+            "vi": "Tôi về nhà."
+          }
+        },
+        {
+          "jp": "来月[らいげつ] 国[くに]へ 帰[かえ]ります。",
+          "marks": [
+            {
+              "text": "国[くに]",
+              "slot": "địa điểm"
+            },
+            {
+              "text": "へ"
+            }
+          ],
+          "translation": {
+            "en": "I'm going back to my country next month.",
+            "vi": "Tháng sau tôi về nước."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Nơi chốn + *へ* + 行[い]きます ／ 来[き]ます ／ 帰[かえ]ります"
+        ],
+        "table": {
+          "headers": [
+            "Động từ",
+            "Khi nào dùng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "行[い]きます",
+                  "Rời chỗ mình đang đứng để đi nơi khác"
+                ],
+                [
+                  "来[き]ます",
+                  "Đến chỗ mình đang đứng"
+                ],
+                [
+                  "帰[かえ]ります",
+                  "Về nhà, về nước, về nơi mình thuộc về"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "へ trong mẫu này đọc là \"e\", không đọc là \"he\"."
+          },
+          {
+            "text": "Về nhà mình thì dùng 帰[かえ]ります, không dùng 行[い]きます.",
+            "example": {
+              "jp": "うちへ 帰[かえ]ります。",
+              "vi": "Tôi về nhà."
+            }
+          },
+          {
+            "text": "Hỏi đi đâu thì dùng どこへ.",
+            "example": {
+              "jp": "日曜日[にちようび] どこへ 行[い]きますか。…デパートへ 行[い]きます。",
+              "vi": "Chủ nhật bạn đi đâu? — Tôi đi cửa hàng bách hóa."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/going-to-kyoto-v1.webp",
         "width": 800,
@@ -81,30 +145,25 @@
       "id": "doko-mo",
       "title": {
         "en": "どこ[へ]も 行[い]きません — \"nowhere\"",
-        "vi": "どこ[へ]も 行[い]きません — Phủ định hoàn toàn"
+        "vi": "どこ[へ]も 行[い]きません — Không đi đâu cả"
       },
       "pattern": {
         "en": "どこ[へ]も V (negative)",
-        "vi": "địa điểm[へ]も V (phủ định)"
+        "vi": "どこ[へ]も V (phủ định)"
       },
       "slots": [
-        "địa điểm",
         "V"
       ],
       "explanation": {
         "en": "A question word + も with a negative verb negates the whole range of the question: どこも 行[い]きません means \"I'm not going anywhere\".",
-        "vi": "Khi kết hợp từ để hỏi nghi vấn với trợ từ も và động từ thể phủ định, cấu trúc diễn tả sự phủ định hoàn toàn toàn bộ đối tượng ('không đi đâu cả')."
+        "vi": "Dùng để nói không đi đâu cả. Từ để hỏi + も đi với động từ phủ định nghĩa là \"không … nào cả\"."
       },
       "examples": [
         {
           "jp": "きのうどこ[へ]も 行[い]きませんでした。",
           "marks": [
             {
-              "text": "どこ",
-              "slot": "địa điểm"
-            },
-            {
-              "text": "[へ]も"
+              "text": "どこ[へ]も"
             },
             {
               "text": "行[い]き",
@@ -118,8 +177,71 @@
             "en": "I didn't go anywhere yesterday.",
             "vi": "Hôm qua tôi không đi đâu cả."
           }
+        },
+        {
+          "jp": "日曜日[にちようび]は どこも 行[い]きません。",
+          "marks": [
+            {
+              "text": "どこも"
+            },
+            {
+              "text": "行[い]き",
+              "slot": "V"
+            },
+            {
+              "text": "ません"
+            }
+          ],
+          "translation": {
+            "en": "I'm not going anywhere on Sunday.",
+            "vi": "Chủ nhật tôi không đi đâu cả."
+          }
+        },
+        {
+          "jp": "きのうは 誰[だれ]も 来[き]ませんでした。",
+          "marks": [
+            {
+              "text": "誰[だれ]も"
+            },
+            {
+              "text": "来[き]",
+              "slot": "V"
+            },
+            {
+              "text": "ませんでした"
+            }
+          ],
+          "translation": {
+            "en": "Nobody came yesterday.",
+            "vi": "Hôm qua không ai đến cả."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "どこ(へ) + *も* + V *ません* ／ *ませんでした*",
+          "誰[だれ] ／ 何[なに] + *も* + V *ません* ／ *ませんでした*"
+        ],
+        "usage": [
+          {
+            "text": "Động từ phải ở dạng phủ định.",
+            "compare": {
+              "right": "どこも 行[い]きません。",
+              "wrong": "どこも 行[い]きます。"
+            }
+          },
+          {
+            "text": "Bỏ へ hay giữ へ đều được."
+          },
+          {
+            "text": "Nói về người thì dùng 誰[だれ]も: \"không ai cả\".",
+            "example": {
+              "jp": "誰[だれ]も 来[き]ませんでした。",
+              "vi": "Không ai đến cả."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/stayed-home-all-day-v1.webp",
         "width": 800,
@@ -144,7 +266,7 @@
       ],
       "explanation": {
         "en": "The particle で indicates the means of transport. For \"on foot\" you use 歩[ある]いて, with no particle.",
-        "vi": "Trợ từ で đứng sau danh từ chỉ phương tiện giao thông để biểu thị phương tiện dùng để di chuyển. Nếu đi bộ thì dùng cụm 歩いて (không dùng trợ từ で)."
+        "vi": "Dùng để nói đi bằng xe gì."
       },
       "examples": [
         {
@@ -180,8 +302,52 @@
             "en": "I walk home from the station.",
             "vi": "Tôi đi bộ từ nhà ga về nhà."
           }
+        },
+        {
+          "jp": "自転車[じてんしゃ]で 学校[がっこう]へ 行[い]きます。",
+          "marks": [
+            {
+              "text": "自転車[じてんしゃ]",
+              "slot": "phương tiện"
+            },
+            {
+              "text": "で"
+            }
+          ],
+          "translation": {
+            "en": "I go to school by bicycle.",
+            "vi": "Tôi đi học bằng xe đạp."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Xe, tàu… + *で* + 行[い]きます ／ 来[き]ます ／ 帰[かえ]ります"
+        ],
+        "usage": [
+          {
+            "text": "Đi bộ thì nói 歩[ある]いて, không thêm で.",
+            "compare": {
+              "right": "歩[ある]いて 行[い]きます。",
+              "wrong": "歩[ある]いてで 行[い]きます。"
+            }
+          },
+          {
+            "text": "Hỏi đi bằng gì thì dùng 何[なん]で.",
+            "example": {
+              "jp": "何[なん]で 大学[だいがく]へ 行[い]きますか。…バスで 行[い]きます。",
+              "vi": "Bạn đi đến trường bằng gì? — Tôi đi bằng xe buýt."
+            }
+          },
+          {
+            "text": "Phương tiện thường nói trước nơi đến, nhưng đổi chỗ cũng không sai.",
+            "example": {
+              "jp": "新幹線[しんかんせん]で うちへ 帰[かえ]ります。",
+              "vi": "Tôi về nhà bằng tàu Shinkansen."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/commute-by-train-v1.webp",
         "width": 800,
@@ -195,7 +361,7 @@
       "id": "to-persona",
       "title": {
         "en": "N (person/animal) と V — \"with someone\"",
-        "vi": "N (người/động vật) と V — Cùng với ai đó"
+        "vi": "Người と V — Làm cùng ai"
       },
       "pattern": {
         "en": "person と V",
@@ -207,7 +373,7 @@
       ],
       "explanation": {
         "en": "と marks the person (or animal) you do the action with. \"Alone\" is 一人[ひとり]で, without と.",
-        "vi": "Trợ từ と đứng sau danh từ chỉ người hoặc động vật để chỉ đối tượng cùng tham gia thực hiện hành động ('cùng với'). Nếu làm hành động một mình thì dùng 一人で (không dùng と)."
+        "vi": "Dùng để nói làm việc gì cùng với ai."
       },
       "examples": [
         {
@@ -245,8 +411,52 @@
             "en": "I'm going to Tokyo alone.",
             "vi": "Tôi đi Tokyo một mình."
           }
+        },
+        {
+          "jp": "友達[ともだち]と 美術館[びじゅつかん]へ 行[い]きます。",
+          "marks": [
+            {
+              "text": "友達[ともだち]",
+              "slot": "người"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "行[い]きます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I'm going to the art museum with a friend.",
+            "vi": "Tôi đi bảo tàng mỹ thuật cùng bạn."
+          }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Người + *と* + V"
+        ],
+        "usage": [
+          {
+            "text": "Đi hay làm một mình thì nói 一人[ひとり]で, không dùng と.",
+            "compare": {
+              "right": "一人[ひとり]で 行[い]きます。",
+              "wrong": "一人[ひとり]と 行[い]きます。"
+            }
+          },
+          {
+            "text": "Hỏi cùng ai thì dùng 誰[だれ]と.",
+            "example": {
+              "jp": "誰[だれ]と 日本[にほん]へ 来[き]ましたか。…家族[かぞく]と 来[き]ました。",
+              "vi": "Bạn đến Nhật cùng ai? — Tôi đến cùng gia đình."
+            }
+          },
+          {
+            "text": "と ở bài 4 nghĩa là \"và\", nối hai danh từ. と ở đây nghĩa là \"cùng với\", đi với động từ."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/came-to-japan-with-family-v1.webp",
         "width": 800,
@@ -270,7 +480,7 @@
       ],
       "explanation": {
         "en": "いつ asks about a time without needing the particle に. In the answer, に only appears if the time is a number (a date or a clock time).",
-        "vi": "Từ nghi vấn いつ dùng để hỏi thời điểm xảy ra sự việc ('khi nào, bao giờ'). Chú ý: sau いつ không dùng trợ từ に."
+        "vi": "Dùng để hỏi việc gì xảy ra khi nào."
       },
       "examples": [
         {
@@ -288,11 +498,68 @@
             }
           ],
           "translation": {
-            "en": "When did you come to Japan? …I came on 25 March.",
-            "vi": "Bạn đến Nhật Bản khi nào? …Tôi đến vào ngày 25 tháng 3."
+            "en": "When did you come to Japan? — I came on 25 March.",
+            "vi": "Bạn đến Nhật Bản khi nào? — Tôi đến vào ngày 25 tháng 3."
+          }
+        },
+        {
+          "jp": "誕生日[たんじょうび]は いつですか。…6 月[がつ] 13 日[にち]です。",
+          "marks": [
+            {
+              "text": "いつ"
+            }
+          ],
+          "translation": {
+            "en": "When is your birthday? — June 13th.",
+            "vi": "Sinh nhật bạn khi nào? — Ngày 13 tháng 6."
+          }
+        },
+        {
+          "jp": "いつ 国[くに]へ 帰[かえ]りますか。…来月[らいげつ] 帰[かえ]ります。",
+          "marks": [
+            {
+              "text": "いつ"
+            },
+            {
+              "text": "帰[かえ]り",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "When are you going home? — Next month.",
+            "vi": "Khi nào bạn về nước? — Tháng sau tôi về."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*いつ* + V *ますか*",
+          "N は *いつ* ですか"
+        ],
+        "usage": [
+          {
+            "text": "Sau いつ không thêm に.",
+            "compare": {
+              "right": "いつ 行[い]きますか。",
+              "wrong": "いつに 行[い]きますか。"
+            }
+          },
+          {
+            "text": "Muốn hỏi cụ thể giờ, ngày, tháng thì dùng 何時[なんじ]に, 何日[なんにち]に, 何月[なんがつ]に.",
+            "example": {
+              "jp": "何時[なんじ]に 帰[かえ]りますか。",
+              "vi": "Mấy giờ bạn về?"
+            }
+          },
+          {
+            "text": "Trả lời có con số thì thêm に, còn \"tuần sau\", \"tháng sau\" thì không.",
+            "example": {
+              "jp": "いつ 国[くに]へ 帰[かえ]りますか。…来週[らいしゅう] 帰[かえ]ります。",
+              "vi": "Khi nào bạn về nước? — Tuần sau tôi về."
+            }
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/when-did-you-come-v1.webp",
         "width": 800,
@@ -306,7 +573,7 @@
       "id": "yo",
       "title": {
         "en": "〜よ — giving new information",
-        "vi": "〜よ — Nhấn mạnh thông tin mới"
+        "vi": "〜よ — «… đấy», báo điều người nghe chưa biết"
       },
       "pattern": {
         "vi": "S よ"
@@ -316,7 +583,7 @@
       ],
       "explanation": {
         "en": "The sentence-final particle よ stresses that you are giving information the listener does not have, like a friendly heads-up.",
-        "vi": "Trợ từ よ đặt ở cuối câu dùng để cung cấp một thông tin mà người nghe chưa biết, hoặc để nhấn mạnh ý kiến, lời khuyên của người nói."
+        "vi": "Thêm ở cuối câu khi báo cho người nghe điều họ chưa biết."
       },
       "examples": [
         {
@@ -332,10 +599,82 @@
           ],
           "translation": {
             "en": "This train doesn't go to Koshien, you know.",
-            "vi": "Chuyến tàu này không đi Koshien đâu đấy nhé."
+            "vi": "Tàu này không đi Koshien đâu nhé."
+          }
+        },
+        {
+          "jp": "次[つぎ]の バスは 9 時[じ]ですよ。",
+          "marks": [
+            {
+              "text": "次[つぎ]の バスは 9 時[じ]です",
+              "slot": "S"
+            },
+            {
+              "text": "よ"
+            }
+          ],
+          "translation": {
+            "en": "The next bus is at 9, you know.",
+            "vi": "Chuyến xe buýt tiếp theo là 9 giờ đấy."
+          }
+        },
+        {
+          "jp": "あしたは 休[やす]みですよ。…そうですか。",
+          "marks": [
+            {
+              "text": "あしたは 休[やす]みです",
+              "slot": "S"
+            },
+            {
+              "text": "よ"
+            }
+          ],
+          "translation": {
+            "en": "Tomorrow is a holiday. — Oh, is it?",
+            "vi": "Mai được nghỉ đấy. — Vậy à."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "Câu + *よ*"
+        ],
+        "table": {
+          "headers": [
+            "Tình huống",
+            "Cách nói"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Mình biết, người nghe chưa biết",
+                  "あしたは 休[やす]みです*よ*。"
+                ],
+                [
+                  "Nghĩ là cả hai cùng biết",
+                  "あしたは 休[やす]みです*ね*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Hay dùng để nhắc hoặc chỉ giúp người khác.",
+            "example": {
+              "jp": "この 電車[でんしゃ]は 急行[きゅうこう]ですよ。",
+              "vi": "Tàu này là tàu nhanh đấy."
+            }
+          },
+          {
+            "text": "Dùng quá nhiều hoặc đọc quá mạnh thì nghe như lên lớp người khác."
+          },
+          {
+            "text": "Khác với ね ở bài 4: ね chờ người nghe đồng tình, よ thì báo tin."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/this-train-doesnt-go-v1.webp",
         "width": 800,
@@ -349,29 +688,93 @@
       "id": "sou-desu-ne",
       "title": {
         "en": "そうですね — showing agreement",
-        "vi": "そうですね — Biểu thị sự đồng tình"
+        "vi": "そうですね — «Đúng vậy nhỉ»"
       },
       "pattern": {
         "vi": "そうですね"
       },
       "explanation": {
         "en": "It expresses agreement or sympathy with what was said (\"that's true\", \"I agree\"). Don't confuse it with そうですか, which reacts to new information.",
-        "vi": "Cụm từ dùng để bày tỏ sự đồng cảm, đồng tình với cảm nghĩ hoặc ý kiến mà người đối thoại vừa đưa ra."
+        "vi": "Dùng để đáp lại khi mình cũng nghĩ giống người vừa nói."
       },
       "examples": [
         {
-          "jp": "今日[きょう]はいい 天気[てんき]ですね。…そうですね。",
+          "jp": "きょうは 日曜日[にちようび]ですね。…そうですね。",
           "marks": [
             {
               "text": "そうですね"
             }
           ],
           "translation": {
-            "en": "The weather is nice today, isn't it? …It is.",
-            "vi": "Hôm nay thời tiết đẹp nhỉ. …Đúng thế thật đấy nhỉ."
+            "en": "It's Sunday today, isn't it? — Yes, it is.",
+            "vi": "Hôm nay là Chủ nhật nhỉ. — Đúng vậy nhỉ."
+          }
+        },
+        {
+          "jp": "あしたは 試験[しけん]ですね。…そうですね。",
+          "marks": [
+            {
+              "text": "そうですね"
+            }
+          ],
+          "translation": {
+            "en": "We have an exam tomorrow, don't we? — Yes, we do.",
+            "vi": "Mai thi rồi nhỉ. — Đúng vậy nhỉ."
+          }
+        },
+        {
+          "jp": "来週[らいしゅう]は 田中[たなか]さんの 誕生日[たんじょうび]ですね。…そうですね。",
+          "marks": [
+            {
+              "text": "そうですね"
+            }
+          ],
+          "translation": {
+            "en": "Next week is Mr. Tanaka's birthday, isn't it? — Yes, it is.",
+            "vi": "Tuần sau là sinh nhật anh Tanaka nhỉ. — Đúng vậy nhỉ."
           }
         }
       ],
+      "guide": {
+        "formulas": [
+          "*そうですね*。"
+        ],
+        "table": {
+          "headers": [
+            "Đáp lại bằng",
+            "Khi nào"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "そうです*ね*",
+                  "Mình cũng biết, cũng nghĩ như vậy"
+                ],
+                [
+                  "そうです*か*",
+                  "Mình vừa mới biết điều đó"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thường đáp lại câu có ね ở cuối."
+          },
+          {
+            "text": "Vừa nghe tin mới thì nói そうですか, không nói そうですね.",
+            "example": {
+              "jp": "来月[らいげつ] 国[くに]へ 帰[かえ]ります。…そうですか。",
+              "vi": "Tháng sau tôi về nước. — Vậy à."
+            }
+          },
+          {
+            "text": "Ở bài 8, そうですね còn dùng khi đang nghĩ câu trả lời."
+          }
+        ]
+      },
       "illustration": {
         "src": "/assets/illustrations/grammar/nice-weather-isnt-it-v1.webp",
         "width": 800,

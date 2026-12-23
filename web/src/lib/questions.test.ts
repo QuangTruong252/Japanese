@@ -7,6 +7,7 @@ import {
   generateQuestions,
   PARTICLE_PATTERN,
 } from './questions.ts';
+import { checkTextAnswer } from './practice.ts';
 import type { Lesson, VocabWord } from '../types/index.ts';
 
 test('buildAuxiliaryIndex & extractAuxiliaryLessons: quét từ dài trước ngắn', () => {
@@ -347,4 +348,43 @@ test('câu cloze trợ từ tự sinh gắn particleBank gồm 6 trợ từ duy 
   assert.equal(cloze.particleBank.length, 6);
   assert.equal(new Set(cloze.particleBank).size, 6);
   assert.ok(cloze.particleBank.includes('の'));
+});
+
+test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn đúng và ô chọn không đưa nó ra làm lựa chọn sai', () => {
+  const cloze = (jp: string, answer: string) => {
+    clearQuestionsCache();
+    const lesson: Lesson = {
+      level: 'n5', number: 5, title: { vi: 'Bài' }, description: { vi: 'Mô tả' },
+      grammar: [{ id: 'x', title: { vi: 'x' }, pattern: { vi: 'x' }, explanation: { vi: 'x' }, examples: [{ jp, translation: { vi: 'x' } }] }],
+    };
+    const found = generateQuestions([lesson], new Map()).find((q) => q.type === 'cloze' && q.answer === answer);
+    assert.ok(found, jp);
+    return found;
+  };
+  const both: [string, string, string][] = [
+    ['京都[きょうと]へ 行[い]きます。', 'へ', 'に'],
+    ['お 寺[てら]まで 行[い]きます。', 'まで', 'に'],
+    ['角[かど]を 右[みぎ]へ 曲[ま]がって ください。', 'を', 'で'],
+    ['友達[ともだち]に 会[あ]います。', 'に', 'と'],
+    ['山田[やまだ]さんに 辞書[じしょ]を もらいました。', 'に', 'から'],
+    ['日曜日[にちようび]は 働[はたら]きます。', 'は', 'に'],
+  ];
+  for (const [jp, answer, other] of both) {
+    const q = cloze(jp, answer);
+    assert.equal(checkTextAnswer(other, q), true, `${jp} ${other}`);
+    assert.equal(q.particleBank!.includes(other), false, `${jp} ${other}`);
+    assert.equal(q.particleBank!.length, 6, jp);
+  }
+  // Vẫn là lỗi thật thì phải bị chấm sai.
+  for (const [jp, answer, wrong] of [
+    ['6時[じ]に 起[お]きます。', 'に', 'で'],
+    ['駅[えき]で 新聞[しんぶん]を 買[か]います。', 'で', 'に'],
+    ['お花見[はなみ]を ご覧[らん]に なりましたか。', 'に', 'と'],
+  ] as const) {
+    const q = cloze(jp, answer);
+    assert.equal(checkTextAnswer(wrong, q), false, `${jp} ${wrong}`);
+  }
+  // は và が cùng đúng trong câu kể nên không đối chọi nhau; sau từ để hỏi thì は sai.
+  assert.equal(cloze('この 本[ほん]は 私[わたし]のです。', 'は').particleBank!.includes('が'), false);
+  assert.equal(cloze('誰[だれ]が 来[き]ましたか。', 'が').particleBank!.includes('は'), true);
 });
