@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { answerDictation, advanceDictation, createDictationSession, mergeDictationSessions, validateDictationSession } from './dictation-session.ts';
 import { canSubmitJapanese } from './jp-input.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 test('dictation preserves first answer and advances only after submission, including two-tab retries', () => {
   const initial = createDictationSession('2026-10-27', 10);
@@ -36,7 +37,7 @@ test('dictation validation rejects corrupt scores, ranges, snapshots and inconsi
   const initial = createDictationSession('2026-10-27', 10);
   const answered = answerDictation(initial, 0, initial.sentences[0].kana);
   assert.deepEqual(validateDictationSession(answered), answered);
-  for (const corrupted of [null, {}, { ...initial, scope: 26 }, { ...initial, id: 'other' },
+  for (const corrupted of [null, {}, { ...initial, scope: LAST_LESSON + 1 }, { ...initial, id: 'other' },
     { ...initial, index: 1 }, { ...initial, completedAt: new Date().toISOString() },
     { ...initial, sentences: [initial.sentences[0], initial.sentences[0]] },
     { ...initial, day: '2026-02-31', id: `2026-02-31:${initial.scope}:${initial.dataVersion}` },

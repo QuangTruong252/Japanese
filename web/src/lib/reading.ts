@@ -2,13 +2,14 @@ import { getCharacter, MAIN_CHARACTER_IDS } from './characters.ts';
 import { stripFurigana, toKanaSentence, wanakana } from './japanese.ts';
 import { normalizeSearchText } from './search-text.ts';
 import type { ReadingCoverageBucket, ReadingFilter, ReadingPassage, ReadingSession } from '../types/reading.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export const READING_SCOPE_KEY = 'jp:reading-scope';
 
 export const DEFAULT_READING_FILTER: ReadingFilter = { minCoverage: 90, maxNewGrammar: 1 };
 
 export interface ReadingScope extends ReadingFilter {
-  /** Mốc "Đến bài N", 1–25. */
+  /** Mốc "Đến bài N". */
   lesson: number;
 }
 
@@ -19,7 +20,7 @@ const inRange = (v: unknown, min: number, max: number): v is number => Number.is
 /** Bài học gắn với bài đọc: hội thoại Minna lấy `source.lesson`; đoạn văn `original` lấy mốc bài cao nhất trong coverage. */
 export function readingPassageLesson(passage: Pick<ReadingPassage, 'source' | 'coverage'>): number | null {
   if (passage.source.kind === 'minna-dialogue') {
-    return inRange(passage.source.lesson, 1, 25) ? passage.source.lesson : null;
+    return isLessonNumber(passage.source.lesson) ? passage.source.lesson : null;
   }
   if (passage.source.kind === 'original') {
     const keys = [
@@ -27,7 +28,7 @@ export function readingPassageLesson(passage: Pick<ReadingPassage, 'source' | 'c
       ...Object.keys(passage.coverage.grammar.byLesson),
     ].map(Number);
     const maxLesson = keys.length > 0 ? Math.max(...keys) : 0;
-    return inRange(maxLesson, 1, 25) ? maxLesson : null;
+    return isLessonNumber(maxLesson) ? maxLesson : null;
   }
   return null;
 }
@@ -142,7 +143,7 @@ export function searchReadingPassages(passages: readonly ReadingPassage[], query
 export function parseReadingScope(raw: string | null): ReadingScope | null {
   try {
     const c = JSON.parse(raw ?? '') as Record<string, unknown> | null;
-    if (!c || c.version !== 1 || !inRange(c.lesson, 1, 25) || !inRange(c.minCoverage, 80, 100) || !inRange(c.maxNewGrammar, 0, 2)) return null;
+    if (!c || c.version !== 1 || !isLessonNumber(c.lesson) || !inRange(c.minCoverage, 80, 100) || !inRange(c.maxNewGrammar, 0, 2)) return null;
     return { lesson: c.lesson, minCoverage: c.minCoverage, maxNewGrammar: c.maxNewGrammar };
   } catch {
     return null;
@@ -173,5 +174,5 @@ export function saveReadingScope(scope: ReadingScope): boolean {
  */
 export function resolveReadingScope(stored: ReadingScope | null, learnedThroughLesson: number): ReadingScope | null {
   if (stored) return stored;
-  return inRange(learnedThroughLesson, 1, 25) ? { lesson: learnedThroughLesson, ...DEFAULT_READING_FILTER } : null;
+  return isLessonNumber(learnedThroughLesson) ? { lesson: learnedThroughLesson, ...DEFAULT_READING_FILTER } : null;
 }

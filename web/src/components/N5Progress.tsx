@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { n5Progress } from '@/lib/n5-progress';
 
 /**
- * Dải tiến độ N5: mỗi bài một ô bo tròn đánh số, tô `primary` từ dưới lên theo tỉ lệ từ đã vào lịch ôn.
+ * Dải tiến độ bài học: mỗi bài một ô bo tròn đánh số, tô `primary` từ dưới lên theo tỉ lệ từ đã vào lịch ôn.
  * "Bài xong" = mọi từ của bài đã vào lịch ôn, hoặc bài ≤ `learnedThroughLesson` (người học khai báo).
  * Bài xong tô đầy kèm dấu check; `activeLesson` có viền đỏ. Mỗi ô là link `/hoc/N`.
  * Chỉ hiện từ `md` (mobile chưa có dải này); lưới xuống hàng để mỗi ô đủ vùng chạm 44 px.
@@ -25,9 +25,9 @@ export function N5Progress({
   const lessons = n5Progress(learnedByLesson, vocabCountByLesson, learnedThroughLesson);
   const doneCount = lessons.filter((l) => l.done).length;
   return (
-    <section aria-label="Tiến độ N5" className={cn('hidden md:block', className)}>
+    <section aria-label="Tiến độ bài học" className={cn('hidden md:block', className)}>
       <p className="mb-2 flex items-baseline justify-between text-sm">
-        <span className="font-serif font-semibold text-foreground">Tiến độ N5</span>
+        <span className="font-serif font-semibold text-foreground">Tiến độ bài học</span>
         <span className="tabular-nums text-muted-foreground">
           {doneCount}/{lessons.length} bài xong
         </span>

@@ -52,7 +52,7 @@ export interface KanjiWritingInfo {
 
 /**
  * `isVerified` do bên gọi truyền vào để file này (client cũng import) không kéo theo `lookup.ts`
- * và toàn bộ từ vựng 25 bài.
+ * và toàn bộ từ vựng.
  */
 export function kanjiWritingInfo(kanji: KanjiData, isVerified: (ex: KanjiExample) => boolean): KanjiWritingInfo {
   const { character } = kanji;

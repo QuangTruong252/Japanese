@@ -1,0 +1,987 @@
+{
+  "level": "n4",
+  "number": 28,
+  "title": {
+    "en": "Doing two things at once, habits and reasons",
+    "vi": "Vừa làm vừa…, thói quen và kể nhiều lý do"
+  },
+  "jpTitle": "音楽[おんがく]を 聞[き]きながら 勉強[べんきょう]します",
+  "description": {
+    "en": "〜ながら for simultaneous actions, 〜て います for habits, and 〜し to list qualities or reasons.",
+    "vi": "Làm hai việc cùng lúc với 〜ながら; nói thói quen bằng 〜て います; kể nhiều điểm và nhiều lý do bằng 〜し."
+  },
+  "grammar": [
+    {
+      "id": "nagara",
+      "title": {
+        "en": "V1 ながら V2 — while doing",
+        "vi": "V1 ながら V2 — Vừa làm việc này vừa làm việc kia"
+      },
+      "pattern": {
+        "en": "V1 ながら V2",
+        "vi": "V1 ながら V2"
+      },
+      "slots": [
+        "V1",
+        "V2"
+      ],
+      "explanation": {
+        "en": "One person does two things at the same time. ながら follows the ます stem of the first verb; the main action comes last.",
+        "vi": "Một người làm hai việc cùng lúc: vừa… vừa…"
+      },
+      "examples": [
+        {
+          "jp": "朝[あさ]、 ニュースを 見[み]ながら ごはんを 食[た]べます。",
+          "marks": [
+            {
+              "text": "見[み]",
+              "slot": "V1"
+            },
+            {
+              "text": "ながら"
+            },
+            {
+              "text": "食[た]べます",
+              "slot": "V2"
+            }
+          ],
+          "translation": {
+            "en": "In the morning I eat while watching the news.",
+            "vi": "Buổi sáng tôi vừa ăn vừa xem thời sự."
+          }
+        },
+        {
+          "jp": "ガムを かみながら 話[はな]さないでください。",
+          "marks": [
+            {
+              "text": "かみ",
+              "slot": "V1"
+            },
+            {
+              "text": "ながら"
+            },
+            {
+              "text": "話[はな]さないでください",
+              "slot": "V2"
+            }
+          ],
+          "translation": {
+            "en": "Please don't talk while chewing gum.",
+            "vi": "Xin đừng vừa nhai kẹo cao su vừa nói chuyện."
+          }
+        },
+        {
+          "jp": "姉[あね]は 銀行[ぎんこう]で 働[はたら]きながら 小説[しょうせつ]を 書[か]いて います。",
+          "marks": [
+            {
+              "text": "働[はたら]き",
+              "slot": "V1"
+            },
+            {
+              "text": "ながら"
+            },
+            {
+              "text": "書[か]いて います",
+              "slot": "V2"
+            }
+          ],
+          "translation": {
+            "en": "My sister writes novels while working at a bank.",
+            "vi": "Chị tôi vừa làm ở ngân hàng vừa viết tiểu thuyết."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V1 thể ます, bỏ ます + *ながら* + V2 (việc chính)"
+        ],
+        "table": {
+          "headers": [
+            "Thể ます",
+            "Thêm ながら"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "聞[き]きます",
+                  "聞[き]き*ながら*"
+                ],
+                [
+                  "歌[うた]います",
+                  "歌[うた]い*ながら*"
+                ],
+                [
+                  "食[た]べます",
+                  "食[た]べ*ながら*"
+                ],
+                [
+                  "見[み]ます",
+                  "見[み]*ながら*"
+                ],
+                [
+                  "します",
+                  "し*ながら*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Việc chính đặt ở cuối câu.",
+            "example": {
+              "jp": "音楽[おんがく]を 聞[き]きながら 宿題[しゅくだい]を します。",
+              "vi": "Tôi vừa làm bài tập vừa nghe nhạc. (việc chính là làm bài tập)"
+            }
+          },
+          {
+            "text": "Hai việc phải do cùng một người làm.",
+            "compare": {
+              "right": "私[わたし]は コーヒーを 飲[の]みながら 新聞[しんぶん]を 読[よ]みます。",
+              "wrong": "私[わたし]が 料理[りょうり]を 作[つく]りながら、 妹[いもうと]が 掃除[そうじ]します。"
+            }
+          },
+          {
+            "text": "Chuyện hôm qua hay ngày mai thì chỉ đổi động từ cuối, phần trước ながら giữ nguyên.",
+            "example": {
+              "jp": "きのう テレビを 見[み]ながら 晩[ばん]ごはんを 食[た]べました。",
+              "vi": "Hôm qua tôi vừa ăn tối vừa xem tivi."
+            }
+          },
+          {
+            "text": "Cũng dùng cho hai việc kéo dài nhiều tháng, nhiều năm.",
+            "example": {
+              "jp": "働[はたら]きながら 大学[だいがく]に 通[かよ]って います。",
+              "vi": "Tôi vừa đi làm vừa học đại học."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "te-imasu-shuukan",
+      "title": {
+        "en": "V て います — habitual action",
+        "vi": "V て います — Thói quen, việc làm đều đặn"
+      },
+      "pattern": {
+        "en": "V て います",
+        "vi": "V て います"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "て います also describes something a person does regularly these days. For a past habit, use て いました.",
+        "vi": "Nói việc ai đó dạo này làm đều đặn, thành thói quen."
+      },
+      "examples": [
+        {
+          "jp": "毎晩[まいばん] 寝[ね]るまえに 日記[にっき]を 書[か]いて います。",
+          "marks": [
+            {
+              "text": "書[か]い",
+              "slot": "V"
+            },
+            {
+              "text": "て います"
+            }
+          ],
+          "translation": {
+            "en": "I write in my diary every night before going to bed.",
+            "vi": "Tối nào tôi cũng viết nhật ký trước khi ngủ."
+          }
+        },
+        {
+          "jp": "妹[いもうと]は 毎日[まいにち] ピアノを 練習[れんしゅう]して います。",
+          "marks": [
+            {
+              "text": "練習[れんしゅう]し",
+              "slot": "V"
+            },
+            {
+              "text": "て います"
+            }
+          ],
+          "translation": {
+            "en": "My sister practises the piano every day.",
+            "vi": "Em gái tôi ngày nào cũng luyện piano."
+          }
+        },
+        {
+          "jp": "子[こ]どもの とき、 よく 川[かわ]で 泳[およ]いで いました。",
+          "marks": [
+            {
+              "text": "泳[およ]い",
+              "slot": "V"
+            },
+            {
+              "text": "で いました"
+            }
+          ],
+          "translation": {
+            "en": "When I was a child, I often swam in the river.",
+            "vi": "Hồi nhỏ tôi hay bơi ở sông."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *います*",
+          "V thể て + *いました* (thói quen ngày trước)"
+        ],
+        "table": {
+          "headers": [
+            "て います dùng khi nào",
+            "Câu ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Đang làm ngay lúc này",
+                  "今[いま] テレビを 見[み]て *います*。"
+                ],
+                [
+                  "Tình trạng kéo dài",
+                  "大阪[おおさか]に 住[す]んで *います*。"
+                ],
+                [
+                  "Thói quen dạo này",
+                  "毎朝[まいあさ] 公園[こうえん]を 走[はし]って *います*。"
+                ],
+                [
+                  "Thói quen ngày trước",
+                  "昔[むかし]は 毎朝[まいあさ] 走[はし]って *いました*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Hay đi với 毎日[まいにち], いつも, たいてい, 時々[ときどき].",
+            "example": {
+              "jp": "休[やす]みの 日[ひ]は たいてい 本[ほん]を 読[よ]んで います。",
+              "vi": "Ngày nghỉ tôi thường đọc sách."
+            }
+          },
+          {
+            "text": "Thói quen ngày trước, giờ không còn nữa thì dùng て いました.",
+            "example": {
+              "jp": "高校[こうこう]の とき、 よく ゲームを して いました。",
+              "vi": "Hồi cấp ba tôi hay chơi game."
+            }
+          },
+          {
+            "text": "Nói 走[はし]ります cũng đúng. Dùng て います thì rõ hơn là dạo này vẫn đang làm đều.",
+            "example": {
+              "jp": "最近[さいきん] 毎朝[まいあさ] 走[はし]って います。",
+              "vi": "Dạo này sáng nào tôi cũng chạy bộ."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shi-narabe",
+      "title": {
+        "en": "〜し、〜し、〜 — listing qualities",
+        "vi": "〜し、〜し、〜 — Kể nhiều điểm: vừa… vừa… lại còn…"
+      },
+      "pattern": {
+        "en": "S1 し、S2 し、〜",
+        "vi": "S1 し、S2 し、〜"
+      },
+      "slots": [
+        "S1",
+        "S2"
+      ],
+      "explanation": {
+        "en": "し links several statements about the same person or thing. Nouns and な-adjectives keep だ before し. それに may introduce the last point.",
+        "vi": "Kể nhiều điểm về cùng một người, một nơi hay một thứ: vừa… vừa… lại còn…"
+      },
+      "examples": [
+        {
+          "jp": "この レストランは 味[あじ]もいいし、 値段[ねだん]もちょうどいいです。",
+          "marks": [
+            {
+              "text": "味[あじ]もいい",
+              "slot": "S1"
+            },
+            {
+              "text": "し"
+            }
+          ],
+          "translation": {
+            "en": "The food at this restaurant is good, and the price is just right too.",
+            "vi": "Nhà hàng này đồ ăn ngon, giá lại vừa phải."
+          }
+        },
+        {
+          "jp": "この 歌手[かしゅ]は 歌[うた]がとても 上手[じょうず]だし、 ダンスもできます。",
+          "marks": [
+            {
+              "text": "歌[うた]がとても 上手[じょうず]だ",
+              "slot": "S1"
+            },
+            {
+              "text": "し"
+            }
+          ],
+          "translation": {
+            "en": "This singer sings very well and can dance too.",
+            "vi": "Ca sĩ này hát rất hay, lại còn biết nhảy."
+          }
+        },
+        {
+          "jp": "新[あたら]しい 寮[りょう]は きれいだし、 静[しず]かだし、 それに 食堂[しょくどう]もあります。",
+          "marks": [
+            {
+              "text": "きれいだ",
+              "slot": "S1"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "静[しず]かだ",
+              "slot": "S2"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "それに"
+            }
+          ],
+          "translation": {
+            "en": "The new dormitory is clean and quiet, and it has a dining hall as well.",
+            "vi": "Ký túc xá mới vừa sạch vừa yên tĩnh, lại còn có nhà ăn."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V ／ A-い thể thông thường + *し*",
+          "A-な ／ N + *だし*"
+        ],
+        "table": {
+          "headers": [
+            "Thể thông thường",
+            "Thêm し"
+          ],
+          "groups": [
+            {
+              "label": "Động từ",
+              "rows": [
+                [
+                  "できる",
+                  "できる*し*"
+                ],
+                [
+                  "できない",
+                  "できない*し*"
+                ],
+                [
+                  "できた",
+                  "できた*し*"
+                ],
+                [
+                  "できなかった",
+                  "できなかった*し*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ い",
+              "rows": [
+                [
+                  "安[やす]い",
+                  "安[やす]い*し*"
+                ],
+                [
+                  "安[やす]くない",
+                  "安[やす]くない*し*"
+                ],
+                [
+                  "安[やす]かった",
+                  "安[やす]かった*し*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ な",
+              "rows": [
+                [
+                  "まじめだ",
+                  "まじめ*だし*"
+                ],
+                [
+                  "まじめじゃない",
+                  "まじめじゃない*し*"
+                ],
+                [
+                  "まじめだった",
+                  "まじめだった*し*"
+                ]
+              ]
+            },
+            {
+              "label": "Danh từ",
+              "rows": [
+                [
+                  "無料[むりょう]だ",
+                  "無料[むりょう]*だし*"
+                ],
+                [
+                  "無料[むりょう]じゃない",
+                  "無料[むりょう]じゃない*し*"
+                ],
+                [
+                  "無料[むりょう]だった",
+                  "無料[むりょう]だった*し*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Tính từ な và danh từ giữ nguyên だ, không đổi thành な như ở んです.",
+            "compare": {
+              "right": "静[しず]かだし、 きれいです。",
+              "wrong": "静[しず]かなし、 きれいです。"
+            }
+          },
+          {
+            "text": "Thường dùng も: điểm này cũng có, điểm kia cũng có.",
+            "example": {
+              "jp": "兄[あに]は 英語[えいご]も 話[はな]せるし、 ピアノも 弾[ひ]けます。",
+              "vi": "Anh tôi vừa nói được tiếng Anh vừa chơi được piano."
+            }
+          },
+          {
+            "text": "Trước điểm cuối có thể thêm それに, nghĩa là \"lại còn\".",
+            "example": {
+              "jp": "この 部屋[へや]は 広[ひろ]いし、 明[あか]るいし、 それに 駅[えき]から 近[ちか]いです。",
+              "vi": "Phòng này vừa rộng vừa sáng, lại còn gần ga."
+            }
+          },
+          {
+            "text": "Đã khen thì kể toàn điểm tốt, đã chê thì kể toàn điểm xấu.",
+            "example": {
+              "jp": "あの 店[みせ]は 高[たか]いし、 おいしくないです。",
+              "vi": "Quán kia vừa đắt vừa không ngon."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shi-riyuu",
+      "title": {
+        "en": "〜し、〜し、〜 — giving several reasons",
+        "vi": "〜し、〜し、〜 — Nêu nhiều lý do: vì… lại… nên…"
+      },
+      "pattern": {
+        "en": "S1 し、S2 し、S3",
+        "vi": "S1 し、S2 し、S3"
+      },
+      "slots": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "explanation": {
+        "en": "し can also list reasons, followed by the result. With a single し the listener understands that there are other reasons too.",
+        "vi": "Kể ra mấy lý do rồi mới nói kết quả: vì… lại… nên…"
+      },
+      "examples": [
+        {
+          "jp": "きょうは 雨[あめ]だし、 寒[さむ]いし、 うちに います。",
+          "marks": [
+            {
+              "text": "雨[あめ]だ",
+              "slot": "S1"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "寒[さむ]い",
+              "slot": "S2"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "うちに います",
+              "slot": "S3"
+            }
+          ],
+          "translation": {
+            "en": "It's raining and cold today, so I'm staying home.",
+            "vi": "Hôm nay trời mưa, lại lạnh nên tôi ở nhà."
+          }
+        },
+        {
+          "jp": "この マンションは 静[しず]かだし、 キッチンもきれいだし、 ここに 住[す]みたいです。",
+          "marks": [
+            {
+              "text": "静[しず]かだ",
+              "slot": "S1"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "キッチンもきれいだ",
+              "slot": "S2"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "ここに 住[す]みたいです",
+              "slot": "S3"
+            }
+          ],
+          "translation": {
+            "en": "This apartment is quiet and the kitchen is nice, so I'd like to live here.",
+            "vi": "Căn hộ này yên tĩnh, bếp lại đẹp nên tôi muốn sống ở đây."
+          }
+        },
+        {
+          "jp": "どうして その 小説[しょうせつ]を 選[えら]んだんですか。…短[みじか]いし、 漢字[かんじ]もやさしいし……。",
+          "marks": [
+            {
+              "text": "短[みじか]い",
+              "slot": "S1"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "漢字[かんじ]もやさしい",
+              "slot": "S2"
+            },
+            {
+              "text": "し"
+            }
+          ],
+          "translation": {
+            "en": "Why did you choose that novel? — It's short, and the kanji are easy…",
+            "vi": "Sao bạn chọn cuốn tiểu thuyết đó? — Vì nó ngắn, chữ Hán lại dễ…"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Lý do 1 *し*、 lý do 2 *し*、 kết quả",
+          "Lý do 1 *し*、 lý do 2 *から*、 kết quả"
+        ],
+        "table": {
+          "headers": [
+            "Có mấy lý do",
+            "Câu ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Một lý do",
+                  "安[やす]い*から*、 この 靴[くつ]を 買[か]います。"
+                ],
+                [
+                  "Nhiều lý do",
+                  "安[やす]い*し*、 色[いろ]も いい*し*、 この 靴[くつ]を 買[か]います。"
+                ],
+                [
+                  "Nhiều lý do, lý do cuối dùng から",
+                  "安[やす]い*し*、 色[いろ]も いい*から*、 この 靴[くつ]を 買[か]います。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chỉ nói một し cũng được, người nghe hiểu là vẫn còn lý do khác.",
+            "example": {
+              "jp": "もう 十時[じゅうじ]だし、 きょうは 帰[かえ]ります。",
+              "vi": "Cũng 10 giờ rồi nên hôm nay tôi về đây."
+            }
+          },
+          {
+            "text": "Trả lời câu hỏi \"vì sao\" thì có thể dừng ngay ở し.",
+            "example": {
+              "jp": "どうして この 町[まち]が 好[す]きなんですか。…静[しず]かだし、 景色[けしき]も いいし……。",
+              "vi": "Sao bạn thích khu này? — Vì nó yên tĩnh, phong cảnh lại đẹp…"
+            }
+          },
+          {
+            "text": "Muốn tách thành hai câu thì mở đầu câu sau bằng それで, nghĩa là \"vì thế\".",
+            "example": {
+              "jp": "仕事[しごと]も 多[おお]かったし、 会議[かいぎ]も ありました。 それで、 とても 疲[つか]れました。",
+              "vi": "Việc thì nhiều, lại còn họp nữa. Vì thế tôi rất mệt."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l28-ibento",
+      "title": {
+        "vi": "Mời thầy Mori tham gia sự kiện"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 ちょっと お願[ねが]いが あるんですが。",
+          "kana": "せんせい、 ちょっと おねがいが あるんですが。",
+          "translation": {
+            "vi": "Thưa thầy, em có chuyện này muốn nhờ thầy ạ."
+          },
+          "vocabIds": [
+            "onegai-ga-arun-desu-ga"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "はい、 何[なん]ですか。",
+          "kana": "はい、 なんですか。",
+          "translation": {
+            "vi": "Ừ, chuyện gì vậy em?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "来月[らいげつ] 体育館[たいいくかん]で 留学生[りゅうがくせい]の イベントが あるんです。 先生[せんせい]も 参加[さんか]して いただけませんか。",
+          "kana": "らいげつ たいいくかんで りゅうがくせいの イベントが あるんです。 せんせいも さんかして いただけませんか。",
+          "translation": {
+            "vi": "Tháng sau ở nhà thể chất có sự kiện của du học sinh. Thầy tham gia cùng chúng em được không ạ?"
+          },
+          "vocabIds": [
+            "taiikukan",
+            "ibento"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "うーん、 日[ひ]にちは いつですか。",
+          "kana": "うーん、 ひにちは いつですか。",
+          "translation": {
+            "vi": "Ừm, ngày nào vậy em?"
+          },
+          "vocabIds": [
+            "uun",
+            "hinichi"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "八日[ようか]の 土曜日[どようび]です。 無料[むりょう]だし、 だれでも 入[はい]れるし、 とても 楽[たの]しいですよ。",
+          "kana": "ようかの どようびです。 むりょうだし、 だれでも はいれるし、 とても たのしいですよ。",
+          "grammarIds": [
+            "shi-narabe"
+          ],
+          "translation": {
+            "vi": "Thứ Bảy, ngày mồng 8 ạ. Vừa miễn phí, ai cũng vào được, lại rất vui thầy ạ."
+          },
+          "vocabIds": [
+            "muryou"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "土曜日[どようび]は たいてい うちで 本[ほん]を 読[よ]んで いるだけですから、 大丈夫[だいじょうぶ]ですよ。",
+          "kana": "どようびは たいてい うちで ほんを よんで いるだけですから、 だいじょうぶですよ。",
+          "grammarIds": [
+            "te-imasu-shuukan"
+          ],
+          "translation": {
+            "vi": "Thứ Bảy thầy thường chỉ ở nhà đọc sách thôi nên đi được em ạ."
+          },
+          "vocabIds": [
+            "taitei"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "よかった。 実[じつ]は、 みんなで 歌[うた]いながら 踊[おど]るんです。",
+          "kana": "よかった。 じつは、 みんなで うたいながら おどるんです。",
+          "grammarIds": [
+            "nagara"
+          ],
+          "translation": {
+            "vi": "May quá. Chuyện là mọi người sẽ vừa hát vừa nhảy ạ."
+          },
+          "vocabIds": [
+            "odoru",
+            "jitsuwa"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "えっ、 私[わたし]も 踊[おど]るんですか。",
+          "kana": "えっ、 わたしも おどるんですか。",
+          "translation": {
+            "vi": "Ơ, thầy cũng phải nhảy à?"
+          },
+          "vocabIds": [
+            "odoru"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 簡単[かんたん]だし、 練習[れんしゅう]も ありますから、 大丈夫[だいじょうぶ]ですよ。",
+          "kana": "はい。 かんたんだし、 れんしゅうも ありますから、 だいじょうぶですよ。",
+          "grammarIds": [
+            "shi-riyuu"
+          ],
+          "translation": {
+            "vi": "Vâng ạ. Dễ lắm, lại có buổi tập nữa nên thầy đừng lo ạ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l28-biyouin",
+      "title": {
+        "vi": "Chị Ookawa giới thiệu tiệm làm tóc"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さん、 この 近[ちか]くに いい 美容院[びよういん]は ありませんか。",
+          "kana": "おおかわさん、 この ちかくに いい びよういんは ありませんか。",
+          "translation": {
+            "vi": "Chị Ookawa ơi, gần đây có tiệm làm tóc nào tốt không ạ?"
+          },
+          "vocabIds": [
+            "biyouin"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "駅[えき]の 前[まえ]の 店[みせ]は どうですか。 私[わたし]は いつも あそこで 切[き]って もらって います。",
+          "kana": "えきの まえの みせは どうですか。 わたしは いつも あそこで きって もらって います。",
+          "grammarIds": [
+            "te-imasu-shuukan"
+          ],
+          "translation": {
+            "vi": "Tiệm trước ga thì sao em? Chị toàn cắt ở đấy."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "値段[ねだん]は どうですか。",
+          "kana": "ねだんは どうですか。",
+          "translation": {
+            "vi": "Giá cả thế nào ạ?"
+          },
+          "vocabIds": [
+            "nedan"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "高[たか]くないし、 店[みせ]の 人[ひと]は 上手[じょうず]だし、 それに 親切[しんせつ]ですよ。",
+          "kana": "たかくないし、 みせの ひとは じょうずだし、 それに しんせつですよ。",
+          "grammarIds": [
+            "shi-narabe"
+          ],
+          "translation": {
+            "vi": "Không đắt, thợ cắt khéo, lại còn dễ mến nữa."
+          },
+          "vocabIds": [
+            "soreni"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいですね。 日曜日[にちようび]も やって いますか。",
+          "kana": "いいですね。 にちようびも やって いますか。",
+          "translation": {
+            "vi": "Hay quá. Chủ nhật tiệm có mở cửa không ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ。 日曜日[にちようび]は 人[ひと]が 多[おお]いですが、 コーヒーを 飲[の]みながら 待[ま]てますよ。",
+          "kana": "ええ。 にちようびは ひとが おおいですが、 コーヒーを のみながら まてますよ。",
+          "grammarIds": [
+            "nagara"
+          ],
+          "translation": {
+            "vi": "Có. Chủ nhật thì đông, nhưng em có thể vừa uống cà phê vừa đợi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "じゃ、 今度[こんど]の 日曜日[にちようび]に 行[い]きます。 午後[ごご]は 暇[ひま]だし、 ちょうどいいです。",
+          "kana": "じゃ、 こんどの にちようびに いきます。 ごごは ひまだし、 ちょうどいいです。",
+          "grammarIds": [
+            "shi-riyuu"
+          ],
+          "translation": {
+            "vi": "Vậy Chủ nhật tới em sẽ đi. Buổi chiều em cũng rảnh nên vừa đẹp ạ."
+          },
+          "vocabIds": [
+            "choudo-ii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l28-denwa",
+      "title": {
+        "vi": "Tối nào Mai cũng xem phim Nhật"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "もしもし、 マイさん。 今[いま] 忙[いそが]しい？",
+          "kana": "もしもし、 マイさん。 いま いそがしい？",
+          "translation": {
+            "vi": "A lô, Mai à. Giờ em có bận không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ううん。 お茶[ちゃ]を 飲[の]みながら ドラマを 見[み]て いるよ。",
+          "kana": "ううん。 おちゃを のみながら ドラマを みて いるよ。",
+          "grammarIds": [
+            "nagara"
+          ],
+          "translation": {
+            "vi": "Không ạ. Em đang vừa uống trà vừa xem phim."
+          },
+          "vocabIds": [
+            "dorama"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "えっ、 日本[にほん]の ドラマ？",
+          "kana": "えっ、 にほんの ドラマ？",
+          "translation": {
+            "vi": "Ơ, phim Nhật à?"
+          },
+          "vocabIds": [
+            "dorama"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 おもしろいし、 会話[かいわ]も 覚[おぼ]えられるし、 毎晩[まいばん] 見[み]て いるんだ。",
+          "kana": "うん。 おもしろいし、 かいわも おぼえられるし、 まいばん みて いるんだ。",
+          "grammarIds": [
+            "shi-riyuu",
+            "te-imasu-shuukan"
+          ],
+          "translation": {
+            "vi": "Vâng. Phim hay, lại học được cách nói chuyện nên tối nào em cũng xem."
+          },
+          "vocabIds": [
+            "kaiwa"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "偉[えら]いね。 ぼくは 夜[よる]は たいてい ゲームを して いるよ。",
+          "kana": "えらいね。 ぼくは よるは たいてい ゲームを して いるよ。",
+          "grammarIds": [
+            "te-imasu-shuukan"
+          ],
+          "translation": {
+            "vi": "Giỏi thế. Buổi tối anh thì toàn chơi game."
+          },
+          "vocabIds": [
+            "erai",
+            "geemu",
+            "taitei"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "へえ。 仕事[しごと]は どう？",
+          "kana": "へえ。 しごとは どう？",
+          "translation": {
+            "vi": "Vậy à. Công việc của anh thế nào?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "忙[いそが]しいよ。 でも、 ボーナスを もらったんだ。",
+          "kana": "いそがしいよ。 でも、 ボーナスを もらったんだ。",
+          "translation": {
+            "vi": "Bận lắm. Nhưng anh vừa nhận tiền thưởng."
+          },
+          "vocabIds": [
+            "boonasu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "よかったね。 何[なに]を 買[か]うの？",
+          "kana": "よかったね。 なにを かうの？",
+          "translation": {
+            "vi": "Hay quá nhỉ. Anh mua gì thế?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うーん、 大[おお]きい テレビが 欲[ほ]しいけど、 値段[ねだん]も 高[たか]いし、 あまり 見[み]ないし……。",
+          "kana": "うーん、 おおきい テレビが ほしいけど、 ねだんも たかいし、 あまり みないし……。",
+          "grammarIds": [
+            "shi-riyuu"
+          ],
+          "translation": {
+            "vi": "Ừm, anh muốn có cái tivi to, nhưng giá thì đắt, mà anh cũng ít xem…"
+          },
+          "vocabIds": [
+            "nedan",
+            "uun"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified"
+}

@@ -4,6 +4,7 @@ import { normalizeSearchText } from './search-text.ts';
 import { getAllKanji, getAllVerbs, getAllReferenceDocs } from './lookup.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 import { AUDIO_IMPORT_ENABLED } from './features.ts';
+import { AVAILABLE_LESSONS, LAST_LESSON } from './lesson-range.ts';
 
 export { normalizeSearchText };
 
@@ -78,7 +79,7 @@ export function getFeatureEntries(): SearchEntry[] {
     {
       id: 'feature-kanji',
       label: 'Tra cứu Kanji',
-      sublabel: '169 chữ Kanji N5 kèm âm On, Kun, số nét và từ ghép',
+      sublabel: 'Chữ Kanji theo bài kèm âm On, Kun, số nét và từ ghép',
       badge: 'Tra cứu',
       href: '/hoc/tra-cuu/kanji',
       aliases: ['kanji', 'tra cuu kanji', 'chu han', 'han tu', 'bang kanji'],
@@ -86,7 +87,7 @@ export function getFeatureEntries(): SearchEntry[] {
     {
       id: 'feature-dong-tu',
       label: 'Tra cứu Động từ',
-      sublabel: '156 động từ N5 · 5 thể chia: ます, て, từ điển, ない, た',
+      sublabel: 'Động từ theo bài · 5 thể chia: ます, て, từ điển, ない, た',
       badge: 'Tra cứu',
       href: '/hoc/tra-cuu/dong-tu',
       aliases: ['dong tu', 'tra cuu dong tu', 'bang dong tu', 'verbs', 'the dong tu', 'chia dong tu'],
@@ -110,7 +111,7 @@ export function getFeatureEntries(): SearchEntry[] {
     {
       id: 'feature-hoc',
       label: 'Học bài',
-      sublabel: 'Danh sách 25 bài học Minna no Nihongo N5',
+      sublabel: `Danh sách ${LAST_LESSON} bài học Minna no Nihongo`,
       badge: 'Tính năng',
       href: '/hoc',
       aliases: ['hoc', 'hoc bai', 'bai hoc', 'danh sach bai', 'lessons'],
@@ -234,8 +235,8 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
   // 0. Nạp danh mục tính năng tĩnh
   entries.push(...getFeatureEntries());
 
-  // 1. Nạp 25 bài học và từ vựng
-  const lessonPromises = Array.from({ length: 25 }, (_, i) => i + 1).map(async (n) => {
+  // 1. Nạp mọi bài học và từ vựng
+  const lessonPromises = AVAILABLE_LESSONS.map(async (n) => {
     const [lesson, vocabList] = await Promise.all([loadLesson(n), loadVocab(n)]);
     return { lesson, vocabList };
   });
@@ -262,7 +263,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
       ],
     });
 
-    // B. Từ vựng (991 từ)
+    // B. Từ vựng
     for (const w of vocabList) {
       const plainWord = stripFurigana(w.word);
       const romaji = wanakana.toRomaji(w.kana);
@@ -303,7 +304,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
       });
     }
 
-    // C. Ngữ pháp (141 điểm ngữ pháp)
+    // C. Ngữ pháp
     for (const g of lesson.grammar) {
       const patternPlain = stripFurigana(g.pattern.vi);
       const titleNorm = normalizeSearchText(g.title.vi);
@@ -330,7 +331,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     }
   }
 
-  // 2. Kanji (169 chữ)
+  // 2. Kanji
   const allKanji = getAllKanji();
   for (const k of allKanji) {
     const viMeanings = k.meanings.vi;
@@ -361,7 +362,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     });
   }
 
-  // 3. Động từ (156 động từ)
+  // 3. Động từ
   const allVerbs = getAllVerbs();
   for (const v of allVerbs) {
     const plainVerb = stripFurigana(v.verb);

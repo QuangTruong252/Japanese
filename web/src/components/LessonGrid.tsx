@@ -35,6 +35,7 @@ import { BookSpread, PaperCloud, PartRow, Ribbon, SoftScene, TornCard } from '@/
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { N5Progress } from '@/components/N5Progress';
 import { formatOptionalBrackets, stripFurigana } from '@/lib/japanese';
+import { LAST_LESSON } from '@/lib/lesson-range';
 
 const FALLBACK_SCENE_COVER: IllustrationAsset = {
   src: '/assets/illustrations/scenes/self-introduction-v1.webp',
@@ -51,6 +52,8 @@ const LESSON_GROUPS = [
   { label: 'Bài 11–15', min: 11, max: 15 },
   { label: 'Bài 16–20', min: 16, max: 20 },
   { label: 'Bài 21–25', min: 21, max: 25 },
+  // Nhãn theo số bài đang có; đủ nhóm 5 bài thì ghi 26–30.
+  { label: 'N4 · Bài 26–28', min: 26, max: 30 },
 ] as const;
 
 const LESSON_SET_PART_KEYS = LESSON_SET_PARTS.map((p) => p.part);
@@ -186,9 +189,9 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
     learnedThroughLesson === 0 &&
     (targetIds?.length ?? 0) === 0;
 
-  // Bài đang học: nếu đã học hết tất cả 25 bài thì hiển thị bài cuối cùng (Bài 25)
+  // Bài đang học: nếu đã học hết tất cả bài thì hiển thị bài cuối cùng
   const activeLessonNum = isAllLearned
-    ? (summaries[summaries.length - 1]?.number ?? 25)
+    ? (summaries[summaries.length - 1]?.number ?? LAST_LESSON)
     : lessonStats.activeLessonNum;
   const activeSummary = summaries.find((s) => s.number === activeLessonNum) ?? summaries[0];
   const learnedInActive = learnedByLesson.get(activeLessonNum) ?? 0;

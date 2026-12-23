@@ -7,6 +7,7 @@ import {
 } from './comprehension-session.ts';
 import { comprehensionIdsForLesson, LESSON_SET_PARTS, partCounts, partScore, visibleParts, type LessonSetRecords } from './lesson-set.ts';
 import { parseAndValidateImport } from './backup.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 const base = { grammarIds: [], vocabIds: [], origin: 'reuse' as const };
 const text = (id: string, lesson: number, answerId: string): ComprehensionItem => ({
@@ -161,7 +162,7 @@ const freeRight = (id: string) => (id === 'c02-01' ? 'a' : right(id));
 test('phiên tự do: lấy mục trong các bài ≤ phạm vi, đúng số lượng, không lặp, không đặt lessonSet', () => {
   assert.deepEqual(availableComprehensionIds(1, catalog), ['c01-01', 'c01-02', 'c01-03']);
   assert.equal(availableComprehensionIds(2, catalog).length, 4);
-  assert.deepEqual(availableComprehensionIds(26, catalog), []);
+  assert.deepEqual(availableComprehensionIds(LAST_LESSON + 1, catalog), []);
   for (let i = 0; i < 20; i++) {
     const two = createFreeComprehensionSession(2, 3, new Date(), Math.random, catalog);
     assert.equal(two.lessonSet, undefined);
@@ -184,7 +185,7 @@ test('phiên tự do: chơi đến hết, validator nhận; thiếu scope hoặc
   assert.deepEqual(comprehensionTally(done), { correct: 4, total: 4 });
 
   assert.equal(validateComprehensionSession({ ...midway, scope: undefined }, catalog), null);
-  assert.equal(validateComprehensionSession({ ...midway, scope: 26 }, catalog), null);
+  assert.equal(validateComprehensionSession({ ...midway, scope: LAST_LESSON + 1 }, catalog), null);
   assert.equal(validateComprehensionSession({ ...midway, scope: 1, items: ['c02-01', 'c01-01'] }, catalog), null, 'mục bài 2 ngoài phạm vi 1');
   const lesson = createLessonComprehensionSession(1, new Date(), Math.random, catalog);
   assert.deepEqual(validateComprehensionSession(lesson, catalog), lesson);
@@ -210,5 +211,5 @@ test('gộp sao lưu và kiểm tra phiên cũ nhận phiên tự do', () => {
 test('cấu hình đã lưu: đọc đúng, bỏ qua giá trị lạ', () => {
   assert.deepEqual(parseComprehensionConfig('{"scope":7,"count":"all"}'), { scope: 7, count: 'all' });
   assert.deepEqual(parseComprehensionConfig('{"scope":1,"count":5}'), { scope: 1, count: 5 });
-  for (const bad of [null, '', '{', '{"scope":0,"count":5}', '{"scope":26,"count":5}', '{"scope":3,"count":7}', '{"count":5}']) assert.equal(parseComprehensionConfig(bad), null);
+  for (const bad of [null, '', '{', '{"scope":0,"count":5}', `{"scope":${LAST_LESSON + 1},"count":5}`, '{"scope":3,"count":7}', '{"count":5}']) assert.equal(parseComprehensionConfig(bad), null);
 });

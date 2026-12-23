@@ -88,7 +88,7 @@ export default async function KanjiDetailPage({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-sm font-semibold text-primary">
               <BookOpen className="size-4" aria-hidden="true" />
-              {lesson ? `Bài ${lesson}` : 'N5'}
+              {lesson ? `Bài ${lesson}` : kanji.level.toUpperCase()}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">
               <Pencil className="size-4" aria-hidden="true" />
@@ -169,7 +169,7 @@ export default async function KanjiDetailPage({
         <p className="-mt-2 mb-3 text-sm text-muted-foreground">{textbookWords.length} từ trong giáo trình</p>
         {textbookWords.length === 0 ? (
           <p className="text-sm italic text-muted-foreground">
-            Không có từ vựng nào trong 25 bài học N5 sử dụng chữ này.
+            Không có từ vựng nào trong các bài sử dụng chữ này.
           </p>
         ) : (
           <div className={listClass}>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PenLine } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { kanjiHref, writingHref } from '@/lib/origin';
+import { hasStrokes } from '@/lib/strokes';
 import { cn } from '@/lib/utils';
 import type { KanjiData } from '@/types/lookup';
 
@@ -31,7 +32,7 @@ function KanjiCard({ kanji, lessonNum }: { kanji: KanjiData; lessonNum: number }
   );
 }
 
-/** Danh sách Kanji N5 xuất hiện trong bài học, tách chữ mới và chữ gặp lại. */
+/** Danh sách Kanji xuất hiện trong bài học, tách chữ mới và chữ gặp lại. */
 export function LessonKanjiPanel({
   lessonNum,
   fresh,
@@ -41,8 +42,10 @@ export function LessonKanjiPanel({
   fresh: KanjiData[];
   review: KanjiData[];
 }) {
-  const writeSource = fresh.length > 0 ? fresh : review;
-  const writeChars = writeSource.map((k) => k.character).join('');
+  // Chữ chưa có dữ liệu nét không viết được: bỏ ra để nút không mở phiên rỗng.
+  const charsOf = (kanji: KanjiData[]) => kanji.map((k) => k.character).filter(hasStrokes).join('');
+  const freshChars = charsOf(fresh);
+  const writeChars = freshChars || charsOf(review);
   const writeLink = writeChars ? (
     <Link
       href={writingHref(writeChars, `bai-${lessonNum}`)}
@@ -56,7 +59,7 @@ export function LessonKanjiPanel({
   if (fresh.length === 0 && review.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
-        Bài {lessonNum} chưa có Kanji N5.
+        Bài {lessonNum} chưa có Kanji.
       </p>
     );
   }
@@ -69,7 +72,7 @@ export function LessonKanjiPanel({
             <h2 id="lesson-kanji-fresh" className="text-lg font-semibold text-foreground">
               Chữ mới bài này
             </h2>
-            {writeLink}
+            {freshChars && writeLink}
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {fresh.map((k) => (
@@ -85,7 +88,7 @@ export function LessonKanjiPanel({
             <h2 id="lesson-kanji-review" className="text-lg font-semibold text-foreground">
               Gặp lại trong bài
             </h2>
-            {fresh.length === 0 && writeLink}
+            {!freshChars && writeLink}
           </div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {review.map((k) => (

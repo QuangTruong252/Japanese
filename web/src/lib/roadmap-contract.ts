@@ -78,6 +78,8 @@ export type Plan = Readonly<{
 }>;
 export type Catalog = {
   revision: string;
+  /** Revisions of the same content before later lessons were appended; work issued under them is still valid. */
+  priorRevisions?: string[];
   lessons: Partial<Record<number, {
     words: { targetId: string; index: number; kanjiIds: string[] }[];
     grammarIds: string[]; links: Record<string, string>;
@@ -191,3 +193,7 @@ export interface RoadmapStore {
   setState(state: Enrollment['state'], request: VersionedRequest): StoreResult<Enrollment>;
   updateSettings(enrollmentId: string, changes: SettingsChanges, expectedVersion: number, requestId: string): StoreResult<Enrollment>;
 }
+
+/** Releasing a new lesson must not orphan issued work; any change to earlier lessons still does. */
+export const sameContent = (catalog: Catalog, revision: string | undefined) =>
+  revision === catalog.revision || (revision !== undefined && !!catalog.priorRevisions?.includes(revision));

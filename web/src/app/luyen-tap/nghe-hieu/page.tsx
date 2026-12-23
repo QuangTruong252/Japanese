@@ -14,6 +14,7 @@ import { startComprehension } from '@/lib/comprehension-store';
 import { db } from '@/lib/db';
 import { loadSettings } from '@/lib/settings';
 import { cn } from '@/lib/utils';
+import { AVAILABLE_LESSONS } from '@/lib/lesson-range';
 
 const chipClass = 'w-full justify-center rounded-xl';
 
@@ -85,7 +86,7 @@ export default function ComprehensionConfigPage() {
             <section className="flex flex-col gap-3">
               <label htmlFor="comprehension-scope" className="text-lg font-semibold">Đã học đến</label>
               <select id="comprehension-scope" value={config.scope} className="h-12 w-full rounded-xl border border-border bg-card px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring" onChange={(e) => update({ scope: Number(e.target.value) })}>
-                {Array.from({ length: 25 }, (_, i) => <option key={i + 1} value={i + 1}>Bài {i + 1}</option>)}
+                {AVAILABLE_LESSONS.map((n) => <option key={n} value={n}>Bài {n}</option>)}
               </select>
               <p className="text-sm text-muted-foreground">{available} câu khả dụng</p>
             </section>

@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
 import { LessonSetHub } from '@/components/lesson-set/LessonSetHub';
 import { LinkedWorkEntry } from '@/components/roadmap/bridge/LinkedWorkEntry';
-import { AVAILABLE_N5_LESSONS, parseLessonNumber } from '@/lib/lessons';
+import { AVAILABLE_LESSONS, parseLessonNumber } from '@/lib/lessons';
 
 export function generateStaticParams() {
-  return AVAILABLE_N5_LESSONS.map((so) => ({ so: String(so) }));
+  return AVAILABLE_LESSONS.map((so) => ({ so: String(so) }));
 }
 
 export default async function LessonSetPage({ params }: { params: Promise<{ so: string }> }) {

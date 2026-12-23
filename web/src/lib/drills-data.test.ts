@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DRILLS } from './drills-data.ts';
-import { AVAILABLE_N5_LESSONS } from './lessons.ts';
+import { AVAILABLE_LESSONS } from './lessons.ts';
 import { parseFurigana, stripFurigana } from './japanese.ts';
 import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import { DICTATION_SENTENCES } from './dictation.ts';
@@ -52,7 +52,7 @@ const realSentencesFrom = (drill: FillDrill, i: number, choice: string, known: S
 test('id duy nhất; id, bài, nhân vật, câu tiếng Nhật và nguồn gốc của mọi mục hợp lệ', async () => {
   assert.equal(new Set(DRILLS.map((d) => d.id)).size, DRILLS.length, 'id trùng');
   for (const drill of DRILLS) {
-    assert.ok(AVAILABLE_N5_LESSONS.includes(drill.lesson), `${drill.id}: lesson ngoài 1..25`);
+    assert.ok(AVAILABLE_LESSONS.includes(drill.lesson), `${drill.id}: lesson không có trong app`);
     for (const line of linesOf(drill)) checkSpeaker(line.speaker, drill.id);
     if ('speaker' in drill && drill.speaker) checkSpeaker(drill.speaker, drill.id);
     await checkItem(drill, 'd', sentencesOf(drill));
@@ -61,7 +61,7 @@ test('id duy nhất; id, bài, nhân vật, câu tiếng Nhật và nguồn gố
 
 test('fill: lựa chọn, chỗ trống và đáp án không mơ hồ', async () => {
   const known = new Set<string>([...TRANSLATION_SENTENCES, ...DICTATION_SENTENCES].map((s) => compact(s.jp)));
-  for (const n of AVAILABLE_N5_LESSONS) {
+  for (const n of AVAILABLE_LESSONS) {
     const lesson = await lessonOf(n);
     for (const d of lesson.dialogues ?? []) d.lines.forEach((l) => known.add(compact(l.jp)));
     for (const g of lesson.grammar) g.examples.forEach((e) => known.add(compact(e.jp)));

@@ -1,0 +1,1178 @@
+{
+  "level": "n4",
+  "number": 27,
+  "title": {
+    "en": "What you can do, see and hear",
+    "vi": "Nói việc làm được, thứ nhìn thấy và nghe thấy"
+  },
+  "jpTitle": "窓[まど]から 海[うみ]が 見[み]えます",
+  "description": {
+    "en": "The potential form, 見えます and 聞こえます, できます for new things, しか with negatives, and は for contrast.",
+    "vi": "Thể khả năng; 見えます và 聞こえます; できます khi có thứ mới; 〜しか 〜ません và dùng は để so hai thứ khác nhau."
+  },
+  "grammar": [
+    {
+      "id": "kanoukei",
+      "title": {
+        "en": "Potential form — what one can do",
+        "vi": "Thể khả năng — Làm được, có thể làm"
+      },
+      "pattern": {
+        "en": "N が V (thể khả năng)",
+        "vi": "N が V (thể khả năng)"
+      },
+      "slots": [
+        "N",
+        "V"
+      ],
+      "explanation": {
+        "en": "The potential form says that someone is able to do something, or that something can be done in a place. The object usually takes が instead of を. Potential verbs conjugate like group 2 verbs.",
+        "vi": "Nói ai đó làm được việc gì, hoặc ở một nơi có làm được việc gì không."
+      },
+      "examples": [
+        {
+          "jp": "日本語[にほんご]の 新聞[しんぶん]がまだ 読[よ]めません。",
+          "marks": [
+            {
+              "text": "新聞[しんぶん]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "読[よ]めません",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I can't read Japanese newspapers yet.",
+            "vi": "Tôi vẫn chưa đọc được báo tiếng Nhật."
+          }
+        },
+        {
+          "jp": "どんな スポーツができますか。…テニスができます。",
+          "marks": [
+            {
+              "text": "スポーツ",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "できます",
+              "slot": "V"
+            },
+            {
+              "text": "テニス",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "できます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "What sports can you play? — I can play tennis.",
+            "vi": "Bạn chơi được môn thể thao nào? — Tôi chơi được quần vợt."
+          }
+        },
+        {
+          "jp": "きょうは 波[なみ]が 高[たか]いですから、 ここでは 泳[およ]げません。",
+          "marks": [
+            {
+              "text": "泳[およ]げません",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "The waves are high today, so you can't swim here.",
+            "vi": "Hôm nay sóng cao nên ở đây không bơi được."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: 書[か]く → 書[か]*ける*",
+          "Nhóm 2: 食[た]べる → 食[た]べ*られる*",
+          "Nhóm 3: する → *できる*",
+          "Nhóm 3: 来[く]る → 来[こ]*られる*"
+        ],
+        "table": {
+          "headers": [
+            "Thể từ điển",
+            "Thể khả năng"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1: âm cuối u đổi thành e, thêm る",
+              "rows": [
+                [
+                  "買[か]う",
+                  "買[か]*える*"
+                ],
+                [
+                  "書[か]く",
+                  "書[か]*ける*"
+                ],
+                [
+                  "泳[およ]ぐ",
+                  "泳[およ]*げる*"
+                ],
+                [
+                  "話[はな]す",
+                  "話[はな]*せる*"
+                ],
+                [
+                  "待[ま]つ",
+                  "待[ま]*てる*"
+                ],
+                [
+                  "遊[あそ]ぶ",
+                  "遊[あそ]*べる*"
+                ],
+                [
+                  "読[よ]む",
+                  "読[よ]*める*"
+                ],
+                [
+                  "走[はし]る",
+                  "走[はし]*れる*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2: bỏ る, thêm られる",
+              "rows": [
+                [
+                  "食[た]べる",
+                  "食[た]べ*られる*"
+                ],
+                [
+                  "起[お]きる",
+                  "起[お]き*られる*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "する",
+                  "*できる*"
+                ],
+                [
+                  "来[く]る",
+                  "来[こ]*られる*"
+                ]
+              ]
+            },
+            {
+              "label": "Sau đó chia như động từ nhóm 2",
+              "rows": [
+                [
+                  "Lịch sự",
+                  "書[か]け*ます*"
+                ],
+                [
+                  "Phủ định",
+                  "書[か]け*ない*"
+                ],
+                [
+                  "Quá khứ",
+                  "書[か]け*た*"
+                ],
+                [
+                  "Quá khứ phủ định",
+                  "書[か]け*なかった*"
+                ],
+                [
+                  "Thể て",
+                  "書[か]け*て*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thứ mình làm được thường đi với が thay cho を. Các trợ từ khác giữ nguyên.",
+            "example": {
+              "jp": "兄[あに]は 英語[えいご]が 話[はな]せます。",
+              "vi": "Anh tôi nói được tiếng Anh."
+            }
+          },
+          {
+            "text": "Nghĩa giống ことが できます ở bài 18 nhưng ngắn hơn, khi nói chuyện hay dùng hơn.",
+            "example": {
+              "jp": "ピアノが 弾[ひ]けます。",
+              "vi": "Tôi chơi được piano."
+            }
+          },
+          {
+            "text": "Cũng dùng để nói ở một nơi có làm được việc đó không.",
+            "example": {
+              "jp": "この カードは コンビニでも 使[つか]えます。",
+              "vi": "Thẻ này ở cửa hàng tiện lợi cũng dùng được."
+            }
+          },
+          {
+            "text": "わかる đã có nghĩa là \"hiểu được\" nên không chia sang thể khả năng nữa.",
+            "compare": {
+              "right": "この 漢字[かんじ]が わかります。",
+              "wrong": "この 漢字[かんじ]が わかれます。"
+            }
+          },
+          {
+            "text": "Nhóm 2 khi nói nhanh hay bị bỏ ら. Khi viết và đi thi thì phải giữ ら.",
+            "compare": {
+              "right": "朝[あさ] 早[はや]く 起[お]きられます。",
+              "wrong": "朝[あさ] 早[はや]く 起[お]きれます。"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mieru-kikoeru",
+      "title": {
+        "en": "見えます ／ 聞こえます — can be seen, can be heard",
+        "vi": "見えます ／ 聞こえます — Nhìn thấy, nghe thấy"
+      },
+      "pattern": {
+        "en": "N が 見[み]えます ／ 聞[き]こえます",
+        "vi": "N が 見[み]えます ／ 聞[き]こえます"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "見えます and 聞こえます describe things that come into sight or hearing by themselves. 見られます and 聞けます mean that one has the chance or the means to see or listen.",
+        "vi": "Nói mắt có nhìn thấy, tai có nghe thấy hay không. Điều đó do xa gần, to nhỏ…, không do mình muốn."
+      },
+      "examples": [
+        {
+          "jp": "天気[てんき]が いい 日[ひ]は、 ここから 海[うみ]が 見[み]えます。",
+          "marks": [
+            {
+              "text": "海[うみ]",
+              "slot": "N"
+            },
+            {
+              "text": "が 見[み]えます"
+            }
+          ],
+          "translation": {
+            "en": "On fine days you can see the sea from here.",
+            "vi": "Hôm nào trời đẹp thì từ đây nhìn thấy biển."
+          }
+        },
+        {
+          "jp": "外[そと]から 子[こ]どもたちの 声[こえ]が 聞[き]こえました。",
+          "marks": [
+            {
+              "text": "子[こ]どもたちの 声[こえ]",
+              "slot": "N"
+            },
+            {
+              "text": "が 聞[き]こえました"
+            }
+          ],
+          "translation": {
+            "en": "I heard children's voices from outside.",
+            "vi": "Tôi nghe thấy tiếng bọn trẻ từ ngoài vọng vào."
+          }
+        },
+        {
+          "jp": "すみません、 字[じ]がよく 見[み]えません。",
+          "marks": [
+            {
+              "text": "字[じ]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "見[み]えません"
+            }
+          ],
+          "translation": {
+            "en": "Sorry, I can't see the letters well.",
+            "vi": "Xin lỗi, tôi nhìn không rõ chữ."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N が *見[み]えます*",
+          "N が *聞[き]こえます*"
+        ],
+        "table": {
+          "headers": [
+            "Tự lọt vào mắt, vào tai",
+            "Có cách, có dịp để xem, nghe"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "窓[まど]から 山[やま]が *見[み]えます*。",
+                  "うちで 映画[えいが]が *見[み]られます*。"
+                ],
+                [
+                  "鳥[とり]の 声[こえ]が *聞[き]こえます*。",
+                  "ケータイで 音楽[おんがく]が *聞[き]けます*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thứ mình nhìn thấy, nghe thấy đi với が.",
+            "example": {
+              "jp": "隣[となり]の 部屋[へや]から 歌[うた]が 聞[き]こえます。",
+              "vi": "Nghe thấy tiếng hát từ phòng bên cạnh."
+            }
+          },
+          {
+            "text": "Gọi điện mà muốn biết người kia có nghe rõ không thì hỏi 聞[き]こえますか.",
+            "example": {
+              "jp": "もしもし、 聞[き]こえますか。…すみません、 よく 聞[き]こえません。",
+              "vi": "A lô, bạn nghe thấy không? — Xin lỗi, tôi nghe không rõ."
+            }
+          },
+          {
+            "text": "Xem hay nghe được nhờ có vé, có máy, có thời gian thì dùng 見[み]られます, 聞[き]けます.",
+            "example": {
+              "jp": "この ホテルでは ベトナムの テレビが 見[み]られます。",
+              "vi": "Ở khách sạn này xem được tivi Việt Nam."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dekimasu-new",
+      "title": {
+        "en": "できます — to be built, to be completed",
+        "vi": "できます — Mới có, xây xong, làm xong"
+      },
+      "pattern": {
+        "en": "N1 に N2 が できます",
+        "vi": "N1 に N2 が できます"
+      },
+      "slots": [
+        "N1",
+        "N2"
+      ],
+      "explanation": {
+        "en": "Here できます means that something new comes into being: a building is completed, a shop opens, a piece of work is finished.",
+        "vi": "Nói một thứ mới xuất hiện: tòa nhà xây xong, cửa hàng mới mở, bài hay món ăn làm xong."
+      },
+      "examples": [
+        {
+          "jp": "駅[えき]の 前[まえ]に 新[あたら]しい マンションができました。",
+          "marks": [
+            {
+              "text": "駅[えき]の 前[まえ]",
+              "slot": "N1"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "新[あたら]しい マンション",
+              "slot": "N2"
+            },
+            {
+              "text": "ができました"
+            }
+          ],
+          "translation": {
+            "en": "A new apartment building has gone up in front of the station.",
+            "vi": "Trước ga mới có một tòa chung cư mới."
+          }
+        },
+        {
+          "jp": "大学[だいがく]の 近[ちか]くに おいしい パン屋[や]ができたんです。",
+          "marks": [
+            {
+              "text": "大学[だいがく]の 近[ちか]く",
+              "slot": "N1"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "おいしい パン屋[や]",
+              "slot": "N2"
+            },
+            {
+              "text": "ができた"
+            }
+          ],
+          "translation": {
+            "en": "A good bakery has opened near the university.",
+            "vi": "Gần trường mới mở một tiệm bánh mì ngon lắm."
+          }
+        },
+        {
+          "jp": "この 町[まち]に いつ 図書館[としょかん]ができますか。",
+          "marks": [
+            {
+              "text": "この 町[まち]",
+              "slot": "N1"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "図書館[としょかん]",
+              "slot": "N2"
+            },
+            {
+              "text": "ができます"
+            }
+          ],
+          "translation": {
+            "en": "When will this town get a library?",
+            "vi": "Bao giờ thì khu này có thư viện?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "(Nơi chốn に +) thứ mới có が + *できます*"
+        ],
+        "table": {
+          "headers": [
+            "できます nghĩa là gì",
+            "Câu ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Biết làm, làm được",
+                  "テニスが *できます*。"
+                ],
+                [
+                  "Xây xong, mới mở",
+                  "駅[えき]の 前[まえ]に ホテルが *できました*。"
+                ],
+                [
+                  "Làm xong",
+                  "ごはんが *できました*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Đã có rồi thì nói できました.",
+            "example": {
+              "jp": "うちの 近[ちか]くに 病院[びょういん]が できました。",
+              "vi": "Gần nhà tôi mới có bệnh viện."
+            }
+          },
+          {
+            "text": "Sắp có thì nói できます, kèm theo thời gian.",
+            "example": {
+              "jp": "来年[らいねん] ここに 新[あたら]しい 学校[がっこう]が できます。",
+              "vi": "Sang năm ở đây sẽ có trường học mới."
+            }
+          },
+          {
+            "text": "Bài tập, món ăn làm xong cũng nói できました.",
+            "example": {
+              "jp": "レポートは もう できましたか。",
+              "vi": "Bài báo cáo xong chưa?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "shika",
+      "title": {
+        "en": "N しか V ません — only, no more than",
+        "vi": "N しか V ません — Chỉ có, chỉ được"
+      },
+      "pattern": {
+        "en": "N しか V ません",
+        "vi": "N しか V ません"
+      },
+      "slots": [
+        "N",
+        "V"
+      ],
+      "explanation": {
+        "en": "しか with a negative verb means \"only\" and suggests that the speaker feels the amount is small. だけ simply states the limit.",
+        "vi": "Chỉ có chừng đó thôi, và mình thấy như vậy là ít."
+      },
+      "examples": [
+        {
+          "jp": "漢字[かんじ]はまだ 五十[ごじゅう]しか 書[か]けません。",
+          "marks": [
+            {
+              "text": "五十[ごじゅう]",
+              "slot": "N"
+            },
+            {
+              "text": "しか"
+            },
+            {
+              "text": "書[か]けません",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I can only write fifty kanji so far.",
+            "vi": "Chữ Hán thì tôi mới viết được có 50 chữ."
+          }
+        },
+        {
+          "jp": "財布[さいふ]に 五百円[ごひゃくえん]しか ありません。",
+          "marks": [
+            {
+              "text": "五百円[ごひゃくえん]",
+              "slot": "N"
+            },
+            {
+              "text": "しか"
+            },
+            {
+              "text": "ありません",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "There's only 500 yen in my wallet.",
+            "vi": "Trong ví tôi chỉ có 500 yên."
+          }
+        },
+        {
+          "jp": "来週[らいしゅう]は 日曜日[にちようび]しか 休[やす]めません。",
+          "marks": [
+            {
+              "text": "日曜日[にちようび]",
+              "slot": "N"
+            },
+            {
+              "text": "しか"
+            },
+            {
+              "text": "休[やす]めません",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Next week I can only take Sunday off.",
+            "vi": "Tuần sau tôi chỉ nghỉ được Chủ nhật."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N ／ số lượng + *しか* + V phủ định"
+        ],
+        "table": {
+          "headers": [
+            "だけ: chỉ nói số lượng",
+            "しか: thấy ít"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "千円[せんえん]*だけ* あります。",
+                  "千円[せんえん]*しか* ありません。"
+                ],
+                [
+                  "三十分[さんじゅっぷん]*だけ* 休[やす]みました。",
+                  "三十分[さんじゅっぷん]*しか* 休[やす]みませんでした。"
+                ],
+                [
+                  "一人[ひとり]*だけ* 来[き]ました。",
+                  "一人[ひとり]*しか* 来[き]ませんでした。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Phía sau しか phải là phủ định, dù nghĩa vẫn là \"chỉ có\".",
+            "compare": {
+              "right": "千円[せんえん]しか ありません。",
+              "wrong": "千円[せんえん]しか あります。"
+            }
+          },
+          {
+            "text": "Số lượng đứng ngay trước しか.",
+            "example": {
+              "jp": "きのうは 四時間[よじかん]しか 寝[ね]ませんでした。",
+              "vi": "Hôm qua tôi chỉ ngủ được có 4 tiếng."
+            }
+          },
+          {
+            "text": "しか đứng thay cho が, を. Với に, で, から thì giữ lại rồi thêm しか.",
+            "example": {
+              "jp": "この 本[ほん]は 図書館[としょかん]にしか ありません。",
+              "vi": "Cuốn sách này chỉ thư viện mới có."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wa-wa",
+      "title": {
+        "en": "N1 は 〜が、N2 は 〜 — contrasting two things",
+        "vi": "N1 は 〜が、N2 は 〜 — So sánh hai thứ khác nhau"
+      },
+      "pattern": {
+        "en": "N1 は 〜が、N2 は 〜",
+        "vi": "N1 は 〜が、N2 は 〜"
+      },
+      "slots": [
+        "N1",
+        "N2"
+      ],
+      "explanation": {
+        "en": "は marks two things that are being contrasted. It replaces が and を, and is added after other particles, as in には and では.",
+        "vi": "Đặt hai thứ cạnh nhau để thấy chúng khác nhau: cái này thì thế này, còn cái kia thì khác."
+      },
+      "examples": [
+        {
+          "jp": "きのうは 山[やま]がよく 見[み]えましたが、 きょうは 見[み]えません。",
+          "marks": [
+            {
+              "text": "きのう",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "が、"
+            },
+            {
+              "text": "きょう",
+              "slot": "N2"
+            },
+            {
+              "text": "は"
+            }
+          ],
+          "translation": {
+            "en": "I could see the mountains clearly yesterday, but I can't today.",
+            "vi": "Hôm qua thì nhìn rõ núi, còn hôm nay thì không thấy."
+          }
+        },
+        {
+          "jp": "うちでは 犬[いぬ]を 飼[か]って いますが、 寮[りょう]では 飼[か]えません。",
+          "marks": [
+            {
+              "text": "うち",
+              "slot": "N1"
+            },
+            {
+              "text": "では"
+            },
+            {
+              "text": "が、"
+            },
+            {
+              "text": "寮[りょう]",
+              "slot": "N2"
+            },
+            {
+              "text": "では"
+            }
+          ],
+          "translation": {
+            "en": "We have a dog at home, but I can't keep one in the dormitory.",
+            "vi": "Ở nhà thì tôi nuôi chó, còn ở ký túc xá thì không nuôi được."
+          }
+        },
+        {
+          "jp": "ひらがなはもう 全部[ぜんぶ] 読[よ]めますが、 漢字[かんじ]はまだ 読[よ]めません。",
+          "marks": [
+            {
+              "text": "ひらがな",
+              "slot": "N1"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "が、"
+            },
+            {
+              "text": "漢字[かんじ]",
+              "slot": "N2"
+            },
+            {
+              "text": "は"
+            }
+          ],
+          "translation": {
+            "en": "I can read all the hiragana now, but I can't read kanji yet.",
+            "vi": "Hiragana thì tôi đọc được hết rồi, còn chữ Hán thì vẫn chưa."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N1 (+ trợ từ) *は* 〜が、 N2 (+ trợ từ) *は* 〜"
+        ],
+        "table": {
+          "headers": [
+            "Trợ từ ban đầu",
+            "Khi so hai thứ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "が ／ を đổi thành は",
+                  "ひらがな*は* 書[か]けますが、 漢字[かんじ]*は* 書[か]けません。"
+                ],
+                [
+                  "に thêm は",
+                  "兄[あに]に*は* 話[はな]しましたが、 父[ちち]に*は* 話[はな]しませんでした。"
+                ],
+                [
+                  "で thêm は",
+                  "学校[がっこう]で*は* 日本語[にほんご]を 話[はな]しますが、 うちで*は* 話[はな]しません。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Chữ が ở giữa câu nối hai vế, nghĩa là \"nhưng, còn\".",
+            "example": {
+              "jp": "山[やま]は 見[み]えますが、 海[うみ]は 見[み]えません。",
+              "vi": "Núi thì nhìn thấy, còn biển thì không."
+            }
+          },
+          {
+            "text": "から cũng giữ lại rồi thêm は.",
+            "example": {
+              "jp": "ここからは 見[み]えませんが、 公園[こうえん]からは 見[み]えます。",
+              "vi": "Từ đây thì không nhìn thấy, còn từ công viên thì thấy."
+            }
+          },
+          {
+            "text": "Có khi chỉ nói một vế, người nghe tự hiểu vế còn lại.",
+            "example": {
+              "jp": "ひらがなは 書[か]けますが……。",
+              "vi": "Hiragana thì tôi viết được… (còn chữ Hán thì chưa)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l27-hanabi",
+      "title": {
+        "vi": "Nghe tiếng pháo hoa cùng chị Ookawa"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさん、 あの 音[おと]、 聞[き]こえますか。",
+          "kana": "マイさん、 あの おと、 きこえますか。",
+          "grammarIds": [
+            "mieru-kikoeru"
+          ],
+          "translation": {
+            "vi": "Mai ơi, em có nghe thấy tiếng kia không?"
+          },
+          "vocabIds": [
+            "kikoeru"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 聞[き]こえます。 何[なん]の 音[おと]ですか。",
+          "kana": "はい、 きこえます。 なんの おとですか。",
+          "grammarIds": [
+            "mieru-kikoeru"
+          ],
+          "translation": {
+            "vi": "Có ạ, em nghe thấy. Tiếng gì vậy chị?"
+          },
+          "vocabIds": [
+            "kikoeru"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "花火[はなび]ですよ。 きょうは 川[かわ]の 近[ちか]くで 祭[まつ]りが あるんです。",
+          "kana": "はなびですよ。 きょうは かわの ちかくで まつりが あるんです。",
+          "translation": {
+            "vi": "Pháo hoa đấy. Hôm nay gần sông có lễ hội mà."
+          },
+          "vocabIds": [
+            "hanabi"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "へえ、 いいですね。 ここから 見[み]えますか。",
+          "kana": "へえ、 いいですね。 ここから みえますか。",
+          "grammarIds": [
+            "mieru-kikoeru"
+          ],
+          "translation": {
+            "vi": "Ồ, hay quá. Từ đây có nhìn thấy không chị?"
+          },
+          "vocabIds": [
+            "mieru"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ここからは 見[み]えませんが、 公園[こうえん]からは よく 見[み]えますよ。",
+          "kana": "ここからは みえませんが、 こうえんからは よく みえますよ。",
+          "grammarIds": [
+            "wa-wa",
+            "mieru-kikoeru"
+          ],
+          "translation": {
+            "vi": "Từ đây thì không thấy, chứ từ công viên thì thấy rõ lắm."
+          },
+          "vocabIds": [
+            "mieru"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "今[いま]から 行[い]って、 間[ま]に 合[あ]いますか。",
+          "kana": "いまから いって、 まに あいますか。",
+          "translation": {
+            "vi": "Bây giờ đi thì có kịp không ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ。 でも、 八時[はちじ]までですから、 二十分[にじゅっぷん]しか 見[み]られませんよ。",
+          "kana": "ええ。 でも、 はちじまでですから、 にじゅっぷんしか みられませんよ。",
+          "grammarIds": [
+            "shika",
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Kịp. Nhưng đến 8 giờ là hết rồi nên chỉ xem được 20 phút thôi đấy."
+          },
+          "vocabIds": [
+            "shika"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "大丈夫[だいじょうぶ]です。 大川[おおかわ]さんも いっしょに 行[い]きませんか。",
+          "kana": "だいじょうぶです。 おおかわさんも いっしょに いきませんか。",
+          "translation": {
+            "vi": "Không sao đâu ạ. Chị Ookawa đi cùng em không?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "いいですね。 じゃ、 五分後[ごふんご]に ここで 会[あ]いましょう。",
+          "kana": "いいですね。 じゃ、 ごふんごに ここで あいましょう。",
+          "translation": {
+            "vi": "Hay đấy. Vậy 5 phút nữa mình gặp nhau ở đây nhé."
+          },
+          "vocabIds": [
+            "go-suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l27-kyoushitsu",
+      "title": {
+        "vi": "Đăng ký lớp dạy nấu ăn"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "uketsuke",
+          "name": "受付[うけつけ]の 人[ひと]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません。 この 料理教室[りょうりきょうしつ]は 留学生[りゅうがくせい]も 入[はい]れますか。",
+          "kana": "すみません。 この りょうりきょうしつは りゅうがくせいも はいれますか。",
+          "grammarIds": [
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Xin lỗi, lớp dạy nấu ăn này du học sinh có vào học được không ạ?"
+          },
+          "vocabIds": [
+            "kyoushitsu-suffix"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "はい、 だれでも 入[はい]れますよ。 日本語[にほんご]の 資料[しりょう]は 読[よ]めますか。",
+          "kana": "はい、 だれでも はいれますよ。 にほんごの しりょうは よめますか。",
+          "grammarIds": [
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Được chứ, ai cũng vào được. Bạn có đọc được tài liệu tiếng Nhật không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ひらがなは 読[よ]めますが、 漢字[かんじ]は 少[すこ]ししか 読[よ]めません。",
+          "kana": "ひらがなは よめますが、 かんじは すこししか よめません。",
+          "grammarIds": [
+            "wa-wa",
+            "shika",
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Hiragana thì em đọc được, còn chữ Hán thì em chỉ đọc được một ít thôi ạ."
+          },
+          "vocabIds": [
+            "shika"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "大丈夫[だいじょうぶ]です。 ひらがなの 資料[しりょう]も ありますよ。",
+          "kana": "だいじょうぶです。 ひらがなの しりょうも ありますよ。",
+          "translation": {
+            "vi": "Không sao đâu. Chúng tôi có cả tài liệu viết bằng hiragana."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "よかった。 教室[きょうしつ]は どこですか。",
+          "kana": "よかった。 きょうしつは どこですか。",
+          "translation": {
+            "vi": "May quá. Lớp học ở đâu ạ?"
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "先月[せんげつ] 駅[えき]の 前[まえ]に 新[あたら]しい ビルが できましたね。 あの ビルの 三階[さんがい]です。 教室[きょうしつ]は 土曜日[どようび]です。",
+          "kana": "せんげつ えきの まえに あたらしい ビルが できましたね。 あの ビルの さんがいです。 きょうしつは どようびです。",
+          "grammarIds": [
+            "dekimasu-new"
+          ],
+          "translation": {
+            "vi": "Tháng trước, ở trước ga có một tòa nhà mới xây xong đúng không? Lớp ở tầng 3 tòa nhà đó, học vào thứ Bảy."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "土曜日[どようび]は 用事[ようじ]が あるんですが、 ほかの 日[ひ]は ありませんか。",
+          "kana": "どようびは ようじが あるんですが、 ほかの ひは ありませんか。",
+          "translation": {
+            "vi": "Thứ Bảy thì em bận việc, có ngày nào khác không ạ?"
+          },
+          "vocabIds": [
+            "hokano"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "水曜日[すいようび]の 夜[よる]も ありますよ。 夜[よる]は 来[こ]られますか。",
+          "kana": "すいようびの よるも ありますよ。 よるは こられますか。",
+          "grammarIds": [
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Có cả tối thứ Tư nữa. Buổi tối bạn đến được không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 行[い]けます。 お願[ねが]いします。",
+          "kana": "はい、 いけます。 おねがいします。",
+          "grammarIds": [
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Dạ, em đến được. Em đăng ký ạ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l27-manshon",
+      "title": {
+        "vi": "Căn hộ mới của anh Tanaka"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "もしもし、 田中[たなか]さん。 大阪[おおさか]の マンションは どう？",
+          "kana": "もしもし、 たなかさん。 おおさかの マンションは どう？",
+          "translation": {
+            "vi": "A lô, anh Tanaka à. Căn hộ ở Osaka thế nào?"
+          },
+          "vocabIds": [
+            "manshon"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "すばらしいよ。 窓[まど]から 海[うみ]が 見[み]えるんだ。",
+          "kana": "すばらしいよ。 まどから うみが みえるんだ。",
+          "grammarIds": [
+            "mieru-kikoeru"
+          ],
+          "translation": {
+            "vi": "Tuyệt lắm. Từ cửa sổ nhìn thấy biển đấy."
+          },
+          "vocabIds": [
+            "mieru",
+            "subarashii"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいね。 波[なみ]の 音[おと]も 聞[き]こえる？",
+          "kana": "いいね。 なみの おとも きこえる？",
+          "grammarIds": [
+            "mieru-kikoeru"
+          ],
+          "translation": {
+            "vi": "Thích thế. Có nghe thấy cả tiếng sóng không anh?"
+          },
+          "vocabIds": [
+            "kikoeru",
+            "nami"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "波[なみ]の 音[おと]は 聞[き]こえないけど、 朝[あさ] 鳥[とり]の 声[こえ]は 聞[き]こえるよ。",
+          "kana": "なみの おとは きこえないけど、 あさ とりの こえは きこえるよ。",
+          "grammarIds": [
+            "mieru-kikoeru",
+            "wa-wa"
+          ],
+          "translation": {
+            "vi": "Tiếng sóng thì không, nhưng buổi sáng thì nghe thấy tiếng chim."
+          },
+          "vocabIds": [
+            "kikoeru",
+            "tori",
+            "koe",
+            "nami"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ペットは 飼[か]える？",
+          "kana": "ペットは かえる？",
+          "grammarIds": [
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Có nuôi thú cưng được không anh?"
+          },
+          "vocabIds": [
+            "petto"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん、 小[ちい]さい 犬[いぬ]は 飼[か]えるよ。 それから、 キッチンも 広[ひろ]いんだ。",
+          "kana": "うん、 ちいさい いぬは かえるよ。 それから、 キッチンも ひろいんだ。",
+          "grammarIds": [
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Được, chó nhỏ thì nuôi được. Với lại bếp cũng rộng nữa."
+          },
+          "vocabIds": [
+            "kicchin"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "へえ。 じゃ、 毎日[まいにち] 自分[じぶん]で 作[つく]るの？",
+          "kana": "へえ。 じゃ、 まいにち じぶんで つくるの？",
+          "translation": {
+            "vi": "Ồ. Vậy ngày nào anh cũng tự nấu à?"
+          },
+          "vocabIds": [
+            "jibun"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ううん、 カレーしか 作[つく]れないんだ。 いつか ベトナム料理[りょうり]を 教[おし]えて。",
+          "kana": "ううん、 カレーしか つくれないんだ。 いつか ベトナムりょうりを おしえて。",
+          "grammarIds": [
+            "shika",
+            "kanoukei"
+          ],
+          "translation": {
+            "vi": "Không, anh chỉ biết nấu mỗi cà ri thôi. Hôm nào dạy anh nấu món Việt nhé."
+          },
+          "vocabIds": [
+            "shika",
+            "itsuka"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん、 いいよ。",
+          "kana": "うん、 いいよ。",
+          "translation": {
+            "vi": "Ừ, được anh."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified"
+}

@@ -17,6 +17,7 @@ import {
   READING_SCOPE_KEY,
   type ReadingScope,
 } from './reading.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 const bucket = (byLesson: Record<string, number>, unknownTypes = 0) => ({ totalTypes: Object.values(byLesson).reduce((a, b) => a + b, 0) + unknownTypes, byLesson, unknownTypes });
 const passage = (id: string, vocab: ReturnType<typeof bucket>, grammar: ReturnType<typeof bucket> = bucket({})): ReadingPassage =>
@@ -91,7 +92,7 @@ test('parseReadingScope: hợp lệ trả đủ, thiếu/sai bất kỳ trườn
   for (const bad of [
     { version: 2, lesson: 10, minCoverage: 90, maxNewGrammar: 1 },
     { version: 1, lesson: 0, minCoverage: 90, maxNewGrammar: 1 },
-    { version: 1, lesson: 26, minCoverage: 90, maxNewGrammar: 1 },
+    { version: 1, lesson: LAST_LESSON + 1, minCoverage: 90, maxNewGrammar: 1 },
     { version: 1, lesson: 1.5, minCoverage: 90, maxNewGrammar: 1 },
     { version: 1, lesson: 10, minCoverage: 79, maxNewGrammar: 1 },
     { version: 1, lesson: 10, minCoverage: 101, maxNewGrammar: 1 },

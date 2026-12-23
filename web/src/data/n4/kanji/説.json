@@ -1,0 +1,42 @@
+{
+  "character": "説",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "to explain",
+      "theory"
+    ],
+    "vi": [
+      "giải thích, thuyết"
+    ]
+  },
+  "onyomi": [
+    "セツ"
+  ],
+  "kunyomi": [
+    "と.く"
+  ],
+  "strokes": 14,
+  "examples": [
+    {
+      "word": "小説[しょうせつ]",
+      "meaning": {
+        "en": "novel",
+        "vi": "tiểu thuyết"
+      }
+    },
+    {
+      "word": "説明[せつめい]する",
+      "meaning": {
+        "en": "to explain",
+        "vi": "giải thích"
+      }
+    }
+  ],
+  "similar": [
+    "話",
+    "読"
+  ],
+  "hanviet": "THUYẾT"
+}

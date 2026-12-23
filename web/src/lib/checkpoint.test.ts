@@ -10,12 +10,13 @@ import {
   showsPace,
 } from './checkpoint.ts';
 import { isDrill } from './drills.ts';
-import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import { summarizeSession } from './practice.ts';
 import { generateQuestions } from './questions.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
-const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
-const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_N5_LESSONS]));
+const lessons = await loadLessons([...AVAILABLE_LESSONS]);
+const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]));
 
 const isVocabGroup = (q: QuestionItem): boolean =>
   !isDrill(q) && q.type === 'mc';
@@ -66,8 +67,8 @@ test('isCheckpointPassed yêu cầu từ 80% trở lên và kiểm tra biên h�
   assert.equal(isCheckpointPassed({ correct: 9.5, total: 10 }), false);
 });
 
-test('selectCheckpointQuestions chọn đúng 12 câu cân bằng 5 từ vựng / 7 ngữ pháp trên toàn bộ 25 bài', () => {
-  for (let lesson = 1; lesson <= 25; lesson++) {
+test('selectCheckpointQuestions chọn đúng 12 câu cân bằng 5 từ vựng / 7 ngữ pháp trên mọi bài', () => {
+  for (let lesson = 1; lesson <= LAST_LESSON; lesson++) {
     const picked = selectCheckpointQuestions(pool, lesson, () => 0.42);
     assert.equal(picked.length, CHECKPOINT_QUESTION_COUNT, `Bài ${lesson} phải đủ 12 câu`);
     assert.ok(picked.every((q) => q.lesson === lesson));

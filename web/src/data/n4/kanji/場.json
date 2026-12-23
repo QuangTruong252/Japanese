@@ -1,0 +1,58 @@
+{
+  "character": "場",
+  "level": "n4",
+  "lesson": 26,
+  "meanings": {
+    "en": [
+      "place"
+    ],
+    "vi": [
+      "nơi, chỗ"
+    ]
+  },
+  "onyomi": [
+    "ジョウ"
+  ],
+  "kunyomi": [
+    "ば"
+  ],
+  "strokes": 12,
+  "examples": [
+    {
+      "word": "場所[ばしょ]",
+      "meaning": {
+        "en": "place",
+        "vi": "địa điểm, chỗ"
+      }
+    },
+    {
+      "word": "置[お]き 場[ば]",
+      "meaning": {
+        "en": "storage place",
+        "vi": "chỗ để đồ"
+      }
+    },
+    {
+      "word": "売[う]り 場[ば]",
+      "meaning": {
+        "en": "sales counter",
+        "vi": "quầy bán hàng"
+      }
+    },
+    {
+      "word": "駐車場[ちゅうしゃじょう]",
+      "meaning": {
+        "en": "car park",
+        "vi": "bãi đỗ xe"
+      }
+    },
+    {
+      "word": "会場[かいじょう]",
+      "meaning": {
+        "en": "venue",
+        "vi": "hội trường, nơi tổ chức"
+      }
+    }
+  ],
+  "hanviet": "TRƯỜNG"
+}

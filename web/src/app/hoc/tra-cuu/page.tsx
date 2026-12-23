@@ -33,7 +33,7 @@ const CATEGORIES: LookupCategory[] = [
   {
     icon: 'kanji',
     title: 'Kanji',
-    description: 'Chữ Hán N5',
+    description: 'Chữ Hán theo bài',
     href: '/hoc/tra-cuu/kanji',
   },
   {

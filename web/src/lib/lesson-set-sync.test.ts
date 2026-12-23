@@ -324,3 +324,30 @@ test('particles và conjugation: server cũ trả 23514 vẫn đẩy phần cũ 
   assert.equal(await onDevice(onlyNew, () => syncLessonSetResults(server, always)), 'ok');
   assert.deepEqual([...rows.keys()].sort(), ['4:conjugation', '4:dictation', '4:particles']);
 });
+
+test('bài N4: server chưa có 0004 trả 23514 vẫn nhận điểm N5, bài 26 tự backfill khi nâng cấp', async () => {
+  const rows = new Map<string, Row>();
+  let lastLesson = 25;
+  const server = {
+    from: () => ({ select: async () => ({ data: [...rows.values()].map((r) => ({ ...r })), error: null }) }),
+    rpc: async (_name: string, args: { rows: Row[] }) => {
+      if (args.rows.some((r) => (r.lesson as number) > lastLesson)) {
+        return { data: null, error: { code: '23514', message: 'violates check constraint' } };
+      }
+      for (const r of args.rows) {
+        rows.set(`${r.lesson}:${r.part}`, { lesson: r.lesson, part: r.part, session_id: r.sessionId, correct: r.correct, total: r.total, completed_at: r.completedAt });
+      }
+      return { data: { status: 'ok' }, error: null };
+    },
+  } as never;
+  const practice = (id: string, lesson: number, part: string) =>
+    ({ id, lessonSet: { lesson, part }, correctCount: 9, totalQuestions: 12, createdAt: '2026-12-23T10:00:00.000Z' });
+  const a = newDevice({ practice: [practice('p1', 25, 'checkpoint'), practice('p2', 26, 'vocab')] });
+
+  assert.equal(await onDevice(a, () => syncLessonSetResults(server, always)), 'ok');
+  assert.deepEqual([...rows.keys()], ['25:checkpoint']);
+
+  lastLesson = 50;
+  assert.equal(await onDevice(a, () => syncLessonSetResults(server, always)), 'ok');
+  assert.deepEqual([...rows.keys()].sort(), ['25:checkpoint', '26:vocab']);
+});

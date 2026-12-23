@@ -1,0 +1,36 @@
+{
+  "character": "不",
+  "level": "n4",
+  "lesson": 27,
+  "meanings": {
+    "en": [
+      "not, un-"
+    ],
+    "vi": [
+      "không, bất"
+    ]
+  },
+  "onyomi": [
+    "フ",
+    "ブ"
+  ],
+  "kunyomi": [],
+  "strokes": 4,
+  "examples": [
+    {
+      "word": "不思議[ふしぎ]",
+      "meaning": {
+        "en": "mysterious",
+        "vi": "kỳ lạ, bí ẩn"
+      }
+    },
+    {
+      "word": "不便[ふべん]",
+      "meaning": {
+        "en": "inconvenient",
+        "vi": "bất tiện"
+      }
+    }
+  ],
+  "hanviet": "BẤT"
+}

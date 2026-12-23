@@ -3,6 +3,7 @@ import { DICTATION_DATA_VERSION, DICTATION_SENTENCES, isDictationAnswer, localDa
 import { containsKanji, toKanaSentence } from './japanese.ts';
 import { dictationForLesson, parseLessonSet } from './lesson-set.ts';
 import type { LessonSetRef } from '../types/index.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export const DICTATION_SCOPE_KEY = 'jp:dictation-scope';
 
@@ -66,7 +67,7 @@ export function validateDictationSession(raw: unknown): DictationSession | null 
   const timestamp = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
   const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
   if (s.lessonSet !== undefined && set?.part !== 'dictation') return null;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.day) || !Number.isInteger(s.scope) || s.scope < 1 || s.scope > 25 ||
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s.day) || !isLessonNumber(s.scope) ||
       typeof s.dataVersion !== 'string' || !s.dataVersion ||
       (set ? typeof s.id !== 'string' || !s.id : s.id !== `${s.day}:${s.scope}:${s.dataVersion}`) ||
       !timestamp(s.startedAt) || !timestamp(s.updatedAt) || typeof s.input !== 'string' ||

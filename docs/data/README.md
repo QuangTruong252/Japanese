@@ -2,6 +2,7 @@
 
 Dữ liệu N5 nằm ở `web/src/data/n5/` (JSON, sửa trực tiếp): `lessons/` (bài, ngữ pháp, ví dụ, hội thoại, cover),
 `vocab/` (từ vựng theo bài), `kanji/` (mỗi chữ một file), `verbs/`, `reference/` (bảng tham chiếu).
+Dữ liệu N4 (từ bài 26) nằm ở `web/src/data/n4/`, cùng cấu trúc; quy chuẩn soạn, duyệt và các bước thêm bài: [`n4.md`](n4.md).
 Kiểu dữ liệu: `web/src/types/`. Đây là nội dung tự biên soạn cho mục đích cá nhân: sửa lỗi khi phát
 hiện; không bịa số trang hay liên kết audio.
 
@@ -47,7 +48,7 @@ Service worker cache-first `/assets/audio/` để nghe offline.
 
 ## Dữ liệu nét
 
-Thứ tự nét kana (hiragana, katakana cơ bản và âm đục) và 169 kanji N5 lấy từ KanjiVG
+Thứ tự nét kana (hiragana, katakana cơ bản và âm đục) và mọi kanji của app lấy từ KanjiVG
 (https://kanjivg.tagaini.net), giấy phép CC BY-SA 3.0. Dữ liệu nằm ở `web/src/data/strokes/kana.json` và
 `kanji.json`, sinh bằng script, không sửa tay. Script dừng nếu số nét KanjiVG lệch trường `strokes` của kanji.
 
@@ -57,9 +58,9 @@ Chạy ở root repo sau khi đổi dữ liệu tương ứng:
 
 | Script | Khi nào |
 |---|---|
-| `node scripts/generate-kanji-index.mjs` | Thêm hoặc xóa file trong `kanji/` (sinh lại `kanji-index.ts`). |
+| `node scripts/generate-kanji-index.mjs` | Thêm hoặc xóa file trong `kanji/` ở `n5/` hoặc `n4/` (sinh lại `data/kanji-index.ts`). |
 | `node scripts/enrich-vocab-verbs.mjs` | Đổi `verbs/verbs.json` hoặc động từ trong `vocab/` (điền thể động từ vào từ vựng). |
-| `node scripts/build-strokes.mjs <thư-mục-kanji-của-kanjivg>` | Đổi danh sách kana, thêm/xóa kanji hoặc cập nhật KanjiVG. Test parser: `node --test scripts/build-strokes.test.mjs`. |
+| `node scripts/build-strokes.mjs <thư-mục-kanji-của-kanjivg>` | Đổi danh sách kana, thêm/xóa kanji hoặc cập nhật KanjiVG. Thư mục chỉ cần SVG của chữ mới (tên file là mã Unicode 5 chữ số hex); chữ khác giữ nét cũ. Test parser: `node --test scripts/build-strokes.test.mjs`. |
 | `node scripts/voicevox/build-audio.mjs <dialogues\|dictation\|reading\|reading-male\|listening> [--lessons 1-3]` | Tạo audio VOICEVOX (bật engine trước, script in hướng dẫn nếu chưa) và kiểm cách đọc so với furigana; ghi vào `.work/`. Nguồn `reading` (giọng nữ, giọng Mai) và `reading-male` (giọng nam, giọng thầy Mori) chỉ lấy bài `kind: 'passage'`, không lọc `--lessons`; `listening` là lời thoại `source.kind = 'lines'` trong `comprehension.json`, giọng theo `characters.json`, id `<itemId>-<n>`. Người học chọn giọng đoạn văn ở Cài đặt đọc, câu thiếu mp3 ở giọng đã chọn dùng giọng còn lại. Test: `node --test scripts/voicevox/*.test.mjs`. |
 | `node scripts/voicevox/build-audio.mjs export` | Sau khi tạo hoặc tạo lại audio: đổi WAV đã duyệt (trừ `needs-review`) sang mp3 ở `web/public/assets/audio` và sinh lại `audio-index.json`. Cần ffmpeg (biến `FFMPEG` hoặc trên PATH), không cần engine. File đã xuất không bị xuất lại. |
 

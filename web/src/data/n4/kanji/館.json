@@ -1,0 +1,45 @@
+{
+  "character": "館",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "large building, hall"
+    ],
+    "vi": [
+      "tòa nhà lớn (thư viện, bảo tàng…)"
+    ]
+  },
+  "onyomi": [
+    "カン"
+  ],
+  "kunyomi": [],
+  "strokes": 16,
+  "examples": [
+    {
+      "word": "図書館[としょかん]",
+      "meaning": {
+        "en": "library",
+        "vi": "thư viện"
+      }
+    },
+    {
+      "word": "体育館[たいいくかん]",
+      "meaning": {
+        "en": "gymnasium",
+        "vi": "nhà thể chất"
+      }
+    },
+    {
+      "word": "美術館[びじゅつかん]",
+      "meaning": {
+        "en": "art museum",
+        "vi": "bảo tàng mỹ thuật"
+      }
+    }
+  ],
+  "similar": [
+    "飲"
+  ],
+  "hanviet": "QUÁN"
+}

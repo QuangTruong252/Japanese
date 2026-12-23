@@ -14,10 +14,11 @@ import {
   getKanjiVocabIndex,
   getKanjiLesson,
 } from './lookup.ts';
+import { isLessonNumber, LAST_LESSON, LAST_N5_LESSON } from './lesson-range.ts';
 
-test('getAllKanji trả về đủ 169 chữ Kanji N5', () => {
+test('getAllKanji trả về đủ 169 chữ N5 và 21 chữ N4', () => {
   const kanjiList = getAllKanji();
-  assert.equal(kanjiList.length, 169);
+  assert.equal(kanjiList.length, 169 + 21);
   
   for (const k of kanjiList) {
     assert.ok(k.character, 'Phải có character');
@@ -25,7 +26,7 @@ test('getAllKanji trả về đủ 169 chữ Kanji N5', () => {
     assert.ok(Array.isArray(k.meanings.vi), `meanings.vi là mảng: ${k.character}`);
     const lesson = getKanjiLesson(k);
     if (lesson !== undefined) {
-      assert.ok(lesson >= 1 && lesson <= 25, `Lesson trong khoảng 1-25: ${k.character}`);
+      assert.ok(isLessonNumber(lesson), `Bài không có trong app: ${k.character}`);
     }
   }
 });
@@ -44,9 +45,9 @@ test('getKanjiByChar tìm đúng chữ Hán hoặc trả về undefined', () => 
   assert.equal(notFound, undefined);
 });
 
-test('getAllVerbs trả về đủ 156 động từ với đầy đủ thể', () => {
+test('getAllVerbs trả về đủ 183 động từ với đầy đủ thể', () => {
   const verbs = getAllVerbs();
-  assert.equal(verbs.length, 156);
+  assert.equal(verbs.length, 156 + 27);
 
   const au = verbs.find((v) => v.dictionary === 'あう');
   assert.ok(au);
@@ -200,11 +201,11 @@ interface VocabWordEntry {
 
 test('mọi động từ có nghĩa tiếng Việt khớp chính xác với vocab tương ứng', () => {
   const allVerbs = getAllVerbs();
-  assert.equal(allVerbs.length, 156);
+  assert.equal(allVerbs.length, 156 + 27);
 
   const vocabByLesson = new Map<number, VocabWordEntry[]>();
-  for (let l = 1; l <= 25; l++) {
-    const filePath = path.resolve(process.cwd(), `src/data/n5/vocab/lesson-${String(l).padStart(2, '0')}.json`);
+  for (let l = 1; l <= LAST_LESSON; l++) {
+    const filePath = path.resolve(process.cwd(), `src/data/${l > LAST_N5_LESSON ? 'n4' : 'n5'}/vocab/lesson-${String(l).padStart(2, '0')}.json`);
     const content = fs.readFileSync(filePath, 'utf8');
     const data = JSON.parse(content);
     vocabByLesson.set(l, data.words);

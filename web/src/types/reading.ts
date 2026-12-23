@@ -47,7 +47,7 @@ export interface ReadingVocabUse {
   /** `unknown:<slug>` khi chưa ánh xạ tới từ vựng N5. */
   id: string;
   ref?: string;
-  /** Bài 1–25 hoặc null khi chưa ánh xạ. */
+  /** Số bài hoặc null khi chưa ánh xạ. */
   lesson: number | null;
   glossaryId: string;
 }

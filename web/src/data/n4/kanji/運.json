@@ -1,0 +1,64 @@
+{
+  "character": "運",
+  "level": "n4",
+  "lesson": 26,
+  "meanings": {
+    "en": [
+      "to carry",
+      "luck"
+    ],
+    "vi": [
+      "vận chuyển",
+      "vận may"
+    ]
+  },
+  "onyomi": [
+    "ウン"
+  ],
+  "kunyomi": [
+    "はこ.ぶ"
+  ],
+  "strokes": 12,
+  "examples": [
+    {
+      "word": "運動会[うんどうかい]",
+      "meaning": {
+        "en": "athletic meet",
+        "vi": "hội thao"
+      }
+    },
+    {
+      "word": "運転[うんてん]する",
+      "meaning": {
+        "en": "to drive",
+        "vi": "lái xe"
+      }
+    },
+    {
+      "word": "運動[うんどう]",
+      "meaning": {
+        "en": "exercise",
+        "vi": "vận động, tập thể dục"
+      }
+    },
+    {
+      "word": "運[はこ]ぶ",
+      "meaning": {
+        "en": "to carry",
+        "vi": "vận chuyển, mang"
+      }
+    },
+    {
+      "word": "運[うん]がいい",
+      "meaning": {
+        "en": "to be lucky",
+        "vi": "may mắn"
+      }
+    }
+  ],
+  "similar": [
+    "週",
+    "道"
+  ],
+  "hanviet": "VẬN"
+}

@@ -6,21 +6,21 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateQuestions } from './questions.ts';
 import { containsKanji, normalizeJapaneseInput, toKanaSentence } from './japanese.ts';
-import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import type { VocabWord } from '../types/index.ts';
 import { isDrill } from './drills.ts';
 
-const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
-const vocabByLesson = await loadVocabMap([...AVAILABLE_N5_LESSONS]);
+const lessons = await loadLessons([...AVAILABLE_LESSONS]);
+const vocabByLesson = await loadVocabMap([...AVAILABLE_LESSONS]);
 const questions = generateQuestions(lessons, vocabByLesson);
 
-test('dữ liệu thật: nạp được 25 bài và toàn bộ từ vựng qua lessons.ts', () => {
-  assert.equal(lessons.length, 25);
-  assert.equal(vocabByLesson.size, 25);
+test('dữ liệu thật: nạp được mọi bài và toàn bộ từ vựng qua lessons.ts', () => {
+  assert.equal(lessons.length, AVAILABLE_LESSONS.length);
+  assert.equal(vocabByLesson.size, AVAILABLE_LESSONS.length);
   assert.ok(questions.length > 1000, `chỉ sinh được ${questions.length} câu`);
 });
 
-test('dữ liệu thật: 25/25 bài đều có verification: unverified và không có sourceRef bịa', () => {
+test('dữ liệu thật: mọi bài đều có verification: unverified và không có sourceRef bịa', () => {
   for (const lesson of lessons) {
     assert.equal(
       lesson.verification,

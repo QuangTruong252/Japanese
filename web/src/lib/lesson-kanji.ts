@@ -1,6 +1,7 @@
 import type { KanjiData } from '../types/lookup.ts';
 import { stripFurigana } from './japanese.ts';
-import { getKanjiByChar, getLessonVocabWords } from './lookup.ts';
+import { getKanjiByChar, getLessonVocabWords, isKanjiTaughtIn } from './lookup.ts';
+import { isLessonNumber, LAST_LESSON } from './lesson-range.ts';
 
 export interface LessonKanjiGroup {
   fresh: KanjiData[];
@@ -15,7 +16,7 @@ function buildLessonKanjiMap(): Map<number, LessonKanjiGroup> {
   const map = new Map<number, LessonKanjiGroup>();
   const seenGlobal = new Set<string>();
 
-  for (let lesson = 1; lesson <= 25; lesson++) {
+  for (let lesson = 1; lesson <= LAST_LESSON; lesson++) {
     const fresh: KanjiData[] = [];
     const review: KanjiData[] = [];
     const seenHere = new Set<string>();
@@ -28,7 +29,8 @@ function buildLessonKanjiMap(): Map<number, LessonKanjiGroup> {
       for (const ch of matches) {
         if (seenHere.has(ch)) continue;
         const kanji = getKanjiByChar(ch);
-        if (!kanji) continue;
+        // Chữ N4 cũng nằm rải rác trong từ N5 (運 của 運転する), nhưng chỉ học từ khi vào chương trình N4.
+        if (!kanji || !isKanjiTaughtIn(kanji, lesson)) continue;
         seenHere.add(ch);
 
         if (seenGlobal.has(ch)) {
@@ -46,9 +48,9 @@ function buildLessonKanjiMap(): Map<number, LessonKanjiGroup> {
   return map;
 }
 
-/** Trả về danh sách Kanji N5 xuất hiện trong bài học: chữ mới (lần đầu gặp) và chữ gặp lại. */
+/** Trả về danh sách Kanji xuất hiện trong bài học: chữ mới (lần đầu gặp) và chữ gặp lại. */
 export function getKanjiForLesson(lesson: number): LessonKanjiGroup {
-  if (!Number.isInteger(lesson) || lesson < 1 || lesson > 25) {
+  if (!isLessonNumber(lesson)) {
     return { fresh: [], review: [] };
   }
   cachedByLesson ??= buildLessonKanjiMap();

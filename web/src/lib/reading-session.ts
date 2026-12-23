@@ -4,6 +4,7 @@ import type { ReadingScope } from './reading.ts';
 import { readingPassageLesson } from './reading.ts';
 import { parseLessonSet } from './lesson-set-core.ts';
 import type { LessonSetRef } from '../types/index.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export const READING_QUESTION_COUNT = 3;
 
@@ -132,7 +133,7 @@ export function validateReadingSession(raw: unknown): ReadingSession | null {
   const f = s.filter as Partial<ReadingSession['filter']> | undefined;
   const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
   if (s.lessonSet !== undefined && (set?.part !== 'reading' || !s.passage || readingPassageLesson(s.passage) !== set.lesson)) return null;
-  if (typeof s.id !== 'string' || !s.id || !Number.isInteger(s.scope) || s.scope < 1 || s.scope > 25 ||
+  if (typeof s.id !== 'string' || !s.id || !isLessonNumber(s.scope) ||
       !f || !Number.isInteger(f.minCoverage) || f.minCoverage! < 80 || f.minCoverage! > 100 || !Number.isInteger(f.maxNewGrammar) || f.maxNewGrammar! < 0 || f.maxNewGrammar! > 2 ||
       !Number.isInteger(s.dataVersion) || s.dataVersion < 1 || !timestamp(s.startedAt) || !timestamp(s.updatedAt) ||
       (s.completedAt !== undefined && !timestamp(s.completedAt)) || !Number.isInteger(s.revision) || s.revision < 0 ||

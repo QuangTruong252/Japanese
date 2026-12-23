@@ -6,6 +6,7 @@ import {
   validatePracticePreset,
   type PracticePreset,
 } from './settings.ts';
+import { isLessonNumber, LAST_LESSON } from './lesson-range.ts';
 
 export interface ResolveInitialPracticeConfigOptions {
   lessonsParam?: string | null;
@@ -22,20 +23,20 @@ export interface PracticeInitialConfig {
 
 /**
  * Phân tích chuỗi query param `lessons` (ví dụ: "1,2,5" hoặc "3").
- * Loại bỏ giá trị không phải số nguyên trong khoảng 1..25, khử trùng lặp và sắp xếp tăng dần.
+ * Loại bỏ giá trị không phải số bài có trong app, khử trùng lặp và sắp xếp tăng dần.
  */
 export function parseLessonsParam(param?: string | null): number[] {
   if (!param) return [];
   const parsed = param
     .split(',')
     .map((s) => Number(s.trim()))
-    .filter((n) => Number.isInteger(n) && n >= 1 && n <= 25);
+    .filter(isLessonNumber);
   return parsed.length > 0 ? [...new Set(parsed)].sort((a, b) => a - b) : [];
 }
 
 /**
  * Xác định cấu hình luyện tập ban đầu:
- * 1. Bài học: `?lessons=N` thắng; rồi `practicePreset` hợp lệ; rồi bài đang học cục bộ (1..25); người mới -> Bài 1.
+ * 1. Bài học: `?lessons=N` thắng; rồi `practicePreset` hợp lệ; rồi bài đang học cục bộ; người mới -> Bài 1.
  * 2. Dạng bài: `?type=T` thắng nếu hợp lệ; rồi `practicePreset.types` hợp lệ; fallback 5 dạng bài chuẩn.
  * 3. Số câu: `practicePreset.questionCount` nếu thuộc [10, 15, 20, 30]; fallback 15.
  */
@@ -57,23 +58,17 @@ export function resolveInitialPracticeConfig(
     lessons = fromParam;
   } else if (usefulPreset && Array.isArray(usefulPreset.lessons)) {
     const validPresetLessons = usefulPreset.lessons.filter(
-      (n): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 25,
+      isLessonNumber,
     );
     if (validPresetLessons.length > 0) {
       lessons = [...new Set(validPresetLessons)].sort((a, b) => a - b);
     } else if (
-      typeof options.activeLessonNum === 'number' &&
-      Number.isInteger(options.activeLessonNum) &&
-      options.activeLessonNum >= 1 &&
-      options.activeLessonNum <= 25
+      isLessonNumber(options.activeLessonNum)
     ) {
       lessons = [options.activeLessonNum];
     }
   } else if (
-    typeof options.activeLessonNum === 'number' &&
-    Number.isInteger(options.activeLessonNum) &&
-    options.activeLessonNum >= 1 &&
-    options.activeLessonNum <= 25
+    isLessonNumber(options.activeLessonNum)
   ) {
     lessons = [options.activeLessonNum];
   }
@@ -173,8 +168,8 @@ export function formatPracticeSummaryTitle(
   const lessonText =
     lessons.length === 1
       ? `Bài ${lessons[0]}`
-      : lessons.length === 25
-        ? 'Tất cả 25 bài'
+      : lessons.length === LAST_LESSON
+        ? `Tất cả ${LAST_LESSON} bài`
         : `Bài ${lessons.join(', ')}`;
 
   const countText = `${actualCount} câu`;

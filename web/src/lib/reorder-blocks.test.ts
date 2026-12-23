@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { splitReorderBlocks } from './reorder-blocks.ts';
-import { AVAILABLE_N5_LESSONS, loadLessons } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLessons } from './lessons.ts';
 import { stripFurigana } from './japanese.ts';
 import { tokenizer } from './scope-check.test-helpers.ts';
 
@@ -54,8 +54,8 @@ test('この/その/あの/どの đi liền danh từ ngay sau, trừ khi đứ
   );
 });
 
-test('dữ liệu thật: mọi ranh giới khối của mọi câu sắp xếp sinh từ bài 1–25 trùng ranh giới token (không cắt giữa từ)', async () => {
-  const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
+test('dữ liệu thật: mọi ranh giới khối của mọi câu sắp xếp sinh từ mọi bài trùng ranh giới token (không cắt giữa từ)', async () => {
+  const lessons = await loadLessons([...AVAILABLE_LESSONS]);
   const bad: string[] = [];
   let checked = 0;
   for (const lesson of lessons) {

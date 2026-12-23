@@ -1,13 +1,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { stripFurigana, toKanaSentence } from './japanese.ts';
-import { AVAILABLE_N5_LESSONS, loadLesson, loadVocab } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLesson, loadVocab } from './lessons.ts';
 import {
   ALLOWED, FORM_LESSON, IGNORED_IN_READING, KANJI, assertDialogueSpacing, buildScope, outOfScope, verbForms, wordParts, wordsUpTo,
 } from './scope-check.test-helpers.ts';
 
 /** Câu giao tiếp của bài không có trong hội thoại nào của bài đó, kèm lý do. */
 const UNUSED_EXPRESSIONS: Record<number, Record<string, string>> = {
+  26: {
+    'kibun-ga-warui': 'Có trong hội thoại ở dạng quá khứ 気分が悪かった nên test không khớp được với cách viết từ điển.',
+    sonna: 'Cùng nhóm với こんな đã có trong hội thoại; thêm そんな hay あんな nữa sẽ gượng.',
+    anna: 'Cùng nhóm với こんな đã có trong hội thoại; thêm そんな hay あんな nữa sẽ gượng.',
+    gaisha: 'Hậu tố ghép tên ngành (ガス会社); ba tình huống bài 26 không nói đến công ty nào.',
+    sama: '〜様 chỉ dùng với khách hoặc trong thư; ba tình huống bài 26 đều giữa người quen.',
+  },
+  28: {
+    'ka-suffix': 'Hậu tố ghép tên ngành (小説家, 音楽家); ba tình huống bài 28 không nói về nghề của ai.',
+    'ki-suffix': 'Hậu tố ghép tên máy (洗濯機, 掃除機); ba tình huống bài 28 không nhắc tới đồ điện.',
+  },
   1: { chan: 'Ba tình huống bài 1 đều giữa người lớn; 〜ちゃん dùng cho trẻ em sẽ gượng.' },
   17: {
     'ni-san-nichi': 'Từ vựng chỉ ghi bằng chữ số (2、3日) mà hội thoại cấm chữ số; câu thoại dùng 二三日 nhưng test không khớp được chữ Hán với bản chữ số.',
@@ -85,11 +96,33 @@ test('thể động từ đọc từ token, cụm học thuộc không tính', a
   assert.deepEqual(forms('勉強した。', buildScope(await wordsUpTo(10)).phrases), ['ta']);
 });
 
+test('thể học sau bài 26 bị nhận ra khi dùng sớm', () => {
+  const later = (text: string) => verbForms(text, []).map((f) => f.form).filter((form) => FORM_LESSON[form] > 26);
+  assert.deepEqual(later('たくさん食べられます。'), ['potential']);
+  assert.deepEqual(later('来られますか。'), ['potential']);
+  assert.deepEqual(later('いっしょに行こう。'), ['volitional']);
+  assert.deepEqual(later('急げ。'), ['imperative']);
+  assert.deepEqual(later('早く起きれば間に合います。'), ['conditional']);
+  assert.deepEqual(later('安ければ買います。'), ['conditional']);
+  assert.deepEqual(later('電車で足を踏まれた。'), ['passive']);
+  assert.deepEqual(later('野菜を食べさせました。'), ['causative']);
+  assert.deepEqual(later('見てください。'), []);
+  assert.deepEqual(later('これをください。'), []);
+  assert.deepEqual(later('薬を飲まなければなりません。'), []);
+  assert.deepEqual(later('雨が降ったら、行きません。'), []);
+});
+
+test('phạm vi từ: 行ったら là 行く, động từ する có ghi chú kết hợp vẫn khớp', async () => {
+  const scope = buildScope(await wordsUpTo(26));
+  assert.deepEqual(outOfScope('タクシーで行ったら、間に合いますよ。', scope), []);
+  assert.deepEqual(outOfScope('先生に連絡してください。', scope), []);
+});
+
 const ID = /^l(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
 test('hội thoại: cấu trúc, cách đọc, phạm vi từ và thể động từ theo bài', async () => {
   const ids = new Set<string>();
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     const dialogues = (await loadLesson(lesson)).dialogues ?? [];
     if (dialogues.length === 0) continue;
     assert.ok(dialogues.length >= 2 && dialogues.length <= 3, `bài ${lesson}: cần 2–3 tình huống`);
@@ -116,7 +149,7 @@ test('hội thoại: cấu trúc, cách đọc, phạm vi từ và thể động
       }
       // Câu thoại được bỏ dấu cách trước khi so nên tên vai cũng bỏ (受付の 人 → 受付の人) mới khớp.
       const names = d.roles.map((r) => stripFurigana(r.name).replace(/[ 　]/gu, ''));
-      const scope = buildScope(words, [...names, ...allowed]);
+      const scope = buildScope(words, [...names, ...allowed], lesson);
 
       d.lines.forEach((line, i) => {
         const at = `${where} câu ${i}`;
@@ -160,7 +193,7 @@ test('hội thoại: cấu trúc, cách đọc, phạm vi từ và thể động
 
 test('grammarIds: thuộc điểm ngữ pháp cùng bài, không trùng, và có ít nhất một dòng được gắn', async () => {
   let tagged = 0;
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     const { grammar, dialogues = [] } = await loadLesson(lesson);
     const grammarIds = new Set(grammar.map((g) => g.id));
     for (const d of dialogues) {

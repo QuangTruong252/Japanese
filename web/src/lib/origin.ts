@@ -1,11 +1,13 @@
+import { isLessonNumber } from './lesson-range.ts';
+
 /**
  * Nơi đã mở trang hiện tại, mang theo qua tham số `tu`. Chỉ nhận giá trị trong danh sách: URL do ai
  * cũng sửa được, nhận đường dẫn tự do là mở cửa chuyển hướng ra ngoài.
  */
 export function originBack(tu: string | null, chars?: string | null): { href: string; label: string } | null {
   if (!tu) return null;
-  const lesson = /^bai-([1-9]|1\d|2[0-5])$/.exec(tu)?.[1];
-  if (lesson) return { href: `/hoc/${lesson}#kanji`, label: `Bài ${lesson}` };
+  const lesson = /^bai-([1-9]\d*)$/.exec(tu)?.[1];
+  if (isLessonNumber(Number(lesson))) return { href: `/hoc/${lesson}#kanji`, label: `Bài ${lesson}` };
   if (tu === 'so-tay') return { href: '/on-tap/so-tay', label: 'Sổ tay' };
   if (tu === 'kana') return { href: '/hoc/tra-cuu/kana', label: 'Bảng kana' };
   // Xét trước khi tách theo dấu chấm: từ khóa tìm có thể chứa dấu chấm.

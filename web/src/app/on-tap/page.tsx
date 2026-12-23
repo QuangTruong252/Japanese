@@ -344,7 +344,7 @@ export default function ReviewTodayPage() {
             href="/hoc"
             icon={<FeatureIcon name="lesson" />}
             title="Bắt đầu học bài"
-            detail="Khám phá các bài học Minna no Nihongo N5"
+            detail="Khám phá các bài học Minna no Nihongo"
           />
         </div>
       </>,

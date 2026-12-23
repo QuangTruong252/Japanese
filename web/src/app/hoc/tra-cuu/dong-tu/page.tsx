@@ -6,8 +6,8 @@ import { LookupHeader } from '@/components/lookup/LookupHeader';
 import { BackLink } from '@/components/PaperKit';
 
 export const metadata: Metadata = {
-  title: 'Bảng Động từ N5 · Tra cứu · MaiPace',
-  description: 'Bảng 156 động từ N5 Minna no Nihongo với 5 thể: ます, て, từ điển, ない, た.',
+  title: 'Bảng Động từ · Tra cứu · MaiPace',
+  description: 'Bảng động từ Minna no Nihongo với 5 thể: ます, て, từ điển, ない, た.',
 };
 
 export default function VerbsLookupPage() {
@@ -19,7 +19,7 @@ export default function VerbsLookupPage() {
 
       {/* Suspense vì VerbTable đọc useSearchParams */}
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl border border-border bg-card" />}>
-        <VerbTable verbs={verbs} header={<LookupHeader title="Động từ" meta="156 động từ · 5 thể" />} />
+        <VerbTable verbs={verbs} header={<LookupHeader title="Động từ" meta={`${verbs.length} động từ · 5 thể`} />} />
       </Suspense>
     </main>
   );

@@ -1,6 +1,7 @@
 import type {
   Catalog, DueInputs, Evidence, Failure, Launch, Mode, Result, SessionDraft, Work,
 } from './roadmap-contract.ts';
+import { sameContent } from './roadmap-contract.ts';
 
 const SECONDS_PER_ITEM = 30;
 const MODES: readonly Mode[] = ['due', 'vocab', 'manual', 'checklist', 'mock', 'linked'];
@@ -92,7 +93,7 @@ export function resolveLaunch(work: Work, catalog: Catalog): Result<Launch> {
 
   if (work.mode === 'due') {
     // Một lô ôn giao theo nội dung bài lúc đó; nội dung đổi thì câu hỏi theo index không còn là mục đã giao.
-    if (work.catalogRevision !== undefined && work.catalogRevision !== catalog.revision) return fail('conflict', 'revision');
+    if (work.catalogRevision !== undefined && !sameContent(catalog, work.catalogRevision)) return fail('conflict', 'revision');
     if (remaining.length === 0) return fail('invalid', 'empty');
     return launch('due', '/on-tap/phien?work=' + encodeURIComponent(work.id));
   }
@@ -107,7 +108,7 @@ export function resolveLaunch(work: Work, catalog: Catalog): Result<Launch> {
   const data = catalog.lessons[lesson];
   if (!data) return fail('invalid', 'lesson');
   // The loader keeps the revision stable across a plain load failure, so any difference is real.
-  if (work.catalogRevision !== catalog.revision) return fail('conflict', 'revision');
+  if (!sameContent(catalog, work.catalogRevision)) return fail('conflict', 'revision');
 
   if (work.mode === 'vocab') {
     if (remaining.length === 0) return fail('invalid', 'empty');

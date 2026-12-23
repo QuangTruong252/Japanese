@@ -12,9 +12,10 @@ import {
   loadLessonSummaries,
   clearLessonCache,
   memoizeUntilFailure,
-  AVAILABLE_N5_LESSONS,
+  AVAILABLE_LESSONS,
   parseLessonNumber,
 } from './lessons.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 test('loadLesson nạp đúng bài học và có trạng thái verification unverified', async () => {
   clearLessonCache();
@@ -73,7 +74,7 @@ function exampleTargets(word: VocabWord): string[][] {
 }
 
 test('ví dụ từ vựng khớp furigana, kana và chứa từ đích', async () => {
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     for (const word of await loadVocab(lesson)) {
       const example = word.example;
       if (!example) continue;
@@ -106,22 +107,22 @@ const VOCAB_TYPES = new Set<string>([
 ] satisfies VocabWord['type'][]);
 
 test('loại từ trong JSON khớp VocabWord.type', async () => {
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     for (const word of await loadVocab(lesson)) {
       assert.ok(VOCAB_TYPES.has(word.type), `bài ${lesson} ${word.id}: ${word.type}`);
     }
   }
 });
 
-test('mọi từ vựng N5 đều có ví dụ riêng', async () => {
+test('mọi từ vựng đều có ví dụ riêng', async () => {
   let total = 0;
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     for (const word of await loadVocab(lesson)) {
       assert.ok(word.example, `bài ${lesson} ${word.id}`);
       total++;
     }
   }
-  assert.equal(total, 991);
+  assert.equal(total, 991 + 44 + 44 + 51);
 });
 
 test('loadLessonData nạp đồng thời bài học và từ vựng', async () => {
@@ -143,7 +144,7 @@ test('loadLessons và loadVocabMap nạp theo danh sách bài', async () => {
   assert.ok(vocabMap.get(2)!.length > 0);
 });
 
-test('loadLessonSummary và loadLessonSummaries trả về đúng thông tin tóm tắt cho 25 bài', async () => {
+test('loadLessonSummary và loadLessonSummaries trả về đúng thông tin tóm tắt cho mọi bài', async () => {
   const summary1 = await loadLessonSummary(1);
   assert.equal(summary1.number, 1);
   assert.equal(summary1.title.vi, 'Giới thiệu bản thân');
@@ -156,10 +157,10 @@ test('loadLessonSummary và loadLessonSummaries trả về đúng thông tin tó
   assert.equal(summary25.dialogueCount, 3);
 
   const allSummaries = await loadLessonSummaries();
-  assert.equal(allSummaries.length, 25);
+  assert.equal(allSummaries.length, LAST_LESSON);
   assert.deepEqual(
     allSummaries.map((s) => s.number),
-    [...AVAILABLE_N5_LESSONS]
+    [...AVAILABLE_LESSONS]
   );
   for (const s of allSummaries) {
     assert.equal(s.verification, 'unverified');
@@ -171,7 +172,7 @@ test('loadLessonSummary và loadLessonSummaries trả về đúng thông tin tó
 
 test('loadLesson & loadVocab ném lỗi khi số bài không hợp lệ', async () => {
   await assert.rejects(() => loadLesson(0), /không tồn tại/);
-  await assert.rejects(() => loadLesson(26), /không tồn tại/);
+  await assert.rejects(() => loadLesson(LAST_LESSON + 1), /không tồn tại/);
   await assert.rejects(() => loadVocab(99), /không tồn tại/);
 });
 
@@ -190,12 +191,12 @@ test('bộ nhớ cache (memoize): gọi lần 2 trả về cùng kết quả mà
 
 test('parseLessonNumber nhận số bài hợp lệ', () => {
   assert.equal(parseLessonNumber('1'), 1);
-  assert.equal(parseLessonNumber('25'), 25);
+  assert.equal(parseLessonNumber(String(LAST_LESSON)), LAST_LESSON);
 });
 
-test('parseLessonNumber từ chối mọi tham số không phải số bài 1..25', () => {
+test('parseLessonNumber từ chối mọi tham số không phải số bài có trong app', () => {
   // `so` không phải số thì notFound(), KHÔNG crash
-  for (const raw of ['tra-cuu', 'abc', '', ' ', '0', '26', '01', '1.5', '1e1', '-1', '+1', '١']) {
+  for (const raw of ['tra-cuu', 'abc', '', ' ', '0', String(LAST_LESSON + 1), '01', '1.5', '1e1', '-1', '+1', '١']) {
     assert.equal(parseLessonNumber(raw), null, `phải từ chối: "${raw}"`);
   }
 });
@@ -226,10 +227,10 @@ test('VocabWord hỗ trợ cấu trúc verbForms và verbGroup', () => {
   assert.equal(sampleVerb.verbGroup, 1);
 });
 
-test('toàn bộ động từ N5 có word thể từ điển, verbGroup và verbForms hợp lệ', async () => {
+test('toàn bộ động từ có word thể từ điển, verbGroup và verbForms hợp lệ', async () => {
   let verbCount = 0;
 
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     const vocab = await loadVocab(lesson);
     for (const w of vocab) {
       if (w.type.startsWith('verb-')) {
@@ -244,7 +245,7 @@ test('toàn bộ động từ N5 có word thể từ điển, verbGroup và verb
     }
   }
 
-  assert.equal(verbCount, 157, `Kỳ vọng 157 động từ, thực tế có ${verbCount}`);
+  assert.equal(verbCount, 157 + 27);
 });
 
 test('loadLessonData bài 7 trả về động từ ở thể từ điển kèm verbForms', async () => {
@@ -295,7 +296,7 @@ function insideFurigana(jp: string, index: number): boolean {
 }
 
 test('chú thích ngữ pháp: slots thuộc pattern, mỗi ví dụ có marks hợp lệ', async () => {
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     for (const point of (await loadLesson(lesson)).grammar) {
       const where = `bài ${lesson} ${point.id}`;
       for (const slot of point.slots ?? []) {

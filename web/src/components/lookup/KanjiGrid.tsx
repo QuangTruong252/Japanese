@@ -14,6 +14,7 @@ import { Accent, BookSpread } from '@/components/PaperKit';
 import { KanjiDetailPanel } from '@/components/lookup/KanjiDetailPanel';
 import { kanjiHref } from '@/lib/origin';
 import { cn } from '@/lib/utils';
+import { AVAILABLE_LESSONS } from '@/lib/lesson-range';
 
 const selectLabelClass =
   'flex h-11 items-center gap-1.5 rounded-xl border border-border bg-card pl-3 pr-1 text-sm font-medium';
@@ -123,7 +124,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
     );
   }, [kanjiList, selectedLesson, selectedStrokes, onlyLearned, query, learnedKanjiSet]);
 
-  // Danh sách các số nét có thật trong 169 chữ
+  // Danh sách các số nét có thật trong dữ liệu
   const availableStrokes = useMemo(() => {
     const set = new Set(kanjiList.map((k) => k.strokes));
     return Array.from(set).sort((a, b) => a - b);
@@ -185,7 +186,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
               className={selectClass}
             >
               <option value="all">Tất cả bài</option>
-              {Array.from({ length: 25 }, (_, i) => i + 1).map((n) => (
+              {AVAILABLE_LESSONS.map((n) => (
                 <option key={n} value={String(n)}>
                   Bài {n}
                 </option>
@@ -271,7 +272,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
                 href={kanjiHref(k.character, listTu)}
                 onClick={selectOnWide(k.character)}
                 aria-current={k.character === selectedChar ? 'true' : undefined}
-                aria-label={`${k.character}${k.hanviet ? ` (${k.hanviet})` : ''} — ${meaning}, bài ${lesson ?? 'N5'}${isLearned ? ', đã học' : ''}`}
+                aria-label={`${k.character}${k.hanviet ? ` (${k.hanviet})` : ''} — ${meaning}, bài ${lesson ?? k.level.toUpperCase()}${isLearned ? ', đã học' : ''}`}
                 className={cn(
                   'relative flex min-w-0 flex-col items-center gap-0.5 rounded-xl border px-1 pb-2 pt-2 text-center outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring lg:gap-0 lg:pb-1.5 lg:pt-1.5',
                   'border-border bg-card hover:bg-muted/60',
@@ -304,7 +305,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
                     isLearned ? 'bg-accent font-semibold text-primary' : 'bg-secondary text-muted-foreground',
                   )}
                 >
-                  {isLearned ? 'Đã học' : lesson ? `Bài ${lesson}` : 'N5'}
+                  {isLearned ? 'Đã học' : lesson ? `Bài ${lesson}` : k.level.toUpperCase()}
                 </span>
               </Link>
             );

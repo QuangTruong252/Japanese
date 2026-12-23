@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { kanjiHref, originBack, writingHref } from './origin.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 const day = encodeURIComponent('日');
 
@@ -14,7 +15,7 @@ test('originBack nhận các giá trị trong danh sách', () => {
 });
 
 test('originBack từ chối giá trị lạ', () => {
-  for (const tu of ['bai-0', 'bai-26', 'bai-1x', '//evil.com', '', null]) assert.equal(originBack(tu, '日'), null);
+  for (const tu of ['bai-0', `bai-${LAST_LESSON + 1}`, 'bai-01', 'bai-1x', '//evil.com', '', null]) assert.equal(originBack(tu, '日'), null);
   assert.equal(originBack('kanji'), null);
   assert.equal(originBack('kanji', '日本'), null);
 });

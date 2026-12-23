@@ -4,7 +4,7 @@ import { getCharacter, getRoleAvatar, MAIN_CHARACTER_IDS } from './characters.ts
 import charactersData from '../data/n5/characters.json' with { type: 'json' };
 import readingData from '../data/n5/reading.json' with { type: 'json' };
 import { validateIllustrationAsset } from './illustrations.ts';
-import { AVAILABLE_N5_LESSONS, loadLesson } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLesson } from './lessons.ts';
 
 const cast = charactersData as Record<string, { name?: string; kind?: string; roleVi?: string; bioVi?: string; canon?: string[]; voice?: { speaker?: string; style?: string }; avatar?: unknown }>;
 
@@ -52,7 +52,7 @@ test('mỗi nhân vật có một giọng riêng, không trùng người đọc'
 // xuất hiện trong nội dung phải được đăng ký và giữ đúng một cách viết tên.
 test('mọi vai trong hội thoại bài học và Luyện đọc đều có trong characters.json, cùng tên', async () => {
   const roles: { where: string; id: string; name: string }[] = [];
-  for (const lesson of AVAILABLE_N5_LESSONS) {
+  for (const lesson of AVAILABLE_LESSONS) {
     for (const d of (await loadLesson(lesson)).dialogues ?? []) {
       for (const r of d.roles) roles.push({ where: `bài ${lesson} ${d.id}`, ...r });
     }

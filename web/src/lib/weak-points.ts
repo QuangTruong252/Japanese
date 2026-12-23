@@ -2,6 +2,7 @@ import type { AnswerResult, PracticeConfig, QuestionItem, ReviewItem, TargetType
 import { answerText } from './practice.ts';
 import { filterExercises } from './filter.ts';
 import { localDayKey } from './stats.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export interface AnswerHistoryEntry {
   id: string;
@@ -106,7 +107,7 @@ export function validateAnswerHistoryEntry(raw: unknown): AnswerHistoryEntry | n
   const strings = ['id', 'sessionId', 'targetId', 'questionId', 'prompt', 'answer', 'occurredAt', 'day'] as const;
   if (strings.some((key) => typeof e[key] !== 'string' || !(e[key] as string).length)) return null;
   if (!Number.isInteger(e.position) || (e.position as number) < 0 || e.id !== `${e.sessionId}:${e.position}`) return null;
-  if (!Number.isInteger(e.lesson) || (e.lesson as number) < 1 || (e.lesson as number) > 25) return null;
+  if (!isLessonNumber(e.lesson)) return null;
   if (!['vocab', 'grammar', 'kanji', 'particle', 'listening'].includes(e.targetType as string)) return null;
   if (typeof e.isCorrect !== 'boolean' || typeof e.usedHint !== 'boolean') return null;
   if (!Number.isFinite(Date.parse(e.occurredAt as string)) || !Number.isFinite(Date.parse(`${e.day}T12:00:00Z`)) || !/^\d{4}-\d{2}-\d{2}$/.test(e.day as string)

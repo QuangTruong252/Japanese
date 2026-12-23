@@ -1,0 +1,41 @@
+{
+  "character": "走",
+  "level": "n4",
+  "lesson": 27,
+  "meanings": {
+    "en": [
+      "to run"
+    ],
+    "vi": [
+      "chạy"
+    ]
+  },
+  "onyomi": [
+    "ソウ"
+  ],
+  "kunyomi": [
+    "はし.る"
+  ],
+  "strokes": 7,
+  "examples": [
+    {
+      "word": "走[はし]る",
+      "meaning": {
+        "en": "to run",
+        "vi": "chạy"
+      }
+    },
+    {
+      "word": "走[はし]り 方[かた]",
+      "meaning": {
+        "en": "way of running",
+        "vi": "cách chạy"
+      }
+    }
+  ],
+  "similar": [
+    "足",
+    "赤"
+  ],
+  "hanviet": "TẨU"
+}

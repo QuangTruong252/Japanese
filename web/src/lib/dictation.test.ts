@@ -9,6 +9,7 @@ import audit from '../data/n5/dictation.json' with { type: 'json' };
 import { DICTATION_SENTENCES, isDictationAnswer, localDay, selectDailyDictation } from './dictation.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 import { containsKanji, parseFurigana, stripFurigana, toKanaSentence } from './japanese.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 const dicPath = path.join(path.dirname(createRequire(import.meta.url).resolve('kuromoji/package.json')), 'dict');
 const tokenizer = await new Promise<Tokenizer<IpadicFeatures>>((resolve, reject) => {
@@ -124,7 +125,7 @@ test('mốc biên, dữ liệu chưa duyệt và thiếu cách đọc không l�
     const selected = selectDailyDictation('2026-10-27', scope);
     assert.ok(selected.every((sentence) => sentence.lesson <= scope && sentence.minimumLesson <= scope));
   }
-  for (const scope of [0, 26, 1.5, NaN, Infinity]) assert.deepEqual(selectDailyDictation('2026-10-27', scope), []);
+  for (const scope of [0, LAST_LESSON + 1, 1.5, NaN, Infinity]) assert.deepEqual(selectDailyDictation('2026-10-27', scope), []);
   for (const day of ['', '2026-02-30', '27/10/2026']) assert.deepEqual(selectDailyDictation(day, 10), []);
   assert.equal(localDay(new Date(2026, 9, 27, 0, 1)), '2026-10-27');
   assert.equal(localDay(new Date(2026, 9, 26, 23, 59)), '2026-10-26');

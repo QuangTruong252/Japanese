@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyTranslationAction as act, createRetrySession, createTranslationSaver, createTranslationSession, mergeTranslationSessions, parseTranslationConfig, translationTally, validateTranslationSession, type TranslationSession } from './translation-session.ts';
 import { translationSentence } from './translation.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 const start = (mode: 'jp-vi' | 'vi-jp' | 'mixed' = 'jp-vi', count = 5) => createTranslationSession(10, mode, count, new Date(), () => 0.42);
 const answerOf = (s: TranslationSession, i: number) => {
@@ -87,7 +88,7 @@ test('validation rejects forged sources, impossible progress, unknown sentences 
   const confirmed = act(reviewing, 0, { type: 'confirm', correct: true });
   const first = s.items[0]!;
   const bad: unknown[] = [
-    null, {}, { ...s, scope: 26 }, { ...s, mode: 'x' }, { ...s, items: [] },
+    null, {}, { ...s, scope: LAST_LESSON + 1 }, { ...s, mode: 'x' }, { ...s, items: [] },
     { ...s, items: [{ id: 'khong-co', direction: 'jp-vi' }] },
     { ...s, items: [first, first] },
     { ...s, items: [{ ...first, direction: 'vi-jp' }, ...s.items.slice(1)] },

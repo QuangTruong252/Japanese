@@ -5,6 +5,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseFurigana, stripFurigana } from './japanese.ts';
 import { splitMorae } from './pitch.ts';
+import { LAST_LESSON, LAST_N5_LESSON } from './lesson-range.ts';
 
 interface VocabWordData {
   id: string;
@@ -24,14 +25,14 @@ interface LessonVocabFile {
 }
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const VOCAB_DIR = path.resolve(__dirname, '../data/n5/vocab');
+const DATA_DIR = path.resolve(__dirname, '../data');
 const KANJI_RE = /[\u4e00-\u9faf]/;
 const JUNK_RE = /[\[\]()（）/\\,.;:?!0-9]/;
 
 function loadAllLessons(): LessonVocabFile[] {
   const lessons: LessonVocabFile[] = [];
-  for (let i = 1; i <= 25; i += 1) {
-    const filePath = path.join(VOCAB_DIR, `lesson-${String(i).padStart(2, '0')}.json`);
+  for (let i = 1; i <= LAST_LESSON; i += 1) {
+    const filePath = path.join(DATA_DIR, i > LAST_N5_LESSON ? 'n4' : 'n5', 'vocab', `lesson-${String(i).padStart(2, '0')}.json`);
     lessons.push(JSON.parse(fs.readFileSync(filePath, 'utf8')) as LessonVocabFile);
   }
   return lessons;

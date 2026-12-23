@@ -1,0 +1,40 @@
+{
+  "character": "主",
+  "level": "n4",
+  "lesson": 27,
+  "meanings": {
+    "en": [
+      "main",
+      "master"
+    ],
+    "vi": [
+      "chính, chủ yếu",
+      "chủ"
+    ]
+  },
+  "onyomi": [
+    "シュ"
+  ],
+  "kunyomi": [
+    "ぬし",
+    "おも"
+  ],
+  "strokes": 5,
+  "examples": [
+    {
+      "word": "主人公[しゅじんこう]",
+      "meaning": {
+        "en": "main character",
+        "vi": "nhân vật chính"
+      }
+    },
+    {
+      "word": "ご主人[しゅじん]",
+      "meaning": {
+        "en": "(someone else's) husband",
+        "vi": "chồng (của người khác)"
+      }
+    }
+  ],
+  "hanviet": "CHỦ"
+}

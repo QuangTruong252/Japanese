@@ -1,6 +1,7 @@
 import source from '../data/n5/reading.json' with { type: 'json' };
 import type { ReadingCoverageBucket, ReadingPassage } from '../types/reading.ts';
 import { formatOptionalBrackets, parseFurigana, stripFurigana } from './japanese.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export const READING_DATA_VERSION: number = source.version;
 
@@ -13,7 +14,7 @@ export const readingPassage = (id: string): ReadingPassage | undefined => PASSAG
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
-const isLesson = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 25;
+const isLesson = isLessonNumber;
 const isTimestamp = (v: unknown) => typeof v === 'string' && Number.isFinite(Date.parse(v));
 
 /** Câu sau chuẩn hóa mà anchor trỏ vào, cùng các khoảng chữ gốc của ruby (không được cắt giữa). */

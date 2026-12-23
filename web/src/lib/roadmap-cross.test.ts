@@ -327,11 +327,20 @@ test('week end: four passed, two to review still completes the self-check and sh
   assert.equal(p.reinforce.length, 2);
 });
 
-test('week 14 is outside the app: no catalog lesson, manual launch, learner confirms, no review data written', async () => {
+test('week 14 (lesson 26) opens the lesson in the app', async () => {
   const h = await harness();
-  assert.ok(!h.catalog.lessons[26]);
   const mon = value(await h.open('2027-04-05'));
   const vocab = h.lookup(mon, 'w14-mon-2');
+  assert.equal(vocab.mode, 'vocab');
+  assert.ok(vocab.targetIds.length > 0 && vocab.targetIds.every(id => id.startsWith('vocab-26-')));
+  assert.ok(value(resolveLaunch(vocab, h.catalog)).href.startsWith('/hoc/26/tu-vung?work='));
+});
+
+test('week 17 (lesson 29) is outside the app: no catalog lesson, manual launch, learner confirms, no review data written', async () => {
+  const h = await harness();
+  assert.ok(!h.catalog.lessons[29]);
+  const mon = value(await h.open('2027-04-26'));
+  const vocab = h.lookup(mon, 'w17-mon-2');
   assert.equal(vocab.mode, 'manual');
   assert.equal(vocab.targetIds.length, 0);
   const launch = value(resolveLaunch(vocab, h.catalog));
@@ -339,7 +348,7 @@ test('week 14 is outside the app: no catalog lesson, manual launch, learner conf
   assert.ok(launch.href.startsWith('/lo-trinh?work='));
   const done = value(await h.store.record({
     enrollmentId: vocab.enrollmentId, workId: vocab.id, id: 'ext', requestId: h.rid('r'), source: 'manual',
-    at: '2027-04-05T08:00:00Z', targetIds: [],
+    at: '2027-04-26T08:00:00Z', targetIds: [],
   }, vocab.version));
   assert.equal(done.status, 'done');
   assert.equal(await db.reviewItems.count(), 0);

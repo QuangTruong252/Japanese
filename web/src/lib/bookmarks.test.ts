@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { bookmarkId, mergeBookmarks, validateBookmarkItem } from './bookmarks.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 test('bookmarkId ghép kind và targetId', () => {
   assert.equal(bookmarkId('vocab', 'vocab-01-01'), 'vocab:vocab-01-01');
@@ -29,7 +30,7 @@ test('validateBookmarkItem từ chối dữ liệu sai', () => {
   assert.equal(validateBookmarkItem({ kind: 'unknown', targetId: 'x', lesson: 1, createdAt: '2026-12-01T10:00:00.000Z' }), null);
   assert.equal(validateBookmarkItem({ kind: 'vocab', targetId: '   ', lesson: 1, createdAt: '2026-12-01T10:00:00.000Z' }), null);
   assert.equal(validateBookmarkItem({ kind: 'vocab', targetId: 'x', lesson: -1, createdAt: '2026-12-01T10:00:00.000Z' }), null);
-  assert.equal(validateBookmarkItem({ kind: 'vocab', targetId: 'x', lesson: 26, createdAt: '2026-12-01T10:00:00.000Z' }), null);
+  assert.equal(validateBookmarkItem({ kind: 'vocab', targetId: 'x', lesson: LAST_LESSON + 1, createdAt: '2026-12-01T10:00:00.000Z' }), null);
   assert.equal(validateBookmarkItem({ kind: 'vocab', targetId: 'x', lesson: 1.5, createdAt: '2026-12-01T10:00:00.000Z' }), null);
   assert.equal(validateBookmarkItem({ kind: 'vocab', targetId: 'x', lesson: 1, createdAt: 'not-a-date' }), null);
 });

@@ -11,6 +11,7 @@ import { VerbGroupBadge } from '@/components/VerbGroupBadge';
 import { BookSpread, Chip, Ribbon } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { AVAILABLE_LESSONS } from '@/lib/lesson-range';
 
 function verbForms(v: VerbItem) {
   return [
@@ -208,7 +209,7 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
               className="h-full min-w-0 rounded-lg bg-transparent pr-1 text-sm font-medium text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring"
             >
               <option value="all">Tất cả bài</option>
-              {Array.from({ length: 25 }, (_, i) => i + 1).map((n) => (
+              {AVAILABLE_LESSONS.map((n) => (
                 <option key={n} value={String(n)}>
                   Bài {n}
                 </option>
@@ -242,7 +243,7 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
       ) : (
         <>
           {/* Mobile (<md): thẻ giấy, nghĩa thấy ngay, không cuộn ngang */}
-          <div className="space-y-3 md:hidden" aria-label="Danh sách động từ N5">
+          <div className="space-y-3 md:hidden" aria-label="Danh sách động từ">
             {filteredVerbs.map((v, idx) => {
               const isFirstMatch = query.trim() !== '' && idx === 0;
               const { mainVerb, collocation } = splitCollocation(v.verb);
@@ -291,7 +292,7 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
           </div>
 
           {/* Từ md: danh sách dày; tablet mở rộng hàng tại chỗ, PC chọn hàng để xem ở trang phải */}
-          <ul aria-label="Danh sách 156 động từ N5" className="hidden divide-y divide-border border-y border-border md:block">
+          <ul aria-label="Danh sách động từ" className="hidden divide-y divide-border border-y border-border md:block">
             {filteredVerbs.map((v, idx) => {
               const isFirstMatch = query.trim() !== '' && idx === 0;
               const isOpen = selectedId === v.id;

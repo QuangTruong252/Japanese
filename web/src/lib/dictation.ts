@@ -1,5 +1,6 @@
 import source from '../data/n5/dictation.json' with { type: 'json' };
 import { containsKanji, normalizeJapaneseInput, parseFurigana, toKanaSentence } from './japanese.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export interface DictationSentence {
   id: string;
@@ -28,7 +29,7 @@ function hash(text: string): number {
 }
 
 export function selectDailyDictation(day: string, scope: number): DictationSentence[] {
-  if (!Number.isInteger(scope) || scope < 1 || scope > 25 || !/^\d{4}-\d{2}-\d{2}$/u.test(day)) return [];
+  if (!isLessonNumber(scope) || !/^\d{4}-\d{2}-\d{2}$/u.test(day)) return [];
   const date = new Date(`${day}T12:00:00`);
   if (!Number.isFinite(date.getTime()) || localDay(date) !== day) return [];
 

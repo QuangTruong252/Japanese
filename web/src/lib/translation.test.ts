@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import { availableTranslationSentences, isTranslationMatch, keywordChecks, normalizeVietnamese, selectTranslationItems, translationHint, translationSentence } from './translation.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 const bread = translationSentence('g-l06-o-transitivo-0')!; // パンを 食[た]べます。 / Tôi ăn bánh mì.
 const santos = translationSentence('g-l01-ja-arimasen-0')!; // サントスさんは 学生[がくせい]じゃありません。 / Anh Santos không phải là sinh viên.
@@ -19,7 +20,7 @@ test('selection stays inside the learned range, never repeats, and clamps to the
   assert.equal(selectTranslationItems(1, 'vi-jp', 20, lcg(1)).length, 20);
   assert.equal(selectTranslationItems(1, 'jp-vi', 20_000, lcg(1)).length, availableTranslationSentences(1).length);
   assert.deepEqual(selectTranslationItems(0, 'jp-vi', 5), []);
-  assert.deepEqual(selectTranslationItems(26, 'jp-vi', 5), []);
+  assert.deepEqual(selectTranslationItems(LAST_LESSON + 1, 'jp-vi', 5), []);
   assert.ok(selectTranslationItems(1, 'jp-vi', 10, lcg(1)).every((i) => translationSentence(i.id)!.minimumLesson === 1));
 });
 

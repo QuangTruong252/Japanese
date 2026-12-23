@@ -9,6 +9,7 @@ import {
   saveSettings,
   getFOUCScriptContent,
 } from './settings.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 test('loadSettings trả về DEFAULT_SETTINGS khi chưa có localStorage', () => {
   const settings = loadSettings();
@@ -70,6 +71,10 @@ test('loadSettings kẹp reviewBatchSize và learnedThroughLesson về khoảng 
     let s = loadSettings();
     assert.equal(s.reviewBatchSize, 100);
     assert.equal(s.learnedThroughLesson, 0);
+    for (const [saved, kept] of [[LAST_LESSON, LAST_LESSON], [LAST_LESSON + 1, LAST_LESSON]]) {
+      store.set('jp:settings', JSON.stringify({ learnedThroughLesson: saved }));
+      assert.equal(loadSettings().learnedThroughLesson, kept);
+    }
     store.set('jp:settings', JSON.stringify({ reviewBatchSize: 'x', learnedThroughLesson: 9.6 }));
     s = loadSettings();
     assert.equal(s.reviewBatchSize, 20);
@@ -155,7 +160,7 @@ test('loadSettings loại bỏ bài/type/count không hợp lệ trong practiceP
       'jp:settings',
       JSON.stringify({
         practicePreset: {
-          lessons: [0, 26, -5, 'abc', 3.5],
+          lessons: [0, LAST_LESSON + 1, -5, 'abc', 3.5],
           types: ['unknown_type', 123],
           questionCount: 99,
         },

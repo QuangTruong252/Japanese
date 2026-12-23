@@ -1,0 +1,38 @@
+{
+  "character": "験",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "test, examination"
+    ],
+    "vi": [
+      "thử, kiểm tra"
+    ]
+  },
+  "onyomi": [
+    "ケン"
+  ],
+  "kunyomi": [],
+  "strokes": 18,
+  "examples": [
+    {
+      "word": "経験[けいけん]",
+      "meaning": {
+        "en": "experience",
+        "vi": "kinh nghiệm"
+      }
+    },
+    {
+      "word": "試験[しけん]",
+      "meaning": {
+        "en": "examination",
+        "vi": "kỳ thi"
+      }
+    }
+  ],
+  "similar": [
+    "駅"
+  ],
+  "hanviet": "NGHIỆM"
+}

@@ -13,7 +13,7 @@ export type CatalogSources = {
   supported: readonly number[];
   load: (lesson: number) => Promise<LessonSource>;
   /** Known kanji characters in a vocabulary headword. */
-  kanjiOf: (word: string) => string[];
+  kanjiOf: (word: string, lesson: number) => string[];
   /**
    * Released per-lesson signatures. They stand in for lessons that failed to load, so a
    * temporary read error does not change the revision and orphan work already issued.
@@ -26,7 +26,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 function entryOf(n: number, data: LessonSource, kanjiOf: CatalogSources['kanjiOf']) {
   const words = data.vocab.map((w, index) => ({
     targetId: 'vocab-' + pad(n) + '-' + pad(index + 1), index,
-    kanjiIds: [...new Set(kanjiOf(w.word))].map(c => 'kanji-' + c),
+    kanjiIds: [...new Set(kanjiOf(w.word, n))].map(c => 'kanji-' + c),
   }));
   const links: Record<string, string> = {};
   if (words.length) links.vocab = '/hoc/' + n + '/tu-vung';
@@ -51,17 +51,22 @@ export async function buildCatalog(src: CatalogSources): Promise<Catalog> {
   const unavailableLessons: number[] = [];
   const unsupportedLessons: number[] = [];
   const identity: Record<number, string> = {};
+  const revisions: string[] = [];
+  const revise = () => revisions.push('c2-' + contentHash(identity));
   for (const n of [...new Set(src.numbers)].sort((a, b) => a - b)) {
     if (!src.supported.includes(n)) { unsupportedLessons.push(n); continue; }
     let data: LessonSource;
     try { data = await src.load(n); } catch {
       unavailableLessons.push(n);
       identity[n] = src.signatures?.[n] ?? '?';
+      revise();
       continue;
     }
     lessons[n] = entryOf(n, data, src.kanjiOf);
     // A loaded lesson always reports its own content, so a real data change is never hidden by a stale release file.
     identity[n] = lessonSignature(n, data, src.kanjiOf);
+    revise();
   }
-  return { revision: 'c2-' + contentHash(identity), lessons, unavailableLessons, unsupportedLessons };
+  const revision = revisions.pop() ?? 'c2-' + contentHash(identity);
+  return { revision, priorRevisions: revisions, lessons, unavailableLessons, unsupportedLessons };
 }

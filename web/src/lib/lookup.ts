@@ -5,8 +5,9 @@ import type {
   ReferenceDocument,
   VocabRef,
 } from '../types/lookup.ts';
-import { ALL_KANJI, KANJI_MAP } from '../data/n5/kanji-index.ts';
-import verbsRaw from '../data/n5/verbs/verbs.json' with { type: 'json' };
+import { ALL_KANJI, KANJI_MAP } from '../data/kanji-index.ts';
+import verbsN5 from '../data/n5/verbs/verbs.json' with { type: 'json' };
+import verbsN4 from '../data/n4/verbs/verbs.json' with { type: 'json' };
 import { stripFurigana } from './japanese.ts';
 
 // 10 Bảng tham chiếu
@@ -21,7 +22,7 @@ import particlesDoc from '../data/n5/reference/particles.json' with { type: 'jso
 import questionWordsDoc from '../data/n5/reference/question-words.json' with { type: 'json' };
 import timeDoc from '../data/n5/reference/time.json' with { type: 'json' };
 
-// 25 File Từ vựng Minna no Nihongo N5
+// Từ vựng Minna no Nihongo
 import vocab01 from '../data/n5/vocab/lesson-01.json' with { type: 'json' };
 import vocab02 from '../data/n5/vocab/lesson-02.json' with { type: 'json' };
 import vocab03 from '../data/n5/vocab/lesson-03.json' with { type: 'json' };
@@ -47,6 +48,10 @@ import vocab22 from '../data/n5/vocab/lesson-22.json' with { type: 'json' };
 import vocab23 from '../data/n5/vocab/lesson-23.json' with { type: 'json' };
 import vocab24 from '../data/n5/vocab/lesson-24.json' with { type: 'json' };
 import vocab25 from '../data/n5/vocab/lesson-25.json' with { type: 'json' };
+import vocab26 from '../data/n4/vocab/lesson-26.json' with { type: 'json' };
+import vocab27 from '../data/n4/vocab/lesson-27.json' with { type: 'json' };
+import vocab28 from '../data/n4/vocab/lesson-28.json' with { type: 'json' };
+import { LAST_N5_LESSON } from './lesson-range.ts';
 
 const ALL_REFERENCE_DOCS: ReferenceDocument[] = [
   adjectivesDoc as unknown as ReferenceDocument,
@@ -65,7 +70,7 @@ const REFERENCE_MAP: Map<string, ReferenceDocument> = new Map(
   ALL_REFERENCE_DOCS.map((doc) => [doc.slug, doc])
 );
 
-const ALL_VERBS: VerbItem[] = (verbsRaw.verbs as unknown as VerbItem[]) ?? [];
+const ALL_VERBS: VerbItem[] = [...verbsN5.verbs, ...verbsN4.verbs] as unknown as VerbItem[];
 
 const ALL_VOCAB_LESSONS = [
   vocab01, vocab02, vocab03, vocab04, vocab05,
@@ -73,6 +78,7 @@ const ALL_VOCAB_LESSONS = [
   vocab11, vocab12, vocab13, vocab14, vocab15,
   vocab16, vocab17, vocab18, vocab19, vocab20,
   vocab21, vocab22, vocab23, vocab24, vocab25,
+  vocab26, vocab27, vocab28,
 ];
 
 const KANJI_CHAR_REGEX = /[一-鿿㐀-䶿々〆ヶ]/g;
@@ -82,7 +88,7 @@ function pad2(n: number): string {
 }
 
 /**
- * Lấy toàn bộ 169 chữ Kanji N5.
+ * Lấy toàn bộ chữ Kanji có dữ liệu.
  */
 export function getAllKanji(): KanjiData[] {
   return ALL_KANJI;
@@ -95,8 +101,13 @@ export function getKanjiByChar(char: string): KanjiData | undefined {
   return KANJI_MAP.get(char);
 }
 
+/** Chữ N4 chỉ được dạy từ bài 26, dù một số chữ đã xuất hiện trong từ của bài N5. */
+export function isKanjiTaughtIn(kanji: KanjiData, lesson: number): boolean {
+  return kanji.level !== 'n4' || lesson > LAST_N5_LESSON;
+}
+
 /**
- * Lấy toàn bộ 156 động từ N5 5 thể.
+ * Lấy toàn bộ động từ, mỗi từ 5 thể.
  */
 export function getAllVerbs(): VerbItem[] {
   return ALL_VERBS;
@@ -173,7 +184,7 @@ export function buildKanjiVocabIndex(
 let cachedKanjiVocabIndex: Map<string, VocabRef[]> | null = null;
 
 /**
- * Lấy chỉ mục tra ngược Kanji ↔ Từ vựng trên toàn bộ 25 bài học N5.
+ * Lấy chỉ mục tra ngược Kanji ↔ Từ vựng trên toàn bộ bài học.
  * Được cache singleton tại runtime.
  */
 export function getKanjiVocabIndex(): Map<string, VocabRef[]> {
@@ -240,7 +251,7 @@ export function filterVerbs(
   });
 }
 
-/** Danh sách từ vựng thô của một bài (1..25) từ bộ JSON đã nạp sẵn. */
+/** Danh sách từ vựng thô của một bài từ bộ JSON đã nạp sẵn. */
 export function getLessonVocabWords(lesson: number): { word: string }[] {
   const entry = ALL_VOCAB_LESSONS.find((v) => v.lesson === lesson);
   return entry?.words ?? [];

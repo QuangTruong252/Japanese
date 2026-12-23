@@ -3,6 +3,7 @@ import { TRANSLATION_DATA_VERSION } from './translation-data.ts';
 import { parseLessonSet, TRANSLATION_PART_QUESTIONS, translationIdsForLesson } from './lesson-set.ts';
 import { shuffle } from './practice.ts';
 import type { LessonSetRef } from '../types/index.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export const TRANSLATION_CONFIG_KEY = 'jp:translation-config';
 
@@ -180,7 +181,7 @@ export function validateTranslationSession(raw: unknown): TranslationSession | n
   const timestamp = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
   const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
   if (s.lessonSet !== undefined && set?.part !== 'translation') return null;
-  if (typeof s.id !== 'string' || !s.id || !MODES.includes(s.mode) || !Number.isInteger(s.scope) || s.scope < 1 || s.scope > 25 ||
+  if (typeof s.id !== 'string' || !s.id || !MODES.includes(s.mode) || !isLessonNumber(s.scope) ||
       typeof s.dataVersion !== 'string' || !s.dataVersion || !timestamp(s.startedAt) || !timestamp(s.updatedAt) ||
       typeof s.input !== 'string' || !Number.isInteger(s.elapsedSec) || s.elapsedSec < 0 ||
       !Array.isArray(s.items) || !s.items.length || !Array.isArray(s.answers) || s.answers.length > s.items.length ||
@@ -231,7 +232,7 @@ export function parseTranslationConfig(raw: string | null): TranslationConfig | 
   try {
     const c = JSON.parse(raw ?? '') as TranslationConfig;
     const validCount = c.count === 'all' || c.count === 5 || c.count === 10 || c.count === 20;
-    return MODES.includes(c.mode) && Number.isInteger(c.scope) && c.scope >= 1 && c.scope <= 25 && validCount ? { mode: c.mode, scope: c.scope, count: c.count } : null;
+    return MODES.includes(c.mode) && isLessonNumber(c.scope) && validCount ? { mode: c.mode, scope: c.scope, count: c.count } : null;
   } catch {
     return null;
   }

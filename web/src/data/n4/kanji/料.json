@@ -1,0 +1,44 @@
+{
+  "character": "料",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "fee",
+      "materials"
+    ],
+    "vi": [
+      "phí, tiền",
+      "nguyên liệu"
+    ]
+  },
+  "onyomi": [
+    "リョウ"
+  ],
+  "kunyomi": [],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "料理[りょうり]",
+      "meaning": {
+        "en": "cooking, dish",
+        "vi": "món ăn, nấu ăn"
+      }
+    },
+    {
+      "word": "給料[きゅうりょう]",
+      "meaning": {
+        "en": "salary",
+        "vi": "lương"
+      }
+    },
+    {
+      "word": "無料[むりょう]",
+      "meaning": {
+        "en": "free of charge",
+        "vi": "miễn phí"
+      }
+    }
+  ],
+  "hanviet": "LIỆU"
+}

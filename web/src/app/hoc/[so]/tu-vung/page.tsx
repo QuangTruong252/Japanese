@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
 import { VocabWorkEntry } from '@/components/roadmap/bridge/VocabWorkEntry';
-import { AVAILABLE_N5_LESSONS, loadLesson, loadVocab, parseLessonNumber } from '@/lib/lessons';
+import { AVAILABLE_LESSONS, loadLesson, loadVocab, parseLessonNumber } from '@/lib/lessons';
 
 export function generateStaticParams() {
-  return AVAILABLE_N5_LESSONS.map((so) => ({ so: String(so) }));
+  return AVAILABLE_LESSONS.map((so) => ({ so: String(so) }));
 }
 
 export default async function LessonVocabularyPage({

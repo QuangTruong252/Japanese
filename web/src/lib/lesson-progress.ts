@@ -1,4 +1,5 @@
 import type { PartScore } from './lesson-set-core.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 export const CHECKPOINT_PASS_RATIO = 0.8;
 
@@ -80,7 +81,7 @@ export function resolveLessonNextStep({
   }
   return {
     kicker: '/ Hoàn thành /',
-    ctaText: lessonNum < 25 ? `Sang Bài ${lessonNum + 1}` : 'Ôn lại bài này',
-    href: lessonNum < 25 ? `/hoc/${lessonNum + 1}` : `/hoc/${lessonNum}/tu-vung`,
+    ctaText: lessonNum < LAST_LESSON ? `Sang Bài ${lessonNum + 1}` : 'Ôn lại bài này',
+    href: lessonNum < LAST_LESSON ? `/hoc/${lessonNum + 1}` : `/hoc/${lessonNum}/tu-vung`,
   };
 }

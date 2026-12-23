@@ -65,6 +65,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client';
 import { getOwnerUserId } from '@/lib/sync';
 import { speak } from '@/lib/tts';
 import { cn } from '@/lib/utils';
+import { LAST_LESSON } from '@/lib/lesson-range';
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -374,7 +375,7 @@ export default function SettingsPage() {
             unit="bài"
             value={settings.learnedThroughLesson}
             min={0}
-            max={25}
+            max={LAST_LESSON}
             step={1}
             onChange={(learnedThroughLesson) => saveSettings({ learnedThroughLesson })}
           />

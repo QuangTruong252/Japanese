@@ -1,11 +1,11 @@
-import { loadLessonSummaries, loadLessons, AVAILABLE_N5_LESSONS } from '@/lib/lessons';
+import { loadLessonSummaries, loadLessons, AVAILABLE_LESSONS } from '@/lib/lessons';
 import { DashboardContent } from '@/components/DashboardContent';
 import type { TodaySentenceItem } from '@/lib/today-sentence';
 
 export default async function DashboardPage() {
   const [summaries, lessons] = await Promise.all([
     loadLessonSummaries(),
-    loadLessons([...AVAILABLE_N5_LESSONS]),
+    loadLessons([...AVAILABLE_LESSONS]),
   ]);
 
   const lessonExamples: Record<number, TodaySentenceItem[]> = {};

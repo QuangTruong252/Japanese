@@ -10,6 +10,7 @@ import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import charactersData from '../data/n5/characters.json' with { type: 'json' };
 import type { Lesson, VocabWord } from '../types/index.ts';
 import type { DataBase } from '../types/drills.ts';
+import { isLessonNumber, LAST_LESSON } from './lesson-range.ts';
 
 // Bộ kiểm phạm vi từ/thể động từ dùng chung cho mọi test dữ liệu tiếng Nhật (hội thoại, bài tập, nghe hiểu).
 // kuromoji chỉ được import ở test và helper test (devDependency): app không import nên không vào bundle.
@@ -39,6 +40,9 @@ export const ALLOWED: { token: string; from: number; reason: string }[] = [
   { token: 'なり', from: 17, reason: 'mẫu ngữ pháp bài 17: 〜なければなりません; なる chỉ vào từ vựng ở bài 19 nhưng なりません là thành phần cố định của mẫu.' },
   { token: 'こと', from: 18, reason: 'mẫu ngữ pháp bài 18: Vる ことが できます, 趣味は Vる ことです; từ vựng không liệt kê thành phần này.' },
   { token: '大川', from: 24, reason: 'Người hàng xóm đã xuất hiện từ bài 2; Mai nhắc lại người giúp chuẩn bị tiệc khi kể với Tanaka.' },
+  { token: 'ん', from: 26, reason: 'mẫu ngữ pháp bài 26: 〜んです; kuromoji gắn nhãn danh từ phi tự lập như の.' },
+  { token: 'ない', from: 26, reason: 'phủ định thể thường của ある (học ở bài 20), kuromoji trả về từ gốc ない.' },
+  { token: '気分', from: 26, reason: 'Học trong cụm 気分がいい, 気分が悪い; khi cụm chia sang quá khứ thì phần 悪い đổi dạng nên 気分 đứng riêng.' },
   { token: '大阪', from: 25, reason: 'Địa danh đích cho tình huống Tanaka chuyển công tác; cần phân biệt nơi đến với nơi đang sống.' },
 ];
 
@@ -81,6 +85,8 @@ export function wordParts(word: VocabWord): string[] {
     .filter(Boolean);
 }
 
+const POTENTIAL_TAIL: Record<string, string> = { う: 'え', く: 'け', ぐ: 'げ', す: 'せ', つ: 'て', ぬ: 'ね', ぶ: 'べ', む: 'め', る: 'れ' };
+
 export interface Scope {
   /** Cách viết được tìm theo vùng trong câu */
   parts: string[];
@@ -93,7 +99,8 @@ export interface Scope {
   phrases: string[];
 }
 
-export function buildScope(words: VocabWord[], extra: string[] = []): Scope {
+/** `lesson`: từ bài dạy thể khả năng, động từ nhóm 1 đã học được dùng ở thể đó (話せる của 話す). */
+export function buildScope(words: VocabWord[], extra: string[] = [], lesson = 0): Scope {
   const parts = new Set(extra);
   const basics = new Set(extra);
   for (const word of words) {
@@ -102,7 +109,11 @@ export function buildScope(words: VocabWord[], extra: string[] = []): Scope {
       basics.add(part);
     }
     // kuromoji tách động từ する ghép (勉強する) thành danh từ 勉強 + động từ する.
-    const dictionary = word.verbForms && stripFurigana(word.verbForms.dictionary);
+    // Bỏ ghi chú kết hợp ở cuối (連絡する[学校に〜]) để còn thấy đuôi する.
+    const dictionary = word.verbForms && stripFurigana(word.verbForms.dictionary).replace(/\[.*$/u, '');
+    if (dictionary && lesson >= FORM_LESSON.potential && word.type === 'verb-godan') {
+      for (const form of dictionary.split('・')) basics.add(`${form.slice(0, -1)}${POTENTIAL_TAIL[form.slice(-1)]}る`);
+    }
     if (dictionary && dictionary.length > 2 && dictionary.endsWith('する')) {
       basics.add(dictionary.slice(0, -2));
       basics.add('する');
@@ -168,9 +179,13 @@ export function outOfScope(text: string, scope: Scope): string[] {
   return placed
     .filter(({ token, start, end }, i) => {
       if (FREE_POS.has(token.pos) || token.pos_detail_1 === '数') return false;
+      // Đuôi れる・られる・せる・させる là thể động từ, không phải từ riêng; `verbForms` kiểm bài học của nó.
+      if (token.pos === '動詞' && token.pos_detail_1 === '接尾' && /^ら?れる$|^さ?せる$/u.test(token.basic_form)) return false;
       // ある của phủ định です và token じゃ/では đứng ngay trước nó là ngữ pháp, không phải từ riêng.
       if (isCopulaAru(placed, i) || isCopulaAru(placed, i + 1)) return false;
       if (covered.slice(start, end).every(Boolean)) return false;
+      // 行って, 行った viết giống nhau ở 行く và 行う; kuromoji hay chọn 行う.
+      if (token.basic_form === '行う' && token.surface_form === '行っ') return !scope.basics.has('行く');
       return !scope.basics.has(token.basic_form);
     })
     .map(({ token }) => token.surface_form);
@@ -182,9 +197,31 @@ export function outOfScope(text: string, scope: Scope): string[] {
  * 〜たり (bài 19) không bị nhận là thể た; động từ thể thường cuối câu tính là thể từ điển (bài 18) chứ
  * không phải văn thể thường (bài 20). Chấp nhận được vì người duyệt vẫn đọc ngữ pháp từng câu; gate chỉ
  * cần chặn thể động từ, chỗ dễ vượt bài nhất.
+ *
+ * Từ `potential` là thể của N4. Khả năng của động từ nhóm 1 (話せる) không có ở đây: kuromoji coi đó là một
+ * động từ riêng nên `outOfScope` đã bắt.
  */
-export const FORM_LESSON = { masu: 4, invite: 6, tai: 13, te: 14, nai: 17, dictionary: 18, ta: 19, plain: 20 } as const;
+export const FORM_LESSON = { masu: 4, invite: 6, tai: 13, te: 14, nai: 17, dictionary: 18, ta: 19, plain: 20,
+  potential: 27, volitional: 31, imperative: 33, conditional: 35, passive: 37, causative: 48,
+} as const;
 export type VerbForm = keyof typeof FORM_LESSON;
+
+/** Thể học từ bài 27 trở đi; tính riêng vì đi kèm được với thể khác (食べられます vừa là khả năng vừa là ます). */
+function laterForm(token: IpadicFeatures, next?: IpadicFeatures, afterNext?: IpadicFeatures): VerbForm | null {
+  if (token.conjugated_form === '仮定形' && next?.surface_form === 'ば') {
+    // 〜なければ なりません là mẫu của bài 17.
+    return token.basic_form === 'ない' && afterNext?.basic_form === 'なる' ? null : 'conditional';
+  }
+  if (token.pos !== '動詞' || token.pos_detail_1 !== '自立') return null;
+  if (token.conjugated_form === '未然ウ接続') return 'volitional';
+  // N を ください học từ bài 2.
+  if (token.conjugated_form.startsWith('命令')) return token.basic_form === 'くださる' ? null : 'imperative';
+  if (next?.pos_detail_1 !== '接尾') return null;
+  if (next.basic_form === 'せる' || next.basic_form === 'させる') return 'causative';
+  // 〜られる của nhóm 2 và 来る là khả năng (bài 27) hoặc bị động (bài 37); lấy bài sớm hơn.
+  if (next.basic_form === 'られる' || (next.basic_form === 'れる' && token.basic_form === '来る')) return 'potential';
+  return next.basic_form === 'れる' ? 'passive' : null;
+}
 
 /**
  * Thể động từ trong câu. Token nằm trong một câu giao tiếp dài hơn nó (いらっしゃいませ, 見せてください,
@@ -219,6 +256,8 @@ export function verbForms(text: string, phrases: string[]): { form: VerbForm; su
       else if (token.conjugated_form === '基本形') form = 'dictionary';
     }
     if (form) forms.push({ form, surface: token.surface_form });
+    const later = laterForm(token, next, placed[i + 2]?.token);
+    if (later) forms.push({ form: later, surface: token.surface_form });
   });
   return forms;
 }
@@ -249,7 +288,7 @@ export async function sourceSentences(from: string): Promise<string[]> {
   if (kind === 'example') {
     const m = /^([a-z0-9-]+)#(\d+)$/u.exec(ref);
     assert.ok(m, `from "${from}": cú pháp example:<grammarId>#<n>`);
-    for (let n = 1; n <= 25; n++) {
+    for (let n = 1; n <= LAST_LESSON; n++) {
       const point = (await lessonOf(n)).grammar.find((g) => g.id === m[1]);
       if (point) {
         assert.ok(point.examples[Number(m[2])], `from "${from}": không có ví dụ #${m[2]}`);
@@ -289,7 +328,7 @@ export async function checkItem(
   const at = item.id;
   const m = new RegExp(`^${prefix}(\\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$`, 'u').exec(item.id);
   assert.ok(m, `${at}: id phải dạng ${prefix}NN-…`);
-  assert.ok(Number.isInteger(item.lesson) && item.lesson >= 1 && item.lesson <= 25, `${at}: lesson ngoài 1..25`);
+  assert.ok(isLessonNumber(item.lesson), `${at}: lesson không có trong app`);
   assert.equal(Number(m[1]), item.lesson, `${at}: tiền tố id không khớp lesson`);
 
   const grammar = new Set((await lessonOf(item.lesson)).grammar.map((g) => g.id));
@@ -298,7 +337,7 @@ export async function checkItem(
 
   const words = await wordsUpTo(item.lesson);
   const byId = new Map(words.map((w) => [w.id, w]));
-  const scope = buildScope(words, ALLOWED.filter((a) => a.from <= item.lesson).map((a) => a.token));
+  const scope = buildScope(words, ALLOWED.filter((a) => a.from <= item.lesson).map((a) => a.token), item.lesson);
   const compactText = (jp: string) => stripFurigana(jp).replace(/[ 　]/gu, '');
   const texts = sentences.map(compactText);
   const vocabTexts = vocabIn.map(compactText);

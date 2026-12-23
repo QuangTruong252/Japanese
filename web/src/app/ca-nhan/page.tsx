@@ -50,6 +50,7 @@ import {
   User,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { LAST_LESSON } from '@/lib/lesson-range';
 
 interface AuthUser {
   id: string;
@@ -107,7 +108,7 @@ export default function CaNhanPage() {
     [now]
   ) ?? 0;
 
-  // Danh sách tóm tắt 25 bài N5
+  // Danh sách tóm tắt các bài
   const [summaries, setSummaries] = useState<LessonSummary[]>([]);
   useEffect(() => {
     let active = true;
@@ -342,7 +343,7 @@ export default function CaNhanPage() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:col-span-2 lg:col-span-12 lg:row-start-2 lg:gap-5">
               <StatTile label="Lịch ôn tập" value={reviewItems?.length ?? 0} unit="mục" />
               <StatTile label="Đến hạn ôn" value={dueCount} unit="mục" />
-              <StatTile label="Hoàn thành" value={completedLessonsCount} unit="/ 25 bài" />
+              <StatTile label="Hoàn thành" value={completedLessonsCount} unit={`/ ${LAST_LESSON} bài`} />
               <StatTile label="Phiên luyện" value={sessions?.length ?? 0} unit="phiên" />
             </div>
 

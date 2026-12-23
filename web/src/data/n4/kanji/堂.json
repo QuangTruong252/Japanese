@@ -1,0 +1,42 @@
+{
+  "character": "堂",
+  "level": "n4",
+  "lesson": 26,
+  "meanings": {
+    "en": [
+      "hall"
+    ],
+    "vi": [
+      "tòa nhà lớn, sảnh"
+    ]
+  },
+  "onyomi": [
+    "ドウ"
+  ],
+  "kunyomi": [],
+  "strokes": 11,
+  "examples": [
+    {
+      "word": "食堂[しょくどう]",
+      "meaning": {
+        "en": "dining hall",
+        "vi": "nhà ăn"
+      }
+    },
+    {
+      "word": "国会議事堂[こっかいぎじどう]",
+      "meaning": {
+        "en": "the Diet Building",
+        "vi": "tòa nhà Quốc hội"
+      }
+    },
+    {
+      "word": "講堂[こうどう]",
+      "meaning": {
+        "en": "auditorium",
+        "vi": "hội trường (của trường học)"
+      }
+    }
+  ],
+  "hanviet": "ĐƯỜNG"
+}

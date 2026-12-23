@@ -1,0 +1,935 @@
+{
+  "level": "n4",
+  "lesson": 27,
+  "words": [
+    {
+      "id": "kau-pet",
+      "word": "飼[か]う",
+      "kana": "かう",
+      "meaning": {
+        "en": "to keep (a pet)",
+        "vi": "nuôi [động vật]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "飼[か]う",
+        "dictionaryKana": "かう",
+        "masu": "飼[か]います",
+        "masuKana": "かいます",
+        "te": "飼[か]って",
+        "teKana": "かって",
+        "nai": "飼[か]わない",
+        "naiKana": "かわない",
+        "ta": "飼[か]った",
+        "taKana": "かった"
+      },
+      "hanviet": "TỰ",
+      "notes": {
+        "vi": "Cùng đọc かう như 買[か]う (mua, bài 6)."
+      },
+      "example": {
+        "jp": "私[わたし]の うちでは 犬[いぬ]を 飼[か]って います。",
+        "kana": "わたしの うちでは いぬを かって います。",
+        "translation": {
+          "vi": "Nhà tôi nuôi chó."
+        }
+      }
+    },
+    {
+      "id": "hashiru",
+      "word": "走[はし]る[道[みち]を〜]",
+      "kana": "はしる",
+      "meaning": {
+        "en": "to run [along a road]",
+        "vi": "chạy [trên đường]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "走[はし]る[道[みち]を〜]",
+        "dictionaryKana": "はしる",
+        "masu": "走[はし]ります[道[みち]を〜]",
+        "masuKana": "はしります",
+        "te": "走[はし]って[道[みち]を〜]",
+        "teKana": "はしって",
+        "nai": "走[はし]らない[道[みち]を〜]",
+        "naiKana": "はしらない",
+        "ta": "走[はし]った[道[みち]を〜]",
+        "taKana": "はしった"
+      },
+      "hanviet": "TẨU",
+      "notes": {
+        "vi": "Đuôi る nhưng thuộc nhóm 1: 走[はし]ります, 走[はし]って, chạy được là 走[はし]れる."
+      },
+      "example": {
+        "jp": "毎朝[まいあさ] 公園[こうえん]を 走[はし]って います。",
+        "kana": "まいあさ こうえんを はしって います。",
+        "translation": {
+          "vi": "Sáng nào tôi cũng chạy trong công viên."
+        }
+      }
+    },
+    {
+      "id": "mieru",
+      "word": "見[み]える[山[やま]が〜]",
+      "kana": "みえる",
+      "meaning": {
+        "en": "to be visible",
+        "vi": "nhìn thấy, trông thấy [núi]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "見[み]える[山[やま]が〜]",
+        "dictionaryKana": "みえる",
+        "masu": "見[み]えます[山[やま]が〜]",
+        "masuKana": "みえます",
+        "te": "見[み]えて[山[やま]が〜]",
+        "teKana": "みえて",
+        "nai": "見[み]えない[山[やま]が〜]",
+        "naiKana": "みえない",
+        "ta": "見[み]えた[山[やま]が〜]",
+        "taKana": "みえた"
+      },
+      "hanviet": "KIẾN",
+      "example": {
+        "jp": "私[わたし]の 部屋[へや]から 山[やま]が 見[み]えます。",
+        "kana": "わたしの へやから やまが みえます。",
+        "translation": {
+          "vi": "Từ phòng tôi nhìn thấy núi."
+        }
+      }
+    },
+    {
+      "id": "kikoeru",
+      "word": "聞[き]こえる[音[おと]が〜]",
+      "kana": "きこえる",
+      "meaning": {
+        "en": "to be audible",
+        "vi": "nghe thấy [âm thanh]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "聞[き]こえる[音[おと]が〜]",
+        "dictionaryKana": "きこえる",
+        "masu": "聞[き]こえます[音[おと]が〜]",
+        "masuKana": "きこえます",
+        "te": "聞[き]こえて[音[おと]が〜]",
+        "teKana": "きこえて",
+        "nai": "聞[き]こえない[音[おと]が〜]",
+        "naiKana": "きこえない",
+        "ta": "聞[き]こえた[音[おと]が〜]",
+        "taKana": "きこえた"
+      },
+      "hanviet": "VĂN",
+      "example": {
+        "jp": "隣[となり]の 部屋[へや]から テレビの 音[おと]が 聞[き]こえます。",
+        "kana": "となりの へやから テレビの おとが きこえます。",
+        "translation": {
+          "vi": "Nghe thấy tiếng tivi từ phòng bên cạnh."
+        }
+      }
+    },
+    {
+      "id": "dekiru-new",
+      "word": "できる[道[みち]が〜]",
+      "kana": "できる",
+      "meaning": {
+        "en": "to be built, to come into being",
+        "vi": "được xây xong, mới có [đường]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "できる[道[みち]が〜]",
+        "dictionaryKana": "できる",
+        "masu": "できます[道[みち]が〜]",
+        "masuKana": "できます",
+        "te": "できて[道[みち]が〜]",
+        "teKana": "できて",
+        "nai": "できない[道[みち]が〜]",
+        "naiKana": "できない",
+        "ta": "できた[道[みち]が〜]",
+        "taKana": "できた"
+      },
+      "notes": {
+        "vi": "Ở bài 18, できる nghĩa là \"có thể làm\". Ở đây là \"được xây xong, mới có\"."
+      },
+      "example": {
+        "jp": "駅[えき]の 前[まえ]に 新[あたら]しい スーパーが できました。",
+        "kana": "えきの まえに あたらしい スーパーが できました。",
+        "translation": {
+          "vi": "Trước ga mới có một siêu thị mới."
+        }
+      }
+    },
+    {
+      "id": "hiraku",
+      "word": "開[ひら]く[教室[きょうしつ]を〜]",
+      "kana": "ひらく",
+      "meaning": {
+        "en": "to open, to start [a class]",
+        "vi": "mở [lớp học]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "開[ひら]く[教室[きょうしつ]を〜]",
+        "dictionaryKana": "ひらく",
+        "masu": "開[ひら]きます[教室[きょうしつ]を〜]",
+        "masuKana": "ひらきます",
+        "te": "開[ひら]いて[教室[きょうしつ]を〜]",
+        "teKana": "ひらいて",
+        "nai": "開[ひら]かない[教室[きょうしつ]を〜]",
+        "naiKana": "ひらかない",
+        "ta": "開[ひら]いた[教室[きょうしつ]を〜]",
+        "taKana": "ひらいた"
+      },
+      "hanviet": "KHAI",
+      "notes": {
+        "vi": "Mở cửa, mở cửa sổ thì dùng 開[あ]ける (bài 14)."
+      },
+      "example": {
+        "jp": "母[はは]は うちで 料理教室[りょうりきょうしつ]を 開[ひら]いて います。",
+        "kana": "ははは うちで りょうりきょうしつを ひらいて います。",
+        "translation": {
+          "vi": "Mẹ tôi mở lớp dạy nấu ăn tại nhà."
+        }
+      }
+    },
+    {
+      "id": "shinpai",
+      "word": "心配[しんぱい][な]",
+      "kana": "しんぱい",
+      "meaning": {
+        "en": "worried, anxious",
+        "vi": "lo lắng"
+      },
+      "type": "adjective-na",
+      "hanviet": "TÂM PHỐI",
+      "notes": {
+        "vi": "Động từ 心配[しんぱい]する (lo lắng) đã học ở bài 17."
+      },
+      "example": {
+        "jp": "母[はは]の 病気[びょうき]が 心配[しんぱい]です。",
+        "kana": "ははの びょうきが しんぱいです。",
+        "translation": {
+          "vi": "Tôi lo cho bệnh tình của mẹ."
+        }
+      }
+    },
+    {
+      "id": "petto",
+      "word": "ペット",
+      "kana": "ペット",
+      "meaning": {
+        "en": "pet",
+        "vi": "thú cưng, vật nuôi"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "この マンションでは ペットを 飼[か]う ことが できません。",
+        "kana": "この マンションでは ペットを かう ことが できません。",
+        "translation": {
+          "vi": "Ở chung cư này không được nuôi thú cưng."
+        }
+      }
+    },
+    {
+      "id": "tori",
+      "word": "鳥[とり]",
+      "kana": "とり",
+      "meaning": {
+        "en": "bird",
+        "vi": "chim"
+      },
+      "type": "noun",
+      "hanviet": "ĐIỂU",
+      "example": {
+        "jp": "あの 木[き]の 上[うえ]に 鳥[とり]が います。",
+        "kana": "あの きの うえに とりが います。",
+        "translation": {
+          "vi": "Trên cái cây kia có con chim."
+        }
+      }
+    },
+    {
+      "id": "koe",
+      "word": "声[こえ]",
+      "kana": "こえ",
+      "meaning": {
+        "en": "voice",
+        "vi": "giọng nói, tiếng (người, con vật)"
+      },
+      "type": "noun",
+      "hanviet": "THANH",
+      "notes": {
+        "vi": "声[こえ] là tiếng của người, con vật. Tiếng của đồ vật là 音[おと]."
+      },
+      "example": {
+        "jp": "もう 少[すこ]し 大[おお]きい 声[こえ]で 話[はな]してください。",
+        "kana": "もう すこし おおきい こえで はなしてください。",
+        "translation": {
+          "vi": "Xin hãy nói to hơn một chút."
+        }
+      }
+    },
+    {
+      "id": "nami",
+      "word": "波[なみ]",
+      "kana": "なみ",
+      "meaning": {
+        "en": "wave",
+        "vi": "sóng"
+      },
+      "type": "noun",
+      "hanviet": "BA",
+      "example": {
+        "jp": "きょうは 波[なみ]が 高[たか]いですから、 泳[およ]がないでください。",
+        "kana": "きょうは なみが たかいですから、 およがないでください。",
+        "translation": {
+          "vi": "Hôm nay sóng cao nên xin đừng bơi."
+        }
+      }
+    },
+    {
+      "id": "hanabi",
+      "word": "花火[はなび]",
+      "kana": "はなび",
+      "meaning": {
+        "en": "fireworks",
+        "vi": "pháo hoa"
+      },
+      "type": "noun",
+      "hanviet": "HOA HỎA",
+      "example": {
+        "jp": "夏[なつ]の 晩[ばん]、 みんなで 花火[はなび]を 見[み]ました。",
+        "kana": "なつの ばん、 みんなで はなびを みました。",
+        "translation": {
+          "vi": "Một tối mùa hè, cả nhóm đã cùng ngắm pháo hoa."
+        }
+      }
+    },
+    {
+      "id": "dougu",
+      "word": "道具[どうぐ]",
+      "kana": "どうぐ",
+      "meaning": {
+        "en": "tool, equipment",
+        "vi": "dụng cụ, đồ nghề"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠO CỤ",
+      "example": {
+        "jp": "デパートで 料理[りょうり]の 道具[どうぐ]を 買[か]いました。",
+        "kana": "デパートで りょうりの どうぐを かいました。",
+        "translation": {
+          "vi": "Tôi đã mua dụng cụ nấu ăn ở cửa hàng bách hóa."
+        }
+      }
+    },
+    {
+      "id": "kuriiningu",
+      "word": "クリーニング",
+      "kana": "クリーニング",
+      "meaning": {
+        "en": "(dry) cleaning, laundry",
+        "vi": "giặt là (ở tiệm)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "スーツを クリーニングに 出[だ]しました。",
+        "kana": "スーツを クリーニングに だしました。",
+        "translation": {
+          "vi": "Tôi đã đem bộ vest đi giặt là."
+        }
+      }
+    },
+    {
+      "id": "ie",
+      "word": "家[いえ]",
+      "kana": "いえ",
+      "meaning": {
+        "en": "house",
+        "vi": "nhà, ngôi nhà"
+      },
+      "type": "noun",
+      "hanviet": "GIA",
+      "notes": {
+        "vi": "家[いえ] là ngôi nhà. うち là nhà mình, gia đình mình."
+      },
+      "example": {
+        "jp": "家[いえ]の 前[まえ]に 大[おお]きい 木[き]が あります。",
+        "kana": "いえの まえに おおきい きが あります。",
+        "translation": {
+          "vi": "Trước nhà có một cái cây to."
+        }
+      }
+    },
+    {
+      "id": "manshon",
+      "word": "マンション",
+      "kana": "マンション",
+      "meaning": {
+        "en": "apartment, flat",
+        "vi": "căn hộ chung cư"
+      },
+      "type": "noun",
+      "notes": {
+        "vi": "Mượn từ mansion trong tiếng Anh nhưng không có nghĩa là biệt thự."
+      },
+      "example": {
+        "jp": "兄[あに]は 駅[えき]の 近[ちか]くの マンションに 住[す]んで います。",
+        "kana": "あには えきの ちかくの マンションに すんで います。",
+        "translation": {
+          "vi": "Anh tôi sống ở một căn hộ chung cư gần ga."
+        }
+      }
+    },
+    {
+      "id": "kicchin",
+      "word": "キッチン",
+      "kana": "キッチン",
+      "meaning": {
+        "en": "kitchen",
+        "vi": "bếp"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "この マンションの キッチンは とても 広[ひろ]いです。",
+        "kana": "この マンションの キッチンは とても ひろいです。",
+        "translation": {
+          "vi": "Bếp của căn hộ này rất rộng."
+        }
+      }
+    },
+    {
+      "id": "kyoushitsu-suffix",
+      "word": "〜教室[きょうしつ]",
+      "kana": "きょうしつ",
+      "meaning": {
+        "en": "~ class",
+        "vi": "lớp dạy ~ (nấu ăn, bơi…)"
+      },
+      "type": "expression",
+      "hanviet": "GIÁO THẤT",
+      "notes": {
+        "vi": "Đứng sau tên môn học: 料理教室[りょうりきょうしつ], ダンス教室[きょうしつ]."
+      },
+      "example": {
+        "jp": "土曜日[どようび]は ダンス教室[きょうしつ]へ 行[い]きます。",
+        "kana": "どようびは ダンスきょうしつへ いきます。",
+        "translation": {
+          "vi": "Thứ Bảy tôi đi học lớp khiêu vũ."
+        }
+      }
+    },
+    {
+      "id": "paatii-ruumu",
+      "word": "パーティールーム",
+      "kana": "パーティールーム",
+      "meaning": {
+        "en": "party room",
+        "vi": "phòng tổ chức tiệc"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "この マンションには パーティールームが あります。",
+        "kana": "この マンションには パーティールームが あります。",
+        "translation": {
+          "vi": "Chung cư này có phòng tổ chức tiệc."
+        }
+      }
+    },
+    {
+      "id": "kata-person",
+      "word": "方[かた]",
+      "kana": "かた",
+      "meaning": {
+        "en": "person (polite word for 人)",
+        "vi": "vị, người (lịch sự hơn 人)"
+      },
+      "type": "noun",
+      "hanviet": "PHƯƠNG",
+      "notes": {
+        "vi": "Lịch sự hơn 人[ひと]. Không dùng 方[かた] để nói về chính mình."
+      },
+      "example": {
+        "jp": "受付[うけつけ]の 方[かた]に 聞[き]いてください。",
+        "kana": "うけつけの かたに きいてください。",
+        "translation": {
+          "vi": "Xin hãy hỏi người ở quầy lễ tân."
+        }
+      }
+    },
+    {
+      "id": "go-suffix",
+      "word": "〜後[ご]",
+      "kana": "ご",
+      "meaning": {
+        "en": "~ later, in ~ time",
+        "vi": "~ sau, sau ~ (một tiếng, một năm)"
+      },
+      "type": "expression",
+      "hanviet": "HẬU",
+      "example": {
+        "jp": "一時間後[いちじかんご]に また 電話[でんわ]します。",
+        "kana": "いちじかんごに また でんわします。",
+        "translation": {
+          "vi": "Một tiếng sau tôi sẽ gọi lại."
+        }
+      }
+    },
+    {
+      "id": "shika",
+      "word": "〜しか",
+      "kana": "しか",
+      "meaning": {
+        "en": "only (used with negatives)",
+        "vi": "chỉ ~ (phía sau là phủ định)"
+      },
+      "type": "particle",
+      "example": {
+        "jp": "けさ 牛乳[ぎゅうにゅう]しか 飲[の]みませんでした。",
+        "kana": "けさ ぎゅうにゅうしか のみませんでした。",
+        "translation": {
+          "vi": "Sáng nay tôi chỉ uống sữa."
+        }
+      }
+    },
+    {
+      "id": "hokano",
+      "word": "ほかの",
+      "kana": "ほかの",
+      "meaning": {
+        "en": "other",
+        "vi": "~ khác"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "ほかの サイズを 見[み]せてください。",
+        "kana": "ほかの サイズを みせてください。",
+        "translation": {
+          "vi": "Cho tôi xem cỡ khác."
+        }
+      }
+    },
+    {
+      "id": "hakkiri",
+      "word": "はっきり",
+      "kana": "はっきり",
+      "meaning": {
+        "en": "clearly",
+        "vi": "rõ, rõ ràng"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "天気[てんき]が いい 日[ひ]は 山[やま]が はっきり 見[み]えます。",
+        "kana": "てんきが いい ひは やまが はっきり みえます。",
+        "translation": {
+          "vi": "Hôm nào trời đẹp thì nhìn thấy núi rất rõ."
+        }
+      }
+    },
+    {
+      "id": "kagu",
+      "word": "家具[かぐ]",
+      "kana": "かぐ",
+      "meaning": {
+        "en": "furniture",
+        "vi": "đồ nội thất (bàn, tủ, giường…)"
+      },
+      "type": "noun",
+      "hanviet": "GIA CỤ",
+      "example": {
+        "jp": "引[ひ]っ 越[こ]しの まえに、 新[あたら]しい 家具[かぐ]を 買[か]います。",
+        "kana": "ひっ こしの まえに、 あたらしい かぐを かいます。",
+        "translation": {
+          "vi": "Trước khi chuyển nhà, tôi sẽ mua đồ nội thất mới."
+        }
+      }
+    },
+    {
+      "id": "hondana",
+      "word": "本棚[ほんだな]",
+      "kana": "ほんだな",
+      "meaning": {
+        "en": "bookshelf",
+        "vi": "giá sách, kệ sách"
+      },
+      "type": "noun",
+      "hanviet": "BẢN BẰNG",
+      "example": {
+        "jp": "この 本棚[ほんだな]は 父[ちち]が 作[つく]りました。",
+        "kana": "この ほんだなは ちちが つくりました。",
+        "translation": {
+          "vi": "Giá sách này là bố tôi đóng."
+        }
+      }
+    },
+    {
+      "id": "itsuka",
+      "word": "いつか",
+      "kana": "いつか",
+      "meaning": {
+        "en": "someday",
+        "vi": "một ngày nào đó"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "いつか 宇宙[うちゅう]へ 行[い]きたいです。",
+        "kana": "いつか うちゅうへ いきたいです。",
+        "translation": {
+          "vi": "Một ngày nào đó tôi muốn đi vào vũ trụ."
+        }
+      }
+    },
+    {
+      "id": "tateru",
+      "word": "建[た]てる",
+      "kana": "たてる",
+      "meaning": {
+        "en": "to build",
+        "vi": "xây [nhà]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "建[た]てる",
+        "dictionaryKana": "たてる",
+        "masu": "建[た]てます",
+        "masuKana": "たてます",
+        "te": "建[た]てて",
+        "teKana": "たてて",
+        "nai": "建[た]てない",
+        "naiKana": "たてない",
+        "ta": "建[た]てた",
+        "taKana": "たてた"
+      },
+      "hanviet": "KIẾN",
+      "example": {
+        "jp": "両親[りょうしん]は 田舎[いなか]に 家[いえ]を 建[た]てました。",
+        "kana": "りょうしんは いなかに いえを たてました。",
+        "translation": {
+          "vi": "Bố mẹ tôi đã xây nhà ở quê."
+        }
+      }
+    },
+    {
+      "id": "subarashii",
+      "word": "すばらしい",
+      "kana": "すばらしい",
+      "meaning": {
+        "en": "wonderful",
+        "vi": "tuyệt vời"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "ホテルの 窓[まど]から すばらしい 海[うみ]が 見[み]えました。",
+        "kana": "ホテルの まどから すばらしい うみが みえました。",
+        "translation": {
+          "vi": "Từ cửa sổ khách sạn nhìn thấy biển tuyệt đẹp."
+        }
+      }
+    },
+    {
+      "id": "kodomotachi",
+      "word": "子[こ]どもたち",
+      "kana": "こどもたち",
+      "meaning": {
+        "en": "children",
+        "vi": "bọn trẻ, các em nhỏ"
+      },
+      "type": "noun",
+      "hanviet": "TỬ",
+      "example": {
+        "jp": "公園[こうえん]で 子[こ]どもたちが サッカーを して います。",
+        "kana": "こうえんで こどもたちが サッカーを して います。",
+        "translation": {
+          "vi": "Bọn trẻ đang đá bóng ở công viên."
+        }
+      }
+    },
+    {
+      "id": "daisuki",
+      "word": "大好[だいす]き[な]",
+      "kana": "だいすき",
+      "meaning": {
+        "en": "to like very much",
+        "vi": "rất thích"
+      },
+      "type": "adjective-na",
+      "hanviet": "ĐẠI HẢO",
+      "example": {
+        "jp": "弟[おとうと]は アニメが 大好[だいす]きです。",
+        "kana": "おとうとは アニメが だいすきです。",
+        "translation": {
+          "vi": "Em trai tôi rất thích phim hoạt hình."
+        }
+      }
+    },
+    {
+      "id": "shujinkou",
+      "word": "主人公[しゅじんこう]",
+      "kana": "しゅじんこう",
+      "meaning": {
+        "en": "main character, hero",
+        "vi": "nhân vật chính"
+      },
+      "type": "noun",
+      "hanviet": "CHỦ NHÂN CÔNG",
+      "example": {
+        "jp": "この マンガの 主人公[しゅじんこう]は 小[ちい]さい ロボットです。",
+        "kana": "この マンガの しゅじんこうは ちいさい ロボットです。",
+        "translation": {
+          "vi": "Nhân vật chính của truyện tranh này là một chú rô-bốt nhỏ."
+        }
+      }
+    },
+    {
+      "id": "katachi",
+      "word": "形[かたち]",
+      "kana": "かたち",
+      "meaning": {
+        "en": "shape",
+        "vi": "hình dáng, hình dạng"
+      },
+      "type": "noun",
+      "hanviet": "HÌNH",
+      "example": {
+        "jp": "この ケーキは 花[はな]の 形[かたち]です。",
+        "kana": "この ケーキは はなの かたちです。",
+        "translation": {
+          "vi": "Cái bánh này có hình bông hoa."
+        }
+      }
+    },
+    {
+      "id": "fushigi",
+      "word": "不思議[ふしぎ][な]",
+      "kana": "ふしぎ",
+      "meaning": {
+        "en": "mysterious, strange",
+        "vi": "kỳ lạ, bí ẩn"
+      },
+      "type": "adjective-na",
+      "hanviet": "BẤT TƯ NGHỊ",
+      "example": {
+        "jp": "きのう 不思議[ふしぎ]な 夢[ゆめ]を 見[み]ました。",
+        "kana": "きのう ふしぎな ゆめを みました。",
+        "translation": {
+          "vi": "Hôm qua tôi đã mơ một giấc mơ kỳ lạ."
+        }
+      }
+    },
+    {
+      "id": "poketto",
+      "word": "ポケット",
+      "kana": "ポケット",
+      "meaning": {
+        "en": "pocket",
+        "vi": "túi (áo, quần)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "上着[うわぎ]の ポケットに かぎを 入[い]れました。",
+        "kana": "うわぎの ポケットに かぎを いれました。",
+        "translation": {
+          "vi": "Tôi đã cho chìa khóa vào túi áo khoác."
+        }
+      }
+    },
+    {
+      "id": "tatoeba",
+      "word": "例[たと]えば",
+      "kana": "たとえば",
+      "meaning": {
+        "en": "for example",
+        "vi": "ví dụ, chẳng hạn"
+      },
+      "type": "adverb",
+      "hanviet": "LỆ",
+      "example": {
+        "jp": "日本料理[にほんりょうり]、 例[たと]えば すしや てんぷらが 好[す]きです。",
+        "kana": "にほんりょうり、 たとえば すしや てんぷらが すきです。",
+        "translation": {
+          "vi": "Tôi thích món Nhật, ví dụ như sushi hay tempura."
+        }
+      }
+    },
+    {
+      "id": "tsukeru-attach",
+      "word": "付[つ]ける",
+      "kana": "つける",
+      "meaning": {
+        "en": "to attach, to put on",
+        "vi": "gắn, lắp vào"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "付[つ]ける",
+        "dictionaryKana": "つける",
+        "masu": "付[つ]けます",
+        "masuKana": "つけます",
+        "te": "付[つ]けて",
+        "teKana": "つけて",
+        "nai": "付[つ]けない",
+        "naiKana": "つけない",
+        "ta": "付[つ]けた",
+        "taKana": "つけた"
+      },
+      "hanviet": "PHÓ",
+      "notes": {
+        "vi": "Bật đèn, bật điều hòa cũng đọc là つける (bài 14)."
+      },
+      "example": {
+        "jp": "シャツに ポケットを 付[つ]けました。",
+        "kana": "シャツに ポケットを つけました。",
+        "translation": {
+          "vi": "Tôi đã may thêm túi vào áo sơ mi."
+        }
+      }
+    },
+    {
+      "id": "jiyuu-ni",
+      "word": "自由[じゆう]に",
+      "kana": "じゆうに",
+      "meaning": {
+        "en": "freely",
+        "vi": "tự do, thoải mái"
+      },
+      "type": "adverb",
+      "hanviet": "TỰ DO",
+      "example": {
+        "jp": "この パソコンは 自由[じゆう]に 使[つか]っても いいです。",
+        "kana": "この パソコンは じゆうに つかっても いいです。",
+        "translation": {
+          "vi": "Máy tính này bạn dùng thoải mái."
+        }
+      }
+    },
+    {
+      "id": "sora",
+      "word": "空[そら]",
+      "kana": "そら",
+      "meaning": {
+        "en": "sky",
+        "vi": "bầu trời"
+      },
+      "type": "noun",
+      "hanviet": "KHÔNG",
+      "example": {
+        "jp": "空[そら]が 暗[くら]いですね。 雨[あめ]が 降[ふ]ると 思[おも]います。",
+        "kana": "そらが くらいですね。 あめが ふると おもいます。",
+        "translation": {
+          "vi": "Trời tối nhỉ. Tôi nghĩ sẽ mưa đấy."
+        }
+      }
+    },
+    {
+      "id": "tobu",
+      "word": "飛[と]ぶ",
+      "kana": "とぶ",
+      "meaning": {
+        "en": "to fly",
+        "vi": "bay"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "飛[と]ぶ",
+        "dictionaryKana": "とぶ",
+        "masu": "飛[と]びます",
+        "masuKana": "とびます",
+        "te": "飛[と]んで",
+        "teKana": "とんで",
+        "nai": "飛[と]ばない",
+        "naiKana": "とばない",
+        "ta": "飛[と]んだ",
+        "taKana": "とんだ"
+      },
+      "hanviet": "PHI",
+      "example": {
+        "jp": "鳥[とり]が 海[うみ]の 上[うえ]を 飛[と]んで います。",
+        "kana": "とりが うみの うえを とんで います。",
+        "translation": {
+          "vi": "Chim đang bay trên mặt biển."
+        }
+      }
+    },
+    {
+      "id": "mukashi",
+      "word": "昔[むかし]",
+      "kana": "むかし",
+      "meaning": {
+        "en": "the old days, long ago",
+        "vi": "ngày xưa"
+      },
+      "type": "noun",
+      "hanviet": "TÍCH",
+      "example": {
+        "jp": "昔[むかし]、 ここに 大[おお]きい 寺[てら]が ありました。",
+        "kana": "むかし、 ここに おおきい てらが ありました。",
+        "translation": {
+          "vi": "Ngày xưa ở đây có một ngôi chùa lớn."
+        }
+      }
+    },
+    {
+      "id": "jibun",
+      "word": "自分[じぶん]",
+      "kana": "じぶん",
+      "meaning": {
+        "en": "oneself",
+        "vi": "bản thân, mình"
+      },
+      "type": "noun",
+      "hanviet": "TỰ PHẬN",
+      "example": {
+        "jp": "自分[じぶん]の 部屋[へや]が 欲[ほ]しいです。",
+        "kana": "じぶんの へやが ほしいです。",
+        "translation": {
+          "vi": "Tôi muốn có phòng riêng của mình."
+        }
+      }
+    },
+    {
+      "id": "shourai",
+      "word": "将来[しょうらい]",
+      "kana": "しょうらい",
+      "meaning": {
+        "en": "the future",
+        "vi": "tương lai, sau này"
+      },
+      "type": "noun",
+      "hanviet": "TƯƠNG LAI",
+      "example": {
+        "jp": "将来[しょうらい] 医者[いしゃ]に なりたいです。",
+        "kana": "しょうらい いしゃに なりたいです。",
+        "translation": {
+          "vi": "Sau này tôi muốn trở thành bác sĩ."
+        }
+      }
+    },
+    {
+      "id": "doraemon",
+      "word": "ドラえもん",
+      "kana": "ドラえもん",
+      "meaning": {
+        "en": "Doraemon (manga character)",
+        "vi": "Doraemon (chú mèo máy trong truyện tranh)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "子[こ]どもたちは ドラえもんが 大好[だいす]きです。",
+        "kana": "こどもたちは ドラえもんが だいすきです。",
+        "translation": {
+          "vi": "Bọn trẻ rất thích Doraemon."
+        }
+      }
+    }
+  ]
+}

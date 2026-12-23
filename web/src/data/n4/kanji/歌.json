@@ -1,0 +1,47 @@
+{
+  "character": "歌",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "song",
+      "to sing"
+    ],
+    "vi": [
+      "bài hát",
+      "hát"
+    ]
+  },
+  "onyomi": [
+    "カ"
+  ],
+  "kunyomi": [
+    "うた",
+    "うた.う"
+  ],
+  "strokes": 14,
+  "examples": [
+    {
+      "word": "歌[うた]",
+      "meaning": {
+        "en": "song",
+        "vi": "bài hát"
+      }
+    },
+    {
+      "word": "歌[うた]う",
+      "meaning": {
+        "en": "to sing",
+        "vi": "hát"
+      }
+    },
+    {
+      "word": "歌手[かしゅ]",
+      "meaning": {
+        "en": "singer",
+        "vi": "ca sĩ"
+      }
+    }
+  ],
+  "hanviet": "CA"
+}

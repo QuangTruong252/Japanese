@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import type { VocabWord } from '../types/index.ts';
 import { cleanDisplayWord, conjugationQuestions } from './conjugation.ts';
 import { isConjugation } from './filter.ts';
-import { AVAILABLE_N5_LESSONS, loadLessons, loadVocab } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLessons, loadVocab } from './lessons.ts';
 import { checkOptionAnswer, checkTextAnswer } from './practice.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 function seededRng(seed = 42): () => number {
   let state = seed >>> 0;
@@ -14,10 +15,10 @@ function seededRng(seed = 42): () => number {
   };
 }
 
-const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
+const lessons = await loadLessons([...AVAILABLE_LESSONS]);
 const vocabByLesson = new Map<number, VocabWord[]>(
   await Promise.all(
-    AVAILABLE_N5_LESSONS.map(async (n) => [n, await loadVocab(n)] as const),
+    AVAILABLE_LESSONS.map(async (n) => [n, await loadVocab(n)] as const),
   ),
 );
 
@@ -46,7 +47,7 @@ test('bài 1–3 trả 0 câu; mọi bài 4..25 trả >= 10 câu, đủ mc & clo
     assert.equal(qs.length, 0, `bài ${n} không được sinh câu chia thể`);
   }
 
-  for (let n = 4; n <= 25; n++) {
+  for (let n = 4; n <= LAST_LESSON; n++) {
     const qs = allQuestions.filter((q) => q.lesson === n);
     assert.ok(qs.length >= 10, `bài ${n} chỉ có ${qs.length} câu (< 10)`);
     assert.ok(qs.some((q) => q.type === 'mc'), `bài ${n} thiếu câu mc`);
@@ -113,6 +114,23 @@ test('kiểm tra các ngoại lệ chia thể N5 cốt lõi', () => {
   assert.ok(findExact(12, 'いい', 'よくなかったです'), 'thiếu いい → よくなかったです ở bài 12');
 });
 
+test('bài 27 chia đúng thể khả năng, bài 28 nối đúng ながら, lựa chọn sai không trùng đáp án đúng', () => {
+  const answers = (lesson: number) =>
+    new Map(allQuestions.filter((q) => q.lesson === lesson).map((q) => [q.conjugationMeta?.baseReading, q.answer]));
+  const potential = answers(27);
+  for (const [base, answer] of [
+    ['します', 'できる'], ['きます', 'こられる'], ['よみます', 'よめる'], ['たべます', 'たべられる'],
+    ['かいます', 'かえる'], ['はしります', 'はしれる'], ['とびます', 'とべる'], ['たてます', 'たてられる'],
+  ]) assert.equal(potential.get(base), answer, `thể khả năng của ${base}`);
+  for (const base of ['みえます', 'きこえます', 'できます']) assert.equal(potential.has(base), false, `${base} không có thể khả năng`);
+  const nagara = answers(28);
+  assert.equal(nagara.get('おどります'), 'おどりながら');
+  assert.equal(nagara.get('メモします'), 'メモしながら');
+  for (const q of allQuestions.filter((x) => x.lesson >= 27 && x.type === 'mc')) {
+    assert.equal(new Set(q.options).size, 4, `${q.id}: ${q.options}`);
+  }
+});
+
 test('không rò rỉ thể trước bài học trong lộ trình Minna N5 và nhãn không lộ đuôi đáp án', () => {
   const LEAKY_LABEL_RE = /〜(ません|ました|ませんでした|たい|たくない|なかった)/;
   for (const q of allQuestions) {
@@ -129,6 +147,12 @@ test('không rò rỉ thể trước bài học trong lộ trình Minna N5 và n
     }
     if (q.lesson < 19) {
       assert.equal(q.id.includes('-ta-'), false, `rò rỉ thể た ở bài ${q.lesson}: ${q.id}`);
+    }
+    if (q.lesson < 27) {
+      assert.equal(q.id.includes('-potential-'), false, `rò rỉ thể khả năng ở bài ${q.lesson}: ${q.id}`);
+    }
+    if (q.lesson < 28) {
+      assert.equal(q.id.includes('-nagara-'), false, `rò rỉ ながら ở bài ${q.lesson}: ${q.id}`);
     }
   }
 });

@@ -5,13 +5,14 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BookmarkButton } from '@/components/BookmarkButton';
 import { Furigana } from '@/components/Furigana';
 import { GrammarExample } from '@/components/grammar/GrammarExample';
+import { GrammarGuide } from '@/components/grammar/GrammarGuide';
 import { GrammarMeaning } from '@/components/grammar/GrammarMeaning';
 import { BackLink, BookSpread, PaperCloud, Ribbon, SectionHeader, SoftScene } from '@/components/PaperKit';
 import { buttonVariants } from '@/components/ui/button';
 import { grammarDialogueLines, patternMarks, type GrammarDialogueLine } from '@/lib/grammar';
 import { formatOptionalBrackets, stripFurigana } from '@/lib/japanese';
 import { dialogueAnchorId } from '@/lib/kaiwa';
-import { AVAILABLE_N5_LESSONS, loadLesson, parseLessonNumber } from '@/lib/lessons';
+import { AVAILABLE_LESSONS, loadLesson, parseLessonNumber } from '@/lib/lessons';
 import { cn } from '@/lib/utils';
 
 /** Số câu hội thoại hiện sẵn; phần còn lại gấp trong «Xem thêm» để trang không dài ra theo số câu. */
@@ -20,7 +21,7 @@ const DIALOGUE_PREVIEW = 3;
 type Params = { so: string; id: string };
 
 export async function generateStaticParams() {
-  const lessons = await Promise.all(AVAILABLE_N5_LESSONS.map((n) => loadLesson(n)));
+  const lessons = await Promise.all(AVAILABLE_LESSONS.map((n) => loadLesson(n)));
   return lessons.flatMap((lesson) => lesson.grammar.map((g) => ({ so: String(lesson.number), id: g.id })));
 }
 
@@ -188,7 +189,11 @@ export default async function GrammarPointPage({ params }: { params: Promise<Par
             />
           </summary>
           <div className="space-y-3 px-4 pb-4">
-            <p className="text-base leading-relaxed text-foreground/90">{point.explanation.vi}</p>
+            {point.guide ? (
+              <GrammarGuide point={point} guide={point.guide} />
+            ) : (
+              <p className="text-base leading-relaxed text-foreground/90">{point.explanation.vi}</p>
+            )}
             {point.sourceRef && <p className="text-xs text-muted-foreground/80">Nguồn: {point.sourceRef}</p>}
           </div>
         </details>

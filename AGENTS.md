@@ -8,7 +8,7 @@ duyệt, offline-first (dữ liệu học ở IndexedDB), giao diện tiếng Vi
 1. Code và test là nguồn sự thật về hành vi. Spec tính năng (nếu có) mô tả mục tiêu triển khai. Mơ hồ thì hỏi người
    giao việc, không đoán.
 2. Giao diện theo `DESIGN.md`. Không sao chép pattern từ màn chưa sang v3.
-3. Không bịa tiếng Nhật: câu, từ, nghĩa lấy từ `web/src/data/n5/`.
+3. Không bịa tiếng Nhật: câu, từ, nghĩa lấy từ `web/src/data/`.
 4. Chỉ dùng pnpm, chạy trong `web/`. `pnpm check` phải pass trước khi báo xong.
 5. Làm đúng vai trò và phạm vi file trong brief. Chỉ vai trò Điều phối commit; không push hay merge
    khi người dùng chưa yêu cầu.

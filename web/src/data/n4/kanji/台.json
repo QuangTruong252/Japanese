@@ -1,0 +1,38 @@
+{
+  "character": "台",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "stand, platform",
+      "counter for machines"
+    ],
+    "vi": [
+      "bệ, đài",
+      "cái (đếm máy, xe)"
+    ]
+  },
+  "onyomi": [
+    "ダイ",
+    "タイ"
+  ],
+  "kunyomi": [],
+  "strokes": 5,
+  "examples": [
+    {
+      "word": "台所[だいどころ]",
+      "meaning": {
+        "en": "kitchen",
+        "vi": "bếp"
+      }
+    },
+    {
+      "word": "一台[いちだい]",
+      "meaning": {
+        "en": "one (machine, car)",
+        "vi": "một chiếc (máy, xe)"
+      }
+    }
+  ],
+  "hanviet": "ĐÀI"
+}

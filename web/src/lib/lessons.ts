@@ -1,5 +1,6 @@
 import type { IllustrationAsset, Lesson, LocalizedText, VocabWord } from '../types/index.ts';
 import { validateIllustrationAsset } from './illustrations.ts';
+import { AVAILABLE_LESSONS } from './lesson-range.ts';
 
 export interface LessonSummary {
   number: number;
@@ -25,9 +26,7 @@ interface VocabFile {
   words: VocabWord[];
 }
 
-export const AVAILABLE_N5_LESSONS: readonly number[] = Object.freeze(
-  Array.from({ length: 25 }, (_, i) => i + 1)
-);
+export { AVAILABLE_LESSONS };
 
 const LESSON_LOADERS: Record<number, () => Promise<{ default: unknown }>> = {
   1: () => import('../data/n5/lessons/lesson-01.json', { with: { type: 'json' } }),
@@ -55,6 +54,9 @@ const LESSON_LOADERS: Record<number, () => Promise<{ default: unknown }>> = {
   23: () => import('../data/n5/lessons/lesson-23.json', { with: { type: 'json' } }),
   24: () => import('../data/n5/lessons/lesson-24.json', { with: { type: 'json' } }),
   25: () => import('../data/n5/lessons/lesson-25.json', { with: { type: 'json' } }),
+  26: () => import('../data/n4/lessons/lesson-26.json', { with: { type: 'json' } }),
+  27: () => import('../data/n4/lessons/lesson-27.json', { with: { type: 'json' } }),
+  28: () => import('../data/n4/lessons/lesson-28.json', { with: { type: 'json' } }),
 };
 
 const VOCAB_LOADERS: Record<number, () => Promise<{ default: unknown }>> = {
@@ -83,6 +85,9 @@ const VOCAB_LOADERS: Record<number, () => Promise<{ default: unknown }>> = {
   23: () => import('../data/n5/vocab/lesson-23.json', { with: { type: 'json' } }),
   24: () => import('../data/n5/vocab/lesson-24.json', { with: { type: 'json' } }),
   25: () => import('../data/n5/vocab/lesson-25.json', { with: { type: 'json' } }),
+  26: () => import('../data/n4/vocab/lesson-26.json', { with: { type: 'json' } }),
+  27: () => import('../data/n4/vocab/lesson-27.json', { with: { type: 'json' } }),
+  28: () => import('../data/n4/vocab/lesson-28.json', { with: { type: 'json' } }),
 };
 
 /**
@@ -106,14 +111,14 @@ const lessonCache = new Map<number, Promise<Lesson>>();
 const vocabCache = new Map<number, Promise<VocabWord[]>>();
 
 /**
- * Nạp động dữ liệu ngữ pháp và câu ví dụ của một bài học N5.
+ * Nạp động dữ liệu ngữ pháp và câu ví dụ của một bài học.
  * Được cache trong bộ nhớ (memoize) để không parse lại.
  */
 export function loadLesson(lessonNum: number): Promise<Lesson> {
   const loader = LESSON_LOADERS[lessonNum];
   if (!loader) {
     return Promise.reject(
-      new Error(`Bài học N5 không tồn tại hoặc chưa hỗ trợ: bài ${lessonNum}`)
+      new Error(`Bài học không tồn tại hoặc chưa hỗ trợ: bài ${lessonNum}`)
     );
   }
 
@@ -136,13 +141,13 @@ export function loadLesson(lessonNum: number): Promise<Lesson> {
 }
 
 /**
- * Nạp động dữ liệu từ vựng của một bài học N5.
+ * Nạp động dữ liệu từ vựng của một bài học.
  */
 export function loadVocab(lessonNum: number): Promise<VocabWord[]> {
   const loader = VOCAB_LOADERS[lessonNum];
   if (!loader) {
     return Promise.reject(
-      new Error(`Từ vựng bài học N5 không tồn tại hoặc chưa hỗ trợ: bài ${lessonNum}`)
+      new Error(`Từ vựng bài học không tồn tại hoặc chưa hỗ trợ: bài ${lessonNum}`)
     );
   }
 
@@ -234,10 +239,10 @@ export async function loadLessonSummary(lessonNum: number): Promise<LessonSummar
 }
 
 /**
- * Nạp danh sách tóm tắt toàn bộ 25 bài học N5 phục vụ màn /hoc.
+ * Nạp danh sách tóm tắt toàn bộ bài học phục vụ màn /hoc.
  */
 export async function loadLessonSummaries(): Promise<LessonSummary[]> {
-  return Promise.all(AVAILABLE_N5_LESSONS.map((n) => loadLessonSummary(n)));
+  return Promise.all(AVAILABLE_LESSONS.map((n) => loadLessonSummary(n)));
 }
 
 /**
@@ -254,5 +259,5 @@ export function clearLessonCache(): void {
  */
 export function parseLessonNumber(raw: string): number | null {
   const n = /^[1-9][0-9]*$/.test(raw) ? Number(raw) : NaN;
-  return AVAILABLE_N5_LESSONS.includes(n) ? n : null;
+  return AVAILABLE_LESSONS.includes(n) ? n : null;
 }

@@ -3,6 +3,7 @@ import { comprehensionItem, isComprehensionChoice, isComprehensionCorrect, type 
 import { COMPREHENSION_DATA_VERSION, COMPREHENSION_ITEMS } from './comprehension-data.ts';
 import { comprehensionIdsForLesson, lessonSetHref, parseLessonSet } from './lesson-set.ts';
 import { shuffle } from './practice.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export interface ComprehensionAnswer {
   /** Id lựa chọn (text, picture) hoặc số người học nhập (number), đúng như đã gửi. */
@@ -59,7 +60,7 @@ export function createLessonComprehensionSession(lesson: number, now = new Date(
 
 /** Mục nghe hiểu của các bài 1..scope; `catalog` chỉ để test truyền dữ liệu giả. */
 export const availableComprehensionIds = (scope: number, catalog: ComprehensionCatalog = COMPREHENSION_ITEMS): string[] =>
-  Number.isInteger(scope) && scope >= 1 && scope <= 25 ? catalog.filter((item) => item.lesson <= scope).map((item) => item.id) : [];
+  isLessonNumber(scope) ? catalog.filter((item) => item.lesson <= scope).map((item) => item.id) : [];
 
 /** Phiên tự do: N mục ngẫu nhiên trong các bài ≤ scope, mỗi mục một lần; ít hơn N thì lấy hết. */
 export function createFreeComprehensionSession(scope: number, count: number | 'all', now = new Date(), random: () => number = Math.random, catalog?: ComprehensionCatalog): ComprehensionSession {
@@ -74,7 +75,7 @@ export function parseComprehensionConfig(raw: string | null): ComprehensionConfi
   try {
     const c = JSON.parse(raw ?? '') as ComprehensionConfig;
     const validCount = c.count === 'all' || (COMPREHENSION_COUNTS as readonly unknown[]).includes(c.count);
-    return Number.isInteger(c.scope) && c.scope >= 1 && c.scope <= 25 && validCount ? { scope: c.scope, count: c.count } : null;
+    return isLessonNumber(c.scope) && validCount ? { scope: c.scope, count: c.count } : null;
   } catch {
     return null;
   }
@@ -118,7 +119,7 @@ export function validateComprehensionSession(raw: unknown, catalog?: Comprehensi
   // Có `lessonSet` thì phải là phần Nghe hiểu; không có thì là phiên tự do và phải mang `scope` hợp lệ.
   const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
   if (s.lessonSet !== undefined && set?.part !== 'comprehension') return null;
-  if (!set && (!Number.isInteger(s.scope) || s.scope! < 1 || s.scope! > 25)) return null;
+  if (!set && !isLessonNumber(s.scope)) return null;
   const inSet = (lesson: number) => (set ? lesson === set.lesson : lesson <= s.scope!);
   if (typeof s.id !== 'string' || !s.id || typeof s.dataVersion !== 'string' || !s.dataVersion || !timestamp(s.startedAt) || !timestamp(s.updatedAt) ||
       (s.completedAt !== undefined && !timestamp(s.completedAt)) ||

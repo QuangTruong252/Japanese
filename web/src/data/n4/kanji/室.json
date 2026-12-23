@@ -1,0 +1,42 @@
+{
+  "character": "室",
+  "level": "n4",
+  "lesson": 27,
+  "meanings": {
+    "en": [
+      "room"
+    ],
+    "vi": [
+      "phòng"
+    ]
+  },
+  "onyomi": [
+    "シツ"
+  ],
+  "kunyomi": [],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "教室[きょうしつ]",
+      "meaning": {
+        "en": "classroom",
+        "vi": "phòng học, lớp học"
+      }
+    },
+    {
+      "word": "会議室[かいぎしつ]",
+      "meaning": {
+        "en": "meeting room",
+        "vi": "phòng họp"
+      }
+    },
+    {
+      "word": "和室[わしつ]",
+      "meaning": {
+        "en": "Japanese-style room",
+        "vi": "phòng kiểu Nhật"
+      }
+    }
+  ],
+  "hanviet": "THẤT"
+}

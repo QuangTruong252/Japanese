@@ -1,0 +1,37 @@
+{
+  "character": "公",
+  "level": "n4",
+  "lesson": 27,
+  "meanings": {
+    "en": [
+      "public"
+    ],
+    "vi": [
+      "công cộng, chung"
+    ]
+  },
+  "onyomi": [
+    "コウ"
+  ],
+  "kunyomi": [
+    "おおやけ"
+  ],
+  "strokes": 4,
+  "examples": [
+    {
+      "word": "公園[こうえん]",
+      "meaning": {
+        "en": "park",
+        "vi": "công viên"
+      }
+    },
+    {
+      "word": "主人公[しゅじんこう]",
+      "meaning": {
+        "en": "main character",
+        "vi": "nhân vật chính"
+      }
+    }
+  ],
+  "hanviet": "CÔNG"
+}

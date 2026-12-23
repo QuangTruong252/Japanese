@@ -9,6 +9,7 @@
 | `web/src/components/` | UI. `ui/` = shadcn (base-nova, Base UI); `PaperKit.tsx` = thành phần v3; `FeatureIcon.tsx` = bộ icon. |
 | `web/src/lib/` | Logic và test `*.test.ts`. |
 | `web/src/data/n5/` | Dữ liệu học (JSON): `lessons/`, `vocab/`, `kanji/`, `verbs/`, `reference/`. |
+| `web/src/data/n4/` | Dữ liệu bài 26 trở đi: `lessons/`, `vocab/`, `kanji/`, `verbs/`. Bài cuối có trong app: `lib/lesson-range.ts`. |
 | `web/src/types/` | Kiểu dùng chung (`Lesson`, `VocabWord`, `ReviewItem`, `IllustrationAsset`…). |
 | `web/public/assets/illustrations/` | Ảnh WebP đã xuất (tạo qua `artwork/illustrations/`). |
 | `artwork/` | Nguồn và pipeline ảnh minh họa, icon. |
@@ -46,7 +47,7 @@ tìm cả ngữ liệu và phương thức luyện. Phiên toàn màn hình ti�
 
 | Nơi lưu | Nội dung | Truy cập |
 |---|---|---|
-| Dữ liệu tĩnh `web/src/data/n5/` | Bài học, từ vựng, kanji, động từ, bảng tham chiếu | `lib/lessons.ts`, `lib/lookup.ts`, `lib/search.ts` |
+| Dữ liệu tĩnh `web/src/data/n5/`, `n4/` | Bài học, từ vựng, kanji, động từ, bảng tham chiếu | `lib/lessons.ts`, `lib/lookup.ts`, `lib/search.ts` |
 | Dữ liệu nét `web/src/data/strokes/kana.json`, `kanji.json` (KanjiVG) | Thứ tự và đường nét kana, kanji N5 | `lib/strokes.ts`; chấm nét `lib/stroke-match.ts` |
 | IndexedDB `JapaneseLearningDB` (Dexie, `lib/db.ts`) | `reviewItems` (thẻ ôn FSRS), `practiceSessions`, `audioFiles`, `pendingSync`; `writingCards` (lịch FSRS luyện viết, tách khỏi ôn tập, chưa đồng bộ) | `useLiveQuery`; hàng đợi ôn qua `lib/use-due-queue.ts`, `lib/review-queue.ts`; luyện viết qua `lib/writing.ts` |
 | `localStorage` | Cài đặt `jp:settings` (`lib/settings.ts`); nháp phiên `jp:practice-draft`, `jp:vocab-draft:<bài>` | `lib/settings.ts`, `lib/practice-draft.ts`, `lib/vocab-draft.ts`, `lib/active-drafts.ts` |
@@ -55,7 +56,7 @@ tìm cả ngữ liệu và phương thức luyện. Phiên toàn màn hình ti�
 | `localStorage` `jp:translation-config` | Chiều, bài, số câu lần chọn gần nhất của máy, đã validate khi đọc | `/luyen-tap/dich-cau` |
 | `localStorage` `jp:dictation-scope` | Phạm vi bài nghe riêng của máy, không đổi tiến độ học chung | `/nghe-moi-ngay` |
 | IndexedDB `readingSessions` (db v6, khóa `id`, chỉ mục `updatedAt`) | Phiên Luyện đọc: khóa ngẫu nhiên, giữ bản chụp cả bài (nguồn, đáp án) để catalog đổi vẫn xem được kết quả cũ; bản ghi hỏng được báo lỗi, không tự sửa. Từ khó thêm vào `reviewItems` qua `lib/reading-review.ts` | `lib/reading-store.ts`, `lib/reading-session.ts`; sao lưu/xóa cùng dữ liệu học (`lib/backup.ts`), chưa đồng bộ tài khoản |
-| `localStorage` `jp:reading-scope` | JSON `{version:1, lesson 1–25, minCoverage 80–100, maxNewGrammar 0–2}`; sai trường nào thì bỏ cả bộ. Chưa lưu thì lấy bài đã học xa nhất làm mốc | `lib/reading.ts` (`/luyen-tap/doc-hieu`) |
+| `localStorage` `jp:reading-scope` | JSON `{version:1, lesson 1 đến bài cuối có trong app, minCoverage 80–100, maxNewGrammar 0–2}`; sai trường nào thì bỏ cả bộ. Chưa lưu thì lấy bài đã học xa nhất làm mốc | `lib/reading.ts` (`/luyen-tap/doc-hieu`) |
 | `localStorage` `jp:reading-display` | JSON `{version:1, fontStep 1–5 (mặc định 3), background auto/paper/white/dark, font mincho/gothic, speed 0.75/0.9/1/1.1, passageVoice female/male (thiếu thì lấy mặc định)}`; chỉ đổi vùng đọc, không đổi theme app | `lib/reading-display.ts` |
 | Dữ liệu tĩnh `web/src/data/n5/reading.json` | Bài đọc đã duyệt; sinh bằng `scripts/build-reading.mjs` (`check`, `release`), quy trình ở `docs/data/reading.md` | `lib/reading-data.ts` |
 | Dữ liệu tĩnh `web/src/data/n5/drills.json`, `comprehension.json` | Câu kiểu sách của "Trợ từ & câu" và mục Nghe hiểu; app đọc nguyên văn | `lib/drills-data.ts` (`lib/drills.ts` đổi thành câu hỏi luyện tập), `lib/comprehension-data.ts` |

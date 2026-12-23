@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { RolePlay } from '@/components/dialogue/RolePlay';
-import { AVAILABLE_N5_LESSONS, loadLessonData, parseLessonNumber } from '@/lib/lessons';
+import { AVAILABLE_LESSONS, loadLessonData, parseLessonNumber } from '@/lib/lessons';
 
 type Params = { so: string; id: string };
 
 export async function generateStaticParams() {
-  const lessons = await Promise.all(AVAILABLE_N5_LESSONS.map(loadLessonData));
+  const lessons = await Promise.all(AVAILABLE_LESSONS.map(loadLessonData));
   return lessons.flatMap(({ lesson }) =>
     (lesson.dialogues ?? []).map((dialogue) => ({ so: String(lesson.number), id: dialogue.id })),
   );

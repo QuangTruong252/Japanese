@@ -20,6 +20,7 @@ import { pickResumableSession, readingScore } from '@/lib/reading-session';
 import { isReadingSessionValid, listReadingSessions, openReadingSession } from '@/lib/reading-store';
 import { cn } from '@/lib/utils';
 import type { ReadingSession } from '@/types/reading';
+import { AVAILABLE_LESSONS, LAST_LESSON } from '@/lib/lesson-range';
 
 const PHIEN = '/luyen-tap/doc-hieu/phien';
 const COVERAGE = [80, 85, 90, 95, 100];
@@ -115,7 +116,7 @@ export function ReadingList() {
     setOpening(item.passage.id);
     setError('');
     try {
-      const session = await openReadingSession(item.passage, scope ?? { lesson: 25, ...DEFAULT_READING_FILTER });
+      const session = await openReadingSession(item.passage, scope ?? { lesson: LAST_LESSON, ...DEFAULT_READING_FILTER });
       router.push(`${PHIEN}?id=${encodeURIComponent(session.id)}`);
     } catch { setError('Không lưu được phiên đọc. Hãy kiểm tra dung lượng và thử lại.'); setOpening(null); }
   }
@@ -123,8 +124,8 @@ export function ReadingList() {
   const sessions = data?.sessions ?? [];
   const searching = query.trim() !== '';
   const statuses = readingStatuses(sessions);
-  // Đang tìm thì bỏ phạm vi; chưa có mốc thì đếm từ mới theo bài 25.
-  const items = searching ? buildReadingItems(searchReadingPassages(READING_PASSAGES, query), scope?.lesson ?? 25, statuses)
+  // Đang tìm thì bỏ phạm vi; chưa có mốc thì đếm từ mới theo bài cuối.
+  const items = searching ? buildReadingItems(searchReadingPassages(READING_PASSAGES, query), scope?.lesson ?? LAST_LESSON, statuses)
     : scope ? listReadingPassages(READING_PASSAGES, scope, statuses) : [];
   const unfinished = searching ? undefined : sessions.find((s) => !s.completedAt);
 
@@ -139,7 +140,7 @@ export function ReadingList() {
           onChange={(e) => update({ lesson: Number(e.target.value) })}
         >
           {!scope && <option value="" disabled>Chọn bài</option>}
-          {Array.from({ length: 25 }, (_, i) => <option key={i + 1} value={i + 1}>Bài {i + 1}</option>)}
+          {AVAILABLE_LESSONS.map((n) => <option key={n} value={n}>Bài {n}</option>)}
         </select>
       </section>
       {scope && (

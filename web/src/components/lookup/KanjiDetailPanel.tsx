@@ -20,7 +20,7 @@ export function KanjiDetailPanel({ kanji, tu }: { kanji: KanjiData; tu: string }
     ['Âm On', kanji.onyomi.join(' ・ ') || '—'],
     ['Âm Kun', kanji.kunyomi.join(' ・ ') || '—'],
     ['Số nét', String(kanji.strokes)],
-    ['Bài', lesson ? String(lesson) : 'N5'],
+    ['Bài', lesson ? String(lesson) : kanji.level.toUpperCase()],
   ];
 
   return (

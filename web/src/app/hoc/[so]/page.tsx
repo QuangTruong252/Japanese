@@ -5,7 +5,7 @@ import { LessonSetRow } from '@/components/lesson-set/LessonSetRow';
 import { BackLink, BookSpread, PaperCloud, SoftScene } from '@/components/PaperKit';
 import { ShadowingPlayer } from '@/components/audio/ShadowingPlayer';
 import {
-  AVAILABLE_N5_LESSONS,
+  AVAILABLE_LESSONS,
   loadLessonData,
   parseLessonNumber,
 } from '@/lib/lessons';
@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 import { LinkedWorkEntry } from '@/components/roadmap/bridge/LinkedWorkEntry';
 
 export function generateStaticParams() {
-  return AVAILABLE_N5_LESSONS.map((n) => ({ so: String(n) }));
+  return AVAILABLE_LESSONS.map((n) => ({ so: String(n) }));
 }
 
 export default async function LessonDetailPage({

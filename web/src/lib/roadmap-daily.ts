@@ -2,6 +2,7 @@ import type {
   ComposedDay, CreateComposeDay, Failure, Inputs, Mode, Result, RoadmapEngines, SessionDraft,
   TaskTemplate, Work,
 } from './roadmap-contract.ts';
+import { sameContent } from './roadmap-contract.ts';
 
 // R1 estimate: 15 new words take 35 minutes.
 const WORDS_PER_BLOCK = 15;
@@ -171,7 +172,7 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
 
     if ('carried' in entry) {
       const work = structuredClone(entry.carried);
-      if (work.catalogRevision && work.catalogRevision !== catalog.revision) {
+      if (work.catalogRevision && !sameContent(catalog, work.catalogRevision)) {
         warnings.push('Việc “' + work.title + '” dùng bản học liệu cũ.');
       }
       forced(work, 'Việc đã nhận');

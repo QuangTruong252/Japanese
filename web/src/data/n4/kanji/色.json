@@ -1,0 +1,38 @@
+{
+  "character": "色",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "colour"
+    ],
+    "vi": [
+      "màu sắc"
+    ]
+  },
+  "onyomi": [
+    "ショク",
+    "シキ"
+  ],
+  "kunyomi": [
+    "いろ"
+  ],
+  "strokes": 6,
+  "examples": [
+    {
+      "word": "色[いろ]",
+      "meaning": {
+        "en": "colour",
+        "vi": "màu, màu sắc"
+      }
+    },
+    {
+      "word": "景色[けしき]",
+      "meaning": {
+        "en": "scenery",
+        "vi": "phong cảnh"
+      }
+    }
+  ],
+  "hanviet": "SẮC"
+}

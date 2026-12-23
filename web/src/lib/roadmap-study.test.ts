@@ -320,6 +320,15 @@ describe('review regressions', () => {
     assert.ok(!r.ok && r.code === 'unavailable');
   });
 
+  it('real catalog: releasing a later lesson keeps work issued before it openable', async () => {
+    const full = await loadCatalog();
+    // Revision the app reported when lessons 1-25 were the whole catalog.
+    const before = 'c2-0e928f7fd3b11a';
+    assert.ok(full.priorRevisions?.includes(before));
+    const { work } = find('normal', 'vocab');
+    assert.ok(resolveLaunch({ ...work, catalogRevision: before }, full).ok);
+  });
+
   it('#4 real catalog: lesson 5 failing while lesson 13 reorders still conflicts on revision', async () => {
     const full = await loadCatalog();
     const { work } = find('normal', 'vocab');

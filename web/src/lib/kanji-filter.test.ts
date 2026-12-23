@@ -126,7 +126,7 @@ test('filterKanjiWithQuery kết hợp tìm kiếm và các bộ lọc khác', (
 });
 
 test('Dữ liệu thật: tìm theo âm Hán Việt, khớp đúng âm được xếp đầu', async () => {
-  const { ALL_KANJI } = await import('../data/n5/kanji-index.ts');
+  const { ALL_KANJI } = await import('../data/kanji-index.ts');
   assert.ok(ALL_KANJI.every((k) => k.hanviet && k.hanviet.length > 0), 'mọi chữ phải có âm Hán Việt');
   assert.equal(filterKanjiWithQuery(ALL_KANJI, { query: 'nhân' })[0]?.character, '人');
   const noAccent = filterKanjiWithQuery(ALL_KANJI, { query: 'nhan' });

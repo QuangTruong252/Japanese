@@ -1,0 +1,53 @@
+{
+  "character": "度",
+  "level": "n4",
+  "lesson": 26,
+  "meanings": {
+    "en": [
+      "degree",
+      "time, occasion"
+    ],
+    "vi": [
+      "lần",
+      "độ, mức độ"
+    ]
+  },
+  "onyomi": [
+    "ド"
+  ],
+  "kunyomi": [
+    "たび"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "今度[こんど]",
+      "meaning": {
+        "en": "next time",
+        "vi": "lần tới, sắp tới"
+      }
+    },
+    {
+      "word": "一度[いちど]",
+      "meaning": {
+        "en": "once",
+        "vi": "một lần"
+      }
+    },
+    {
+      "word": "温度[おんど]",
+      "meaning": {
+        "en": "temperature",
+        "vi": "nhiệt độ"
+      }
+    },
+    {
+      "word": "三十度[さんじゅうど]",
+      "meaning": {
+        "en": "thirty degrees",
+        "vi": "ba mươi độ"
+      }
+    }
+  ],
+  "hanviet": "ĐỘ"
+}

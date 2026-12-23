@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Phiên luyện viết · MaiPace',
 };
 
-// Dựng ở server để bundle client không kéo theo lookup.ts và từ vựng 25 bài.
+// Dựng ở server để bundle client không kéo theo lookup.ts và từ vựng mọi bài.
 const KANJI_INFO = Object.fromEntries(
   getAllKanji().map((k) => [k.character, kanjiWritingInfo(k, isExampleVerified)]),
 );

@@ -33,6 +33,25 @@ export interface ExampleSentence {
   marks?: GrammarMark[];
 }
 
+export interface GrammarTable {
+  headers: string[];
+  /** `label` là hàng nhãn trải hết bảng (vd "Động từ"); bỏ trống khi bảng chỉ có một nhóm */
+  groups: { label?: string; rows: string[][] }[];
+}
+
+/** Chữ trong đây là tiếng Việt lẫn tiếng Nhật có furigana; `*…*` đánh dấu phần cần để ý trong cụm tiếng Nhật. */
+export interface GrammarGuideData {
+  formulas: string[];
+  table?: GrammarTable;
+  /** Mỗi ý một câu ngắn; ví dụ kèm bản dịch hiện ở dòng riêng, không chen vào giữa câu giải thích */
+  usage: {
+    text: string;
+    /** Cặp nói đúng và lỗi hay gặp, hiện thành hai dòng */
+    compare?: { right: string; wrong: string };
+    example?: { jp: string; vi: string };
+  }[];
+}
+
 export interface GrammarPoint {
   id: string;
   title: LocalizedText;
@@ -40,6 +59,8 @@ export interface GrammarPoint {
   /** Ô biến của `pattern.vi` theo thứ tự xuất hiện, vd ["N1", "N2"] */
   slots?: string[];
   explanation: LocalizedText;
+  /** Giải thích chia phần. Có thì `explanation` chỉ còn là câu ý nghĩa; không có thì hiện `explanation` như cũ. */
+  guide?: GrammarGuideData;
   sourceRef?: string;
   examples: ExampleSentence[];
   illustration?: IllustrationAsset;

@@ -5,6 +5,7 @@ import {
   type PracticeDraft,
 } from './practice-draft.ts';
 import { readVocabDraftRaw, subscribeVocabDraft } from './vocab-draft.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 export interface ActiveVocabDraft {
   lesson: number;
@@ -65,10 +66,10 @@ export function getActiveVocabDraftForLesson(
 }
 
 /**
- * Tìm nháp học từ vựng đầu tiên còn đang dở trong 25 bài N5.
+ * Tìm nháp học từ vựng đầu tiên còn đang dở trong các bài có trong app.
  */
 export function findActiveVocabDraft(storage?: Storage): ActiveVocabDraft | null {
-  for (let lesson = 1; lesson <= 25; lesson++) {
+  for (let lesson = 1; lesson <= LAST_LESSON; lesson++) {
     const draft = getActiveVocabDraftForLesson(lesson, storage);
     if (draft) return draft;
   }

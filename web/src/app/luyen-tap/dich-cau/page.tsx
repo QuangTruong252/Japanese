@@ -13,6 +13,7 @@ import { availableTranslationSentences, TRANSLATION_COUNTS, type TranslationMode
 import { createTranslationSession, parseTranslationConfig, TRANSLATION_CONFIG_KEY, type TranslationConfig } from '@/lib/translation-session';
 import { startTranslation } from '@/lib/translation-store';
 import { cn } from '@/lib/utils';
+import { AVAILABLE_LESSONS } from '@/lib/lesson-range';
 
 const MODES: { value: TranslationMode; label: string }[] = [
   { value: 'jp-vi', label: 'Nhật → Việt' },
@@ -99,7 +100,7 @@ export default function TranslationConfigPage() {
             <section className="flex flex-col gap-3">
               <label htmlFor="translation-scope" className="text-lg font-semibold">Đã học đến</label>
               <select id="translation-scope" value={config.scope} className="h-12 w-full rounded-xl border border-border bg-card px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring" onChange={(e) => update({ scope: Number(e.target.value) })}>
-                {Array.from({ length: 25 }, (_, i) => <option key={i + 1} value={i + 1}>Bài {i + 1}</option>)}
+                {AVAILABLE_LESSONS.map((n) => <option key={n} value={n}>Bài {n}</option>)}
               </select>
               <p className="text-sm text-muted-foreground">{available} câu khả dụng</p>
             </section>

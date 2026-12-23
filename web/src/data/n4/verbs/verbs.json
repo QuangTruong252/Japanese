@@ -1,0 +1,410 @@
+{
+  "level": "n4",
+  "verbs": [
+    {
+      "id": "g2-46",
+      "group": 2,
+      "verb": "診[み]ます",
+      "masu": "みます",
+      "te": "みて",
+      "dictionary": "みる",
+      "nai": "みない",
+      "ta": "みた",
+      "meaning": {
+        "en": "to examine (a patient)",
+        "vi": "khám [bệnh]"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-86",
+      "group": 1,
+      "verb": "探[さが]します・捜[さが]します",
+      "masu": "さがします",
+      "te": "さがして",
+      "dictionary": "さがす",
+      "nai": "さがさない",
+      "ta": "さがした",
+      "meaning": {
+        "en": "to look for, to search",
+        "vi": "tìm, tìm kiếm"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g2-47",
+      "group": 2,
+      "verb": "遅[おく]れます[時間[じかん]に〜]",
+      "masu": "おくれます",
+      "te": "おくれて",
+      "dictionary": "おくれる",
+      "nai": "おくれない",
+      "ta": "おくれた",
+      "meaning": {
+        "en": "to be late [for a time]",
+        "vi": "trễ, muộn [giờ]"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-87",
+      "group": 1,
+      "verb": "間[ま]に 合[あ]います[時間[じかん]に〜]",
+      "masu": "まにあいます",
+      "te": "まにあって",
+      "dictionary": "まにあう",
+      "nai": "まにあわない",
+      "ta": "まにあった",
+      "meaning": {
+        "en": "to be in time [for ~]",
+        "vi": "kịp [giờ, cuộc họp]"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-88",
+      "group": 1,
+      "verb": "やります",
+      "masu": "やります",
+      "te": "やって",
+      "dictionary": "やる",
+      "nai": "やらない",
+      "ta": "やった",
+      "meaning": {
+        "en": "to do (casual)",
+        "vi": "làm (thân mật hơn する)"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-89",
+      "group": 1,
+      "verb": "拾[ひろ]います[ごみを〜]",
+      "masu": "ひろいます",
+      "te": "ひろって",
+      "dictionary": "ひろう",
+      "nai": "ひろわない",
+      "ta": "ひろった",
+      "meaning": {
+        "en": "to pick up",
+        "vi": "nhặt [rác]"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g3-27",
+      "group": 3,
+      "verb": "連絡[れんらく]します[学校[がっこう]に〜]",
+      "masu": "れんらくします",
+      "te": "れんらくして",
+      "dictionary": "れんらくする",
+      "nai": "れんらくしない",
+      "ta": "れんらくした",
+      "meaning": {
+        "en": "to contact, to get in touch with",
+        "vi": "liên lạc, báo tin [cho trường]"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-90",
+      "group": 1,
+      "verb": "片[かた]づきます[荷物[にもつ]が〜]",
+      "masu": "かたづきます",
+      "te": "かたづいて",
+      "dictionary": "かたづく",
+      "nai": "かたづかない",
+      "ta": "かたづいた",
+      "meaning": {
+        "en": "[boxes, etc.] to be put in order",
+        "vi": "được dọn gọn [hành lý, đồ đạc]"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-91",
+      "group": 1,
+      "verb": "出[だ]します[ごみを〜]",
+      "masu": "だします",
+      "te": "だして",
+      "dictionary": "だす",
+      "nai": "ださない",
+      "ta": "だした",
+      "meaning": {
+        "en": "to put out [rubbish]",
+        "vi": "đem đổ, bỏ [rác]"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-92",
+      "group": 1,
+      "verb": "違[ちが]います",
+      "masu": "ちがいます",
+      "te": "ちがって",
+      "dictionary": "ちがう",
+      "nai": "ちがわない",
+      "ta": "ちがった",
+      "meaning": {
+        "en": "to be different",
+        "vi": "khác, không giống"
+      },
+      "lesson": 26
+    },
+    {
+      "id": "g1-147",
+      "group": 1,
+      "verb": "飼[か]います",
+      "masu": "かいます",
+      "te": "かって",
+      "dictionary": "かう",
+      "nai": "かわない",
+      "ta": "かった",
+      "meaning": {
+        "en": "to keep (a pet)",
+        "vi": "nuôi [động vật]"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g1-148",
+      "group": 1,
+      "verb": "走[はし]ります[道[みち]を〜]",
+      "masu": "はしります",
+      "te": "はしって",
+      "dictionary": "はしる",
+      "nai": "はしらない",
+      "ta": "はしった",
+      "meaning": {
+        "en": "to run [along a road]",
+        "vi": "chạy [trên đường]"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g2-84",
+      "group": 2,
+      "verb": "見[み]えます[山[やま]が〜]",
+      "masu": "みえます",
+      "te": "みえて",
+      "dictionary": "みえる",
+      "nai": "みえない",
+      "ta": "みえた",
+      "meaning": {
+        "en": "to be visible",
+        "vi": "nhìn thấy, trông thấy [núi]"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g2-85",
+      "group": 2,
+      "verb": "聞[き]こえます[音[おと]が〜]",
+      "masu": "きこえます",
+      "te": "きこえて",
+      "dictionary": "きこえる",
+      "nai": "きこえない",
+      "ta": "きこえた",
+      "meaning": {
+        "en": "to be audible",
+        "vi": "nghe thấy [âm thanh]"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g2-86",
+      "group": 2,
+      "verb": "できます[道[みち]が〜]",
+      "masu": "できます",
+      "te": "できて",
+      "dictionary": "できる",
+      "nai": "できない",
+      "ta": "できた",
+      "meaning": {
+        "en": "to be built, to come into being",
+        "vi": "được xây xong, mới có [đường]"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g1-149",
+      "group": 1,
+      "verb": "開[ひら]きます[教室[きょうしつ]を〜]",
+      "masu": "ひらきます",
+      "te": "ひらいて",
+      "dictionary": "ひらく",
+      "nai": "ひらかない",
+      "ta": "ひらいた",
+      "meaning": {
+        "en": "to open, to start [a class]",
+        "vi": "mở [lớp học]"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g2-87",
+      "group": 2,
+      "verb": "建[た]てます",
+      "masu": "たてます",
+      "te": "たてて",
+      "dictionary": "たてる",
+      "nai": "たてない",
+      "ta": "たてた",
+      "meaning": {
+        "en": "to build",
+        "vi": "xây [nhà]"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g2-88",
+      "group": 2,
+      "verb": "付[つ]けます",
+      "masu": "つけます",
+      "te": "つけて",
+      "dictionary": "つける",
+      "nai": "つけない",
+      "ta": "つけた",
+      "meaning": {
+        "en": "to attach, to put on",
+        "vi": "gắn, lắp vào"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g1-150",
+      "group": 1,
+      "verb": "飛[と]びます",
+      "masu": "とびます",
+      "te": "とんで",
+      "dictionary": "とぶ",
+      "nai": "とばない",
+      "ta": "とんだ",
+      "meaning": {
+        "en": "to fly",
+        "vi": "bay"
+      },
+      "lesson": 27
+    },
+    {
+      "id": "g2-89",
+      "group": 2,
+      "verb": "売[う]れます[パンが〜]",
+      "masu": "うれます",
+      "te": "うれて",
+      "dictionary": "うれる",
+      "nai": "うれない",
+      "ta": "うれた",
+      "meaning": {
+        "en": "to sell, to be sold",
+        "vi": "bán chạy, bán được [bánh mì]"
+      },
+      "lesson": 28
+    },
+    {
+      "id": "g1-151",
+      "group": 1,
+      "verb": "踊[おど]ります",
+      "masu": "おどります",
+      "te": "おどって",
+      "dictionary": "おどる",
+      "nai": "おどらない",
+      "ta": "おどった",
+      "meaning": {
+        "en": "to dance",
+        "vi": "nhảy, múa"
+      },
+      "lesson": 28
+    },
+    {
+      "id": "g1-152",
+      "group": 1,
+      "verb": "かみます",
+      "masu": "かみます",
+      "te": "かんで",
+      "dictionary": "かむ",
+      "nai": "かまない",
+      "ta": "かんだ",
+      "meaning": {
+        "en": "to chew, to bite",
+        "vi": "nhai, cắn"
+      },
+      "lesson": 28
+    },
+    {
+      "id": "g1-153",
+      "group": 1,
+      "verb": "選[えら]びます",
+      "masu": "えらびます",
+      "te": "えらんで",
+      "dictionary": "えらぶ",
+      "nai": "えらばない",
+      "ta": "えらんだ",
+      "meaning": {
+        "en": "to choose",
+        "vi": "chọn"
+      },
+      "lesson": 28
+    },
+    {
+      "id": "g1-154",
+      "group": 1,
+      "verb": "通[かよ]います[大学[だいがく]に〜]",
+      "masu": "かよいます",
+      "te": "かよって",
+      "dictionary": "かよう",
+      "nai": "かよわない",
+      "ta": "かよった",
+      "meaning": {
+        "en": "to go to and from [university]",
+        "vi": "đi học, đi làm đều đặn [ở trường đại học]"
+      },
+      "lesson": 28
+    },
+    {
+      "id": "g3-28",
+      "group": 3,
+      "verb": "メモします",
+      "masu": "メモします",
+      "te": "メモして",
+      "dictionary": "メモする",
+      "nai": "メモしない",
+      "ta": "メモした",
+      "meaning": {
+        "en": "to take a memo",
+        "vi": "ghi chú, ghi lại"
+      },
+      "lesson": 28
+    },
+    {
+      "id": "g3-29",
+      "group": 3,
+      "verb": "参加[さんか]します[パーティーに〜]",
+      "masu": "さんかします",
+      "te": "さんかして",
+      "dictionary": "さんかする",
+      "nai": "さんかしない",
+      "ta": "さんかした",
+      "meaning": {
+        "en": "to take part in [a party]",
+        "vi": "tham gia [bữa tiệc]"
+      },
+      "lesson": 28
+    },
+    {
+      "id": "g1-155",
+      "group": 1,
+      "verb": "誘[さそ]います",
+      "masu": "さそいます",
+      "te": "さそって",
+      "dictionary": "さそう",
+      "nai": "さそわない",
+      "ta": "さそった",
+      "meaning": {
+        "en": "to invite",
+        "vi": "rủ, mời"
+      },
+      "lesson": 28
+    }
+  ]
+}

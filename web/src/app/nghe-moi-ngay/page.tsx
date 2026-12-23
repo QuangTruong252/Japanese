@@ -12,6 +12,7 @@ import { localDay, selectDailyDictation } from '@/lib/dictation';
 import { createDictationSession, DICTATION_SCOPE_KEY } from '@/lib/dictation-session';
 import { startDictation } from '@/lib/dictation-store';
 import { loadSettings } from '@/lib/settings';
+import { AVAILABLE_LESSONS, isLessonNumber } from '@/lib/lesson-range';
 
 export default function DictationPage() {
   const router = useRouter();
@@ -26,7 +27,7 @@ export default function DictationPage() {
       setDay(localDay());
       try {
         const saved = Number(window.localStorage.getItem(DICTATION_SCOPE_KEY));
-        setScope(Number.isInteger(saved) && saved >= 1 && saved <= 25 ? saved : loadSettings().learnedThroughLesson);
+        setScope(isLessonNumber(saved) ? saved : loadSettings().learnedThroughLesson);
       } catch { setError('Không đọc được phạm vi đã lưu. Bạn có thể chọn lại.'); }
     });
     const refreshDay = () => setDay(localDay());
@@ -77,7 +78,7 @@ export default function DictationPage() {
                 catch { setError('Chưa lưu được phạm vi. Hãy thử lại.'); }
               }}>
                 <option value={0} disabled>Chọn bài đã học</option>
-                {Array.from({ length: 25 }, (_, i) => <option value={i + 1} key={i + 1}>Bài {i + 1}</option>)}
+                {AVAILABLE_LESSONS.map((n) => <option key={n} value={n}>Bài {n}</option>)}
               </select>
             </div>
             {scope > 0 && <p className="flex items-center justify-between gap-4 text-sm"><span className="text-muted-foreground">Phạm vi</span><span>Bài 1–{scope}</span></p>}

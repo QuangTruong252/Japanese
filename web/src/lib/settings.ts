@@ -1,4 +1,5 @@
 import type { ExerciseType } from '../types/index.ts';
+import { isLessonNumber, LAST_LESSON } from './lesson-range.ts';
 
 export interface PracticePreset {
   lessons: number[];
@@ -74,7 +75,7 @@ export const validatePracticePreset = (raw: unknown): PracticePreset => {
   let lessons: number[] = [...DEFAULT_PRACTICE_PRESET.lessons];
   if (Array.isArray(obj.lessons)) {
     const validLessons = obj.lessons.filter(
-      (n): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 25,
+      isLessonNumber,
     );
     const unique = [...new Set(validLessons)].sort((a, b) => a - b);
     if (unique.length > 0) {
@@ -132,7 +133,7 @@ export const loadSettings = (): AppSettings => {
           ? Math.max(1, Math.min(100, parsed.dailyNewLimit))
           : DEFAULT_SETTINGS.dailyNewLimit,
       reviewBatchSize: clampInt(parsed.reviewBatchSize, 5, 100, DEFAULT_SETTINGS.reviewBatchSize),
-      learnedThroughLesson: clampInt(parsed.learnedThroughLesson, 0, 25, 0),
+      learnedThroughLesson: clampInt(parsed.learnedThroughLesson, 0, LAST_LESSON, 0),
       practicePreset: validatePracticePreset(parsed.practicePreset),
       vocabView: parsed.vocabView === 'grid' || parsed.vocabView === 'table' ? parsed.vocabView : 'list',
       showPitchAccent: typeof parsed.showPitchAccent === 'boolean' ? parsed.showPitchAccent : DEFAULT_SETTINGS.showPitchAccent,

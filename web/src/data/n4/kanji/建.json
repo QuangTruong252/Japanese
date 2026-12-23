@@ -1,0 +1,38 @@
+{
+  "character": "建",
+  "level": "n4",
+  "lesson": 27,
+  "meanings": {
+    "en": [
+      "to build"
+    ],
+    "vi": [
+      "xây, dựng"
+    ]
+  },
+  "onyomi": [
+    "ケン"
+  ],
+  "kunyomi": [
+    "た.てる",
+    "た.つ"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "建[た]てる",
+      "meaning": {
+        "en": "to build",
+        "vi": "xây"
+      }
+    },
+    {
+      "word": "建物[たてもの]",
+      "meaning": {
+        "en": "building",
+        "vi": "tòa nhà"
+      }
+    }
+  ],
+  "hanviet": "KIẾN"
+}

@@ -2,15 +2,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { LessonSetPart, LessonSetResult, PracticeSession, QuestionItem } from '../types/index.ts';
 import { generateQuestions } from './questions.ts';
-import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import { advanceDictation, answerDictation, createLessonDictationSession, validateDictationSession } from './dictation-session.ts';
 import { createLessonTranslationSession, validateTranslationSession } from './translation-session.ts';
 import { createReadingSession, validateReadingSession } from './reading-session.ts';
 import { DEFAULT_READING_FILTER } from './reading.ts';
 import { dictationForLesson, expectedLessonPartCount, latestResults, LESSON_SET_PARTS, newerResult, nextPart, parseLessonSet, partAttempts, partCounts, partPoolSizes, partScore, partScores, readingForLesson, readingsForLesson, selectPracticeQuestions, translationIdsForLesson, visibleParts, weakestPart, type LessonSetRecords } from './lesson-set.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
-const lessons = await loadLessons([...AVAILABLE_N5_LESSONS]);
-const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_N5_LESSONS]));
+const lessons = await loadLessons([...AVAILABLE_LESSONS]);
+const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]));
 const noRecords: LessonSetRecords = { practice: [], dictation: [], comprehension: [], translation: [], reading: [] };
 
 const practice = (over: Partial<PracticeSession>): PracticeSession => ({
@@ -94,7 +95,7 @@ test('latestResults: mỗi (bài, phần) một hàng mới nhất; bỏ phiên 
       practice({ id: 'v-new', correctCount: 9, createdAt: '2026-11-03T10:00:00.000Z' }),
       practice({ id: 'g', lessonSet: { lesson: 2, part: 'grammar' }, createdAt: '2026-11-01T10:00:00.000Z' }),
       practice({ id: 'wrong-part', lessonSet: { lesson: 1, part: 'dictation' } }), // phiên luyện không chấm phần nghe chép
-      practice({ id: 'out-of-range', lessonSet: { lesson: 26, part: 'vocab' } }),
+      practice({ id: 'out-of-range', lessonSet: { lesson: LAST_LESSON + 1, part: 'vocab' } }),
       practice({ id: 'plain', lessonSet: undefined }),
     ],
     dictation: [draft, done],
@@ -139,7 +140,7 @@ test('parseLessonSet nhận đúng hình dạng và loại phần lạ', () => {
   assert.deepEqual(parseLessonSet({ lesson: 3, part: 'reading' }), { lesson: 3, part: 'reading' });
   assert.deepEqual(parseLessonSet({ lesson: 1, part: 'particles' }), { lesson: 1, part: 'particles' });
   assert.deepEqual(parseLessonSet({ lesson: 4, part: 'conjugation' }), { lesson: 4, part: 'conjugation' });
-  for (const bad of [null, 'x', { lesson: 0, part: 'vocab' }, { lesson: 26, part: 'vocab' }, { lesson: 1, part: 'listening' }, { lesson: 1.5, part: 'vocab' }]) {
+  for (const bad of [null, 'x', { lesson: 0, part: 'vocab' }, { lesson: LAST_LESSON + 1, part: 'vocab' }, { lesson: 1, part: 'listening' }, { lesson: 1.5, part: 'vocab' }]) {
     assert.equal(parseLessonSet(bad), null);
   }
 });
@@ -212,8 +213,8 @@ test('phiên theo bài qua được validator của từng loại, và validator
   assert.equal(validateReadingSession({ ...readingOrig, lessonSet: { lesson: 12, part: 'reading' } }), null);
 });
 
-test('tích hợp toàn bộ 25 bài: Chia thể ẩn ở bài 1–3, đủ 10 câu ở bài 4–25; Điền trợ từ & Mẫu câu luôn có dữ liệu', () => {
-  for (let lesson = 1; lesson <= 25; lesson++) {
+test('tích hợp mọi bài: Chia thể ẩn ở bài 1–3, đủ 10 câu từ bài 4; Điền trợ từ & Mẫu câu luôn có dữ liệu', () => {
+  for (let lesson = 1; lesson <= LAST_LESSON; lesson++) {
     const counts = partCounts(lesson, pool);
     const visible = visibleParts(counts);
     if (lesson <= 3) {
@@ -223,6 +224,8 @@ test('tích hợp toàn bộ 25 bài: Chia thể ẩn ở bài 1–3, đủ 10 c
       assert.equal(counts.conjugation, 10, `Bài ${lesson} phải có đủ 10 câu Chia thể`);
       assert.equal(visible.includes('conjugation'), true);
     }
+    // Thẻ bài ngoài danh sách tính tổng phần bằng công thức này, không nạp kho câu hỏi.
+    assert.equal(expectedLessonPartCount(lesson), visible.length, `Bài ${lesson}: số phần`);
     assert.ok(counts.particles > 0, `Bài ${lesson} phải có câu Điền trợ từ`);
     assert.ok(counts.grammar > 0, `Bài ${lesson} phải có câu Mẫu câu & hội thoại`);
   }

@@ -129,3 +129,19 @@ export function patternMarks(pattern: string, slots?: string[]): MarkSegment[] {
     s.slotIndex === undefined ? { text: s.text, kind: 'fixed' } : { text: s.text, kind: 'slot', slotIndex: s.slotIndex },
   );
 }
+
+/** Tách câu giải thích thành chữ Việt và từng cụm (không chứa dấu cách) có chữ Nhật. */
+export function splitMixedText(text: string): { text: string; japanese: boolean }[] {
+  return text
+    .split(/(\S*[\u3041-\u30ff\u4e00-\u9fff]\S*)/)
+    .map((part, i) => ({ text: part, japanese: i % 2 === 1 }))
+    .filter((part) => part.text);
+}
+
+/** Phần trong `*…*` thành đoạn cố định (đỏ son), còn lại là chữ thường. */
+export function emphasisSegments(text: string): MarkSegment[] {
+  return text
+    .split('*')
+    .map((part, i): MarkSegment => ({ text: part, kind: i % 2 ? 'fixed' : 'plain' }))
+    .filter((segment) => segment.text);
+}

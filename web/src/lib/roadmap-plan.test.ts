@@ -11,6 +11,7 @@ import { readSource, render } from '../../scripts/roadmap/build-plan.mjs';
 import { decemberActivities } from './roadmap-december.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 import { dialogueAnchorId } from './kaiwa.ts';
+import { AVAILABLE_LESSONS, LAST_LESSON } from './lesson-range.ts';
 
 const source = (): SourceFiles => readSource();
 const bundleOf = (files: SourceFiles = source()): Bundle => {
@@ -151,10 +152,10 @@ test('rest days are rest, not missed work', () => {
   assert.ok(rest.every(d => d.totalMinutes === 0 && d.tasks.every(t => !t.required)));
 });
 
-test('real catalog classifies N5 and external lessons and normalizes with the real plan', async () => {
+test('real catalog classifies in-app and external lessons and normalizes with the real plan', async () => {
   const loaded = await loadCatalog();
-  assert.deepEqual(Object.keys(loaded.lessons).map(Number), n5);
-  assert.deepEqual(loaded.unsupportedLessons, Array.from({ length: 25 }, (_, i) => i + 26));
+  assert.deepEqual(Object.keys(loaded.lessons).map(Number), [...AVAILABLE_LESSONS]);
+  assert.deepEqual(loaded.unsupportedLessons, Array.from({ length: 50 - LAST_LESSON }, (_, i) => i + LAST_LESSON + 1));
   assert.deepEqual(loaded.unavailableLessons, []);
   const l13 = loaded.lessons[13]!;
   assert.equal(l13.words[0].targetId, 'vocab-13-01');
@@ -167,7 +168,8 @@ test('real catalog classifies N5 and external lessons and normalizes with the re
   assert.equal(sources.value.plan.weeks.length, 48);
   assert.equal(sources.value.catalog.revision, loaded.revision);
   assert.equal(find(sources.value.plan, 'w02-mon-2').mode, 'vocab');
-  assert.equal(find(sources.value.plan, 'w14-mon-2').external, true);
+  assert.equal(find(sources.value.plan, 'w14-mon-2').mode, 'vocab');
+  assert.equal(find(sources.value.plan, 'w17-mon-2').external, true);
 });
 
 test('December finishes lesson 13 without new vocabulary and links to shipped content', async () => {

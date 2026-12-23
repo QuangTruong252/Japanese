@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import kanaStrokes from '../data/strokes/kana.json' with { type: 'json' };
 import kanjiStrokes from '../data/strokes/kanji.json' with { type: 'json' };
-import { ALL_KANJI } from '../data/n5/kanji-index.ts';
+import { ALL_KANJI } from '../data/kanji-index.ts';
 import {
   HIRAGANA_BASIC_ROWS,
   KATAKANA_BASIC_ROWS,
@@ -24,7 +24,7 @@ test('kana.json có đúng tập chữ của bốn nhóm hàng kana', () => {
   assert.deepEqual(new Set(Object.keys(data)), expected);
 });
 
-test('kanji.json có đúng 169 chữ N5, số nét khớp dữ liệu học', () => {
+test('kanji.json có đủ chữ của dữ liệu học, số nét khớp', () => {
   assert.deepEqual(new Set(Object.keys(kanji)), new Set(ALL_KANJI.map((k) => k.character)));
   for (const k of ALL_KANJI) assert.equal(kanji[k.character].d.length, k.strokes, k.character);
 });

@@ -26,7 +26,7 @@ import {
 import { ListRow, PageTitle, Ticket, TornCard } from '@/components/PaperKit';
 import { Dialog, DialogContent, DialogTitleBar, DialogTrigger } from '@/components/ui/dialog';
 import { filterExercises } from '@/lib/filter';
-import { AVAILABLE_N5_LESSONS, loadLessonSummaries } from '@/lib/lessons';
+import { AVAILABLE_LESSONS, loadLessonSummaries } from '@/lib/lessons';
 import { buildSession } from '@/lib/practice';
 import {
   loadSavedPracticePreset,
@@ -56,6 +56,7 @@ import {
   resolveInitialPracticeConfig,
 } from '@/lib/practice-preview';
 import type { ExerciseType, PracticeConfig } from '@/types';
+import { isLessonNumber, LAST_LESSON } from '@/lib/lesson-range';
 
 const EXERCISE_TYPES: { type: ExerciseType; label: string }[] = [
   { type: 'mc', label: 'Trắc nghiệm' },
@@ -208,7 +209,7 @@ function PracticeConfigContent() {
         learnedByLesson,
         settings.learnedThroughLesson,
       );
-      if (active >= 1 && active <= 25) {
+      if (isLessonNumber(active)) {
         setSelectedLessons([active]);
       }
     }
@@ -317,7 +318,7 @@ function PracticeConfigContent() {
 
   const selectAllLessons = () => {
     userInteractedRef.current = true;
-    setSelectedLessons([...AVAILABLE_N5_LESSONS]);
+    setSelectedLessons([...AVAILABLE_LESSONS]);
   };
 
   const clearAllLessons = () => {
@@ -380,8 +381,8 @@ function PracticeConfigContent() {
     const lessonText =
       selectedLessons.length === 1
         ? `Bài ${selectedLessons[0]}`
-        : selectedLessons.length === 25
-          ? 'Tất cả 25 bài'
+        : selectedLessons.length === LAST_LESSON
+          ? `Tất cả ${LAST_LESSON} bài`
           : `Bài ${selectedLessons.join(', ')}`;
     return `${lessonText} · ${actualQuestionCount} câu`;
   }, [selectedLessons, actualQuestionCount]);
@@ -564,7 +565,7 @@ function PracticeConfigContent() {
           <h2 id="practice-lessons-heading" className="mb-3 text-lg font-semibold text-foreground">Phạm vi bài</h2>
           <Dialog>
             <DialogTrigger render={<Button variant="outline" size="quiz" className="h-auto min-h-12 w-full justify-between whitespace-normal py-3 text-left" />}>
-              <span>{selectedLessons.length === 0 ? 'Chưa chọn bài' : selectedLessons.length === 25 ? 'Tất cả 25 bài' : `Bài ${selectedLessons.join(', ')}`}</span>
+              <span>{selectedLessons.length === 0 ? 'Chưa chọn bài' : selectedLessons.length === LAST_LESSON ? `Tất cả ${LAST_LESSON} bài` : `Bài ${selectedLessons.join(', ')}`}</span>
               <span className="flex shrink-0 items-center gap-1 text-sm text-muted-foreground">Chọn bài <ChevronDown aria-hidden="true" /></span>
             </DialogTrigger>
             <DialogContent showCloseButton={false} className="max-h-[85dvh] overflow-y-auto">
@@ -578,7 +579,7 @@ function PracticeConfigContent() {
               </button>
             </div>
           <div className="grid grid-cols-5 gap-2">
-            {AVAILABLE_N5_LESSONS.map((num) => {
+            {AVAILABLE_LESSONS.map((num) => {
               const selected = selectedLessons.includes(num);
               const title = lessonTitles[num];
               return (

@@ -1,0 +1,51 @@
+{
+  "character": "通",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "to pass",
+      "to commute"
+    ],
+    "vi": [
+      "đi qua",
+      "đi lại đều đặn"
+    ]
+  },
+  "onyomi": [
+    "ツウ"
+  ],
+  "kunyomi": [
+    "とお.る",
+    "かよ.う"
+  ],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "通[かよ]う",
+      "meaning": {
+        "en": "to commute",
+        "vi": "đi học, đi làm đều đặn"
+      }
+    },
+    {
+      "word": "通[とお]る",
+      "meaning": {
+        "en": "to pass through",
+        "vi": "đi qua"
+      }
+    },
+    {
+      "word": "交通[こうつう]",
+      "meaning": {
+        "en": "traffic",
+        "vi": "giao thông"
+      }
+    }
+  ],
+  "similar": [
+    "道",
+    "週"
+  ],
+  "hanviet": "THÔNG"
+}

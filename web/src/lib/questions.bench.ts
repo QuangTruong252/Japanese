@@ -1,11 +1,11 @@
 // Đo thời gian sinh câu hỏi, chạy riêng tuần tự: `pnpm bench`. Không nằm trong `pnpm test` vì thời gian đo theo tải máy
 // và lịch CPU của cả bộ test, nên một lần đo đơn lẻ đỏ chập chờn mà không chứng minh hồi quy.
-import { AVAILABLE_N5_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import { clearQuestionsCache, generateQuestions } from './questions.ts';
 
 const BUDGET_MS = 100;
 const RUNS = 11;
-const LESSONS = [1, 2, 3, 4, 5].filter((n) => AVAILABLE_N5_LESSONS.includes(n));
+const LESSONS = [1, 2, 3, 4, 5].filter((n) => AVAILABLE_LESSONS.includes(n));
 
 const lessons = await loadLessons(LESSONS);
 const vocab = await loadVocabMap(LESSONS);

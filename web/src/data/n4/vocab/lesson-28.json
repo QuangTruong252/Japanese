@@ -1,0 +1,1044 @@
+{
+  "level": "n4",
+  "lesson": 28,
+  "words": [
+    {
+      "id": "ureru",
+      "word": "売[う]れる[パンが〜]",
+      "kana": "うれる",
+      "meaning": {
+        "en": "to sell, to be sold",
+        "vi": "bán chạy, bán được [bánh mì]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "売[う]れる[パンが〜]",
+        "dictionaryKana": "うれる",
+        "masu": "売[う]れます[パンが〜]",
+        "masuKana": "うれます",
+        "te": "売[う]れて[パンが〜]",
+        "teKana": "うれて",
+        "nai": "売[う]れない[パンが〜]",
+        "naiKana": "うれない",
+        "ta": "売[う]れた[パンが〜]",
+        "taKana": "うれた"
+      },
+      "hanviet": "MẠI",
+      "notes": {
+        "vi": "Mình bán hàng thì dùng 売[う]る. Hàng bán được thì dùng 売[う]れる, đi với が."
+      },
+      "example": {
+        "jp": "この 店[みせ]の パンは よく 売[う]れます。",
+        "kana": "この みせの パンは よく うれます。",
+        "translation": {
+          "vi": "Bánh mì của tiệm này bán rất chạy."
+        }
+      }
+    },
+    {
+      "id": "odoru",
+      "word": "踊[おど]る",
+      "kana": "おどる",
+      "meaning": {
+        "en": "to dance",
+        "vi": "nhảy, múa"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "踊[おど]る",
+        "dictionaryKana": "おどる",
+        "masu": "踊[おど]ります",
+        "masuKana": "おどります",
+        "te": "踊[おど]って",
+        "teKana": "おどって",
+        "nai": "踊[おど]らない",
+        "naiKana": "おどらない",
+        "ta": "踊[おど]った",
+        "taKana": "おどった"
+      },
+      "hanviet": "DŨNG",
+      "example": {
+        "jp": "祭[まつ]りで みんなと 踊[おど]りました。",
+        "kana": "まつりで みんなと おどりました。",
+        "translation": {
+          "vi": "Tôi đã múa cùng mọi người ở lễ hội."
+        }
+      }
+    },
+    {
+      "id": "kamu",
+      "word": "かむ",
+      "kana": "かむ",
+      "meaning": {
+        "en": "to chew, to bite",
+        "vi": "nhai, cắn"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "かむ",
+        "dictionaryKana": "かむ",
+        "masu": "かみます",
+        "masuKana": "かみます",
+        "te": "かんで",
+        "teKana": "かんで",
+        "nai": "かまない",
+        "naiKana": "かまない",
+        "ta": "かんだ",
+        "taKana": "かんだ"
+      },
+      "example": {
+        "jp": "ごはんは よく かんで 食[た]べてください。",
+        "kana": "ごはんは よく かんで たべてください。",
+        "translation": {
+          "vi": "Ăn cơm thì nhớ nhai kỹ."
+        }
+      }
+    },
+    {
+      "id": "erabu",
+      "word": "選[えら]ぶ",
+      "kana": "えらぶ",
+      "meaning": {
+        "en": "to choose",
+        "vi": "chọn"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "選[えら]ぶ",
+        "dictionaryKana": "えらぶ",
+        "masu": "選[えら]びます",
+        "masuKana": "えらびます",
+        "te": "選[えら]んで",
+        "teKana": "えらんで",
+        "nai": "選[えら]ばない",
+        "naiKana": "えらばない",
+        "ta": "選[えら]んだ",
+        "taKana": "えらんだ"
+      },
+      "hanviet": "TUYỂN",
+      "example": {
+        "jp": "父[ちち]の プレゼントに ネクタイを 選[えら]びました。",
+        "kana": "ちちの プレゼントに ネクタイを えらびました。",
+        "translation": {
+          "vi": "Tôi đã chọn cà vạt làm quà tặng bố."
+        }
+      }
+    },
+    {
+      "id": "kayou",
+      "word": "通[かよ]う[大学[だいがく]に〜]",
+      "kana": "かよう",
+      "meaning": {
+        "en": "to go to and from [university]",
+        "vi": "đi học, đi làm đều đặn [ở trường đại học]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "通[かよ]う[大学[だいがく]に〜]",
+        "dictionaryKana": "かよう",
+        "masu": "通[かよ]います[大学[だいがく]に〜]",
+        "masuKana": "かよいます",
+        "te": "通[かよ]って[大学[だいがく]に〜]",
+        "teKana": "かよって",
+        "nai": "通[かよ]わない[大学[だいがく]に〜]",
+        "naiKana": "かよわない",
+        "ta": "通[かよ]った[大学[だいがく]に〜]",
+        "taKana": "かよった"
+      },
+      "hanviet": "THÔNG",
+      "notes": {
+        "vi": "Dùng cho nơi mình đến đều đặn: trường, công ty, lớp học."
+      },
+      "example": {
+        "jp": "兄[あに]は 自転車[じてんしゃ]で 会社[かいしゃ]に 通[かよ]って います。",
+        "kana": "あには じてんしゃで かいしゃに かよって います。",
+        "translation": {
+          "vi": "Anh tôi đi làm bằng xe đạp."
+        }
+      }
+    },
+    {
+      "id": "memo-suru",
+      "word": "メモする",
+      "kana": "メモする",
+      "meaning": {
+        "en": "to take a memo",
+        "vi": "ghi chú, ghi lại"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "メモする",
+        "dictionaryKana": "メモする",
+        "masu": "メモします",
+        "masuKana": "メモします",
+        "te": "メモして",
+        "teKana": "メモして",
+        "nai": "メモしない",
+        "naiKana": "メモしない",
+        "ta": "メモした",
+        "taKana": "メモした"
+      },
+      "example": {
+        "jp": "先生[せんせい]の 話[はなし]を ノートに メモしました。",
+        "kana": "せんせいの はなしを ノートに メモしました。",
+        "translation": {
+          "vi": "Tôi đã ghi lại lời thầy vào vở."
+        }
+      }
+    },
+    {
+      "id": "majime",
+      "word": "まじめ[な]",
+      "kana": "まじめ",
+      "meaning": {
+        "en": "serious, diligent",
+        "vi": "nghiêm túc, chăm chỉ"
+      },
+      "type": "adjective-na",
+      "example": {
+        "jp": "マイさんは まじめな 学生[がくせい]です。",
+        "kana": "マイさんは まじめな がくせいです。",
+        "translation": {
+          "vi": "Mai là một sinh viên chăm chỉ."
+        }
+      }
+    },
+    {
+      "id": "nesshin",
+      "word": "熱心[ねっしん][な]",
+      "kana": "ねっしん",
+      "meaning": {
+        "en": "eager, enthusiastic",
+        "vi": "nhiệt tình, hăng say"
+      },
+      "type": "adjective-na",
+      "hanviet": "NHIỆT TÂM",
+      "example": {
+        "jp": "森[もり]先生[せんせい]は とても 熱心[ねっしん]です。",
+        "kana": "もりせんせいは とても ねっしんです。",
+        "translation": {
+          "vi": "Thầy Mori rất nhiệt tình."
+        }
+      }
+    },
+    {
+      "id": "erai",
+      "word": "偉[えら]い",
+      "kana": "えらい",
+      "meaning": {
+        "en": "great, admirable",
+        "vi": "giỏi, đáng nể"
+      },
+      "type": "adjective-i",
+      "hanviet": "VĨ",
+      "example": {
+        "jp": "毎朝[まいあさ] 五時[ごじ]に 起[お]きるんですか。 偉[えら]いですね。",
+        "kana": "まいあさ ごじに おきるんですか。 えらいですね。",
+        "translation": {
+          "vi": "Sáng nào bạn cũng dậy lúc 5 giờ à? Giỏi thật đấy."
+        }
+      }
+    },
+    {
+      "id": "choudo-ii",
+      "word": "ちょうどいい",
+      "kana": "ちょうどいい",
+      "meaning": {
+        "en": "just right",
+        "vi": "vừa vặn, vừa đúng"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "この 靴[くつ]は サイズが ちょうどいいです。",
+        "kana": "この くつは サイズが ちょうどいいです。",
+        "translation": {
+          "vi": "Đôi giày này cỡ vừa vặn."
+        }
+      }
+    },
+    {
+      "id": "keshiki",
+      "word": "景色[けしき]",
+      "kana": "けしき",
+      "meaning": {
+        "en": "scenery, view",
+        "vi": "phong cảnh"
+      },
+      "type": "noun",
+      "hanviet": "CẢNH SẮC",
+      "example": {
+        "jp": "山[やま]の 上[うえ]の 景色[けしき]は すばらしかったです。",
+        "kana": "やまの うえの けしきは すばらしかったです。",
+        "translation": {
+          "vi": "Phong cảnh trên núi đẹp tuyệt vời."
+        }
+      }
+    },
+    {
+      "id": "biyouin",
+      "word": "美容院[びよういん]",
+      "kana": "びよういん",
+      "meaning": {
+        "en": "beauty salon, hairdresser's",
+        "vi": "tiệm làm tóc"
+      },
+      "type": "noun",
+      "hanviet": "MỸ DUNG VIỆN",
+      "notes": {
+        "vi": "Dễ đọc nhầm thành 病院[びょういん] (bệnh viện). Để ý よ là chữ to: びよういん."
+      },
+      "example": {
+        "jp": "来週[らいしゅう] 美容院[びよういん]へ 行[い]きます。",
+        "kana": "らいしゅう びよういんへ いきます。",
+        "translation": {
+          "vi": "Tuần sau tôi sẽ đi làm tóc."
+        }
+      }
+    },
+    {
+      "id": "daidokoro",
+      "word": "台所[だいどころ]",
+      "kana": "だいどころ",
+      "meaning": {
+        "en": "kitchen",
+        "vi": "bếp"
+      },
+      "type": "noun",
+      "hanviet": "ĐÀI SỞ",
+      "notes": {
+        "vi": "Cùng nghĩa với キッチン (bài 27)."
+      },
+      "example": {
+        "jp": "母[はは]は 台所[だいどころ]で 料理[りょうり]を 作[つく]って います。",
+        "kana": "ははは だいどころで りょうりを つくって います。",
+        "translation": {
+          "vi": "Mẹ tôi đang nấu ăn trong bếp."
+        }
+      }
+    },
+    {
+      "id": "keiken",
+      "word": "経験[けいけん]",
+      "kana": "けいけん",
+      "meaning": {
+        "en": "experience",
+        "vi": "kinh nghiệm"
+      },
+      "type": "noun",
+      "hanviet": "KINH NGHIỆM",
+      "example": {
+        "jp": "この 仕事[しごと]は 経験[けいけん]が 要[い]ります。",
+        "kana": "この しごとは けいけんが いります。",
+        "translation": {
+          "vi": "Công việc này cần có kinh nghiệm."
+        }
+      }
+    },
+    {
+      "id": "chikara",
+      "word": "力[ちから]",
+      "kana": "ちから",
+      "meaning": {
+        "en": "strength, power",
+        "vi": "sức, sức lực"
+      },
+      "type": "noun",
+      "hanviet": "LỰC",
+      "example": {
+        "jp": "兄[あに]は 力[ちから]が 強[つよ]いです。",
+        "kana": "あには ちからが つよいです。",
+        "translation": {
+          "vi": "Anh tôi rất khỏe."
+        }
+      }
+    },
+    {
+      "id": "ninki",
+      "word": "人気[にんき]",
+      "kana": "にんき",
+      "meaning": {
+        "en": "popularity",
+        "vi": "được yêu thích, nổi tiếng"
+      },
+      "type": "noun",
+      "hanviet": "NHÂN KHÍ",
+      "notes": {
+        "vi": "Được ai yêu thích thì nói N に 人気[にんき]が あります."
+      },
+      "example": {
+        "jp": "この 歌手[かしゅ]は 学生[がくせい]に 人気[にんき]が あります。",
+        "kana": "この かしゅは がくせいに にんきが あります。",
+        "translation": {
+          "vi": "Ca sĩ này được sinh viên yêu thích."
+        }
+      }
+    },
+    {
+      "id": "iro",
+      "word": "色[いろ]",
+      "kana": "いろ",
+      "meaning": {
+        "en": "colour",
+        "vi": "màu, màu sắc"
+      },
+      "type": "noun",
+      "hanviet": "SẮC",
+      "example": {
+        "jp": "どんな 色[いろ]が 好[す]きですか。",
+        "kana": "どんな いろが すきですか。",
+        "translation": {
+          "vi": "Bạn thích màu nào?"
+        }
+      }
+    },
+    {
+      "id": "aji",
+      "word": "味[あじ]",
+      "kana": "あじ",
+      "meaning": {
+        "en": "taste, flavour",
+        "vi": "vị, mùi vị"
+      },
+      "type": "noun",
+      "hanviet": "VỊ",
+      "example": {
+        "jp": "母[はは]の 料理[りょうり]の 味[あじ]が いちばん 好[す]きです。",
+        "kana": "ははの りょうりの あじが いちばん すきです。",
+        "translation": {
+          "vi": "Tôi thích nhất hương vị món mẹ nấu."
+        }
+      }
+    },
+    {
+      "id": "gamu",
+      "word": "ガム",
+      "kana": "ガム",
+      "meaning": {
+        "en": "chewing gum",
+        "vi": "kẹo cao su"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "眠[ねむ]い とき、 ガムを かみます。",
+        "kana": "ねむい とき、 ガムを かみます。",
+        "translation": {
+          "vi": "Khi buồn ngủ, tôi nhai kẹo cao su."
+        }
+      }
+    },
+    {
+      "id": "shinamono",
+      "word": "品物[しなもの]",
+      "kana": "しなもの",
+      "meaning": {
+        "en": "goods, article",
+        "vi": "hàng hóa, món hàng"
+      },
+      "type": "noun",
+      "hanviet": "PHẨM VẬT",
+      "example": {
+        "jp": "この 店[みせ]は いい 品物[しなもの]が 多[おお]いです。",
+        "kana": "この みせは いい しなものが おおいです。",
+        "translation": {
+          "vi": "Cửa hàng này có nhiều hàng tốt."
+        }
+      }
+    },
+    {
+      "id": "nedan",
+      "word": "値段[ねだん]",
+      "kana": "ねだん",
+      "meaning": {
+        "en": "price",
+        "vi": "giá, giá tiền"
+      },
+      "type": "noun",
+      "hanviet": "TRỊ ĐOẠN",
+      "example": {
+        "jp": "この カメラの 値段[ねだん]は いくらですか。",
+        "kana": "この カメラの ねだんは いくらですか。",
+        "translation": {
+          "vi": "Giá của máy ảnh này là bao nhiêu?"
+        }
+      }
+    },
+    {
+      "id": "kyuuryou",
+      "word": "給料[きゅうりょう]",
+      "kana": "きゅうりょう",
+      "meaning": {
+        "en": "salary",
+        "vi": "lương"
+      },
+      "type": "noun",
+      "hanviet": "CẤP LIỆU",
+      "example": {
+        "jp": "今月[こんげつ]の 給料[きゅうりょう]で 靴[くつ]を 買[か]います。",
+        "kana": "こんげつの きゅうりょうで くつを かいます。",
+        "translation": {
+          "vi": "Tôi sẽ mua giày bằng tiền lương tháng này."
+        }
+      }
+    },
+    {
+      "id": "boonasu",
+      "word": "ボーナス",
+      "kana": "ボーナス",
+      "meaning": {
+        "en": "bonus",
+        "vi": "tiền thưởng"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ボーナスを もらったら、 旅行[りょこう]に 行[い]きます。",
+        "kana": "ボーナスを もらったら、 りょこうに いきます。",
+        "translation": {
+          "vi": "Khi nào nhận tiền thưởng, tôi sẽ đi du lịch."
+        }
+      }
+    },
+    {
+      "id": "geemu",
+      "word": "ゲーム",
+      "kana": "ゲーム",
+      "meaning": {
+        "en": "game",
+        "vi": "trò chơi điện tử, game"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "弟[おとうと]は いつも うちで ゲームを して います。",
+        "kana": "おとうとは いつも うちで ゲームを して います。",
+        "translation": {
+          "vi": "Em trai tôi lúc nào cũng chơi game ở nhà."
+        }
+      }
+    },
+    {
+      "id": "bangumi",
+      "word": "番組[ばんぐみ]",
+      "kana": "ばんぐみ",
+      "meaning": {
+        "en": "(TV, radio) programme",
+        "vi": "chương trình (tivi, đài)"
+      },
+      "type": "noun",
+      "hanviet": "PHIÊN TỔ",
+      "example": {
+        "jp": "日曜日[にちようび]の 朝[あさ]は 料理[りょうり]の 番組[ばんぐみ]を 見[み]ます。",
+        "kana": "にちようびの あさは りょうりの ばんぐみを みます。",
+        "translation": {
+          "vi": "Sáng Chủ nhật tôi xem chương trình nấu ăn."
+        }
+      }
+    },
+    {
+      "id": "dorama",
+      "word": "ドラマ",
+      "kana": "ドラマ",
+      "meaning": {
+        "en": "drama (TV series)",
+        "vi": "phim truyền hình"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "日本[にほん]の ドラマを 見[み]て、 ことばを 覚[おぼ]えました。",
+        "kana": "にほんの ドラマを みて、 ことばを おぼえました。",
+        "translation": {
+          "vi": "Tôi học từ mới nhờ xem phim truyền hình Nhật."
+        }
+      }
+    },
+    {
+      "id": "kashu",
+      "word": "歌手[かしゅ]",
+      "kana": "かしゅ",
+      "meaning": {
+        "en": "singer",
+        "vi": "ca sĩ"
+      },
+      "type": "noun",
+      "hanviet": "CA THỦ",
+      "example": {
+        "jp": "妹[いもうと]の 夢[ゆめ]は 歌手[かしゅ]に なる ことです。",
+        "kana": "いもうとの ゆめは かしゅに なる ことです。",
+        "translation": {
+          "vi": "Ước mơ của em gái tôi là trở thành ca sĩ."
+        }
+      }
+    },
+    {
+      "id": "shousetsu",
+      "word": "小説[しょうせつ]",
+      "kana": "しょうせつ",
+      "meaning": {
+        "en": "novel",
+        "vi": "tiểu thuyết"
+      },
+      "type": "noun",
+      "hanviet": "TIỂU THUYẾT",
+      "example": {
+        "jp": "電車[でんしゃ]の 中[なか]で 小説[しょうせつ]を 読[よ]みます。",
+        "kana": "でんしゃの なかで しょうせつを よみます。",
+        "translation": {
+          "vi": "Tôi đọc tiểu thuyết trên tàu điện."
+        }
+      }
+    },
+    {
+      "id": "shousetsuka",
+      "word": "小説家[しょうせつか]",
+      "kana": "しょうせつか",
+      "meaning": {
+        "en": "novelist",
+        "vi": "nhà văn, tiểu thuyết gia"
+      },
+      "type": "noun",
+      "hanviet": "TIỂU THUYẾT GIA",
+      "example": {
+        "jp": "好[す]きな 小説家[しょうせつか]は だれですか。",
+        "kana": "すきな しょうせつかは だれですか。",
+        "translation": {
+          "vi": "Nhà văn bạn thích là ai?"
+        }
+      }
+    },
+    {
+      "id": "ka-suffix",
+      "word": "〜家[か]",
+      "kana": "か",
+      "meaning": {
+        "en": "-er, -ist (person specialising in ~)",
+        "vi": "nhà ~, người chuyên về ~"
+      },
+      "type": "expression",
+      "hanviet": "GIA",
+      "notes": {
+        "vi": "Đứng sau tên một ngành: 小説家[しょうせつか], 音楽家[おんがくか]."
+      },
+      "example": {
+        "jp": "彼[かれ]は 有名[ゆうめい]な 音楽家[おんがくか]です。",
+        "kana": "かれは ゆうめいな おんがくかです。",
+        "translation": {
+          "vi": "Anh ấy là một nhạc sĩ nổi tiếng."
+        }
+      }
+    },
+    {
+      "id": "ki-suffix",
+      "word": "〜機[き]",
+      "kana": "き",
+      "meaning": {
+        "en": "~ machine",
+        "vi": "máy ~"
+      },
+      "type": "expression",
+      "hanviet": "CƠ",
+      "notes": {
+        "vi": "Đứng sau tên việc máy làm: 洗濯機[せんたくき] (máy giặt), 掃除機[そうじき] (máy hút bụi)."
+      },
+      "example": {
+        "jp": "兄[あに]に 新[あたら]しい 洗濯機[せんたくき]を もらいました。",
+        "kana": "あにに あたらしい せんたくきを もらいました。",
+        "translation": {
+          "vi": "Tôi được anh trai cho chiếc máy giặt mới."
+        }
+      }
+    },
+    {
+      "id": "musuko",
+      "word": "息子[むすこ]",
+      "kana": "むすこ",
+      "meaning": {
+        "en": "(my) son",
+        "vi": "con trai (của mình)"
+      },
+      "type": "noun",
+      "hanviet": "TỨC TỬ",
+      "example": {
+        "jp": "息子[むすこ]は 大学[だいがく]で 経済[けいざい]を 勉強[べんきょう]して います。",
+        "kana": "むすこは だいがくで けいざいを べんきょうして います。",
+        "translation": {
+          "vi": "Con trai tôi học kinh tế ở đại học."
+        }
+      }
+    },
+    {
+      "id": "musuko-san",
+      "word": "息子[むすこ]さん",
+      "kana": "むすこさん",
+      "meaning": {
+        "en": "(someone else's) son",
+        "vi": "con trai (của người khác)"
+      },
+      "type": "noun",
+      "hanviet": "TỨC TỬ",
+      "example": {
+        "jp": "息子[むすこ]さんは お元気[げんき]ですか。",
+        "kana": "むすこさんは おげんきですか。",
+        "translation": {
+          "vi": "Con trai chị có khỏe không?"
+        }
+      }
+    },
+    {
+      "id": "musume",
+      "word": "娘[むすめ]",
+      "kana": "むすめ",
+      "meaning": {
+        "en": "(my) daughter",
+        "vi": "con gái (của mình)"
+      },
+      "type": "noun",
+      "hanviet": "NƯƠNG",
+      "example": {
+        "jp": "娘[むすめ]は ピアノを 習[なら]って います。",
+        "kana": "むすめは ピアノを ならって います。",
+        "translation": {
+          "vi": "Con gái tôi đang học piano."
+        }
+      }
+    },
+    {
+      "id": "musume-san",
+      "word": "娘[むすめ]さん",
+      "kana": "むすめさん",
+      "meaning": {
+        "en": "(someone else's) daughter",
+        "vi": "con gái (của người khác)"
+      },
+      "type": "noun",
+      "hanviet": "NƯƠNG",
+      "example": {
+        "jp": "部長[ぶちょう]の 娘[むすめ]さんは 医者[いしゃ]です。",
+        "kana": "ぶちょうの むすめさんは いしゃです。",
+        "translation": {
+          "vi": "Con gái của trưởng ban là bác sĩ."
+        }
+      }
+    },
+    {
+      "id": "shibaraku",
+      "word": "しばらく",
+      "kana": "しばらく",
+      "meaning": {
+        "en": "for a while",
+        "vi": "một lúc, một thời gian"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "ここで しばらく 待[ま]ってください。",
+        "kana": "ここで しばらく まってください。",
+        "translation": {
+          "vi": "Xin hãy đợi ở đây một lúc."
+        }
+      }
+    },
+    {
+      "id": "taitei",
+      "word": "たいてい",
+      "kana": "たいてい",
+      "meaning": {
+        "en": "usually, mostly",
+        "vi": "thường, hầu hết"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "日曜日[にちようび]は たいてい うちに います。",
+        "kana": "にちようびは たいてい うちに います。",
+        "translation": {
+          "vi": "Chủ nhật tôi thường ở nhà."
+        }
+      }
+    },
+    {
+      "id": "soreni",
+      "word": "それに",
+      "kana": "それに",
+      "meaning": {
+        "en": "moreover, besides",
+        "vi": "hơn nữa, lại còn"
+      },
+      "type": "conjunction",
+      "example": {
+        "jp": "この 店[みせ]は 安[やす]いです。 それに、 おいしいです。",
+        "kana": "この みせは やすいです。 それに、 おいしいです。",
+        "translation": {
+          "vi": "Quán này rẻ. Hơn nữa còn ngon."
+        }
+      }
+    },
+    {
+      "id": "sorede",
+      "word": "それで",
+      "kana": "それで",
+      "meaning": {
+        "en": "and so, that is why",
+        "vi": "vì thế, cho nên"
+      },
+      "type": "conjunction",
+      "example": {
+        "jp": "きのう 熱[ねつ]が ありました。 それで、 会社[かいしゃ]を 休[やす]みました。",
+        "kana": "きのう ねつが ありました。 それで、 かいしゃを やすみました。",
+        "translation": {
+          "vi": "Hôm qua tôi bị sốt. Vì thế tôi đã nghỉ làm."
+        }
+      }
+    },
+    {
+      "id": "onegai-ga-arun-desu-ga",
+      "word": "[ちょっと]お願[ねが]いが あるんですが。",
+      "kana": "[ちょっと]おねがいが あるんですが。",
+      "meaning": {
+        "en": "I have a (small) favour to ask.",
+        "vi": "Tôi có chuyện này muốn nhờ."
+      },
+      "type": "expression",
+      "hanviet": "NGUYỆN",
+      "notes": {
+        "vi": "Nói câu này trước, đợi người nghe đáp rồi mới nói việc cần nhờ."
+      },
+      "example": {
+        "jp": "森[もり]先生[せんせい]、 ちょっと お願[ねが]いが あるんですが。",
+        "kana": "もりせんせい、 ちょっと おねがいが あるんですが。",
+        "translation": {
+          "vi": "Thưa thầy Mori, em có chuyện này muốn nhờ thầy ạ."
+        }
+      }
+    },
+    {
+      "id": "jitsuwa",
+      "word": "実[じつ]は",
+      "kana": "じつは",
+      "meaning": {
+        "en": "actually, the fact is",
+        "vi": "thật ra, chuyện là"
+      },
+      "type": "adverb",
+      "hanviet": "THỰC",
+      "example": {
+        "jp": "実[じつ]は 来月[らいげつ] 国[くに]へ 帰[かえ]るんです。",
+        "kana": "じつは らいげつ くにへ かえるんです。",
+        "translation": {
+          "vi": "Chuyện là tháng sau tôi về nước."
+        }
+      }
+    },
+    {
+      "id": "kaiwa",
+      "word": "会話[かいわ]",
+      "kana": "かいわ",
+      "meaning": {
+        "en": "conversation",
+        "vi": "hội thoại"
+      },
+      "type": "noun",
+      "hanviet": "HỘI THOẠI",
+      "example": {
+        "jp": "日本語[にほんご]の 会話[かいわ]を 練習[れんしゅう]したいです。",
+        "kana": "にほんごの かいわを れんしゅうしたいです。",
+        "translation": {
+          "vi": "Tôi muốn luyện hội thoại tiếng Nhật."
+        }
+      }
+    },
+    {
+      "id": "uun",
+      "word": "うーん",
+      "kana": "うーん",
+      "meaning": {
+        "en": "hmm, well…",
+        "vi": "ừm… (khi đang nghĩ)"
+      },
+      "type": "expression",
+      "notes": {
+        "vi": "Kéo dài うーん là đang nghĩ. ううん (bài 20) nghĩa là \"không\"."
+      },
+      "example": {
+        "jp": "うーん、 ちょっと 難[むずか]しいですね。",
+        "kana": "うーん、 ちょっと むずかしいですね。",
+        "translation": {
+          "vi": "Ừm, hơi khó nhỉ."
+        }
+      }
+    },
+    {
+      "id": "oshirase",
+      "word": "お知[し]らせ",
+      "kana": "おしらせ",
+      "meaning": {
+        "en": "notice, announcement",
+        "vi": "thông báo"
+      },
+      "type": "noun",
+      "hanviet": "TRI",
+      "example": {
+        "jp": "受付[うけつけ]の 前[まえ]に お知[し]らせが あります。",
+        "kana": "うけつけの まえに おしらせが あります。",
+        "translation": {
+          "vi": "Trước quầy lễ tân có thông báo."
+        }
+      }
+    },
+    {
+      "id": "sanka-suru",
+      "word": "参加[さんか]する[パーティーに〜]",
+      "kana": "さんかする",
+      "meaning": {
+        "en": "to take part in [a party]",
+        "vi": "tham gia [bữa tiệc]"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "参加[さんか]する[パーティーに〜]",
+        "dictionaryKana": "さんかする",
+        "masu": "参加[さんか]します[パーティーに〜]",
+        "masuKana": "さんかします",
+        "te": "参加[さんか]して[パーティーに〜]",
+        "teKana": "さんかして",
+        "nai": "参加[さんか]しない[パーティーに〜]",
+        "naiKana": "さんかしない",
+        "ta": "参加[さんか]した[パーティーに〜]",
+        "taKana": "さんかした"
+      },
+      "hanviet": "THAM GIA",
+      "example": {
+        "jp": "土曜日[どようび]の パーティーに 参加[さんか]します。",
+        "kana": "どようびの パーティーに さんかします。",
+        "translation": {
+          "vi": "Tôi sẽ tham gia bữa tiệc hôm thứ Bảy."
+        }
+      }
+    },
+    {
+      "id": "hinichi",
+      "word": "日[ひ]にち",
+      "kana": "ひにち",
+      "meaning": {
+        "en": "date",
+        "vi": "ngày, ngày tổ chức"
+      },
+      "type": "noun",
+      "hanviet": "NHẬT",
+      "example": {
+        "jp": "パーティーの 日[ひ]にちと 場所[ばしょ]を 教[おし]えてください。",
+        "kana": "パーティーの ひにちと ばしょを おしえてください。",
+        "translation": {
+          "vi": "Cho tôi biết ngày và địa điểm bữa tiệc với."
+        }
+      }
+    },
+    {
+      "id": "do-saturday",
+      "word": "土[ど]",
+      "kana": "ど",
+      "meaning": {
+        "en": "Saturday (abbreviation)",
+        "vi": "thứ Bảy (viết tắt)"
+      },
+      "type": "noun",
+      "hanviet": "THỔ",
+      "notes": {
+        "vi": "Trong thông báo, thứ trong tuần hay viết tắt một chữ: 月[げつ], 火[か], 土[ど], 日[にち]…"
+      },
+      "example": {
+        "jp": "ダンス教室[きょうしつ]は 月[げつ]・水[すい]・土[ど]です。",
+        "kana": "ダンスきょうしつは げつ・すい・どです。",
+        "translation": {
+          "vi": "Lớp khiêu vũ học vào thứ Hai, thứ Tư, thứ Bảy."
+        }
+      }
+    },
+    {
+      "id": "taiikukan",
+      "word": "体育館[たいいくかん]",
+      "kana": "たいいくかん",
+      "meaning": {
+        "en": "gymnasium",
+        "vi": "nhà thể chất, nhà thi đấu"
+      },
+      "type": "noun",
+      "hanviet": "THỂ DỤC QUÁN",
+      "example": {
+        "jp": "雨[あめ]の 日[ひ]は 体育館[たいいくかん]で 練習[れんしゅう]します。",
+        "kana": "あめの ひは たいいくかんで れんしゅうします。",
+        "translation": {
+          "vi": "Hôm nào mưa thì chúng tôi tập ở nhà thể chất."
+        }
+      }
+    },
+    {
+      "id": "muryou",
+      "word": "無料[むりょう]",
+      "kana": "むりょう",
+      "meaning": {
+        "en": "free of charge",
+        "vi": "miễn phí"
+      },
+      "type": "noun",
+      "hanviet": "VÔ LIỆU",
+      "example": {
+        "jp": "この 美術館[びじゅつかん]は 日曜日[にちようび]だけ 無料[むりょう]です。",
+        "kana": "この びじゅつかんは にちようびだけ むりょうです。",
+        "translation": {
+          "vi": "Bảo tàng mỹ thuật này chỉ miễn phí vào Chủ nhật."
+        }
+      }
+    },
+    {
+      "id": "sasou",
+      "word": "誘[さそ]う",
+      "kana": "さそう",
+      "meaning": {
+        "en": "to invite",
+        "vi": "rủ, mời"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "誘[さそ]う",
+        "dictionaryKana": "さそう",
+        "masu": "誘[さそ]います",
+        "masuKana": "さそいます",
+        "te": "誘[さそ]って",
+        "teKana": "さそって",
+        "nai": "誘[さそ]わない",
+        "naiKana": "さそわない",
+        "ta": "誘[さそ]った",
+        "taKana": "さそった"
+      },
+      "hanviet": "DỤ",
+      "example": {
+        "jp": "友達[ともだち]を 花見[はなみ]に 誘[さそ]いました。",
+        "kana": "ともだちを はなみに さそいました。",
+        "translation": {
+          "vi": "Tôi đã rủ bạn đi ngắm hoa."
+        }
+      }
+    },
+    {
+      "id": "ibento",
+      "word": "イベント",
+      "kana": "イベント",
+      "meaning": {
+        "en": "event",
+        "vi": "sự kiện"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "来月[らいげつ] 大学[だいがく]で 大[おお]きい イベントが あります。",
+        "kana": "らいげつ だいがくで おおきい イベントが あります。",
+        "translation": {
+          "vi": "Tháng sau ở trường đại học có một sự kiện lớn."
+        }
+      }
+    }
+  ]
+}

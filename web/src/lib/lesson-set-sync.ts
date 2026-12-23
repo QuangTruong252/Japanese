@@ -1,6 +1,7 @@
 import type { LessonSetPart, LessonSetResult } from '../types/index.ts';
 import { db } from './db.ts';
 import { latestResults, parseLessonSet } from './lesson-set-core.ts';
+import { LAST_N5_LESSON } from './lesson-range.ts';
 import type { createClient } from './supabase/client.ts';
 
 type Supabase = ReturnType<typeof createClient>;
@@ -50,7 +51,7 @@ async function readLocalResults(): Promise<LessonSetResult[]> {
 }
 
 /**
- * Điểm Bài tập bài N không đi qua hàng đợi: máy chủ giữ tối đa 225 hàng (25 bài × 9 phần), mỗi lượt kéo cả bảng vào
+ * Điểm Bài tập bài N không đi qua hàng đợi: máy chủ giữ một hàng cho mỗi (bài, phần), mỗi lượt kéo cả bảng vào
  * `lessonSetResults`, rồi đẩy các kết quả suy từ phiên trên máy này mà máy chủ chưa có hoặc cũ hơn. Nhờ vậy máy chủ
  * chưa migrate chỉ làm lượt này bị bỏ qua (không ACK giả), và phiên làm từ trước tự được đẩy lên khi máy chủ sẵn sàng.
  * Không ném lỗi: lỗi ở đây không được làm hỏng đồng bộ ôn tập.
@@ -77,20 +78,20 @@ export async function syncLessonSetResults(supabase: Supabase, isCurrent: () => 
       });
     if (rows.length === 0 || !isCurrent()) return 'ok';
 
-    const { error: pushError } = await supabase.rpc('sync_lesson_set_results', { rows });
-    if (pushError) {
-      // Máy chủ chưa chạy migration mới sẽ từ chối các phần ngoài LEGACY_PARTS bằng check violation (23514):
-      // đẩy riêng các phần cũ để không chặn đồng bộ, các phần mới tự backfill khi server nâng cấp.
-      if (pushError.code === CHECK_VIOLATION_CODE && rows.some((r) => !LEGACY_PARTS.has(r.part))) {
-        const legacyRows = rows.filter((r) => LEGACY_PARTS.has(r.part));
-        if (legacyRows.length === 0) return 'ok';
-        const { error: retryError } = await supabase.rpc('sync_lesson_set_results', { rows: legacyRows });
-        if (!retryError) return 'ok';
-        return isMissing(retryError) ? 'unsupported' : 'error';
-      }
-      return isMissing(pushError) ? 'unsupported' : 'error';
+    // Máy chủ chưa chạy migration mới từ chối cả lô bằng check violation (23514) khi có một hàng lạ: bài N4, rồi
+    // phần ngoài LEGACY_PARTS. Bỏ dần các hàng đó để không chặn phần còn lại; chúng tự backfill khi server nâng cấp.
+    const isN5 = (r: LessonSetResult) => r.lesson <= LAST_N5_LESSON;
+    const batches = [rows, rows.filter(isN5), rows.filter((r) => isN5(r) && LEGACY_PARTS.has(r.part))];
+    let sent = -1;
+    for (const batch of batches) {
+      if (batch.length === 0) return 'ok';
+      if (batch.length === sent) continue;
+      sent = batch.length;
+      const { error: pushError } = await supabase.rpc('sync_lesson_set_results', { rows: batch });
+      if (!pushError) return 'ok';
+      if (pushError.code !== CHECK_VIOLATION_CODE) return isMissing(pushError) ? 'unsupported' : 'error';
     }
-    return 'ok';
+    return 'error';
   } catch {
     return 'error';
   }

@@ -6,6 +6,7 @@ import {
   isCheckpointPassed,
   resolveLessonNextStep,
 } from './lesson-progress.ts';
+import { LAST_LESSON } from './lesson-range.ts';
 
 test('isCheckpointPassed kiểm tra đúng ngưỡng 80% và các biên', () => {
   assert.equal(CHECKPOINT_PASS_RATIO, 0.8);
@@ -251,7 +252,7 @@ test('resolveLessonNextStep bước 3: kiểm tra chốt bài khi chưa làm ho�
   );
 });
 
-test('resolveLessonNextStep hoàn thành: sang bài kế tiếp hoặc ôn lại ở bài 25', () => {
+test('resolveLessonNextStep hoàn thành: sang bài kế tiếp hoặc ôn lại ở bài cuối', () => {
   assert.deepEqual(
     resolveLessonNextStep({
       lessonNum: 10,
@@ -270,7 +271,7 @@ test('resolveLessonNextStep hoàn thành: sang bài kế tiếp hoặc ôn lại
 
   assert.deepEqual(
     resolveLessonNextStep({
-      lessonNum: 25,
+      lessonNum: LAST_LESSON,
       learnedCount: 20,
       totalVocab: 20,
       practiceDone: 6,
@@ -280,7 +281,7 @@ test('resolveLessonNextStep hoàn thành: sang bài kế tiếp hoặc ôn lại
     {
       kicker: '/ Hoàn thành /',
       ctaText: 'Ôn lại bài này',
-      href: '/hoc/25/tu-vung',
+      href: `/hoc/${LAST_LESSON}/tu-vung`,
     },
   );
 });

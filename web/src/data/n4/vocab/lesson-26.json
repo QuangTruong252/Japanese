@@ -1,0 +1,940 @@
+{
+  "level": "n4",
+  "lesson": 26,
+  "words": [
+    {
+      "id": "mimasu-isha",
+      "word": "診[み]る",
+      "kana": "みる",
+      "meaning": {
+        "en": "to examine (a patient)",
+        "vi": "khám [bệnh]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "診[み]る",
+        "dictionaryKana": "みる",
+        "masu": "診[み]ます",
+        "masuKana": "みます",
+        "te": "診[み]て",
+        "teKana": "みて",
+        "nai": "診[み]ない",
+        "naiKana": "みない",
+        "ta": "診[み]た",
+        "taKana": "みた"
+      },
+      "hanviet": "CHẨN",
+      "notes": {
+        "vi": "Cùng đọc みる như 見[み]る (xem, bài 6) nhưng viết 診 khi bác sĩ khám bệnh."
+      },
+      "example": {
+        "jp": "医者[いしゃ]に のどを 診[み]て もらいました。",
+        "kana": "いしゃに のどを みて もらいました。",
+        "translation": {
+          "vi": "Tôi đã được bác sĩ khám họng."
+        }
+      }
+    },
+    {
+      "id": "sagashimasu",
+      "word": "探[さが]す・捜[さが]す",
+      "kana": "さがす",
+      "meaning": {
+        "en": "to look for, to search",
+        "vi": "tìm, tìm kiếm"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "探[さが]す・捜[さが]す",
+        "dictionaryKana": "さがす",
+        "masu": "探[さが]します・捜[さが]します",
+        "masuKana": "さがします",
+        "te": "探[さが]して・捜[さが]して",
+        "teKana": "さがして",
+        "nai": "探[さが]さない・捜[さが]さない",
+        "naiKana": "さがさない",
+        "ta": "探[さが]した・捜[さが]した",
+        "taKana": "さがした"
+      },
+      "hanviet": "THÁM SƯU",
+      "notes": {
+        "vi": "探 dùng khi tìm thứ mình muốn có (phòng, việc làm). 捜 dùng khi tìm người hoặc đồ đã mất."
+      },
+      "example": {
+        "jp": "大学[だいがく]の 近[ちか]くで 部屋[へや]を 探[さが]して います。",
+        "kana": "だいがくの ちかくで へやを さがして います。",
+        "translation": {
+          "vi": "Tôi đang tìm phòng ở gần trường đại học."
+        }
+      }
+    },
+    {
+      "id": "okuremasu",
+      "word": "遅[おく]れる[時間[じかん]に〜]",
+      "kana": "おくれる",
+      "meaning": {
+        "en": "to be late [for a time]",
+        "vi": "trễ, muộn [giờ]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "遅[おく]れる[時間[じかん]に〜]",
+        "dictionaryKana": "おくれる",
+        "masu": "遅[おく]れます[時間[じかん]に〜]",
+        "masuKana": "おくれます",
+        "te": "遅[おく]れて[時間[じかん]に〜]",
+        "teKana": "おくれて",
+        "nai": "遅[おく]れない[時間[じかん]に〜]",
+        "naiKana": "おくれない",
+        "ta": "遅[おく]れた[時間[じかん]に〜]",
+        "taKana": "おくれた"
+      },
+      "hanviet": "TRÌ",
+      "notes": {
+        "vi": "Trễ cái gì thì dùng に: 会議[かいぎ]に 遅[おく]れます."
+      },
+      "example": {
+        "jp": "けさ 会議[かいぎ]に 遅[おく]れました。",
+        "kana": "けさ かいぎに おくれました。",
+        "translation": {
+          "vi": "Sáng nay tôi đã đến họp muộn."
+        }
+      }
+    },
+    {
+      "id": "maniaimasu",
+      "word": "間[ま]に 合[あ]う[時間[じかん]に〜]",
+      "kana": "まにあう",
+      "meaning": {
+        "en": "to be in time [for ~]",
+        "vi": "kịp [giờ, cuộc họp]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "間[ま]に 合[あ]う[時間[じかん]に〜]",
+        "dictionaryKana": "まにあう",
+        "masu": "間[ま]に 合[あ]います[時間[じかん]に〜]",
+        "masuKana": "まにあいます",
+        "te": "間[ま]に 合[あ]って[時間[じかん]に〜]",
+        "teKana": "まにあって",
+        "nai": "間[ま]に 合[あ]わない[時間[じかん]に〜]",
+        "naiKana": "まにあわない",
+        "ta": "間[ま]に 合[あ]った[時間[じかん]に〜]",
+        "taKana": "まにあった"
+      },
+      "hanviet": "GIAN HỢP",
+      "notes": {
+        "vi": "Kịp cái gì thì dùng に. Trái nghĩa với 遅[おく]れます."
+      },
+      "example": {
+        "jp": "タクシーで 行[い]ったら、 会議[かいぎ]に 間[ま]に 合[あ]いますよ。",
+        "kana": "タクシーで いったら、 かいぎに まに あいますよ。",
+        "translation": {
+          "vi": "Nếu đi taxi thì kịp giờ họp đấy."
+        }
+      }
+    },
+    {
+      "id": "yarimasu",
+      "word": "やる",
+      "kana": "やる",
+      "meaning": {
+        "en": "to do (casual)",
+        "vi": "làm (thân mật hơn する)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "やる",
+        "dictionaryKana": "やる",
+        "masu": "やります",
+        "masuKana": "やります",
+        "te": "やって",
+        "teKana": "やって",
+        "nai": "やらない",
+        "naiKana": "やらない",
+        "ta": "やった",
+        "taKana": "やった"
+      },
+      "example": {
+        "jp": "日曜日[にちようび]に 友達[ともだち]と テニスを やります。",
+        "kana": "にちようびに ともだちと テニスを やります。",
+        "translation": {
+          "vi": "Chủ nhật tôi chơi quần vợt với bạn."
+        }
+      }
+    },
+    {
+      "id": "hiroimasu",
+      "word": "拾[ひろ]う[ごみを〜]",
+      "kana": "ひろう",
+      "meaning": {
+        "en": "to pick up",
+        "vi": "nhặt [rác]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "拾[ひろ]う[ごみを〜]",
+        "dictionaryKana": "ひろう",
+        "masu": "拾[ひろ]います[ごみを〜]",
+        "masuKana": "ひろいます",
+        "te": "拾[ひろ]って[ごみを〜]",
+        "teKana": "ひろって",
+        "nai": "拾[ひろ]わない[ごみを〜]",
+        "naiKana": "ひろわない",
+        "ta": "拾[ひろ]った[ごみを〜]",
+        "taKana": "ひろった"
+      },
+      "hanviet": "THẬP",
+      "example": {
+        "jp": "公園[こうえん]で ごみを 拾[ひろ]いました。",
+        "kana": "こうえんで ごみを ひろいました。",
+        "translation": {
+          "vi": "Tôi đã nhặt rác ở công viên."
+        }
+      }
+    },
+    {
+      "id": "renraku-shimasu",
+      "word": "連絡[れんらく]する[学校[がっこう]に〜]",
+      "kana": "れんらくする",
+      "meaning": {
+        "en": "to contact, to get in touch with",
+        "vi": "liên lạc, báo tin [cho trường]"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "連絡[れんらく]する[学校[がっこう]に〜]",
+        "dictionaryKana": "れんらくする",
+        "masu": "連絡[れんらく]します[学校[がっこう]に〜]",
+        "masuKana": "れんらくします",
+        "te": "連絡[れんらく]して[学校[がっこう]に〜]",
+        "teKana": "れんらくして",
+        "nai": "連絡[れんらく]しない[学校[がっこう]に〜]",
+        "naiKana": "れんらくしない",
+        "ta": "連絡[れんらく]した[学校[がっこう]に〜]",
+        "taKana": "れんらくした"
+      },
+      "hanviet": "LIÊN LẠC",
+      "example": {
+        "jp": "学校[がっこう]を 休[やす]むときは、 先生[せんせい]に 連絡[れんらく]してください。",
+        "kana": "がっこうを やすむときは、 せんせいに れんらくしてください。",
+        "translation": {
+          "vi": "Khi nghỉ học, hãy báo cho thầy cô nhé."
+        }
+      }
+    },
+    {
+      "id": "kibun-ga-ii",
+      "word": "気分[きぶん]がいい",
+      "kana": "きぶんがいい",
+      "meaning": {
+        "en": "to feel well",
+        "vi": "thấy khỏe, dễ chịu"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "天気[てんき]が いいですから、 気分[きぶん]がいいです。",
+        "kana": "てんきが いいですから、 きぶんがいいです。",
+        "translation": {
+          "vi": "Trời đẹp nên tôi thấy dễ chịu."
+        }
+      },
+      "hanviet": "KHÍ PHÂN"
+    },
+    {
+      "id": "kibun-ga-warui",
+      "word": "気分[きぶん]が 悪[わる]い",
+      "kana": "きぶんがわるい",
+      "meaning": {
+        "en": "to feel unwell",
+        "vi": "khó chịu trong người, buồn nôn"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "きのうから 気分[きぶん]が 悪[わる]いです。",
+        "kana": "きのうから きぶんが わるいです。",
+        "translation": {
+          "vi": "Từ hôm qua tôi thấy khó chịu trong người."
+        }
+      },
+      "hanviet": "KHÍ PHÂN ÁC"
+    },
+    {
+      "id": "undoukai",
+      "word": "運動会[うんどうかい]",
+      "kana": "うんどうかい",
+      "meaning": {
+        "en": "athletic meet, sports day",
+        "vi": "hội thao, ngày hội thể thao"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "土曜日[どようび]に 学校[がっこう]で 運動会[うんどうかい]が あります。",
+        "kana": "どようびに がっこうで うんどうかいが あります。",
+        "translation": {
+          "vi": "Thứ Bảy ở trường có hội thao."
+        }
+      },
+      "hanviet": "VẬN ĐỘNG HỘI"
+    },
+    {
+      "id": "bon-odori",
+      "word": "盆踊[ぼんおど]り",
+      "kana": "ぼんおどり",
+      "meaning": {
+        "en": "Bon Festival dance",
+        "vi": "múa Bon (múa tập thể dịp lễ Obon mùa hè)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "夏[なつ]の 晩[ばん]、 公園[こうえん]で 盆踊[ぼんおど]りを 見[み]ました。",
+        "kana": "なつの ばん、 こうえんで ぼんおどりを みました。",
+        "translation": {
+          "vi": "Một tối mùa hè, tôi đã xem múa Bon ở công viên."
+        }
+      },
+      "hanviet": "BỒN DŨNG"
+    },
+    {
+      "id": "furii-maaketto",
+      "word": "フリーマーケット",
+      "kana": "フリーマーケット",
+      "meaning": {
+        "en": "flea market",
+        "vi": "chợ đồ cũ, chợ trời"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "フリーマーケットで 古[ふる]い カメラを 買[か]いました。",
+        "kana": "フリーマーケットで ふるい カメラを かいました。",
+        "translation": {
+          "vi": "Tôi đã mua một chiếc máy ảnh cũ ở chợ đồ cũ."
+        }
+      }
+    },
+    {
+      "id": "basho",
+      "word": "場所[ばしょ]",
+      "kana": "ばしょ",
+      "meaning": {
+        "en": "place, location",
+        "vi": "địa điểm, chỗ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "会議[かいぎ]の 場所[ばしょ]は どこですか。",
+        "kana": "かいぎの ばしょは どこですか。",
+        "translation": {
+          "vi": "Địa điểm họp ở đâu vậy?"
+        }
+      },
+      "hanviet": "TRƯỜNG SỞ"
+    },
+    {
+      "id": "borantia",
+      "word": "ボランティア",
+      "kana": "ボランティア",
+      "meaning": {
+        "en": "volunteer",
+        "vi": "tình nguyện viên, hoạt động tình nguyện"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "週末[しゅうまつ]は ボランティアで 日本語[にほんご]を 教[おし]えて います。",
+        "kana": "しゅうまつは ボランティアで にほんごを おしえて います。",
+        "translation": {
+          "vi": "Cuối tuần tôi dạy tiếng Nhật tình nguyện."
+        }
+      }
+    },
+    {
+      "id": "saifu",
+      "word": "財布[さいふ]",
+      "kana": "さいふ",
+      "meaning": {
+        "en": "wallet, purse",
+        "vi": "ví, bóp"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "うちに 財布[さいふ]を 忘[わす]れました。",
+        "kana": "うちに さいふを わすれました。",
+        "translation": {
+          "vi": "Tôi đã để quên ví ở nhà."
+        }
+      },
+      "hanviet": "TÀI BỐ"
+    },
+    {
+      "id": "gomi",
+      "word": "ごみ",
+      "kana": "ごみ",
+      "meaning": {
+        "en": "rubbish, garbage",
+        "vi": "rác"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ここに ごみを 捨[す]てないでください。",
+        "kana": "ここに ごみを すてないでください。",
+        "translation": {
+          "vi": "Xin đừng vứt rác ở đây."
+        }
+      }
+    },
+    {
+      "id": "kokkai-gijidou",
+      "word": "国会議事堂[こっかいぎじどう]",
+      "kana": "こっかいぎじどう",
+      "meaning": {
+        "en": "the Diet Building",
+        "vi": "tòa nhà Quốc hội"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "先週[せんしゅう] 国会議事堂[こっかいぎじどう]を 見学[けんがく]しました。",
+        "kana": "せんしゅう こっかいぎじどうを けんがくしました。",
+        "translation": {
+          "vi": "Tuần trước tôi đã tham quan tòa nhà Quốc hội."
+        }
+      },
+      "hanviet": "QUỐC HỘI NGHỊ SỰ ĐƯỜNG"
+    },
+    {
+      "id": "heijitsu",
+      "word": "平日[へいじつ]",
+      "kana": "へいじつ",
+      "meaning": {
+        "en": "weekday",
+        "vi": "ngày thường (thứ Hai đến thứ Sáu)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "平日[へいじつ]は 忙[いそが]しいですが、 週末[しゅうまつ]は 暇[ひま]です。",
+        "kana": "へいじつは いそがしいですが、 しゅうまつは ひまです。",
+        "translation": {
+          "vi": "Ngày thường tôi bận nhưng cuối tuần thì rảnh."
+        }
+      },
+      "hanviet": "BÌNH NHẬT"
+    },
+    {
+      "id": "ben",
+      "word": "〜弁[べん]",
+      "kana": "べん",
+      "meaning": {
+        "en": "~ dialect",
+        "vi": "giọng, tiếng vùng ~"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "大阪弁[おおさかべん]は おもしろいと 思[おも]います。",
+        "kana": "おおさかべんは おもしろいと おもいます。",
+        "translation": {
+          "vi": "Tôi thấy tiếng Osaka thú vị."
+        }
+      },
+      "hanviet": "BIỆN"
+    },
+    {
+      "id": "kondo",
+      "word": "今度[こんど]",
+      "kana": "こんど",
+      "meaning": {
+        "en": "next time, this time",
+        "vi": "lần tới, lần này, sắp tới"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "今度[こんど]の 日曜日[にちようび]に 山[やま]に 登[のぼ]りませんか。",
+        "kana": "こんどの にちようびに やまに のぼりませんか。",
+        "translation": {
+          "vi": "Chủ nhật tới mình đi leo núi nhé?"
+        }
+      },
+      "hanviet": "KIM ĐỘ"
+    },
+    {
+      "id": "zuibun",
+      "word": "ずいぶん",
+      "kana": "ずいぶん",
+      "meaning": {
+        "en": "very, fairly, quite",
+        "vi": "khá là, nhiều hơn mình nghĩ"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "この 町[まち]は ずいぶん にぎやかに なりましたね。",
+        "kana": "この まちは ずいぶん にぎやかに なりましたね。",
+        "translation": {
+          "vi": "Khu phố này nhộn nhịp hẳn lên nhỉ."
+        }
+      }
+    },
+    {
+      "id": "chokusetsu",
+      "word": "直接[ちょくせつ]",
+      "kana": "ちょくせつ",
+      "meaning": {
+        "en": "directly",
+        "vi": "trực tiếp"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "先生[せんせい]に 直接[ちょくせつ] 話[はな]しました。",
+        "kana": "せんせいに ちょくせつ はなしました。",
+        "translation": {
+          "vi": "Tôi đã nói chuyện trực tiếp với thầy."
+        }
+      },
+      "hanviet": "TRỰC TIẾP"
+    },
+    {
+      "id": "itsudemo",
+      "word": "いつでも",
+      "kana": "いつでも",
+      "meaning": {
+        "en": "any time",
+        "vi": "lúc nào cũng, bất cứ lúc nào"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "わからなかったら、 いつでも 聞[き]いてください。",
+        "kana": "わからなかったら、 いつでも きいてください。",
+        "translation": {
+          "vi": "Nếu không hiểu thì cứ hỏi bất cứ lúc nào nhé."
+        }
+      }
+    },
+    {
+      "id": "dokodemo",
+      "word": "どこでも",
+      "kana": "どこでも",
+      "meaning": {
+        "en": "anywhere",
+        "vi": "ở đâu cũng, bất cứ đâu"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "この カードは どこでも 使[つか]う ことが できます。",
+        "kana": "この カードは どこでも つかう ことが できます。",
+        "translation": {
+          "vi": "Thẻ này dùng ở đâu cũng được."
+        }
+      }
+    },
+    {
+      "id": "daredemo",
+      "word": "だれでも",
+      "kana": "だれでも",
+      "meaning": {
+        "en": "anybody",
+        "vi": "ai cũng, bất cứ ai"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "フリーマーケットでは だれでも 物[もの]を 売[う]る ことが できます。",
+        "kana": "フリーマーケットでは だれでも ものを うる ことが できます。",
+        "translation": {
+          "vi": "Ở chợ đồ cũ, ai cũng có thể bán đồ."
+        }
+      }
+    },
+    {
+      "id": "nandemo",
+      "word": "何[なん]でも",
+      "kana": "なんでも",
+      "meaning": {
+        "en": "anything",
+        "vi": "cái gì cũng, bất cứ thứ gì"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "あの スーパーには 何[なん]でも あります。",
+        "kana": "あの スーパーには なんでも あります。",
+        "translation": {
+          "vi": "Siêu thị kia cái gì cũng có."
+        }
+      },
+      "hanviet": "HÀ"
+    },
+    {
+      "id": "konna",
+      "word": "こんな〜",
+      "kana": "こんな",
+      "meaning": {
+        "en": "~ like this",
+        "vi": "~ như thế này"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "私[わたし]も こんな 帽子[ぼうし]が 欲[ほ]しいです。",
+        "kana": "わたしも こんな ぼうしが ほしいです。",
+        "translation": {
+          "vi": "Tôi cũng muốn có một chiếc mũ như thế này."
+        }
+      }
+    },
+    {
+      "id": "sonna",
+      "word": "そんな〜",
+      "kana": "そんな",
+      "meaning": {
+        "en": "~ like that (near you)",
+        "vi": "~ như thế, như vậy"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "そんな 話[はなし]は 初[はじ]めて 聞[き]きました。",
+        "kana": "そんな はなしは はじめて ききました。",
+        "translation": {
+          "vi": "Lần đầu tôi nghe chuyện như vậy."
+        }
+      }
+    },
+    {
+      "id": "anna",
+      "word": "あんな〜",
+      "kana": "あんな",
+      "meaning": {
+        "en": "~ like that (over there)",
+        "vi": "~ như thế kia"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "私[わたし]も あんな 車[くるま]に 乗[の]りたいです。",
+        "kana": "わたしも あんな くるまに のりたいです。",
+        "translation": {
+          "vi": "Tôi cũng muốn đi một chiếc xe như thế kia."
+        }
+      }
+    },
+    {
+      "id": "katazukimasu",
+      "word": "片[かた]づく[荷物[にもつ]が〜]",
+      "kana": "かたづく",
+      "meaning": {
+        "en": "[boxes, etc.] to be put in order",
+        "vi": "được dọn gọn [hành lý, đồ đạc]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "片[かた]づく[荷物[にもつ]が〜]",
+        "dictionaryKana": "かたづく",
+        "masu": "片[かた]づきます[荷物[にもつ]が〜]",
+        "masuKana": "かたづきます",
+        "te": "片[かた]づいて[荷物[にもつ]が〜]",
+        "teKana": "かたづいて",
+        "nai": "片[かた]づかない[荷物[にもつ]が〜]",
+        "naiKana": "かたづかない",
+        "ta": "片[かた]づいた[荷物[にもつ]が〜]",
+        "taKana": "かたづいた"
+      },
+      "hanviet": "PHIẾN",
+      "notes": {
+        "vi": "Đồ đạc là chủ ngữ nên dùng が: 荷物[にもつ]が 片[かた]づきます."
+      },
+      "example": {
+        "jp": "引[ひ]っ 越[こ]しの 荷物[にもつ]は もう 片[かた]づきました。",
+        "kana": "ひっこしの にもつは もう かたづきました。",
+        "translation": {
+          "vi": "Đồ đạc chuyển nhà đã được dọn gọn rồi."
+        }
+      }
+    },
+    {
+      "id": "dashimasu-gomi",
+      "word": "出[だ]す[ごみを〜]",
+      "kana": "だす",
+      "meaning": {
+        "en": "to put out [rubbish]",
+        "vi": "đem đổ, bỏ [rác]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "出[だ]す[ごみを〜]",
+        "dictionaryKana": "だす",
+        "masu": "出[だ]します[ごみを〜]",
+        "masuKana": "だします",
+        "te": "出[だ]して[ごみを〜]",
+        "teKana": "だして",
+        "nai": "出[だ]さない[ごみを〜]",
+        "naiKana": "ださない",
+        "ta": "出[だ]した[ごみを〜]",
+        "taKana": "だした"
+      },
+      "hanviet": "XUẤT",
+      "example": {
+        "jp": "月曜日[げつようび]の 朝[あさ]、 ごみを 出[だ]します。",
+        "kana": "げつようびの あさ、 ごみを だします。",
+        "translation": {
+          "vi": "Sáng thứ Hai tôi đem đổ rác."
+        }
+      }
+    },
+    {
+      "id": "moeru-gomi",
+      "word": "燃[も]えるごみ",
+      "kana": "もえるごみ",
+      "meaning": {
+        "en": "burnable rubbish",
+        "vi": "rác cháy được"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "燃[も]えるごみは 火曜日[かようび]に 出[だ]してください。",
+        "kana": "もえるごみは かようびに だしてください。",
+        "translation": {
+          "vi": "Rác cháy được thì hãy đổ vào thứ Ba."
+        }
+      },
+      "hanviet": "NHIÊN"
+    },
+    {
+      "id": "okiba",
+      "word": "置[お]き 場[ば]",
+      "kana": "おきば",
+      "meaning": {
+        "en": "place for storing or leaving things",
+        "vi": "chỗ để, nơi tập kết"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "自転車[じてんしゃ]の 置[お]き 場[ば]は どこですか。",
+        "kana": "じてんしゃの おきばは どこですか。",
+        "translation": {
+          "vi": "Chỗ để xe đạp ở đâu vậy?"
+        }
+      },
+      "hanviet": "TRÍ TRƯỜNG"
+    },
+    {
+      "id": "yoko",
+      "word": "横[よこ]",
+      "kana": "よこ",
+      "meaning": {
+        "en": "side, beside",
+        "vi": "bên cạnh"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ドアの 横[よこ]に 傘[かさ]が あります。",
+        "kana": "ドアの よこに かさが あります。",
+        "translation": {
+          "vi": "Bên cạnh cửa có cây dù."
+        }
+      },
+      "hanviet": "HOÀNH",
+      "notes": {
+        "vi": "横[よこ] là phía bên hông của bất cứ thứ gì. 隣[となり] dùng cho hai thứ cùng loại nằm cạnh nhau, như hai nhà hay hai người."
+      }
+    },
+    {
+      "id": "bin",
+      "word": "瓶[びん]",
+      "kana": "びん",
+      "meaning": {
+        "en": "bottle",
+        "vi": "chai, lọ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "この 瓶[びん]に 砂糖[さとう]を 入[い]れてください。",
+        "kana": "この びんに さとうを いれてください。",
+        "translation": {
+          "vi": "Hãy cho đường vào lọ này."
+        }
+      },
+      "hanviet": "BÌNH"
+    },
+    {
+      "id": "kan",
+      "word": "缶[かん]",
+      "kana": "かん",
+      "meaning": {
+        "en": "can, tin",
+        "vi": "lon, hộp kim loại"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "缶[かん]は この 箱[はこ]に 捨[す]ててください。",
+        "kana": "かんは この はこに すててください。",
+        "translation": {
+          "vi": "Lon thì bỏ vào thùng này nhé."
+        }
+      },
+      "hanviet": "QUÁN"
+    },
+    {
+      "id": "gasu",
+      "word": "ガス",
+      "kana": "ガス",
+      "meaning": {
+        "en": "gas",
+        "vi": "ga, khí đốt"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "出[で]かけるまえに、 ガスを 消[け]してください。",
+        "kana": "でかけるまえに、 ガスを けしてください。",
+        "translation": {
+          "vi": "Trước khi ra ngoài, hãy tắt ga."
+        }
+      }
+    },
+    {
+      "id": "gaisha",
+      "word": "〜会社[がいしゃ]",
+      "kana": "がいしゃ",
+      "meaning": {
+        "en": "~ company",
+        "vi": "công ty ~ (đứng sau tên ngành)"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "ガス会社[がいしゃ]に 電話[でんわ]しました。",
+        "kana": "ガスがいしゃに でんわしました。",
+        "translation": {
+          "vi": "Tôi đã gọi điện cho công ty ga."
+        }
+      },
+      "hanviet": "HỘI XÃ",
+      "notes": {
+        "vi": "会社[かいしゃ] đứng sau một từ khác thì đọc là がいしゃ."
+      }
+    },
+    {
+      "id": "uchuu",
+      "word": "宇宙[うちゅう]",
+      "kana": "うちゅう",
+      "meaning": {
+        "en": "space, the universe",
+        "vi": "vũ trụ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "宇宙[うちゅう]から 地球[ちきゅう]を 見[み]たいです。",
+        "kana": "うちゅうから ちきゅうを みたいです。",
+        "translation": {
+          "vi": "Tôi muốn ngắm Trái Đất từ vũ trụ."
+        }
+      },
+      "hanviet": "VŨ TRỤ"
+    },
+    {
+      "id": "sama",
+      "word": "〜様[さま]",
+      "kana": "さま",
+      "meaning": {
+        "en": "Mr./Ms. ~ (respectful form of 〜さん)",
+        "vi": "ngài, quý khách ~ (rất lịch sự)"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "田中様[たなかさま]、 こちらへ どうぞ。",
+        "kana": "たなかさま、 こちらへ どうぞ。",
+        "translation": {
+          "vi": "Quý khách Tanaka, xin mời đi lối này ạ."
+        }
+      },
+      "hanviet": "DẠNG"
+    },
+    {
+      "id": "uchuusen",
+      "word": "宇宙船[うちゅうせん]",
+      "kana": "うちゅうせん",
+      "meaning": {
+        "en": "spaceship",
+        "vi": "tàu vũ trụ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "弟[おとうと]は 宇宙船[うちゅうせん]の 絵[え]が 好[す]きです。",
+        "kana": "おとうとは うちゅうせんの えが すきです。",
+        "translation": {
+          "vi": "Em trai tôi thích tranh vẽ tàu vũ trụ."
+        }
+      },
+      "hanviet": "VŨ TRỤ THUYỀN"
+    },
+    {
+      "id": "kowai",
+      "word": "怖[こわ]い",
+      "kana": "こわい",
+      "meaning": {
+        "en": "scary, afraid",
+        "vi": "đáng sợ, sợ"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "暗[くら]い 道[みち]は 怖[こわ]いです。",
+        "kana": "くらい みちは こわいです。",
+        "translation": {
+          "vi": "Đường tối thì đáng sợ."
+        }
+      },
+      "hanviet": "BỐ"
+    },
+    {
+      "id": "chigau",
+      "word": "違[ちが]う",
+      "kana": "ちがう",
+      "meaning": {
+        "en": "to be different",
+        "vi": "khác, không giống"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "違[ちが]う",
+        "dictionaryKana": "ちがう",
+        "masu": "違[ちが]います",
+        "masuKana": "ちがいます",
+        "te": "違[ちが]って",
+        "teKana": "ちがって",
+        "nai": "違[ちが]わない",
+        "naiKana": "ちがわない",
+        "ta": "違[ちが]った",
+        "taKana": "ちがった"
+      },
+      "hanviet": "VI",
+      "notes": {
+        "vi": "Ở bài 2, 違[ちが]います nghĩa là \"không phải\". Ở đây dùng với nghĩa \"khác nhau\"."
+      },
+      "example": {
+        "jp": "ベトナムと 日本[にほん]は 生活[せいかつ]が 違[ちが]います。",
+        "kana": "ベトナムと にほんは せいかつが ちがいます。",
+        "translation": {
+          "vi": "Cuộc sống ở Việt Nam và Nhật Bản khác nhau."
+        }
+      }
+    },
+    {
+      "id": "uchuu-hikoushi",
+      "word": "宇宙飛行士[うちゅうひこうし]",
+      "kana": "うちゅうひこうし",
+      "meaning": {
+        "en": "astronaut",
+        "vi": "phi hành gia"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "私[わたし]の 夢[ゆめ]は 宇宙飛行士[うちゅうひこうし]に なる ことです。",
+        "kana": "わたしの ゆめは うちゅうひこうしに なる ことです。",
+        "translation": {
+          "vi": "Ước mơ của tôi là trở thành phi hành gia."
+        }
+      },
+      "hanviet": "VŨ TRỤ PHI HÀNH SĨ"
+    }
+  ]
+}

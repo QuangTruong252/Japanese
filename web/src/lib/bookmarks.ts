@@ -1,5 +1,6 @@
 import type { BookmarkItem, BookmarkKind } from '../types/index.ts';
 import { db } from './db.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export const VALID_BOOKMARK_KINDS: readonly BookmarkKind[] = ['vocab', 'grammar', 'kanji', 'sentence'];
 
@@ -17,7 +18,7 @@ export function validateBookmarkItem(raw: unknown): BookmarkItem | null {
   const obj = raw as Record<string, unknown>;
   if (typeof obj.kind !== 'string' || !VALID_KINDS_SET.has(obj.kind)) return null;
   if (typeof obj.targetId !== 'string' || obj.targetId.trim().length === 0) return null;
-  if (typeof obj.lesson !== 'number' || !Number.isInteger(obj.lesson) || obj.lesson < 0 || obj.lesson > 25) return null;
+  if (obj.lesson !== 0 && !isLessonNumber(obj.lesson)) return null;
   if (!isValidIsoDate(obj.createdAt)) return null;
 
   const kind = obj.kind as BookmarkKind;

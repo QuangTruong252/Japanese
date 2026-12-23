@@ -1,0 +1,1223 @@
+{
+  "level": "n4",
+  "number": 26,
+  "title": {
+    "en": "Explaining and asking for advice",
+    "vi": "Giải thích lý do, nhờ vả và xin lời khuyên"
+  },
+  "jpTitle": "どこに ごみを 出[だ]したら いいですか",
+  "description": {
+    "en": "Explanations with 〜んです, polite requests with 〜て いただけませんか and advice with 〜たら いいですか.",
+    "vi": "Giải thích lý do, hoàn cảnh bằng 〜んです; mở lời bằng 〜んですが; nhờ vả lịch sự với 〜て いただけませんか và hỏi xin lời khuyên với 〜たら いいですか."
+  },
+  "grammar": [
+    {
+      "id": "n-desu",
+      "title": {
+        "en": "〜んです — explaining a reason or situation",
+        "vi": "〜んです — Giải thích lý do, hoàn cảnh"
+      },
+      "pattern": {
+        "en": "V んです ／ A-い んです ／ A-な なんです ／ N なんです",
+        "vi": "V んです ／ A-い んです ／ A-な なんです ／ N なんです"
+      },
+      "slots": [
+        "V",
+        "A-い",
+        "A-な",
+        "N"
+      ],
+      "explanation": {
+        "en": "〜んです attaches to the plain form and presents the sentence as an explanation of something the listener can see or has asked about. Nouns and な-adjectives take な before んです.",
+        "vi": "Dùng khi muốn giải thích lý do, hoặc nói rõ hơn về điều người nghe đang thắc mắc."
+      },
+      "examples": [
+        {
+          "jp": "どうして 遅[おく]れたんですか。…バスが 来[こ]なかったんです。",
+          "marks": [
+            {
+              "text": "んですか"
+            },
+            {
+              "text": "来[こ]なかった",
+              "slot": "V"
+            },
+            {
+              "text": "んです"
+            }
+          ],
+          "translation": {
+            "en": "Why were you late? — The bus didn't come.",
+            "vi": "Sao bạn đến muộn? — Là vì xe buýt không đến."
+          }
+        },
+        {
+          "jp": "きょうは 気分[きぶん]が 悪[わる]いんです。",
+          "marks": [
+            {
+              "text": "悪[わる]い",
+              "slot": "A-い"
+            },
+            {
+              "text": "んです"
+            }
+          ],
+          "translation": {
+            "en": "I'm not feeling well today, that's why.",
+            "vi": "Là vì hôm nay tôi thấy khó chịu trong người."
+          }
+        },
+        {
+          "jp": "いい 場所[ばしょ]ですね。…ええ、 いつも 静[しず]かなんです。",
+          "marks": [
+            {
+              "text": "静[しず]か",
+              "slot": "A-な"
+            },
+            {
+              "text": "なんです"
+            }
+          ],
+          "translation": {
+            "en": "This is a nice place. — Yes, it's always quiet, you see.",
+            "vi": "Chỗ này thích nhỉ. — Vâng, lúc nào cũng yên tĩnh mà."
+          }
+        },
+        {
+          "jp": "日曜日[にちようび] 出[で]かけませんか。…すみません、 子[こ]どもの 運動会[うんどうかい]なんです。",
+          "marks": [
+            {
+              "text": "運動会[うんどうかい]",
+              "slot": "N"
+            },
+            {
+              "text": "なんです"
+            }
+          ],
+          "translation": {
+            "en": "Shall we go out on Sunday? — Sorry, it's my child's sports day.",
+            "vi": "Chủ nhật mình đi chơi không? — Xin lỗi, hôm đó là hội thao của con tôi."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V ／ A-い thể thông thường + *んです*",
+          "A-な ／ N + *なんです*"
+        ],
+        "table": {
+          "headers": [
+            "Thể thông thường",
+            "Thêm んです"
+          ],
+          "groups": [
+            {
+              "label": "Động từ",
+              "rows": [
+                [
+                  "遅[おく]れる",
+                  "遅[おく]れる*んです*"
+                ],
+                [
+                  "遅[おく]れない",
+                  "遅[おく]れない*んです*"
+                ],
+                [
+                  "遅[おく]れた",
+                  "遅[おく]れた*んです*"
+                ],
+                [
+                  "遅[おく]れなかった",
+                  "遅[おく]れなかった*んです*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ い",
+              "rows": [
+                [
+                  "悪[わる]い",
+                  "悪[わる]い*んです*"
+                ],
+                [
+                  "悪[わる]くない",
+                  "悪[わる]くない*んです*"
+                ],
+                [
+                  "悪[わる]かった",
+                  "悪[わる]かった*んです*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ な",
+              "rows": [
+                [
+                  "元気[げんき]だ",
+                  "元気[げんき]*なんです*"
+                ],
+                [
+                  "元気[げんき]じゃない",
+                  "元気[げんき]じゃない*んです*"
+                ],
+                [
+                  "元気[げんき]だった",
+                  "元気[げんき]だった*んです*"
+                ]
+              ]
+            },
+            {
+              "label": "Danh từ",
+              "rows": [
+                [
+                  "病気[びょうき]だ",
+                  "病気[びょうき]*なんです*"
+                ],
+                [
+                  "病気[びょうき]じゃない",
+                  "病気[びょうき]じゃない*んです*"
+                ],
+                [
+                  "病気[びょうき]だった",
+                  "病気[びょうき]だった*んです*"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thêm んです vào thể thông thường, không thêm vào thể ます.",
+            "compare": {
+              "right": "遅[おく]れるんです。",
+              "wrong": "遅[おく]れますんです。"
+            }
+          },
+          {
+            "text": "Với tính từ な và danh từ, だ đổi thành な.",
+            "example": {
+              "jp": "病気[びょうき]なんです。",
+              "vi": "Là vì tôi bị ốm."
+            }
+          },
+          {
+            "text": "Chỉ kể một việc, không cần giải thích gì, thì vẫn dùng ます／です.",
+            "example": {
+              "jp": "毎日[まいにち] バスに 乗[の]ります。",
+              "vi": "Hằng ngày tôi đi xe buýt."
+            }
+          },
+          {
+            "text": "Nói với bạn bè, người nhà: んです đổi thành んだ.",
+            "example": {
+              "jp": "きょうは 気分[きぶん]が 悪[わる]いんだ。",
+              "vi": "Hôm nay tớ thấy khó chịu trong người."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-desu-ka",
+      "title": {
+        "en": "〜んですか — asking for an explanation",
+        "vi": "〜んですか — Hỏi để biết lý do, đầu đuôi"
+      },
+      "pattern": {
+        "en": "どうして V んですか ／ どう したんですか",
+        "vi": "どうして V んですか ／ どう したんですか"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "〜んですか asks for an explanation of something you have noticed. どう したんですか means \"what happened?\" when something looks unusual. Used without such a cue it can sound pressing.",
+        "vi": "Thấy hoặc nghe điều gì đó rồi hỏi thêm cho rõ: vì sao, ở đâu, khi nào…"
+      },
+      "examples": [
+        {
+          "jp": "どうして 会議[かいぎ]に 遅[おく]れたんですか。",
+          "marks": [
+            {
+              "text": "どうして"
+            },
+            {
+              "text": "遅[おく]れた",
+              "slot": "V"
+            },
+            {
+              "text": "んですか"
+            }
+          ],
+          "translation": {
+            "en": "Why were you late for the meeting?",
+            "vi": "Sao anh lại đến họp muộn vậy?"
+          }
+        },
+        {
+          "jp": "すてきな 財布[さいふ]ですね。 どこで 買[か]ったんですか。",
+          "marks": [
+            {
+              "text": "買[か]った",
+              "slot": "V"
+            },
+            {
+              "text": "んですか"
+            }
+          ],
+          "translation": {
+            "en": "That's a lovely wallet. Where did you buy it?",
+            "vi": "Ví đẹp quá. Chị mua ở đâu vậy?"
+          }
+        },
+        {
+          "jp": "どう したんですか。 気分[きぶん]が 悪[わる]いんですか。",
+          "marks": [
+            {
+              "text": "どう したんですか"
+            },
+            {
+              "text": "んですか"
+            }
+          ],
+          "translation": {
+            "en": "What's the matter? Are you feeling unwell?",
+            "vi": "Bạn sao vậy? Bạn thấy khó chịu trong người à?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "(Từ để hỏi) + V ／ A-い thể thông thường + *んですか*",
+          "(Từ để hỏi) + A-な ／ N + *なんですか*"
+        ],
+        "table": {
+          "headers": [
+            "Tình huống",
+            "Câu hỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Chỉ hỏi thông tin",
+                  "どこへ 行[い]き*ますか*。"
+                ],
+                [
+                  "Thấy bạn xách túi to",
+                  "どこへ 行[い]く*んですか*。"
+                ],
+                [
+                  "Thấy bạn khác mọi ngày",
+                  "どう した*んですか*。"
+                ],
+                [
+                  "Đoán là bạn khó chịu trong người",
+                  "気分[きぶん]が 悪[わる]い*んですか*。"
+                ],
+                [
+                  "Nghe bạn nói sẽ không đi",
+                  "どうして 行[い]かない*んですか*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Thấy ai đó khác mọi ngày thì hỏi thăm bằng câu này.",
+            "example": {
+              "jp": "どう したんですか。",
+              "vi": "Có chuyện gì vậy?"
+            }
+          },
+          {
+            "text": "Được hỏi lý do thì trả lời bằng んです.",
+            "example": {
+              "jp": "どうして 遅[おく]れたんですか。…バスが 来[こ]なかったんです。",
+              "vi": "Sao bạn đến muộn? — Vì xe buýt không đến."
+            }
+          },
+          {
+            "text": "Được hỏi ở đâu, khi nào, cái gì thì trả lời bằng ます／です như bình thường.",
+            "example": {
+              "jp": "どこで 買[か]ったんですか。…デパートで 買[か]いました。",
+              "vi": "Bạn mua ở đâu vậy? — Tôi mua ở cửa hàng bách hóa."
+            }
+          },
+          {
+            "text": "Chỉ hỏi thông tin thì dùng ますか. Dùng んですか không đúng lúc, người nghe dễ thấy như bị tra hỏi."
+          },
+          {
+            "text": "Nói với bạn bè, người nhà: んですか đổi thành の？",
+            "example": {
+              "jp": "どこで なくしたの？",
+              "vi": "Cậu làm mất ở đâu thế?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-desu-ga",
+      "title": {
+        "en": "〜んですが、〜 — leading into a request",
+        "vi": "〜んですが、〜 — Nêu hoàn cảnh trước khi nhờ, rủ, hỏi"
+      },
+      "pattern": {
+        "en": "S1 んですが、S2",
+        "vi": "S1 んですが、S2"
+      },
+      "slots": [
+        "S1",
+        "S2"
+      ],
+      "explanation": {
+        "en": "〜んですが sets the scene before a request, an invitation or a question. が here does not mean \"but\"; it softens the opening.",
+        "vi": "Kể hoàn cảnh của mình trước, rồi mới nhờ, rủ hoặc hỏi. Nhờ vậy câu nghe lịch sự, không đột ngột."
+      },
+      "examples": [
+        {
+          "jp": "財布[さいふ]を なくしたんですが、 ここに ありませんでしたか。",
+          "marks": [
+            {
+              "text": "財布[さいふ]を なくした",
+              "slot": "S1"
+            },
+            {
+              "text": "んですが、"
+            },
+            {
+              "text": "ここに ありませんでしたか",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "I've lost my wallet. Was it here by any chance?",
+            "vi": "Tôi bị mất ví, không biết có ở đây không ạ?"
+          }
+        },
+        {
+          "jp": "フリーマーケットへ 行[い]くんですが、 いっしょに どうですか。",
+          "marks": [
+            {
+              "text": "フリーマーケットへ 行[い]く",
+              "slot": "S1"
+            },
+            {
+              "text": "んですが、"
+            },
+            {
+              "text": "いっしょに どうですか",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "I'm going to the flea market. Would you like to come along?",
+            "vi": "Tôi định đi chợ đồ cũ, bạn đi cùng không?"
+          }
+        },
+        {
+          "jp": "先生[せんせい]、 レポートを 書[か]いたんですが、 見[み]て いただけませんか。",
+          "marks": [
+            {
+              "text": "レポートを 書[か]いた",
+              "slot": "S1"
+            },
+            {
+              "text": "んですが、"
+            },
+            {
+              "text": "見[み]て いただけませんか",
+              "slot": "S2"
+            }
+          ],
+          "translation": {
+            "en": "I've written my report. Could you take a look at it?",
+            "vi": "Em viết xong bài báo cáo rồi, thầy xem giúp em được không ạ?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Hoàn cảnh (thể thông thường) + *んですが*、 câu nhờ ／ rủ ／ hỏi"
+        ],
+        "table": {
+          "headers": [
+            "Để làm gì",
+            "Câu đầy đủ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Nhờ",
+                  "この 漢字[かんじ]が わからない*んですが*、 教[おし]えて いただけませんか。"
+                ],
+                [
+                  "Rủ",
+                  "映画[えいが]を 見[み]に 行[い]く*んですが*、 いっしょに 行[い]きませんか。"
+                ],
+                [
+                  "Xin lời khuyên",
+                  "切符[きっぷ]を なくした*んですが*、 どう したら いいですか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "が ở đây không có nghĩa là \"nhưng\". Nó chỉ nối hai phần của câu."
+          },
+          {
+            "text": "Người nghe đã đoán được mình muốn gì thì không cần nói hết câu.",
+            "example": {
+              "jp": "すみません、 財布[さいふ]を なくしたんですが……。",
+              "vi": "Xin lỗi, tôi bị mất ví… (người nghe hiểu là mình cần giúp)"
+            }
+          },
+          {
+            "text": "Với danh từ và tính từ な thì dùng なんですが.",
+            "example": {
+              "jp": "レポートの ことなんですが、 いつまでに 出[だ]したら いいですか。",
+              "vi": "Về bài báo cáo, chậm nhất khi nào em phải nộp ạ?"
+            }
+          },
+          {
+            "text": "Nói với bạn bè, người nhà: んですが đổi thành んだけど.",
+            "example": {
+              "jp": "部屋[へや]を 捜[さが]しても ないんだけど……。",
+              "vi": "Tớ tìm trong phòng mà không thấy…"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "te-itadakemasenka",
+      "title": {
+        "en": "V て いただけませんか — polite request",
+        "vi": "V て いただけませんか — Nhờ vả lịch sự"
+      },
+      "pattern": {
+        "en": "V て いただけませんか",
+        "vi": "V て いただけませんか"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "A request more polite than 〜て ください, literally \"could I not receive the favour of…?\". The form is いただけませんか, not いただきませんか.",
+        "vi": "Nhờ người khác làm giúp mình một cách lịch sự: \"… giúp tôi được không ạ?\"."
+      },
+      "examples": [
+        {
+          "jp": "先生[せんせい]、 この 手紙[てがみ]を 直[なお]して いただけませんか。",
+          "marks": [
+            {
+              "text": "直[なお]し",
+              "slot": "V"
+            },
+            {
+              "text": "て"
+            },
+            {
+              "text": "いただけませんか"
+            }
+          ],
+          "translation": {
+            "en": "Could you correct this letter for me, please?",
+            "vi": "Thưa thầy, thầy sửa giúp em lá thư này được không ạ?"
+          }
+        },
+        {
+          "jp": "よく わからないんですが、 もう 少[すこ]し ゆっくり 話[はな]して いただけませんか。",
+          "marks": [
+            {
+              "text": "話[はな]し",
+              "slot": "V"
+            },
+            {
+              "text": "て"
+            },
+            {
+              "text": "いただけませんか"
+            }
+          ],
+          "translation": {
+            "en": "I don't quite understand. Could you speak a little more slowly?",
+            "vi": "Tôi chưa hiểu rõ lắm, anh nói chậm hơn một chút giúp tôi được không ạ?"
+          }
+        },
+        {
+          "jp": "すみません、 写真[しゃしん]を 撮[と]って いただけませんか。",
+          "marks": [
+            {
+              "text": "撮[と]っ",
+              "slot": "V"
+            },
+            {
+              "text": "て"
+            },
+            {
+              "text": "いただけませんか"
+            }
+          ],
+          "translation": {
+            "en": "Excuse me, could you take a photo for us?",
+            "vi": "Xin lỗi, anh chụp giúp chúng tôi tấm ảnh được không ạ?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *いただけませんか*"
+        ],
+        "table": {
+          "headers": [
+            "Khi nào dùng",
+            "Cách nói"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Nói với bạn thân, người nhà",
+                  "見[み]*て*。"
+                ],
+                [
+                  "Bảo, hướng dẫn hoặc nhờ thẳng",
+                  "見[み]*て* *ください*。"
+                ],
+                [
+                  "Nhờ thầy cô, cấp trên, người chưa thân",
+                  "見[み]*て* *いただけませんか*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Người làm việc đó là người nghe, không phải mình.",
+            "example": {
+              "jp": "この レポートを 見[み]て いただけませんか。",
+              "vi": "Thầy xem giúp em bài báo cáo này được không ạ? (thầy là người xem)"
+            }
+          },
+          {
+            "text": "Để ý chữ け: rất dễ nói nhầm thành き.",
+            "compare": {
+              "right": "見[み]て いただけませんか。",
+              "wrong": "見[み]て いただきませんか。"
+            }
+          },
+          {
+            "text": "Nên kể hoàn cảnh bằng んですが trước rồi mới nhờ.",
+            "example": {
+              "jp": "この 漢字[かんじ]が わからないんですが、 教[おし]えて いただけませんか。",
+              "vi": "Em không hiểu chữ Hán này, thầy chỉ giúp em được không ạ?"
+            }
+          },
+          {
+            "text": "Nhận lời thì nói いいですよ. Không giúp được thì nói すみません、 ちょっと……。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tara-ii-desuka",
+      "title": {
+        "en": "Question word + V たら いいですか — asking for advice",
+        "vi": "Từ để hỏi + V たら いいですか — Hỏi xin lời khuyên"
+      },
+      "pattern": {
+        "en": "どこ／いつ／どう など + V たら いいですか",
+        "vi": "どこ／いつ／どう など + V たら いいですか"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Asks what one should do: where to go, when to call, and so on. どう したら いいですか means \"what should I do?\".",
+        "vi": "Hỏi người khác xem mình nên làm gì, ở đâu, khi nào…"
+      },
+      "examples": [
+        {
+          "jp": "どこで 切符[きっぷ]を 買[か]ったら いいですか。",
+          "marks": [
+            {
+              "text": "どこで"
+            },
+            {
+              "text": "買[か]っ",
+              "slot": "V"
+            },
+            {
+              "text": "たら いいですか"
+            }
+          ],
+          "translation": {
+            "en": "Where should I buy a ticket?",
+            "vi": "Tôi nên mua vé ở đâu ạ?"
+          }
+        },
+        {
+          "jp": "パスポートを なくしたんですが、 どう したら いいですか。",
+          "marks": [
+            {
+              "text": "どう"
+            },
+            {
+              "text": "し",
+              "slot": "V"
+            },
+            {
+              "text": "たら いいですか"
+            }
+          ],
+          "translation": {
+            "en": "I've lost my passport. What should I do?",
+            "vi": "Tôi bị mất hộ chiếu, tôi nên làm thế nào ạ?"
+          }
+        },
+        {
+          "jp": "先生[せんせい]に 聞[き]きたい ことが あるんですが、 いつ 来[き]たら いいですか。",
+          "marks": [
+            {
+              "text": "いつ"
+            },
+            {
+              "text": "来[き]",
+              "slot": "V"
+            },
+            {
+              "text": "たら いいですか"
+            }
+          ],
+          "translation": {
+            "en": "I have something to ask the teacher. When should I come?",
+            "vi": "Em có chuyện muốn hỏi thầy, em nên đến lúc nào ạ?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Từ để hỏi + V thể た + *ら* *いいですか*"
+        ],
+        "table": {
+          "headers": [
+            "Muốn hỏi",
+            "Câu hỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Nên làm thế nào",
+                  "どう し*たら* *いいですか*。"
+                ],
+                [
+                  "Nên mua ở đâu",
+                  "どこで 買[か]っ*たら* *いいですか*。"
+                ],
+                [
+                  "Nên hỏi ai",
+                  "だれに 聞[き]い*たら* *いいですか*。"
+                ],
+                [
+                  "Nên đến lúc nào",
+                  "いつ 来[き]*たら* *いいですか*。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Ở bài 25, たら nghĩa là \"nếu\". Còn ở đây, cả cụm たら いいですか nghĩa là \"nên… ạ?\".",
+            "example": {
+              "jp": "どこで 買[か]ったら いいですか。",
+              "vi": "Tôi nên mua ở đâu ạ?"
+            }
+          },
+          {
+            "text": "Muốn khuyên người khác thì nói たら いいですよ.",
+            "example": {
+              "jp": "駅[えき]の 人[ひと]に 聞[き]いたら いいですよ。",
+              "vi": "Bạn nên hỏi nhân viên nhà ga."
+            }
+          },
+          {
+            "text": "Đừng nhầm với ても いいですか. Câu đó dùng để xin phép.",
+            "example": {
+              "jp": "きょう ごみを 出[だ]しても いいですか。",
+              "vi": "Hôm nay tôi bỏ rác có được không?"
+            }
+          },
+          {
+            "text": "Nói với bạn bè, người nhà thì bỏ ですか.",
+            "example": {
+              "jp": "どう したら いい？",
+              "vi": "Tớ nên làm sao đây?"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "taishou-wa",
+      "title": {
+        "en": "N は 好きです／わかります／あります — the object as topic",
+        "vi": "N は 好きです／わかります／あります — Hỏi hoặc nói riêng về một thứ"
+      },
+      "pattern": {
+        "en": "N は 好きです ／ わかります ／ あります",
+        "vi": "N は 好きです ／ わかります ／ あります"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "The object of 好き, 上手, わかる or ある is normally marked with が. When it becomes the topic of the sentence, は replaces が.",
+        "vi": "Muốn lấy một thứ ra để hỏi hoặc nói riêng về nó thì đổi が thành は."
+      },
+      "examples": [
+        {
+          "jp": "大阪弁[おおさかべん]はわかりますか。",
+          "marks": [
+            {
+              "text": "大阪弁[おおさかべん]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "わかります"
+            }
+          ],
+          "translation": {
+            "en": "Do you understand the Osaka dialect?",
+            "vi": "Bạn có hiểu tiếng Osaka không?"
+          }
+        },
+        {
+          "jp": "カラオケはあまり 好[す]きじゃないんです。",
+          "marks": [
+            {
+              "text": "カラオケ",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "好[す]き"
+            }
+          ],
+          "translation": {
+            "en": "I don't really like karaoke, you see.",
+            "vi": "Karaoke thì tôi không thích lắm."
+          }
+        },
+        {
+          "jp": "時間[じかん]はありますか。",
+          "marks": [
+            {
+              "text": "時間[じかん]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "あります"
+            }
+          ],
+          "translation": {
+            "en": "Do you have time?",
+            "vi": "Bạn có thời gian không?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N *は* 好[す]きです ／ わかります ／ あります"
+        ],
+        "table": {
+          "headers": [
+            "Bình thường: が",
+            "Hỏi, nói riêng: は"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "大阪弁[おおさかべん]*が* わかります。",
+                  "大阪弁[おおさかべん]*は* わかりますか。"
+                ],
+                [
+                  "カラオケ*が* 好[す]きです。",
+                  "カラオケ*は* 好[す]きじゃないです。"
+                ],
+                [
+                  "時間[じかん]*が* あります。",
+                  "時間[じかん]*は* ありますか。"
+                ]
+              ]
+            }
+          ]
+        },
+        "usage": [
+          {
+            "text": "Dùng với những từ thường đi với が: 好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた], わかる, ある."
+          },
+          {
+            "text": "Cứ dịch は là \"… thì\" cho dễ hiểu.",
+            "example": {
+              "jp": "カラオケは 好[す]きじゃないです。",
+              "vi": "Karaoke thì tôi không thích."
+            }
+          },
+          {
+            "text": "Nói hai thứ trái ngược nhau thì dùng は cho cả hai.",
+            "example": {
+              "jp": "肉[にく]は 好[す]きですが、 魚[さかな]は 好[す]きじゃないです。",
+              "vi": "Thịt thì tôi thích, còn cá thì tôi không thích."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l26-gomi",
+      "title": {
+        "vi": "Hỏi chị Ookawa chỗ đổ rác"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さん、 すみません。 こんな 瓶[びん]は どこに 出[だ]したら いいですか。",
+          "kana": "おおかわさん、 すみません。 こんな びんは どこに だしたら いいですか。",
+          "grammarIds": [
+            "tara-ii-desuka"
+          ],
+          "translation": {
+            "vi": "Chị Ookawa ơi, cho em hỏi. Chai như thế này thì nên bỏ ở đâu ạ?"
+          },
+          "vocabIds": [
+            "konna",
+            "bin"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "瓶[びん]ですね。 ポストの 横[よこ]に 置[お]き 場[ば]が ありますよ。",
+          "kana": "びんですね。 ポストの よこに おき ばが ありますよ。",
+          "translation": {
+            "vi": "Chai hả em. Có chỗ để ngay bên cạnh hộp thư đấy."
+          },
+          "vocabIds": [
+            "bin",
+            "yoko",
+            "okiba"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "きょう 出[だ]しても いいですか。",
+          "kana": "きょう だしても いいですか。",
+          "translation": {
+            "vi": "Hôm nay em bỏ luôn được không ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "きょうは 燃[も]えるごみの 日[ひ]なんです。 瓶[びん]と 缶[かん]は 水曜日[すいようび]ですよ。",
+          "kana": "きょうは もえるごみの ひなんです。 びんと かんは すいようびですよ。",
+          "grammarIds": [
+            "n-desu"
+          ],
+          "translation": {
+            "vi": "Hôm nay là ngày đổ rác cháy được em ạ. Chai và lon thì thứ Tư nhé."
+          },
+          "vocabIds": [
+            "moeru-gomi",
+            "bin",
+            "kan"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "水曜日[すいようび]は 朝[あさ] 早[はや]く 出[で]かけるんですが、 火曜日[かようび]の 夜[よる]でも いいですか。",
+          "kana": "すいようびは あさ はやく でかけるんですが、 かようびの よるでも いいですか。",
+          "grammarIds": [
+            "n-desu-ga"
+          ],
+          "translation": {
+            "vi": "Thứ Tư em ra khỏi nhà từ sáng sớm, tối thứ Ba em bỏ có được không ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "夜[よる]は ちょっと……。 でも、 朝[あさ]は いつでも いいですよ。",
+          "kana": "よるは ちょっと……。 でも、 あさは いつでも いいですよ。",
+          "translation": {
+            "vi": "Buổi tối thì không được em ạ. Nhưng buổi sáng thì lúc nào cũng được."
+          },
+          "vocabIds": [
+            "itsudemo"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "わかりました。 朝[あさ] 出[だ]します。 ありがとう ございます。",
+          "kana": "わかりました。 あさ だします。 ありがとう ございます。",
+          "translation": {
+            "vi": "Vâng ạ. Em sẽ bỏ buổi sáng. Em cảm ơn chị."
+          },
+          "vocabIds": [
+            "dashimasu-gomi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l26-kibun",
+      "title": {
+        "vi": "Đến lớp muộn vì thấy khó chịu trong người"
+      },
+      "roles": [
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "マイさん、 けさは どう したんですか。",
+          "kana": "マイさん、 けさは どう したんですか。",
+          "grammarIds": [
+            "n-desu-ka"
+          ],
+          "translation": {
+            "vi": "Mai, sáng nay em có chuyện gì vậy?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "クラスに 遅[おく]れました。 すみません。 朝[あさ]から ずっと 気分[きぶん]が 悪[わる]かったんです。",
+          "kana": "クラスに おくれました。 すみません。 あさから ずっと きぶんが わるかったんです。",
+          "grammarIds": [
+            "n-desu"
+          ],
+          "translation": {
+            "vi": "Em xin lỗi vì đã vào lớp muộn ạ. Là vì từ sáng đến giờ em cứ thấy khó chịu trong người."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "そうですか。 医者[いしゃ]に 診[み]て もらいましたか。",
+          "kana": "そうですか。 いしゃに みて もらいましたか。",
+          "translation": {
+            "vi": "Vậy à. Em đã đi bác sĩ khám chưa?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 薬[くすり]を 飲[の]みましたから、 今[いま]は 気分[きぶん]がいいです。",
+          "kana": "はい。 くすりを のみましたから、 いまは きぶんがいいです。",
+          "translation": {
+            "vi": "Rồi ạ. Em uống thuốc rồi nên giờ em thấy khỏe ạ."
+          },
+          "vocabIds": [
+            "kibun-ga-ii"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "よかったですね。 でも、 きょうは 早[はや]く 帰[かえ]って、 休[やす]んでください。",
+          "kana": "よかったですね。 でも、 きょうは はやく かえって、 やすんでください。",
+          "translation": {
+            "vi": "May quá. Nhưng hôm nay em về sớm nghỉ ngơi nhé."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 先生[せんせい]、 レポートの ことなんですが、 いつまでに 出[だ]したら いいですか。",
+          "kana": "はい。 せんせい、 レポートの ことなんですが、 いつまでに だしたら いいですか。",
+          "grammarIds": [
+            "n-desu-ga",
+            "tara-ii-desuka"
+          ],
+          "translation": {
+            "vi": "Vâng ạ. Thưa thầy, về bài báo cáo, chậm nhất khi nào em phải nộp ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "木曜日[もくようび]までに 出[だ]してください。",
+          "kana": "もくようびまでに だしてください。",
+          "translation": {
+            "vi": "Em nộp chậm nhất là thứ Năm nhé."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "そのまえに 一度[いちど] 見[み]て いただけませんか。",
+          "kana": "そのまえに いちど みて いただけませんか。",
+          "grammarIds": [
+            "te-itadakemasenka"
+          ],
+          "translation": {
+            "vi": "Trước đó thầy xem qua giúp em một lần được không ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "いいですよ。 いつでも 持[も]って 来[き]てください。",
+          "kana": "いいですよ。 いつでも もって きてください。",
+          "translation": {
+            "vi": "Được chứ. Em cứ mang đến lúc nào cũng được."
+          },
+          "vocabIds": [
+            "itsudemo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l26-oosaka",
+      "title": {
+        "vi": "Gọi điện cho anh Tanaka ở Osaka"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "もしもし、 田中[たなか]さん、 大阪[おおさか]は どう？",
+          "kana": "もしもし、 たなかさん、 おおさかは どう？",
+          "translation": {
+            "vi": "A lô, anh Tanaka à, Osaka thế nào rồi anh?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "おもしろいよ。 でも、 大阪弁[おおさかべん]は まだ よく わからないんだ。",
+          "kana": "おもしろいよ。 でも、 おおさかべんは まだ よく わからないんだ。",
+          "grammarIds": [
+            "n-desu",
+            "taishou-wa"
+          ],
+          "translation": {
+            "vi": "Thú vị lắm. Nhưng tiếng Osaka thì anh vẫn chưa hiểu mấy."
+          },
+          "vocabIds": [
+            "ben"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "そうなんだ。 荷物[にもつ]は もう 片[かた]づいた？",
+          "kana": "そうなんだ。 にもつは もう かたづいた？",
+          "translation": {
+            "vi": "Vậy à. Đồ đạc dọn xong hết chưa anh?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん。 でも、 財布[さいふ]を なくしたんだ。 部屋[へや]を 捜[さが]しても ないんだけど……。",
+          "kana": "うん。 でも、 さいふを なくしたんだ。 へやを さがしても ないんだけど……。",
+          "grammarIds": [
+            "n-desu",
+            "n-desu-ga"
+          ],
+          "translation": {
+            "vi": "Rồi. Nhưng anh làm mất ví rồi. Tìm trong phòng mà không thấy..."
+          },
+          "vocabIds": [
+            "saifu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 どこで なくしたの？",
+          "kana": "えっ、 どこで なくしたの？",
+          "grammarIds": [
+            "n-desu-ka"
+          ],
+          "translation": {
+            "vi": "Ơ, anh làm mất ở đâu thế?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "たぶん 駅[えき]だと 思[おも]う。 どう したら いい？",
+          "kana": "たぶん えきだと おもう。 どう したら いい？",
+          "grammarIds": [
+            "tara-ii-desuka"
+          ],
+          "translation": {
+            "vi": "Chắc là ở ga. Anh nên làm gì đây?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "駅[えき]の 人[ひと]に 直接[ちょくせつ] 聞[き]いたら いいよ。",
+          "kana": "えきの ひとに ちょくせつ きいたら いいよ。",
+          "grammarIds": [
+            "tara-ii-desuka"
+          ],
+          "translation": {
+            "vi": "Anh hỏi trực tiếp nhân viên nhà ga đi."
+          },
+          "vocabIds": [
+            "chokusetsu"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん、 そうする。 マイさん、 今度[こんど] 大阪[おおさか]へ 盆踊[ぼんおど]りを 見[み]に 来[き]てね。",
+          "kana": "うん、 そうする。 マイさん、 こんど おおさかへ ぼんおどりを みに きてね。",
+          "translation": {
+            "vi": "Ừ, anh sẽ làm vậy. Mai ơi, hôm nào em đến Osaka xem múa Bon nhé."
+          },
+          "vocabIds": [
+            "kondo",
+            "bon-odori"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified"
+}

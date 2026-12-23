@@ -1,6 +1,7 @@
 import { isDictationAnswer, type DictationSentence } from './dictation.ts';
 import { containsKanji, normalizeJapaneseInput, stripFurigana, toKanaSentence } from './japanese.ts';
 import { TRANSLATION_SENTENCES, type TranslationSentence } from './translation-data.ts';
+import { isLessonNumber } from './lesson-range.ts';
 
 export type TranslationDirection = 'jp-vi' | 'vi-jp';
 export type TranslationMode = TranslationDirection | 'mixed';
@@ -13,7 +14,7 @@ const SENTENCE_BY_ID = new Map(TRANSLATION_SENTENCES.map((sentence) => [sentence
 export const translationSentence = (id: string): TranslationSentence | undefined => SENTENCE_BY_ID.get(id);
 
 export function availableTranslationSentences(scope: number): TranslationSentence[] {
-  if (!Number.isInteger(scope) || scope < 1 || scope > 25) return [];
+  if (!isLessonNumber(scope)) return [];
   return TRANSLATION_SENTENCES.filter((sentence) => sentence.minimumLesson <= scope);
 }
 

@@ -1,0 +1,35 @@
+{
+  "character": "院",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "institution"
+    ],
+    "vi": [
+      "viện, cơ sở (bệnh viện, tiệm…)"
+    ]
+  },
+  "onyomi": [
+    "イン"
+  ],
+  "kunyomi": [],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "病院[びょういん]",
+      "meaning": {
+        "en": "hospital",
+        "vi": "bệnh viện"
+      }
+    },
+    {
+      "word": "美容院[びよういん]",
+      "meaning": {
+        "en": "beauty salon",
+        "vi": "tiệm làm tóc"
+      }
+    }
+  ],
+  "hanviet": "VIỆN"
+}

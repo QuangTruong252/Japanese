@@ -1,5 +1,5 @@
 import { dialogueAnchorId } from '@/lib/kaiwa';
-import { AVAILABLE_N5_LESSONS, loadLessonData } from '@/lib/lessons';
+import { AVAILABLE_LESSONS, loadLessonData } from '@/lib/lessons';
 import { getAllKanji } from '@/lib/lookup';
 import { kanjiHref } from '@/lib/origin';
 import { vocabTargetId } from '@/lib/vocab-filter';
@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 export default async function BookmarksPage() {
-  const lessonsData = await Promise.all(AVAILABLE_N5_LESSONS.map((n) => loadLessonData(n)));
+  const lessonsData = await Promise.all(AVAILABLE_LESSONS.map((n) => loadLessonData(n)));
   const catalog: Record<string, BookmarkCatalogEntry> = {};
 
   for (const { lesson, vocab } of lessonsData) {

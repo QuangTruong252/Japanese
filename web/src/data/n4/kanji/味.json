@@ -1,0 +1,47 @@
+{
+  "character": "味",
+  "level": "n4",
+  "lesson": 28,
+  "meanings": {
+    "en": [
+      "taste"
+    ],
+    "vi": [
+      "vị, mùi vị"
+    ]
+  },
+  "onyomi": [
+    "ミ"
+  ],
+  "kunyomi": [
+    "あじ"
+  ],
+  "strokes": 8,
+  "examples": [
+    {
+      "word": "味[あじ]",
+      "meaning": {
+        "en": "taste",
+        "vi": "vị"
+      }
+    },
+    {
+      "word": "意味[いみ]",
+      "meaning": {
+        "en": "meaning",
+        "vi": "ý nghĩa"
+      }
+    },
+    {
+      "word": "趣味[しゅみ]",
+      "meaning": {
+        "en": "hobby",
+        "vi": "sở thích"
+      }
+    }
+  ],
+  "similar": [
+    "妹"
+  ],
+  "hanviet": "VỊ"
+}

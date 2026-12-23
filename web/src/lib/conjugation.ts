@@ -1,5 +1,6 @@
 import type { ConjugationMeta, Lesson, QuestionItem, VocabWord } from '../types/index.ts';
-import verbsData from '../data/n5/verbs/verbs.json' with { type: 'json' };
+import verbsN5 from '../data/n5/verbs/verbs.json' with { type: 'json' };
+import verbsN4 from '../data/n4/verbs/verbs.json' with { type: 'json' };
 import { shuffle } from './practice.ts';
 
 interface RawVerb {
@@ -25,7 +26,9 @@ type VerbFormId =
   | 'nai'
   | 'dictionary'
   | 'ta'
-  | 'nakatta';
+  | 'nakatta'
+  | 'potential'
+  | 'nagara';
 
 type AdjFormId =
   | 'adj-neg'
@@ -48,7 +51,7 @@ interface ConjugationSpec {
   distractors: string[];
 }
 
-const VERBS = verbsData.verbs as RawVerb[];
+const VERBS = [...verbsN5.verbs, ...verbsN4.verbs] as RawVerb[];
 const MIN_VERBS_PER_LESSON = 6;
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
@@ -70,6 +73,8 @@ const VERB_FORM_LABEL: Record<VerbFormId, string> = {
   dictionary: 'Thể từ điển (nguyên thể)',
   ta: 'Thể quá khứ thường',
   nakatta: 'Quá khứ phủ định thường',
+  potential: 'Thể khả năng (làm được)',
+  nagara: 'Vừa làm việc này vừa làm việc khác',
 };
 
 const ADJ_I_FORM_LABEL: Record<AdjFormId, string> = {
@@ -141,6 +146,12 @@ function verbNai(v: RawVerb): string {
   return v.nai ?? 'ない';
 }
 
+/** Đuôi thể ます của nhóm 1 (hàng い) sang hàng え: かき → かける. */
+const E_ROW: Record<string, string> = { い: 'え', き: 'け', ぎ: 'げ', し: 'せ', ち: 'て', び: 'べ', み: 'め', り: 'れ', に: 'ね' };
+
+/** Động từ tự nó đã chỉ khả năng, chỉ trạng thái, hoặc hầu như không ai dùng ở thể khả năng (ひらける). */
+const NO_POTENTIAL = new Set(['みえます', 'きこえます', 'できます', 'わかります', 'あります', 'かかります', 'うれます', 'ひらきます']);
+
 function verbAnswer(v: RawVerb, form: VerbFormId): string {
   const stem = verbStem(v);
   switch (form) {
@@ -166,6 +177,13 @@ function verbAnswer(v: RawVerb, form: VerbFormId): string {
       const nai = verbNai(v);
       return `${nai.slice(0, -1)}かった`;
     }
+    case 'potential': {
+      if (v.group === 1) return `${stem.slice(0, -1)}${E_ROW[stem.slice(-1)]}る`;
+      if (v.group === 2) return `${stem}られる`;
+      return stem.endsWith('き') ? `${stem.slice(0, -1)}こられる` : `${stem.slice(0, -1)}できる`;
+    }
+    case 'nagara':
+      return `${stem}ながら`;
   }
 }
 
@@ -267,6 +285,15 @@ function verbDistractors(v: RawVerb, form: VerbFormId, answer: string): string[]
       candidates.push(nai, v.ta, `${nai}かった`, `${stem}なかった`);
       break;
     }
+    case 'potential':
+      if (v.group === 1) candidates.push(`${stem}られる`, `${stem}れる`, `${nai.slice(0, -2)}られる`);
+      else if (v.group === 2) candidates.push(v.dictionary, `${v.dictionary}られる`, `${stem}える`);
+      else if (stem.endsWith('き')) candidates.push(`${base1}きられる`, `${base1}くられる`, `${base1}けられる`);
+      else candidates.push(`${stem}られる`, `${base1}すられる`, `${base1}でられる`);
+      break;
+    case 'nagara':
+      candidates.push(`${v.dictionary}ながら`, `${v.te}ながら`, `${v.ta}ながら`);
+      break;
   }
 
   return uniqueDistractors(answer, candidates);
@@ -616,7 +643,19 @@ function specsForLesson(
     return { specs: verbs.map((v) => makeVerbSpec(v, 'ta')), bothModes: true };
   }
 
-  // Bài 20–25: Thể thông thường 普通形 (trộn dictionary, nai, ta, nakatta + tính từ trong bài).
+  // Bài 27: Thể khả năng, luôn kèm ngoại lệ 来ます / します và vài động từ quen thuộc của mỗi nhóm.
+  if (lessonNumber === 27) {
+    const verbs = selectVerbsForLesson(lessonNumber, ['g3-04', 'g3-11', 'g1-83', 'g2-27'], rng);
+    return { specs: verbs.filter((v) => !NO_POTENTIAL.has(v.masu)).map((v) => makeVerbSpec(v, 'potential')), bothModes: true };
+  }
+
+  // Bài 28: ながら nối vào thể ます bỏ ます. Bỏ 売れます vì không ai vừa "bán chạy" vừa làm việc khác.
+  if (lessonNumber === 28) {
+    const verbs = selectVerbsForLesson(lessonNumber, [], rng).filter((v) => v.masu !== 'うれます');
+    return { specs: verbs.map((v) => makeVerbSpec(v, 'nagara')), bothModes: true };
+  }
+
+  // Bài 20–26: Thể thông thường 普通形 (trộn dictionary, nai, ta, nakatta + tính từ trong bài).
   const verbs = selectVerbsForLesson(lessonNumber, [], rng);
   const plainForms: VerbFormId[] = ['dictionary', 'nai', 'ta', 'nakatta'];
   const adjs = selectAdjsForLesson(lessonNumber, vocabByLesson, 0, rng);

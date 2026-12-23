@@ -8,6 +8,7 @@ import {
   getPracticeBlockedReason,
   formatPracticeSummaryTitle,
 } from './practice-preview.ts';
+import { AVAILABLE_LESSONS, LAST_LESSON } from './lesson-range.ts';
 
 test('parseLessonsParam: phân tích chuỗi hợp lệ, lọc trùng và sắp xếp', () => {
   assert.deepEqual(parseLessonsParam('5'), [5]);
@@ -18,7 +19,7 @@ test('parseLessonsParam: phân tích chuỗi hợp lệ, lọc trùng và sắp 
 test('parseLessonsParam: loại bỏ giá trị không hợp lệ hoặc rỗng', () => {
   assert.deepEqual(parseLessonsParam(null), []);
   assert.deepEqual(parseLessonsParam(''), []);
-  assert.deepEqual(parseLessonsParam('abc, 0, 26, -1, 3.5'), []);
+  assert.deepEqual(parseLessonsParam(`abc, 0, ${LAST_LESSON + 1}, -1, 3.5`), []);
   assert.deepEqual(parseLessonsParam('abc, 4, 99, 2'), [2, 4]);
 });
 
@@ -224,10 +225,10 @@ test('formatPracticeSummaryTitle: định dạng tiêu đề tóm tắt rõ ràn
     formatPracticeSummaryTitle([2, 3], 8, 2),
     'Sẵn sàng luyện Bài 2, 3 · 8 câu · 2 dạng',
   );
-  const all25 = Array.from({ length: 25 }, (_, i) => i + 1);
+  const all = [...AVAILABLE_LESSONS];
   assert.equal(
-    formatPracticeSummaryTitle(all25, 30, 5),
-    'Sẵn sàng luyện Tất cả 25 bài · 30 câu · 5 dạng',
+    formatPracticeSummaryTitle(all, 30, 5),
+    `Sẵn sàng luyện Tất cả ${LAST_LESSON} bài · 30 câu · 5 dạng`,
   );
   assert.equal(formatPracticeSummaryTitle([], 0, 0), 'Chưa chọn bài học');
 });

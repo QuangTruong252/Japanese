@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { validateIllustrationAsset } from './illustrations.ts';
-import { AVAILABLE_N5_LESSONS, loadLessonData } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLessonData } from './lessons.ts';
 
 type LinkedData = {
   cover?: { src: string };
@@ -51,7 +51,7 @@ test('bundled references exist with exact case and match decoded image dimension
   // Next.js already supplies Sharp; this adds no dependency to the app.
   const sharp = createRequire(require.resolve('next/package.json'))('sharp');
   let references = 0;
-  for (const number of AVAILABLE_N5_LESSONS) {
+  for (const number of AVAILABLE_LESSONS) {
     const { lesson, vocab } = await loadLessonData(number);
     const assets = [
       lesson.cover,

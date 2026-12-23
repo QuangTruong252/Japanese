@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { AVAILABLE_N5_LESSONS, loadLesson } from './lessons.ts';
+import { AVAILABLE_LESSONS, loadLesson, loadLessons } from './lessons.ts';
 import {
+  emphasisSegments,
   grammarDialogueLines,
   grammarMeaning,
   groupMarkedWords,
@@ -9,8 +10,10 @@ import {
   patternMarks,
   patternSegments,
   slotColor,
+  splitMixedText,
 } from './grammar.ts';
-import { stripFurigana } from './japanese.ts';
+import { containsKanji, parseFurigana, stripFurigana } from './japanese.ts';
+import { LAST_N5_LESSON } from './lesson-range.ts';
 import type { Lesson } from '../types/index.ts';
 
 test('patternSegments: tách ô, phần còn lại là cố định', () => {
@@ -127,7 +130,7 @@ test('slotColor: chart-1, 3, 4, 5 rồi lặp', () => {
 
 test('mọi điểm ngữ pháp: mẫu và ví dụ ghép lại đúng chuỗi gốc', async () => {
   let points = 0;
-  for (const n of AVAILABLE_N5_LESSONS) {
+  for (const n of AVAILABLE_LESSONS) {
     for (const point of (await loadLesson(n)).grammar) {
       points += 1;
       const at = `bài ${n} ${point.id}`;
@@ -145,7 +148,7 @@ test('mọi điểm ngữ pháp: mẫu và ví dụ ghép lại đúng chuỗi g
       });
     }
   }
-  assert.equal(points, 141);
+  assert.equal(points, 141 + 15);
 });
 
 test('patternMarks: ô là slot, phần còn lại fixed', () => {
@@ -154,4 +157,38 @@ test('patternMarks: ô là slot, phần còn lại fixed', () => {
     { text: ' は ', kind: 'fixed' },
     { text: 'N2', kind: 'slot', slotIndex: 1 },
   ]);
+});
+
+test('splitMixedText và emphasisSegments: tách chữ Nhật khỏi chữ Việt, tô phần trong *…*', () => {
+  assert.deepEqual(splitMixedText('V thể て + *いただけませんか*'), [
+    { text: 'V thể ', japanese: false }, { text: 'て', japanese: true },
+    { text: ' + ', japanese: false }, { text: '*いただけませんか*', japanese: true },
+  ]);
+  assert.deepEqual(emphasisSegments('元気[げんき]*なんです*'), [
+    { text: '元気[げんき]', kind: 'plain' }, { text: 'なんです', kind: 'fixed' },
+  ]);
+});
+
+test('guide của ngữ pháp: đủ phần, bảng đều cột, *…* khép kín trong cụm tiếng Nhật, chữ Hán có furigana', async () => {
+  for (const lesson of await loadLessons([...AVAILABLE_LESSONS])) {
+    for (const { id, guide } of lesson.grammar) {
+      if (lesson.number > LAST_N5_LESSON) assert.ok(guide, `bài ${lesson.number} ${id} thiếu guide`);
+      if (!guide) continue;
+      assert.ok(guide.formulas.length > 0 && guide.usage.length > 0, id);
+      for (const { text, example } of guide.usage) assert.ok(text && (!example || (example.jp && example.vi)), `${id}: ${text}`);
+      const groups = guide.table?.groups ?? [];
+      const cells = groups.flatMap((g) => g.rows);
+      for (const row of cells) assert.equal(row.length, guide.table!.headers.length, `${id}: ${row}`);
+      const texts = [...guide.formulas, ...guide.usage.flatMap((u) => [u.text, u.compare?.right ?? '', u.compare?.wrong ?? '', u.example?.jp ?? '']), ...(guide.table?.headers ?? []), ...groups.flatMap((g) => g.label ?? []), ...cells.flat()];
+      for (const text of texts) {
+        for (const part of splitMixedText(text)) {
+          const stars = part.text.split('*').length - 1;
+          assert.equal(part.japanese ? stars % 2 : stars, 0, `${id}: ${text}`);
+          for (const piece of emphasisSegments(part.text).flatMap((s) => parseFurigana(s.text))) {
+            assert.ok(piece.ruby || !containsKanji(piece.base), `${id}: ${text}`);
+          }
+        }
+      }
+    }
+  }
 });

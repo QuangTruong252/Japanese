@@ -1,14 +1,14 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { getAllKanji, getKanjiVocabIndex } from '@/lib/lookup';
+import { getAllKanji, getKanjiVocabIndex, isKanjiTaughtIn } from '@/lib/lookup';
 import { KanjiGrid } from '@/components/lookup/KanjiGrid';
 import { LookupHeader } from '@/components/lookup/LookupHeader';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { BackLink, ListRow } from '@/components/PaperKit';
 
 export const metadata: Metadata = {
-  title: 'Tra cứu Kanji N5 · MaiPace',
-  description: '169 chữ Kanji N5 Minna no Nihongo kèm âm On, Kun, số nét và từ ghép.',
+  title: 'Tra cứu Kanji · MaiPace',
+  description: 'Chữ Kanji theo Minna no Nihongo kèm âm On, Kun, số nét và từ ghép.',
 };
 
 export default function KanjiLookupPage() {
@@ -19,12 +19,12 @@ export default function KanjiLookupPage() {
   const kanjiTargetIds: Record<string, string[]> = {};
   for (const k of allKanji) {
     const refs = vocabIndex.get(k.character) ?? [];
-    kanjiTargetIds[k.character] = refs.map((r) => r.targetId);
+    kanjiTargetIds[k.character] = refs.filter((r) => isKanjiTaughtIn(k, r.lesson)).map((r) => r.targetId);
   }
 
   const header = (
     <>
-      <LookupHeader title="Kanji" meta="169 chữ N5" />
+      <LookupHeader title="Kanji" meta={`${allKanji.length} chữ`} />
       <ListRow
         href="/luyen-viet?tab=kanji"
         icon={<FeatureIcon name="kanji" />}
