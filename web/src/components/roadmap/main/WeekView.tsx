@@ -23,7 +23,7 @@ function WorkRow({ row, linked }: { row: DayRow; linked: boolean }) {
       <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
         {row.progress ?? noBreak(row.minutes + ' phút')}
       </span>
-      {linked && <ChevronRight className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />}
+      {linked && <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />}
     </>
   );
   return linked && row.workId ? (

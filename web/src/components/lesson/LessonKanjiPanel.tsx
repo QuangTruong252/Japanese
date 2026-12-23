@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { PenLine } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
+import { kanjiHref, writingHref } from '@/lib/origin';
 import { cn } from '@/lib/utils';
 import type { KanjiData } from '@/types/lookup';
 
-function KanjiCard({ kanji }: { kanji: KanjiData }) {
+function KanjiCard({ kanji, lessonNum }: { kanji: KanjiData; lessonNum: number }) {
   const meaning = kanji.meanings.vi[0] ?? '';
 
   return (
     <Link
-      href={`/hoc/tra-cuu/kanji/${encodeURIComponent(kanji.character)}`}
+      href={kanjiHref(kanji.character, `bai-${lessonNum}`)}
       aria-label={`${kanji.character}${kanji.hanviet ? ` (${kanji.hanviet})` : ''}${meaning ? ` — ${meaning}` : ''}`}
       className={cn(
         'flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-border bg-card px-2 py-3 text-center outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring',
@@ -44,7 +45,7 @@ export function LessonKanjiPanel({
   const writeChars = writeSource.map((k) => k.character).join('');
   const writeLink = writeChars ? (
     <Link
-      href={`/luyen-viet/phien?c=${encodeURIComponent(writeChars)}`}
+      href={writingHref(writeChars, `bai-${lessonNum}`)}
       className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 gap-2')}
     >
       <PenLine className="size-4" aria-hidden="true" />
@@ -72,7 +73,7 @@ export function LessonKanjiPanel({
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {fresh.map((k) => (
-              <KanjiCard key={k.character} kanji={k} />
+              <KanjiCard key={k.character} kanji={k} lessonNum={lessonNum} />
             ))}
           </div>
         </section>
@@ -88,7 +89,7 @@ export function LessonKanjiPanel({
           </div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {review.map((k) => (
-              <KanjiCard key={k.character} kanji={k} />
+              <KanjiCard key={k.character} kanji={k} lessonNum={lessonNum} />
             ))}
           </div>
         </section>

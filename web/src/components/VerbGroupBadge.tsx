@@ -3,31 +3,11 @@ import { cn } from '@/lib/utils';
 const DOT: Record<number, string> = { 1: 'bg-verb-1', 2: 'bg-verb-2', 3: 'bg-verb-3' };
 
 /** Nhóm động từ: màu nằm ở chấm tròn, chữ giữ màu chữ chính vì màu verb-N không đủ tương phản làm chữ ở cả hai theme. */
-export function VerbGroupBadge({
-  group,
-  prefix,
-  compact = false,
-}: {
-  group: number;
-  prefix?: string;
-  compact?: boolean;
-}) {
-  if (compact) {
-    return (
-      <span
-        title={`Động từ nhóm ${group}`}
-        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold tabular-nums text-foreground"
-      >
-        <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', DOT[group])} />
-        <span aria-hidden="true">V{group}</span>
-        <span className="sr-only">Động từ nhóm {group}</span>
-      </span>
-    );
-  }
+export function VerbGroupBadge({ group }: { group: number }) {
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-secondary px-2.5 py-0.5 text-xs font-semibold text-foreground">
       <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', DOT[group])} />
-      {prefix}Nhóm {group}
+      Nhóm {group}
     </span>
   );
 }

@@ -12,12 +12,22 @@ import { filterKanjiWithQuery } from '@/lib/kanji-filter';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Accent, BookSpread } from '@/components/PaperKit';
 import { KanjiDetailPanel } from '@/components/lookup/KanjiDetailPanel';
+import { kanjiHref } from '@/lib/origin';
 import { cn } from '@/lib/utils';
 
 const selectLabelClass =
   'flex h-11 items-center gap-1.5 rounded-xl border border-border bg-card pl-3 pr-1 text-sm font-medium';
 const selectClass =
   'h-full min-w-0 rounded-lg bg-transparent pr-1 text-sm font-medium text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring';
+
+function filterParams(query: string, lesson: string, strokes: string, learned: boolean) {
+  const params = new URLSearchParams();
+  if (query.trim()) params.set('q', query.trim());
+  if (lesson !== 'all') params.set('bai', lesson);
+  if (strokes !== 'all') params.set('net', strokes);
+  if (learned) params.set('da_hoc', '1');
+  return params;
+}
 
 interface KanjiGridProps {
   kanjiList: KanjiData[];
@@ -66,13 +76,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
     newStrokes: string,
     newLearned: boolean
   ) => {
-    const params = new URLSearchParams();
-    if (newQuery.trim()) params.set('q', newQuery.trim());
-    if (newLesson !== 'all') params.set('bai', newLesson);
-    if (newStrokes !== 'all') params.set('net', newStrokes);
-    if (newLearned) params.set('da_hoc', '1');
-
-    const str = params.toString();
+    const str = filterParams(newQuery, newLesson, newStrokes, newLearned).toString();
     router.replace(str ? `?${str}` : window.location.pathname, { scroll: false });
   };
 
@@ -137,6 +141,13 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
   const hasActiveFilter =
     query.trim() !== '' || selectedLesson !== 'all' || selectedStrokes !== 'all' || onlyLearned;
 
+  // Mang bộ lọc sang trang chữ để nút quay lại trả đúng danh sách đang xem.
+  const filters = filterParams(query, selectedLesson, selectedStrokes, onlyLearned);
+  const listTu = filters.size ? `loc.${filters}` : null;
+  // Ở PC còn phải giữ chữ đang chọn ở trang phải.
+  const panelParams = new URLSearchParams(filters);
+  if (selectedKanji) panelParams.set('chu', selectedKanji.character);
+
   const left = (
     <div className="space-y-6">
       {header}
@@ -146,6 +157,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
           <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
             type="search"
+            aria-label="Tìm kanji"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Tìm kanji (人, ひと, hito, nhân, người...)"
@@ -256,7 +268,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
             return (
               <Link
                 key={k.character}
-                href={`/hoc/tra-cuu/kanji/${encodeURIComponent(k.character)}`}
+                href={kanjiHref(k.character, listTu)}
                 onClick={selectOnWide(k.character)}
                 aria-current={k.character === selectedChar ? 'true' : undefined}
                 aria-label={`${k.character}${k.hanviet ? ` (${k.hanviet})` : ''} — ${meaning}, bài ${lesson ?? 'N5'}${isLearned ? ', đã học' : ''}`}
@@ -306,7 +318,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
   const right = (
     <aside aria-label="Chi tiết chữ Hán" aria-live="polite" className="hidden lg:block">
       {selectedKanji ? (
-        <KanjiDetailPanel key={selectedKanji.character} kanji={selectedKanji} />
+        <KanjiDetailPanel key={selectedKanji.character} kanji={selectedKanji} tu={`loc.${panelParams}`} />
       ) : (
         <div className="relative flex min-h-96 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border p-8 text-center">
           <p className="font-serif text-xl font-semibold text-foreground">Không có chữ khớp bộ lọc</p>

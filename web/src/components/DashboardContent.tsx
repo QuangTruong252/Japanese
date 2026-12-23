@@ -1,12 +1,15 @@
 'use client';
 
-import { useMemo, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, BookOpen, ChevronRight } from 'lucide-react';
 import { db } from '@/lib/db';
 import { useDueQueue } from '@/lib/use-due-queue';
-import { HomeGate } from '@/components/roadmap/integration/HomeGate';
+import { HomeGate, greetingFor } from '@/components/roadmap/integration/HomeGate';
+import type { FrameBody } from '@/components/roadmap/main/TodayBlock';
+import { useDueClock } from '@/lib/use-due-clock';
+import { BlockSkeleton } from '@/components/roadmap/main/shared';
 import { countLearnedByLesson, pickActiveLesson } from '@/lib/stats';
 import { DEFAULT_SETTINGS, getSettingsSnapshot, subscribeSettings } from '@/lib/settings';
 import { useActiveDrafts } from '@/lib/active-drafts';
@@ -38,6 +41,103 @@ const FALLBACK_COVER: IllustrationAsset = {
   alt: { vi: '' },
 };
 
+/** Bài đang học, suy từ mốc đã khai và số từ đã vào hàng ôn. */
+function useActiveLesson(summaries: LessonSummary[]) {
+  const { learnedThroughLesson } = useSyncExternalStore(subscribeSettings, getSettingsSnapshot, () => DEFAULT_SETTINGS);
+  const vocabTargetIds = useLiveQuery(
+    () => db.reviewItems.where('targetId').startsWith('vocab-').primaryKeys(), [],
+  );
+  const learnedByLesson = useMemo(() => countLearnedByLesson(vocabTargetIds ?? []), [vocabTargetIds]);
+  const number = pickActiveLesson(summaries, learnedByLesson, learnedThroughLesson);
+  const summary = summaries.find((s) => s.number === number) ?? summaries[0];
+  const cover = summary?.cover ?? summaries[0]?.cover ?? FALLBACK_COVER;
+  return { number, summary, cover, learnedThroughLesson, vocabCount: vocabTargetIds?.length ?? 0, loading: vocabTargetIds === undefined };
+}
+
+/** Thẻ "Hôm nay" có tranh; `children` là phần hành động dưới nghĩa. Cha phải `relative` để đặt cành hoa. */
+function TodayCard({
+  lesson: { number, summary, cover },
+  sentences,
+  now,
+  children,
+}: {
+  lesson: ReturnType<typeof useActiveLesson>;
+  sentences?: TodaySentenceItem[];
+  now: Date;
+  children: ReactNode;
+}) {
+  const todaySentence = useMemo(() => pickTodaySentence(sentences, now, number), [sentences, now, number]);
+  const heroJapanese = todaySentence?.jp ?? summary?.jpTitle ?? '';
+  const heroTranslation = todaySentence?.vi ?? summary?.title?.vi ?? '';
+  return (
+    <>
+      <Accent kind="sprig-left" className="-right-5 -top-10 w-32" />
+      <TornCard fill className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:p-0">
+        <div className="min-w-0 md:p-7">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p id="home-today-heading" className="font-serif text-sm font-bold tracking-wide text-primary">/ Hôm nay /</p>
+              <p className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-muted-foreground">
+                <BookOpen className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                Bài {number} · {summary.title.vi}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-start gap-2">
+              {todaySentence && (
+                <SpeakButton text={todaySentence.kana || toKanaSentence(todaySentence.jp)} label={stripFurigana(todaySentence.jp)} iconClassName="size-4" className="size-11 w-11 rounded-full border border-border bg-secondary text-primary hover:bg-accent" />
+              )}
+              <Illustration asset={cover} sizes="64px" eager className="size-16 rounded-lg object-cover md:hidden" />
+            </div>
+          </div>
+          {heroJapanese && (
+            <div className="mt-3">
+              <Furigana text={heroJapanese} className="jp-display w-full text-2xl font-bold text-foreground sm:text-3xl" />
+            </div>
+          )}
+          {heroTranslation && (
+            <p className="mt-2 text-sm italic leading-6 text-muted-foreground">{heroTranslation}</p>
+          )}
+          {children}
+        </div>
+        {/* Thu nhỏ tranh ở phần nhãn trên mobile để câu Nhật có đủ chiều rộng. */}
+        <div className="tilt-hover relative hidden min-h-72 md:block [clip-path:polygon(7%_0,3%_9%,6%_19%,1%_30%,5%_42%,0_53%,4%_65%,1%_77%,5%_89%,2%_100%,100%_100%,100%_0)]">
+          <Illustration
+            asset={cover}
+            eager
+            sizes="(min-width: 1280px) 400px, 45vw"
+            className="absolute inset-0 size-full object-cover dark:brightness-[0.88]"
+          />
+        </div>
+      </TornCard>
+    </>
+  );
+}
+
+/** Khung thẻ Hôm nay cho người đã tham gia Lộ trình: cùng tranh và câu, việc của lộ trình nằm dưới đường kẻ. */
+function EnrolledTodayCard({
+  summaries,
+  lessonExamples = {},
+  body,
+}: {
+  summaries: LessonSummary[];
+  lessonExamples?: Record<number, TodaySentenceItem[]>;
+  body: FrameBody;
+}) {
+  const now = useDueClock();
+  const lesson = useActiveLesson(summaries);
+  // Chưa đọc xong thì bài đang học còn là Bài 1, nút trong thẻ sẽ đổi đích ngay dưới tay người học.
+  if (lesson.loading) return <BlockSkeleton rows={0} />;
+  return (
+    <section aria-labelledby="home-today-heading" className="relative">
+      <TodayCard lesson={lesson} sentences={lessonExamples[lesson.number]} now={now}>
+        <div className="mt-4 border-t border-border pt-4">
+          {typeof body === 'function' ? body({ number: lesson.number, title: lesson.summary.title.vi }) : body}
+        </div>
+      </TodayCard>
+    </section>
+  );
+}
+
 /** Trang chủ khi chưa tham gia Lộ trình: giữ nguyên luồng cũ. */
 function LegacyDashboard({
   summaries,
@@ -48,11 +148,8 @@ function LegacyDashboard({
 }) {
   const queue = useDueQueue();
   const now = queue.now;
-  const { learnedThroughLesson } = useSyncExternalStore(
-    subscribeSettings,
-    getSettingsSnapshot,
-    () => DEFAULT_SETTINGS,
-  );
+  const lesson = useActiveLesson(summaries);
+  const { number: activeLessonNum, summary: activeSummary, learnedThroughLesson } = lesson;
   const batchCount = queue.sessionTargetIds.size;
   const writingDueCount = useLiveQuery(
     () => db.writingCards.where('dueAt').belowOrEqual(now).count(),
@@ -67,21 +164,9 @@ function LegacyDashboard({
   );
   const drafts = useActiveDrafts();
 
-  const vocabTargetIds = useLiveQuery(
-    () => db.reviewItems.where('targetId').startsWith('vocab-').primaryKeys(),
-    [],
-    [] as string[],
-  );
-  const learnedByLesson = useMemo(
-    () => countLearnedByLesson(vocabTargetIds ?? []),
-    [vocabTargetIds],
-  );
-
-  const activeLessonNum = pickActiveLesson(summaries, learnedByLesson, learnedThroughLesson);
-  const activeSummary = summaries.find((s) => s.number === activeLessonNum) ?? summaries[0];
   const isNewUser =
     !queue.hasAnyReviewItem &&
-    (vocabTargetIds?.length ?? 0) === 0 &&
+    lesson.vocabCount === 0 &&
     learnedThroughLesson === 0;
 
   const cta = resolveDashboardCta({
@@ -90,18 +175,6 @@ function LegacyDashboard({
     activeLessonTitle: activeSummary?.title?.vi,
     hasPracticeDraft: drafts.practiceDraft !== null,
   });
-
-  const hour = now.getHours();
-  const greeting = hour < 12 ? 'Chào buổi sáng' : hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
-
-  const coverAsset = activeSummary?.cover ?? summaries[0]?.cover ?? FALLBACK_COVER;
-
-  const todaySentence = useMemo(
-    () => pickTodaySentence(lessonExamples[activeLessonNum], now, activeLessonNum),
-    [lessonExamples, now, activeLessonNum],
-  );
-  const heroJapanese = todaySentence?.jp ?? activeSummary?.jpTitle ?? '';
-  const heroTranslation = todaySentence?.vi ?? activeSummary?.title?.vi ?? '';
 
   const dueSummaryText = [
     queue.totalDueCount > 0 ? `${queue.totalDueCount} mục đến hạn` : null,
@@ -130,57 +203,22 @@ function LegacyDashboard({
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-12 pt-3 sm:px-6 lg:max-w-[1200px] lg:px-8">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{greeting}</h1>
+        <h1 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{greetingFor(now)}</h1>
         <Link href="/ca-nhan" className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring">Tiến độ <ChevronRight className="size-4" aria-hidden="true" /></Link>
       </header>
       <Link href="/lo-trinh" className="inline-flex min-h-11 items-center rounded-full text-sm font-medium text-primary underline-offset-4 hover:underline">Khám phá lộ trình N4</Link>
 
       <BentoGrid className="mt-3 md:mt-4">
         <section aria-labelledby="home-today-heading" className="relative md:col-span-2 lg:col-span-12 xl:col-span-8">
-          <Accent kind="sprig-left" className="-right-5 -top-10 w-32" />
-          <TornCard fill className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:p-0">
-            <div className="min-w-0 md:p-7">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p id="home-today-heading" className="font-serif text-sm font-bold tracking-wide text-primary">/ Hôm nay /</p>
-                  <p className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-muted-foreground">
-                    <BookOpen className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-                    Bài {activeLessonNum} · {activeSummary.title.vi}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-start gap-2">
-                  {todaySentence && (
-                    <SpeakButton text={todaySentence.kana || toKanaSentence(todaySentence.jp)} label={stripFurigana(todaySentence.jp)} iconClassName="size-4" className="size-11 w-11 rounded-full border border-border bg-secondary text-primary hover:bg-accent" />
-                  )}
-                  <Illustration asset={coverAsset} sizes="64px" eager className="size-16 rounded-lg object-cover md:hidden" />
-                </div>
-              </div>
-              {heroJapanese && (
-                <div className="mt-3">
-                  <Furigana text={heroJapanese} className="jp-display w-full text-2xl font-bold text-foreground sm:text-3xl" />
-                </div>
-              )}
-              {heroTranslation && (
-                <p className="mt-2 text-sm italic leading-6 text-muted-foreground">{heroTranslation}</p>
-              )}
-              <Link
-                href={cta.href}
-                className={cn(buttonVariants({ size: 'quiz' }), 'mt-3 w-full font-semibold md:mt-5')}
-              >
-                {cta.ctaText}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </div>
-            {/* Thu nhỏ tranh ở phần nhãn trên mobile để câu Nhật có đủ chiều rộng. */}
-            <div className="tilt-hover relative hidden min-h-72 md:block [clip-path:polygon(7%_0,3%_9%,6%_19%,1%_30%,5%_42%,0_53%,4%_65%,1%_77%,5%_89%,2%_100%,100%_100%,100%_0)]">
-              <Illustration
-                asset={coverAsset}
-                eager
-                sizes="(min-width: 1280px) 400px, 45vw"
-                className="absolute inset-0 size-full object-cover dark:brightness-[0.88]"
-              />
-            </div>
-          </TornCard>
+          <TodayCard lesson={lesson} sentences={lessonExamples[activeLessonNum]} now={now}>
+            <Link
+              href={cta.href}
+              className={cn(buttonVariants({ size: 'quiz' }), 'mt-3 w-full font-semibold md:mt-5')}
+            >
+              {cta.ctaText}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </TodayCard>
 
           <div className="mt-3 flex flex-col gap-2 md:hidden">
             <ListRow href={batchCount > 0 ? cta.reviewHref : '/on-tap'} icon={<FeatureIcon name="review" />} title="Ôn tập đến hạn" detail={isDoneToday ? 'Đã xong phần ôn hôm nay' : dueSummaryText || 'Chưa có mục đến hạn'} />
@@ -310,18 +348,18 @@ export function DashboardContent(props: {
   summaries: LessonSummary[];
   lessonExamples?: Record<number, TodaySentenceItem[]>;
 }) {
-  return <HomeGate legacy={<LegacyDashboard {...props} />} freeStudy={<FreeStudy summaries={props.summaries} />} />;
+  return (
+    <HomeGate
+      legacy={<LegacyDashboard {...props} />}
+      freeStudy={<FreeStudy summaries={props.summaries} />}
+      frame={(body) => <EnrolledTodayCard {...props} body={body} />}
+    />
+  );
 }
 
-/** Cách luyện, phần bài đang học và nháp dở: những lối vào không phụ thuộc lộ trình. */
+/** Cách luyện và phần bài đang học: những lối vào không phụ thuộc lộ trình. */
 function FreeStudy({ summaries }: { summaries: LessonSummary[] }) {
-  const { learnedThroughLesson } = useSyncExternalStore(subscribeSettings, getSettingsSnapshot, () => DEFAULT_SETTINGS);
-  const vocabTargetIds = useLiveQuery(
-    () => db.reviewItems.where('targetId').startsWith('vocab-').primaryKeys(), [], [] as string[],
-  );
-  const learnedByLesson = useMemo(() => countLearnedByLesson(vocabTargetIds ?? []), [vocabTargetIds]);
-  const activeLessonNum = pickActiveLesson(summaries, learnedByLesson, learnedThroughLesson);
-  const activeSummary = summaries.find(s => s.number === activeLessonNum) ?? summaries[0];
+  const { number: activeLessonNum, summary: activeSummary } = useActiveLesson(summaries);
   const parts = activeSummary ? buildParts(activeSummary, activeLessonNum) : [];
   return (
     <div className="space-y-8">
@@ -342,7 +380,6 @@ function FreeStudy({ summaries }: { summaries: LessonSummary[] }) {
           </div>
         </section>
       )}
-      <ActiveDraftRows includeVocab />
     </div>
   );
 }

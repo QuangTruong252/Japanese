@@ -442,7 +442,7 @@ export default function CaNhanPage() {
                   <p className="font-medium text-foreground">Chỉ lưu trên máy</p>
                   {!isSupabaseConfigured() && (
                     <p className="mt-0.5 text-sm text-muted-foreground">
-                      Bản này chưa cấu hình đồng bộ (Supabase) nên chưa đăng nhập được. Tiến độ vẫn lưu an toàn trên máy.
+                      Bản này chưa bật đồng bộ. Tiến độ vẫn lưu trên máy.
                     </p>
                   )}
                 </div>

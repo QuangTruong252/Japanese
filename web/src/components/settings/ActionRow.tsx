@@ -25,7 +25,7 @@ export function ActionRow({
   detail?: ReactNode;
 }) {
   const className =
-    'flex min-h-14 w-full items-start gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50';
+    'flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50';
   const body = (
     <>
       <span
@@ -35,18 +35,13 @@ export function ActionRow({
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        {/* Dòng đầu cao bằng icon và căn giữa dọc: hàng một dòng thẳng tâm với icon, chữ dài xuống dòng thì icon bám dòng đầu. */}
-        <span className="flex min-h-9 items-center">
-          <span className="min-w-0 font-medium text-foreground">{title}</span>
-        </span>
+        <span className="block font-medium text-foreground">{title}</span>
         {detail && <span className="block text-sm text-muted-foreground">{detail}</span>}
       </span>
-      <span className="flex h-9 shrink-0 items-center">
-        <ChevronRight
-          className={cn('size-5 text-muted-foreground transition-transform', expanded && 'rotate-90')}
-          aria-hidden="true"
-        />
-      </span>
+      <ChevronRight
+        className={cn('size-5 shrink-0 text-muted-foreground transition-transform', expanded && 'rotate-90')}
+        aria-hidden="true"
+      />
     </>
   );
 

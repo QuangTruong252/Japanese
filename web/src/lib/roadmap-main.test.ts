@@ -4,7 +4,7 @@ import type { Enrollment, Phase, Work } from './roadmap-contract.ts';
 import { createFixture } from './roadmap-fixtures.ts';
 import {
   changedSettings, choicesFor, dayRows, dayTotals, draftErrors, draftFromEnrollment, examSlack, latestManualEvidence,
-  noBreak, extraReview, clockFor, phaseMilestones, canEnroll, dayContent, enrollCheck, shiftTemplate, remainingMinutes, todayView, visibleWork, weekRange, workAccess, defaultDraft,
+  noBreak, extraReview, clockFor, phaseMilestones, canEnroll, dayContent, enrollCheck, shiftTemplate, remainingMinutes, todayView, visibleWork, weekRange, workAccess, defaultDraft, initialPhase, PHASE_COLLAPSED,
 } from './roadmap-main.ts';
 
 const work = (over: Partial<Work>): Work => ({
@@ -197,4 +197,12 @@ test('review minutes follow the real card count, capped by the day slot', () => 
   assert.equal(remainingMinutes(due), 1);
   assert.equal(remainingMinutes({ ...due, targetIds: Array.from({ length: 80 }, (_, i) => 'c' + i) }), 11);
   assert.equal(remainingMinutes({ ...due, minutes: 5, targetIds: Array.from({ length: 80 }, (_, i) => 'c' + i) }), 5);
+});
+
+test('initialPhase: chưa nhớ, đã nhớ, đã thu gọn, chưa bắt đầu', () => {
+  const phases = [{ id: 'n5' }, { id: 'n4a' }] as unknown as Phase[];
+  assert.equal(initialPhase(null, 'n4a', phases), 'n4a');
+  assert.equal(initialPhase('n5', 'n4a', phases), 'n5');
+  assert.equal(initialPhase(PHASE_COLLAPSED, 'n4a', phases), null);
+  assert.equal(initialPhase(null, null, phases), 'n5');
 });

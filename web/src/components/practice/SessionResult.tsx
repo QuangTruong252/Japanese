@@ -22,7 +22,7 @@ import { CHECKPOINT_PART, lessonSetHref } from '@/lib/lesson-set-core';
 import { practiceConfig, selectPracticeQuestions, type PracticePart } from '@/lib/lesson-set-practice';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
 import { containsJapanese } from '@/lib/japanese';
-import { answerText, userAnswerFor } from '@/lib/practice';
+import { answerText, scoreUnit, userAnswerFor } from '@/lib/practice';
 import type { MatchingMistake, PracticeConfig, PracticeSession, QuestionItem } from '@/types';
 
 const RESULT_SCENE = {
@@ -111,9 +111,10 @@ export function SessionResult({
   }, [router, lessonHref, primaryLesson, practiceHref]);
 
   const handleRetryIncorrect = () => {
-    if (incorrectQuestions.length === 0 || roadmap) return;
+    if (incorrectQuestions.length === 0 || roadmap || loadingMore) return;
+    setMoreError('');
 
-    savePracticeDraft({
+    const saved = savePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
       questions: incorrectQuestions,
       currentIndex: 0,
@@ -129,6 +130,12 @@ export function SessionResult({
         questionCount: incorrectQuestions.length,
       },
     });
+    // Nháp chưa ghi được mà vẫn chuyển trang thì màn phiên sẽ mở nháp cũ hoặc trống.
+    if (!saved) {
+      setMoreError('Không mở được lượt làm lại. Hãy thử lại.');
+      return;
+    }
+    clearNewSessionRequest();
 
     const href = `/luyen-tap/phien?resume=${Date.now()}`;
     router.push(href);
@@ -176,10 +183,30 @@ export function SessionResult({
     }
   };
 
+  // Câu ghép cặp chấm từng cặp nên số mục được chấm có thể nhiều hơn số câu.
+  const questionCount = completedQuestionIds?.length ?? session.totalQuestions;
+  const unit = scoreUnit(session.totalQuestions, questionCount);
+  const checkpointFailed = isCheckpoint && !passed;
+  const opensNewRound = Boolean(roundPart) || checkpointFailed;
+  const retryFirst = !isDue && !roadmap && incorrectQuestions.length > 0;
+  // Hai đường này là việc bắt buộc tiếp theo nên không nhường nút đỏ cho làm lại câu sai.
+  const keepsPrimary = checkpointFailed || config?.source === 'tuan-0';
+  const demoted = retryFirst && !keepsPrimary;
+  const retryLabel = `Làm lại ${incorrectQuestions.length} câu sai`;
+  const primaryLabel = loadingMore
+    ? 'Đang mở…'
+    : roundPart
+      ? `Luyện thêm ${config?.questionCount ?? questionCount} câu mới`
+      : checkpointFailed
+        ? 'Làm lại kiểm tra chốt bài'
+        : config?.source === 'tuan-0'
+          ? 'Về kiểm tra bài 1–14'
+          : config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp';
+
   const minutes = Math.max(1, Math.round(session.durationSeconds / 60));
   // Tốc độ chỉ có nghĩa với phiên chốt bài và bài tập tổng hợp; các phần của Bài tập bài N có độ dài khác nhau.
   const paced = showsPace(config, isDue) && session.totalQuestions > 0 && session.durationSeconds > 0;
-  const durationText = `${minutes} phút` + (paced ? ` · ${Math.round(session.durationSeconds / session.totalQuestions)} giây/câu` : '');
+  const durationText = `${minutes} phút` + (paced ? ` · ${Math.round(session.durationSeconds / questionCount)} giây/câu` : '');
 
   return (
     // Phủ toàn màn như SessionShell: khung phiên đã ẩn menu, nên kết quả không được chừa lề cho sidebar của layout.
@@ -189,8 +216,8 @@ export function SessionResult({
       {/* Thông báo tiếp cận cho Screen Reader */}
       <div role="status" className="sr-only">
         {isDue
-          ? `Đã hoàn thành phiên ôn tập. Đã ôn ${session.totalQuestions} mục, ${session.correctCount} câu đúng.`
-          : `Đã hoàn thành phiên luyện tập. ${session.correctCount} trên ${session.totalQuestions} câu đúng.`}
+          ? `Đã hoàn thành phiên ôn tập. Đã ôn ${session.totalQuestions} mục, ${session.correctCount} ${unit} đúng.`
+          : `Đã hoàn thành phiên luyện tập. ${session.correctCount} trên ${session.totalQuestions} ${unit} đúng.`}
       </div>
 
       <SoftScene
@@ -219,10 +246,10 @@ export function SessionResult({
             <>
               <h1 className="mt-2 font-serif text-2xl font-semibold text-foreground sm:text-3xl">
                 <span className="text-5xl font-bold text-primary">{session.correctCount}</span>
-                <span className="text-4xl font-bold">/{session.totalQuestions}</span> câu đúng
+                <span className="text-4xl font-bold">/{session.totalQuestions}</span> {unit} đúng
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
-                {durationText} · {lessonsLabel}
+                {unit === 'mục' && `${questionCount} câu · `}{durationText} · {lessonsLabel}
               </p>
               {isCheckpoint && (
                 <p
@@ -254,7 +281,7 @@ export function SessionResult({
                   className="w-full font-semibold"
                   onClick={onContinueReview ?? (() => router.push('/on-tap'))}
                 >
-                  Ôn lô tiếp
+                  Ôn tiếp
                   <ArrowRight aria-hidden="true" />
                 </Button>
               ) : blockedReason === 'no-audio' && AUDIO_IMPORT_ENABLED ? (
@@ -272,47 +299,40 @@ export function SessionResult({
                   <ArrowRight aria-hidden="true" />
                 </Button>
               )
-            ) : roundPart ? (
-              <div className="flex flex-col gap-2">
-                {moreError && <p role="alert" className="text-sm text-destructive">✕ {moreError}</p>}
-                <Button
-                  size="quiz"
-                  className="w-full font-semibold"
-                  disabled={loadingMore}
-                  onClick={() => void handlePracticeMore()}
-                >
-                  {loadingMore ? 'Đang mở…' : `Luyện thêm ${config?.questionCount ?? session.totalQuestions} câu mới`}
-                  <ArrowRight aria-hidden="true" />
-                </Button>
-                <Link href={practiceHref} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>
-                  {`Về Bài tập bài ${config!.lessonSet!.lesson}`}
-                </Link>
-              </div>
-            ) : isCheckpoint && !passed ? (
-              <div className="flex flex-col gap-2">
-                {moreError && <p role="alert" className="text-sm text-destructive">✕ {moreError}</p>}
-                <Button
-                  size="quiz"
-                  className="w-full font-semibold"
-                  disabled={loadingMore}
-                  onClick={() => void handlePracticeMore()}
-                >
-                  {loadingMore ? 'Đang mở…' : 'Làm lại kiểm tra chốt bài'}
-                  <ArrowRight aria-hidden="true" />
-                </Button>
-                <Link href={practiceHref} className={buttonVariants({ size: 'quiz', variant: 'outline' })}>
-                  {`Về Bài tập bài ${config!.lessonSet!.lesson}`}
-                </Link>
-              </div>
             ) : (
-              <Button
-                size="quiz"
-                className="w-full font-semibold"
-                onClick={() => router.push(config?.source === 'tuan-0' ? WEEK0_HREF : practiceHref)}
-              >
-                {config?.source === 'tuan-0' ? 'Về kiểm tra bài 1–14' : config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp'}
-                <ArrowRight aria-hidden="true" />
-              </Button>
+              <div className="flex flex-col gap-2">
+                {moreError && <p role="alert" className="text-sm text-destructive">✕ {moreError}</p>}
+                {retryFirst && !keepsPrimary && (
+                  <Button size="quiz" className="w-full font-semibold" disabled={loadingMore} onClick={handleRetryIncorrect}>
+                    {retryLabel}
+                    <ArrowRight aria-hidden="true" />
+                  </Button>
+                )}
+                <Button
+                  size="quiz"
+                  variant={demoted ? 'outline' : 'default'}
+                  className="w-full font-semibold"
+                  disabled={loadingMore}
+                  onClick={
+                    opensNewRound
+                      ? () => void handlePracticeMore()
+                      : () => router.push(config?.source === 'tuan-0' ? WEEK0_HREF : practiceHref)
+                  }
+                >
+                  {primaryLabel}
+                  {!demoted && <ArrowRight aria-hidden="true" />}
+                </Button>
+                {retryFirst && keepsPrimary && (
+                  <Button size="quiz" variant="outline" className="w-full font-semibold" disabled={loadingMore} onClick={handleRetryIncorrect}>
+                    {retryLabel}
+                  </Button>
+                )}
+                {opensNewRound && (
+                  <Link href={practiceHref} className={buttonVariants({ size: 'quiz', variant: retryFirst ? 'ghost' : 'outline' })}>
+                    {`Về Bài tập bài ${config!.lessonSet!.lesson}`}
+                  </Link>
+                )}
+              </div>
             )}
           </div>
         </TornCard>
@@ -386,7 +406,7 @@ export function SessionResult({
         {incorrectQuestions.length === 0 ? (
           <div className="flex items-center gap-2.5 text-sm font-medium text-success">
             <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
-            <span>Đúng tất cả {session.totalQuestions} câu</span>
+            <span>Đúng tất cả {session.totalQuestions} {unit}</span>
           </div>
         ) : (
           <section aria-labelledby="result-review-heading">
@@ -448,8 +468,9 @@ export function SessionResult({
 
         {/* Các dòng điều hướng */}
         <div className="space-y-2">
-          {config?.source === 'weak-points' && <ListRow href="/on-tap/diem-yeu" icon={<FeatureIcon name="weak-points" />} title="V? ?i?m y?u" />}
-          {incorrectQuestions.length > 0 && !roadmap && (
+          {config?.source === 'weak-points' && <ListRow href="/on-tap/diem-yeu" icon={<FeatureIcon name="weak-points" />} title="Về Điểm yếu" />}
+          {isDue && moreError && <p role="alert" className="text-sm text-destructive">✕ {moreError}</p>}
+          {isDue && incorrectQuestions.length > 0 && !roadmap && (
             <ListRow
               icon={<FeatureIcon name="practice" />}
               title="Làm lại câu sai"

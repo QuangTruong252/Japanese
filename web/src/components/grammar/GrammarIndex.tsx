@@ -30,7 +30,7 @@ export function GrammarIndex({
               href={`/hoc/${lessonNum}/ngu-phap/${point.id}`}
               aria-current={current ? 'page' : undefined}
               className={cn(
-                'flex min-h-16 items-start gap-3 rounded-xl border p-3 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring',
+                'flex min-h-16 items-center gap-3 rounded-xl border p-3 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring',
                 current ? 'border-primary/40 bg-accent' : 'border-border bg-card hover:bg-muted/60',
               )}
             >
@@ -50,7 +50,7 @@ export function GrammarIndex({
                   <GrammarMeaning title={point.title.vi} />
                 </span>
               </span>
-              <ChevronRight className="mt-3.5 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
             </Link>
           </li>
         );

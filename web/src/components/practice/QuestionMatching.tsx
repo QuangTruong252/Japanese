@@ -144,7 +144,7 @@ export function QuestionMatching({
     <div
       className="grid grid-cols-2 gap-2"
       role="group"
-      aria-label="Ghép cặp từ vựng và nghĩa tiếng Việt"
+      aria-label={question.context ?? 'Ghép cặp từ vựng và nghĩa tiếng Việt'}
     >
       {Array.from({ length: pairs.length }, (_, i) => {
         const leftItem = leftItems[i];

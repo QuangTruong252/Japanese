@@ -203,13 +203,12 @@ export function resolveNextBatchPlan({
   };
 }
 
-/**
- * Mô tả số mục và số lô còn lại.
- */
-export function describeRemainingBatches(remainingDue: number, batchSize: number): string {
-  if (remainingDue <= 0) return '';
-  const batches = Math.ceil(remainingDue / batchSize);
-  return `Còn ${remainingDue} mục đến hạn cho ${batches > 1 ? `khoảng ${batches} lô sau` : 'lô tiếp theo'}. Mỗi lô tối đa ${batchSize} mục; tạm chưa nạp mục mới cho tới khi ôn kịp.`;
+/** Dòng phụ của thẻ ôn: chỉ nói "x trong y" khi lượt này không ôn hết. */
+export function describeSessionLine(sessionCount: number, totalCount: number, minutes: number | null): string {
+  return [
+    sessionCount < totalCount ? `Ôn ${sessionCount} trong ${totalCount} mục` : null,
+    minutes === null ? null : `khoảng ${minutes} phút`,
+  ].filter(Boolean).join(' · ');
 }
 
 /** Gộp bài 1…N người học khai báo đã học vào tập bài đã có trong lịch ôn. */

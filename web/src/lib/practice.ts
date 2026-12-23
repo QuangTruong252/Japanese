@@ -202,6 +202,11 @@ export function summarizeSession(
   };
 }
 
+/** Đơn vị của điểm số: "mục" khi số mục chấm khác số câu của phiên (mỗi cặp ghép là một mục). */
+export function scoreUnit(gradedCount: number, questionCount: number): 'câu' | 'mục' {
+  return gradedCount === questionCount ? 'câu' : 'mục';
+}
+
 /**
  * Câu sai và câu trả lời của người học cho màn kết quả, gom theo từng câu: một từ có thể vừa
  * hỏi cách đọc vừa hỏi nghĩa trong cùng phiên, gom theo targetId sẽ gán nhầm câu trả lời.

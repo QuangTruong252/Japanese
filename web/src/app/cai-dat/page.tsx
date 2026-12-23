@@ -542,7 +542,7 @@ export default function SettingsPage() {
                 )}
                 {importPreview.answerHistory !== undefined && (
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">L??t tr? l?i:</span>
+                    <span className="text-muted-foreground">Lượt trả lời:</span>
                     <span className="font-medium">{importPreview.answerHistory.length}</span>
                   </div>
                 )}

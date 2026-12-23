@@ -267,6 +267,11 @@
   mask-repeat: repeat-x;
   mask-position: top, bottom;
 }
+/* Nhô 1px theo chiều dọc: khi trang bị thu phóng, mép tranh lộ ra thành đường kẻ mảnh. */
+.paper-tear::before,
+.paper-tear::after {
+  inset: -1px 0;
+}
 .paper-tear::before {
   background: var(--tear-rim);
   mask-image: var(--tear-top-rim), var(--tear-bottom-rim);
@@ -340,6 +345,17 @@
   color: var(--card-foreground);
   -webkit-mask-box-image: var(--tear-paper-shape) 24 fill / 24px round;
   mask-border: var(--tear-paper-shape) 24 fill / 24px round;
+}
+/* Chrome vẽ lệch mảnh phải và dưới của mask 9 mảnh khi trang bị thu phóng, nên phủ đặc lòng thẻ;
+   chừa 9px mỗi bên vì vết xé sâu nhất 8,8px. Chỉ nơi có mask 9 mảnh, nếu không lớp này cắt cụt mép. */
+@supports (-webkit-mask-box-image: none) {
+  .torn-card,
+  .torn-card-shadow::before {
+    mask-image: linear-gradient(#000 0 0);
+    mask-position: center;
+    mask-size: calc(100% - 18px) calc(100% - 18px);
+    mask-repeat: no-repeat;
+  }
 }
 
 /* Japanese typography & Furigana rules */
@@ -495,12 +511,25 @@ input[type="search"]::-webkit-search-decoration {
 
 /* Vân giấy rất nhẹ cho nền màn rộng: noise đen ~3% (sáng) hoặc trắng ~4% (tối). Dưới 768px không có. */
 @media (min-width: 768px) {
+  :root {
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark {
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.08 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
   body {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: var(--paper-grain);
   }
-  .dark body {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.08 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Vùng giữ bản sáng tự tô nền trơn, thanh dính bên trong cũng phải trơn. */
+  .theme-light {
+    --paper-grain: none;
   }
+}
+
+/* Nền đục cùng vân với body cho thanh dính: màu trơn sẽ hiện thành dải lệch màu trên màn rộng. */
+@utility bg-paper {
+  background-color: var(--background);
+  background-image: var(--paper-grain, none);
 }
 
 /*

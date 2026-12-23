@@ -62,14 +62,14 @@ export function Week0Tasks({ tasks, done, today }: { tasks: readonly Week0Task[]
               </span>
             </>
           );
-          if (finished) return <li key={task.id}><p className={cn(rowBox, 'items-center')}>{body}</p></li>;
+          if (finished) return <li key={task.id}><p className={rowBox}>{body}</p></li>;
           if (task.kind === 'vocab') {
-            return <li key={task.id}><Link href={vocabHref(task)} className={cn(rowBox, 'items-center hover:bg-muted/60')}>{body}</Link></li>;
+            return <li key={task.id}><Link href={vocabHref(task)} className={cn(rowBox, 'hover:bg-muted/60')}>{body}</Link></li>;
           }
           if (task.kind === 'listening') {
             return (
               <li key={task.id} className="flex items-stretch gap-2">
-                <Link href={`/hoc/${task.lesson}/bai-tap`} className={cn(rowBox, 'items-center hover:bg-muted/60')}>{body}</Link>
+                <Link href={`/hoc/${task.lesson}/bai-tap`} className={cn(rowBox, 'hover:bg-muted/60')}>{body}</Link>
                 <button
                   type="button"
                   onClick={() => updateWeek0(s => ({ ...s, manual: { ...s.manual, [task.id]: today } }))}
@@ -82,7 +82,7 @@ export function Week0Tasks({ tasks, done, today }: { tasks: readonly Week0Task[]
           }
           return (
             <li key={task.id}>
-              <button type="button" disabled={!!busy} onClick={() => void open(task, false)} className={cn(rowBox, 'items-center hover:bg-muted/60')}>
+              <button type="button" disabled={!!busy} onClick={() => void open(task, false)} className={cn(rowBox, 'hover:bg-muted/60')}>
                 {body}
               </button>
             </li>

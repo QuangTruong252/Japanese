@@ -239,7 +239,7 @@ export function parseAndValidateImport(
   const rawHistory = obj.answerHistory;
   const answerHistory = Array.isArray(rawHistory) ? rawHistory.map(validateAnswerHistoryEntry) : [];
   if (rawHistory !== undefined && (!Array.isArray(rawHistory) || answerHistory.some((entry) => entry === null))) {
-    return { ok: false, code: 'NO_VALID_DATA', error: 'L?ch s? tr? l?i trong b?n sao l?u kh?ng h?p l?. Ch?a nh?p d? li?u.' };
+    return { ok: false, code: 'NO_VALID_DATA', error: 'Lịch sử trả lời trong bản sao lưu không hợp lệ. Chưa nhập dữ liệu.' };
   }
 
   const rawReviewItems = Array.isArray(obj.reviewItems) ? obj.reviewItems : [];
@@ -547,7 +547,7 @@ export async function executeImport(
 
     if (importData.answerHistory !== undefined) {
       if (mode === 'replace') await db.answerHistory.clear();
-      // ID b?t bi?n: nh?p l?i c?ng snapshot kh?ng ??i b?ng ch?ng ?? c? tr?n m?y.
+      // ID bất biến: nhập lại cùng snapshot không đổi bằng chứng đã có trên máy.
       const existingIds = new Set(await db.answerHistory.toCollection().primaryKeys());
       const unique = new Map(importData.answerHistory.map((entry) => [entry.id, entry]));
       await db.answerHistory.bulkAdd([...unique.values()].filter((entry) => !existingIds.has(entry.id)));

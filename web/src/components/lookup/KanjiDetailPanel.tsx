@@ -7,12 +7,13 @@ import { Furigana } from '@/components/Furigana';
 import { SpeakButton } from '@/components/SpeakButton';
 import { KanjiStrokeView } from '@/components/writing/KanjiStrokeView';
 import { buttonVariants } from '@/components/ui/button';
+import { kanjiHref, writingHref } from '@/lib/origin';
 import { cn } from '@/lib/utils';
 
 const speakClass = 'size-11 w-11 rounded-full border border-border bg-secondary text-primary hover:bg-accent';
 
 /** Chi tiết một chữ ở trang phải của sách mở (PC): xem nét, âm đọc, từ ghép mà không rời danh sách. */
-export function KanjiDetailPanel({ kanji }: { kanji: KanjiData }) {
+export function KanjiDetailPanel({ kanji, tu }: { kanji: KanjiData; tu: string }) {
   const lesson = getKanjiLesson(kanji);
   const strokes = getStrokes(kanji.character);
   const facts: [string, string][] = [
@@ -66,14 +67,14 @@ export function KanjiDetailPanel({ kanji }: { kanji: KanjiData }) {
       <div className="flex flex-col gap-2">
         {strokes && (
           <Link
-            href={`/luyen-viet/phien?c=${encodeURIComponent(kanji.character)}`}
+            href={writingHref(kanji.character, tu)}
             className={cn(buttonVariants({ variant: 'default', size: 'quiz' }), 'h-auto min-h-12 w-full py-3 font-semibold')}
           >
             Luyện viết chữ này
           </Link>
         )}
         <Link
-          href={`/hoc/tra-cuu/kanji/${encodeURIComponent(kanji.character)}`}
+          href={kanjiHref(kanji.character, tu)}
           className="inline-flex min-h-11 items-center justify-center rounded-lg text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring"
         >
           Mở trang đầy đủ của chữ này

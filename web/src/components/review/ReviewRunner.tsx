@@ -452,6 +452,7 @@ export function ReviewRunner({
         userAnswers={userAnswers}
         matchingMistakes={matchingMistakes}
         config={config}
+        completedQuestionIds={questions.map((q) => q.id)}
         hasMoreDue={!isPlanLoading && hasMore}
         onContinueReview={onStartNextBatch}
         isPlanLoading={isPlanLoading}

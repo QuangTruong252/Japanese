@@ -9,14 +9,16 @@ import { buttonVariants } from '@/components/ui/button';
 import { SECTION_THUMB } from '@/lib/illustrations';
 import { cn } from '@/lib/utils';
 import type { IllustrationAsset } from '@/types';
-import type { PhaseId, Phase, Milestone } from '@/lib/roadmap-contract';
+import type { Day, PhaseId, Phase, Milestone } from '@/lib/roadmap-contract';
 import {
-  PHASE_COPY, ROUTES, formatDM, formatDay, milestoneLabel, noBreak, phaseMilestones, phaseWeeksLabel, totalWeeks,
+  PHASE_COPY, ROUTES, formatDM, formatDay, initialPhase, milestoneLabel, noBreak, phaseMilestones, phaseWeeksLabel, totalWeeks,
 } from '@/lib/roadmap-main';
 import type { MapProps } from './types';
 import { TopBar, pillLink, useWide } from './shared';
 
 export type MapScreenProps = MapProps & {
+  /** Có khi đã tham gia mà chưa tới ngày bắt đầu. */
+  startsOn?: Day;
   /** Tranh nhỏ từng chặng. Thiếu thì dùng icon đúng chủ đề chặng. */
   art?: Partial<Record<PhaseId, IllustrationAsset>>;
   /** Cụm sách, trà, hoa cạnh tiêu đề. Thiếu thì chỉ còn tiêu đề (từ lg có cành hoa trang trí). */
@@ -75,12 +77,13 @@ function PhaseDetail({
 
 export function RoadmapMap({
   phases, paused, current, expanded, currentWeek, targetWeek, milestones, exam, tentative, onExpand, onWeek,
-  art = PHASE_ART, headerArt, backHref = ROUTES.today, settingsHref = ROUTES.settings,
+  startsOn, art = PHASE_ART, headerArt, backHref = ROUTES.today, settingsHref = ROUTES.settings,
 }: MapScreenProps) {
   const wide = useWide();
   const weeks = totalWeeks(phases);
-  // Trang phải chỉ theo chặng đang mở; chặng hiện tại chỉ có dấu đang học, không tự mở lại sau khi thu gọn.
-  const shown = phases.find(p => p.id === expanded) ?? null;
+  // Thu gọn chỉ có nghĩa trên mobile: trang phải của bản rộng luôn cần một chặng.
+  const openId = wide ? expanded ?? initialPhase(null, current, phases) : expanded;
+  const shown = phases.find(p => p.id === openId) ?? phases[0];
   const detailId = 'phase-detail';
 
   const header = (
@@ -103,6 +106,10 @@ export function RoadmapMap({
             </span>
             <Link href={settingsHref} className={pillLink}>Tiếp tục</Link>
           </>
+        ) : startsOn ? (
+          <span className="inline-flex min-h-9 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-foreground">
+            {noBreak('Bắt đầu ' + formatDM(startsOn))}
+          </span>
         ) : currentWeek !== null ? (
           <span className="inline-flex min-h-9 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-foreground">
             {noBreak('Tuần ' + currentWeek + '/' + weeks)}
@@ -119,7 +126,7 @@ export function RoadmapMap({
       {phases.map((phase, i) => {
         const copy = PHASE_COPY[phase.id];
         const isCurrent = current === phase.id;
-        const open = expanded === phase.id;
+        const open = openId === phase.id;
         const panelId = wide ? detailId : 'phase-panel-' + phase.id;
         return (
           <li key={phase.id} className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2">
@@ -145,8 +152,12 @@ export function RoadmapMap({
                 aria-expanded={open}
                 aria-controls={panelId}
                 aria-current={isCurrent ? 'step' : undefined}
-                onClick={() => onExpand(open ? null : phase.id)}
-                className="flex min-h-[5.5rem] w-full items-center gap-3 rounded-2xl p-3 text-left outline-none transition-colors hover:bg-muted/40 focus-visible:ring-3 focus-visible:ring-ring lg:gap-2"
+                onClick={() => onExpand(open && !wide ? null : phase.id)}
+                className={cn(
+                  'flex min-h-[5.5rem] w-full items-center gap-3 rounded-2xl p-3 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring lg:gap-2',
+                  // Bản rộng: tô chặng đang hiện ở trang phải, vì mũi tên không đổi chiều như trên mobile.
+                  open && wide ? 'bg-accent' : 'hover:bg-muted/40',
+                )}
               >
                 <PhaseArt id={phase.id} asset={art?.[phase.id]} />
                 <span className="min-w-0 flex-1">
@@ -190,15 +201,11 @@ export function RoadmapMap({
     </ol>
   );
 
-  const detail = shown ? (
+  const detail = (
     <section id={detailId} aria-label={PHASE_COPY[shown.id].title} className="rounded-2xl border border-border bg-card p-5 lg:p-6">
       <h2 className="font-serif text-xl font-semibold text-foreground">{PHASE_COPY[shown.id].title}</h2>
       <p className="mb-4 text-muted-foreground">{noBreak(shown.id === 'n5' ? shown.summary : PHASE_COPY[shown.id].scope)}</p>
       <PhaseDetail phase={shown} milestones={milestones} week={targetWeek[shown.id]} onWeek={onWeek} />
-    </section>
-  ) : (
-    <section id={detailId} className="rounded-2xl border border-dashed border-border p-6 text-muted-foreground">
-      Chọn một chặng
     </section>
   );
 

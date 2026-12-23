@@ -27,13 +27,19 @@ Cấu hình gồm mốc bắt đầu theo [01](01-plan.md), giới hạn từ m�
 ## Wireframe Hôm nay và lịch tuần
 
 ~~~
-Hôm nay                                  Lộ trình
+Chào buổi chiều                          Lộ trình
 
 ┌──────────────────────────────────────────────┐
+│ / Hôm nay /                      [loa][tranh]│
+│ Bài 13 · tên bài                             │
+│ Câu tiếng Nhật của ngày                      │
+│ Nghĩa tiếng Việt                             │
+│ ──────────────────────────────────────────── │
 │ Học từ vựng bài 13                           │
 │ Còn khoảng 19 phút                           │
 │ [Tiếp tục học]                               │
 └──────────────────────────────────────────────┘
+Phiên đang dở · Câu 2/20
 
 Việc hôm nay  1/3                      Đổi thời gian
 ✓ Ôn đến hạn                       Đã luyện 20 mục
@@ -44,6 +50,8 @@ Việc hôm nay  1/3                      Đổi thời gian
 Tuần này       T2  T3  T4  T5  T6  T7  CN
 Học bù · 1 việc cần xếp lịch
 ~~~
+
+Thẻ dùng chung khung với trang chủ của người chưa đăng ký; từ tablet, tranh nằm ở nửa phải. Trước ngày bắt đầu, việc chính trong thẻ là ôn thẻ đến hạn, rồi việc đầu tiên của gợi ý tháng 12, rồi bài đang học. Hôm nay không ghi số phút ôn vì màn Ôn tập tính phút theo lượt. Bản thử không đọc dữ liệu học nên dùng thẻ giấy không tranh.
 
 ~~~
 ‹ Lộ trình

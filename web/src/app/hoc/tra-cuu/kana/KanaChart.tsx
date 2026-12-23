@@ -16,6 +16,7 @@ import { StrokeBox, type StrokeBoxHandle } from '@/components/writing/StrokeBox'
 import { StrokeSteps } from '@/components/lookup/StrokeSteps';
 import { buttonVariants } from '@/components/ui/button';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
+import { writingHref } from '@/lib/origin';
 import { cn } from '@/lib/utils';
 
 const TABS: { type: KanaType; sample: string; label: string }[] = [
@@ -94,7 +95,7 @@ function KanaPanel({ cell }: { cell: KanaCell }) {
 
       {strokes && (
         <Link
-          href={`/luyen-viet/phien?c=${encodeURIComponent(cell.kana)}`}
+          href={writingHref(cell.kana, 'kana')}
           className={cn(buttonVariants({ variant: 'default', size: 'quiz' }), 'h-auto min-h-12 w-full py-3 font-semibold')}
         >
           Luyện viết chữ này

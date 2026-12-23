@@ -164,6 +164,7 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
           <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input
             type="search"
+            aria-label="Tìm động từ"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder="Tìm động từ (あう, 行きます, gặp...)"

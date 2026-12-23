@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { TodayBlock } from '@/components/roadmap/main/TodayBlock';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { TodayBlock, type TodayBlockProps } from '@/components/roadmap/main/TodayBlock';
+import { ActiveDraftRows } from '@/components/practice/ActiveDraftRows';
+import { useActiveDrafts } from '@/lib/active-drafts';
 import { ListRow } from '@/components/PaperKit';
 import { buttonVariants } from '@/components/ui/button';
 import { useDueSummary } from '@/lib/use-due-summary';
 import { useDueClock } from '@/lib/use-due-clock';
-import { decemberActivities } from '@/lib/roadmap-december';
+import { lessonAction, pickBeforeStart } from '@/lib/roadmap-december';
 import { WEEK1_TEST_ID } from '@/lib/roadmap-n5';
 import { BlockSkeleton, ErrorNotice } from '@/components/roadmap/main/shared';
 import { useRoadmap, type RoadmapState } from '@/components/roadmap/Provider';
@@ -23,7 +23,7 @@ import {
   keepRestOpen, dayInZone, launchReason, movedTo, planShift, staleResume, startWork, templateFor,
   unplacedOpen, waitingByDay, weekOfPlan,
 } from '@/lib/roadmap-integration';
-import { clockFor, dueMinutes, noBreak, remainingMinutes } from '@/lib/roadmap-main';
+import { clockFor, noBreak, remainingMinutes } from '@/lib/roadmap-main';
 import { isReservedDay } from '@/lib/roadmap-recovery';
 import { cn } from '@/lib/utils';
 import { useAlive, useCalendar, useGuard, useHistory } from './hooks';
@@ -34,7 +34,7 @@ const OPEN = ['pending', 'active', 'blocked'];
  * Khối Hôm nay đã nối dữ liệu: lập ngày khi đã đến ngày, mở phiên sau khi kiểm, panel Đổi thời gian.
  * `freeStudy` là phần học tự do của trang chủ, luôn còn lối vào.
  */
-export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
+export function TodayRoute({ freeStudy, frame }: { freeStudy?: ReactNode; frame?: TodayBlockProps['frame'] }) {
   const env = useRoadmapEnv();
   const { today, plan } = env;
   const rm = useRoadmap(today);
@@ -46,7 +46,8 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
   const template = templateFor(plan, shift, today);
   const rawWeek = weekOfPlan(plan, shift, today);
   // Tổng thẻ đến hạn dùng chung với huy hiệu và /on-tap; 0 thẻ thì không hiện dòng ôn.
-  const dueCount = useDueSummary(useDueClock()).dueNow;
+  const { dueNow: dueCount, loading: dueLoading } = useDueSummary(useDueClock());
+  const { practiceDraft } = useActiveDrafts();
 
   // ---- Lập ngày ----
   const [ensureError, setEnsureError] = useState<{ key: string; failure: Failure } | null>(null);
@@ -205,45 +206,39 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
     rm.snapshot.work.some(w => OPEN.includes(w.status));
   const canRecover = !!enrollment && enrollment.state === 'active' && !!history && (unplacedOpen(history) > 0 ||
     history.snapshots.some(sn => sn.daily.day < today && sn.work.some(w => OPEN.includes(w.status))));
-  const activities = !env.preview && enrollment?.state === 'active' && today < enrollment.start
-    ? decemberActivities(today) : [];
-  const rows: [string, string, string?][] = [
-    ...(activities.length > 0 && dueCount > 0
-      ? [['Ôn ' + dueCount + ' thẻ đến hạn', '/on-tap', noBreak('Khoảng ' + dueMinutes(dueCount) + ' phút')] as [string, string, string]]
-      : []),
-    ...activities,
-  ];
-  return (
-    <div className="space-y-3">
-      {activities.length > 0 && (
-        <section className="space-y-2" aria-label="Học trước lộ trình">
-          <h2 className="text-lg font-semibold">Mục tiêu 31/12 · Xong bài 14</h2>
-          {rows.map(([title, href, detail], i) => i === 0 ? (
-            // Việc đầu tiên là việc nên làm trước: có nút chính, các việc sau là hàng phụ.
-            <div key={href + title} className="space-y-3 rounded-xl border border-border bg-card px-4 py-3">
-              <div>
-                <p className="font-medium text-foreground">{title}</p>
-                {detail && <p className="text-sm text-muted-foreground">{detail}</p>}
-              </div>
-              <Link href={href} className={cn(buttonVariants({ size: 'quiz' }), 'w-full')}>
-                Bắt đầu
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </div>
-          ) : <ListRow key={href + title} href={href} title={title} detail={detail} />)}
-        </section>
-      )}
+  const isBefore = !env.preview && !!enrollment && enrollment.state !== 'ended' && today < enrollment.start;
+  // Chọn việc trước khi biết số thẻ thì nút chính đổi đích sau khi đã hiện.
+  const waitingDue = isBefore && dueLoading;
+  const before = isBefore && !dueLoading
+    ? pickBeforeStart({ day: today, dueCount, hasPracticeDraft: practiceDraft !== null }) : null;
+  const afterMain = (
+    <>
+      {/* Bản thử không đọc nháp thật. */}
+      {!env.preview && <ActiveDraftRows includeVocab />}
       {resume && (
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 text-sm">
           <span className="min-w-0 flex-1">Phiên học dở của ngày {resume.day.slice(8)}/{resume.day.slice(5, 7)}: {resume.title}</span>
           <button
             type="button" disabled={starting === resume.id} onClick={() => onStart(resume)}
-            className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 font-medium text-primary-foreground"
+            className={cn(buttonVariants({ variant: 'outline' }), 'min-h-11 rounded-full px-4')}
           >
             {starting === resume.id ? 'Đang mở' : 'Tiếp tục'}
           </button>
         </div>
       )}
+      {before && before.rest.length > 0 && (
+        <section className="space-y-2 pt-6" aria-labelledby="before-work">
+          <div>
+            <h2 id="before-work" className="text-lg font-semibold text-foreground">Việc hôm nay</h2>
+            <p className="text-sm text-muted-foreground">{noBreak('Mục tiêu 31/12: xong bài 14')}</p>
+          </div>
+          {before.rest.map(([title, href, detail]) => <ListRow key={href + title} href={href} title={title} detail={detail} />)}
+        </section>
+      )}
+    </>
+  );
+  return (
+    <div className="space-y-3">
       {startFailure && (
         <div role="alert" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-foreground">
           <span className="min-w-0 flex-1">{launchReason(startFailure)}</span>
@@ -259,7 +254,10 @@ export function TodayRoute({ freeStudy }: { freeStudy?: ReactNode }) {
         </div>
       )}
       <TodayBlock
-        state={state}
+        frame={frame}
+        beforeAction={before ? lesson => before.primary ?? lessonAction(lesson.number, lesson.title) : undefined}
+        afterMain={afterMain}
+        state={waitingDue ? { status: 'loading' } : state}
         today={today}
         template={template}
         week={rawWeek}

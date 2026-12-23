@@ -1,6 +1,5 @@
 'use client';
 
-import { ReplaceDraftDialog, type PendingReplace } from '@/components/practice/ReplaceDraftDialog';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -19,6 +18,7 @@ import { containsJapanese } from '@/lib/japanese';
 import { useDueClock } from '@/lib/use-due-clock';
 import { Furigana } from '@/components/Furigana';
 import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
+import { ReplaceDraftDialog, type PendingReplace } from '@/components/practice/ReplaceDraftDialog';
 import { parsePairAnswer } from '@/lib/matching-feedback';
 import { BackLink, Chip } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
@@ -203,7 +203,7 @@ export function WeakPointsContent() {
               {improved ? 'Đã cải thiện' : 'Cần luyện'} <span className="ml-1 tabular-nums">{filtered.filter((point) => point.improved === improved).length}</span>
             </Button>)}
           </div>
-          <div className="mt-4 flex min-h-14 items-center justify-between gap-3"><p className="text-sm text-muted-foreground">{filter === 'all' ? 'Gần đây' : TARGET_TYPE_LABEL[filter]}</p><Button variant="ghost" onClick={() => setFilterOpen(true)}><SlidersHorizontal className="size-4" aria-hidden="true" />Lọc</Button></div>
+          <div className="mt-4 flex min-h-14 items-center justify-between gap-3"><p className="text-sm text-muted-foreground">{filter === 'all' ? 'Gần đây' : TARGET_TYPE_LABEL[filter]}</p><Button variant="ghost" className="min-h-11" onClick={() => setFilterOpen(true)}><SlidersHorizontal className="size-4" aria-hidden="true" />Lọc</Button></div>
           {visible.length === 0 ? <p className="py-12 text-center text-muted-foreground">{points.length === 0 ? 'Chưa ghi nhận điểm yếu' : improvedTab ? 'Chưa có mục đã cải thiện' : filter === 'all' && filtered.length > 0 ? 'Đã cải thiện các mục đã ghi nhận' : 'Chưa có mục cần luyện'}</p> : (
             <ul className="divide-y divide-border border-y border-border">
               {visible.map((point) => {
@@ -223,7 +223,7 @@ export function WeakPointsContent() {
       )}
       {(pool.error || study.error) && <div role="alert" className="mt-6 flex flex-wrap items-center gap-3 text-sm"><p>Không tải được nội dung bài học.</p><Button variant="outline" onClick={retry}>Thử lại</Button></div>}
       {startError && <p role="alert" className="mt-4 text-sm text-destructive">{startError}</p>}
-      {data && !data.error && (selected || (!selectedId && visible.length > 0)) && <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-background/95 px-4 py-3 md:bottom-0 md:left-20 lg:left-60">
+      {data && !data.error && (selected || (!selectedId && visible.length > 0)) && <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 border-t border-border bg-paper px-4 py-3 md:bottom-0 md:left-20 lg:left-60">
         <div className="mx-auto max-w-xl"><Button size="quiz" className="w-full font-semibold" disabled={!ready || practiceQuestions.length === 0 || starting} onClick={() => requestPractice(Date.now())}>
           {starting ? 'Đang mở phiên…' : !ready ? 'Đang chuẩn bị…' : selected ? 'Luyện mục này' : `Luyện ${practiceQuestions.length} mục`}<ArrowRight aria-hidden="true" />
         </Button>{ready && practiceQuestions.length === 0 && <p className="mt-2 text-center text-xs text-muted-foreground">Chưa có câu phù hợp với phạm vi đã học và audio trên máy.</p>}</div>

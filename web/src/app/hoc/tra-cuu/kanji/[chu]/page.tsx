@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BookOpen, ChevronRight, Info, Pencil } from 'lucide-react';
+import { BookOpen, Info, Pencil } from 'lucide-react';
 import { BookmarkButton } from '@/components/BookmarkButton';
 import {
   getAllKanji,
@@ -13,10 +12,11 @@ import {
 import { Furigana } from '@/components/Furigana';
 import { SpeakButton } from '@/components/SpeakButton';
 import { FeatureIcon } from '@/components/FeatureIcon';
-import { BackLink, ListRow, SectionHeader } from '@/components/PaperKit';
+import { SectionHeader } from '@/components/PaperKit';
 import { KanjiStrokeView } from '@/components/writing/KanjiStrokeView';
 import { getStrokes } from '@/lib/strokes';
 import { stripFurigana, toKanaSentence } from '@/lib/japanese';
+import { KanjiBack, SimilarLink, WriteRow } from './OriginLinks';
 
 const speakClass = 'size-11 w-11 rounded-full border border-border bg-secondary text-primary hover:bg-accent';
 const listClass ='divide-y divide-border overflow-hidden rounded-xl border border-border bg-card';
@@ -68,7 +68,7 @@ export default async function KanjiDetailPage({
 
   return (
     <main className="mx-auto w-full max-w-3xl space-y-8 px-4 pb-24 pt-2 sm:px-6 md:pb-12 lg:px-8">
-      <BackLink href="/hoc/tra-cuu/kanji" label="Tra cứu kanji" />
+      <KanjiBack />
 
       <section className="flex items-center gap-4 sm:gap-6">
         {/* Chưa có dữ liệu nét thì giữ ô tĩnh, kẻ chữ thập mờ giống ô luyện viết để nhận ra khung chữ */}
@@ -113,12 +113,7 @@ export default async function KanjiDetailPage({
       </section>
 
       {strokes && (
-        <ListRow
-          href={`/luyen-viet/phien?c=${encodeURIComponent(kanji.character)}`}
-          icon={<FeatureIcon name="kanji" />}
-          title="Luyện viết chữ này"
-          detail={`${kanji.strokes} nét`}
-        />
+        <WriteRow char={kanji.character} icon={<FeatureIcon name="kanji" />} detail={`${kanji.strokes} nét`} />
       )}
 
       <section aria-labelledby="kanji-readings">
@@ -209,11 +204,7 @@ export default async function KanjiDetailPage({
               const simData = getKanjiByChar(simChar);
 
               return (
-                <Link
-                  key={simChar}
-                  href={`/hoc/tra-cuu/kanji/${encodeURIComponent(simChar)}`}
-                  className="flex min-h-14 items-center gap-3 rounded-xl border border-border bg-card p-3 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring"
-                >
+                <SimilarLink key={simChar} char={simChar}>
                   <span
                     lang="ja"
                     className="jp-display flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-2xl font-semibold leading-none text-accent-foreground"
@@ -226,8 +217,7 @@ export default async function KanjiDetailPage({
                     </span>
                     <span className="block text-sm text-muted-foreground">{simData?.meanings.vi[0] ?? ''}</span>
                   </span>
-                  <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                </Link>
+                </SimilarLink>
               );
             })}
           </div>

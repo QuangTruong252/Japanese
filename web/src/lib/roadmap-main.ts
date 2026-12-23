@@ -93,6 +93,15 @@ export const milestoneLabel = (m: Milestone): string => m.id.startsWith('mock') 
 
 export const totalWeeks = (phases: readonly Phase[]): number => phases[phases.length - 1].weeks[1];
 
+/** Giá trị nhớ khi người học thu gọn, để khác với "chưa từng chọn". */
+export const PHASE_COLLAPSED = 'none';
+
+/** Chặng mở sẵn: đã nhớ, rồi chặng hiện tại, rồi chặng đầu (chưa bắt đầu hoặc chưa tham gia). */
+export function initialPhase(stored: string | null, current: PhaseId | null, phases: readonly Phase[]): PhaseId | null {
+  if (stored === PHASE_COLLAPSED) return null;
+  return phases.find(p => p.id === stored)?.id ?? current ?? phases[0].id;
+}
+
 // ---- Việc trong ngày ----
 
 const left = (work: Work): number =>
@@ -112,7 +121,7 @@ export function remainingMinutes(work: Work): number {
 /** Số thẻ còn lại của việc. */
 export const cardsLeft = left;
 /** Phút ước cho `count` thẻ đến hạn: cùng bảng giây với /on-tap (thẻ chọn nghĩa), không có hằng số riêng. */
-export const dueMinutes = (count: number): number =>
+const dueMinutes = (count: number): number =>
   estimateReviewMinutes(Array.from({ length: count }, (_, i) => ({ type: 'mc' as const, targetId: String(i) })));
 
 /** "7/15" khi việc có mục tiêu; ngược lại null (không dựng tiến độ giả). */

@@ -77,7 +77,7 @@ function VocabBadges({ w }: { w: VocabWord }) {
   const group = VERB_GROUP[w.type];
   return (
     <>
-      {group && <VerbGroupBadge group={group} compact />}
+      {group && <VerbGroupBadge group={group} />}
       {w.type === 'adjective-na' && <AdjectiveNaBadge />}
     </>
   );
@@ -417,7 +417,7 @@ export function LessonTabs({
     <Tabs ref={rootRef} value={tab} onValueChange={(v) => onTabChange(v as TabValue)} className="scroll-mt-11">
       <div
         ref={barRef}
-        className="sticky top-11 z-10 -mx-4 border-b border-border bg-background/95 px-4 py-2 backdrop-blur sm:mx-0 sm:px-0"
+        className="sticky top-11 z-10 -mx-4 border-b border-border bg-paper px-4 py-2 sm:mx-0 sm:px-0"
       >
         <TabsList>
           {tabs.map(({ value, label }) => (
@@ -578,7 +578,7 @@ export function LessonTabs({
                               <span className="jp text-lg font-semibold text-foreground">
                                 <Furigana text={w.word} />
                               </span>
-                              {group && <VerbGroupBadge group={group} compact />}
+                              {group && <VerbGroupBadge group={group} />}
                               {w.type === 'adjective-na' && <AdjectiveNaBadge />}
                             </div>
                             {settings.showPitchAccent && primaryPitch !== undefined && (

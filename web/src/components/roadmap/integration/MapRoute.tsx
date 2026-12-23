@@ -13,7 +13,7 @@ import type { Day, PhaseId } from '@/lib/roadmap-contract';
 import {
   planShift, resolveMapQuery, shiftWeek, snapshotMap, waitingByDay,
 } from '@/lib/roadmap-integration';
-import { addDays, phaseOfWeek } from '@/lib/roadmap-main';
+import { PHASE_COLLAPSED, addDays, initialPhase, phaseOfWeek } from '@/lib/roadmap-main';
 import { weekOf } from '@/lib/roadmap-progress';
 import { weekScope } from '@/lib/roadmap-weekly-write';
 import { expandedKeyOf, findScenario, previewAllowed } from '@/lib/roadmap-preview-catalog';
@@ -26,18 +26,14 @@ function expandedKey() {
   const id = new URLSearchParams(window.location.search).get('scenario');
   return previewAllowed() && id && findScenario(id) ? expandedKeyOf(id) : EXPANDED_KEY;
 }
-const PHASES: readonly PhaseId[] = ['n5', 'n4a', 'n4b', 'practice'];
-
-function readExpanded(): PhaseId | null {
+function readExpanded(): string | null {
   try {
-    const v = window.sessionStorage.getItem(expandedKey());
-    return PHASES.includes(v as PhaseId) ? (v as PhaseId) : null;
+    return window.sessionStorage.getItem(expandedKey());
   } catch { return null; }
 }
 function writeExpanded(phase: PhaseId | null) {
   try {
-    if (phase) window.sessionStorage.setItem(expandedKey(), phase);
-    else window.sessionStorage.removeItem(expandedKey());
+    window.sessionStorage.setItem(expandedKey(), phase ?? PHASE_COLLAPSED);
   } catch { /* Chỉ mất việc nhớ chặng đang mở. */ }
 }
 
@@ -59,7 +55,7 @@ export function MapRoute() {
   const rm = useRoadmap(today);
   const enrollment = rm.status === 'ready' || rm.status === 'empty' ? rm.enrollment : null;
   const hist = useHistory(rm.actions, enrollment?.id ?? null);
-  const [expanded, setExpanded] = useState<PhaseId | null>(readExpanded);
+  const [stored, setStored] = useState(readExpanded);
   // Ngày mở panel Xếp bù (null: đóng).
   const [recoverDay, setRecoverDay] = useState<Day | null>(null);
   const calendar = useCalendar(enrollment, hist.history);
@@ -147,13 +143,14 @@ export function MapRoute() {
         phases={phases}
         paused={enrollment?.state === 'paused'}
         current={current}
-        expanded={expanded}
+        expanded={initialPhase(stored, current, phases)}
+        startsOn={enrollment && enrollment.state !== 'ended' && today < enrollment.start ? enrollment.start : undefined}
         currentWeek={currentWeek}
         targetWeek={targetWeek}
         milestones={shift ? plan.milestones.map(m => ({ ...m, date: addDays(m.date, shift) })) : plan.milestones}
         exam={enrollment?.exam ?? plan.exam}
         tentative={enrollment?.tentative ?? plan.tentative}
-        onExpand={phase => { setExpanded(phase); writeExpanded(phase); }}
+        onExpand={phase => { setStored(phase ?? PHASE_COLLAPSED); writeExpanded(phase); }}
         onWeek={(_, week) => { env.go('/lo-trinh?tuan=' + week); }}
       />
     </>

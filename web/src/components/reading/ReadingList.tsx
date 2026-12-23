@@ -244,7 +244,7 @@ export function ReadingList() {
               {/* Chưa chọn mốc thì bộ lọc luôn mở và nhãn "Đã học đến bài" là tiêu đề duy nhất; nút thu gọn chỉ có nghĩa khi đã có mốc. */}
               {scope && (
                 <Button type="button" variant="outline" size="quiz" className="justify-between lg:hidden" aria-expanded={filtersOpen} aria-controls="reading-filters" onClick={() => setFiltersOpen((v) => !v)}>
-                  <span>{`Đến bài ${scope.lesson} · ${scope.minCoverage}% · ≤${scope.maxNewGrammar} mẫu`}</span>
+                  <span>{`Bộ lọc · Đến bài ${scope.lesson}`}</span>
                   <ChevronRight className={cn('transition-transform', filtersOpen && 'rotate-90')} aria-hidden="true" />
                 </Button>
               )}

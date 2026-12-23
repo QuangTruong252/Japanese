@@ -91,7 +91,7 @@ type BackTarget = { href: string; label: string; onClick?: MouseEventHandler<HTM
  */
 export function BackLink({ href, label, onClick }: BackTarget) {
   return (
-    <div className="sticky top-0 z-20 -mx-4 mb-1 flex h-11 items-center bg-background/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+    <div className="sticky top-0 z-20 -mx-4 mb-1 flex h-11 items-center bg-paper px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
       <Link
         href={href}
         onClick={onClick}
@@ -187,7 +187,7 @@ export function SectionHeader({
 }
 
 /**
- * Dòng giấy: cả dòng là link; icon và chevron bám dòng đầu khi chữ xuống dòng.
+ * Dòng giấy: cả dòng là link; icon và chevron căn giữa theo cả khối chữ, kể cả khi chữ xuống dòng.
  * Không có `href` thì là nút (việc phải chạy trước khi điều hướng, ví dụ ghi nháp).
  */
 export function ListRow({
@@ -206,7 +206,7 @@ export function ListRow({
   className?: string;
 }) {
   const rowClass = cn(
-    'surface flex min-h-14 w-full items-start gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring',
+    'surface flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring',
     className,
   );
   const body = (
@@ -220,15 +220,10 @@ export function ListRow({
         </span>
       )}
       <span className="min-w-0 flex-1">
-        {/* Dòng đầu cao bằng icon và căn giữa dọc: hàng một dòng thẳng tâm với icon, chữ dài xuống dòng thì icon bám dòng đầu. */}
-        <span className="flex min-h-9 items-center">
-          <span className="min-w-0 font-medium text-foreground">{title}</span>
-        </span>
+        <span className="block font-medium text-foreground">{title}</span>
         {detail && <span className="block text-sm text-muted-foreground">{detail}</span>}
       </span>
-      <span className="flex h-9 shrink-0 items-center">
-        <ChevronRight className="size-5 text-muted-foreground" aria-hidden="true" />
-      </span>
+      <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
     </>
   );
   return href ? (

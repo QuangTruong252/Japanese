@@ -1,6 +1,7 @@
 import { dialogueAnchorId } from '@/lib/kaiwa';
 import { AVAILABLE_N5_LESSONS, loadLessonData } from '@/lib/lessons';
 import { getAllKanji } from '@/lib/lookup';
+import { kanjiHref } from '@/lib/origin';
 import { vocabTargetId } from '@/lib/vocab-filter';
 import { BookmarksContent, type BookmarkCatalogEntry } from './BookmarksContent';
 
@@ -50,7 +51,7 @@ export default async function BookmarksPage() {
     catalog[`kanji:${k.character}`] = {
       jp: k.character,
       vi: k.meanings.vi.join(', '),
-      href: `/hoc/tra-cuu/kanji/${encodeURIComponent(k.character)}`,
+      href: kanjiHref(k.character, 'so-tay'),
       ...(k.hanviet ? { sub: k.hanviet } : {}),
     };
   }

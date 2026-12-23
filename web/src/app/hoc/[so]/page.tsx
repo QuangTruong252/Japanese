@@ -58,7 +58,7 @@ export default async function LessonDetailPage({
                 className="-mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full md:col-start-1 md:row-span-2 md:row-start-1 md:self-start"
               />
             )}
-            <PaperCloud className={cn('w-fit max-w-full md:col-start-2 md:row-start-1 md:self-end', lesson.cover && '-mt-1.5 md:mt-0 lg:-mt-1.5')}>
+            <PaperCloud className={cn('w-fit max-w-full md:col-start-2 md:row-start-1 md:self-end', lesson.cover && '-mt-1.5 md:mt-0 lg:mt-3')}>
               <p className="text-sm font-bold tracking-wide text-primary">Bài {lesson.number}</p>
               {lesson.jpTitle && (
                 <Furigana

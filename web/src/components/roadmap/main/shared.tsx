@@ -12,7 +12,7 @@ import { STATUS_LABEL } from '@/lib/roadmap-main';
 /** Thanh quay lại dính đầu vùng cuộn, thêm một thao tác phụ bên phải (BackLink chung không có chỗ này). */
 export function TopBar({ href, label, action }: { href: string; label: string; action?: ReactNode }) {
   return (
-    <div className="sticky top-0 z-20 -mx-4 mb-1 flex h-11 items-center justify-between gap-3 bg-background/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+    <div className="sticky top-0 z-20 -mx-4 mb-1 flex h-11 items-center justify-between gap-3 bg-paper px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
       <Link
         href={href}
         className="-ml-2 inline-flex min-h-11 items-center gap-0.5 rounded-lg px-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
@@ -101,4 +101,4 @@ export function useWide(): boolean {
 
 /** Dòng giấy không phải link (việc xem trước chưa có ID). Cùng khung với ListRow. */
 export const rowBox =
-  'flex min-h-14 w-full items-start gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring';
+  'flex min-h-14 w-full items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring';

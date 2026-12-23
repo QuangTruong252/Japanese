@@ -5,7 +5,7 @@ import {
   collectTargetIds,
   countByTargetType,
   describeNextReviews,
-  describeRemainingBatches,
+  describeSessionLine,
   lessonFromTargetId,
   overdueDays,
   planReviewBatch,
@@ -182,17 +182,11 @@ test('withDeclaredLessons gộp bài 1..N, không trùng, xếp tăng dần', ()
   assert.deepEqual(withDeclaredLessons([5], 0), [5]);
 });
 
-test('describeRemainingBatches mô tả chính xác số mục và số lô còn lại', () => {
-  assert.equal(describeRemainingBatches(0, 20), '');
-  assert.equal(describeRemainingBatches(-5, 20), '');
-  assert.equal(
-    describeRemainingBatches(15, 20),
-    'Còn 15 mục đến hạn cho lô tiếp theo. Mỗi lô tối đa 20 mục; tạm chưa nạp mục mới cho tới khi ôn kịp.',
-  );
-  assert.equal(
-    describeRemainingBatches(45, 20),
-    'Còn 45 mục đến hạn cho khoảng 3 lô sau. Mỗi lô tối đa 20 mục; tạm chưa nạp mục mới cho tới khi ôn kịp.',
-  );
+test('describeSessionLine chỉ nói "x trong y" khi lượt không ôn hết', () => {
+  assert.equal(describeSessionLine(20, 26, 2), 'Ôn 20 trong 26 mục · khoảng 2 phút');
+  assert.equal(describeSessionLine(26, 26, 2), 'khoảng 2 phút');
+  assert.equal(describeSessionLine(20, 26, null), 'Ôn 20 trong 26 mục');
+  assert.equal(describeSessionLine(5, 5, null), '');
 });
 
 test('planReviewBatch: chia liên tiếp các lô cho tới khi hết mục đến hạn', () => {

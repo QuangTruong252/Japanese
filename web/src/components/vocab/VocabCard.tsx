@@ -159,7 +159,7 @@ export function VocabCard({
             <SpeakButton text={word.kana} label={surface} className="bg-secondary text-primary" />
           </div>
           <div className="pointer-events-none flex flex-1 flex-col items-center justify-center gap-1 px-4 py-16 text-center sm:px-8">
-            {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} compact />}
+            {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} />}
             {word.type === 'adjective-na' && <AdjectiveNaBadge />}
             <div className={cn('max-w-full font-bold', wordSizeClass(surface, FRONT_TIERS, 'text-xl'))}>
               <Furigana text={surface} zoomable={false} className="jp-display justify-center leading-tight!" />
@@ -223,7 +223,7 @@ export function VocabCard({
               )}
               {(word.verbGroup || word.type === 'adjective-na') && (
                 <div className="flex flex-wrap items-center justify-center gap-1.5 lg:justify-start">
-                  {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} compact />}
+                  {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} />}
                   {word.type === 'adjective-na' && <AdjectiveNaBadge />}
                 </div>
               )}

@@ -68,7 +68,7 @@ không bị ngắt (`電車で 会社へ / 行きます。`, không bao giờ `�
 không tự ngắt câu tiếng Nhật ở chỗ khác.
 
 **Chữ dài.** Hàng nhãn + chữ dài xếp chồng khi thiếu chỗ (`flex-wrap`), căn trái, rộng hết. Không cắt
-hay `line-clamp` nội dung học. Icon và chevron giữ kích thước, bám dòng đầu. Furigana phóng to
+hay `line-clamp` nội dung học. Icon và chevron của hàng giữ kích thước, căn giữa theo cả khối chữ. Furigana phóng to
 (`--furigana-scale` 1.5) không được làm vỡ bố cục.
 
 **Chữ giao diện tối giản.**
@@ -136,7 +136,7 @@ Trong `PaperKit.tsx`:
 | `PartRow` | Các phần của bài | Ô icon 40 px, tiêu đề + số liệu cùng hàng (số liệu `text-sm text-muted-foreground`), ảnh nhỏ 48 px trong khung `bg-secondary`. |
 | `ListRow` (nút) | Việc phải chạy trước khi đi tiếp | Như `ListRow` nhưng không có `href` → render `<button>` (ví dụ ghi nháp rồi mới điều hướng). |
 | `PageTitle` | Đầu màn không có tranh | Nút quay lại (`BackLink`) cho trang con, tiêu đề serif, một dòng số liệu. Màn có tranh thì dùng `SoftScene` + `PaperCloud` như Home. |
-| `BackLink` | Quay lại từ trang con | Chữ nhỏ xám `‹ …` trên thanh cao 44 px dính đầu vùng cuộn (`sticky top-0`, nền `background/95`), luôn bấm được dù đã cuộn xa. Màn có tranh đặt nó trước `SoftScene`. Thanh dính khác trên cùng trang đặt `top-11` để nằm dưới. |
+| `BackLink` | Quay lại từ trang con | Chữ nhỏ xám `‹ …` trên thanh cao 44 px dính đầu vùng cuộn (`sticky top-0`, nền `bg-paper` cùng vân giấy với trang), luôn bấm được dù đã cuộn xa. Màn có tranh đặt nó trước `SoftScene`. Thanh dính khác trên cùng trang đặt `top-11` để nằm dưới. |
 | `Chip` | Lọc, chọn nhanh | Viên thuốc cao 44 px, `aria-pressed`; chọn = nền sakura chữ đỏ. Hàng chip xuống dòng hoặc cuộn ngang, không co chữ. |
 | `BentoGrid` / `Tile` | Lưới thẻ màn tổng quan (`md`+) | `Tile span={4–12}` cột ở `lg`, `full` chiếm 2 cột ở `md`; `bleed` bỏ padding khi nội dung tràn mép; `interactive` thêm vệt sáng theo chuột. Dưới `md` không áp lưới. |
 | `BookSpread` | Hai trang sách (`lg`+) | `leftWidth` `narrow` (trang trái tối thiểu 16.5rem) hoặc `wide`; `sticky` giữ một trang khi cuộn, `stickyTop` khi có `BackLink` dính. Dưới `lg` xếp dọc. |
@@ -227,7 +227,7 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 |---|---|---|
 | Lộ trình N4 `/lo-trinh` | **v3** — G1 duyệt 17/12/2026, tổng quan và mở chặng. Chưa triển khai | [Quy tắc chung cho các màn Lộ trình và hai mockup](design/lo-trinh/README.md) |
 | Kiểm tra bài 1–14 `/lo-trinh/tuan-0` | **v3** — đã code 18/12/2026 theo khuôn màn Lộ trình, không có mockup riêng, chờ G2. Từ 21/12/2026 nằm ở đầu tuần 1: lối vào và hàng đợi "Ôn theo kết quả" hiện dưới "Việc hôm nay" (không còn là khối riêng trước ngày bắt đầu) | — |
-| Hôm nay `/`, AppNav | **v3** — nav G1 đã duyệt 2026-10-27, chờ review G2 đợt nav | `design/navigation/`, tham chiếu trước: `design/home/` |
+| Hôm nay `/`, AppNav | **v3** — nav G1 đã duyệt 2026-10-27, chờ review G2 đợt nav. Người đã vào Lộ trình dùng cùng thẻ có tranh (bố cục duyệt 22/12/2026, chờ G2) | `design/navigation/`, tham chiếu trước: `design/home/` |
 | `/hoc` | **v3** — G2 đã duyệt 2026-10-20 (lộ trình thẻ tranh so le, không có mockup ảnh) | `design/hoc/sketch-lo-trinh.png`, `as-built-*` |
 | `/hoc/[so]` | **v3** — G2 đã duyệt 2026-10-19 (tab Từ vựng · Ngữ pháp, lưới/danh sách) | `design/bai/mockup-v2-*` |
 | `/hoc/[so]/tu-vung` | **v3** — G2 trước đã duyệt; cập nhật mặt sau flashcard 2026-11-04 theo G1: ảnh lớn, câu kana riêng hàng, bản dịch nền nhẹ không nhãn, ẩn thanh cuộn nhưng vẫn cuộn được; chờ G2 cho thay đổi này | `design/tu-vung/` |

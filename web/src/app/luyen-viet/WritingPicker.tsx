@@ -201,7 +201,7 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
 
             <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
               {/* Bảng kana dài hơn một màn: thanh tab dính ngay dưới thanh quay lại để đổi Hiragana/Katakana ở bất cứ đâu. */}
-              <div className="sticky top-11 z-10 -mx-4 bg-background/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
+              <div className="sticky top-11 z-10 -mx-4 bg-paper px-4 py-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
                 <TabsList className="w-full max-w-md">
                   {TABS.map(({ type, sample, label }) => (
                     <TabsTab key={type} value={type} className="flex items-center justify-center gap-2">
@@ -412,7 +412,7 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
       {/* Dưới md vùng cuộn chừa pb-28 (sm: pb-32) cho AppNav cao ~75px + vùng an toàn, và sticky dừng ở mép trong padding đó:
           bù phần dư (37px, sm: 53px) để thanh nằm sát trên nav. Từ md nav là rail/thanh bên, vùng cuộn không có padding.
           Từ lg nút nằm ở bảng bên phải nên thanh này ẩn. */}
-      <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)-37px)] z-10 -mx-4 bg-background/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:bottom-[calc(env(safe-area-inset-bottom,0px)-53px)] sm:px-6 md:bottom-0 md:flex md:items-center md:gap-4 lg:hidden">
+      <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)-37px)] z-10 -mx-4 bg-paper px-4 py-2 sm:-mx-6 sm:bottom-[calc(env(safe-area-inset-bottom,0px)-53px)] sm:px-6 md:bottom-0 md:flex md:items-center md:gap-4 lg:hidden">
         <p className="hidden min-w-0 flex-1 truncate text-sm text-muted-foreground md:block" aria-live="polite">
           Đã chọn {chosen.length} chữ
           {chosen.length > 0 && (

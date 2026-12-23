@@ -138,7 +138,7 @@ export function AccountSection({ onNotify }: { onNotify: (notice: SettingsNotice
                 <p className="text-sm text-muted-foreground">
                   {isSupabaseConfigured()
                     ? 'Đăng nhập để đồng bộ giữa các thiết bị'
-                    : 'Chưa thiết lập kết nối Supabase'}
+                    : 'Bản này chưa bật đồng bộ'}
                 </p>
               </div>
             </div>

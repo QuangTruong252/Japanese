@@ -21,6 +21,7 @@ import { db } from '@/lib/db';
 import { Rating } from '@/lib/fsrs';
 import { REVIEW_COMPLETE_ART } from '@/lib/illustrations';
 import { getStrokes, hasStrokes } from '@/lib/strokes';
+import { originBack } from '@/lib/origin';
 import { speak } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import {
@@ -35,6 +36,7 @@ import {
 import { kanaInfo, parseWritingChars, type KanjiWritingInfo } from '@/lib/writing-ui';
 
 type KanjiInfoMap = Record<string, KanjiWritingInfo>;
+type Back = { href: string; label: string };
 
 const LEARN_MODES: StrokeBoxMode[] = ['watch', 'trace', 'guided'];
 const STEP_LABELS = ['Xem', 'Tô', 'Gợi ý', 'Tự viết'];
@@ -157,7 +159,7 @@ function KanjiPrompt({ info, className }: { info: KanjiWritingInfo; className?: 
   );
 }
 
-function SessionDone({ records, kanjiInfo }: { records: WrittenChar[]; kanjiInfo: KanjiInfoMap }) {
+function SessionDone({ records, kanjiInfo, back }: { records: WrittenChar[]; kanjiInfo: KanjiInfoMap; back: Back }) {
   const router = useRouter();
   return (
     <SessionShell>
@@ -167,7 +169,7 @@ function SessionDone({ records, kanjiInfo }: { records: WrittenChar[]; kanjiInfo
           variant="ghost"
           size="icon"
           className="size-11 shrink-0 rounded-full border border-border bg-secondary text-muted-foreground hover:bg-muted hover:text-foreground"
-          onClick={() => router.push('/luyen-viet')}
+          onClick={() => router.push(back.href)}
           aria-label="Thoát phiên"
         >
           <X className="size-5" aria-hidden="true" />
@@ -200,15 +202,15 @@ function SessionDone({ records, kanjiInfo }: { records: WrittenChar[]; kanjiInfo
         </ul>
       </div>
       <div className="shrink-0 pb-4 pt-2">
-        <Link href="/luyen-viet" className={cn(buttonVariants({ size: 'quiz' }), 'w-full font-semibold')}>
-          Về Luyện viết
+        <Link href={back.href} className={cn(buttonVariants({ size: 'quiz' }), 'w-full font-semibold')}>
+          Về {back.label}
         </Link>
       </div>
     </SessionShell>
   );
 }
 
-function WritingRunner({ steps, kanjiInfo }: { steps: WritingStep[]; kanjiInfo: KanjiInfoMap }) {
+function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanjiInfo: KanjiInfoMap; back: Back }) {
   const router = useRouter();
   const [turn, setTurn] = useState(0);
   // Bước con trong lượt học: 0 Xem, 1 Tô, 2 Gợi ý. Lượt Tự viết luôn là 0.
@@ -274,7 +276,7 @@ function WritingRunner({ steps, kanjiInfo }: { steps: WritingStep[]; kanjiInfo: 
     }
   }, []);
 
-  if (!step || !char) return <SessionDone records={records} kanjiInfo={kanjiInfo} />;
+  if (!step || !char) return <SessionDone records={records} kanjiInfo={kanjiInfo} back={back} />;
 
   const strokes = getStrokes(char);
   const kanji = kanjiInfo[char];
@@ -319,7 +321,7 @@ function WritingRunner({ steps, kanjiInfo }: { steps: WritingStep[]; kanjiInfo: 
       <SessionHeader
         regionLabel="Phiên luyện viết"
         exitLabel="Thoát phiên"
-        onExit={() => router.push('/luyen-viet')}
+        onExit={() => router.push(back.href)}
         index={turn}
         total={steps.length}
         progress={(turn + stepFraction) / steps.length}
@@ -501,7 +503,9 @@ export function WritingSession({ kanjiInfo }: { kanjiInfo: KanjiInfoMap }) {
   const [params] = useState(() => ({
     c: search.get('c'),
     mode: search.get('mode'),
+    tu: search.get('tu'),
   }));
+  const back = originBack(params.tu, params.c) ?? { href: '/luyen-viet', label: 'Luyện viết' };
   const [init, setInit] = useState<Init>({ kind: 'loading' });
 
   useEffect(() => {
@@ -538,11 +542,11 @@ export function WritingSession({ kanjiInfo }: { kanjiInfo: KanjiInfoMap }) {
   }, [params]);
 
   if (init.kind === 'loading') return <SessionSkeleton />;
-  if (init.kind === 'ready') return <WritingRunner steps={init.steps} kanjiInfo={kanjiInfo} />;
+  if (init.kind === 'ready') return <WritingRunner steps={init.steps} kanjiInfo={kanjiInfo} back={back} />;
   return (
     <SessionNotice message={init.kind === 'empty' ? init.message : 'Không đọc được dữ liệu luyện viết.'}>
-      <Link href="/luyen-viet" className={cn(buttonVariants({ size: 'quiz' }), 'w-full font-semibold')}>
-        Về Luyện viết
+      <Link href={back.href} className={cn(buttonVariants({ size: 'quiz' }), 'w-full font-semibold')}>
+        Về {back.label}
       </Link>
     </SessionNotice>
   );

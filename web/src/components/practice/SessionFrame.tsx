@@ -219,7 +219,8 @@ export function QuestionPrompt({
     <div className="flex flex-col items-center text-center">
       <p className="text-sm text-muted-foreground">{questionInstruction(question)}</p>
       {conjugationPill && <div className="mt-2">{conjugationPill}</div>}
-      {question.type !== 'listening' &&
+      {/* Ghép cặp: các ô là đề, dòng chỉ dẫn phía trên là đủ. */}
+      {question.type !== 'listening' && question.type !== 'matching' &&
         (isJp ? (
           <div className="mt-3 flex max-w-full flex-col items-center gap-2">
             {lines.map((line, i) => (

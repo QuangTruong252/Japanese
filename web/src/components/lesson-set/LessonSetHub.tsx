@@ -40,7 +40,7 @@ const TITLES: Record<LessonSetPart, string> = {
   [CHECKPOINT_PART]: 'Kiểm tra chốt bài',
 };
 
-// Phần đọc 1 bài hiện tên bài; phần luyện theo lượt (kho lớn hơn số câu mỗi lượt) ghi rõ "X câu/lượt · kho Y câu".
+// Phần đọc 1 bài hiện tên bài; phần luyện theo lượt (kho lớn hơn số câu mỗi lượt) ghi rõ "X câu mỗi lượt · có Y câu".
 const countText = (
   part: PracticeLessonSetPart,
   count: number,
@@ -52,7 +52,7 @@ const countText = (
     if (lessonReadings.length === 1) return lessonReadings[0]!.titleVi;
     return doneReadingCount > 0 ? `${doneReadingCount}/${lessonReadings.length} bài đọc` : `${lessonReadings.length} bài đọc`;
   }
-  return poolSize > count ? `${count} câu/lượt · kho ${poolSize} câu` : `${count} câu`;
+  return poolSize > count ? `${count} câu mỗi lượt · có ${poolSize} câu` : `${count} câu`;
 };
 
 function ScoreMark({

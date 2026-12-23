@@ -146,7 +146,7 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
 
         {error && <ErrorNotice error={error} />}
         {/* Sticky sát trên AppNav (cùng bù padding đáy của vùng cuộn như thanh của Luyện viết), để nút không nằm dưới nav. */}
-        <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)-37px)] z-10 -mx-4 flex flex-wrap gap-2 bg-background/95 px-4 py-2 backdrop-blur sm:-mx-6 sm:bottom-[calc(env(safe-area-inset-bottom,0px)-53px)] sm:px-6 md:bottom-0">
+        <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)-37px)] z-10 -mx-4 flex flex-wrap gap-2 bg-paper px-4 py-2 sm:-mx-6 sm:bottom-[calc(env(safe-area-inset-bottom,0px)-53px)] sm:px-6 md:bottom-0">
           <Link href={backHref} className={cn(buttonVariants({ variant: 'outline', size: 'quiz' }), 'flex-1')}>Hủy</Link>
           <button
             type="button"

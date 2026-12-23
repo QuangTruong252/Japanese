@@ -36,7 +36,7 @@ Bước 2–4 là một phiên luyện chế độ kiểm tra: không hiện đ�
 
 - `/lo-trinh/tuan-0`: giới thiệu → quét từ → bài kiểm tra → kết quả và việc ôn theo kết quả. Làm lại có xác nhận.
 - Màn Bắt đầu lộ trình: dòng "Kiểm tra bài 1–14" (làm được ngay hoặc vào sáng thứ Hai đầu tuần 1, hiện số từ cần ôn khi đã làm).
-- Hôm nay trước ngày bắt đầu: dưới thẻ đếm ngày là lối vào bài kiểm tra, hoặc "Đã kiểm tra" và ngày hàng đợi bắt đầu.
+- Hôm nay trước ngày bắt đầu: dưới dòng đếm ngày là lối vào bài kiểm tra, hoặc "Đã kiểm tra" và ngày hàng đợi bắt đầu.
 - Hôm nay trong tuần 1: dưới "Việc hôm nay" là hàng đợi "Ôn theo kết quả ngày x/6". Mục "Ôn thêm" cho thẻ đến hạn vượt lô vẫn hiện ở tuần 1.
 - Bản thử (`?scenario=`) không có hàng đợi này vì nó đọc dữ liệu học thật.
 

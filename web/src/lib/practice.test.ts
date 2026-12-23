@@ -14,6 +14,7 @@ import {
   reorderUserAnswer,
   answerText,
   matchingUserAnswer,
+  scoreUnit,
 } from './practice.ts';
 import { ELAPSED_SAMPLE_SIZE } from './fsrs.ts';
 import type {
@@ -353,4 +354,9 @@ test('reorderUserAnswer và matchingUserAnswer cho màn kết quả không rơi 
     matchingUserAnswer([{ leftTargetId: 'vocab-01-01', rightTargetId: 'vocab-01-02' }], pairs),
     '私[わたし] ↔ bạn',
   );
+});
+
+test('scoreUnit: mỗi cặp ghép là một mục nên điểm không còn tính theo câu', () => {
+  assert.equal(scoreUnit(10, 10), 'câu');
+  assert.equal(scoreUnit(14, 10), 'mục');
 });

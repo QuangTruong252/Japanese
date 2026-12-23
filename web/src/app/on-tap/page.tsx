@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { AlarmClock, AlertCircle, ArrowRight, Clock, RefreshCw, Volume2, WifiOff } from 'lucide-react';
-import { FeatureIcon, type FeatureIconName } from '@/components/FeatureIcon';
+import { FeatureIcon } from '@/components/FeatureIcon';
 import { ForecastChart } from '@/components/ForecastChart';
 import { Furigana } from '@/components/Furigana';
 import { Illustration } from '@/components/Illustration';
@@ -30,7 +30,7 @@ import { buildSession, targetTypeFromId } from '@/lib/practice';
 import {
   buildTargetLabels,
   countByTargetType,
-  describeRemainingBatches,
+  describeSessionLine,
   formatDraftOverwriteWarning,
   hasActiveReviewDraft,
   overdueDays,
@@ -49,14 +49,6 @@ import type { QuestionItem, TargetType } from '@/types';
 import { ReinforcementSection } from './ReinforcementSection';
 
 const TYPE_ORDER: TargetType[] = ['vocab', 'grammar', 'kanji', 'particle', 'listening'];
-
-const TYPE_ICON: Record<TargetType, FeatureIconName> = {
-  vocab: 'vocab',
-  grammar: 'grammar',
-  kanji: 'kanji',
-  particle: 'grammar',
-  listening: 'listening',
-};
 
 const MAIN_CLASS = 'mx-auto w-full max-w-5xl space-y-8 px-4 pb-12 pt-3 sm:px-6 lg:max-w-[1200px] lg:px-8';
 
@@ -383,7 +375,7 @@ export default function ReviewTodayPage() {
             title="Học bài mới"
             detail="Học thêm từ vựng và ngữ pháp mới"
           />
-          <ListRow href="/" icon={<FeatureIcon name="home" />} title="Về Bảng tin" />
+          <ListRow href="/" icon={<FeatureIcon name="home" />} title="Về Hôm nay" />
         </div>
         <ReinforcementSection weakCount={weakCount} />
       </>,
@@ -416,7 +408,7 @@ export default function ReviewTodayPage() {
             title="Học bài mới"
             detail="Tiếp tục học từ vựng và ngữ pháp"
           />
-          <ListRow href="/" icon={<FeatureIcon name="home" />} title="Về Bảng tin" />
+          <ListRow href="/" icon={<FeatureIcon name="home" />} title="Về Hôm nay" />
         </div>
         <ReinforcementSection weakCount={weakCount} />
       </>,
@@ -460,7 +452,7 @@ export default function ReviewTodayPage() {
             />
           )}
           <ListRow href="/hoc" icon={<FeatureIcon name="lesson" />} title="Học bài khác" />
-          <ListRow href="/" icon={<FeatureIcon name="home" />} title="Về Bảng tin" />
+          <ListRow href="/" icon={<FeatureIcon name="home" />} title="Về Hôm nay" />
         </div>
         <ReinforcementSection weakCount={weakCount} />
       </>,
@@ -468,13 +460,15 @@ export default function ReviewTodayPage() {
   }
 
   // Dữ liệu cho trạng thái đến hạn ôn tập
-  const breakdownText = TYPE_ORDER.filter((type) => (breakdown[type] ?? 0) > 0)
-    .map((type) => `${breakdown[type]} ${TARGET_TYPE_LABEL[type].toLowerCase()}`)
-    .join(' · ');
+  // Một loại duy nhất thì số phân rã và nhãn từng dòng chỉ lặp lại tiêu đề.
+  const sessionTypes = TYPE_ORDER.filter((type) => (breakdown[type] ?? 0) > 0);
+  const mixedTypes = sessionTypes.length > 1;
+  const breakdownText = mixedTypes
+    ? sessionTypes.map((type) => `${breakdown[type]} ${TARGET_TYPE_LABEL[type].toLowerCase()}`).join(' · ')
+    : '';
+  const sessionLine = describeSessionLine(totalCount, queue.totalDueCount + newCount, minutesEstimate);
 
-  const remainingBatchesText = describeRemainingBatches(queue.remainingDue, queue.reviewBatchSize);
-
-  // Danh sách các mục trong lô hiện tại (xem trước 5 dòng ở mobile, 12 từ md)
+  // Danh sách các mục trong lượt sắp ôn (xem trước 5 dòng ở mobile, 12 từ md)
   const batchItems = [
     ...queue.dueItems.map((item) => ({ targetId: item.targetId, dueAt: item.dueAt })),
     ...queue.newTargetIds.map((targetId) => ({ targetId, dueAt: null as Date | null })),
@@ -501,10 +495,10 @@ export default function ReviewTodayPage() {
               Hôm nay có {queue.totalDueCount} mục đến hạn ôn tập và {newCount} mục mới.
             </span>
           </p>
-          {minutesEstimate !== null && (
+          {sessionLine && (
             <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
               <Clock className="size-4 shrink-0" aria-hidden="true" />
-              khoảng {minutesEstimate} phút
+              {sessionLine}
             </p>
           )}
           {breakdownText && (
@@ -540,10 +534,6 @@ export default function ReviewTodayPage() {
             Bắt đầu ôn
             <ArrowRight aria-hidden="true" />
           </Button>
-
-          {queue.remainingDue > 0 && (
-            <p className="mt-3 text-sm text-muted-foreground">{remainingBatchesText}</p>
-          )}
         </TornCard>
       </section>
 
@@ -551,9 +541,9 @@ export default function ReviewTodayPage() {
         <ForecastChart days={forecast} />
       </Tile>
 
-      {/* Lô này: xem trước tối đa 5 mục của lô hiện tại (chỉ xem, không bấm) */}
+      {/* Sắp ôn: chỉ xem, không bấm */}
       <section aria-labelledby="batch-preview-heading" className="md:col-span-2 lg:col-span-12">
-        <SectionHeader id="batch-preview-heading" title="Lô này" />
+        <SectionHeader id="batch-preview-heading" title="Sắp ôn" />
         <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-2 md:space-y-0 lg:grid-cols-3">
           {previewRows.map((row, index) => {
             const label = labels.get(row.targetId);
@@ -567,12 +557,6 @@ export default function ReviewTodayPage() {
                   index >= PREVIEW_MOBILE && 'max-md:hidden',
                 )}
               >
-                <span
-                  className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground [&_svg]:size-6"
-                  aria-hidden="true"
-                >
-                  <FeatureIcon name={TYPE_ICON[type]} />
-                </span>
                 <div className="min-w-0 flex-1">
                   <div className="jp-vocab text-lg font-medium text-foreground">
                     {label ? (
@@ -584,8 +568,8 @@ export default function ReviewTodayPage() {
                   {label?.vi && <p className="text-sm text-muted-foreground">{label.vi}</p>}
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1">
-                  <TargetTypeBadge type={type} />
-                  {late > 0 && (
+                  {mixedTypes && <TargetTypeBadge type={type} />}
+                  {late >= 2 && (
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
                       <AlarmClock className="size-3" aria-hidden="true" />
                       Quá hạn {late} ngày
