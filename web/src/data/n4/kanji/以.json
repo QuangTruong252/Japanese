@@ -1,0 +1,40 @@
+{
+  "character": "以",
+  "level": "n4",
+  "lesson": 40,
+  "meanings": {
+    "en": [
+      "by means of",
+      "from"
+    ],
+    "vi": [
+      "lấy",
+      "từ"
+    ]
+  },
+  "onyomi": [
+    "イ"
+  ],
+  "kunyomi": [],
+  "strokes": 5,
+  "examples": [
+    {
+      "word": "以上[いじょう]",
+      "meaning": {
+        "en": "or more",
+        "vi": "trở lên"
+      }
+    },
+    {
+      "word": "以下[いか]",
+      "meaning": {
+        "en": "or less",
+        "vi": "trở xuống"
+      }
+    }
+  ],
+  "similar": [
+    "似"
+  ],
+  "hanviet": "DĨ"
+}

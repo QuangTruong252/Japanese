@@ -1,0 +1,46 @@
+{
+  "character": "風",
+  "level": "n4",
+  "lesson": 32,
+  "meanings": {
+    "en": [
+      "wind",
+      "style"
+    ],
+    "vi": [
+      "gió",
+      "kiểu"
+    ]
+  },
+  "onyomi": [
+    "フウ"
+  ],
+  "kunyomi": [
+    "かぜ"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "風[かぜ]",
+      "meaning": {
+        "en": "wind",
+        "vi": "gió"
+      }
+    },
+    {
+      "word": "台風[たいふう]",
+      "meaning": {
+        "en": "typhoon",
+        "vi": "bão"
+      }
+    },
+    {
+      "word": "お風呂[ふろ]",
+      "meaning": {
+        "en": "bath",
+        "vi": "bồn tắm"
+      }
+    }
+  ],
+  "hanviet": "PHONG"
+}

@@ -1,0 +1,38 @@
+{
+  "character": "同",
+  "level": "n4",
+  "lesson": 33,
+  "meanings": {
+    "en": [
+      "same"
+    ],
+    "vi": [
+      "giống",
+      "cùng"
+    ]
+  },
+  "onyomi": [
+    "ドウ"
+  ],
+  "kunyomi": [
+    "おな.じ"
+  ],
+  "strokes": 6,
+  "examples": [
+    {
+      "word": "同[おな]じ",
+      "meaning": {
+        "en": "the same",
+        "vi": "giống, cùng"
+      }
+    },
+    {
+      "word": "同時[どうじ]",
+      "meaning": {
+        "en": "same time",
+        "vi": "cùng lúc"
+      }
+    }
+  ],
+  "hanviet": "ĐỒNG"
+}

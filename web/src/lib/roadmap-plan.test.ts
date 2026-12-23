@@ -169,7 +169,8 @@ test('real catalog classifies in-app and external lessons and normalizes with th
   assert.equal(sources.value.catalog.revision, loaded.revision);
   assert.equal(find(sources.value.plan, 'w02-mon-2').mode, 'vocab');
   assert.equal(find(sources.value.plan, 'w14-mon-2').mode, 'vocab');
-  assert.equal(find(sources.value.plan, 'w17-mon-2').external, true);
+  assert.equal(find(sources.value.plan, 'w17-mon-2').mode, 'vocab');
+  assert.equal(tasksOf(sources.value.plan).filter(t => t.external).length, 0);
 });
 
 test('December finishes lesson 13 without new vocabulary and links to shipped content', async () => {

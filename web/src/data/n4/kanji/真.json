@@ -1,0 +1,39 @@
+{
+  "character": "真",
+  "level": "n4",
+  "lesson": 30,
+  "meanings": {
+    "en": [
+      "true",
+      "exactly"
+    ],
+    "vi": [
+      "thật",
+      "đúng"
+    ]
+  },
+  "onyomi": [
+    "シン"
+  ],
+  "kunyomi": [
+    "ま"
+  ],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "真[ま]ん中[なか]",
+      "meaning": {
+        "en": "the middle",
+        "vi": "chính giữa"
+      }
+    },
+    {
+      "word": "写真[しゃしん]",
+      "meaning": {
+        "en": "photograph",
+        "vi": "ảnh"
+      }
+    }
+  ],
+  "hanviet": "CHÂN"
+}

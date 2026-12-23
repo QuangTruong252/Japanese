@@ -1,0 +1,43 @@
+{
+  "character": "親",
+  "level": "n4",
+  "lesson": 41,
+  "meanings": {
+    "en": [
+      "parent",
+      "close"
+    ],
+    "vi": [
+      "cha mẹ",
+      "thân"
+    ]
+  },
+  "onyomi": [
+    "シン"
+  ],
+  "kunyomi": [
+    "おや",
+    "した.しい"
+  ],
+  "strokes": 16,
+  "examples": [
+    {
+      "word": "両親[りょうしん]",
+      "meaning": {
+        "en": "parents",
+        "vi": "bố mẹ"
+      }
+    },
+    {
+      "word": "親切[しんせつ]な",
+      "meaning": {
+        "en": "kind",
+        "vi": "tử tế"
+      }
+    }
+  ],
+  "similar": [
+    "新"
+  ],
+  "hanviet": "THÂN"
+}

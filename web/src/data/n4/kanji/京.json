@@ -1,0 +1,35 @@
+{
+  "character": "京",
+  "level": "n4",
+  "lesson": 50,
+  "meanings": {
+    "en": [
+      "capital"
+    ],
+    "vi": [
+      "kinh đô"
+    ]
+  },
+  "onyomi": [
+    "キョウ"
+  ],
+  "kunyomi": [],
+  "strokes": 8,
+  "examples": [
+    {
+      "word": "東京[とうきょう]",
+      "meaning": {
+        "en": "Tokyo",
+        "vi": "thủ đô Tokyo"
+      }
+    },
+    {
+      "word": "江戸東京博物館[えどとうきょうはくぶつかん]",
+      "meaning": {
+        "en": "Edo-Tokyo Museum",
+        "vi": "Bảo tàng Edo-Tokyo"
+      }
+    }
+  ],
+  "hanviet": "KINH"
+}

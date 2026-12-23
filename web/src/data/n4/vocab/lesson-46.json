@@ -1,0 +1,608 @@
+{
+  "level": "n4",
+  "lesson": 46,
+  "words": [
+    {
+      "id": "watasu",
+      "word": "渡[わた]す",
+      "kana": "わたす",
+      "meaning": {
+        "en": "to hand over",
+        "vi": "đưa, trao"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "渡[わた]す",
+        "dictionaryKana": "わたす",
+        "masu": "渡[わた]します",
+        "masuKana": "わたします",
+        "te": "渡[わた]して",
+        "teKana": "わたして",
+        "nai": "渡[わた]さない",
+        "naiKana": "わたさない",
+        "ta": "渡[わた]した",
+        "taKana": "わたした"
+      },
+      "hanviet": "ĐỘ",
+      "example": {
+        "jp": "係員[かかりいん]に 切符[きっぷ]を 渡[わた]しました。",
+        "kana": "かかりいんに きっぷを わたしました。",
+        "translation": {
+          "vi": "Tôi đưa vé cho nhân viên."
+        }
+      }
+    },
+    {
+      "id": "kaette-kuru",
+      "word": "帰[かえ]って 来[く]る",
+      "kana": "かえってくる",
+      "meaning": {
+        "en": "to come back",
+        "vi": "quay về, về đến"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "帰[かえ]って 来[く]る",
+        "dictionaryKana": "かえってくる",
+        "masu": "帰[かえ]って 来[き]ます",
+        "masuKana": "かえってきます",
+        "te": "帰[かえ]って 来[き]て",
+        "teKana": "かえってきて",
+        "nai": "帰[かえ]って 来[こ]ない",
+        "naiKana": "かえってこない",
+        "ta": "帰[かえ]って 来[き]た",
+        "taKana": "かえってきた"
+      },
+      "hanviet": "QUY LAI",
+      "example": {
+        "jp": "父[ちち]は 七時[しちじ]に 帰[かえ]って 来[き]ます。",
+        "kana": "ちちは しちじに かえって きます。",
+        "translation": {
+          "vi": "7 giờ bố tôi về."
+        }
+      }
+    },
+    {
+      "id": "deru-basu",
+      "word": "出[で]る[バスが〜]",
+      "kana": "でる",
+      "meaning": {
+        "en": "to leave, to depart [bus]",
+        "vi": "rời bến, chạy [xe buýt]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "出[で]る[バスが〜]",
+        "dictionaryKana": "でる",
+        "masu": "出[で]ます[バスが〜]",
+        "masuKana": "でます",
+        "te": "出[で]て[バスが〜]",
+        "teKana": "でて",
+        "nai": "出[で]ない[バスが〜]",
+        "naiKana": "でない",
+        "ta": "出[で]た[バスが〜]",
+        "taKana": "でた"
+      },
+      "hanviet": "XUẤT",
+      "example": {
+        "jp": "バスは 今[いま] 出[で]た ところです。",
+        "kana": "バスは いま でた ところです。",
+        "translation": {
+          "vi": "Xe buýt vừa mới chạy."
+        }
+      }
+    },
+    {
+      "id": "todoku",
+      "word": "届[とど]く[荷物[にもつ]が〜]",
+      "kana": "とどく",
+      "meaning": {
+        "en": "to be delivered, to arrive [parcel]",
+        "vi": "được chuyển đến [đồ gửi]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "届[とど]く[荷物[にもつ]が〜]",
+        "dictionaryKana": "とどく",
+        "masu": "届[とど]きます[荷物[にもつ]が〜]",
+        "masuKana": "とどきます",
+        "te": "届[とど]いて[荷物[にもつ]が〜]",
+        "teKana": "とどいて",
+        "nai": "届[とど]かない[荷物[にもつ]が〜]",
+        "naiKana": "とどかない",
+        "ta": "届[とど]いた[荷物[にもつ]が〜]",
+        "taKana": "とどいた"
+      },
+      "hanviet": "GIỚI",
+      "example": {
+        "jp": "きのう 母[はは]から 荷物[にもつ]が 届[とど]きました。",
+        "kana": "きのう ははから にもつが とどきました。",
+        "translation": {
+          "vi": "Hôm qua tôi nhận được đồ mẹ gửi."
+        }
+      }
+    },
+    {
+      "id": "nyuugakusuru",
+      "word": "入学[にゅうがく]する[大学[だいがく]に〜]",
+      "kana": "にゅうがくする",
+      "meaning": {
+        "en": "to enter [university]",
+        "vi": "nhập học [đại học]"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "入学[にゅうがく]する[大学[だいがく]に〜]",
+        "dictionaryKana": "にゅうがくする",
+        "masu": "入学[にゅうがく]します[大学[だいがく]に〜]",
+        "masuKana": "にゅうがくします",
+        "te": "入学[にゅうがく]して[大学[だいがく]に〜]",
+        "teKana": "にゅうがくして",
+        "nai": "入学[にゅうがく]しない[大学[だいがく]に〜]",
+        "naiKana": "にゅうがくしない",
+        "ta": "入学[にゅうがく]した[大学[だいがく]に〜]",
+        "taKana": "にゅうがくした"
+      },
+      "hanviet": "NHẬP HỌC",
+      "example": {
+        "jp": "弟[おとうと]は 来年[らいねん] 大学[だいがく]に 入学[にゅうがく]します。",
+        "kana": "おとうとは らいねん だいがくに にゅうがくします。",
+        "translation": {
+          "vi": "Sang năm em trai tôi vào đại học."
+        }
+      }
+    },
+    {
+      "id": "yaku",
+      "word": "焼[や]く",
+      "kana": "やく",
+      "meaning": {
+        "en": "to grill, to bake",
+        "vi": "nướng"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "焼[や]く",
+        "dictionaryKana": "やく",
+        "masu": "焼[や]きます",
+        "masuKana": "やきます",
+        "te": "焼[や]いて",
+        "teKana": "やいて",
+        "nai": "焼[や]かない",
+        "naiKana": "やかない",
+        "ta": "焼[や]いた",
+        "taKana": "やいた"
+      },
+      "hanviet": "THIÊU",
+      "example": {
+        "jp": "魚[さかな]を 焼[や]いて 食[た]べます。",
+        "kana": "さかなを やいて たべます。",
+        "translation": {
+          "vi": "Tôi nướng cá ăn."
+        }
+      }
+    },
+    {
+      "id": "yakeru-pan",
+      "word": "焼[や]ける[パンが〜・肉[にく]が〜]",
+      "kana": "やける",
+      "meaning": {
+        "en": "to be baked, to be grilled [bread, meat]",
+        "vi": "chín, được nướng xong [bánh mì, thịt]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "焼[や]ける[パンが〜・肉[にく]が〜]",
+        "dictionaryKana": "やける",
+        "masu": "焼[や]けます[パンが〜・肉[にく]が〜]",
+        "masuKana": "やけます",
+        "te": "焼[や]けて[パンが〜・肉[にく]が〜]",
+        "teKana": "やけて",
+        "nai": "焼[や]けない[パンが〜・肉[にく]が〜]",
+        "naiKana": "やけない",
+        "ta": "焼[や]けた[パンが〜・肉[にく]が〜]",
+        "taKana": "やけた"
+      },
+      "hanviet": "THIÊU",
+      "notes": {
+        "vi": "Mình nướng thì dùng 焼[や]く. Bánh, thịt chín thì dùng 焼[や]ける."
+      },
+      "example": {
+        "jp": "パンが 焼[や]けました。",
+        "kana": "パンが やけました。",
+        "translation": {
+          "vi": "Bánh mì nướng xong rồi."
+        }
+      }
+    },
+    {
+      "id": "rusu",
+      "word": "留守[るす]",
+      "kana": "るす",
+      "meaning": {
+        "en": "being away from home",
+        "vi": "vắng nhà"
+      },
+      "type": "noun",
+      "hanviet": "LƯU THỦ",
+      "example": {
+        "jp": "隣[となり]の 人[ひと]は 今[いま] 留守[るす]です。",
+        "kana": "となりの ひとは いま るすです。",
+        "translation": {
+          "vi": "Người hàng xóm đang vắng nhà."
+        }
+      }
+    },
+    {
+      "id": "takuhaibin",
+      "word": "宅配便[たくはいびん]",
+      "kana": "たくはいびん",
+      "meaning": {
+        "en": "home delivery service",
+        "vi": "dịch vụ chuyển phát tận nhà"
+      },
+      "type": "noun",
+      "hanviet": "TRẠCH PHỐI TIỆN",
+      "example": {
+        "jp": "本[ほん]を 宅配便[たくはいびん]で 送[おく]りました。",
+        "kana": "ほんを たくはいびんで おくりました。",
+        "translation": {
+          "vi": "Tôi gửi sách bằng dịch vụ chuyển phát."
+        }
+      }
+    },
+    {
+      "id": "gen-in",
+      "word": "原因[げんいん]",
+      "kana": "げんいん",
+      "meaning": {
+        "en": "cause",
+        "vi": "nguyên nhân"
+      },
+      "type": "noun",
+      "hanviet": "NGUYÊN NHÂN",
+      "example": {
+        "jp": "火事[かじ]の 原因[げんいん]は たばこでした。",
+        "kana": "かじの げんいんは たばこでした。",
+        "translation": {
+          "vi": "Nguyên nhân vụ cháy là thuốc lá."
+        }
+      }
+    },
+    {
+      "id": "hantoshi",
+      "word": "半年[はんとし]",
+      "kana": "はんとし",
+      "meaning": {
+        "en": "half a year",
+        "vi": "nửa năm"
+      },
+      "type": "noun",
+      "hanviet": "BÁN NIÊN",
+      "example": {
+        "jp": "日本[にほん]へ 来[き]て、 半年[はんとし]に なりました。",
+        "kana": "にほんへ きて、 はんとしに なりました。",
+        "translation": {
+          "vi": "Tôi đến Nhật được nửa năm."
+        }
+      }
+    },
+    {
+      "id": "choudo",
+      "word": "ちょうど",
+      "kana": "ちょうど",
+      "meaning": {
+        "en": "exactly, just",
+        "vi": "đúng lúc, vừa đúng"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "ちょうど 今[いま] 昼[ひる]ごはんを 食[た]べて います。",
+        "kana": "ちょうど いま ひるごはんを たべて います。",
+        "translation": {
+          "vi": "Tôi đang ăn trưa đúng lúc này."
+        }
+      }
+    },
+    {
+      "id": "tattaima",
+      "word": "たった今[いま]",
+      "kana": "たったいま",
+      "meaning": {
+        "en": "just now",
+        "vi": "vừa mới đây"
+      },
+      "type": "adverb",
+      "hanviet": "KIM",
+      "example": {
+        "jp": "田中[たなか]さんは たった今[いま] 帰[かえ]りました。",
+        "kana": "たなかさんは たったいま かえりました。",
+        "translation": {
+          "vi": "Anh Tanaka vừa mới về."
+        }
+      }
+    },
+    {
+      "id": "ima-iidesuka",
+      "word": "今[いま] いいですか。",
+      "kana": "いま いいですか。",
+      "meaning": {
+        "en": "Is this a good time?",
+        "vi": "Bây giờ nói chuyện được không?"
+      },
+      "type": "expression",
+      "hanviet": "KIM",
+      "example": {
+        "jp": "すみません、 今[いま] いいですか。",
+        "kana": "すみません、 いま いいですか。",
+        "translation": {
+          "vi": "Xin lỗi, bây giờ nói chuyện được không ạ?"
+        }
+      }
+    },
+    {
+      "id": "gasurenji",
+      "word": "ガスレンジ",
+      "kana": "ガスレンジ",
+      "meaning": {
+        "en": "gas cooker, gas stove",
+        "vi": "bếp ga"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ガスレンジが 故障[こしょう]しました。",
+        "kana": "ガスレンジが こしょうしました。",
+        "translation": {
+          "vi": "Bếp ga bị hỏng."
+        }
+      }
+    },
+    {
+      "id": "guai",
+      "word": "具合[ぐあい]",
+      "kana": "ぐあい",
+      "meaning": {
+        "en": "condition",
+        "vi": "tình trạng, tình hình"
+      },
+      "type": "noun",
+      "hanviet": "CỤ HỢP",
+      "example": {
+        "jp": "きょうは 体[からだ]の 具合[ぐあい]が 悪[わる]いです。",
+        "kana": "きょうは からだの ぐあいが わるいです。",
+        "translation": {
+          "vi": "Hôm nay người tôi không khỏe."
+        }
+      }
+    },
+    {
+      "id": "moushiwakearimasen",
+      "word": "申[もう]し訳[わけ]ありません。",
+      "kana": "もうしわけありません。",
+      "meaning": {
+        "en": "I'm very sorry.",
+        "vi": "Tôi vô cùng xin lỗi."
+      },
+      "type": "expression",
+      "hanviet": "THÂN DỊCH",
+      "example": {
+        "jp": "遅[おく]れて、 申[もう]し訳[わけ]ありません。",
+        "kana": "おくれて、 もうしわけありません。",
+        "translation": {
+          "vi": "Tôi vô cùng xin lỗi vì đến muộn."
+        }
+      }
+    },
+    {
+      "id": "dochirasamadeshouka",
+      "word": "どちら様[さま]でしょうか。",
+      "kana": "どちらさまでしょうか。",
+      "meaning": {
+        "en": "Who is calling, please?",
+        "vi": "Xin hỏi ai đấy ạ?"
+      },
+      "type": "expression",
+      "hanviet": "DẠNG",
+      "example": {
+        "jp": "はい、 大川[おおかわ]です。 どちら様[さま]でしょうか。",
+        "kana": "はい、 おおかわです。 どちらさまでしょうか。",
+        "translation": {
+          "vi": "Vâng, Ookawa đây. Xin hỏi ai đấy ạ?"
+        }
+      }
+    },
+    {
+      "id": "omataseshimashita",
+      "word": "お待[ま]たせしました。",
+      "kana": "おまたせしました。",
+      "meaning": {
+        "en": "Sorry to have kept you waiting.",
+        "vi": "Xin lỗi đã để quý khách đợi."
+      },
+      "type": "expression",
+      "hanviet": "ĐÃI",
+      "example": {
+        "jp": "お待[ま]たせしました。 コーヒーです。",
+        "kana": "おまたせしました。 コーヒーです。",
+        "translation": {
+          "vi": "Xin lỗi đã để quý khách đợi. Cà phê đây ạ."
+        }
+      }
+    },
+    {
+      "id": "mukau",
+      "word": "向[む]かう",
+      "kana": "むかう",
+      "meaning": {
+        "en": "to head for",
+        "vi": "đang trên đường tới, hướng về"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "向[む]かう",
+        "dictionaryKana": "むかう",
+        "masu": "向[む]かいます",
+        "masuKana": "むかいます",
+        "te": "向[む]かって",
+        "teKana": "むかって",
+        "nai": "向[む]かわない",
+        "naiKana": "むかわない",
+        "ta": "向[む]かった",
+        "taKana": "むかった"
+      },
+      "hanviet": "HƯỚNG",
+      "example": {
+        "jp": "今[いま] そちらに 向[む]かって います。",
+        "kana": "いま そちらに むかって います。",
+        "translation": {
+          "vi": "Tôi đang trên đường đến chỗ bạn."
+        }
+      }
+    },
+    {
+      "id": "tsuite-imasu",
+      "word": "ついて います",
+      "kana": "ついて います",
+      "meaning": {
+        "en": "to be lucky",
+        "vi": "gặp may"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "宝[たから]くじが 当[あ]たりました。 きょうは ついて います。",
+        "kana": "たからくじが あたりました。 きょうは ついて います。",
+        "translation": {
+          "vi": "Tôi trúng xổ số. Hôm nay may thật."
+        }
+      }
+    },
+    {
+      "id": "yuka",
+      "word": "床[ゆか]",
+      "kana": "ゆか",
+      "meaning": {
+        "en": "floor",
+        "vi": "sàn nhà"
+      },
+      "type": "noun",
+      "hanviet": "SÀNG",
+      "example": {
+        "jp": "床[ゆか]に 本[ほん]が 落[お]ちました。",
+        "kana": "ゆかに ほんが おちました。",
+        "translation": {
+          "vi": "Quyển sách rơi xuống sàn."
+        }
+      }
+    },
+    {
+      "id": "korobu",
+      "word": "転[ころ]ぶ",
+      "kana": "ころぶ",
+      "meaning": {
+        "en": "to fall over, to trip",
+        "vi": "ngã, vấp ngã"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "転[ころ]ぶ",
+        "dictionaryKana": "ころぶ",
+        "masu": "転[ころ]びます",
+        "masuKana": "ころびます",
+        "te": "転[ころ]んで",
+        "teKana": "ころんで",
+        "nai": "転[ころ]ばない",
+        "naiKana": "ころばない",
+        "ta": "転[ころ]んだ",
+        "taKana": "ころんだ"
+      },
+      "hanviet": "CHUYỂN",
+      "example": {
+        "jp": "雪[ゆき]の 道[みち]で 転[ころ]びました。",
+        "kana": "ゆきの みちで ころびました。",
+        "translation": {
+          "vi": "Tôi bị ngã trên đường tuyết."
+        }
+      }
+    },
+    {
+      "id": "beru",
+      "word": "ベル",
+      "kana": "ベル",
+      "meaning": {
+        "en": "bell",
+        "vi": "chuông"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ベルが 鳴[な]って います。",
+        "kana": "ベルが なって います。",
+        "translation": {
+          "vi": "Chuông đang reo."
+        }
+      }
+    },
+    {
+      "id": "awatete",
+      "word": "慌[あわ]てて",
+      "kana": "あわてて",
+      "meaning": {
+        "en": "in a hurry, in a panic",
+        "vi": "vội vàng, cuống lên"
+      },
+      "type": "expression",
+      "hanviet": "HOẢNG",
+      "example": {
+        "jp": "ベルが 鳴[な]って、 慌[あわ]てて 玄関[げんかん]へ 行[い]きました。",
+        "kana": "ベルが なって、 あわてて げんかんへ いきました。",
+        "translation": {
+          "vi": "Chuông reo, tôi vội vàng chạy ra cửa."
+        }
+      }
+    },
+    {
+      "id": "junbanni",
+      "word": "順番[じゅんばん]に",
+      "kana": "じゅんばんに",
+      "meaning": {
+        "en": "in order, one by one",
+        "vi": "lần lượt, theo thứ tự"
+      },
+      "type": "adverb",
+      "hanviet": "THUẬN PHIÊN",
+      "example": {
+        "jp": "名前[なまえ]を 順番[じゅんばん]に 呼[よ]びます。",
+        "kana": "なまえを じゅんばんに よびます。",
+        "translation": {
+          "vi": "Tôi sẽ gọi tên lần lượt."
+        }
+      }
+    },
+    {
+      "id": "dekigoto",
+      "word": "出来事[できごと]",
+      "kana": "できごと",
+      "meaning": {
+        "en": "event, happening",
+        "vi": "chuyện xảy ra, sự việc"
+      },
+      "type": "noun",
+      "hanviet": "XUẤT LAI SỰ",
+      "example": {
+        "jp": "きょうの 出来事[できごと]を 日記[にっき]に 書[か]きます。",
+        "kana": "きょうの できごとを にっきに かきます。",
+        "translation": {
+          "vi": "Tôi viết những chuyện hôm nay vào nhật ký."
+        }
+      }
+    }
+  ]
+}

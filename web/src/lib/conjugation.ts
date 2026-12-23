@@ -28,7 +28,15 @@ type VerbFormId =
   | 'ta'
   | 'nakatta'
   | 'potential'
-  | 'nagara';
+  | 'nagara'
+  | 'volitional'
+  | 'imperative'
+  | 'prohibitive'
+  | 'ba'
+  | 'passive'
+  | 'causative'
+  | 'sonkei'
+  | 'kenjou';
 
 type AdjFormId =
   | 'adj-neg'
@@ -75,6 +83,14 @@ const VERB_FORM_LABEL: Record<VerbFormId, string> = {
   nakatta: 'Quá khứ phủ định thường',
   potential: 'Thể khả năng (làm được)',
   nagara: 'Vừa làm việc này vừa làm việc khác',
+  volitional: 'Thể ý chí (rủ, định làm)',
+  imperative: 'Thể mệnh lệnh (hãy làm)',
+  prohibitive: 'Thể cấm chỉ (cấm làm)',
+  ba: 'Thể điều kiện (nếu làm)',
+  passive: 'Thể bị động (bị, được)',
+  causative: 'Thể sai khiến (bắt làm, cho làm)',
+  sonkei: 'Kính ngữ, dạng giống bị động',
+  kenjou: 'Khiêm nhường (để tôi làm cho ạ)',
 };
 
 const ADJ_I_FORM_LABEL: Record<AdjFormId, string> = {
@@ -100,7 +116,7 @@ const ADJ_NA_FORM_LABEL: Record<AdjFormId, string> = {
  * (hỗ trợ ngoặc lồng furigana như `多[おお]い[人[ひと]が〜]`), giữ nguyên furigana `漢字[かな]`.
  */
 export function cleanDisplayWord(raw: string): string {
-  const head = raw.split('・')[0]!.trim();
+  const head = raw.trim();
   let out = '';
   let i = 0;
 
@@ -134,7 +150,8 @@ export function cleanDisplayWord(raw: string): string {
     }
   }
 
-  return out.trim();
+  // Cắt `・` sau khi đã bỏ ngoặc, vì trong ngoặc cũng có `・` (`焼[や]けます[パンが〜・肉[にく]が〜]`).
+  return out.split('・')[0]!.trim();
 }
 
 function verbStem(v: RawVerb): string {
@@ -149,8 +166,13 @@ function verbNai(v: RawVerb): string {
 /** Đuôi thể ます của nhóm 1 (hàng い) sang hàng え: かき → かける. */
 const E_ROW: Record<string, string> = { い: 'え', き: 'け', ぎ: 'げ', し: 'せ', ち: 'て', び: 'べ', み: 'め', り: 'れ', に: 'ね' };
 
+/** Đuôi thể ます của nhóm 1 (hàng い) sang hàng お: かき → かこう. */
+const O_ROW: Record<string, string> = { い: 'お', き: 'こ', ぎ: 'ご', し: 'そ', ち: 'と', び: 'ぼ', み: 'も', り: 'ろ', に: 'の' };
+
 /** Động từ tự nó đã chỉ khả năng, chỉ trạng thái, hoặc hầu như không ai dùng ở thể khả năng (ひらける). */
 const NO_POTENTIAL = new Set(['みえます', 'きこえます', 'できます', 'わかります', 'あります', 'かかります', 'うれます', 'ひらきます']);
+
+const isKuru = (v: RawVerb): boolean => v.group === 3 && v.dictionary.endsWith('くる');
 
 function verbAnswer(v: RawVerb, form: VerbFormId): string {
   const stem = verbStem(v);
@@ -184,6 +206,27 @@ function verbAnswer(v: RawVerb, form: VerbFormId): string {
     }
     case 'nagara':
       return `${stem}ながら`;
+    case 'volitional':
+      if (v.group === 1) return `${stem.slice(0, -1)}${O_ROW[stem.slice(-1)]}う`;
+      return isKuru(v) ? `${stem.slice(0, -1)}こよう` : `${stem}よう`;
+    case 'imperative':
+      if (v.group === 1) return `${stem.slice(0, -1)}${E_ROW[stem.slice(-1)]}`;
+      return isKuru(v) ? `${stem.slice(0, -1)}こい` : `${stem}ろ`;
+    case 'prohibitive':
+      return `${v.dictionary}な`;
+    case 'ba':
+      return `${v.dictionary.slice(0, -1)}${v.group === 1 ? E_ROW[stem.slice(-1)] : 'れ'}ば`;
+    case 'passive':
+    case 'causative': {
+      const [g1, others] = form === 'passive' ? ['れる', 'られる'] : ['せる', 'させる'];
+      const root = verbNai(v).slice(0, -2);
+      if (v.group === 3 && !isKuru(v)) return `${root.slice(0, -1)}さ${g1}`;
+      return `${root}${v.group === 1 ? g1 : others}`;
+    }
+    case 'sonkei':
+      return `${verbAnswer(v, 'passive').slice(0, -1)}ます`;
+    case 'kenjou':
+      return `お${stem}します`;
   }
 }
 
@@ -293,6 +336,41 @@ function verbDistractors(v: RawVerb, form: VerbFormId, answer: string): string[]
       break;
     case 'nagara':
       candidates.push(`${v.dictionary}ながら`, `${v.te}ながら`, `${v.ta}ながら`);
+      break;
+    case 'volitional':
+      if (v.group === 1) candidates.push(`${stem}よう`, `${v.dictionary}よう`, `${base1}${E_ROW[stem.slice(-1)]}う`);
+      else if (v.group === 2) candidates.push(`${v.dictionary}よう`, `${stem}ろう`, `${stem}おう`);
+      else if (isKuru(v)) candidates.push(`${base1}きよう`, `${base1}くよう`, `${base1}こう`);
+      else candidates.push(`${base1}すよう`, `${base1}そう`, `${base1}さよう`);
+      break;
+    case 'imperative':
+      if (v.group === 1) candidates.push(`${stem}ろ`, `${v.dictionary}ろ`, `${nai.slice(0, -2)}ろ`);
+      else if (v.group === 2) candidates.push(`${stem}れ`, `${v.dictionary}ろ`, `${stem}え`);
+      else if (isKuru(v)) candidates.push(`${base1}きろ`, `${base1}くろ`, `${base1}これ`);
+      else candidates.push(`${base1}すろ`, `${base1}しれ`, `${base1}され`);
+      break;
+    case 'prohibitive':
+      candidates.push(`${nai}な`, `${v.te}な`, `${v.ta}な`);
+      break;
+    case 'ba':
+      if (v.group === 1) candidates.push(`${v.dictionary}れば`, `${stem}ば`, `${nai.slice(0, -2)}ば`);
+      else if (v.group === 2) candidates.push(`${stem}ば`, `${v.dictionary}ば`, `${stem}ろば`);
+      else if (isKuru(v)) candidates.push(`${base1}きれば`, `${base1}これば`, `${base1}くば`);
+      else candidates.push(`${base1}しれば`, `${base1}すば`, `${base1}せば`);
+      break;
+    case 'passive':
+    case 'causative': {
+      const [wrong, short, long] = form === 'passive' ? ['causative', 'れる', 'られる'] as const : ['passive', 'せる', 'させる'] as const;
+      if (v.group === 1) candidates.push(verbAnswer(v, wrong), `${stem}${long}`, `${stem}${short}`);
+      else if (v.group === 2) candidates.push(verbAnswer(v, wrong), `${stem}${short}`, `${v.dictionary}${long}`);
+      else candidates.push(verbAnswer(v, wrong), `${stem}${long}`, `${base1}${isKuru(v) ? 'く' : 'す'}${long}`);
+      break;
+    }
+    case 'sonkei':
+      candidates.push(...verbDistractors(v, 'passive', verbAnswer(v, 'passive')).map((x) => `${x.slice(0, -1)}ます`));
+      break;
+    case 'kenjou':
+      candidates.push(`お${stem}になります`, `お${v.te}します`, `お${v.dictionary}します`);
       break;
   }
 
@@ -565,6 +643,30 @@ function makeAdjSpec(w: VocabWord, sourceLesson: number, form: AdjFormId): Conju
   };
 }
 
+/**
+ * Bài N4 dạy một thể mới: thể cần luyện, động từ quen thuộc kẹp thêm (đủ ba nhóm và 来ます / します),
+ * và những động từ của bài không ai dùng ở thể đó (始まれ, 焼けられる, kính ngữ chồng kính ngữ).
+ */
+const N4_DRILLS: Record<number, { forms: VerbFormId[]; priority?: string[]; skip?: string[] }> = {
+  29: { forms: ['te'] },
+  30: { forms: ['te'] },
+  31: { forms: ['volitional'], priority: ['g1-09', 'g1-68', 'g3-04', 'g3-11'] },
+  33: { forms: ['imperative', 'prohibitive'], priority: ['g1-09', 'g3-04', 'g3-11'], skip: ['はじまります', 'あります', 'おきます'] },
+  35: { forms: ['ba'], priority: ['g1-28', 'g2-27', 'g3-04', 'g3-11'] },
+  37: { forms: ['passive'], priority: ['g1-83', 'g3-04', 'g3-11'], skip: ['やけます', 'ねむります'] },
+  39: { forms: ['te'] },
+  41: { forms: ['te'] },
+  48: { forms: ['causative'], priority: ['g1-09', 'g1-74', 'g2-27', 'g3-04', 'g3-11'] },
+  49: {
+    forms: ['sonkei'],
+    priority: ['g1-28', 'g1-26', 'g2-10', 'g3-04'],
+    skip: ['いらっしゃいます', 'めしあがります', 'おっしゃいます', 'なさいます', 'ごらんになります', 'だします'],
+  },
+};
+
+/** お〜します chỉ hợp với việc làm cho người nghe, nên bài 50 dùng danh sách riêng thay vì động từ khiêm nhường của bài. */
+const KENJOU_VERBS = ['もちます', 'おくります', 'てつだいます', 'かします', 'みせます', 'まちます', 'よびます', 'つたえます', 'しらせます', 'とどけます'];
+
 function specsForLesson(
   lessonNumber: number,
   vocabByLesson: Map<number, VocabWord[]>,
@@ -655,7 +757,21 @@ function specsForLesson(
     return { specs: verbs.map((v) => makeVerbSpec(v, 'nagara')), bothModes: true };
   }
 
-  // Bài 20–26: Thể thông thường 普通形 (trộn dictionary, nai, ta, nakatta + tính từ trong bài).
+  const drill = N4_DRILLS[lessonNumber];
+  if (drill) {
+    const verbs = selectVerbsForLesson(lessonNumber, drill.priority ?? [], rng)
+      .filter((v) => v.lesson !== lessonNumber || !drill.skip?.includes(v.masu));
+    // Đảo thứ tự thể ở động từ lẻ, vì trắc nghiệm và điền xen kẽ theo vị trí: không đảo thì mỗi thể chỉ gặp một dạng câu hỏi.
+    const specs = verbs.flatMap((v, i) => (i % 2 ? [...drill.forms].reverse() : drill.forms).map((f) => makeVerbSpec(v, f)));
+    return { specs, bothModes: drill.forms.length === 1 };
+  }
+
+  if (lessonNumber === 50) {
+    const verbs = KENJOU_VERBS.map((masu) => VERBS.find((v) => v.masu === masu)!);
+    return { specs: verbs.map((v) => makeVerbSpec(v, 'kenjou')), bothModes: true };
+  }
+
+  // Bài 20–26 và các bài N4 không dạy thể mới: Thể thông thường 普通形 (trộn dictionary, nai, ta, nakatta + tính từ trong bài).
   const verbs = selectVerbsForLesson(lessonNumber, [], rng);
   const plainForms: VerbFormId[] = ['dictionary', 'nai', 'ta', 'nakatta'];
   const adjs = selectAdjsForLesson(lessonNumber, vocabByLesson, 0, rng);

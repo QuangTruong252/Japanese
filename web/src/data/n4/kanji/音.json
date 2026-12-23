@@ -1,0 +1,49 @@
+{
+  "character": "音",
+  "level": "n4",
+  "lesson": 41,
+  "meanings": {
+    "en": [
+      "sound"
+    ],
+    "vi": [
+      "âm thanh"
+    ]
+  },
+  "onyomi": [
+    "オン"
+  ],
+  "kunyomi": [
+    "おと",
+    "ね"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "発音[はつおん]",
+      "meaning": {
+        "en": "pronunciation",
+        "vi": "phát âm"
+      }
+    },
+    {
+      "word": "音楽[おんがく]",
+      "meaning": {
+        "en": "music",
+        "vi": "âm nhạc"
+      }
+    },
+    {
+      "word": "音[おと]",
+      "meaning": {
+        "en": "sound",
+        "vi": "tiếng, âm thanh"
+      }
+    }
+  ],
+  "similar": [
+    "意",
+    "暗"
+  ],
+  "hanviet": "ÂM"
+}

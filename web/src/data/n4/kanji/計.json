@@ -1,0 +1,51 @@
+{
+  "character": "計",
+  "level": "n4",
+  "lesson": 42,
+  "meanings": {
+    "en": [
+      "to measure",
+      "plan"
+    ],
+    "vi": [
+      "đo",
+      "tính",
+      "kế hoạch"
+    ]
+  },
+  "onyomi": [
+    "ケイ"
+  ],
+  "kunyomi": [
+    "はか.る"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "計算[けいさん]",
+      "meaning": {
+        "en": "calculation",
+        "vi": "tính toán"
+      }
+    },
+    {
+      "word": "体温計[たいおんけい]",
+      "meaning": {
+        "en": "thermometer",
+        "vi": "nhiệt kế"
+      }
+    },
+    {
+      "word": "時計[とけい]",
+      "meaning": {
+        "en": "clock",
+        "vi": "đồng hồ"
+      }
+    }
+  ],
+  "similar": [
+    "語",
+    "話"
+  ],
+  "hanviet": "KẾ"
+}

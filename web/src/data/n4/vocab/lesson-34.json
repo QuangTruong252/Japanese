@@ -1,0 +1,1082 @@
+{
+  "level": "n4",
+  "lesson": 34,
+  "words": [
+    {
+      "id": "migaku",
+      "word": "磨[みが]く[歯[は]を〜]",
+      "kana": "みがく",
+      "meaning": {
+        "en": "to brush [one's teeth], to polish",
+        "vi": "đánh [răng], lau bóng"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "磨[みが]く[歯[は]を〜]",
+        "dictionaryKana": "みがく",
+        "masu": "磨[みが]きます[歯[は]を〜]",
+        "masuKana": "みがきます",
+        "te": "磨[みが]いて[歯[は]を〜]",
+        "teKana": "みがいて",
+        "nai": "磨[みが]かない[歯[は]を〜]",
+        "naiKana": "みがかない",
+        "ta": "磨[みが]いた[歯[は]を〜]",
+        "taKana": "みがいた"
+      },
+      "hanviet": "MA",
+      "example": {
+        "jp": "寝[ね]る まえに 歯[は]を 磨[みが]きます。",
+        "kana": "ねる まえに はを みがきます。",
+        "translation": {
+          "vi": "Trước khi ngủ tôi đánh răng."
+        }
+      }
+    },
+    {
+      "id": "kumitateru",
+      "word": "組[く]み立[た]てる",
+      "kana": "くみたてる",
+      "meaning": {
+        "en": "to assemble",
+        "vi": "lắp ráp"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "組[く]み立[た]てる",
+        "dictionaryKana": "くみたてる",
+        "masu": "組[く]み立[た]てます",
+        "masuKana": "くみたてます",
+        "te": "組[く]み立[た]てて",
+        "teKana": "くみたてて",
+        "nai": "組[く]み立[た]てない",
+        "naiKana": "くみたてない",
+        "ta": "組[く]み立[た]てた",
+        "taKana": "くみたてた"
+      },
+      "hanviet": "TỔ LẬP",
+      "example": {
+        "jp": "自分[じぶん]で 本棚[ほんだな]を 組[く]み立[た]てました。",
+        "kana": "じぶんで ほんだなを くみたてました。",
+        "translation": {
+          "vi": "Tôi tự lắp cái giá sách."
+        }
+      }
+    },
+    {
+      "id": "oru",
+      "word": "折[お]る",
+      "kana": "おる",
+      "meaning": {
+        "en": "to bend, to fold, to break",
+        "vi": "gấp, bẻ"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "折[お]る",
+        "dictionaryKana": "おる",
+        "masu": "折[お]ります",
+        "masuKana": "おります",
+        "te": "折[お]って",
+        "teKana": "おって",
+        "nai": "折[お]らない",
+        "naiKana": "おらない",
+        "ta": "折[お]った",
+        "taKana": "おった"
+      },
+      "hanviet": "CHIẾT",
+      "example": {
+        "jp": "紙[かみ]を 半分[はんぶん]に 折[お]ってください。",
+        "kana": "かみを はんぶんに おってください。",
+        "translation": {
+          "vi": "Hãy gấp đôi tờ giấy."
+        }
+      }
+    },
+    {
+      "id": "kiga-tsuku",
+      "word": "気[き]が つく[忘[わす]れ物[もの]に〜]",
+      "kana": "きがつく",
+      "meaning": {
+        "en": "to notice [something left behind]",
+        "vi": "nhận ra, để ý thấy [đồ bỏ quên]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "気[き]が つく[忘[わす]れ物[もの]に〜]",
+        "dictionaryKana": "きがつく",
+        "masu": "気[き]が つきます[忘[わす]れ物[もの]に〜]",
+        "masuKana": "きがつきます",
+        "te": "気[き]が ついて[忘[わす]れ物[もの]に〜]",
+        "teKana": "きがついて",
+        "nai": "気[き]が つかない[忘[わす]れ物[もの]に〜]",
+        "naiKana": "きがつかない",
+        "ta": "気[き]が ついた[忘[わす]れ物[もの]に〜]",
+        "taKana": "きがついた"
+      },
+      "hanviet": "KHÍ",
+      "example": {
+        "jp": "電車[でんしゃ]を 降[お]りてから、 忘[わす]れ物[もの]に 気[き]が つきました。",
+        "kana": "でんしゃを おりてから、 わすれものに きが つきました。",
+        "translation": {
+          "vi": "Xuống tàu rồi tôi mới nhận ra là để quên đồ."
+        }
+      }
+    },
+    {
+      "id": "tsukeru-shouyu",
+      "word": "つける[しょうゆを〜]",
+      "kana": "つける",
+      "meaning": {
+        "en": "to dip [in soy sauce]",
+        "vi": "chấm [xì dầu]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "つける[しょうゆを〜]",
+        "dictionaryKana": "つける",
+        "masu": "つけます[しょうゆを〜]",
+        "masuKana": "つけます",
+        "te": "つけて[しょうゆを〜]",
+        "teKana": "つけて",
+        "nai": "つけない[しょうゆを〜]",
+        "naiKana": "つけない",
+        "ta": "つけた[しょうゆを〜]",
+        "taKana": "つけた"
+      },
+      "example": {
+        "jp": "刺身[さしみ]は しょうゆを つけて 食[た]べます。",
+        "kana": "さしみは しょうゆを つけて たべます。",
+        "translation": {
+          "vi": "Sashimi thì chấm xì dầu rồi ăn."
+        }
+      }
+    },
+    {
+      "id": "mitsukaru",
+      "word": "見[み]つかる[かぎが〜]",
+      "kana": "みつかる",
+      "meaning": {
+        "en": "to be found [key]",
+        "vi": "tìm thấy, được tìm ra [chìa khóa]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "見[み]つかる[かぎが〜]",
+        "dictionaryKana": "みつかる",
+        "masu": "見[み]つかります[かぎが〜]",
+        "masuKana": "みつかります",
+        "te": "見[み]つかって[かぎが〜]",
+        "teKana": "みつかって",
+        "nai": "見[み]つからない[かぎが〜]",
+        "naiKana": "みつからない",
+        "ta": "見[み]つかった[かぎが〜]",
+        "taKana": "みつかった"
+      },
+      "hanviet": "KIẾN",
+      "notes": {
+        "vi": "Mình tìm ra thì dùng 見[み]つける (bài 31), đi với を. 見[み]つかる đi với が."
+      },
+      "example": {
+        "jp": "かぎが 引[ひ]き出[だ]しの 中[なか]から 見[み]つかりました。",
+        "kana": "かぎが ひきだしの なかから みつかりました。",
+        "translation": {
+          "vi": "Chìa khóa đã được tìm thấy trong ngăn kéo."
+        }
+      }
+    },
+    {
+      "id": "shitsumonsuru",
+      "word": "質問[しつもん]する",
+      "kana": "しつもんする",
+      "meaning": {
+        "en": "to ask a question",
+        "vi": "hỏi, đặt câu hỏi"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "質問[しつもん]する",
+        "dictionaryKana": "しつもんする",
+        "masu": "質問[しつもん]します",
+        "masuKana": "しつもんします",
+        "te": "質問[しつもん]して",
+        "teKana": "しつもんして",
+        "nai": "質問[しつもん]しない",
+        "naiKana": "しつもんしない",
+        "ta": "質問[しつもん]した",
+        "taKana": "しつもんした"
+      },
+      "hanviet": "CHẤT VẤN",
+      "example": {
+        "jp": "わからない ことは 先生[せんせい]に 質問[しつもん]します。",
+        "kana": "わからない ことは せんせいに しつもんします。",
+        "translation": {
+          "vi": "Chỗ nào không hiểu tôi hỏi thầy."
+        }
+      }
+    },
+    {
+      "id": "sasu",
+      "word": "さす[傘[かさ]を〜]",
+      "kana": "さす",
+      "meaning": {
+        "en": "to put up [an umbrella]",
+        "vi": "che, giương [ô]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "さす[傘[かさ]を〜]",
+        "dictionaryKana": "さす",
+        "masu": "さします[傘[かさ]を〜]",
+        "masuKana": "さします",
+        "te": "さして[傘[かさ]を〜]",
+        "teKana": "さして",
+        "nai": "ささない[傘[かさ]を〜]",
+        "naiKana": "ささない",
+        "ta": "さした[傘[かさ]を〜]",
+        "taKana": "さした"
+      },
+      "example": {
+        "jp": "雨[あめ]が 強[つよ]いですから、 傘[かさ]を さしましょう。",
+        "kana": "あめが つよいですから、 かさを さしましょう。",
+        "translation": {
+          "vi": "Mưa to rồi, mình che ô đi."
+        }
+      }
+    },
+    {
+      "id": "supootsukurabu",
+      "word": "スポーツクラブ",
+      "kana": "スポーツクラブ",
+      "meaning": {
+        "en": "sports club, gym",
+        "vi": "câu lạc bộ thể thao, phòng tập"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "月[つき]に 四回[よんかい] スポーツクラブに 通[かよ]って います。",
+        "kana": "つきに よんかい スポーツクラブに かよって います。",
+        "translation": {
+          "vi": "Mỗi tháng tôi đến phòng tập 4 lần."
+        }
+      }
+    },
+    {
+      "id": "oshiro",
+      "word": "[お]城[しろ]",
+      "kana": "[お]しろ",
+      "meaning": {
+        "en": "castle",
+        "vi": "lâu đài, thành"
+      },
+      "type": "noun",
+      "hanviet": "THÀNH",
+      "example": {
+        "jp": "この 町[まち]には 古[ふる]い お城[しろ]が あります。",
+        "kana": "この まちには ふるい おしろが あります。",
+        "translation": {
+          "vi": "Thị trấn này có tòa thành cổ."
+        }
+      }
+    },
+    {
+      "id": "setsumeisho",
+      "word": "説明書[せつめいしょ]",
+      "kana": "せつめいしょ",
+      "meaning": {
+        "en": "instruction book",
+        "vi": "sách hướng dẫn sử dụng"
+      },
+      "type": "noun",
+      "hanviet": "THUYẾT MINH THƯ",
+      "example": {
+        "jp": "使[つか]う まえに 説明書[せつめいしょ]を 読[よ]んでください。",
+        "kana": "つかう まえに せつめいしょを よんでください。",
+        "translation": {
+          "vi": "Hãy đọc hướng dẫn trước khi dùng."
+        }
+      }
+    },
+    {
+      "id": "zu",
+      "word": "図[ず]",
+      "kana": "ず",
+      "meaning": {
+        "en": "figure, drawing",
+        "vi": "hình vẽ, sơ đồ"
+      },
+      "type": "noun",
+      "hanviet": "ĐỒ",
+      "example": {
+        "jp": "駅[えき]までの 道[みち]を 図[ず]で 説明[せつめい]しました。",
+        "kana": "えきまでの みちを ずで せつめいしました。",
+        "translation": {
+          "vi": "Tôi vẽ sơ đồ để chỉ đường ra ga."
+        }
+      }
+    },
+    {
+      "id": "sen",
+      "word": "線[せん]",
+      "kana": "せん",
+      "meaning": {
+        "en": "line",
+        "vi": "đường kẻ"
+      },
+      "type": "noun",
+      "hanviet": "TUYẾN",
+      "example": {
+        "jp": "紙[かみ]に 長[なが]い 線[せん]を かきました。",
+        "kana": "かみに ながい せんを かきました。",
+        "translation": {
+          "vi": "Tôi vẽ một đường dài lên giấy."
+        }
+      }
+    },
+    {
+      "id": "yajirushi",
+      "word": "矢印[やじるし]",
+      "kana": "やじるし",
+      "meaning": {
+        "en": "arrow (sign)",
+        "vi": "dấu mũi tên"
+      },
+      "type": "noun",
+      "hanviet": "THỈ ẤN",
+      "example": {
+        "jp": "矢印[やじるし]の 方[ほう]へ 歩[ある]いてください。",
+        "kana": "やじるしの ほうへ あるいてください。",
+        "translation": {
+          "vi": "Hãy đi theo hướng mũi tên."
+        }
+      }
+    },
+    {
+      "id": "kuro",
+      "word": "黒[くろ]",
+      "kana": "くろ",
+      "meaning": {
+        "en": "black",
+        "vi": "màu đen"
+      },
+      "type": "noun",
+      "hanviet": "HẮC",
+      "notes": {
+        "vi": "黒[くろ] là danh từ: 黒[くろ]の コート. 黒[くろ]い là tính từ: 黒[くろ]い コート. Các màu 白[しろ], 赤[あか], 青[あお] cũng vậy."
+      },
+      "example": {
+        "jp": "黒[くろ]の コートを 買[か]いました。",
+        "kana": "くろの コートを かいました。",
+        "translation": {
+          "vi": "Tôi đã mua áo khoác màu đen."
+        }
+      }
+    },
+    {
+      "id": "shiro",
+      "word": "白[しろ]",
+      "kana": "しろ",
+      "meaning": {
+        "en": "white",
+        "vi": "màu trắng"
+      },
+      "type": "noun",
+      "hanviet": "BẠCH",
+      "example": {
+        "jp": "この シャツは 白[しろ]が いちばん 売[う]れます。",
+        "kana": "この シャツは しろが いちばん うれます。",
+        "translation": {
+          "vi": "Áo này màu trắng bán chạy nhất."
+        }
+      }
+    },
+    {
+      "id": "aka",
+      "word": "赤[あか]",
+      "kana": "あか",
+      "meaning": {
+        "en": "red",
+        "vi": "màu đỏ"
+      },
+      "type": "noun",
+      "hanviet": "XÍCH",
+      "example": {
+        "jp": "信号[しんごう]が 赤[あか]に なりました。",
+        "kana": "しんごうが あかに なりました。",
+        "translation": {
+          "vi": "Đèn giao thông chuyển sang đỏ."
+        }
+      }
+    },
+    {
+      "id": "ao",
+      "word": "青[あお]",
+      "kana": "あお",
+      "meaning": {
+        "en": "blue, green (light)",
+        "vi": "màu xanh"
+      },
+      "type": "noun",
+      "hanviet": "THANH",
+      "example": {
+        "jp": "青[あお]は 「渡[わた]っても いい」という 意味[いみ]です。",
+        "kana": "あおは 「わたっても いい」という いみです。",
+        "translation": {
+          "vi": "Đèn xanh nghĩa là được qua đường."
+        }
+      }
+    },
+    {
+      "id": "kon",
+      "word": "紺[こん]",
+      "kana": "こん",
+      "meaning": {
+        "en": "navy blue",
+        "vi": "màu xanh đen"
+      },
+      "type": "noun",
+      "hanviet": "CÁM",
+      "example": {
+        "jp": "兄[あに]は 紺[こん]の スーツを 着[き]て います。",
+        "kana": "あには こんの スーツを きて います。",
+        "translation": {
+          "vi": "Anh tôi mặc bộ vest xanh đen."
+        }
+      }
+    },
+    {
+      "id": "kiiro",
+      "word": "黄色[きいろ]",
+      "kana": "きいろ",
+      "meaning": {
+        "en": "yellow",
+        "vi": "màu vàng"
+      },
+      "type": "noun",
+      "hanviet": "HOÀNG SẮC",
+      "example": {
+        "jp": "庭[にわ]に 黄色[きいろ]の 花[はな]が あります。",
+        "kana": "にわに きいろの はなが あります。",
+        "translation": {
+          "vi": "Trong vườn có hoa vàng."
+        }
+      }
+    },
+    {
+      "id": "chairo",
+      "word": "茶色[ちゃいろ]",
+      "kana": "ちゃいろ",
+      "meaning": {
+        "en": "brown",
+        "vi": "màu nâu"
+      },
+      "type": "noun",
+      "hanviet": "TRÀ SẮC",
+      "example": {
+        "jp": "茶色[ちゃいろ]の かばんを 探[さが]して います。",
+        "kana": "ちゃいろの かばんを さがして います。",
+        "translation": {
+          "vi": "Tôi đang tìm cái cặp màu nâu."
+        }
+      }
+    },
+    {
+      "id": "shouyu",
+      "word": "しょうゆ",
+      "kana": "しょうゆ",
+      "meaning": {
+        "en": "soy sauce",
+        "vi": "xì dầu"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "しょうゆは 台所[だいどころ]に あります。",
+        "kana": "しょうゆは だいどころに あります。",
+        "translation": {
+          "vi": "Xì dầu ở trong bếp."
+        }
+      }
+    },
+    {
+      "id": "soosu",
+      "word": "ソース",
+      "kana": "ソース",
+      "meaning": {
+        "en": "sauce, Worcestershire sauce",
+        "vi": "nước xốt"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "肉[にく]に ソースを かけました。",
+        "kana": "にくに ソースを かけました。",
+        "translation": {
+          "vi": "Tôi rưới nước xốt lên thịt."
+        }
+      }
+    },
+    {
+      "id": "okyakusan",
+      "word": "お客[きゃく][さん]",
+      "kana": "おきゃく[さん]",
+      "meaning": {
+        "en": "visitor, customer",
+        "vi": "khách"
+      },
+      "type": "noun",
+      "hanviet": "KHÁCH",
+      "example": {
+        "jp": "きょうは お客[きゃく]さんが 多[おお]いです。",
+        "kana": "きょうは おきゃくさんが おおいです。",
+        "translation": {
+          "vi": "Hôm nay đông khách."
+        }
+      }
+    },
+    {
+      "id": "ka",
+      "word": "〜か 〜",
+      "kana": "か",
+      "meaning": {
+        "en": "~ or ~",
+        "vi": "~ hoặc ~"
+      },
+      "type": "particle",
+      "example": {
+        "jp": "土曜日[どようび]か 日曜日[にちようび]に 掃除[そうじ]します。",
+        "kana": "どようびか にちようびに そうじします。",
+        "translation": {
+          "vi": "Tôi dọn nhà vào thứ Bảy hoặc Chủ nhật."
+        }
+      }
+    },
+    {
+      "id": "yuube",
+      "word": "ゆうべ",
+      "kana": "ゆうべ",
+      "meaning": {
+        "en": "last night",
+        "vi": "tối qua, đêm qua"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ゆうべは 暑[あつ]かったですから、 あまり 寝[ね]られませんでした。",
+        "kana": "ゆうべは あつかったですから、 あまり ねられませんでした。",
+        "translation": {
+          "vi": "Đêm qua nóng nên tôi không ngủ được mấy."
+        }
+      }
+    },
+    {
+      "id": "sakki",
+      "word": "さっき",
+      "kana": "さっき",
+      "meaning": {
+        "en": "a little while ago",
+        "vi": "lúc nãy, vừa nãy"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "さっき 田中[たなか]さんから 電話[でんわ]が ありました。",
+        "kana": "さっき たなかさんから でんわが ありました。",
+        "translation": {
+          "vi": "Lúc nãy anh Tanaka gọi điện đến."
+        }
+      }
+    },
+    {
+      "id": "sadou",
+      "word": "茶道[さどう]",
+      "kana": "さどう",
+      "meaning": {
+        "en": "tea ceremony",
+        "vi": "trà đạo"
+      },
+      "type": "noun",
+      "hanviet": "TRÀ ĐẠO",
+      "example": {
+        "jp": "一度[いちど] 茶道[さどう]を 習[なら]いたいです。",
+        "kana": "いちど さどうを ならいたいです。",
+        "translation": {
+          "vi": "Tôi muốn học trà đạo một lần."
+        }
+      }
+    },
+    {
+      "id": "ochawo-tateru",
+      "word": "お茶[ちゃ]を たてる",
+      "kana": "おちゃをたてる",
+      "meaning": {
+        "en": "to make green tea (tea ceremony)",
+        "vi": "pha trà (trà đạo)"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "お茶[ちゃ]を たてる",
+        "dictionaryKana": "おちゃをたてる",
+        "masu": "お茶[ちゃ]を たてます",
+        "masuKana": "おちゃをたてます",
+        "te": "お茶[ちゃ]を たてて",
+        "teKana": "おちゃをたてて",
+        "nai": "お茶[ちゃ]を たてない",
+        "naiKana": "おちゃをたてない",
+        "ta": "お茶[ちゃ]を たてた",
+        "taKana": "おちゃをたてた"
+      },
+      "hanviet": "TRÀ",
+      "example": {
+        "jp": "先生[せんせい]が お茶[ちゃ]を たてて くれました。",
+        "kana": "せんせいが おちゃを たてて くれました。",
+        "translation": {
+          "vi": "Cô giáo đã pha trà cho chúng tôi."
+        }
+      }
+    },
+    {
+      "id": "sakini",
+      "word": "先[さき]に",
+      "kana": "さきに",
+      "meaning": {
+        "en": "first, ahead of others",
+        "vi": "trước"
+      },
+      "type": "adverb",
+      "hanviet": "TIÊN",
+      "example": {
+        "jp": "先[さき]に お菓子[かし]を 食[た]べてから、 お茶[ちゃ]を 飲[の]みます。",
+        "kana": "さきに おかしを たべてから、 おちゃを のみます。",
+        "translation": {
+          "vi": "Ăn bánh trước rồi mới uống trà."
+        }
+      }
+    },
+    {
+      "id": "noseru",
+      "word": "載[の]せる",
+      "kana": "のせる",
+      "meaning": {
+        "en": "to place on, to load",
+        "vi": "đặt lên, để lên"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "載[の]せる",
+        "dictionaryKana": "のせる",
+        "masu": "載[の]せます",
+        "masuKana": "のせます",
+        "te": "載[の]せて",
+        "teKana": "のせて",
+        "nai": "載[の]せない",
+        "naiKana": "のせない",
+        "ta": "載[の]せた",
+        "taKana": "のせた"
+      },
+      "hanviet": "TẢI",
+      "example": {
+        "jp": "ちゃわんを 左[ひだり]の 手[て]に 載[の]せます。",
+        "kana": "ちゃわんを ひだりの てに のせます。",
+        "translation": {
+          "vi": "Đặt chén lên tay trái."
+        }
+      }
+    },
+    {
+      "id": "korede-iidesuka",
+      "word": "これで いいですか。",
+      "kana": "これで いいですか。",
+      "meaning": {
+        "en": "Is this all right?",
+        "vi": "Thế này được chưa ạ?"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "字[じ]を 書[か]きました。 これで いいですか。",
+        "kana": "じを かきました。 これで いいですか。",
+        "translation": {
+          "vi": "Tôi viết chữ rồi. Thế này được chưa ạ?"
+        }
+      }
+    },
+    {
+      "id": "ikagadesuka",
+      "word": "いかがですか。",
+      "kana": "いかがですか。",
+      "meaning": {
+        "en": "How is it?",
+        "vi": "Bạn thấy thế nào ạ?"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "お茶[ちゃ]の 味[あじ]は いかがですか。",
+        "kana": "おちゃの あじは いかがですか。",
+        "translation": {
+          "vi": "Bạn thấy vị trà thế nào ạ?"
+        }
+      }
+    },
+    {
+      "id": "nigai",
+      "word": "苦[にが]い",
+      "kana": "にがい",
+      "meaning": {
+        "en": "bitter",
+        "vi": "đắng"
+      },
+      "type": "adjective-i",
+      "hanviet": "KHỔ",
+      "example": {
+        "jp": "この 薬[くすり]は 苦[にが]いです。",
+        "kana": "この くすりは にがいです。",
+        "translation": {
+          "vi": "Thuốc này đắng."
+        }
+      }
+    },
+    {
+      "id": "oyakodonburi",
+      "word": "親子[おやこ]どんぶり",
+      "kana": "おやこどんぶり",
+      "meaning": {
+        "en": "rice topped with chicken and egg",
+        "vi": "cơm bát thịt gà và trứng"
+      },
+      "type": "noun",
+      "hanviet": "THÂN TỬ",
+      "example": {
+        "jp": "親子[おやこ]どんぶりは とり肉[にく]と 卵[たまご]で 作[つく]ります。",
+        "kana": "おやこどんぶりは とりにくと たまごで つくります。",
+        "translation": {
+          "vi": "Cơm oyako làm từ thịt gà và trứng."
+        }
+      }
+    },
+    {
+      "id": "zairyou",
+      "word": "材料[ざいりょう]",
+      "kana": "ざいりょう",
+      "meaning": {
+        "en": "ingredients, materials",
+        "vi": "nguyên liệu"
+      },
+      "type": "noun",
+      "hanviet": "TÀI LIỆU",
+      "example": {
+        "jp": "料理[りょうり]の 材料[ざいりょう]を 買[か]いに 行[い]きます。",
+        "kana": "りょうりの ざいりょうを かいに いきます。",
+        "translation": {
+          "vi": "Tôi đi mua nguyên liệu nấu ăn."
+        }
+      }
+    },
+    {
+      "id": "bun",
+      "word": "〜分[ぶん]",
+      "kana": "ぶん",
+      "meaning": {
+        "en": "portion for ~",
+        "vi": "phần cho ~"
+      },
+      "type": "noun",
+      "hanviet": "PHÂN",
+      "example": {
+        "jp": "三人[さんにん]分[ぶん]の 晩[ばん]ごはんを 作[つく]りました。",
+        "kana": "さんにんぶんの ばんごはんを つくりました。",
+        "translation": {
+          "vi": "Tôi đã nấu bữa tối cho 3 người."
+        }
+      }
+    },
+    {
+      "id": "guramu",
+      "word": "〜グラム",
+      "kana": "グラム",
+      "meaning": {
+        "en": "~ gram",
+        "vi": "~ gam"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "肉[にく]を 二百[にひゃく]グラム 買[か]いました。",
+        "kana": "にくを にひゃくグラム かいました。",
+        "translation": {
+          "vi": "Tôi đã mua 200 gam thịt."
+        }
+      }
+    },
+    {
+      "id": "ko",
+      "word": "〜個[こ]",
+      "kana": "こ",
+      "meaning": {
+        "en": "(counter for small things)",
+        "vi": "~ cái, ~ quả"
+      },
+      "type": "noun",
+      "hanviet": "CÁ",
+      "example": {
+        "jp": "卵[たまご]を 三個[さんこ] 使[つか]います。",
+        "kana": "たまごを さんこ つかいます。",
+        "translation": {
+          "vi": "Tôi dùng 3 quả trứng."
+        }
+      }
+    },
+    {
+      "id": "tamanegi",
+      "word": "たまねぎ",
+      "kana": "たまねぎ",
+      "meaning": {
+        "en": "onion",
+        "vi": "hành tây"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "たまねぎと 卵[たまご]で 料理[りょうり]を 作[つく]ります。",
+        "kana": "たまねぎと たまごで りょうりを つくります。",
+        "translation": {
+          "vi": "Tôi nấu món ăn từ hành tây và trứng."
+        }
+      }
+    },
+    {
+      "id": "yonbunno-ichi",
+      "word": "四分[よんぶん]の 一[いち]",
+      "kana": "よんぶんのいち",
+      "meaning": {
+        "en": "one quarter",
+        "vi": "một phần tư"
+      },
+      "type": "noun",
+      "hanviet": "TỨ PHÂN NHẤT",
+      "example": {
+        "jp": "りんごを 四分[よんぶん]の 一[いち] 食[た]べました。",
+        "kana": "りんごを よんぶんの いち たべました。",
+        "translation": {
+          "vi": "Tôi ăn một phần tư quả táo."
+        }
+      }
+    },
+    {
+      "id": "choumiryou",
+      "word": "調味料[ちょうみりょう]",
+      "kana": "ちょうみりょう",
+      "meaning": {
+        "en": "seasoning",
+        "vi": "gia vị"
+      },
+      "type": "noun",
+      "hanviet": "ĐIỀU VỊ LIỆU",
+      "example": {
+        "jp": "しょうゆも 砂糖[さとう]も 調味料[ちょうみりょう]です。",
+        "kana": "しょうゆも さとうも ちょうみりょうです。",
+        "translation": {
+          "vi": "Xì dầu và đường đều là gia vị."
+        }
+      }
+    },
+    {
+      "id": "tekitouna-ookisani",
+      "word": "適当[てきとう]な 大[おお]きさに",
+      "kana": "てきとうな おおきさに",
+      "meaning": {
+        "en": "to a suitable size",
+        "vi": "thành cỡ vừa phải"
+      },
+      "type": "expression",
+      "hanviet": "THÍCH ĐƯƠNG ĐẠI",
+      "example": {
+        "jp": "肉[にく]を 適当[てきとう]な 大[おお]きさに 切[き]ってください。",
+        "kana": "にくを てきとうな おおきさに きってください。",
+        "translation": {
+          "vi": "Hãy cắt thịt thành miếng vừa ăn."
+        }
+      }
+    },
+    {
+      "id": "nabe",
+      "word": "なべ",
+      "kana": "なべ",
+      "meaning": {
+        "en": "pan, pot",
+        "vi": "cái nồi"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "なべに 水[みず]を 入[い]れます。",
+        "kana": "なべに みずを いれます。",
+        "translation": {
+          "vi": "Cho nước vào nồi."
+        }
+      }
+    },
+    {
+      "id": "hi",
+      "word": "火[ひ]",
+      "kana": "ひ",
+      "meaning": {
+        "en": "fire, heat",
+        "vi": "lửa"
+      },
+      "type": "noun",
+      "hanviet": "HỎA",
+      "example": {
+        "jp": "火[ひ]を 消[け]してから 出[で]かけます。",
+        "kana": "ひを けしてから でかけます。",
+        "translation": {
+          "vi": "Tắt bếp rồi tôi mới ra ngoài."
+        }
+      }
+    },
+    {
+      "id": "hini-kakeru",
+      "word": "火[ひ]に かける",
+      "kana": "ひにかける",
+      "meaning": {
+        "en": "to put over the heat",
+        "vi": "bắc lên bếp"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "火[ひ]に かける",
+        "dictionaryKana": "ひにかける",
+        "masu": "火[ひ]に かけます",
+        "masuKana": "ひにかけます",
+        "te": "火[ひ]に かけて",
+        "teKana": "ひにかけて",
+        "nai": "火[ひ]に かけない",
+        "naiKana": "ひにかけない",
+        "ta": "火[ひ]に かけた",
+        "taKana": "ひにかけた"
+      },
+      "hanviet": "HỎA",
+      "example": {
+        "jp": "なべを 火[ひ]に かけます。",
+        "kana": "なべを ひに かけます。",
+        "translation": {
+          "vi": "Bắc nồi lên bếp."
+        }
+      }
+    },
+    {
+      "id": "niru",
+      "word": "煮[に]る",
+      "kana": "にる",
+      "meaning": {
+        "en": "to boil, to simmer",
+        "vi": "nấu, ninh"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "煮[に]る",
+        "dictionaryKana": "にる",
+        "masu": "煮[に]ます",
+        "masuKana": "にます",
+        "te": "煮[に]て",
+        "teKana": "にて",
+        "nai": "煮[に]ない",
+        "naiKana": "にない",
+        "ta": "煮[に]た",
+        "taKana": "にた"
+      },
+      "hanviet": "CHỬ",
+      "example": {
+        "jp": "魚[さかな]を しょうゆで 煮[に]ました。",
+        "kana": "さかなを しょうゆで にました。",
+        "translation": {
+          "vi": "Tôi đã kho cá với xì dầu."
+        }
+      }
+    },
+    {
+      "id": "nieru",
+      "word": "煮[に]える",
+      "kana": "にえる",
+      "meaning": {
+        "en": "to be cooked",
+        "vi": "chín (do nấu)"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "煮[に]える",
+        "dictionaryKana": "にえる",
+        "masu": "煮[に]えます",
+        "masuKana": "にえます",
+        "te": "煮[に]えて",
+        "teKana": "にえて",
+        "nai": "煮[に]えない",
+        "naiKana": "にえない",
+        "ta": "煮[に]えた",
+        "taKana": "にえた"
+      },
+      "hanviet": "CHỬ",
+      "notes": {
+        "vi": "Mình nấu thì dùng 煮[に]る. Thức ăn chín thì dùng 煮[に]える."
+      },
+      "example": {
+        "jp": "肉[にく]が 煮[に]えたら、 卵[たまご]を 入[い]れます。",
+        "kana": "にくが にえたら、 たまごを いれます。",
+        "translation": {
+          "vi": "Khi thịt chín thì cho trứng vào."
+        }
+      }
+    },
+    {
+      "id": "donburi",
+      "word": "どんぶり",
+      "kana": "どんぶり",
+      "meaning": {
+        "en": "rice bowl (large)",
+        "vi": "bát to đựng cơm"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "どんぶりに ごはんを 入[い]れます。",
+        "kana": "どんぶりに ごはんを いれます。",
+        "translation": {
+          "vi": "Cho cơm vào bát to."
+        }
+      }
+    },
+    {
+      "id": "tatsu",
+      "word": "たつ[時間[じかん]が〜]",
+      "kana": "たつ",
+      "meaning": {
+        "en": "to pass [time]",
+        "vi": "trôi qua [thời gian]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "たつ[時間[じかん]が〜]",
+        "dictionaryKana": "たつ",
+        "masu": "たちます[時間[じかん]が〜]",
+        "masuKana": "たちます",
+        "te": "たって[時間[じかん]が〜]",
+        "teKana": "たって",
+        "nai": "たたない[時間[じかん]が〜]",
+        "naiKana": "たたない",
+        "ta": "たった[時間[じかん]が〜]",
+        "taKana": "たった"
+      },
+      "example": {
+        "jp": "三分[さんぷん] たったら、 火[ひ]を 消[け]してください。",
+        "kana": "さんぷん たったら、 ひを けしてください。",
+        "translation": {
+          "vi": "Sau 3 phút thì tắt bếp nhé."
+        }
+      }
+    }
+  ]
+}

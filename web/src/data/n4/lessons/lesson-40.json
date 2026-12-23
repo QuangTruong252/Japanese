@@ -1,0 +1,809 @@
+{
+  "level": "n4",
+  "number": 40,
+  "title": {
+    "en": "Whether or not, and trying things out",
+    "vi": "Có hay không, thử làm xem sao"
+  },
+  "jpTitle": "サイズが 合[あ]うか どうか、 着[き]て みます",
+  "description": {
+    "en": "Embedding questions with 〜か and 〜か どうか, trying things with 〜て みます, and making nouns with 〜さ.",
+    "vi": "Đưa câu hỏi vào trong câu bằng 〜か, 〜かどうか; thử làm bằng 〜てみます; đổi tính từ thành danh từ bằng 〜さ."
+  },
+  "grammar": [
+    {
+      "id": "gimonshi-ka",
+      "title": {
+        "en": "Interrogative … か、 〜 — (know) when/where/who …",
+        "vi": "Từ để hỏi … か、 〜 — (Biết, hỏi) khi nào, ở đâu, ai…"
+      },
+      "pattern": {
+        "en": "Từ để hỏi + S か、 〜",
+        "vi": "Từ để hỏi + S か、 〜"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Puts a question containing a question word (when, where, who, what…) inside another sentence.",
+        "vi": "Đặt một câu hỏi có từ để hỏi (khi nào, ở đâu, ai…) vào trong câu khác."
+      },
+      "examples": [
+        {
+          "jp": "飛行機[ひこうき]が 何時[なんじ]に 到着[とうちゃく]するか、 調[しら]べます。",
+          "marks": [
+            {
+              "text": "何時[なんじ]に 到着[とうちゃく]する",
+              "slot": "S"
+            },
+            {
+              "text": "か"
+            }
+          ],
+          "translation": {
+            "en": "I'll check what time the plane arrives.",
+            "vi": "Tôi tra xem mấy giờ máy bay đến."
+          }
+        },
+        {
+          "jp": "どの 漢字[かんじ]が 正[ただ]しいか、 教[おし]えてください。",
+          "marks": [
+            {
+              "text": "どの 漢字[かんじ]が 正[ただ]しい",
+              "slot": "S"
+            },
+            {
+              "text": "か"
+            }
+          ],
+          "translation": {
+            "en": "Please tell me which kanji is correct.",
+            "vi": "Hãy chỉ cho tôi chữ Hán nào đúng."
+          }
+        },
+        {
+          "jp": "犯人[はんにん]は だれか、 まだ わかりません。",
+          "marks": [
+            {
+              "text": "犯人[はんにん]は だれ",
+              "slot": "S"
+            },
+            {
+              "text": "か"
+            }
+          ],
+          "translation": {
+            "en": "It's still not known who the culprit is.",
+            "vi": "Vẫn chưa biết thủ phạm là ai."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Từ để hỏi + V, A い thể thông thường + *か*、 〜",
+          "Từ để hỏi + A な, N (bỏ だ) + *か*、 〜"
+        ],
+        "usage": [
+          {
+            "text": "Trước か dùng thể thông thường, không dùng ます, です.",
+            "compare": {
+              "right": "何[なに]を 買[か]うか、 決[き]めて いません。",
+              "wrong": "何[なに]を 買[か]いますか、 決[き]めて いません。"
+            }
+          },
+          {
+            "text": "Phần sau hay là わかりません, 知[し]って いますか, 教[おし]えてください, 調[しら]べます, 決[き]めます….",
+            "example": {
+              "jp": "いつ 出発[しゅっぱつ]するか、 まだ 決[き]めて いません。",
+              "vi": "Vẫn chưa quyết khi nào xuất phát."
+            }
+          },
+          {
+            "text": "Danh từ và tính từ な thì đứng ngay trước か, không có だ.",
+            "example": {
+              "jp": "今度[こんど]の テストは いつか、 知[し]って いますか。",
+              "vi": "Bạn có biết bài kiểm tra tới là khi nào không?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu hỏi riêng",
+            "Đặt vào trong câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "会議[かいぎ]は 何時[なんじ]に 終[お]わりますか。",
+                  "会議[かいぎ]が 何時[なんじ]に 終[お]わる*か*、 わかりません。"
+                ],
+                [
+                  "だれが 来[き]ますか。",
+                  "だれが 来[く]る*か*、 教[おし]えてください。"
+                ],
+                [
+                  "どれが いいですか。",
+                  "どれが いい*か*、 選[えら]んでください。"
+                ],
+                [
+                  "出口[でぐち]は どこですか。",
+                  "出口[でぐち]は どこ*か*、 聞[き]きます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ka-dou-ka",
+      "title": {
+        "en": "〜か どうか、 〜 — whether or not",
+        "vi": "〜か どうか、 〜 — Có … hay không"
+      },
+      "pattern": {
+        "en": "S か どうか、 〜",
+        "vi": "S か どうか、 〜"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Puts a yes/no question, one without a question word, inside another sentence.",
+        "vi": "Đặt một câu hỏi có/không (không có từ để hỏi) vào trong câu khác."
+      },
+      "examples": [
+        {
+          "jp": "忘年会[ぼうねんかい]に 出席[しゅっせき]できるか どうか、 あしたまでに 返事[へんじ]してください。",
+          "marks": [
+            {
+              "text": "忘年会[ぼうねんかい]に 出席[しゅっせき]できる",
+              "slot": "S"
+            },
+            {
+              "text": "か どうか"
+            }
+          ],
+          "translation": {
+            "en": "Please reply by tomorrow whether you can attend the year-end party.",
+            "vi": "Trước ngày mai hãy trả lời xem có dự tiệc tất niên được không."
+          }
+        },
+        {
+          "jp": "車[くるま]に 傷[きず]が ないか どうか、 確[たし]かめます。",
+          "marks": [
+            {
+              "text": "車[くるま]に 傷[きず]が ない",
+              "slot": "S"
+            },
+            {
+              "text": "か どうか"
+            }
+          ],
+          "translation": {
+            "en": "I'll check that there are no scratches on the car.",
+            "vi": "Tôi kiểm tra xem xe có vết xước nào không."
+          }
+        },
+        {
+          "jp": "この 絵[え]は 本物[ほんもの]か どうか、 だれも 知[し]りません。",
+          "marks": [
+            {
+              "text": "この 絵[え]は 本物[ほんもの]",
+              "slot": "S"
+            },
+            {
+              "text": "か どうか"
+            }
+          ],
+          "translation": {
+            "en": "Nobody knows whether this picture is genuine.",
+            "vi": "Không ai biết bức tranh này có phải đồ thật không."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *か* *どうか*、 〜",
+          "A な, N (bỏ だ) + *か* *どうか*、 〜"
+        ],
+        "usage": [
+          {
+            "text": "Đã có từ để hỏi (いつ, だれ, 何[なん]…) thì chỉ dùng か.",
+            "compare": {
+              "right": "だれが 来[く]るか、 わかりません。",
+              "wrong": "だれが 来[く]るか どうか、 わかりません。"
+            }
+          },
+          {
+            "text": "Kiểm tra xem không có lỗi, có vấn đề gì thì hay nói ないか どうか.",
+            "example": {
+              "jp": "まちがいが ないか どうか、 見[み]てください。",
+              "vi": "Anh xem giúp có lỗi sai nào không."
+            }
+          },
+          {
+            "text": "Danh từ và tính từ な không thêm だ.",
+            "example": {
+              "jp": "あの 人[ひと]が 医者[いしゃ]か どうか、 わかりません。",
+              "vi": "Không biết người đó có phải bác sĩ không."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu hỏi riêng",
+            "Đặt vào trong câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "田中[たなか]さんは 来[き]ますか。",
+                  "田中[たなか]さんが 来[く]る*か* *どうか*、 わかりません。"
+                ],
+                [
+                  "サイズは 合[あ]いますか。",
+                  "サイズが 合[あ]う*か* *どうか*、 確[たし]かめます。"
+                ],
+                [
+                  "あの 店[みせ]は おいしいですか。",
+                  "おいしい*か* *どうか*、 食[た]べて みます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-mimasu",
+      "title": {
+        "en": "V て みます — try doing",
+        "vi": "V て みます — Thử làm xem sao"
+      },
+      "pattern": {
+        "en": "V て みます",
+        "vi": "V て みます"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that you do something to see what it is like.",
+        "vi": "Làm thử một việc để xem kết quả thế nào."
+      },
+      "examples": [
+        {
+          "jp": "新[あたら]しい 炊飯器[すいはんき]を 使[つか]って みました。",
+          "marks": [
+            {
+              "text": "新[あたら]しい 炊飯器[すいはんき]を 使[つか]って",
+              "slot": "V"
+            },
+            {
+              "text": " みました"
+            }
+          ],
+          "translation": {
+            "en": "I tried using the new rice cooker.",
+            "vi": "Tôi đã dùng thử nồi cơm điện mới."
+          }
+        },
+        {
+          "jp": "わからないので、 先生[せんせい]に 相談[そうだん]して みます。",
+          "marks": [
+            {
+              "text": "先生[せんせい]に 相談[そうだん]して",
+              "slot": "V"
+            },
+            {
+              "text": " みます"
+            }
+          ],
+          "translation": {
+            "en": "I don't know, so I'll try asking my teacher.",
+            "vi": "Tôi không rõ nên sẽ thử hỏi ý kiến thầy."
+          }
+        },
+        {
+          "jp": "いつか 仙台[せんだい]の 七夕祭[たなばたまつ]りを 見[み]て みたいです。",
+          "marks": [
+            {
+              "text": "仙台[せんだい]の 七夕祭[たなばたまつ]りを 見[み]て",
+              "slot": "V"
+            },
+            {
+              "text": " みたいです"
+            }
+          ],
+          "translation": {
+            "en": "I'd like to see the Tanabata Festival in Sendai someday.",
+            "vi": "Một lúc nào đó tôi muốn xem thử lễ hội Tanabata ở Sendai."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *みます*"
+        ],
+        "usage": [
+          {
+            "text": "Xin phép thử thì nói て みても いいですか.",
+            "example": {
+              "jp": "この ズボンを はいて みても いいですか。",
+              "vi": "Tôi mặc thử quần này được không?"
+            }
+          },
+          {
+            "text": "Việc muốn được trải nghiệm một lần thì nói て みたいです.",
+            "example": {
+              "jp": "一度[いちど] オートバイに 乗[の]って みたいです。",
+              "vi": "Tôi muốn đi thử xe máy một lần."
+            }
+          },
+          {
+            "text": "Phải là việc làm được thật. Cố mà không làm được thì không dùng mẫu này.",
+            "compare": {
+              "right": "起[お]きようと 思[おも]いましたが、 起[お]きられませんでした。",
+              "wrong": "起[お]きて みましたが、 起[お]きられませんでした。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu thường",
+            "Làm thử"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "食[た]べます。",
+                  "食[た]べて *みます*。"
+                ],
+                [
+                  "着[き]ます。",
+                  "着[き]て *みます*。"
+                ],
+                [
+                  "友達[ともだち]に 聞[き]きます。",
+                  "友達[ともだち]に 聞[き]いて *みます*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sa-noun",
+      "title": {
+        "en": "A さ — -ness (noun from adjective)",
+        "vi": "A さ — Đổi tính từ thành danh từ chỉ mức độ"
+      },
+      "pattern": {
+        "en": "A さ",
+        "vi": "A さ"
+      },
+      "slots": [
+        "A"
+      ],
+      "explanation": {
+        "en": "Replaces the final い of an adjective with さ to make a noun of degree.",
+        "vi": "Đổi tính từ thành danh từ để nói độ dài, độ nặng, độ cao…."
+      },
+      "examples": [
+        {
+          "jp": "この 荷物[にもつ]の 重[おも]さは 二十[にじゅっ]キロ以上[いじょう]です。",
+          "marks": [
+            {
+              "text": "この 荷物[にもつ]の"
+            },
+            {
+              "text": " 重[おも]さ",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "This luggage weighs 20 kilos or more.",
+            "vi": "Hành lý này nặng từ 20 cân trở lên."
+          }
+        },
+        {
+          "jp": "いちばん 高[たか]い 山[やま]の 高[たか]さを 調[しら]べました。",
+          "marks": [
+            {
+              "text": "いちばん 高[たか]い 山[やま]の"
+            },
+            {
+              "text": " 高[たか]さ",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "I looked up the height of the highest mountain.",
+            "vi": "Tôi đã tra chiều cao của ngọn núi cao nhất."
+          }
+        },
+        {
+          "jp": "病気[びょうき]に なって、 健康[けんこう]の 大切[たいせつ]さが わかりました。",
+          "marks": [
+            {
+              "text": "病気[びょうき]に なって、 健康[けんこう]の"
+            },
+            {
+              "text": " 大切[たいせつ]さ",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "When I fell ill I realized the importance of health.",
+            "vi": "Ốm rồi tôi mới hiểu sức khỏe quan trọng thế nào."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "A い (bỏ い) + *さ*",
+          "いい → *よさ*",
+          "A な (bỏ な) + *さ*"
+        ],
+        "usage": [
+          {
+            "text": "Hay dùng để hỏi số đo với どのくらい.",
+            "example": {
+              "jp": "この 橋[はし]の 長[なが]さは どのくらいですか。",
+              "vi": "Cây cầu này dài bao nhiêu?"
+            }
+          },
+          {
+            "text": "Chọn từ có nghĩa \"nhiều\": dài, nặng, cao, rộng. Không nói 短[みじか]さ khi hỏi số đo.",
+            "compare": {
+              "right": "ひもの 長[なが]さを 測[はか]ります。",
+              "wrong": "ひもの 短[みじか]さを 測[はか]ります。"
+            }
+          },
+          {
+            "text": "Đi được với どう やって để hỏi cách đo.",
+            "example": {
+              "jp": "象[ぞう]の 重[おも]さは どうやって 量[はか]りますか。",
+              "vi": "Cân voi bằng cách nào?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Tính từ",
+            "Danh từ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "長[なが]い",
+                  "長[なが]*さ* (độ dài)"
+                ],
+                [
+                  "重[おも]い",
+                  "重[おも]*さ* (trọng lượng)"
+                ],
+                [
+                  "高[たか]い",
+                  "高[たか]*さ* (chiều cao)"
+                ],
+                [
+                  "広[ひろ]い",
+                  "広[ひろ]*さ* (diện tích, độ rộng)"
+                ],
+                [
+                  "大切[たいせつ]な",
+                  "大切[たいせつ]*さ* (tầm quan trọng)"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l40-bounenkai",
+      "title": {
+        "vi": "Phòng của anh Tanaka chuẩn bị tiệc tất niên"
+      },
+      "roles": [
+        {
+          "id": "kachou",
+          "name": "課長[かちょう]"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "kachou",
+          "jp": "田中[たなか]君[くん]、 忘年会[ぼうねんかい]の 店[みせ]は もう 決[き]めた？",
+          "kana": "たなかくん、 ぼうねんかいの みせは もう きめた？",
+          "translation": {
+            "vi": "Cậu Tanaka, chọn quán tất niên chưa?"
+          },
+          "vocabIds": [
+            "bounenkai"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "まだです。 何人[なんにん] 来[く]るか、 まだ わからないんです。",
+          "kana": "まだです。 なんにん くるか、 まだ わからないんです。",
+          "grammarIds": [
+            "gimonshi-ka"
+          ],
+          "translation": {
+            "vi": "Chưa ạ. Em vẫn chưa biết có bao nhiêu người đến."
+          }
+        },
+        {
+          "speaker": "kachou",
+          "jp": "十人[じゅうにん]以上[いじょう] 来[く]ると 思[おも]うよ。 みんなに 聞[き]いて みて。",
+          "kana": "じゅうにんいじょう くると おもうよ。 みんなに きいて みて。",
+          "grammarIds": [
+            "te-mimasu"
+          ],
+          "translation": {
+            "vi": "Anh nghĩ từ 10 người trở lên đấy. Cậu thử hỏi mọi người xem."
+          },
+          "vocabIds": [
+            "ijou"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "はい。 出席[しゅっせき]できるか どうか、 メールで 確[たし]かめます。",
+          "kana": "はい。 しゅっせきできるか どうか、 メールで たしかめます。",
+          "grammarIds": [
+            "ka-dou-ka"
+          ],
+          "translation": {
+            "vi": "Vâng. Em sẽ gửi email xác nhận xem ai dự được."
+          },
+          "vocabIds": [
+            "tashikameru"
+          ]
+        },
+        {
+          "speaker": "kachou",
+          "jp": "店[みせ]の 広[ひろ]さは 大丈夫[だいじょうぶ]？",
+          "kana": "みせの ひろさは だいじょうぶ？",
+          "grammarIds": [
+            "sa-noun"
+          ],
+          "translation": {
+            "vi": "Quán có đủ rộng không?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "あした 行[い]って みます。 二次会[にじかい]も 必要[ひつよう]でしょうか。",
+          "kana": "あした いって みます。 にじかいも ひつようでしょうか。",
+          "grammarIds": [
+            "te-mimasu"
+          ],
+          "translation": {
+            "vi": "Mai em đến xem thử ạ. Có cần tăng hai không ạ?"
+          },
+          "vocabIds": [
+            "nijikai"
+          ]
+        },
+        {
+          "speaker": "kachou",
+          "jp": "いいね。 でも、 あまり 酔[よ]わないように しよう。",
+          "kana": "いいね。 でも、 あまり よわないように しよう。",
+          "translation": {
+            "vi": "Hay đấy. Nhưng cố đừng say quá nhé."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l40-zubon",
+      "title": {
+        "vi": "Mai thử quần ở cửa hàng"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ten-in",
+          "name": "店員[てんいん]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません、 この ズボン、 はいて みても いいですか。",
+          "kana": "すみません、 この ズボン、 はいて みても いいですか。",
+          "grammarIds": [
+            "te-mimasu"
+          ],
+          "translation": {
+            "vi": "Chị ơi, em mặc thử quần này được không ạ?"
+          },
+          "vocabIds": [
+            "zubon"
+          ]
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "はい、 どうぞ こちらへ。",
+          "kana": "はい、 どうぞ こちらへ。",
+          "translation": {
+            "vi": "Vâng, mời chị lối này."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "…… サイズは 合[あ]いますが、 少[すこ]し 長[なが]いです。",
+          "kana": "…… サイズは あいますが、 すこし ながいです。",
+          "translation": {
+            "vi": "… Cỡ thì vừa nhưng hơi dài ạ."
+          },
+          "vocabIds": [
+            "au-size"
+          ]
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "長[なが]さは 直[なお]せますよ。 どのくらい 長[なが]いか、 測[はか]って みましょう。",
+          "kana": "ながさは なおせますよ。 どのくらい ながいか、 はかって みましょう。",
+          "grammarIds": [
+            "sa-noun",
+            "gimonshi-ka",
+            "te-mimasu"
+          ],
+          "translation": {
+            "vi": "Độ dài thì sửa được ạ. Để em đo xem dài hơn bao nhiêu."
+          },
+          "vocabIds": [
+            "nagasa"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "お願[ねが]いします。 いつ できますか。",
+          "kana": "おねがいします。 いつ できますか。",
+          "translation": {
+            "vi": "Nhờ chị ạ. Khi nào thì xong ạ?"
+          }
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "土曜日[どようび]までに できるか どうか、 確[たし]かめますね。 少[すこ]し 待[ま]って ください。",
+          "kana": "どようびまでに できるか どうか、 たしかめますね。 すこし まって ください。",
+          "grammarIds": [
+            "ka-dou-ka"
+          ],
+          "translation": {
+            "vi": "Để em hỏi xem có xong trước thứ Bảy được không. Chị đợi em chút."
+          },
+          "vocabIds": [
+            "tashikameru"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l40-yousu",
+      "title": {
+        "vi": "Thầy Mori hỏi chuyện cuộc thi hùng biện"
+      },
+      "roles": [
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "コンテストの 準備[じゅんび]は どうですか。",
+          "kana": "コンテストの じゅんびは どうですか。",
+          "translation": {
+            "vi": "Chuẩn bị cho cuộc thi thế nào rồi em?"
+          },
+          "vocabIds": [
+            "kontesuto",
+            "tesuto"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "スピーチは 書[か]きました。 でも、 おもしろいか どうか……。 どうでしょうか。",
+          "kana": "スピーチは かきました。 でも、 おもしろいか どうか……。 どうでしょうか。",
+          "grammarIds": [
+            "ka-dou-ka"
+          ],
+          "translation": {
+            "vi": "Em viết bài phát biểu rồi ạ. Nhưng không biết có hay không… Thầy thấy sao ạ?"
+          },
+          "vocabIds": [
+            "doudeshouka"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "うん、 いいですね。 時間[じかん]は 測[はか]って みましたか。",
+          "kana": "うん、 いいですね。 じかんは はかって みましたか。",
+          "grammarIds": [
+            "te-mimasu"
+          ],
+          "translation": {
+            "vi": "Ừ, hay đấy. Em thử đo thời gian chưa?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいえ、 まだです。 何分[なんぷん]までですか。",
+          "kana": "いいえ、 まだです。 なんぷんまでですか。",
+          "translation": {
+            "vi": "Chưa ạ. Không được quá mấy phút ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "五分[ごふん]までです。 今[いま] ここで 話[はな]して みてください。",
+          "kana": "ごふんまでです。 いま ここで はなして みてください。",
+          "grammarIds": [
+            "te-mimasu"
+          ],
+          "translation": {
+            "vi": "Không quá 5 phút. Em nói thử luôn ở đây đi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 …… 急[きゅう]に 恥[は]ずかしく なりました。",
+          "kana": "はい。 …… きゅうに はずかしく なりました。",
+          "translation": {
+            "vi": "Vâng. … Tự dưng em thấy ngượng quá ạ."
+          },
+          "vocabIds": [
+            "kyuuni"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "大丈夫[だいじょうぶ]。 きっと うまく いきますよ。",
+          "kana": "だいじょうぶ。 きっと うまく いきますよ。",
+          "translation": {
+            "vi": "Không sao. Nhất định sẽ suôn sẻ mà."
+          },
+          "vocabIds": [
+            "umaku-iku"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/trousers-fitting-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai thử quần ở cửa hàng."
+    }
+  }
+}

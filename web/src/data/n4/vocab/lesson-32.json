@@ -1,0 +1,1118 @@
+{
+  "level": "n4",
+  "lesson": 32,
+  "words": [
+    {
+      "id": "undousuru",
+      "word": "運動[うんどう]する",
+      "kana": "うんどうする",
+      "meaning": {
+        "en": "to take exercise",
+        "vi": "vận động, tập thể dục"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "運動[うんどう]する",
+        "dictionaryKana": "うんどうする",
+        "masu": "運動[うんどう]します",
+        "masuKana": "うんどうします",
+        "te": "運動[うんどう]して",
+        "teKana": "うんどうして",
+        "nai": "運動[うんどう]しない",
+        "naiKana": "うんどうしない",
+        "ta": "運動[うんどう]した",
+        "taKana": "うんどうした"
+      },
+      "hanviet": "VẬN ĐỘNG",
+      "example": {
+        "jp": "毎朝[まいあさ] 公園[こうえん]で 運動[うんどう]します。",
+        "kana": "まいあさ こうえんで うんどうします。",
+        "translation": {
+          "vi": "Sáng nào tôi cũng tập thể dục ở công viên."
+        }
+      }
+    },
+    {
+      "id": "seikousuru",
+      "word": "成功[せいこう]する",
+      "kana": "せいこうする",
+      "meaning": {
+        "en": "to succeed",
+        "vi": "thành công"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "成功[せいこう]する",
+        "dictionaryKana": "せいこうする",
+        "masu": "成功[せいこう]します",
+        "masuKana": "せいこうします",
+        "te": "成功[せいこう]して",
+        "teKana": "せいこうして",
+        "nai": "成功[せいこう]しない",
+        "naiKana": "せいこうしない",
+        "ta": "成功[せいこう]した",
+        "taKana": "せいこうした"
+      },
+      "hanviet": "THÀNH CÔNG",
+      "example": {
+        "jp": "新[あたら]しい ロボットの 研究[けんきゅう]に 成功[せいこう]しました。",
+        "kana": "あたらしい ロボットの けんきゅうに せいこうしました。",
+        "translation": {
+          "vi": "Chúng tôi đã nghiên cứu thành công loại rô-bốt mới."
+        }
+      }
+    },
+    {
+      "id": "shippaisuru",
+      "word": "失敗[しっぱい]する[試験[しけん]に〜]",
+      "kana": "しっぱいする",
+      "meaning": {
+        "en": "to fail [an examination]",
+        "vi": "thất bại, trượt [kỳ thi]"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "失敗[しっぱい]する[試験[しけん]に〜]",
+        "dictionaryKana": "しっぱいする",
+        "masu": "失敗[しっぱい]します[試験[しけん]に〜]",
+        "masuKana": "しっぱいします",
+        "te": "失敗[しっぱい]して[試験[しけん]に〜]",
+        "teKana": "しっぱいして",
+        "nai": "失敗[しっぱい]しない[試験[しけん]に〜]",
+        "naiKana": "しっぱいしない",
+        "ta": "失敗[しっぱい]した[試験[しけん]に〜]",
+        "taKana": "しっぱいした"
+      },
+      "hanviet": "THẤT BẠI",
+      "example": {
+        "jp": "兄[あに]は 大学[だいがく]の 試験[しけん]に 失敗[しっぱい]しました。",
+        "kana": "あには だいがくの しけんに しっぱいしました。",
+        "translation": {
+          "vi": "Anh tôi đã trượt kỳ thi đại học."
+        }
+      }
+    },
+    {
+      "id": "goukakusuru",
+      "word": "合格[ごうかく]する[試験[しけん]に〜]",
+      "kana": "ごうかくする",
+      "meaning": {
+        "en": "to pass [an examination]",
+        "vi": "đỗ [kỳ thi]"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "合格[ごうかく]する[試験[しけん]に〜]",
+        "dictionaryKana": "ごうかくする",
+        "masu": "合格[ごうかく]します[試験[しけん]に〜]",
+        "masuKana": "ごうかくします",
+        "te": "合格[ごうかく]して[試験[しけん]に〜]",
+        "teKana": "ごうかくして",
+        "nai": "合格[ごうかく]しない[試験[しけん]に〜]",
+        "naiKana": "ごうかくしない",
+        "ta": "合格[ごうかく]した[試験[しけん]に〜]",
+        "taKana": "ごうかくした"
+      },
+      "hanviet": "HỢP CÁCH",
+      "example": {
+        "jp": "妹[いもうと]は 大学[だいがく]の 試験[しけん]に 合格[ごうかく]しました。",
+        "kana": "いもうとは だいがくの しけんに ごうかくしました。",
+        "translation": {
+          "vi": "Em gái tôi đã đỗ đại học."
+        }
+      }
+    },
+    {
+      "id": "yamu",
+      "word": "やむ[雨[あめ]が〜]",
+      "kana": "やむ",
+      "meaning": {
+        "en": "to stop [raining]",
+        "vi": "tạnh [mưa]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "やむ[雨[あめ]が〜]",
+        "dictionaryKana": "やむ",
+        "masu": "やみます[雨[あめ]が〜]",
+        "masuKana": "やみます",
+        "te": "やんで[雨[あめ]が〜]",
+        "teKana": "やんで",
+        "nai": "やまない[雨[あめ]が〜]",
+        "naiKana": "やまない",
+        "ta": "やんだ[雨[あめ]が〜]",
+        "taKana": "やんだ"
+      },
+      "example": {
+        "jp": "午後[ごご] 雨[あめ]が やみました。",
+        "kana": "ごご あめが やみました。",
+        "translation": {
+          "vi": "Buổi chiều mưa đã tạnh."
+        }
+      }
+    },
+    {
+      "id": "hareru",
+      "word": "晴[は]れる",
+      "kana": "はれる",
+      "meaning": {
+        "en": "to clear up, to be fine",
+        "vi": "nắng, quang mây"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "晴[は]れる",
+        "dictionaryKana": "はれる",
+        "masu": "晴[は]れます",
+        "masuKana": "はれます",
+        "te": "晴[は]れて",
+        "teKana": "はれて",
+        "nai": "晴[は]れない",
+        "naiKana": "はれない",
+        "ta": "晴[は]れた",
+        "taKana": "はれた"
+      },
+      "hanviet": "TÌNH",
+      "example": {
+        "jp": "あしたは 晴[は]れると 思[おも]います。",
+        "kana": "あしたは はれると おもいます。",
+        "translation": {
+          "vi": "Tôi nghĩ ngày mai trời nắng."
+        }
+      }
+    },
+    {
+      "id": "kumoru",
+      "word": "曇[くも]る",
+      "kana": "くもる",
+      "meaning": {
+        "en": "to get cloudy",
+        "vi": "có mây, trời âm u"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "曇[くも]る",
+        "dictionaryKana": "くもる",
+        "masu": "曇[くも]ります",
+        "masuKana": "くもります",
+        "te": "曇[くも]って",
+        "teKana": "くもって",
+        "nai": "曇[くも]らない",
+        "naiKana": "くもらない",
+        "ta": "曇[くも]った",
+        "taKana": "くもった"
+      },
+      "hanviet": "ĐÀM",
+      "example": {
+        "jp": "午後[ごご]から 曇[くも]ります。",
+        "kana": "ごごから くもります。",
+        "translation": {
+          "vi": "Từ chiều trời sẽ nhiều mây."
+        }
+      }
+    },
+    {
+      "id": "tsuzuku",
+      "word": "続[つづ]く[熱[ねつ]が〜]",
+      "kana": "つづく",
+      "meaning": {
+        "en": "to continue [fever]",
+        "vi": "kéo dài [sốt]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "続[つづ]く[熱[ねつ]が〜]",
+        "dictionaryKana": "つづく",
+        "masu": "続[つづ]きます[熱[ねつ]が〜]",
+        "masuKana": "つづきます",
+        "te": "続[つづ]いて[熱[ねつ]が〜]",
+        "teKana": "つづいて",
+        "nai": "続[つづ]かない[熱[ねつ]が〜]",
+        "naiKana": "つづかない",
+        "ta": "続[つづ]いた[熱[ねつ]が〜]",
+        "taKana": "つづいた"
+      },
+      "hanviet": "TỤC",
+      "notes": {
+        "vi": "Mình làm tiếp thì dùng 続[つづ]ける (bài 31). Sự việc tự kéo dài thì dùng 続[つづ]く."
+      },
+      "example": {
+        "jp": "熱[ねつ]が 三日[みっか]も 続[つづ]いて います。",
+        "kana": "ねつが みっかも つづいて います。",
+        "translation": {
+          "vi": "Sốt kéo dài tới 3 ngày rồi."
+        }
+      }
+    },
+    {
+      "id": "hiku-kaze",
+      "word": "ひく[かぜを〜]",
+      "kana": "ひく",
+      "meaning": {
+        "en": "to catch [a cold]",
+        "vi": "bị [cảm]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "ひく[かぜを〜]",
+        "dictionaryKana": "ひく",
+        "masu": "ひきます[かぜを〜]",
+        "masuKana": "ひきます",
+        "te": "ひいて[かぜを〜]",
+        "teKana": "ひいて",
+        "nai": "ひかない[かぜを〜]",
+        "naiKana": "ひかない",
+        "ta": "ひいた[かぜを〜]",
+        "taKana": "ひいた"
+      },
+      "example": {
+        "jp": "かぜを ひきましたから、 会社[かいしゃ]を 休[やす]みます。",
+        "kana": "かぜを ひきましたから、 かいしゃを やすみます。",
+        "translation": {
+          "vi": "Tôi bị cảm nên nghỉ làm."
+        }
+      }
+    },
+    {
+      "id": "hiyasu",
+      "word": "冷[ひ]やす",
+      "kana": "ひやす",
+      "meaning": {
+        "en": "to cool, to chill",
+        "vi": "làm lạnh, chườm lạnh"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "冷[ひ]やす",
+        "dictionaryKana": "ひやす",
+        "masu": "冷[ひ]やします",
+        "masuKana": "ひやします",
+        "te": "冷[ひ]やして",
+        "teKana": "ひやして",
+        "nai": "冷[ひ]やさない",
+        "naiKana": "ひやさない",
+        "ta": "冷[ひ]やした",
+        "taKana": "ひやした"
+      },
+      "hanviet": "LÃNH",
+      "example": {
+        "jp": "ビールを 冷蔵庫[れいぞうこ]で 冷[ひ]やして おきます。",
+        "kana": "ビールを れいぞうこで ひやして おきます。",
+        "translation": {
+          "vi": "Tôi để sẵn bia vào tủ lạnh cho lạnh."
+        }
+      }
+    },
+    {
+      "id": "komu",
+      "word": "込[こ]む[道[みち]が〜]",
+      "kana": "こむ",
+      "meaning": {
+        "en": "to get crowded [road]",
+        "vi": "đông, tắc [đường]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "込[こ]む[道[みち]が〜]",
+        "dictionaryKana": "こむ",
+        "masu": "込[こ]みます[道[みち]が〜]",
+        "masuKana": "こみます",
+        "te": "込[こ]んで[道[みち]が〜]",
+        "teKana": "こんで",
+        "nai": "込[こ]まない[道[みち]が〜]",
+        "naiKana": "こまない",
+        "ta": "込[こ]んだ[道[みち]が〜]",
+        "taKana": "こんだ"
+      },
+      "hanviet": "VÀO",
+      "example": {
+        "jp": "朝[あさ]は 道[みち]が 込[こ]みます。",
+        "kana": "あさは みちが こみます。",
+        "translation": {
+          "vi": "Buổi sáng đường đông."
+        }
+      }
+    },
+    {
+      "id": "suku-michi",
+      "word": "すく[道[みち]が〜]",
+      "kana": "すく",
+      "meaning": {
+        "en": "to get less crowded [road]",
+        "vi": "vắng, thoáng [đường]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "すく[道[みち]が〜]",
+        "dictionaryKana": "すく",
+        "masu": "すきます[道[みち]が〜]",
+        "masuKana": "すきます",
+        "te": "すいて[道[みち]が〜]",
+        "teKana": "すいて",
+        "nai": "すかない[道[みち]が〜]",
+        "naiKana": "すかない",
+        "ta": "すいた[道[みち]が〜]",
+        "taKana": "すいた"
+      },
+      "example": {
+        "jp": "日曜日[にちようび]は 道[みち]が すいて います。",
+        "kana": "にちようびは みちが すいて います。",
+        "translation": {
+          "vi": "Chủ nhật đường vắng."
+        }
+      }
+    },
+    {
+      "id": "deru-shiai",
+      "word": "出[で]る[試合[しあい]に〜]",
+      "kana": "でる",
+      "meaning": {
+        "en": "to take part in [a match]",
+        "vi": "tham gia, dự [trận đấu]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "出[で]る[試合[しあい]に〜]",
+        "dictionaryKana": "でる",
+        "masu": "出[で]ます[試合[しあい]に〜]",
+        "masuKana": "でます",
+        "te": "出[で]て[試合[しあい]に〜]",
+        "teKana": "でて",
+        "nai": "出[で]ない[試合[しあい]に〜]",
+        "naiKana": "でない",
+        "ta": "出[で]た[試合[しあい]に〜]",
+        "taKana": "でた"
+      },
+      "hanviet": "XUẤT",
+      "example": {
+        "jp": "あしたの 試合[しあい]に 出[で]ます。",
+        "kana": "あしたの しあいに でます。",
+        "translation": {
+          "vi": "Ngày mai tôi sẽ thi đấu."
+        }
+      }
+    },
+    {
+      "id": "muriwo-suru",
+      "word": "無理[むり]を する",
+      "kana": "むりをする",
+      "meaning": {
+        "en": "to overdo it",
+        "vi": "cố quá sức"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "無理[むり]を する",
+        "dictionaryKana": "むりをする",
+        "masu": "無理[むり]を します",
+        "masuKana": "むりをします",
+        "te": "無理[むり]を して",
+        "teKana": "むりをして",
+        "nai": "無理[むり]を しない",
+        "naiKana": "むりをしない",
+        "ta": "無理[むり]を した",
+        "taKana": "むりをした"
+      },
+      "hanviet": "VÔ LÝ",
+      "example": {
+        "jp": "無理[むり]を しないでください。",
+        "kana": "むりを しないでください。",
+        "translation": {
+          "vi": "Bạn đừng cố quá sức."
+        }
+      }
+    },
+    {
+      "id": "juubun",
+      "word": "十分[じゅうぶん][な]",
+      "kana": "じゅうぶん",
+      "meaning": {
+        "en": "enough, sufficient",
+        "vi": "đủ"
+      },
+      "type": "adjective-na",
+      "hanviet": "THẬP PHÂN",
+      "example": {
+        "jp": "時間[じかん]は 十分[じゅうぶん] あります。",
+        "kana": "じかんは じゅうぶん あります。",
+        "translation": {
+          "vi": "Thời gian thì có đủ."
+        }
+      }
+    },
+    {
+      "id": "okashii",
+      "word": "おかしい",
+      "kana": "おかしい",
+      "meaning": {
+        "en": "strange, funny",
+        "vi": "lạ, bất thường; buồn cười"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "パソコンの 調子[ちょうし]が おかしいです。",
+        "kana": "パソコンの ちょうしが おかしいです。",
+        "translation": {
+          "vi": "Máy tính của tôi chạy không bình thường."
+        }
+      }
+    },
+    {
+      "id": "urusai",
+      "word": "うるさい",
+      "kana": "うるさい",
+      "meaning": {
+        "en": "noisy",
+        "vi": "ồn ào"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "隣[となり]の 部屋[へや]の テレビが うるさいです。",
+        "kana": "となりの へやの テレビが うるさいです。",
+        "translation": {
+          "vi": "Tivi phòng bên cạnh ồn quá."
+        }
+      }
+    },
+    {
+      "id": "yakedo",
+      "word": "やけど",
+      "kana": "やけど",
+      "meaning": {
+        "en": "burn",
+        "vi": "vết bỏng"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "熱[あつ]い お湯[ゆ]で やけどを しました。",
+        "kana": "あつい おゆで やけどを しました。",
+        "translation": {
+          "vi": "Tôi bị bỏng vì nước nóng."
+        }
+      }
+    },
+    {
+      "id": "kega",
+      "word": "けが",
+      "kana": "けが",
+      "meaning": {
+        "en": "injury",
+        "vi": "vết thương"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "サッカーの 試合[しあい]で けがを しました。",
+        "kana": "サッカーの しあいで けがを しました。",
+        "translation": {
+          "vi": "Tôi bị thương trong trận bóng đá."
+        }
+      }
+    },
+    {
+      "id": "seki",
+      "word": "せき",
+      "kana": "せき",
+      "meaning": {
+        "en": "cough",
+        "vi": "ho"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "きのうから せきが 出[で]ます。",
+        "kana": "きのうから せきが でます。",
+        "translation": {
+          "vi": "Tôi bị ho từ hôm qua."
+        }
+      }
+    },
+    {
+      "id": "infuruenza",
+      "word": "インフルエンザ",
+      "kana": "インフルエンザ",
+      "meaning": {
+        "en": "influenza",
+        "vi": "cúm"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "クラスに インフルエンザの 人[ひと]が 三人[さんにん] います。",
+        "kana": "クラスに インフルエンザの ひとが さんにん います。",
+        "translation": {
+          "vi": "Trong lớp có ba bạn bị cúm."
+        }
+      }
+    },
+    {
+      "id": "taiyou",
+      "word": "太陽[たいよう]",
+      "kana": "たいよう",
+      "meaning": {
+        "en": "sun",
+        "vi": "mặt trời"
+      },
+      "type": "noun",
+      "hanviet": "THÁI DƯƠNG",
+      "example": {
+        "jp": "太陽[たいよう]は 地球[ちきゅう]より ずっと 大[おお]きいです。",
+        "kana": "たいようは ちきゅうより ずっと おおきいです。",
+        "translation": {
+          "vi": "Mặt trời to hơn trái đất rất nhiều."
+        }
+      }
+    },
+    {
+      "id": "hoshi",
+      "word": "星[ほし]",
+      "kana": "ほし",
+      "meaning": {
+        "en": "star",
+        "vi": "ngôi sao"
+      },
+      "type": "noun",
+      "hanviet": "TINH",
+      "example": {
+        "jp": "田舎[いなか]は 星[ほし]が よく 見[み]えます。",
+        "kana": "いなかは ほしが よく みえます。",
+        "translation": {
+          "vi": "Ở quê nhìn rõ sao."
+        }
+      }
+    },
+    {
+      "id": "kaze-wind",
+      "word": "風[かぜ]",
+      "kana": "かぜ",
+      "meaning": {
+        "en": "wind",
+        "vi": "gió"
+      },
+      "type": "noun",
+      "hanviet": "PHONG",
+      "example": {
+        "jp": "きょうは 風[かぜ]が 強[つよ]いです。",
+        "kana": "きょうは かぜが つよいです。",
+        "translation": {
+          "vi": "Hôm nay gió mạnh."
+        }
+      }
+    },
+    {
+      "id": "higashi",
+      "word": "東[ひがし]",
+      "kana": "ひがし",
+      "meaning": {
+        "en": "east",
+        "vi": "phía đông"
+      },
+      "type": "noun",
+      "hanviet": "ĐÔNG",
+      "example": {
+        "jp": "太陽[たいよう]は 東[ひがし]から 出[で]ます。",
+        "kana": "たいようは ひがしから でます。",
+        "translation": {
+          "vi": "Mặt trời mọc từ phía đông."
+        }
+      }
+    },
+    {
+      "id": "minami",
+      "word": "南[みなみ]",
+      "kana": "みなみ",
+      "meaning": {
+        "en": "south",
+        "vi": "phía nam"
+      },
+      "type": "noun",
+      "hanviet": "NAM",
+      "example": {
+        "jp": "冬[ふゆ]、 鳥[とり]は 南[みなみ]へ 飛[と]んで 行[い]きます。",
+        "kana": "ふゆ、 とりは みなみへ とんで いきます。",
+        "translation": {
+          "vi": "Mùa đông chim bay về phương nam."
+        }
+      }
+    },
+    {
+      "id": "kita",
+      "word": "北[きた]",
+      "kana": "きた",
+      "meaning": {
+        "en": "north",
+        "vi": "phía bắc"
+      },
+      "type": "noun",
+      "hanviet": "BẮC",
+      "example": {
+        "jp": "駅[えき]の 北[きた]に 大[おお]きい 病院[びょういん]が あります。",
+        "kana": "えきの きたに おおきい びょういんが あります。",
+        "translation": {
+          "vi": "Phía bắc nhà ga có bệnh viện lớn."
+        }
+      }
+    },
+    {
+      "id": "kokusai",
+      "word": "国際[こくさい]〜",
+      "kana": "こくさい",
+      "meaning": {
+        "en": "international ~",
+        "vi": "~ quốc tế"
+      },
+      "type": "noun",
+      "hanviet": "QUỐC TẾ",
+      "example": {
+        "jp": "国際[こくさい]電話[でんわ]を かけました。",
+        "kana": "こくさいでんわを かけました。",
+        "translation": {
+          "vi": "Tôi đã gọi điện thoại quốc tế."
+        }
+      }
+    },
+    {
+      "id": "suidou",
+      "word": "水道[すいどう]",
+      "kana": "すいどう",
+      "meaning": {
+        "en": "water supply",
+        "vi": "nước máy, đường nước"
+      },
+      "type": "noun",
+      "hanviet": "THỦY ĐẠO",
+      "example": {
+        "jp": "日本[にほん]の 水道[すいどう]の 水[みず]は 飲[の]めます。",
+        "kana": "にほんの すいどうの みずは のめます。",
+        "translation": {
+          "vi": "Nước máy ở Nhật uống được."
+        }
+      }
+    },
+    {
+      "id": "enjin",
+      "word": "エンジン",
+      "kana": "エンジン",
+      "meaning": {
+        "en": "engine",
+        "vi": "động cơ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "車[くるま]の エンジンの 音[おと]が おかしいです。",
+        "kana": "くるまの エンジンの おとが おかしいです。",
+        "translation": {
+          "vi": "Tiếng động cơ xe nghe lạ."
+        }
+      }
+    },
+    {
+      "id": "chiimu",
+      "word": "チーム",
+      "kana": "チーム",
+      "meaning": {
+        "en": "team",
+        "vi": "đội"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "わたしたちの チームが 勝[か]ちました。",
+        "kana": "わたしたちの チームが かちました。",
+        "translation": {
+          "vi": "Đội chúng tôi đã thắng."
+        }
+      }
+    },
+    {
+      "id": "kon-ya",
+      "word": "今夜[こんや]",
+      "kana": "こんや",
+      "meaning": {
+        "en": "this evening, tonight",
+        "vi": "tối nay"
+      },
+      "type": "noun",
+      "hanviet": "KIM DẠ",
+      "example": {
+        "jp": "今夜[こんや]は 早[はや]く 寝[ね]ます。",
+        "kana": "こんやは はやく ねます。",
+        "translation": {
+          "vi": "Tối nay tôi sẽ đi ngủ sớm."
+        }
+      }
+    },
+    {
+      "id": "yuugata",
+      "word": "夕方[ゆうがた]",
+      "kana": "ゆうがた",
+      "meaning": {
+        "en": "early evening",
+        "vi": "chiều tối"
+      },
+      "type": "noun",
+      "hanviet": "TỊCH PHƯƠNG",
+      "example": {
+        "jp": "夕方[ゆうがた] 雨[あめ]が 降[ふ]りました。",
+        "kana": "ゆうがた あめが ふりました。",
+        "translation": {
+          "vi": "Chiều tối trời mưa."
+        }
+      }
+    },
+    {
+      "id": "osoku",
+      "word": "遅[おそ]く",
+      "kana": "おそく",
+      "meaning": {
+        "en": "late",
+        "vi": "muộn, khuya"
+      },
+      "type": "adverb",
+      "hanviet": "TRÌ",
+      "example": {
+        "jp": "きのうは 夜[よる] 遅[おそ]くまで 起[お]きて いました。",
+        "kana": "きのうは よる おそくまで おきて いました。",
+        "translation": {
+          "vi": "Hôm qua tôi thức đến khuya."
+        }
+      }
+    },
+    {
+      "id": "konnani",
+      "word": "こんなに",
+      "kana": "こんなに",
+      "meaning": {
+        "en": "like this, this much",
+        "vi": "thế này, đến mức này"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "こんなに おいしい すしは 初[はじ]めてです。",
+        "kana": "こんなに おいしい すしは はじめてです。",
+        "translation": {
+          "vi": "Lần đầu tôi ăn sushi ngon thế này."
+        }
+      }
+    },
+    {
+      "id": "annani",
+      "word": "あんなに",
+      "kana": "あんなに",
+      "meaning": {
+        "en": "like that, that much",
+        "vi": "thế kia, đến mức đó"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "あんなに 練習[れんしゅう]しましたが、 負[ま]けました。",
+        "kana": "あんなに れんしゅうしましたが、 まけました。",
+        "translation": {
+          "vi": "Tập nhiều đến thế mà vẫn thua."
+        }
+      }
+    },
+    {
+      "id": "yooroppa",
+      "word": "ヨーロッパ",
+      "kana": "ヨーロッパ",
+      "meaning": {
+        "en": "Europe",
+        "vi": "châu Âu"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "兄[あに]は ヨーロッパを 旅行[りょこう]して います。",
+        "kana": "あには ヨーロッパを りょこうして います。",
+        "translation": {
+          "vi": "Anh tôi đang du lịch châu Âu."
+        }
+      }
+    },
+    {
+      "id": "i",
+      "word": "胃[い]",
+      "kana": "い",
+      "meaning": {
+        "en": "stomach",
+        "vi": "dạ dày"
+      },
+      "type": "noun",
+      "hanviet": "VỊ",
+      "example": {
+        "jp": "けさから 胃[い]が 痛[いた]いです。",
+        "kana": "けさから いが いたいです。",
+        "translation": {
+          "vi": "Từ sáng nay tôi đau dạ dày."
+        }
+      }
+    },
+    {
+      "id": "sutoresu",
+      "word": "ストレス",
+      "kana": "ストレス",
+      "meaning": {
+        "en": "stress",
+        "vi": "căng thẳng"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "仕事[しごと]が 忙[いそが]しいですから、 ストレスが 多[おお]いです。",
+        "kana": "しごとが いそがしいですから、 ストレスが おおいです。",
+        "translation": {
+          "vi": "Công việc bận nên tôi bị căng thẳng nhiều."
+        }
+      }
+    },
+    {
+      "id": "soreha-ikemasenne",
+      "word": "それは いけませんね。",
+      "kana": "それは いけませんね。",
+      "meaning": {
+        "en": "That's too bad.",
+        "vi": "Thế thì gay quá nhỉ."
+      },
+      "type": "expression",
+      "example": {
+        "jp": "かぜですか。 それは いけませんね。",
+        "kana": "かぜですか。 それは いけませんね。",
+        "translation": {
+          "vi": "Bạn bị cảm à? Thế thì gay quá nhỉ."
+        }
+      }
+    },
+    {
+      "id": "hoshiuranai",
+      "word": "星占[ほしうらな]い",
+      "kana": "ほしうらない",
+      "meaning": {
+        "en": "horoscope",
+        "vi": "bói sao"
+      },
+      "type": "noun",
+      "hanviet": "TINH CHIÊM",
+      "example": {
+        "jp": "雑誌[ざっし]の 星占[ほしうらな]いを よく 読[よ]みます。",
+        "kana": "ざっしの ほしうらないを よく よみます。",
+        "translation": {
+          "vi": "Tôi hay đọc mục bói sao trên tạp chí."
+        }
+      }
+    },
+    {
+      "id": "oushiza",
+      "word": "牡牛座[おうしざ]",
+      "kana": "おうしざ",
+      "meaning": {
+        "en": "Taurus",
+        "vi": "cung Kim Ngưu"
+      },
+      "type": "noun",
+      "hanviet": "MẪU NGƯU TỌA",
+      "example": {
+        "jp": "母[はは]は 牡牛座[おうしざ]です。",
+        "kana": "ははは おうしざです。",
+        "translation": {
+          "vi": "Mẹ tôi cung Kim Ngưu."
+        }
+      }
+    },
+    {
+      "id": "hatarakisugi",
+      "word": "働[はたら]きすぎ",
+      "kana": "はたらきすぎ",
+      "meaning": {
+        "en": "working too much",
+        "vi": "làm việc quá sức"
+      },
+      "type": "noun",
+      "hanviet": "ĐỘNG",
+      "example": {
+        "jp": "父[ちち]は 働[はたら]きすぎです。",
+        "kana": "ちちは はたらきすぎです。",
+        "translation": {
+          "vi": "Bố tôi làm việc quá sức."
+        }
+      }
+    },
+    {
+      "id": "komaru",
+      "word": "困[こま]る",
+      "kana": "こまる",
+      "meaning": {
+        "en": "to be in trouble",
+        "vi": "gặp rắc rối, khó xử"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "困[こま]る",
+        "dictionaryKana": "こまる",
+        "masu": "困[こま]ります",
+        "masuKana": "こまります",
+        "te": "困[こま]って",
+        "teKana": "こまって",
+        "nai": "困[こま]らない",
+        "naiKana": "こまらない",
+        "ta": "困[こま]った",
+        "taKana": "こまった"
+      },
+      "hanviet": "KHỐN",
+      "example": {
+        "jp": "財布[さいふ]を なくして、 困[こま]って います。",
+        "kana": "さいふを なくして、 こまって います。",
+        "translation": {
+          "vi": "Tôi làm mất ví nên đang khổ sở đây."
+        }
+      }
+    },
+    {
+      "id": "takarakuji",
+      "word": "宝[たから]くじ",
+      "kana": "たからくじ",
+      "meaning": {
+        "en": "lottery",
+        "vi": "xổ số"
+      },
+      "type": "noun",
+      "hanviet": "BẢO",
+      "example": {
+        "jp": "父[ちち]は 時々[ときどき] 宝[たから]くじを 買[か]います。",
+        "kana": "ちちは ときどき たからくじを かいます。",
+        "translation": {
+          "vi": "Thỉnh thoảng bố tôi mua vé số."
+        }
+      }
+    },
+    {
+      "id": "ataru",
+      "word": "当[あ]たる[宝[たから]くじが〜]",
+      "kana": "あたる",
+      "meaning": {
+        "en": "to win [lottery]",
+        "vi": "trúng [xổ số]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "当[あ]たる[宝[たから]くじが〜]",
+        "dictionaryKana": "あたる",
+        "masu": "当[あ]たります[宝[たから]くじが〜]",
+        "masuKana": "あたります",
+        "te": "当[あ]たって[宝[たから]くじが〜]",
+        "teKana": "あたって",
+        "nai": "当[あ]たらない[宝[たから]くじが〜]",
+        "naiKana": "あたらない",
+        "ta": "当[あ]たった[宝[たから]くじが〜]",
+        "taKana": "あたった"
+      },
+      "hanviet": "ĐƯƠNG",
+      "example": {
+        "jp": "宝[たから]くじが 当[あ]たったら、 家[いえ]を 買[か]いたいです。",
+        "kana": "たからくじが あたったら、 いえを かいたいです。",
+        "translation": {
+          "vi": "Trúng xổ số thì tôi muốn mua nhà."
+        }
+      }
+    },
+    {
+      "id": "kenkou",
+      "word": "健康[けんこう]",
+      "kana": "けんこう",
+      "meaning": {
+        "en": "health",
+        "vi": "sức khỏe"
+      },
+      "type": "noun",
+      "hanviet": "KIỆN KHANG",
+      "example": {
+        "jp": "お金[かね]より 健康[けんこう]の ほうが 大切[たいせつ]です。",
+        "kana": "おかねより けんこうの ほうが たいせつです。",
+        "translation": {
+          "vi": "Sức khỏe quan trọng hơn tiền."
+        }
+      }
+    },
+    {
+      "id": "ren-ai",
+      "word": "恋愛[れんあい]",
+      "kana": "れんあい",
+      "meaning": {
+        "en": "love, romance",
+        "vi": "tình yêu, chuyện yêu đương"
+      },
+      "type": "noun",
+      "hanviet": "LUYẾN ÁI",
+      "example": {
+        "jp": "姉[あね]は 恋愛[れんあい]の 小説[しょうせつ]が 好[す]きです。",
+        "kana": "あねは れんあいの しょうせつが すきです。",
+        "translation": {
+          "vi": "Chị tôi thích tiểu thuyết tình yêu."
+        }
+      }
+    },
+    {
+      "id": "koibito",
+      "word": "恋人[こいびと]",
+      "kana": "こいびと",
+      "meaning": {
+        "en": "boyfriend, girlfriend",
+        "vi": "người yêu"
+      },
+      "type": "noun",
+      "hanviet": "LUYẾN NHÂN",
+      "example": {
+        "jp": "兄[あに]は 恋人[こいびと]と 住[す]んで います。",
+        "kana": "あには こいびとと すんで います。",
+        "translation": {
+          "vi": "Anh tôi sống cùng người yêu."
+        }
+      }
+    },
+    {
+      "id": "rakkiiaitemu",
+      "word": "ラッキーアイテム",
+      "kana": "ラッキーアイテム",
+      "meaning": {
+        "en": "lucky item",
+        "vi": "vật may mắn"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "きょうの ラッキーアイテムは 赤[あか]い 傘[かさ]です。",
+        "kana": "きょうの ラッキーアイテムは あかい かさです。",
+        "translation": {
+          "vi": "Vật may mắn hôm nay là chiếc ô đỏ."
+        }
+      }
+    },
+    {
+      "id": "ishi",
+      "word": "石[いし]",
+      "kana": "いし",
+      "meaning": {
+        "en": "stone",
+        "vi": "hòn đá"
+      },
+      "type": "noun",
+      "hanviet": "THẠCH",
+      "example": {
+        "jp": "川[かわ]で きれいな 石[いし]を 拾[ひろ]いました。",
+        "kana": "かわで きれいな いしを ひろいました。",
+        "translation": {
+          "vi": "Tôi nhặt được hòn đá đẹp ở sông."
+        }
+      }
+    }
+  ]
+}

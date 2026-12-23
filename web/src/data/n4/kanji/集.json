@@ -1,0 +1,42 @@
+{
+  "character": "集",
+  "level": "n4",
+  "lesson": 47,
+  "meanings": {
+    "en": [
+      "to gather"
+    ],
+    "vi": [
+      "tập trung",
+      "thu thập"
+    ]
+  },
+  "onyomi": [
+    "シュウ"
+  ],
+  "kunyomi": [
+    "あつ.まる",
+    "あつ.める"
+  ],
+  "strokes": 12,
+  "examples": [
+    {
+      "word": "集[あつ]まる",
+      "meaning": {
+        "en": "to gather",
+        "vi": "tụ họp"
+      }
+    },
+    {
+      "word": "集[あつ]める",
+      "meaning": {
+        "en": "to collect",
+        "vi": "thu thập"
+      }
+    }
+  ],
+  "similar": [
+    "進"
+  ],
+  "hanviet": "TẬP"
+}

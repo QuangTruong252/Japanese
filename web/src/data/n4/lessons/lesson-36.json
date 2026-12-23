@@ -1,0 +1,641 @@
+{
+  "level": "n4",
+  "number": 36,
+  "title": {
+    "en": "Working towards something",
+    "vi": "Cố để làm được, dần dần làm được"
+  },
+  "jpTitle": "毎日[まいにち] 運動[うんどう]するように して います",
+  "description": {
+    "en": "〜ように for purpose, 〜ように なります for change, and 〜ように して います for making an effort.",
+    "vi": "Làm để đạt được điều gì bằng 〜ように; dần dần làm được bằng 〜ようになります; cố giữ thói quen bằng 〜ようにしています."
+  },
+  "grammar": [
+    {
+      "id": "you-ni",
+      "title": {
+        "en": "V ように、 〜 — so that",
+        "vi": "V ように、 〜 — Để (có thể, khỏi)"
+      },
+      "pattern": {
+        "en": "V1 ように、 V2",
+        "vi": "V1 ように、 V2"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "V1 is a goal or a state to reach, and V2 is what is done to get there. V1 is a verb that does not show will, such as a potential or negative form.",
+        "vi": "Làm việc sau để đạt được, hoặc để tránh, điều nói ở phía trước."
+      },
+      "examples": [
+        {
+          "jp": "よく 見[み]えるように、 大[おお]きい 字[じ]で 書[か]いてください。",
+          "marks": [
+            {
+              "text": "よく 見[み]えるように",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Please write in big letters so that we can see well.",
+            "vi": "Hãy viết chữ to để nhìn cho rõ."
+          }
+        },
+        {
+          "jp": "約束[やくそく]を 忘[わす]れないように、 手帳[てちょう]に メモします。",
+          "marks": [
+            {
+              "text": "約束[やくそく]を 忘[わす]れないように",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I note it in my diary so I don't forget the appointment.",
+            "vi": "Tôi ghi vào sổ để khỏi quên hẹn."
+          }
+        },
+        {
+          "jp": "食[た]べ物[もの]が 腐[くさ]らないように、 冷蔵庫[れいぞうこ]に 入[い]れて おきます。",
+          "marks": [
+            {
+              "text": "食[た]べ物[もの]が 腐[くさ]らないように",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I put the food in the fridge so it doesn't go bad.",
+            "vi": "Tôi cho đồ ăn vào tủ lạnh để khỏi thiu."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể khả năng + *ように*、 V2",
+          "見[み]える, 聞[き]こえる, わかる… + *ように*、 V2",
+          "V thể ない + *ように*、 V2"
+        ],
+        "usage": [
+          {
+            "text": "Trước ように hay là thể khả năng, thể ない, hoặc わかる, 見[み]える, 聞[き]こえる.",
+            "compare": {
+              "right": "日本語[にほんご]が 話[はな]せるように、 毎日[まいにち] 練習[れんしゅう]します。",
+              "wrong": "日本語[にほんご]を 話[はな]すように、 毎日[まいにち] 練習[れんしゅう]します。"
+            }
+          },
+          {
+            "text": "Người ở hai vế có thể khác nhau.",
+            "example": {
+              "jp": "子[こ]どもが 読[よ]めるように、 ふりがなを 付[つ]けます。",
+              "vi": "Tôi ghi cách đọc để bọn trẻ đọc được."
+            }
+          },
+          {
+            "text": "Đi, đến, về đâu đó để làm gì thì vẫn dùng 〜に 行[い]きます (bài 13).",
+            "example": {
+              "jp": "本[ほん]を 借[か]りに 行[い]きます。",
+              "vi": "Tôi đi mượn sách."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Để làm được",
+            "Để khỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "話[はな]せる *ように*、 練習[れんしゅう]します。",
+                  "忘[わす]れない *ように*、 書[か]きます。"
+                ],
+                [
+                  "見[み]える *ように*、 大[おお]きく 書[か]きます。",
+                  "遅[おく]れない *ように*、 急[いそ]ぎます。"
+                ],
+                [
+                  "間[ま]に 合[あ]う *ように*、 走[はし]ります。",
+                  "かぜを ひかない *ように*、 早[はや]く 寝[ね]ます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "you-ni-narimasu",
+      "title": {
+        "en": "V ように なります — come to be able to",
+        "vi": "V ように なります — Dần dần làm được, trở nên"
+      },
+      "pattern": {
+        "en": "V ように なりました",
+        "vi": "V ように なりました"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Expresses a change: something that was not possible, or not a habit, has become so.",
+        "vi": "Nói sự thay đổi: trước không làm được, nay làm được, hoặc nay thành thói quen."
+      },
+      "examples": [
+        {
+          "jp": "やっと 刺身[さしみ]が 食[た]べられるように なりました。",
+          "marks": [
+            {
+              "text": "刺身[さしみ]が 食[た]べられる",
+              "slot": "V"
+            },
+            {
+              "text": "ように なりました"
+            }
+          ],
+          "translation": {
+            "en": "I've finally come to be able to eat sashimi.",
+            "vi": "Mãi rồi tôi cũng ăn được sashimi."
+          }
+        },
+        {
+          "jp": "ピアノで 好[す]きな 曲[きょく]が 弾[ひ]けるように なりました。",
+          "marks": [
+            {
+              "text": "ピアノで 好[す]きな 曲[きょく]が 弾[ひ]ける",
+              "slot": "V"
+            },
+            {
+              "text": "ように なりました"
+            }
+          ],
+          "translation": {
+            "en": "I've become able to play pieces I like on the piano.",
+            "vi": "Tôi đã chơi được những bản nhạc mình thích bằng piano."
+          }
+        },
+        {
+          "jp": "このごろ かなり 速[はや]く 走[はし]れるように なりました。",
+          "marks": [
+            {
+              "text": "かなり 速[はや]く 走[はし]れる",
+              "slot": "V"
+            },
+            {
+              "text": "ように なりました"
+            }
+          ],
+          "translation": {
+            "en": "These days I've become able to run quite fast.",
+            "vi": "Dạo này tôi chạy được khá nhanh."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể khả năng + *ように* *なりました*",
+          "V thể từ điển + *ように* *なりました* (thói quen mới)",
+          "V ない (bỏ い) + *く* *なりました* (không còn … nữa)"
+        ],
+        "usage": [
+          {
+            "text": "Chỉ sự thay đổi theo thời gian, nên hay đi với やっと, だんだん.",
+            "example": {
+              "jp": "やっと 自転車[じてんしゃ]に 乗[の]れるように なりました。",
+              "vi": "Mãi rồi tôi cũng đi được xe đạp."
+            }
+          },
+          {
+            "text": "Với tính từ và danh từ thì dùng く/に なります (bài 19), không dùng ように.",
+            "compare": {
+              "right": "日本語[にほんご]が 上手[じょうず]に なりました。",
+              "wrong": "日本語[にほんご]が 上手[じょうず]なように なりました。"
+            }
+          },
+          {
+            "text": "Trả lời \"chưa\" thì thường chỉ nói まだ + thể khả năng phủ định.",
+            "example": {
+              "jp": "もう 泳[およ]げるように なりましたか。…いいえ、 まだ 泳[およ]げません。",
+              "vi": "Bạn bơi được chưa? — Chưa, tôi chưa bơi được."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Trước đây",
+            "Bây giờ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "泳[およ]げませんでした。",
+                  "泳[およ]げる *ように* *なりました*。"
+                ],
+                [
+                  "漢字[かんじ]が 読[よ]めませんでした。",
+                  "漢字[かんじ]が 読[よ]める *ように* *なりました*。"
+                ],
+                [
+                  "運動[うんどう]しませんでした。",
+                  "毎日[まいにち] 運動[うんどう]する *ように* *なりました*。"
+                ],
+                [
+                  "よく 見[み]えました。",
+                  "見[み]えな*く* *なりました*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "you-ni-shite-imasu",
+      "title": {
+        "en": "V ように して います ／ して ください — make a point of",
+        "vi": "V ように して います ／ して ください — Cố giữ, cố gắng"
+      },
+      "pattern": {
+        "en": "V ように して います",
+        "vi": "V ように して います"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that you make an effort to do, or not to do, something regularly. With ください it is a gentle request to make sure of something.",
+        "vi": "Nói mình luôn cố làm, hoặc cố tránh, một việc. Thêm ください là nhắc người khác nhớ làm."
+      },
+      "examples": [
+        {
+          "jp": "できるだけ 日本語[にほんご]で 話[はな]すように して います。",
+          "marks": [
+            {
+              "text": "できるだけ 日本語[にほんご]で 話[はな]す",
+              "slot": "V"
+            },
+            {
+              "text": "ように して います"
+            }
+          ],
+          "translation": {
+            "en": "I make a point of speaking Japanese as much as possible.",
+            "vi": "Tôi cố nói tiếng Nhật nhiều nhất có thể."
+          }
+        },
+        {
+          "jp": "夜[よる] 遅[おそ]く 食[た]べないように して います。",
+          "marks": [
+            {
+              "text": "夜[よる] 遅[おそ]く 食[た]べない",
+              "slot": "V"
+            },
+            {
+              "text": "ように して います"
+            }
+          ],
+          "translation": {
+            "en": "I try not to eat late at night.",
+            "vi": "Tôi cố không ăn khuya."
+          }
+        },
+        {
+          "jp": "ラッシュの 時間[じかん]を 過[す]ぎてから 乗[の]るように して ください。",
+          "marks": [
+            {
+              "text": "ラッシュの 時間[じかん]を 過[す]ぎてから 乗[の]る",
+              "slot": "V"
+            },
+            {
+              "text": "ように して ください"
+            }
+          ],
+          "translation": {
+            "en": "Please try to take the train after rush hour.",
+            "vi": "Bạn cố đi tàu sau giờ cao điểm nhé."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *ように* *して* *います*",
+          "V thể ない + *ように* *して* *います*",
+          "V thể từ điển, V thể ない + *ように* *して* *ください*"
+        ],
+        "usage": [
+          {
+            "text": "Đây là việc cố giữ thường xuyên, không phải lúc nào cũng làm được hoàn toàn.",
+            "example": {
+              "jp": "できるだけ 野菜[やさい]を 食[た]べるように して います。",
+              "vi": "Tôi cố ăn rau nhiều nhất có thể."
+            }
+          },
+          {
+            "text": "Nhờ làm ngay tại chỗ thì dùng て ください, không dùng ように して ください.",
+            "compare": {
+              "right": "すみません、 塩[しお]を 取[と]ってください。",
+              "wrong": "すみません、 塩[しお]を 取[と]るように して ください。"
+            }
+          },
+          {
+            "text": "Nhắc khéo việc quan trọng thì đi với 必[かなら]ず, 絶対[ぜったい]に.",
+            "example": {
+              "jp": "絶対[ぜったい]に パスポートを なくさないように して ください。",
+              "vi": "Tuyệt đối đừng làm mất hộ chiếu nhé."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Mình cố giữ",
+            "Nhắc người khác"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "毎日[まいにち] 歩[ある]く *ように* *して* *います*。",
+                  "毎日[まいにち] 歩[ある]く *ように* *して* *ください*。"
+                ],
+                [
+                  "甘[あま]い 物[もの]を 食[た]べない *ように* *して* *います*。",
+                  "遅[おく]れない *ように* *して* *ください*。"
+                ],
+                [
+                  "早[はや]く 寝[ね]る *ように* *して* *います*。",
+                  "必[かなら]ず 連絡[れんらく]する *ように* *して* *ください*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l36-kenkou",
+      "title": {
+        "vi": "Chị Ookawa kể bí quyết khỏe mạnh"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さん、 いつも 元気[げんき]ですね。 何[なに]か スポーツを して いらっしゃいますか。",
+          "kana": "おおかわさん、 いつも げんきですね。 なにか スポーツを して いらっしゃいますか。",
+          "translation": {
+            "vi": "Chị Ookawa lúc nào cũng khỏe nhỉ. Chị có chơi môn gì không ạ?"
+          },
+          "vocabIds": [
+            "shite-irasshaimasu"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ、 毎週[まいしゅう] 水泳[すいえい]教室[きょうしつ]に 通[かよ]って います。 二百[にひゃく]メートル 泳[およ]げるように なりましたよ。",
+          "kana": "ええ、 まいしゅう すいえいきょうしつに かよって います。 にひゃくメートル およげるように なりましたよ。",
+          "grammarIds": [
+            "you-ni-narimasu"
+          ],
+          "translation": {
+            "vi": "Có, tuần nào chị cũng đi học bơi. Giờ chị bơi được 200 mét rồi đấy."
+          },
+          "vocabIds": [
+            "maishuu",
+            "suiei"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "すごいですね。 食事[しょくじ]は 何[なに]か 特別[とくべつ]な 物[もの]を 食[た]べて いるんですか。",
+          "kana": "すごいですね。 しょくじは なにか とくべつな ものを たべて いるんですか。",
+          "translation": {
+            "vi": "Chị giỏi quá. Chị có ăn món gì đặc biệt không ạ?"
+          },
+          "vocabIds": [
+            "tokubetsu"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "いいえ。 でも、 できるだけ 野菜[やさい]を たくさん 食[た]べるように して います。",
+          "kana": "いいえ。 でも、 できるだけ やさいを たくさん たべるように して います。",
+          "grammarIds": [
+            "you-ni-shite-imasu"
+          ],
+          "translation": {
+            "vi": "Không. Nhưng chị cố ăn thật nhiều rau."
+          },
+          "vocabIds": [
+            "dekirudake"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "私[わたし]も 運動[うんどう]した ほうが いいですね。 駅[えき]まで 歩[ある]くように します。",
+          "kana": "わたしも うんどうした ほうが いいですね。 えきまで あるくように します。",
+          "grammarIds": [
+            "you-ni-shite-imasu"
+          ],
+          "translation": {
+            "vi": "Em cũng nên vận động thôi. Em sẽ cố đi bộ ra ga."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "いいですね。 疲[つか]れないように、 ゆっくり 始[はじ]めてください。",
+          "kana": "いいですね。 つかれないように、 ゆっくり はじめてください。",
+          "grammarIds": [
+            "you-ni"
+          ],
+          "translation": {
+            "vi": "Hay đấy. Bắt đầu từ từ thôi cho khỏi mệt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l36-asa-no-rasshu",
+      "title": {
+        "vi": "Anh Tanaka vẫn chưa quen tàu ở Osaka"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大阪[おおさか]の 生活[せいかつ]、 もう 慣[な]れた？",
+          "kana": "おおさかの せいかつ、 もう なれた？",
+          "translation": {
+            "vi": "Anh quen cuộc sống ở Osaka chưa?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん、 かなり 慣[な]れたよ。 でも、 朝[あさ]の ラッシュは まだ 嫌[いや]だ。",
+          "kana": "うん、 かなり なれたよ。 でも、 あさの ラッシュは まだ いやだ。",
+          "translation": {
+            "vi": "Ừ, cũng khá quen rồi. Nhưng giờ cao điểm buổi sáng thì vẫn ngán."
+          },
+          "vocabIds": [
+            "rasshu",
+            "kanari"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "じゃ、 どう して いるの？",
+          "kana": "じゃ、 どう して いるの？",
+          "translation": {
+            "vi": "Thế anh làm thế nào?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "込[こ]まない 電車[でんしゃ]に 乗[の]れるように、 このごろ 六時[ろくじ]に 起[お]きて いるんだ。",
+          "kana": "こまない でんしゃに のれるように、 このごろ ろくじに おきて いるんだ。",
+          "grammarIds": [
+            "you-ni"
+          ],
+          "translation": {
+            "vi": "Dạo này anh dậy lúc 6 giờ để đi được chuyến tàu vắng."
+          },
+          "vocabIds": [
+            "konogoro"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 早[はや]く 起[お]きられるように なったの？ すごい。",
+          "kana": "えっ、 はやく おきられるように なったの？ すごい。",
+          "grammarIds": [
+            "you-ni-narimasu"
+          ],
+          "translation": {
+            "vi": "Ơ, anh dậy sớm được rồi á? Giỏi thế."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "夜[よる] 遅[おそ]くまで ゲームを しないように して いるから。",
+          "kana": "よる おそくまで ゲームを しないように して いるから。",
+          "grammarIds": [
+            "you-ni-shite-imasu"
+          ],
+          "translation": {
+            "vi": "Tại anh cố không chơi game đến khuya nữa."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l36-shiken",
+      "title": {
+        "vi": "Thầy Mori khuyên Mai cách ôn thi"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 本[ほん]が ほとんど 読[よ]めるように なりました。 でも、 会話[かいわ]は まだ……。",
+          "kana": "せんせい、 ほんが ほとんど よめるように なりました。 でも、 かいわは まだ……。",
+          "grammarIds": [
+            "you-ni-narimasu"
+          ],
+          "translation": {
+            "vi": "Thưa thầy, sách thì em hầu như đọc được rồi. Nhưng nói thì vẫn…"
+          },
+          "vocabIds": [
+            "hotondo"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "それなら、 毎日[まいにち] 五分[ごふん] 日本語[にほんご]で 話[はな]すように して ください。",
+          "kana": "それなら、 まいにち ごふん にほんごで はなすように して ください。",
+          "grammarIds": [
+            "you-ni-shite-imasu"
+          ],
+          "translation": {
+            "vi": "Vậy thì mỗi ngày em cố nói tiếng Nhật 5 phút nhé."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "上手[じょうず]に 話[はな]せるように、 スピーチの 練習[れんしゅう]も した ほうが いいですか。",
+          "kana": "じょうずに はなせるように、 スピーチの れんしゅうも した ほうが いいですか。",
+          "grammarIds": [
+            "you-ni"
+          ],
+          "translation": {
+            "vi": "Để nói cho giỏi thì em có nên tập phát biểu nữa không ạ?"
+          },
+          "vocabIds": [
+            "jouzuni"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "ええ。 来月[らいげつ] スピーチの イベントが ありますよ。 チャレンジ しませんか。",
+          "kana": "ええ。 らいげつ スピーチの イベントが ありますよ。 チャレンジ しませんか。",
+          "translation": {
+            "vi": "Có chứ. Tháng sau có sự kiện hùng biện đấy. Em thử sức không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 チャレンジします。 絶対[ぜったい]に 忘[わす]れないように、 手帳[てちょう]に 書[か]いて おきます。",
+          "kana": "はい、 チャレンジします。 ぜったいに わすれないように、 てちょうに かいて おきます。",
+          "grammarIds": [
+            "you-ni"
+          ],
+          "translation": {
+            "vi": "Em sẽ thử ạ. Em ghi vào sổ để khỏi quên."
+          },
+          "vocabIds": [
+            "zettaini",
+            "charenjisuru"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/exam-study-habits-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Thầy Mori hướng dẫn Mai ôn thi."
+    }
+  }
+}

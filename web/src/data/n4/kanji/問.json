@@ -1,0 +1,43 @@
+{
+  "character": "問",
+  "level": "n4",
+  "lesson": 34,
+  "meanings": {
+    "en": [
+      "to ask",
+      "question"
+    ],
+    "vi": [
+      "hỏi"
+    ]
+  },
+  "onyomi": [
+    "モン"
+  ],
+  "kunyomi": [
+    "と.う",
+    "と.い"
+  ],
+  "strokes": 11,
+  "examples": [
+    {
+      "word": "質問[しつもん]",
+      "meaning": {
+        "en": "question",
+        "vi": "câu hỏi"
+      }
+    },
+    {
+      "word": "問題[もんだい]",
+      "meaning": {
+        "en": "problem",
+        "vi": "vấn đề, bài tập"
+      }
+    }
+  ],
+  "similar": [
+    "間",
+    "聞"
+  ],
+  "hanviet": "VẤN"
+}

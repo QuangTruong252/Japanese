@@ -1,0 +1,549 @@
+{
+  "level": "n4",
+  "lesson": 43,
+  "words": [
+    {
+      "id": "fueru",
+      "word": "増[ふ]える[輸出[ゆしゅつ]が〜]",
+      "kana": "ふえる",
+      "meaning": {
+        "en": "to increase [exports]",
+        "vi": "tăng [xuất khẩu]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "増[ふ]える[輸出[ゆしゅつ]が〜]",
+        "dictionaryKana": "ふえる",
+        "masu": "増[ふ]えます[輸出[ゆしゅつ]が〜]",
+        "masuKana": "ふえます",
+        "te": "増[ふ]えて[輸出[ゆしゅつ]が〜]",
+        "teKana": "ふえて",
+        "nai": "増[ふ]えない[輸出[ゆしゅつ]が〜]",
+        "naiKana": "ふえない",
+        "ta": "増[ふ]えた[輸出[ゆしゅつ]が〜]",
+        "taKana": "ふえた"
+      },
+      "hanviet": "TĂNG",
+      "example": {
+        "jp": "外国[がいこく]人[じん]の 学生[がくせい]が 増[ふ]えました。",
+        "kana": "がいこくじんの がくせいが ふえました。",
+        "translation": {
+          "vi": "Sinh viên nước ngoài đã tăng lên."
+        }
+      }
+    },
+    {
+      "id": "heru",
+      "word": "減[へ]る[輸出[ゆしゅつ]が〜]",
+      "kana": "へる",
+      "meaning": {
+        "en": "to decrease [exports]",
+        "vi": "giảm [xuất khẩu]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "減[へ]る[輸出[ゆしゅつ]が〜]",
+        "dictionaryKana": "へる",
+        "masu": "減[へ]ります[輸出[ゆしゅつ]が〜]",
+        "masuKana": "へります",
+        "te": "減[へ]って[輸出[ゆしゅつ]が〜]",
+        "teKana": "へって",
+        "nai": "減[へ]らない[輸出[ゆしゅつ]が〜]",
+        "naiKana": "へらない",
+        "ta": "減[へ]った[輸出[ゆしゅつ]が〜]",
+        "taKana": "へった"
+      },
+      "hanviet": "GIẢM",
+      "example": {
+        "jp": "村[むら]の 人[ひと]が 減[へ]って います。",
+        "kana": "むらの ひとが へって います。",
+        "translation": {
+          "vi": "Người trong làng đang ít đi."
+        }
+      }
+    },
+    {
+      "id": "agaru-nedan",
+      "word": "上[あ]がる[値段[ねだん]が〜]",
+      "kana": "あがる",
+      "meaning": {
+        "en": "to rise [price]",
+        "vi": "tăng [giá]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "上[あ]がる[値段[ねだん]が〜]",
+        "dictionaryKana": "あがる",
+        "masu": "上[あ]がります[値段[ねだん]が〜]",
+        "masuKana": "あがります",
+        "te": "上[あ]がって[値段[ねだん]が〜]",
+        "teKana": "あがって",
+        "nai": "上[あ]がらない[値段[ねだん]が〜]",
+        "naiKana": "あがらない",
+        "ta": "上[あ]がった[値段[ねだん]が〜]",
+        "taKana": "あがった"
+      },
+      "hanviet": "THƯỢNG",
+      "notes": {
+        "vi": "Mình tăng lên thì dùng 上[あ]げる (bài 41). Tự nó tăng thì dùng 上[あ]がる."
+      },
+      "example": {
+        "jp": "ガスの 値段[ねだん]が 上[あ]がりました。",
+        "kana": "ガスの ねだんが あがりました。",
+        "translation": {
+          "vi": "Giá ga đã tăng."
+        }
+      }
+    },
+    {
+      "id": "sagaru",
+      "word": "下[さ]がる[値段[ねだん]が〜]",
+      "kana": "さがる",
+      "meaning": {
+        "en": "to fall [price]",
+        "vi": "giảm, hạ [giá]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "下[さ]がる[値段[ねだん]が〜]",
+        "dictionaryKana": "さがる",
+        "masu": "下[さ]がります[値段[ねだん]が〜]",
+        "masuKana": "さがります",
+        "te": "下[さ]がって[値段[ねだん]が〜]",
+        "teKana": "さがって",
+        "nai": "下[さ]がらない[値段[ねだん]が〜]",
+        "naiKana": "さがらない",
+        "ta": "下[さ]がった[値段[ねだん]が〜]",
+        "taKana": "さがった"
+      },
+      "hanviet": "HẠ",
+      "notes": {
+        "vi": "Mình hạ xuống thì dùng 下[さ]げる (bài 41). Tự nó hạ thì dùng 下[さ]がる."
+      },
+      "example": {
+        "jp": "野菜[やさい]の 値段[ねだん]が 下[さ]がりました。",
+        "kana": "やさいの ねだんが さがりました。",
+        "translation": {
+          "vi": "Giá rau đã giảm."
+        }
+      }
+    },
+    {
+      "id": "kireru",
+      "word": "切[き]れる[ひもが〜]",
+      "kana": "きれる",
+      "meaning": {
+        "en": "to break, to snap [string]",
+        "vi": "đứt [dây]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "切[き]れる[ひもが〜]",
+        "dictionaryKana": "きれる",
+        "masu": "切[き]れます[ひもが〜]",
+        "masuKana": "きれます",
+        "te": "切[き]れて[ひもが〜]",
+        "teKana": "きれて",
+        "nai": "切[き]れない[ひもが〜]",
+        "naiKana": "きれない",
+        "ta": "切[き]れた[ひもが〜]",
+        "taKana": "きれた"
+      },
+      "hanviet": "THIẾT",
+      "example": {
+        "jp": "荷物[にもつ]の ひもが 切[き]れました。",
+        "kana": "にもつの ひもが きれました。",
+        "translation": {
+          "vi": "Dây buộc hành lý bị đứt."
+        }
+      }
+    },
+    {
+      "id": "toreru",
+      "word": "とれる[ボタンが〜]",
+      "kana": "とれる",
+      "meaning": {
+        "en": "to come off [button]",
+        "vi": "đứt, rơi ra [cúc áo]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "とれる[ボタンが〜]",
+        "dictionaryKana": "とれる",
+        "masu": "とれます[ボタンが〜]",
+        "masuKana": "とれます",
+        "te": "とれて[ボタンが〜]",
+        "teKana": "とれて",
+        "nai": "とれない[ボタンが〜]",
+        "naiKana": "とれない",
+        "ta": "とれた[ボタンが〜]",
+        "taKana": "とれた"
+      },
+      "example": {
+        "jp": "コートの ボタンが とれました。",
+        "kana": "コートの ボタンが とれました。",
+        "translation": {
+          "vi": "Cúc áo khoác bị đứt mất."
+        }
+      }
+    },
+    {
+      "id": "ochiru",
+      "word": "落[お]ちる[荷物[にもつ]が〜]",
+      "kana": "おちる",
+      "meaning": {
+        "en": "to fall [luggage]",
+        "vi": "rơi [hành lý]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "落[お]ちる[荷物[にもつ]が〜]",
+        "dictionaryKana": "おちる",
+        "masu": "落[お]ちます[荷物[にもつ]が〜]",
+        "masuKana": "おちます",
+        "te": "落[お]ちて[荷物[にもつ]が〜]",
+        "teKana": "おちて",
+        "nai": "落[お]ちない[荷物[にもつ]が〜]",
+        "naiKana": "おちない",
+        "ta": "落[お]ちた[荷物[にもつ]が〜]",
+        "taKana": "おちた"
+      },
+      "hanviet": "LẠC",
+      "notes": {
+        "vi": "Mình làm rơi thì dùng 落[お]とす (bài 29)."
+      },
+      "example": {
+        "jp": "棚[たな]から 荷物[にもつ]が 落[お]ちました。",
+        "kana": "たなから にもつが おちました。",
+        "translation": {
+          "vi": "Hành lý rơi từ trên giá xuống."
+        }
+      }
+    },
+    {
+      "id": "nakunaru",
+      "word": "なくなる[ガソリンが〜]",
+      "kana": "なくなる",
+      "meaning": {
+        "en": "to run out [petrol], to be lost",
+        "vi": "hết [xăng], mất"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "なくなる[ガソリンが〜]",
+        "dictionaryKana": "なくなる",
+        "masu": "なくなります[ガソリンが〜]",
+        "masuKana": "なくなります",
+        "te": "なくなって[ガソリンが〜]",
+        "teKana": "なくなって",
+        "nai": "なくならない[ガソリンが〜]",
+        "naiKana": "なくならない",
+        "ta": "なくなった[ガソリンが〜]",
+        "taKana": "なくなった"
+      },
+      "example": {
+        "jp": "車[くるま]の ガソリンが なくなりました。",
+        "kana": "くるまの ガソリンが なくなりました。",
+        "translation": {
+          "vi": "Xe hết xăng rồi."
+        }
+      }
+    },
+    {
+      "id": "hen",
+      "word": "変[へん][な]",
+      "kana": "へん",
+      "meaning": {
+        "en": "strange, odd",
+        "vi": "kỳ lạ"
+      },
+      "type": "adjective-na",
+      "hanviet": "BIẾN",
+      "example": {
+        "jp": "台所[だいどころ]から 変[へん]な 音[おと]が します。",
+        "kana": "だいどころから へんな おとが します。",
+        "translation": {
+          "vi": "Trong bếp có tiếng động lạ."
+        }
+      }
+    },
+    {
+      "id": "shiawase",
+      "word": "幸[しあわ]せ[な]",
+      "kana": "しあわせ",
+      "meaning": {
+        "en": "happy",
+        "vi": "hạnh phúc"
+      },
+      "type": "adjective-na",
+      "hanviet": "HẠNH",
+      "example": {
+        "jp": "二人[ふたり]は 幸[しあわ]せに 暮[く]らして います。",
+        "kana": "ふたりは しあわせに くらして います。",
+        "translation": {
+          "vi": "Hai người sống hạnh phúc."
+        }
+      }
+    },
+    {
+      "id": "raku",
+      "word": "楽[らく][な]",
+      "kana": "らく",
+      "meaning": {
+        "en": "easy, comfortable",
+        "vi": "nhàn, thoải mái"
+      },
+      "type": "adjective-na",
+      "hanviet": "LẠC",
+      "example": {
+        "jp": "この いすは 楽[らく]です。",
+        "kana": "この いすは らくです。",
+        "translation": {
+          "vi": "Cái ghế này ngồi thoải mái."
+        }
+      }
+    },
+    {
+      "id": "umai",
+      "word": "うまい",
+      "kana": "うまい",
+      "meaning": {
+        "en": "good at; delicious",
+        "vi": "giỏi; ngon"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "兄[あに]は 歌[うた]が うまいです。",
+        "kana": "あには うたが うまいです。",
+        "translation": {
+          "vi": "Anh tôi hát hay."
+        }
+      }
+    },
+    {
+      "id": "mazui",
+      "word": "まずい",
+      "kana": "まずい",
+      "meaning": {
+        "en": "not tasty",
+        "vi": "dở (đồ ăn)"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "この カレーは まずいです。",
+        "kana": "この カレーは まずいです。",
+        "translation": {
+          "vi": "Món cà ri này dở."
+        }
+      }
+    },
+    {
+      "id": "tsumaranai",
+      "word": "つまらない",
+      "kana": "つまらない",
+      "meaning": {
+        "en": "boring",
+        "vi": "chán, nhạt nhẽo"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "あの 映画[えいが]は つまらなかったです。",
+        "kana": "あの えいがは つまらなかったです。",
+        "translation": {
+          "vi": "Phim đó chán lắm."
+        }
+      }
+    },
+    {
+      "id": "gasorin",
+      "word": "ガソリン",
+      "kana": "ガソリン",
+      "meaning": {
+        "en": "petrol, gasoline",
+        "vi": "xăng"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ガソリンを 入[い]れて から、 出[で]かけましょう。",
+        "kana": "ガソリンを いれて から、 でかけましょう。",
+        "translation": {
+          "vi": "Đổ xăng rồi hãy đi."
+        }
+      }
+    },
+    {
+      "id": "panfuretto",
+      "word": "パンフレット",
+      "kana": "パンフレット",
+      "meaning": {
+        "en": "pamphlet, brochure",
+        "vi": "tờ giới thiệu"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "旅行社[りょこうしゃ]で パンフレットを もらいました。",
+        "kana": "りょこうしゃで パンフレットを もらいました。",
+        "translation": {
+          "vi": "Tôi lấy tờ giới thiệu ở công ty du lịch."
+        }
+      }
+    },
+    {
+      "id": "imanimo",
+      "word": "今[いま]にも",
+      "kana": "いまにも",
+      "meaning": {
+        "en": "at any moment",
+        "vi": "(sắp) đến nơi rồi"
+      },
+      "type": "adverb",
+      "hanviet": "KIM",
+      "example": {
+        "jp": "今[いま]にも 雨[あめ]が 降[ふ]りそうです。",
+        "kana": "いまにも あめが ふりそうです。",
+        "translation": {
+          "vi": "Trời sắp mưa đến nơi rồi."
+        }
+      }
+    },
+    {
+      "id": "waa",
+      "word": "わあ",
+      "kana": "わあ",
+      "meaning": {
+        "en": "Oh!, Wow!",
+        "vi": "Ôi! Chà!"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "わあ、 きれいな 花[はな]ですね。",
+        "kana": "わあ、 きれいな はなですね。",
+        "translation": {
+          "vi": "Ôi, hoa đẹp quá."
+        }
+      }
+    },
+    {
+      "id": "bara",
+      "word": "ばら",
+      "kana": "ばら",
+      "meaning": {
+        "en": "rose",
+        "vi": "hoa hồng"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "赤[あか]い ばらを もらいました。",
+        "kana": "あかい ばらを もらいました。",
+        "translation": {
+          "vi": "Tôi được tặng hoa hồng đỏ."
+        }
+      }
+    },
+    {
+      "id": "doraibu",
+      "word": "ドライブ",
+      "kana": "ドライブ",
+      "meaning": {
+        "en": "drive",
+        "vi": "chuyến đi chơi bằng ô tô"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "週末[しゅうまつ] 海[うみ]へ ドライブに 行[い]きました。",
+        "kana": "しゅうまつ うみへ ドライブに いきました。",
+        "translation": {
+          "vi": "Cuối tuần tôi lái xe ra biển chơi."
+        }
+      }
+    },
+    {
+      "id": "riyuu",
+      "word": "理由[りゆう]",
+      "kana": "りゆう",
+      "meaning": {
+        "en": "reason",
+        "vi": "lý do"
+      },
+      "type": "noun",
+      "hanviet": "LÝ DO",
+      "example": {
+        "jp": "遅[おく]れた 理由[りゆう]を 説明[せつめい]しました。",
+        "kana": "おくれた りゆうを せつめいしました。",
+        "translation": {
+          "vi": "Tôi đã giải thích lý do đến muộn."
+        }
+      }
+    },
+    {
+      "id": "ayamaru",
+      "word": "謝[あやま]る",
+      "kana": "あやまる",
+      "meaning": {
+        "en": "to apologize",
+        "vi": "xin lỗi"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "謝[あやま]る",
+        "dictionaryKana": "あやまる",
+        "masu": "謝[あやま]ります",
+        "masuKana": "あやまります",
+        "te": "謝[あやま]って",
+        "teKana": "あやまって",
+        "nai": "謝[あやま]らない",
+        "naiKana": "あやまらない",
+        "ta": "謝[あやま]った",
+        "taKana": "あやまった"
+      },
+      "hanviet": "TẠ",
+      "example": {
+        "jp": "友達[ともだち]に 謝[あやま]りました。",
+        "kana": "ともだちに あやまりました。",
+        "translation": {
+          "vi": "Tôi đã xin lỗi bạn."
+        }
+      }
+    },
+    {
+      "id": "shiriau",
+      "word": "知[し]り合[あ]う",
+      "kana": "しりあう",
+      "meaning": {
+        "en": "to get to know (each other)",
+        "vi": "quen nhau"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "知[し]り合[あ]う",
+        "dictionaryKana": "しりあう",
+        "masu": "知[し]り合[あ]います",
+        "masuKana": "しりあいます",
+        "te": "知[し]り合[あ]って",
+        "teKana": "しりあって",
+        "nai": "知[し]り合[あ]わない",
+        "naiKana": "しりあわない",
+        "ta": "知[し]り合[あ]った",
+        "taKana": "しりあった"
+      },
+      "hanviet": "TRI HỢP",
+      "example": {
+        "jp": "二人[ふたり]は 旅行[りょこう]で 知[し]り合[あ]いました。",
+        "kana": "ふたりは りょこうで しりあいました。",
+        "translation": {
+          "vi": "Hai người quen nhau trong chuyến du lịch."
+        }
+      }
+    }
+  ]
+}

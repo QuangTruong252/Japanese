@@ -131,6 +131,25 @@ test('bài 27 chia đúng thể khả năng, bài 28 nối đúng ながら, l�
   }
 });
 
+test('các thể mới của bài 31–50 chia đúng ở cả ba nhóm', () => {
+  const answers = (lesson: number, form: string) =>
+    new Map(allQuestions.filter((q) => q.lesson === lesson && q.id.includes(`-${form}-`)).map((q) => [q.conjugationMeta?.baseReading, q.answer]));
+  const expected: [number, string, Record<string, string>][] = [
+    [31, 'volitional', { いきます: 'いこう', はなします: 'はなそう', つづけます: 'つづけよう', きます: 'こよう', します: 'しよう' }],
+    [33, 'imperative', { いきます: 'いけ', まもります: 'まもれ', にげます: 'にげろ', きます: 'こい', します: 'しろ' }],
+    [33, 'prohibitive', { いきます: 'いくな', さわぎます: 'さわぐな', あきらめます: 'あきらめるな', きます: 'くるな' }],
+    [35, 'ba', { かきます: 'かけば', かわります: 'かわれば', たべます: 'たべれば', きます: 'くれば', します: 'すれば' }],
+    [37, 'passive', { ふみます: 'ふまれる', おこないます: 'おこなわれる', ほめます: 'ほめられる', きます: 'こられる', します: 'される' }],
+    [48, 'causative', { いきます: 'いかせる', まちます: 'またせる', たべます: 'たべさせる', きます: 'こさせる', します: 'させる' }],
+    [49, 'sonkei', { かきます: 'かかれます', おきます: 'おきられます', きます: 'こられます' }],
+    [50, 'kenjou', { もちます: 'おもちします', とどけます: 'おとどけします' }],
+  ];
+  for (const [lesson, form, pairs] of expected) {
+    const got = answers(lesson, form);
+    for (const [base, answer] of Object.entries(pairs)) assert.equal(got.get(base), answer, `bài ${lesson} ${form} của ${base}`);
+  }
+});
+
 test('không rò rỉ thể trước bài học trong lộ trình Minna N5 và nhãn không lộ đuôi đáp án', () => {
   const LEAKY_LABEL_RE = /〜(ません|ました|ませんでした|たい|たくない|なかった)/;
   for (const q of allQuestions) {
@@ -150,6 +169,9 @@ test('không rò rỉ thể trước bài học trong lộ trình Minna N5 và n
     }
     if (q.lesson < 27) {
       assert.equal(q.id.includes('-potential-'), false, `rò rỉ thể khả năng ở bài ${q.lesson}: ${q.id}`);
+    }
+    for (const [form, first] of Object.entries({ volitional: 31, imperative: 33, prohibitive: 33, ba: 35, passive: 37, causative: 48, sonkei: 49, kenjou: 50 })) {
+      if (q.lesson < first) assert.equal(q.id.includes(`-${form}-`), false, `rò rỉ ${form} ở bài ${q.lesson}: ${q.id}`);
     }
     if (q.lesson < 28) {
       assert.equal(q.id.includes('-nagara-'), false, `rò rỉ ながら ở bài ${q.lesson}: ${q.id}`);

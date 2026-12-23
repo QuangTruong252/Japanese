@@ -1,0 +1,38 @@
+{
+  "character": "黒",
+  "level": "n4",
+  "lesson": 34,
+  "meanings": {
+    "en": [
+      "black"
+    ],
+    "vi": [
+      "đen"
+    ]
+  },
+  "onyomi": [
+    "コク"
+  ],
+  "kunyomi": [
+    "くろ",
+    "くろ.い"
+  ],
+  "strokes": 11,
+  "examples": [
+    {
+      "word": "黒[くろ]",
+      "meaning": {
+        "en": "black",
+        "vi": "màu đen"
+      }
+    },
+    {
+      "word": "黒[くろ]い",
+      "meaning": {
+        "en": "black",
+        "vi": "đen"
+      }
+    }
+  ],
+  "hanviet": "HẮC"
+}

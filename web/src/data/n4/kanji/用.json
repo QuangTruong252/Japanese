@@ -1,0 +1,39 @@
+{
+  "character": "用",
+  "level": "n4",
+  "lesson": 33,
+  "meanings": {
+    "en": [
+      "to use",
+      "business"
+    ],
+    "vi": [
+      "dùng",
+      "việc"
+    ]
+  },
+  "onyomi": [
+    "ヨウ"
+  ],
+  "kunyomi": [
+    "もち.いる"
+  ],
+  "strokes": 5,
+  "examples": [
+    {
+      "word": "用事[ようじ]",
+      "meaning": {
+        "en": "errand",
+        "vi": "việc bận"
+      }
+    },
+    {
+      "word": "使用中[しようちゅう]",
+      "meaning": {
+        "en": "in use",
+        "vi": "đang dùng"
+      }
+    }
+  ],
+  "hanviet": "DỤNG"
+}

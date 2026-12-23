@@ -1,0 +1,44 @@
+{
+  "character": "業",
+  "level": "n4",
+  "lesson": 30,
+  "meanings": {
+    "en": [
+      "business",
+      "work"
+    ],
+    "vi": [
+      "nghề",
+      "việc; bài vở"
+    ]
+  },
+  "onyomi": [
+    "ギョウ"
+  ],
+  "kunyomi": [],
+  "strokes": 13,
+  "examples": [
+    {
+      "word": "授業[じゅぎょう]",
+      "meaning": {
+        "en": "class",
+        "vi": "giờ học"
+      }
+    },
+    {
+      "word": "残業[ざんぎょう]",
+      "meaning": {
+        "en": "overtime",
+        "vi": "làm thêm giờ"
+      }
+    },
+    {
+      "word": "工業[こうぎょう]",
+      "meaning": {
+        "en": "industry",
+        "vi": "công nghiệp"
+      }
+    }
+  ],
+  "hanviet": "NGHIỆP"
+}

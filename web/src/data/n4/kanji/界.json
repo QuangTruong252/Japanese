@@ -1,0 +1,40 @@
+{
+  "character": "界",
+  "level": "n4",
+  "lesson": 37,
+  "meanings": {
+    "en": [
+      "world",
+      "boundary"
+    ],
+    "vi": [
+      "giới",
+      "ranh giới"
+    ]
+  },
+  "onyomi": [
+    "カイ"
+  ],
+  "kunyomi": [],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "世界[せかい]",
+      "meaning": {
+        "en": "world",
+        "vi": "thế giới"
+      }
+    },
+    {
+      "word": "世界中[せかいじゅう]",
+      "meaning": {
+        "en": "all over the world",
+        "vi": "khắp thế giới"
+      }
+    }
+  ],
+  "similar": [
+    "男"
+  ],
+  "hanviet": "GIỚI"
+}

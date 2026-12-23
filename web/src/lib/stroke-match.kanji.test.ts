@@ -26,7 +26,7 @@ test('mọi nét thật kana và kanji tự khớp khi xét cả các nét chưa
       });
     }
   }
-  assert.equal(count, 1794);
+  assert.equal(count, 2183);
 });
 
 test('kanji: chặn bỏ nét, cho phép lệch ngón tay và bỏ qua nét đã viết', () => {
@@ -42,8 +42,8 @@ test('kanji: chặn bỏ nét, cho phép lệch ngón tay và bỏ qua nét đã
 for (const kind of ['kana', 'kanji'] as const) {
   test(`${kind}: nhận nhầm nét kế tiếp và từ chối oan trong giới hạn`, () => {
     const result = measure(kind, matchStroke);
-    assert.equal(result.next.total, kind === 'kana' ? 277 : 1185);
-    assert.equal(result.noisy.total, kind === 'kana' ? 16760 : 55000);
+    assert.equal(result.next.total, kind === 'kana' ? 277 : 1529);
+    assert.equal(result.noisy.total, kind === 'kana' ? 16760 : 70560);
     // Đo được A=0% cả hai; dư 1 cặp để chịu sai số lấy mẫu mà vẫn bắt mất kiểm tra thứ tự.
     assert.ok(result.next.accepted <= 1, JSON.stringify(result.next));
     // B đo được kana=0,060%, kanji=0%; trần 0,1%/0,02% chừa dư nhỏ cho sai số số học.

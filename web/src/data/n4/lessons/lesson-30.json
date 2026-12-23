@@ -1,0 +1,713 @@
+{
+  "level": "n4",
+  "number": 30,
+  "title": {
+    "en": "Things that have been prepared, and doing things in advance",
+    "vi": "Nói việc đã làm sẵn và việc làm trước"
+  },
+  "jpTitle": "机[つくえ]の 上[うえ]に 地図[ちず]が 置[お]いて あります",
+  "description": {
+    "en": "て あります for the result of someone's action, て おきます for doing something in advance, and まだ 〜て います.",
+    "vi": "Nói đồ đã được ai đó đặt sẵn bằng 〜てあります; làm trước, để nguyên bằng 〜ておきます; vẫn đang bằng まだ 〜ています."
+  },
+  "grammar": [
+    {
+      "id": "te-arimasu",
+      "title": {
+        "en": "V て あります — it has been done (and is there)",
+        "vi": "V て あります — Đã có người làm sẵn"
+      },
+      "pattern": {
+        "en": "N が V て あります",
+        "vi": "N が V て あります"
+      },
+      "slots": [
+        "N",
+        "V"
+      ],
+      "explanation": {
+        "en": "Describes the state that results from someone's action. It uses transitive verbs and implies that somebody did it for a purpose.",
+        "vi": "Tả đồ vật đang ở đó vì đã có người đặt, dán, viết… sẵn."
+      },
+      "examples": [
+        {
+          "jp": "壁[かべ]に 祭[まつ]りの ポスターがはって あります。",
+          "marks": [
+            {
+              "text": "祭[まつ]りの ポスター",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "はって",
+              "slot": "V"
+            },
+            {
+              "text": " あります"
+            }
+          ],
+          "translation": {
+            "en": "There's a festival poster on the wall.",
+            "vi": "Trên tường có dán áp phích lễ hội."
+          }
+        },
+        {
+          "jp": "玄関[げんかん]に 人形[にんぎょう]が飾[かざ]って あります。",
+          "marks": [
+            {
+              "text": "人形[にんぎょう]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "飾[かざ]って",
+              "slot": "V"
+            },
+            {
+              "text": " あります"
+            }
+          ],
+          "translation": {
+            "en": "There's a doll displayed in the entrance hall.",
+            "vi": "Ở cửa ra vào có bày một con búp bê."
+          }
+        },
+        {
+          "jp": "会議[かいぎ]の 時間[じかん]はメールに 書[か]いて あります。",
+          "marks": [
+            {
+              "text": "会議[かいぎ]の 時間[じかん]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "メールに 書[か]いて",
+              "slot": "V"
+            },
+            {
+              "text": " あります"
+            }
+          ],
+          "translation": {
+            "en": "The meeting time is written in the e-mail.",
+            "vi": "Giờ họp có ghi trong email."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "(Nơi chốn に) + N *が* + V thể て + *あります*",
+          "N *は* + (nơi chốn に) + V thể て + *あります*"
+        ],
+        "usage": [
+          {
+            "text": "Dùng động từ chỉ việc người làm: 置[お]く, はる, 書[か]く, しまう, 開[あ]ける….",
+            "compare": {
+              "right": "窓[まど]が 開[あ]けて あります。",
+              "wrong": "窓[まど]が 開[あ]いて あります。"
+            }
+          },
+          {
+            "text": "Muốn nói \"thứ đó ở đâu\" thì đưa nó lên đầu câu với は.",
+            "example": {
+              "jp": "パスポートは 引[ひ]き出[だ]しに しまって あります。",
+              "vi": "Hộ chiếu tôi cất trong ngăn kéo rồi."
+            }
+          },
+          {
+            "text": "Cũng dùng khi việc chuẩn bị đã xong, không cần nói ai làm.",
+            "example": {
+              "jp": "ホテルは もう 予約[よやく]して あります。",
+              "vi": "Khách sạn đã đặt sẵn rồi."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "て います: chỉ tả tình trạng",
+            "て あります: có người làm sẵn"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "窓[まど]が 開[あ]いて *います*。",
+                  "窓[まど]が 開[あ]けて *あります*。"
+                ],
+                [
+                  "電気[でんき]が ついて *います*。",
+                  "電気[でんき]が つけて *あります*。"
+                ],
+                [
+                  "車[くるま]が 止[と]まって *います*。",
+                  "車[くるま]が 止[と]めて *あります*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-okimasu",
+      "title": {
+        "en": "V て おきます — in advance; leave as is",
+        "vi": "V て おきます — Làm trước, hoặc cứ để nguyên"
+      },
+      "pattern": {
+        "en": "V て おきます",
+        "vi": "V て おきます"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Used for doing something in advance, for putting things in order for next time, and for leaving something as it is.",
+        "vi": "Làm trước cho lúc cần đến, làm cho gọn để lần sau dùng, hoặc cứ để nguyên như thế."
+      },
+      "examples": [
+        {
+          "jp": "友達[ともだち]が 来[く]る まえに、 部屋[へや]を 掃除[そうじ]して おきます。",
+          "marks": [
+            {
+              "text": "部屋[へや]を 掃除[そうじ]して",
+              "slot": "V"
+            },
+            {
+              "text": " おきます"
+            }
+          ],
+          "translation": {
+            "en": "I'll clean my room before my friends come.",
+            "vi": "Trước khi bạn đến, tôi dọn phòng sẵn."
+          }
+        },
+        {
+          "jp": "はさみを 使[つか]ったら、 元[もと]の 所[ところ]に 戻[もど]して おいて ください。",
+          "marks": [
+            {
+              "text": "元[もと]の 所[ところ]に 戻[もど]して",
+              "slot": "V"
+            },
+            {
+              "text": " おいて"
+            }
+          ],
+          "translation": {
+            "en": "When you've used the scissors, please put them back.",
+            "vi": "Dùng kéo xong thì trả về chỗ cũ nhé."
+          }
+        },
+        {
+          "jp": "暑[あつ]いですから、 窓[まど]を 開[あ]けて おいて ください。",
+          "marks": [
+            {
+              "text": "窓[まど]を 開[あ]けて",
+              "slot": "V"
+            },
+            {
+              "text": " おいて"
+            }
+          ],
+          "translation": {
+            "en": "It's hot, so please leave the window open.",
+            "vi": "Nóng nên cứ để cửa sổ mở nhé."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *おきます*"
+        ],
+        "usage": [
+          {
+            "text": "Việc chuẩn bị thường đi với まえに hoặc までに.",
+            "example": {
+              "jp": "会議[かいぎ]までに、 資料[しりょう]を コピーして おきます。",
+              "vi": "Tôi sẽ phô tô tài liệu trước giờ họp."
+            }
+          },
+          {
+            "text": "Hỏi cần chuẩn bị gì thì dùng たら いいですか.",
+            "example": {
+              "jp": "パーティーの まえに、 何[なに]を して おいたら いいですか。",
+              "vi": "Trước bữa tiệc, tôi nên chuẩn bị gì?"
+            }
+          },
+          {
+            "text": "Bảo người khác cứ để nguyên thì hay nói そのままに して おいて ください.",
+            "example": {
+              "jp": "テレビは そのままに して おいて ください。",
+              "vi": "Tivi cứ để nguyên thế nhé."
+            }
+          },
+          {
+            "text": "Nói nhanh, て おく đọc thành とく. Nghe hiểu là được."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Khi nào dùng",
+            "Câu ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Làm trước, chuẩn bị",
+                  "旅行[りょこう]の まえに、 切符[きっぷ]を 買[か]って *おきます*。"
+                ],
+                [
+                  "Dọn cho lần sau",
+                  "使[つか]った コップを 洗[あら]って *おきます*。"
+                ],
+                [
+                  "Để nguyên",
+                  "まだ 使[つか]いますから、 開[あ]けて *おいて* ください。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mada-te-imasu",
+      "title": {
+        "en": "まだ V て います — still",
+        "vi": "まだ V て います — Vẫn đang, vẫn còn"
+      },
+      "pattern": {
+        "en": "まだ V て います",
+        "vi": "まだ V て います"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that an action or state is still going on.",
+        "vi": "Nói việc gì đó vẫn chưa hết, vẫn đang tiếp diễn."
+      },
+      "examples": [
+        {
+          "jp": "外[そと]は まだ雪[ゆき]が 降[ふ]って います。",
+          "marks": [
+            {
+              "text": "まだ"
+            },
+            {
+              "text": "雪[ゆき]が 降[ふ]って",
+              "slot": "V"
+            },
+            {
+              "text": " います"
+            }
+          ],
+          "translation": {
+            "en": "It's still snowing outside.",
+            "vi": "Bên ngoài tuyết vẫn đang rơi."
+          }
+        },
+        {
+          "jp": "昔[むかし]の 友達[ともだち]の 名前[なまえ]を まだ覚[おぼ]えて います。",
+          "marks": [
+            {
+              "text": "まだ"
+            },
+            {
+              "text": "覚[おぼ]えて",
+              "slot": "V"
+            },
+            {
+              "text": " います"
+            }
+          ],
+          "translation": {
+            "en": "I still remember the names of my old friends.",
+            "vi": "Tôi vẫn còn nhớ tên những người bạn cũ."
+          }
+        },
+        {
+          "jp": "この 時計[とけい]は 古[ふる]いですが、 まだ動[うご]いて います。",
+          "marks": [
+            {
+              "text": "まだ"
+            },
+            {
+              "text": "動[うご]いて",
+              "slot": "V"
+            },
+            {
+              "text": " います"
+            }
+          ],
+          "translation": {
+            "en": "This clock is old but it's still going.",
+            "vi": "Cái đồng hồ này cũ nhưng vẫn chạy."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "*まだ* + V thể て + *います*"
+        ],
+        "usage": [
+          {
+            "text": "Dùng được cả với tình trạng của đồ vật.",
+            "example": {
+              "jp": "電気[でんき]が まだ ついて います。",
+              "vi": "Đèn vẫn còn sáng."
+            }
+          },
+          {
+            "text": "Trả lời câu hỏi \"xong chưa\" bằng cách nói việc vẫn đang làm.",
+            "example": {
+              "jp": "宿題[しゅくだい]は もう 終[お]わりましたか。…いいえ、 まだ やって います。",
+              "vi": "Bài tập xong chưa? — Chưa, tôi vẫn đang làm."
+            }
+          },
+          {
+            "text": "Với danh từ, tính từ cũng dùng まだ được.",
+            "example": {
+              "jp": "息子[むすこ]は まだ 三歳[さんさい]です。",
+              "vi": "Con trai tôi mới 3 tuổi thôi."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "もう: đã rồi",
+            "まだ: vẫn còn"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "友達[ともだち]は *もう* 帰[かえ]りました。",
+                  "友達[ともだち]は *まだ* 遊[あそ]んで います。"
+                ],
+                [
+                  "弟[おとうと]は *もう* 起[お]きました。",
+                  "弟[おとうと]は *まだ* 寝[ね]て います。"
+                ],
+                [
+                  "授業[じゅぎょう]は *もう* 終[お]わりました。",
+                  "授業[じゅぎょう]は *まだ* やって います。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l30-hijoubukuro",
+      "title": {
+        "vi": "Túi đồ khẩn cấp nhà chị Ookawa"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さん、 玄関[げんかん]に 大[おお]きい リュックが 置[お]いて ありますね。",
+          "kana": "おおかわさん、 げんかんに おおきい リュックが おいて ありますね。",
+          "grammarIds": [
+            "te-arimasu"
+          ],
+          "translation": {
+            "vi": "Chị Ookawa ơi, ở cửa có để cái ba lô to nhỉ."
+          },
+          "vocabIds": [
+            "genkan",
+            "ryukku"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ああ、 それは 非常袋[ひじょうぶくろ]です。 地震[じしん]の とき、 すぐ 持[も]って 行[い]けますから。",
+          "kana": "ああ、 それは ひじょうぶくろです。 じしんの とき、 すぐ もって いけますから。",
+          "translation": {
+            "vi": "À, đó là túi đồ khẩn cấp. Để lúc động đất thì cầm đi được ngay."
+          },
+          "vocabIds": [
+            "hijoubukuro"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "中[なか]に 何[なに]が 入[い]れて ありますか。",
+          "kana": "なかに なにが いれて ありますか。",
+          "grammarIds": [
+            "te-arimasu"
+          ],
+          "translation": {
+            "vi": "Bên trong để sẵn những gì ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "水[みず]とか、 懐中電灯[かいちゅうでんとう]とか、 薬[くすり]とか、 いろいろ ありますよ。",
+          "kana": "みずとか、 かいちゅうでんとうとか、 くすりとか、 いろいろ ありますよ。",
+          "translation": {
+            "vi": "Đủ thứ, nào là nước, nào là đèn pin, nào là thuốc."
+          },
+          "vocabIds": [
+            "kaichuudentou",
+            "toka-toka"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいですね。 私[わたし]の 部屋[へや]には 非常袋[ひじょうぶくろ]が ないんです。",
+          "kana": "いいですね。 わたしの へやには ひじょうぶくろが ないんです。",
+          "translation": {
+            "vi": "Hay quá. Phòng em thì chưa có túi nào cả."
+          },
+          "vocabIds": [
+            "hijoubukuro"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "じゃ、 まず 水[みず]を 買[か]って おいたら いいですよ。",
+          "kana": "じゃ、 まず みずを かって おいたら いいですよ。",
+          "grammarIds": [
+            "te-okimasu"
+          ],
+          "translation": {
+            "vi": "Vậy trước hết em cứ mua sẵn nước đi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 きょう 買[か]って おきます。",
+          "kana": "はい、 きょう かって おきます。",
+          "grammarIds": [
+            "te-okimasu"
+          ],
+          "translation": {
+            "vi": "Vâng, hôm nay em sẽ mua sẵn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l30-kaigishitsu",
+      "title": {
+        "vi": "Chuẩn bị phòng họp"
+      },
+      "roles": [
+        {
+          "id": "kachou",
+          "name": "課長[かちょう]"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "kachou",
+          "jp": "田中[たなか]君[くん]、 ミーティングの 準備[じゅんび]は もう 終[お]わった？",
+          "kana": "たなかくん、 ミーティングの じゅんびは もう おわった？",
+          "translation": {
+            "vi": "Cậu Tanaka, chuẩn bị họp xong chưa?"
+          },
+          "vocabIds": [
+            "miiteingu"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "すみません、 まだ やって います。 いすは もう 並[なら]べて あります。",
+          "kana": "すみません、 まだ やって います。 いすは もう ならべて あります。",
+          "grammarIds": [
+            "mada-te-imasu",
+            "te-arimasu"
+          ],
+          "translation": {
+            "vi": "Xin lỗi anh, em vẫn đang làm ạ. Ghế thì xếp sẵn rồi."
+          },
+          "vocabIds": [
+            "mada-still"
+          ]
+        },
+        {
+          "speaker": "kachou",
+          "jp": "資料[しりょう]は？",
+          "kana": "しりょうは？",
+          "translation": {
+            "vi": "Còn tài liệu?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "今[いま] コピーして います。 終[お]わったら、 机[つくえ]の 上[うえ]に 置[お]いて おきます。",
+          "kana": "いま コピーして います。 おわったら、 つくえの うえに おいて おきます。",
+          "grammarIds": [
+            "te-okimasu"
+          ],
+          "translation": {
+            "vi": "Em đang phô tô ạ. Xong em sẽ để sẵn trên bàn."
+          }
+        },
+        {
+          "speaker": "kachou",
+          "jp": "ありがとう。 予定表[よていひょう]も 壁[かべ]に はって おいて。",
+          "kana": "ありがとう。 よていひょうも かべに はって おいて。",
+          "grammarIds": [
+            "te-okimasu"
+          ],
+          "translation": {
+            "vi": "Cảm ơn cậu. Dán luôn bảng lịch trình lên tường nhé."
+          },
+          "vocabIds": [
+            "yotei",
+            "yoteihyou"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "はい。 古[ふる]い 予定表[よていひょう]は 捨[す]てても いいですか。",
+          "kana": "はい。 ふるい よていひょうは すてても いいですか。",
+          "translation": {
+            "vi": "Vâng. Bảng lịch trình cũ em vứt đi được không ạ?"
+          },
+          "vocabIds": [
+            "yotei",
+            "yoteihyou"
+          ]
+        },
+        {
+          "speaker": "kachou",
+          "jp": "ううん、 まだ 使[つか]うから、 引[ひ]き出[だ]しに しまって おいて。",
+          "kana": "ううん、 まだ つかうから、 ひきだしに しまって おいて。",
+          "grammarIds": [
+            "te-okimasu"
+          ],
+          "translation": {
+            "vi": "Đừng, vẫn còn dùng, cất vào ngăn kéo đi."
+          },
+          "vocabIds": [
+            "hikidashi",
+            "mada-still"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "わかりました。 使[つか]った ボールペンも 元[もと]の 所[ところ]に 戻[もど]して おきます。",
+          "kana": "わかりました。 つかった ボールペンも もとの ところに もどして おきます。",
+          "grammarIds": [
+            "te-okimasu"
+          ],
+          "translation": {
+            "vi": "Vâng ạ. Bút dùng xong em cũng trả về chỗ cũ."
+          },
+          "vocabIds": [
+            "motono-tokoro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l30-yume",
+      "title": {
+        "vi": "Giấc mơ lạ của Mai"
+      },
+      "roles": [
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tomodachi",
+          "jp": "マイ、 眠[ねむ]い？",
+          "kana": "マイ、 ねむい？",
+          "translation": {
+            "vi": "Mai, buồn ngủ à?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 不思議[ふしぎ]な 夢[ゆめ]を 見[み]たんだ。 それで、 四時[よじ]に 目[め]が 覚[さ]めた。",
+          "kana": "うん。 ふしぎな ゆめを みたんだ。 それで、 よじに めが さめた。",
+          "translation": {
+            "vi": "Ừ. Mình mơ một giấc mơ lạ. Thế là tỉnh giấc lúc 4 giờ."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "どんな 夢[ゆめ]？",
+          "kana": "どんな ゆめ？",
+          "translation": {
+            "vi": "Mơ gì thế?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ある 山[やま]の 上[うえ]に、 テーブルが 置[お]いて あるの。 そして、 ケーキが たくさん 並[なら]べて ある。",
+          "kana": "ある やまの うえに、 テーブルが おいて あるの。 そして、 ケーキが たくさん ならべて ある。",
+          "grammarIds": [
+            "te-arimasu"
+          ],
+          "translation": {
+            "vi": "Trên một ngọn núi nọ có đặt sẵn cái bàn. Rồi bánh ngọt bày la liệt."
+          },
+          "vocabIds": [
+            "aru"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "へえ、 いい 夢[ゆめ]！",
+          "kana": "へえ、 いい ゆめ！",
+          "translation": {
+            "vi": "Ồ, mơ đẹp thế!"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "でも、 食[た]べる まえに 目[め]が 覚[さ]めて しまったんだ。",
+          "kana": "でも、 たべる まえに めが さめて しまったんだ。",
+          "translation": {
+            "vi": "Nhưng chưa kịp ăn thì tỉnh mất."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/emergency-bag-ready-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Chị Ookawa cho Mai xem túi đồ khẩn cấp."
+    }
+  }
+}

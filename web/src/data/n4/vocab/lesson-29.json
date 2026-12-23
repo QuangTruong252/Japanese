@@ -1,0 +1,1199 @@
+{
+  "level": "n4",
+  "lesson": 29,
+  "words": [
+    {
+      "id": "aku",
+      "word": "開[あ]く[ドアが〜]",
+      "kana": "あく",
+      "meaning": {
+        "en": "to open",
+        "vi": "mở [cửa], (cửa) mở ra"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "開[あ]く[ドアが〜]",
+        "dictionaryKana": "あく",
+        "masu": "開[あ]きます[ドアが〜]",
+        "masuKana": "あきます",
+        "te": "開[あ]いて[ドアが〜]",
+        "teKana": "あいて",
+        "nai": "開[あ]かない[ドアが〜]",
+        "naiKana": "あかない",
+        "ta": "開[あ]いた[ドアが〜]",
+        "taKana": "あいた"
+      },
+      "hanviet": "KHAI",
+      "notes": {
+        "vi": "Có người mở cửa thì dùng 開[あ]ける (bài 14). Nói cái cửa mở thì dùng 開[あ]く, đi với が."
+      },
+      "example": {
+        "jp": "この ドアは 朝[あさ] 七時[しちじ]に 開[あ]きます。",
+        "kana": "この ドアは あさ しちじに あきます。",
+        "translation": {
+          "vi": "Cửa này mở lúc 7 giờ sáng."
+        }
+      }
+    },
+    {
+      "id": "shimaru",
+      "word": "閉[し]まる[ドアが〜]",
+      "kana": "しまる",
+      "meaning": {
+        "en": "to close, to shut",
+        "vi": "đóng [cửa], (cửa) đóng lại"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "閉[し]まる[ドアが〜]",
+        "dictionaryKana": "しまる",
+        "masu": "閉[し]まります[ドアが〜]",
+        "masuKana": "しまります",
+        "te": "閉[し]まって[ドアが〜]",
+        "teKana": "しまって",
+        "nai": "閉[し]まらない[ドアが〜]",
+        "naiKana": "しまらない",
+        "ta": "閉[し]まった[ドアが〜]",
+        "taKana": "しまった"
+      },
+      "hanviet": "BẾ",
+      "notes": {
+        "vi": "Có người đóng cửa thì dùng 閉[し]める. Nói cái cửa đóng thì dùng 閉[し]まる."
+      },
+      "example": {
+        "jp": "図書館[としょかん]は 午後[ごご] 八時[はちじ]に 閉[し]まります。",
+        "kana": "としょかんは ごご はちじに しまります。",
+        "translation": {
+          "vi": "Thư viện đóng cửa lúc 8 giờ tối."
+        }
+      }
+    },
+    {
+      "id": "tsuku-light",
+      "word": "つく[電気[でんき]が〜]",
+      "kana": "つく",
+      "meaning": {
+        "en": "to come on (light)",
+        "vi": "sáng, bật lên [đèn điện]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "つく[電気[でんき]が〜]",
+        "dictionaryKana": "つく",
+        "masu": "つきます[電気[でんき]が〜]",
+        "masuKana": "つきます",
+        "te": "ついて[電気[でんき]が〜]",
+        "teKana": "ついて",
+        "nai": "つかない[電気[でんき]が〜]",
+        "naiKana": "つかない",
+        "ta": "ついた[電気[でんき]が〜]",
+        "taKana": "ついた"
+      },
+      "example": {
+        "jp": "暗[くら]く なったら、 この 電気[でんき]は つきます。",
+        "kana": "くらく なったら、 この でんきは つきます。",
+        "translation": {
+          "vi": "Khi trời tối thì đèn này sáng."
+        }
+      }
+    },
+    {
+      "id": "kieru",
+      "word": "消[き]える[電気[でんき]が〜]",
+      "kana": "きえる",
+      "meaning": {
+        "en": "to go off, to disappear",
+        "vi": "tắt [đèn điện], biến mất"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "消[き]える[電気[でんき]が〜]",
+        "dictionaryKana": "きえる",
+        "masu": "消[き]えます[電気[でんき]が〜]",
+        "masuKana": "きえます",
+        "te": "消[き]えて[電気[でんき]が〜]",
+        "teKana": "きえて",
+        "nai": "消[き]えない[電気[でんき]が〜]",
+        "naiKana": "きえない",
+        "ta": "消[き]えた[電気[でんき]が〜]",
+        "taKana": "きえた"
+      },
+      "hanviet": "TIÊU",
+      "example": {
+        "jp": "五分[ごふん]後[ご]に 電気[でんき]が 消[き]えます。",
+        "kana": "ごふんごに でんきが きえます。",
+        "translation": {
+          "vi": "5 phút sau đèn sẽ tắt."
+        }
+      }
+    },
+    {
+      "id": "kowareru",
+      "word": "壊[こわ]れる[いすが〜]",
+      "kana": "こわれる",
+      "meaning": {
+        "en": "to break, to be broken",
+        "vi": "hỏng, gãy [ghế]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "壊[こわ]れる[いすが〜]",
+        "dictionaryKana": "こわれる",
+        "masu": "壊[こわ]れます[いすが〜]",
+        "masuKana": "こわれます",
+        "te": "壊[こわ]れて[いすが〜]",
+        "teKana": "こわれて",
+        "nai": "壊[こわ]れない[いすが〜]",
+        "naiKana": "こわれない",
+        "ta": "壊[こわ]れた[いすが〜]",
+        "taKana": "こわれた"
+      },
+      "hanviet": "HOẠI",
+      "example": {
+        "jp": "その いすは 壊[こわ]れて いますから、 座[すわ]らないでください。",
+        "kana": "その いすは こわれて いますから、 すわらないでください。",
+        "translation": {
+          "vi": "Cái ghế đó hỏng rồi nên đừng ngồi."
+        }
+      }
+    },
+    {
+      "id": "wareru",
+      "word": "割[わ]れる[コップが〜]",
+      "kana": "われる",
+      "meaning": {
+        "en": "to crack, to smash",
+        "vi": "vỡ [cốc]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "割[わ]れる[コップが〜]",
+        "dictionaryKana": "われる",
+        "masu": "割[わ]れます[コップが〜]",
+        "masuKana": "われます",
+        "te": "割[わ]れて[コップが〜]",
+        "teKana": "われて",
+        "nai": "割[わ]れない[コップが〜]",
+        "naiKana": "われない",
+        "ta": "割[わ]れた[コップが〜]",
+        "taKana": "われた"
+      },
+      "hanviet": "CÁT",
+      "example": {
+        "jp": "地震[じしん]の とき、 窓[まど]の ガラスが 割[わ]れました。",
+        "kana": "じしんの とき、 まどの ガラスが われました。",
+        "translation": {
+          "vi": "Lúc động đất, kính cửa sổ bị vỡ."
+        }
+      }
+    },
+    {
+      "id": "oreru",
+      "word": "折[お]れる[木[き]が〜]",
+      "kana": "おれる",
+      "meaning": {
+        "en": "to snap, to break",
+        "vi": "gãy [cây]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "折[お]れる[木[き]が〜]",
+        "dictionaryKana": "おれる",
+        "masu": "折[お]れます[木[き]が〜]",
+        "masuKana": "おれます",
+        "te": "折[お]れて[木[き]が〜]",
+        "teKana": "おれて",
+        "nai": "折[お]れない[木[き]が〜]",
+        "naiKana": "おれない",
+        "ta": "折[お]れた[木[き]が〜]",
+        "taKana": "おれた"
+      },
+      "hanviet": "CHIẾT",
+      "example": {
+        "jp": "きのう 雪[ゆき]が たくさん 降[ふ]りましたから、 木[き]の 枝[えだ]が 折[お]れました。",
+        "kana": "きのう ゆきが たくさん ふりましたから、 きの えだが おれました。",
+        "translation": {
+          "vi": "Hôm qua tuyết rơi nhiều nên cành cây bị gãy."
+        }
+      }
+    },
+    {
+      "id": "yabureru",
+      "word": "破[やぶ]れる[紙[かみ]が〜]",
+      "kana": "やぶれる",
+      "meaning": {
+        "en": "to tear",
+        "vi": "rách [giấy]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "破[やぶ]れる[紙[かみ]が〜]",
+        "dictionaryKana": "やぶれる",
+        "masu": "破[やぶ]れます[紙[かみ]が〜]",
+        "masuKana": "やぶれます",
+        "te": "破[やぶ]れて[紙[かみ]が〜]",
+        "teKana": "やぶれて",
+        "nai": "破[やぶ]れない[紙[かみ]が〜]",
+        "naiKana": "やぶれない",
+        "ta": "破[やぶ]れた[紙[かみ]が〜]",
+        "taKana": "やぶれた"
+      },
+      "hanviet": "PHÁ",
+      "example": {
+        "jp": "この 紙[かみ]は 弱[よわ]いですから、 すぐ 破[やぶ]れます。",
+        "kana": "この かみは よわいですから、 すぐ やぶれます。",
+        "translation": {
+          "vi": "Giấy này yếu nên rách ngay."
+        }
+      }
+    },
+    {
+      "id": "yogoreru",
+      "word": "汚[よご]れる[服[ふく]が〜]",
+      "kana": "よごれる",
+      "meaning": {
+        "en": "to get dirty",
+        "vi": "bẩn [quần áo]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "汚[よご]れる[服[ふく]が〜]",
+        "dictionaryKana": "よごれる",
+        "masu": "汚[よご]れます[服[ふく]が〜]",
+        "masuKana": "よごれます",
+        "te": "汚[よご]れて[服[ふく]が〜]",
+        "teKana": "よごれて",
+        "nai": "汚[よご]れない[服[ふく]が〜]",
+        "naiKana": "よごれない",
+        "ta": "汚[よご]れた[服[ふく]が〜]",
+        "taKana": "よごれた"
+      },
+      "hanviet": "Ô",
+      "example": {
+        "jp": "白[しろ]い 服[ふく]は すぐ 汚[よご]れます。",
+        "kana": "しろい ふくは すぐ よごれます。",
+        "translation": {
+          "vi": "Quần áo trắng nhanh bẩn."
+        }
+      }
+    },
+    {
+      "id": "tsuku-attach",
+      "word": "付[つ]く[ポケットが〜]",
+      "kana": "つく",
+      "meaning": {
+        "en": "to be attached",
+        "vi": "có, được gắn [túi áo]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "付[つ]く[ポケットが〜]",
+        "dictionaryKana": "つく",
+        "masu": "付[つ]きます[ポケットが〜]",
+        "masuKana": "つきます",
+        "te": "付[つ]いて[ポケットが〜]",
+        "teKana": "ついて",
+        "nai": "付[つ]かない[ポケットが〜]",
+        "naiKana": "つかない",
+        "ta": "付[つ]いた[ポケットが〜]",
+        "taKana": "ついた"
+      },
+      "hanviet": "PHÓ",
+      "example": {
+        "jp": "この シャツには ポケットが 付[つ]いて います。",
+        "kana": "この シャツには ポケットが ついて います。",
+        "translation": {
+          "vi": "Áo sơ mi này có túi."
+        }
+      }
+    },
+    {
+      "id": "hazureru",
+      "word": "外[はず]れる[ボタンが〜]",
+      "kana": "はずれる",
+      "meaning": {
+        "en": "to come undone",
+        "vi": "tuột ra, bung ra [cúc áo]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "外[はず]れる[ボタンが〜]",
+        "dictionaryKana": "はずれる",
+        "masu": "外[はず]れます[ボタンが〜]",
+        "masuKana": "はずれます",
+        "te": "外[はず]れて[ボタンが〜]",
+        "teKana": "はずれて",
+        "nai": "外[はず]れない[ボタンが〜]",
+        "naiKana": "はずれない",
+        "ta": "外[はず]れた[ボタンが〜]",
+        "taKana": "はずれた"
+      },
+      "hanviet": "NGOẠI",
+      "example": {
+        "jp": "シャツの ボタンが 外[はず]れて いますよ。",
+        "kana": "シャツの ボタンが はずれて いますよ。",
+        "translation": {
+          "vi": "Cúc áo sơ mi của bạn bị tuột kìa."
+        }
+      }
+    },
+    {
+      "id": "tomaru",
+      "word": "止[と]まる[車[くるま]が〜]",
+      "kana": "とまる",
+      "meaning": {
+        "en": "to stop",
+        "vi": "dừng, đỗ [xe]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "止[と]まる[車[くるま]が〜]",
+        "dictionaryKana": "とまる",
+        "masu": "止[と]まります[車[くるま]が〜]",
+        "masuKana": "とまります",
+        "te": "止[と]まって[車[くるま]が〜]",
+        "teKana": "とまって",
+        "nai": "止[と]まらない[車[くるま]が〜]",
+        "naiKana": "とまらない",
+        "ta": "止[と]まった[車[くるま]が〜]",
+        "taKana": "とまった"
+      },
+      "hanviet": "CHỈ",
+      "notes": {
+        "vi": "Mình dừng xe thì dùng 止[と]める (bài 14)."
+      },
+      "example": {
+        "jp": "家[いえ]の 前[まえ]に 車[くるま]が 止[と]まって います。",
+        "kana": "いえの まえに くるまが とまって います。",
+        "translation": {
+          "vi": "Có chiếc xe đang đỗ trước nhà."
+        }
+      }
+    },
+    {
+      "id": "machigaeru",
+      "word": "まちがえる",
+      "kana": "まちがえる",
+      "meaning": {
+        "en": "to make a mistake",
+        "vi": "nhầm, sai"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "まちがえる",
+        "dictionaryKana": "まちがえる",
+        "masu": "まちがえます",
+        "masuKana": "まちがえます",
+        "te": "まちがえて",
+        "teKana": "まちがえて",
+        "nai": "まちがえない",
+        "naiKana": "まちがえない",
+        "ta": "まちがえた",
+        "taKana": "まちがえた"
+      },
+      "example": {
+        "jp": "電話[でんわ]番号[ばんごう]を まちがえました。",
+        "kana": "でんわばんごうを まちがえました。",
+        "translation": {
+          "vi": "Tôi đã gọi nhầm số điện thoại."
+        }
+      }
+    },
+    {
+      "id": "otosu",
+      "word": "落[お]とす",
+      "kana": "おとす",
+      "meaning": {
+        "en": "to drop, to lose",
+        "vi": "đánh rơi, làm rơi"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "落[お]とす",
+        "dictionaryKana": "おとす",
+        "masu": "落[お]とします",
+        "masuKana": "おとします",
+        "te": "落[お]として",
+        "teKana": "おとして",
+        "nai": "落[お]とさない",
+        "naiKana": "おとさない",
+        "ta": "落[お]とした",
+        "taKana": "おとした"
+      },
+      "hanviet": "LẠC",
+      "example": {
+        "jp": "駅[えき]で 財布[さいふ]を 落[お]としました。",
+        "kana": "えきで さいふを おとしました。",
+        "translation": {
+          "vi": "Tôi đã đánh rơi ví ở ga."
+        }
+      }
+    },
+    {
+      "id": "kakaru",
+      "word": "掛[か]かる[かぎが〜]",
+      "kana": "かかる",
+      "meaning": {
+        "en": "to be locked",
+        "vi": "khóa [cửa]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "掛[か]かる[かぎが〜]",
+        "dictionaryKana": "かかる",
+        "masu": "掛[か]かります[かぎが〜]",
+        "masuKana": "かかります",
+        "te": "掛[か]かって[かぎが〜]",
+        "teKana": "かかって",
+        "nai": "掛[か]からない[かぎが〜]",
+        "naiKana": "かからない",
+        "ta": "掛[か]かった[かぎが〜]",
+        "taKana": "かかった"
+      },
+      "hanviet": "QUẢI",
+      "example": {
+        "jp": "この 部屋[へや]は かぎが 掛[か]かって います。",
+        "kana": "この へやは かぎが かかって います。",
+        "translation": {
+          "vi": "Phòng này đang khóa."
+        }
+      }
+    },
+    {
+      "id": "fuku-wipe",
+      "word": "ふく",
+      "kana": "ふく",
+      "meaning": {
+        "en": "to wipe",
+        "vi": "lau"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "ふく",
+        "dictionaryKana": "ふく",
+        "masu": "ふきます",
+        "masuKana": "ふきます",
+        "te": "ふいて",
+        "teKana": "ふいて",
+        "nai": "ふかない",
+        "naiKana": "ふかない",
+        "ta": "ふいた",
+        "taKana": "ふいた"
+      },
+      "example": {
+        "jp": "テーブルを きれいに ふいてください。",
+        "kana": "テーブルを きれいに ふいてください。",
+        "translation": {
+          "vi": "Hãy lau bàn cho sạch."
+        }
+      }
+    },
+    {
+      "id": "torikaeru",
+      "word": "取[と]り替[か]える",
+      "kana": "とりかえる",
+      "meaning": {
+        "en": "to change, to replace",
+        "vi": "thay, đổi (cái mới)"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "取[と]り替[か]える",
+        "dictionaryKana": "とりかえる",
+        "masu": "取[と]り替[か]えます",
+        "masuKana": "とりかえます",
+        "te": "取[と]り替[か]えて",
+        "teKana": "とりかえて",
+        "nai": "取[と]り替[か]えない",
+        "naiKana": "とりかえない",
+        "ta": "取[と]り替[か]えた",
+        "taKana": "とりかえた"
+      },
+      "hanviet": "THỦ THẾ",
+      "example": {
+        "jp": "古[ふる]い 電池[でんち]を 新[あたら]しい 電池[でんち]に 取[と]り替[か]えました。",
+        "kana": "ふるい でんちを あたらしい でんちに とりかえました。",
+        "translation": {
+          "vi": "Tôi đã thay pin cũ bằng pin mới."
+        }
+      }
+    },
+    {
+      "id": "katazukeru",
+      "word": "片[かた]づける",
+      "kana": "かたづける",
+      "meaning": {
+        "en": "to tidy up, to put away",
+        "vi": "dọn dẹp, cất dọn"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "片[かた]づける",
+        "dictionaryKana": "かたづける",
+        "masu": "片[かた]づけます",
+        "masuKana": "かたづけます",
+        "te": "片[かた]づけて",
+        "teKana": "かたづけて",
+        "nai": "片[かた]づけない",
+        "naiKana": "かたづけない",
+        "ta": "片[かた]づけた",
+        "taKana": "かたづけた"
+      },
+      "hanviet": "PHIẾN",
+      "notes": {
+        "vi": "Mình dọn thì dùng 片[かた]づける. Đồ đạc đã gọn thì dùng 片[かた]づく (bài 26)."
+      },
+      "example": {
+        "jp": "食事[しょくじ]の あとで、 テーブルを 片[かた]づけます。",
+        "kana": "しょくじの あとで、 テーブルを かたづけます。",
+        "translation": {
+          "vi": "Ăn xong tôi dọn bàn."
+        }
+      }
+    },
+    {
+      "id": "osara",
+      "word": "[お]皿[さら]",
+      "kana": "[お]さら",
+      "meaning": {
+        "en": "plate, dish",
+        "vi": "cái đĩa"
+      },
+      "type": "noun",
+      "hanviet": "MÃNH",
+      "example": {
+        "jp": "サンドイッチを お皿[さら]に 置[お]いてください。",
+        "kana": "サンドイッチを おさらに おいてください。",
+        "translation": {
+          "vi": "Hãy đặt bánh mì kẹp lên đĩa."
+        }
+      }
+    },
+    {
+      "id": "ochawan",
+      "word": "[お]ちゃわん",
+      "kana": "[お]ちゃわん",
+      "meaning": {
+        "en": "rice bowl",
+        "vi": "bát ăn cơm"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "これは 父[ちち]の ちゃわんです。",
+        "kana": "これは ちちの ちゃわんです。",
+        "translation": {
+          "vi": "Đây là bát ăn cơm của bố tôi."
+        }
+      }
+    },
+    {
+      "id": "koppu",
+      "word": "コップ",
+      "kana": "コップ",
+      "meaning": {
+        "en": "glass, tumbler",
+        "vi": "cái cốc"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "コップで 水[みず]を 飲[の]みます。",
+        "kana": "コップで みずを のみます。",
+        "translation": {
+          "vi": "Tôi uống nước bằng cốc."
+        }
+      }
+    },
+    {
+      "id": "garasu",
+      "word": "ガラス",
+      "kana": "ガラス",
+      "meaning": {
+        "en": "glass (material)",
+        "vi": "thủy tinh, kính"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "これは ガラスの 机[つくえ]です。",
+        "kana": "これは ガラスの つくえです。",
+        "translation": {
+          "vi": "Đây là cái bàn bằng kính."
+        }
+      }
+    },
+    {
+      "id": "fukuro",
+      "word": "袋[ふくろ]",
+      "kana": "ふくろ",
+      "meaning": {
+        "en": "bag (paper, plastic)",
+        "vi": "túi (giấy, ni lông)"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI",
+      "example": {
+        "jp": "りんごを 袋[ふくろ]に 入[い]れました。",
+        "kana": "りんごを ふくろに いれました。",
+        "translation": {
+          "vi": "Tôi đã cho táo vào túi."
+        }
+      }
+    },
+    {
+      "id": "shorui",
+      "word": "書類[しょるい]",
+      "kana": "しょるい",
+      "meaning": {
+        "en": "document, papers",
+        "vi": "giấy tờ, tài liệu"
+      },
+      "type": "noun",
+      "hanviet": "THƯ LOẠI",
+      "example": {
+        "jp": "会議[かいぎ]の 書類[しょるい]を コピーしました。",
+        "kana": "かいぎの しょるいを コピーしました。",
+        "translation": {
+          "vi": "Tôi đã phô tô tài liệu họp."
+        }
+      }
+    },
+    {
+      "id": "eda",
+      "word": "枝[えだ]",
+      "kana": "えだ",
+      "meaning": {
+        "en": "branch",
+        "vi": "cành cây"
+      },
+      "type": "noun",
+      "hanviet": "CHI",
+      "example": {
+        "jp": "鳥[とり]が 木[き]の 枝[えだ]に います。",
+        "kana": "とりが きの えだに います。",
+        "translation": {
+          "vi": "Có con chim trên cành cây."
+        }
+      }
+    },
+    {
+      "id": "ekiin",
+      "word": "駅員[えきいん]",
+      "kana": "えきいん",
+      "meaning": {
+        "en": "station attendant",
+        "vi": "nhân viên nhà ga"
+      },
+      "type": "noun",
+      "hanviet": "DỊCH VIÊN",
+      "example": {
+        "jp": "道[みち]を 駅員[えきいん]に 聞[き]きました。",
+        "kana": "みちを えきいんに ききました。",
+        "translation": {
+          "vi": "Tôi đã hỏi đường nhân viên nhà ga."
+        }
+      }
+    },
+    {
+      "id": "kouban",
+      "word": "交番[こうばん]",
+      "kana": "こうばん",
+      "meaning": {
+        "en": "police box",
+        "vi": "đồn cảnh sát, bốt cảnh sát"
+      },
+      "type": "noun",
+      "hanviet": "GIAO PHIÊN",
+      "example": {
+        "jp": "交番[こうばん]は 駅[えき]の 隣[となり]に あります。",
+        "kana": "こうばんは えきの となりに あります。",
+        "translation": {
+          "vi": "Bốt cảnh sát ở cạnh nhà ga."
+        }
+      }
+    },
+    {
+      "id": "supiichi",
+      "word": "スピーチ",
+      "kana": "スピーチ",
+      "meaning": {
+        "en": "speech",
+        "vi": "bài phát biểu"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "結婚[けっこん]の パーティーで スピーチを しました。",
+        "kana": "けっこんの パーティーで スピーチを しました。",
+        "translation": {
+          "vi": "Tôi đã phát biểu trong tiệc cưới."
+        }
+      }
+    },
+    {
+      "id": "henji",
+      "word": "返事[へんじ]",
+      "kana": "へんじ",
+      "meaning": {
+        "en": "reply, answer",
+        "vi": "câu trả lời, thư trả lời"
+      },
+      "type": "noun",
+      "hanviet": "PHẢN SỰ",
+      "example": {
+        "jp": "きのう 友達[ともだち]から メールの 返事[へんじ]が 来[き]ました。",
+        "kana": "きのう ともだちから メールの へんじが きました。",
+        "translation": {
+          "vi": "Hôm qua bạn tôi đã trả lời thư."
+        }
+      }
+    },
+    {
+      "id": "osakini-douzo",
+      "word": "お先[さき]に どうぞ。",
+      "kana": "おさきに どうぞ。",
+      "meaning": {
+        "en": "After you. / Please go ahead.",
+        "vi": "Mời bạn đi trước. / Mời bạn dùng trước."
+      },
+      "type": "expression",
+      "hanviet": "TIÊN",
+      "example": {
+        "jp": "私[わたし]は まだ 時間[じかん]が かかりますから、 お先[さき]に どうぞ。",
+        "kana": "わたしは まだ じかんが かかりますから、 おさきに どうぞ。",
+        "translation": {
+          "vi": "Tôi còn lâu mới xong nên mời bạn cứ làm trước."
+        }
+      }
+    },
+    {
+      "id": "genjimonogatari",
+      "word": "源氏物語[げんじものがたり]",
+      "kana": "げんじものがたり",
+      "meaning": {
+        "en": "The Tale of Genji",
+        "vi": "Truyện Genji (tiểu thuyết cổ của Nhật)"
+      },
+      "type": "noun",
+      "hanviet": "NGUYÊN THỊ VẬT NGỮ",
+      "example": {
+        "jp": "源氏物語[げんじものがたり]は とても 長[なが]い 小説[しょうせつ]です。",
+        "kana": "げんじものがたりは とても ながい しょうせつです。",
+        "translation": {
+          "vi": "Truyện Genji là tiểu thuyết rất dài."
+        }
+      }
+    },
+    {
+      "id": "imano-densha",
+      "word": "今[いま]の 電車[でんしゃ]",
+      "kana": "いまのでんしゃ",
+      "meaning": {
+        "en": "the train that has just left",
+        "vi": "chuyến tàu vừa rồi"
+      },
+      "type": "noun",
+      "hanviet": "KIM ĐIỆN XA",
+      "example": {
+        "jp": "友達[ともだち]は 今[いま]の 電車[でんしゃ]で 帰[かえ]りました。",
+        "kana": "ともだちは いまの でんしゃで かえりました。",
+        "translation": {
+          "vi": "Bạn tôi vừa về bằng chuyến tàu ban nãy."
+        }
+      }
+    },
+    {
+      "id": "wasuremono",
+      "word": "忘[わす]れ物[もの]",
+      "kana": "わすれもの",
+      "meaning": {
+        "en": "lost property, thing left behind",
+        "vi": "đồ bỏ quên"
+      },
+      "type": "noun",
+      "hanviet": "VONG VẬT",
+      "example": {
+        "jp": "教室[きょうしつ]に 忘[わす]れ物[もの]が ありました。",
+        "kana": "きょうしつに わすれものが ありました。",
+        "translation": {
+          "vi": "Trong lớp có đồ ai bỏ quên."
+        }
+      }
+    },
+    {
+      "id": "konokurai",
+      "word": "このくらい",
+      "kana": "このくらい",
+      "meaning": {
+        "en": "about this big, this much",
+        "vi": "cỡ chừng này"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "このくらいの 箱[はこ]が 欲[ほ]しいです。",
+        "kana": "このくらいの はこが ほしいです。",
+        "translation": {
+          "vi": "Tôi muốn cái hộp cỡ chừng này."
+        }
+      }
+    },
+    {
+      "id": "gawa",
+      "word": "〜側[がわ]",
+      "kana": "がわ",
+      "meaning": {
+        "en": "the ~ side",
+        "vi": "phía ~, bên ~"
+      },
+      "type": "expression",
+      "hanviet": "TRẮC",
+      "example": {
+        "jp": "海[うみ]側[がわ]の 部屋[へや]を 予約[よやく]しました。",
+        "kana": "うみがわの へやを よやくしました。",
+        "translation": {
+          "vi": "Tôi đã đặt phòng phía nhìn ra biển."
+        }
+      }
+    },
+    {
+      "id": "hen",
+      "word": "〜辺[へん]",
+      "kana": "へん",
+      "meaning": {
+        "en": "around ~",
+        "vi": "quanh ~, khu ~"
+      },
+      "type": "expression",
+      "hanviet": "BIÊN",
+      "example": {
+        "jp": "この辺[へん]に スーパーは ありませんか。",
+        "kana": "このへんに スーパーは ありませんか。",
+        "translation": {
+          "vi": "Quanh đây có siêu thị nào không ạ?"
+        }
+      }
+    },
+    {
+      "id": "oboete-imasen",
+      "word": "覚[おぼ]えて いません",
+      "kana": "おぼえて いません",
+      "meaning": {
+        "en": "I don't remember.",
+        "vi": "Tôi không nhớ."
+      },
+      "type": "expression",
+      "hanviet": "GIÁC",
+      "example": {
+        "jp": "店[みせ]の 名前[なまえ]は 覚[おぼ]えて いません。",
+        "kana": "みせの なまえは おぼえて いません。",
+        "translation": {
+          "vi": "Tôi không nhớ tên quán."
+        }
+      }
+    },
+    {
+      "id": "amidana",
+      "word": "網棚[あみだな]",
+      "kana": "あみだな",
+      "meaning": {
+        "en": "luggage rack",
+        "vi": "giá để hành lý (trên tàu)"
+      },
+      "type": "noun",
+      "hanviet": "VÕNG BẰNG",
+      "example": {
+        "jp": "荷物[にもつ]を 網棚[あみだな]に 置[お]きました。",
+        "kana": "にもつを あみだなに おきました。",
+        "translation": {
+          "vi": "Tôi đã để hành lý lên giá."
+        }
+      }
+    },
+    {
+      "id": "tashika",
+      "word": "確[たし]か",
+      "kana": "たしか",
+      "meaning": {
+        "en": "if I remember correctly",
+        "vi": "nếu tôi nhớ không nhầm thì"
+      },
+      "type": "adverb",
+      "hanviet": "XÁC",
+      "example": {
+        "jp": "会議[かいぎ]は 確[たし]か 三時[さんじ]からです。",
+        "kana": "かいぎは たしか さんじからです。",
+        "translation": {
+          "vi": "Nếu tôi nhớ không nhầm thì họp từ 3 giờ."
+        }
+      }
+    },
+    {
+      "id": "aa-yokatta",
+      "word": "[ああ、]よかった",
+      "kana": "[ああ、]よかった",
+      "meaning": {
+        "en": "Oh, thank goodness.",
+        "vi": "Ôi, may quá."
+      },
+      "type": "expression",
+      "example": {
+        "jp": "ああ、 よかった。 電車[でんしゃ]に 間[ま]に 合[あ]いました。",
+        "kana": "ああ、 よかった。 でんしゃに まに あいました。",
+        "translation": {
+          "vi": "Ôi, may quá. Kịp tàu rồi."
+        }
+      }
+    },
+    {
+      "id": "shinjuku",
+      "word": "新宿[しんじゅく]",
+      "kana": "しんじゅく",
+      "meaning": {
+        "en": "Shinjuku (area of Tokyo)",
+        "vi": "Shinjuku (một khu ở Tokyo)"
+      },
+      "type": "noun",
+      "hanviet": "TÂN TÚC",
+      "example": {
+        "jp": "新宿[しんじゅく]は いつも 人[ひと]が 多[おお]いです。",
+        "kana": "しんじゅくは いつも ひとが おおいです。",
+        "translation": {
+          "vi": "Shinjuku lúc nào cũng đông người."
+        }
+      }
+    },
+    {
+      "id": "jishin",
+      "word": "地震[じしん]",
+      "kana": "じしん",
+      "meaning": {
+        "en": "earthquake",
+        "vi": "động đất"
+      },
+      "type": "noun",
+      "hanviet": "ĐỊA CHẤN",
+      "example": {
+        "jp": "きのうの 晩[ばん]、 大[おお]きい 地震[じしん]が ありました。",
+        "kana": "きのうの ばん、 おおきい じしんが ありました。",
+        "translation": {
+          "vi": "Tối qua có trận động đất lớn."
+        }
+      }
+    },
+    {
+      "id": "kabe",
+      "word": "壁[かべ]",
+      "kana": "かべ",
+      "meaning": {
+        "en": "wall",
+        "vi": "bức tường"
+      },
+      "type": "noun",
+      "hanviet": "BÍCH",
+      "example": {
+        "jp": "壁[かべ]に 地図[ちず]が あります。",
+        "kana": "かべに ちずが あります。",
+        "translation": {
+          "vi": "Trên tường có tấm bản đồ."
+        }
+      }
+    },
+    {
+      "id": "hari",
+      "word": "針[はり]",
+      "kana": "はり",
+      "meaning": {
+        "en": "hand (of a clock), needle",
+        "vi": "kim (đồng hồ, khâu)"
+      },
+      "type": "noun",
+      "hanviet": "CHÂM",
+      "example": {
+        "jp": "時計[とけい]の 針[はり]が 止[と]まって います。",
+        "kana": "とけいの はりが とまって います。",
+        "translation": {
+          "vi": "Kim đồng hồ đứng im rồi."
+        }
+      }
+    },
+    {
+      "id": "yubisasu",
+      "word": "指[ゆび]さす",
+      "kana": "ゆびさす",
+      "meaning": {
+        "en": "to point at",
+        "vi": "chỉ tay vào"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "指[ゆび]さす",
+        "dictionaryKana": "ゆびさす",
+        "masu": "指[ゆび]さします",
+        "masuKana": "ゆびさします",
+        "te": "指[ゆび]さして",
+        "teKana": "ゆびさして",
+        "nai": "指[ゆび]ささない",
+        "naiKana": "ゆびささない",
+        "ta": "指[ゆび]さした",
+        "taKana": "ゆびさした"
+      },
+      "hanviet": "CHỈ",
+      "example": {
+        "jp": "子[こ]どもは 空[そら]を 指[ゆび]さして 「飛行機[ひこうき]」と 言[い]いました。",
+        "kana": "こどもは そらを ゆびさして 「ひこうき」と いいました。",
+        "translation": {
+          "vi": "Đứa bé chỉ tay lên trời và nói \"máy bay\"."
+        }
+      }
+    },
+    {
+      "id": "ekimae",
+      "word": "駅前[えきまえ]",
+      "kana": "えきまえ",
+      "meaning": {
+        "en": "area in front of a station",
+        "vi": "khu trước ga"
+      },
+      "type": "noun",
+      "hanviet": "DỊCH TIỀN",
+      "example": {
+        "jp": "駅前[えきまえ]に いい 喫茶店[きっさてん]が あります。",
+        "kana": "えきまえに いい きっさてんが あります。",
+        "translation": {
+          "vi": "Khu trước ga có quán cà phê hay lắm."
+        }
+      }
+    },
+    {
+      "id": "taoreru",
+      "word": "倒[たお]れる",
+      "kana": "たおれる",
+      "meaning": {
+        "en": "to fall down, to collapse",
+        "vi": "đổ, ngã"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "倒[たお]れる",
+        "dictionaryKana": "たおれる",
+        "masu": "倒[たお]れます",
+        "masuKana": "たおれます",
+        "te": "倒[たお]れて",
+        "teKana": "たおれて",
+        "nai": "倒[たお]れない",
+        "naiKana": "たおれない",
+        "ta": "倒[たお]れた",
+        "taKana": "たおれた"
+      },
+      "hanviet": "ĐẢO",
+      "example": {
+        "jp": "うちの 庭[にわ]の 木[き]が 倒[たお]れました。",
+        "kana": "うちの にわの きが たおれました。",
+        "translation": {
+          "vi": "Cây trong vườn nhà tôi bị đổ."
+        }
+      }
+    },
+    {
+      "id": "nishi",
+      "word": "西[にし]",
+      "kana": "にし",
+      "meaning": {
+        "en": "west",
+        "vi": "phía tây"
+      },
+      "type": "noun",
+      "hanviet": "TÂY",
+      "example": {
+        "jp": "町[まち]の 西[にし]に 川[かわ]が あります。",
+        "kana": "まちの にしに かわが あります。",
+        "translation": {
+          "vi": "Phía tây thị trấn có con sông."
+        }
+      }
+    },
+    {
+      "id": "no-hou",
+      "word": "〜の 方[ほう]",
+      "kana": "のほう",
+      "meaning": {
+        "en": "the direction of ~",
+        "vi": "phía ~, hướng ~"
+      },
+      "type": "noun",
+      "hanviet": "PHƯƠNG",
+      "example": {
+        "jp": "駅[えき]の 方[ほう]へ 歩[ある]いて 行[い]きました。",
+        "kana": "えきの ほうへ あるいて いきました。",
+        "translation": {
+          "vi": "Tôi đã đi bộ về phía nhà ga."
+        }
+      }
+    },
+    {
+      "id": "moeru",
+      "word": "燃[も]える",
+      "kana": "もえる",
+      "meaning": {
+        "en": "to burn",
+        "vi": "cháy"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "燃[も]える",
+        "dictionaryKana": "もえる",
+        "masu": "燃[も]えます",
+        "masuKana": "もえます",
+        "te": "燃[も]えて",
+        "teKana": "もえて",
+        "nai": "燃[も]えない",
+        "naiKana": "もえない",
+        "ta": "燃[も]えた",
+        "taKana": "もえた"
+      },
+      "hanviet": "NHIÊN",
+      "example": {
+        "jp": "紙[かみ]は すぐ 燃[も]えます。",
+        "kana": "かみは すぐ もえます。",
+        "translation": {
+          "vi": "Giấy cháy rất nhanh."
+        }
+      }
+    },
+    {
+      "id": "repootaa",
+      "word": "レポーター",
+      "kana": "レポーター",
+      "meaning": {
+        "en": "reporter",
+        "vi": "phóng viên (truyền hình)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "レポーターが 祭[まつ]りを 紹介[しょうかい]して います。",
+        "kana": "レポーターが まつりを しょうかいして います。",
+        "translation": {
+          "vi": "Phóng viên đang giới thiệu lễ hội."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "character": "究",
+  "level": "n4",
+  "lesson": 38,
+  "meanings": {
+    "en": [
+      "to investigate"
+    ],
+    "vi": [
+      "tìm hiểu tận cùng"
+    ]
+  },
+  "onyomi": [
+    "キュウ"
+  ],
+  "kunyomi": [
+    "きわ.める"
+  ],
+  "strokes": 7,
+  "examples": [
+    {
+      "word": "研究[けんきゅう]",
+      "meaning": {
+        "en": "research",
+        "vi": "nghiên cứu"
+      }
+    },
+    {
+      "word": "研究者[けんきゅうしゃ]",
+      "meaning": {
+        "en": "researcher",
+        "vi": "nhà nghiên cứu"
+      }
+    }
+  ],
+  "similar": [
+    "空"
+  ],
+  "hanviet": "CỨU"
+}

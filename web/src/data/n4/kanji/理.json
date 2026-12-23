@@ -1,0 +1,43 @@
+{
+  "character": "理",
+  "level": "n4",
+  "lesson": 43,
+  "meanings": {
+    "en": [
+      "reason",
+      "logic"
+    ],
+    "vi": [
+      "lý lẽ"
+    ]
+  },
+  "onyomi": [
+    "リ"
+  ],
+  "kunyomi": [],
+  "strokes": 11,
+  "examples": [
+    {
+      "word": "理由[りゆう]",
+      "meaning": {
+        "en": "reason",
+        "vi": "lý do"
+      }
+    },
+    {
+      "word": "料理[りょうり]",
+      "meaning": {
+        "en": "cooking",
+        "vi": "món ăn, nấu ăn"
+      }
+    },
+    {
+      "word": "無理[むり]な",
+      "meaning": {
+        "en": "impossible",
+        "vi": "quá sức"
+      }
+    }
+  ],
+  "hanviet": "LÝ"
+}

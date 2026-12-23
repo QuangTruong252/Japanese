@@ -1,0 +1,868 @@
+{
+  "level": "n4",
+  "number": 33,
+  "title": {
+    "en": "Orders, signs and passing on messages",
+    "vi": "Mệnh lệnh, biển báo và chuyển lời"
+  },
+  "jpTitle": "これは どういう 意味[いみ]ですか",
+  "description": {
+    "en": "Imperative and prohibitive forms, 〜と 読みます, 〜という 意味です, and 〜と 言って いました.",
+    "vi": "Thể mệnh lệnh và cấm đoán; đọc biển báo bằng 〜と読みます, 〜という意味です; chuyển lời bằng 〜と言っていました, 〜と伝えていただけませんか."
+  },
+  "grammar": [
+    {
+      "id": "meirei-kinshi",
+      "title": {
+        "en": "Imperative and prohibitive forms — Do it! / Don't!",
+        "vi": "Thể mệnh lệnh, thể cấm đoán — Làm đi! / Cấm làm!"
+      },
+      "pattern": {
+        "en": "V (mệnh lệnh) ／ V な",
+        "vi": "V (mệnh lệnh) ／ V な"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Used to give strong orders or to forbid something. They sound harsh, so normal conversation uses ～て ください instead.",
+        "vi": "Ra lệnh hoặc cấm thật ngắn, thật mạnh. Hay thấy ở biển báo, lúc nguy hiểm, khi cổ vũ thể thao."
+      },
+      "examples": [
+        {
+          "jp": "地震[じしん]だ！ 早[はや]く 逃[に]げろ！",
+          "marks": [
+            {
+              "text": "早[はや]く 逃[に]げろ",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Earthquake! Get out quickly!",
+            "vi": "Động đất! Chạy mau!"
+          }
+        },
+        {
+          "jp": "危[あぶ]ない！ その 石[いし]に 触[さわ]るな！",
+          "marks": [
+            {
+              "text": "その 石[いし]に 触[さわ]るな",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Danger! Don't touch that stone!",
+            "vi": "Nguy hiểm! Đừng chạm vào hòn đá đó!"
+          }
+        },
+        {
+          "jp": "あと 五分[ごふん]だ。 あきらめるな！",
+          "marks": [
+            {
+              "text": "あきらめるな",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Five minutes left. Don't give up!",
+            "vi": "Còn 5 phút. Đừng bỏ cuộc!"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: 書[か]く → 書[か]*け*",
+          "Nhóm 2: 食[た]べる → 食[た]べ*ろ*",
+          "Nhóm 3: する → *しろ*",
+          "Nhóm 3: 来[く]る → 来[こ]*い*",
+          "Cấm: V thể từ điển + *な*"
+        ],
+        "usage": [
+          {
+            "text": "Nói thẳng với người khác thì rất gắt. Bình thường hãy dùng 〜て ください.",
+            "compare": {
+              "right": "すみません、 ちょっと 待[ま]ってください。",
+              "wrong": "すみません、 ちょっと 待[ま]て。"
+            }
+          },
+          {
+            "text": "Lúc nguy hiểm cần nói thật nhanh thì ai cũng dùng.",
+            "example": {
+              "jp": "危[あぶ]ない！ 止[と]まれ！",
+              "vi": "Nguy hiểm! Dừng lại!"
+            }
+          },
+          {
+            "text": "Cổ vũ khi xem thể thao cũng dùng, lúc này không gắt.",
+            "example": {
+              "jp": "頑張[がんば]れ！ 負[ま]けるな！",
+              "vi": "Cố lên! Đừng thua!"
+            }
+          },
+          {
+            "text": "Bạn bè thân, chủ yếu là nam, hay thêm よ cho đỡ gắt.",
+            "example": {
+              "jp": "あしたは 早[はや]く 来[こ]いよ。",
+              "vi": "Mai đến sớm nhé."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Thể từ điển",
+            "Mệnh lệnh ／ Cấm đoán"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1: âm cuối u đổi thành e",
+              "rows": [
+                [
+                  "行[い]く",
+                  "行[い]*け* ／ 行[い]く*な*"
+                ],
+                [
+                  "急[いそ]ぐ",
+                  "急[いそ]*げ* ／ 急[いそ]ぐ*な*"
+                ],
+                [
+                  "出[だ]す",
+                  "出[だ]*せ* ／ 出[だ]す*な*"
+                ],
+                [
+                  "待[ま]つ",
+                  "待[ま]*て* ／ 待[ま]つ*な*"
+                ],
+                [
+                  "飲[の]む",
+                  "飲[の]*め* ／ 飲[の]む*な*"
+                ],
+                [
+                  "止[と]まる",
+                  "止[と]ま*れ* ／ 止[と]まる*な*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2: bỏ る, thêm ろ",
+              "rows": [
+                [
+                  "逃[に]げる",
+                  "逃[に]げ*ろ* ／ 逃[に]げる*な*"
+                ],
+                [
+                  "見[み]る",
+                  "見[み]*ろ* ／ 見[み]る*な*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "する",
+                  "*しろ* ／ する*な*"
+                ],
+                [
+                  "来[く]る",
+                  "来[こ]*い* ／ 来[く]る*な*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "to-yomimasu",
+      "title": {
+        "en": "〜と 読みます ／ 〜と 書いて あります — it reads / it says",
+        "vi": "〜と 読[よ]みます ／ 〜と 書[か]いて あります — Đọc là, có ghi là"
+      },
+      "pattern": {
+        "en": "N は 〜と 読[よ]みます ／ 〜と 書[か]いて あります",
+        "vi": "N は 〜と 読[よ]みます ／ 〜と 書[か]いて あります"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Explains how something is read, or reports what is written on a sign.",
+        "vi": "Hỏi hoặc nói một chữ đọc thế nào, trên biển ghi gì."
+      },
+      "examples": [
+        {
+          "jp": "この 漢字[かんじ]は「まもる」と 読[よ]みます。",
+          "marks": [
+            {
+              "text": "漢字[かんじ]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "「まもる」と 読[よ]みます"
+            }
+          ],
+          "translation": {
+            "en": "This kanji is read \"mamoru\".",
+            "vi": "Chữ Hán này đọc là \"mamoru\"."
+          }
+        },
+        {
+          "jp": "ドアに 「使用中[しようちゅう]」と 書[か]いて あります。",
+          "marks": [
+            {
+              "text": "ドア",
+              "slot": "N"
+            },
+            {
+              "text": "「使用中[しようちゅう]」と 書[か]いて あります"
+            }
+          ],
+          "translation": {
+            "en": "It says \"In use\" on the door.",
+            "vi": "Trên cửa có ghi \"đang có người dùng\"."
+          }
+        },
+        {
+          "jp": "この マークの 下[した]に 何[なん]と 書[か]いて ありますか。",
+          "marks": [
+            {
+              "text": "マークの 下[した]",
+              "slot": "N"
+            },
+            {
+              "text": "何[なん]と 書[か]いて ありますか"
+            }
+          ],
+          "translation": {
+            "en": "What does it say under this mark?",
+            "vi": "Dưới ký hiệu này ghi gì vậy?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Chữ *は* 「cách đọc」*と* *読[よ]みます*",
+          "Nơi chốn に 「nội dung」*と* *書[か]いて* *あります*"
+        ],
+        "usage": [
+          {
+            "text": "Chữ hỏi 何[なん] trong mẫu này đọc là なん.",
+            "example": {
+              "jp": "その 紙[かみ]に 何[なん]と 書[か]いて ありますか。",
+              "vi": "Tờ giấy đó ghi gì vậy?"
+            }
+          },
+          {
+            "text": "Phần được đọc, được ghi đứng ngay trước と, không thêm を.",
+            "compare": {
+              "right": "「出口[でぐち]」と 書[か]いて あります。",
+              "wrong": "「出口[でぐち]」を 書[か]いて あります。"
+            }
+          },
+          {
+            "text": "Nội dung dài cả câu cũng dùng được.",
+            "example": {
+              "jp": "メモに 「三時[さんじ]に 戻[もど]ります」と 書[か]いて あります。",
+              "vi": "Trên giấy nhắn có ghi \"3 giờ tôi quay lại\"."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu hỏi",
+            "Trả lời"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "これは 何[なん]と 読[よ]みますか。",
+                  "「いりぐち」*と* *読[よ]みます*。"
+                ],
+                [
+                  "あそこに 何[なん]と 書[か]いて ありますか。",
+                  "「止[と]まれ」*と* *書[か]いて* *あります*。"
+                ],
+                [
+                  "この 漢字[かんじ]は どう 読[よ]みますか。",
+                  "「せき」*と* *読[よ]みます*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "to-iu-imi",
+      "title": {
+        "en": "X は Y という 意味です — X means Y",
+        "vi": "X は Y という 意味[いみ]です — X nghĩa là Y"
+      },
+      "pattern": {
+        "en": "X は Y という 意味[いみ]です",
+        "vi": "X は Y という 意味[いみ]です"
+      },
+      "slots": [
+        "X",
+        "Y"
+      ],
+      "explanation": {
+        "en": "Explains what a word, sign or mark means. To ask, use どういう 意味ですか.",
+        "vi": "Giải thích một từ, một biển báo, một ký hiệu nghĩa là gì."
+      },
+      "examples": [
+        {
+          "jp": "「非常口[ひじょうぐち]」は危[あぶ]ない とき、 ここから 逃[に]げろという 意味[いみ]です。",
+          "marks": [
+            {
+              "text": "「非常口[ひじょうぐち]」",
+              "slot": "X"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "危[あぶ]ない とき、 ここから 逃[に]げろ",
+              "slot": "Y"
+            },
+            {
+              "text": "という 意味[いみ]です"
+            }
+          ],
+          "translation": {
+            "en": "\"Emergency exit\" means \"escape from here when in danger\".",
+            "vi": "\"非常口\" nghĩa là lúc nguy hiểm thì thoát ra từ đây."
+          }
+        },
+        {
+          "jp": "この マークはリサイクルできるという 意味[いみ]です。",
+          "marks": [
+            {
+              "text": "この マーク",
+              "slot": "X"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "リサイクルできる",
+              "slot": "Y"
+            },
+            {
+              "text": "という 意味[いみ]です"
+            }
+          ],
+          "translation": {
+            "en": "This mark means it can be recycled.",
+            "vi": "Ký hiệu này nghĩa là tái chế được."
+          }
+        },
+        {
+          "jp": "「締[し]め切[き]り」はどういう 意味[いみ]ですか。",
+          "marks": [
+            {
+              "text": "「締[し]め切[き]り」",
+              "slot": "X"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "どういう 意味[いみ]ですか"
+            }
+          ],
+          "translation": {
+            "en": "What does \"shimekiri\" mean?",
+            "vi": "\"締め切り\" nghĩa là gì vậy?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "X *は* Y (thể thông thường, mệnh lệnh…) + *という* *意味[いみ]です*",
+          "X *は* *どういう* *意味[いみ]ですか*"
+        ],
+        "usage": [
+          {
+            "text": "Hỏi nghĩa thì hay dùng どういう.",
+            "example": {
+              "jp": "これは どういう 意味[いみ]ですか。",
+              "vi": "Cái này nghĩa là gì?"
+            }
+          },
+          {
+            "text": "Giải thích biển báo thì Y hay dùng thể mệnh lệnh, thể cấm đoán.",
+            "example": {
+              "jp": "この マークは 洗[あら]うなという 意味[いみ]です。",
+              "vi": "Ký hiệu này nghĩa là không được giặt."
+            }
+          },
+          {
+            "text": "Giải thích từ thường thì Y để ở thể thông thường.",
+            "example": {
+              "jp": "「無料[むりょう]」は お金[かね]が 要[い]らないという 意味[いみ]です。",
+              "vi": "\"無料\" nghĩa là không mất tiền."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Biển báo",
+            "Giải thích"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "「立入禁止[たちいりきんし]」",
+                  "入[はい]るな*という* *意味[いみ]です*。"
+                ],
+                [
+                  "「禁煙[きんえん]」",
+                  "たばこを 吸[す]うな*という* *意味[いみ]です*。"
+                ],
+                [
+                  "「徐行[じょこう]」",
+                  "ゆっくり 行[い]け*という* *意味[いみ]です*。"
+                ],
+                [
+                  "「使用中[しようちゅう]」",
+                  "今[いま] 使[つか]って いる*という* *意味[いみ]です*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "to-itte-imashita",
+      "title": {
+        "en": "〜と 言って いました — he/she said (passing on)",
+        "vi": "〜と 言[い]って いました — Nhắn lại lời người khác"
+      },
+      "pattern": {
+        "en": "N は 〜と 言[い]って いました",
+        "vi": "N は 〜と 言[い]って いました"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Passes on what a third person said. To ask someone to pass on a message, use 〜と 伝えて いただけませんか.",
+        "vi": "Kể lại lời người thứ ba nhắn cho người nghe. Muốn nhờ nhắn hộ thì dùng 〜と 伝[つた]えて いただけませんか."
+      },
+      "examples": [
+        {
+          "jp": "課長[かちょう]は 三時[さんじ]に 戻[もど]ると 言[い]って いました。",
+          "marks": [
+            {
+              "text": "課長[かちょう]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": " 三時[さんじ]に 戻[もど]る"
+            },
+            {
+              "text": "と 言[い]って いました"
+            }
+          ],
+          "translation": {
+            "en": "The section chief said he'd be back at three.",
+            "vi": "Trưởng phòng nói 3 giờ sẽ quay lại."
+          }
+        },
+        {
+          "jp": "大川[おおかわ]さんは 旅行[りょこう]は とても 楽[たの]しかったと 言[い]って いました。",
+          "marks": [
+            {
+              "text": "大川[おおかわ]さん",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": " 旅行[りょこう]は とても 楽[たの]しかった"
+            },
+            {
+              "text": "と 言[い]って いました"
+            }
+          ],
+          "translation": {
+            "en": "Ms Okawa said the trip was great fun.",
+            "vi": "Chị Ookawa nói chuyến đi rất vui."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんに 会議[かいぎ]は あしたに なったと 伝[つた]えて いただけませんか。",
+          "marks": [
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N"
+            },
+            {
+              "text": "会議[かいぎ]は あしたに なった"
+            },
+            {
+              "text": "と 伝[つた]えて いただけませんか"
+            }
+          ],
+          "translation": {
+            "en": "Could you tell Mr Tanaka that the meeting is now tomorrow?",
+            "vi": "Anh nhắn giúp anh Tanaka là cuộc họp chuyển sang ngày mai được không?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Người *は* thể thông thường + *と* *言[い]って* *いました*",
+          "Người に thể thông thường + *と* *伝[つた]えて* *いただけませんか*"
+        ],
+        "usage": [
+          {
+            "text": "Chuyển lời thì thường đổi câu gốc sang thể thông thường.",
+            "example": {
+              "jp": "田中[たなか]さんは 遅[おく]れると 言[い]って いました。",
+              "vi": "Anh Tanaka nói là sẽ đến muộn."
+            }
+          },
+          {
+            "text": "Chỉ kể ai đã nói gì, không phải nhắn hộ, thì dùng と 言[い]いました (bài 21).",
+            "example": {
+              "jp": "先生[せんせい]は 「座[すわ]って ください」と 言[い]いました。",
+              "vi": "Thầy nói \"Mời em ngồi\"."
+            }
+          },
+          {
+            "text": "Nhờ nhắn hộ thì nói thế này, rất lịch sự.",
+            "example": {
+              "jp": "森[もり]先生[せんせい]に あした 休[やす]むと 伝[つた]えて いただけませんか。",
+              "vi": "Anh nhắn giúp thầy Mori là mai em nghỉ được không ạ?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Lời gốc",
+            "Nhắn lại"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "「あした 休[やす]みます。」",
+                  "あした 休[やす]む*と* *言[い]って* *いました*。"
+                ],
+                [
+                  "「時間[じかん]が ありません。」",
+                  "時間[じかん]が ない*と* *言[い]って* *いました*。"
+                ],
+                [
+                  "「楽[たの]しかったです。」",
+                  "楽[たの]しかった*と* *言[い]って* *いました*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l33-chuusha",
+      "title": {
+        "vi": "Tờ giấy dán trên xe của chị Ookawa"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "あれ？ 車[くるま]に 紙[かみ]が はって あります。",
+          "kana": "あれ？ くるまに かみが はって あります。",
+          "translation": {
+            "vi": "Ơ? Xe chị bị dán tờ giấy này."
+          },
+          "vocabIds": [
+            "aru-denwa"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ほんとうですね。 何[なん]と 書[か]いて ありますか。",
+          "kana": "ほんとうですね。 なんと かいて ありますか。",
+          "grammarIds": [
+            "to-yomimasu"
+          ],
+          "translation": {
+            "vi": "Đúng thật. Ghi gì vậy ạ?"
+          },
+          "vocabIds": [
+            "aru-denwa"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "「駐車違反[ちゅうしゃいはん]」と 書[か]いて あります。 ああ、 困[こま]りました。",
+          "kana": "「ちゅうしゃいはん」と かいて あります。 ああ、 こまりました。",
+          "grammarIds": [
+            "to-yomimasu"
+          ],
+          "translation": {
+            "vi": "Ghi là \"駐車違反\". Trời, gay rồi."
+          },
+          "vocabIds": [
+            "aru-denwa",
+            "chuushaihan"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "それは どういう 意味[いみ]ですか。",
+          "kana": "それは どういう いみですか。",
+          "grammarIds": [
+            "to-iu-imi"
+          ],
+          "translation": {
+            "vi": "Cái đó nghĩa là gì ạ?"
+          },
+          "vocabIds": [
+            "douiu"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ここに 車[くるま]を 止[と]めるなという 意味[いみ]です。 罰金[ばっきん]を 払[はら]わなければ なりません。",
+          "kana": "ここに くるまを とめるなという いみです。 ばっきんを はらわなければ なりません。",
+          "grammarIds": [
+            "to-iu-imi",
+            "meirei-kinshi"
+          ],
+          "translation": {
+            "vi": "Nghĩa là cấm đỗ xe ở đây. Chị phải nộp tiền phạt."
+          },
+          "vocabIds": [
+            "bakkin"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "いくらですか。",
+          "kana": "いくらですか。",
+          "translation": {
+            "vi": "Bao nhiêu ạ?"
+          },
+          "vocabIds": [
+            "ikura"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "一万円[いちまんえん]ほどです。 これから 警察[けいさつ]へ 行[い]って きます。",
+          "kana": "いちまんえんほどです。 これから けいさつへ いって きます。",
+          "translation": {
+            "vi": "Khoảng 10.000 yên. Giờ chị ra chỗ cảnh sát đây."
+          },
+          "vocabIds": [
+            "keisatsu",
+            "hodo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l33-ouen",
+      "title": {
+        "vi": "Đi cổ vũ bóng đá"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "あと 十分[じゅっぷん]だね。 どっちが 勝[か]って いる？",
+          "kana": "あと じゅっぷんだね。 どっちが かって いる？",
+          "translation": {
+            "vi": "Còn 10 phút nhỉ. Bên nào đang thắng?"
+          },
+          "vocabIds": [
+            "ato"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "白[しろ]い 服[ふく]の チームだ。 もっと 大[おお]きい 声[こえ]を 出[だ]そう。",
+          "kana": "しろい ふくの チームだ。 もっと おおきい こえを だそう。",
+          "translation": {
+            "vi": "Đội áo trắng. Mình hô to hơn nữa đi."
+          },
+          "vocabIds": [
+            "motto"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 走[はし]れ！ 負[ま]けるな！",
+          "kana": "うん。 はしれ！ まけるな！",
+          "grammarIds": [
+            "meirei-kinshi"
+          ],
+          "translation": {
+            "vi": "Ừ. Chạy đi! Đừng thua!"
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "ボールを 取[と]った！ 行[い]け！ 投[な]げろ……、 あ、 違[ちが]う、 これは サッカーだ。",
+          "kana": "ボールを とった！ いけ！ なげろ……、 あ、 ちがう、 これは サッカーだ。",
+          "grammarIds": [
+            "meirei-kinshi"
+          ],
+          "translation": {
+            "vi": "Cướp được bóng rồi! Lên đi! Ném đi… à nhầm, đây là bóng đá."
+          },
+          "vocabIds": [
+            "booru"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はは。 あきらめるな！ まだ 時間[じかん]が ある！",
+          "kana": "はは。 あきらめるな！ まだ じかんが ある！",
+          "grammarIds": [
+            "meirei-kinshi"
+          ],
+          "translation": {
+            "vi": "Ha ha. Đừng bỏ cuộc! Vẫn còn thời gian!"
+          },
+          "vocabIds": [
+            "akirameru",
+            "aru-denwa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l33-dengon",
+      "title": {
+        "vi": "Mai nhờ nhắn lại cho thầy Mori"
+      },
+      "roles": [
+        {
+          "id": "uketsuke",
+          "name": "受付[うけつけ]の 人[ひと]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "はい、 大学[だいがく]の 事務所[じむしょ]です。",
+          "kana": "はい、 だいがくの じむしょです。",
+          "translation": {
+            "vi": "Vâng, văn phòng trường đại học đây ạ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "学生[がくせい]の マイです。 森[もり]先生[せんせい]を お願[ねが]いします。",
+          "kana": "がくせいの マイです。 もりせんせいを おねがいします。",
+          "translation": {
+            "vi": "Em là Mai, sinh viên ạ. Cho em gặp thầy Mori ạ."
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "森[もり]先生[せんせい]は 今[いま] 席[せき]を 外[はず]して います。 三時[さんじ]ごろ 戻[もど]ると 言[い]って いました。",
+          "kana": "もりせんせいは いま せきを はずして います。 さんじごろ もどると いって いました。",
+          "grammarIds": [
+            "to-itte-imashita"
+          ],
+          "translation": {
+            "vi": "Thầy Mori hiện không có ở chỗ. Thầy nói khoảng 3 giờ sẽ quay lại."
+          },
+          "vocabIds": [
+            "modoru",
+            "seki"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "じゃ、 かぜを ひきましたから、 あしたの 授業[じゅぎょう]を 休[やす]むと 伝[つた]えて いただけませんか。",
+          "kana": "じゃ、 かぜを ひきましたから、 あしたの じゅぎょうを やすむと つたえて いただけませんか。",
+          "grammarIds": [
+            "to-itte-imashita"
+          ],
+          "translation": {
+            "vi": "Vậy anh chị nhắn giúp là em bị cảm nên mai xin nghỉ học được không ạ?"
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "わかりました。 レポートの 締[し]め切[き]りも あしたですよ。",
+          "kana": "わかりました。 レポートの しめきりも あしたですよ。",
+          "translation": {
+            "vi": "Vâng. Hạn nộp báo cáo cũng là ngày mai đấy."
+          },
+          "vocabIds": [
+            "shimekiri"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 レポートは きょう メールで 送[おく]ります。",
+          "kana": "はい、 レポートは きょう メールで おくります。",
+          "translation": {
+            "vi": "Vâng, báo cáo thì hôm nay em gửi qua email ạ."
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "では、 先生[せんせい]に 伝[つた]えて おきます。 お大事[だいじ]に。",
+          "kana": "では、 せんせいに つたえて おきます。 おだいじに。",
+          "translation": {
+            "vi": "Vậy tôi sẽ nhắn thầy. Bạn giữ sức khỏe nhé."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/football-supporters-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Hai người bạn cổ vũ trên sân bóng."
+    }
+  }
+}

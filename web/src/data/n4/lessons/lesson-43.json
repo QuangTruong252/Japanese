@@ -1,0 +1,658 @@
+{
+  "level": "n4",
+  "number": 43,
+  "title": {
+    "en": "How things look right now",
+    "vi": "Trông có vẻ thế nào"
+  },
+  "jpTitle": "雨[あめ]が 降[ふ]りそうですね",
+  "description": {
+    "en": "〜そうです for how something looks or what is about to happen, and 〜て 来ます for going to do something and coming back.",
+    "vi": "Nói \"trông có vẻ, sắp\" bằng 〜そうです; đi làm gì rồi quay lại bằng 〜て来ます."
+  },
+  "grammar": [
+    {
+      "id": "sou-desu-verb",
+      "title": {
+        "en": "V そうです — it looks like it's about to",
+        "vi": "V そうです — Sắp … đến nơi, có vẻ sẽ"
+      },
+      "pattern": {
+        "en": "V そうです",
+        "vi": "V そうです"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that something looks about to happen, judging from what you see now, or is likely to happen.",
+        "vi": "Nhìn tình hình trước mắt rồi đoán việc gì đó sắp xảy ra."
+      },
+      "examples": [
+        {
+          "jp": "今[いま]にも 木[き]が 倒[たお]れそうです。",
+          "marks": [
+            {
+              "text": "今[いま]にも 木[き]が 倒[たお]れ",
+              "slot": "V"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "The tree looks as if it'll fall any moment.",
+            "vi": "Cái cây sắp đổ đến nơi rồi."
+          }
+        },
+        {
+          "jp": "もうすぐ 桜[さくら]が 咲[さ]きそうです。",
+          "marks": [
+            {
+              "text": "もうすぐ 桜[さくら]が 咲[さ]き",
+              "slot": "V"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "The cherry blossoms look as if they'll bloom soon.",
+            "vi": "Hoa anh đào có vẻ sắp nở."
+          }
+        },
+        {
+          "jp": "この 道[みち]は 込[こ]んで いるので、 一時間[いちじかん]以上[いじょう] かかりそうです。",
+          "marks": [
+            {
+              "text": "一時間[いちじかん]以上[いじょう] かかり",
+              "slot": "V"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "This road is crowded, so it looks like it'll take over an hour.",
+            "vi": "Đường này đông nên có vẻ mất hơn một tiếng."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể ます (bỏ ます) + *そうです*"
+        ],
+        "usage": [
+          {
+            "text": "Đi với 今[いま]にも để nói \"đến nơi rồi\", với もうすぐ để nói \"sắp\".",
+            "example": {
+              "jp": "今[いま]にも ひもが 切[き]れそうです。",
+              "vi": "Dây sắp đứt đến nơi rồi."
+            }
+          },
+          {
+            "text": "Cũng dùng để đoán chuyện sắp tới dựa vào tình hình bây giờ.",
+            "example": {
+              "jp": "ことしの 夏[なつ]は 暑[あつ]く なりそうです。",
+              "vi": "Hè năm nay có vẻ sẽ nóng."
+            }
+          },
+          {
+            "text": "Đoán là \"không xảy ra\" thì dùng そうも ありません.",
+            "example": {
+              "jp": "仕事[しごと]が 多[おお]くて、 五時[ごじ]に 帰[かえ]れそうも ありません。",
+              "vi": "Việc nhiều quá, có vẻ không về được lúc 5 giờ."
+            }
+          },
+          {
+            "text": "Bỏ ます rồi mới thêm そうです.",
+            "compare": {
+              "right": "火[ひ]が 消[き]えそうです。",
+              "wrong": "火[ひ]が 消[き]えますそうです。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Thấy",
+            "Đoán"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "空[そら]が 暗[くら]いです。",
+                  "雨[あめ]が 降[ふ]り*そうです*。"
+                ],
+                [
+                  "荷物[にもつ]が 動[うご]いて います。",
+                  "荷物[にもつ]が 落[お]ち*そうです*。"
+                ],
+                [
+                  "ボタンが 外[はず]れて います。",
+                  "ボタンが とれ*そうです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sou-desu-adj",
+      "title": {
+        "en": "A そうです — it looks …",
+        "vi": "A そうです — Trông có vẻ"
+      },
+      "pattern": {
+        "en": "A そうです",
+        "vi": "A そうです"
+      },
+      "slots": [
+        "A"
+      ],
+      "explanation": {
+        "en": "Describes how something looks from the outside, when you have not actually checked.",
+        "vi": "Nhận xét theo vẻ bề ngoài, khi mình chưa ăn thử, chưa kiểm tra."
+      },
+      "examples": [
+        {
+          "jp": "わあ、 おいしそうですね。",
+          "marks": [
+            {
+              "text": "おいし",
+              "slot": "A"
+            },
+            {
+              "text": "そう"
+            }
+          ],
+          "translation": {
+            "en": "Wow, that looks delicious.",
+            "vi": "Ôi, trông ngon quá."
+          }
+        },
+        {
+          "jp": "この いすは 丈夫[じょうぶ]そうです。",
+          "marks": [
+            {
+              "text": "丈夫[じょうぶ]",
+              "slot": "A"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "This chair looks sturdy.",
+            "vi": "Cái ghế này trông chắc chắn."
+          }
+        },
+        {
+          "jp": "この 本[ほん]は つまらなそうです。",
+          "marks": [
+            {
+              "text": "つまらな",
+              "slot": "A"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "This book looks boring.",
+            "vi": "Cuốn sách này có vẻ chán."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "A い (bỏ い) + *そうです*",
+          "A な (bỏ な) + *そうです*",
+          "いい → *よさそうです*、 ない → *なさそうです*"
+        ],
+        "usage": [
+          {
+            "text": "Không dùng cho điều nhìn là biết ngay như màu sắc, đẹp xấu.",
+            "compare": {
+              "right": "この ばらは きれいです。",
+              "wrong": "この ばらは きれいそうです。"
+            }
+          },
+          {
+            "text": "Đứng trước danh từ thì thêm な.",
+            "example": {
+              "jp": "おいしそうな ケーキですね。",
+              "vi": "Bánh trông ngon nhỉ."
+            }
+          },
+          {
+            "text": "Nói cảm xúc của người khác thì dùng そうです, vì mình chỉ nhìn thấy bên ngoài.",
+            "example": {
+              "jp": "マイさんは うれしそうです。",
+              "vi": "Mai trông vui lắm."
+            }
+          },
+          {
+            "text": "ない (không có) thành なさそう. Còn つまらない thì thường chỉ bỏ い: つまらなそう.",
+            "example": {
+              "jp": "弟[おとうと]は 一人[ひとり]で つまらなそうです。",
+              "vi": "Em trai tôi ở một mình trông có vẻ chán."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Biết chắc",
+            "Chỉ nhìn bề ngoài"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "おいしいです。",
+                  "おいし*そうです*。"
+                ],
+                [
+                  "高[たか]いです。",
+                  "高[たか]*そうです*。"
+                ],
+                [
+                  "丈夫[じょうぶ]です。",
+                  "丈夫[じょうぶ]*そうです*。"
+                ],
+                [
+                  "いいです。",
+                  "よさ*そうです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-kimasu",
+      "title": {
+        "en": "V て 来ます — go and do (and come back)",
+        "vi": "V て 来[き]ます — Đi làm gì rồi quay lại"
+      },
+      "pattern": {
+        "en": "V て 来[き]ます",
+        "vi": "V て 来[き]ます"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Means to go somewhere, do something and come back.",
+        "vi": "Đi đâu đó làm một việc rồi quay lại chỗ này."
+      },
+      "examples": [
+        {
+          "jp": "ちょっと 切符[きっぷ]を 買[か]って 来[き]ます。",
+          "marks": [
+            {
+              "text": "切符[きっぷ]を 買[か]って",
+              "slot": "V"
+            },
+            {
+              "text": " 来[き]ます"
+            }
+          ],
+          "translation": {
+            "en": "I'll just go and buy the tickets.",
+            "vi": "Tôi đi mua vé rồi quay lại ngay."
+          }
+        },
+        {
+          "jp": "台所[だいどころ]から コップを 取[と]って 来[き]ます。",
+          "marks": [
+            {
+              "text": "コップを 取[と]って",
+              "slot": "V"
+            },
+            {
+              "text": " 来[き]ます"
+            }
+          ],
+          "translation": {
+            "en": "I'll go and get a glass from the kitchen.",
+            "vi": "Tôi vào bếp lấy cái cốc ra."
+          }
+        },
+        {
+          "jp": "パンフレットを もらって 来[き]ました。",
+          "marks": [
+            {
+              "text": "パンフレットを もらって",
+              "slot": "V"
+            },
+            {
+              "text": " 来[き]ました"
+            }
+          ],
+          "translation": {
+            "en": "I went and got a pamphlet.",
+            "vi": "Tôi đã đi lấy tờ giới thiệu về đây."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *来[き]ます*",
+          "Nơi chốn *へ* *行[い]って* *来[き]ます*"
+        ],
+        "usage": [
+          {
+            "text": "Hay dùng khi xin rời chỗ một lát.",
+            "example": {
+              "jp": "ちょっと 電話[でんわ]して 来[き]ます。",
+              "vi": "Tôi ra gọi điện một lát."
+            }
+          },
+          {
+            "text": "Nhờ người khác thì nói 〜て 来[き]て ください.",
+            "example": {
+              "jp": "お皿[さら]が 足[た]りないので、 借[か]りて 来[き]て ください。",
+              "vi": "Thiếu đĩa rồi, đi mượn về giúp tôi nhé."
+            }
+          },
+          {
+            "text": "Chỗ làm việc đó đi với で, chỗ đi tới đi với へ.",
+            "compare": {
+              "right": "コンビニで 飲[の]み物[もの]を 買[か]って 来[き]ます。",
+              "wrong": "コンビニへ 飲[の]み物[もの]を 買[か]って 来[き]ます。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Đi (không nói về)",
+            "Đi rồi quay lại"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "パンを 買[か]いに 行[い]きます。",
+                  "パンを 買[か]って *来[き]ます*。"
+                ],
+                [
+                  "電話[でんわ]を かけに 行[い]きます。",
+                  "電話[でんわ]を かけて *来[き]ます*。"
+                ],
+                [
+                  "郵便局[ゆうびんきょく]へ 行[い]きます。",
+                  "郵便局[ゆうびんきょく]へ 行[い]って *来[き]ます*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l43-doraibu",
+      "title": {
+        "vi": "Hai người thuê xe đi chơi thì trời sắp mưa"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "わあ、 空[そら]が 暗[くら]いね。 今[いま]にも 雨[あめ]が 降[ふ]りそう。",
+          "kana": "わあ、 そらが くらいね。 いまにも あめが ふりそう。",
+          "grammarIds": [
+            "sou-desu-verb"
+          ],
+          "translation": {
+            "vi": "Chà, trời tối nhỉ. Sắp mưa đến nơi rồi."
+          },
+          "vocabIds": [
+            "imanimo",
+            "waa"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ほんとうだ。 ガソリンも なくなりそうだ。 あそこで 止[と]まろう。",
+          "kana": "ほんとうだ。 ガソリンも なくなりそうだ。 あそこで とまろう。",
+          "grammarIds": [
+            "sou-desu-verb"
+          ],
+          "translation": {
+            "vi": "Đúng thật. Xăng cũng sắp hết. Dừng ở kia đi."
+          },
+          "vocabIds": [
+            "gasorin"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 私[わたし]、 飲[の]み物[もの]を 買[か]って 来[く]るね。",
+          "kana": "うん。 わたし、 のみものを かって くるね。",
+          "grammarIds": [
+            "te-kimasu"
+          ],
+          "translation": {
+            "vi": "Vâng. Em đi mua đồ uống nhé."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ありがとう。 …… あ、 その パン、 おいしそうだね。",
+          "kana": "ありがとう。 …… あ、 その パン、 おいしそうだね。",
+          "grammarIds": [
+            "sou-desu-adj"
+          ],
+          "translation": {
+            "vi": "Cảm ơn em. … A, cái bánh đó trông ngon nhỉ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "でしょう？ 半分[はんぶん] あげる。 …… あ、 雨[あめ]だ。",
+          "kana": "でしょう？ はんぶん あげる。 …… あ、 あめだ。",
+          "translation": {
+            "vi": "Đúng không? Cho anh một nửa. … A, mưa rồi."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "道[みち]が 込[こ]みそうだから、 早[はや]く 帰[かえ]ろう。",
+          "kana": "みちが こみそうだから、 はやく かえろう。",
+          "grammarIds": [
+            "sou-desu-verb"
+          ],
+          "translation": {
+            "vi": "Đường có vẻ sẽ đông, mình về sớm đi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l43-nimotsu",
+      "title": {
+        "vi": "Chị Ookawa mang quà quê sang"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさん、 母[はは]が りんごを 送[おく]って くれたんです。 どうぞ。",
+          "kana": "マイさん、 ははが りんごを おくって くれたんです。 どうぞ。",
+          "translation": {
+            "vi": "Mai ơi, mẹ chị gửi táo lên. Mời em."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "わあ、 おいしそうですね。 ありがとう ございます。",
+          "kana": "わあ、 おいしそうですね。 ありがとう ございます。",
+          "grammarIds": [
+            "sou-desu-adj"
+          ],
+          "translation": {
+            "vi": "Ôi, trông ngon quá. Em cảm ơn chị."
+          },
+          "vocabIds": [
+            "waa"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "袋[ふくろ]が 破[やぶ]れそうですから、 気[き]を つけてくださいね。",
+          "kana": "ふくろが やぶれそうですから、 きを つけてくださいね。",
+          "grammarIds": [
+            "sou-desu-verb"
+          ],
+          "translation": {
+            "vi": "Túi sắp rách rồi, em cẩn thận nhé."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ほんとうですね。 箱[はこ]を 取[と]って 来[き]ます。",
+          "kana": "ほんとうですね。 はこを とって きます。",
+          "grammarIds": [
+            "te-kimasu"
+          ],
+          "translation": {
+            "vi": "Đúng thật. Để em đi lấy cái hộp."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "その 箱[はこ]、 丈夫[じょうぶ]そうですね。",
+          "kana": "その はこ、 じょうぶそうですね。",
+          "grammarIds": [
+            "sou-desu-adj"
+          ],
+          "translation": {
+            "vi": "Cái hộp đó trông chắc chắn nhỉ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ええ。 これなら 大丈夫[だいじょうぶ]です。",
+          "kana": "ええ。 これなら だいじょうぶです。",
+          "translation": {
+            "vi": "Vâng. Hộp này thì không lo ạ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l43-genki-nai",
+      "title": {
+        "vi": "Tanaka trông buồn"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "元気[げんき]が なさそうだね。 どう したの？",
+          "kana": "げんきが なさそうだね。 どう したの？",
+          "grammarIds": [
+            "sou-desu-adj"
+          ],
+          "translation": {
+            "vi": "Trông anh không khỏe nhỉ. Sao vậy?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "会議[かいぎ]で まちがえて、 課長[かちょう]に しかられたんだ。",
+          "kana": "かいぎで まちがえて、 かちょうに しかられたんだ。",
+          "translation": {
+            "vi": "Anh nhầm trong cuộc họp nên bị trưởng phòng mắng."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "もう 謝[あやま]った？",
+          "kana": "もう あやまった？",
+          "translation": {
+            "vi": "Anh xin lỗi chưa?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "まだ……。 課長[かちょう]、 忙[いそが]しそうだったから。",
+          "kana": "まだ……。 かちょう、 いそがしそうだったから。",
+          "grammarIds": [
+            "sou-desu-adj"
+          ],
+          "translation": {
+            "vi": "Chưa… Trông trưởng phòng có vẻ bận."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "理由[りゆう]を 話[はな]せば、 わかって くれるよ。 今[いま] 電話[でんわ]して 来[き]たら？",
+          "kana": "りゆうを はなせば、 わかって くれるよ。 いま でんわして きたら？",
+          "grammarIds": [
+            "te-kimasu"
+          ],
+          "translation": {
+            "vi": "Nói rõ lý do thì anh ấy sẽ hiểu thôi. Hay giờ anh ra gọi điện đi?"
+          },
+          "vocabIds": [
+            "riyuu"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "そうだね。 ちょっと 行[い]って 来[く]る。",
+          "kana": "そうだね。 ちょっと いって くる。",
+          "grammarIds": [
+            "te-kimasu"
+          ],
+          "translation": {
+            "vi": "Ừ nhỉ. Anh đi một lát nhé."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/rental-car-rainclouds-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Hai người bạn thấy trời sắp mưa khi đi thuê xe."
+    }
+  }
+}

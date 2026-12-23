@@ -1,0 +1,41 @@
+{
+  "character": "代",
+  "level": "n4",
+  "lesson": 39,
+  "meanings": {
+    "en": [
+      "to replace",
+      "era",
+      "fee"
+    ],
+    "vi": [
+      "thay",
+      "thời đại",
+      "tiền"
+    ]
+  },
+  "onyomi": [
+    "ダイ"
+  ],
+  "kunyomi": [
+    "か.わる"
+  ],
+  "strokes": 5,
+  "examples": [
+    {
+      "word": "電話代[だい]",
+      "meaning": {
+        "en": "telephone bill",
+        "vi": "tiền điện thoại"
+      }
+    },
+    {
+      "word": "時代[じだい]",
+      "meaning": {
+        "en": "era",
+        "vi": "thời đại"
+      }
+    }
+  ],
+  "hanviet": "ĐẠI"
+}

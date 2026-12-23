@@ -1,0 +1,30 @@
+{
+  "character": "質",
+  "level": "n4",
+  "lesson": 34,
+  "meanings": {
+    "en": [
+      "quality",
+      "question"
+    ],
+    "vi": [
+      "chất lượng",
+      "hỏi"
+    ]
+  },
+  "onyomi": [
+    "シツ"
+  ],
+  "kunyomi": [],
+  "strokes": 15,
+  "examples": [
+    {
+      "word": "質問[しつもん]",
+      "meaning": {
+        "en": "question",
+        "vi": "câu hỏi"
+      }
+    }
+  ],
+  "hanviet": "CHẤT"
+}

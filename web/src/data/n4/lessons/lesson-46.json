@@ -1,0 +1,661 @@
+{
+  "level": "n4",
+  "number": 46,
+  "title": {
+    "en": "Just about to, just done, supposed to be",
+    "vi": "Sắp, đang, vừa mới, chắc chắn là"
+  },
+  "jpTitle": "ちょうど 今[いま]から 始[はじ]まる ところです",
+  "description": {
+    "en": "〜ところです for stages of an action, 〜たばかりです for something recent, and 〜はずです for confident expectation.",
+    "vi": "Nói sắp làm, đang làm, vừa làm xong bằng 〜ところです; mới đây bằng 〜たばかりです; chắc chắn theo lý lẽ bằng 〜はずです."
+  },
+  "grammar": [
+    {
+      "id": "tokoro-desu",
+      "title": {
+        "en": "V る ／ て いる ／ た ところです — about to / in the middle of / just did",
+        "vi": "V る ／ て いる ／ た ところです — Sắp, đang, vừa xong"
+      },
+      "pattern": {
+        "en": "V る ／ V て いる ／ V た ところです",
+        "vi": "V る ／ V て いる ／ V た ところです"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Emphasises which stage an action is at now: just before it, in the middle of it, or just after it.",
+        "vi": "Nhấn mạnh việc đang ở đúng lúc nào: sắp bắt đầu, đang làm dở, hay vừa xong."
+      },
+      "examples": [
+        {
+          "jp": "ちょうど 今[いま]から 試合[しあい]が 始[はじ]まる ところです。",
+          "marks": [
+            {
+              "text": "試合[しあい]が 始[はじ]まる",
+              "slot": "V"
+            },
+            {
+              "text": " ところです"
+            }
+          ],
+          "translation": {
+            "en": "The match is just about to start.",
+            "vi": "Trận đấu sắp bắt đầu ngay đây."
+          }
+        },
+        {
+          "jp": "今[いま] 故障[こしょう]の 原因[げんいん]を 調[しら]べて いる ところです。",
+          "marks": [
+            {
+              "text": "故障[こしょう]の 原因[げんいん]を 調[しら]べて",
+              "slot": "V"
+            },
+            {
+              "text": " いる ところです"
+            }
+          ],
+          "translation": {
+            "en": "We're looking into the cause of the breakdown now.",
+            "vi": "Bây giờ chúng tôi đang tìm nguyên nhân hỏng."
+          }
+        },
+        {
+          "jp": "たった今[いま] パンが 焼[や]けた ところです。",
+          "marks": [
+            {
+              "text": "パンが 焼[や]けた",
+              "slot": "V"
+            },
+            {
+              "text": " ところです"
+            }
+          ],
+          "translation": {
+            "en": "The bread has just this minute finished baking.",
+            "vi": "Bánh mì vừa mới nướng xong."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *ところです* (sắp)",
+          "V thể て + *いる* *ところです* (đang)",
+          "V thể た + *ところです* (vừa xong)"
+        ],
+        "usage": [
+          {
+            "text": "Sắp làm thì hay đi với これから, ちょうど 今[いま]から.",
+            "example": {
+              "jp": "これから 出[で]かける ところです。",
+              "vi": "Tôi sắp ra ngoài đây."
+            }
+          },
+          {
+            "text": "Vừa làm xong thì hay đi với たった今[いま].",
+            "example": {
+              "jp": "たった今[いま] 電車[でんしゃ]が 出[で]た ところです。",
+              "vi": "Tàu vừa mới chạy xong."
+            }
+          },
+          {
+            "text": "Hay dùng để trả lời \"xong chưa\" hay khi có người gọi tới.",
+            "example": {
+              "jp": "もう 終[お]わりましたか。…いいえ、 今[いま] やって いる ところです。",
+              "vi": "Xong chưa? — Chưa, tôi đang làm đây."
+            }
+          },
+          {
+            "text": "Chỉ dùng với việc có lúc bắt đầu và kết thúc rõ ràng, không dùng với tình trạng.",
+            "compare": {
+              "right": "私[わたし]は 今[いま] 大阪[おおさか]に 住[す]んで います。",
+              "wrong": "私[わたし]は 今[いま] 大阪[おおさか]に 住[す]んで いる ところです。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Lúc nào",
+            "Ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Sắp ăn",
+                  "昼[ひる]ごはんを 食[た]べる *ところです*。"
+                ],
+                [
+                  "Đang ăn",
+                  "昼[ひる]ごはんを 食[た]べて いる *ところです*。"
+                ],
+                [
+                  "Vừa ăn xong",
+                  "昼[ひる]ごはんを 食[た]べた *ところです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ta-bakari",
+      "title": {
+        "en": "V た ばかりです — have only just",
+        "vi": "V た ばかりです — Mới … đây thôi"
+      },
+      "pattern": {
+        "en": "V た ばかりです",
+        "vi": "V た ばかりです"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that, in the speaker's mind, not much time has passed since something happened.",
+        "vi": "Nói việc xảy ra chưa lâu, theo cảm nhận của mình."
+      },
+      "examples": [
+        {
+          "jp": "弟[おとうと]は 先月[せんげつ] 大学[だいがく]に 入学[にゅうがく]した ばかりです。",
+          "marks": [
+            {
+              "text": "大学[だいがく]に 入学[にゅうがく]した",
+              "slot": "V"
+            },
+            {
+              "text": " ばかりです"
+            }
+          ],
+          "translation": {
+            "en": "My brother only entered university last month.",
+            "vi": "Em trai tôi mới vào đại học tháng trước."
+          }
+        },
+        {
+          "jp": "昼[ひる]ごはんを 食[た]べた ばかりなのに、 もう おなかが すきました。",
+          "marks": [
+            {
+              "text": "昼[ひる]ごはんを 食[た]べた",
+              "slot": "V"
+            },
+            {
+              "text": " ばかり"
+            }
+          ],
+          "translation": {
+            "en": "I've only just had lunch, but I'm already hungry.",
+            "vi": "Mới ăn trưa xong vậy mà tôi đã đói rồi."
+          }
+        },
+        {
+          "jp": "この ガスレンジは 先週[せんしゅう] 買[か]った ばかりです。",
+          "marks": [
+            {
+              "text": "先週[せんしゅう] 買[か]った",
+              "slot": "V"
+            },
+            {
+              "text": " ばかりです"
+            }
+          ],
+          "translation": {
+            "en": "I bought this gas cooker only last week.",
+            "vi": "Bếp ga này tôi mới mua tuần trước."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể た + *ばかりです*",
+          "V thể た + *ばかりの* + N",
+          "V thể た + *ばかりなのに*、 〜"
+        ],
+        "usage": [
+          {
+            "text": "Có thể là vài phút, cũng có thể là vài tháng, miễn mình thấy còn mới.",
+            "example": {
+              "jp": "半年[はんとし]まえに 日本[にほん]へ 来[き]た ばかりです。",
+              "vi": "Tôi mới đến Nhật nửa năm trước thôi."
+            }
+          },
+          {
+            "text": "Hay đi với のに để tỏ ý bực, tiếc.",
+            "example": {
+              "jp": "先週[せんしゅう] 買[か]った ばかりなのに、 もう 壊[こわ]れて しまいました。",
+              "vi": "Mới mua tuần trước vậy mà đã hỏng mất rồi."
+            }
+          },
+          {
+            "text": "Đứng trước danh từ thì thêm の.",
+            "example": {
+              "jp": "これは 習[なら]った ばかりの 漢字[かんじ]です。",
+              "vi": "Đây là chữ Hán tôi vừa mới học."
+            }
+          },
+          {
+            "text": "Luôn dùng thể た trước ばかり trong mẫu này.",
+            "compare": {
+              "right": "入学[にゅうがく]した ばかりです。",
+              "wrong": "入学[にゅうがく]する ばかりです。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "たところ: ngay lúc này xong",
+            "たばかり: mình thấy là mới đây"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "今[いま] 起[お]きた *ところです*。",
+                  "今[いま] 起[お]きた *ばかりです*。"
+                ],
+                [
+                  "×",
+                  "先月[せんげつ] 結婚[けっこん]した *ばかりです*。"
+                ],
+                [
+                  "×",
+                  "去年[きょねん] 建[た]てた *ばかりです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hazu-desu",
+      "title": {
+        "en": "〜はずです — should be, I'm sure",
+        "vi": "〜はずです — Chắc chắn là (có lý do)"
+      },
+      "pattern": {
+        "en": "S はずです",
+        "vi": "S はずです"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "States with confidence what the speaker thinks is true, on the basis of some reason or evidence.",
+        "vi": "Mình có lý do rõ ràng nên tin chắc sự việc là như vậy."
+      },
+      "examples": [
+        {
+          "jp": "書類[しょるい]は 今週[こんしゅう] 届[とど]く はずです。",
+          "marks": [
+            {
+              "text": "書類[しょるい]は 今週[こんしゅう] 届[とど]く",
+              "slot": "S"
+            },
+            {
+              "text": " はずです"
+            }
+          ],
+          "translation": {
+            "en": "The documents should arrive this week.",
+            "vi": "Giấy tờ chắc chắn tuần này sẽ đến."
+          }
+        },
+        {
+          "jp": "彼[かれ]は 五年[ごねん] 日本[にほん]で 働[はたら]いて いたので、 日本語[にほんご]が 上手[じょうず]な はずです。",
+          "marks": [
+            {
+              "text": "日本語[にほんご]が 上手[じょうず]な",
+              "slot": "S"
+            },
+            {
+              "text": " はずです"
+            }
+          ],
+          "translation": {
+            "en": "He worked in Japan for five years, so his Japanese should be good.",
+            "vi": "Anh ấy làm việc ở Nhật 5 năm nên chắc chắn giỏi tiếng Nhật."
+          }
+        },
+        {
+          "jp": "大川[おおかわ]さんは 今[いま] 留守[るす]の はずです。",
+          "marks": [
+            {
+              "text": "今[いま] 留守[るす]の",
+              "slot": "S"
+            },
+            {
+              "text": " はずです"
+            }
+          ],
+          "translation": {
+            "en": "Ms Okawa should be out now.",
+            "vi": "Chị Ookawa giờ chắc chắn vắng nhà."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *はずです*",
+          "A な + *な* *はずです*、 N + *の* *はずです*"
+        ],
+        "usage": [
+          {
+            "text": "Chắc hơn でしょう và かもしれません, vì có lý do hẳn hoi.",
+            "example": {
+              "jp": "田中[たなか]さんは 来[く]る はずです。 きのう 電話[でんわ]が ありましたから。",
+              "vi": "Anh Tanaka chắc chắn đến. Hôm qua anh ấy có gọi điện."
+            }
+          },
+          {
+            "text": "Đoán là \"không\" thì dùng ない はずです.",
+            "example": {
+              "jp": "今[いま] 大川[おおかわ]さんは うちに いない はずです。 旅行中[りょこうちゅう]ですから。",
+              "vi": "Giờ chắc chắn chị Ookawa không ở nhà, vì chị đang đi du lịch."
+            }
+          },
+          {
+            "text": "Việc do mình tự quyết thì dùng つもりです, không dùng はずです.",
+            "example": {
+              "jp": "私[わたし]は 来年[らいねん] 国[くに]へ 帰[かえ]る つもりです。",
+              "vi": "Tôi định sang năm về nước."
+            }
+          },
+          {
+            "text": "Hỏi người nắm rõ việc xem theo lịch thì khi nào, thế nào thì dùng はずですか.",
+            "example": {
+              "jp": "荷物[にもつ]は いつ 届[とど]く はずですか。",
+              "vi": "Theo lịch thì khi nào hàng đến nơi?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Lý do mình biết",
+            "Kết luận"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "きのう 送[おく]りました。",
+                  "きょう 届[とど]く *はずです*。"
+                ],
+                [
+                  "銀行員[ぎんこういん]でした。",
+                  "計算[けいさん]が 上手[じょうず]な *はずです*。"
+                ],
+                [
+                  "きょうは 日曜日[にちようび]です。",
+                  "会社[かいしゃ]は 休[やす]みの *はずです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l46-gasu",
+      "title": {
+        "vi": "Bếp ga mới mua đã hỏng"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "uketsuke",
+          "name": "受付[うけつけ]の 人[ひと]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "はい、 ガスの 会社[かいしゃ]です。",
+          "kana": "はい、 ガスの かいしゃです。",
+          "translation": {
+            "vi": "Vâng, công ty ga xin nghe."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "すみません、 ガスレンジの ことなんですが、 今[いま] いいですか。 具合[ぐあい]が おかしいんです。 先月[せんげつ] 買[か]った ばかりなのに、 火[ひ]が つきません。",
+          "kana": "すみません、 ガスレンジの ことなんですが、 いま いいですか。 ぐあいが おかしいんです。 せんげつ かった ばかりなのに、 ひが つきません。",
+          "grammarIds": [
+            "ta-bakari"
+          ],
+          "translation": {
+            "vi": "Xin lỗi, tôi gọi về cái bếp ga, giờ nói chuyện được không ạ? Bếp bị trục trặc. Mới mua tháng trước vậy mà không lên lửa."
+          },
+          "vocabIds": [
+            "ima-iidesuka",
+            "gasurenji",
+            "guai"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "申[もう]し訳[わけ]ありません。 どちら様[さま]でしょうか。",
+          "kana": "もうしわけありません。 どちらさまでしょうか。",
+          "translation": {
+            "vi": "Chúng tôi vô cùng xin lỗi. Xin hỏi ai đấy ạ?"
+          },
+          "vocabIds": [
+            "moushiwakearimasen",
+            "dochirasamadeshouka"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "大川[おおかわ]です。 今[いま]から 料理[りょうり]を 始[はじ]める ところなんです。 すぐ 来[き]て いただけませんか。",
+          "kana": "おおかわです。 いまから りょうりを はじめる ところなんです。 すぐ きて いただけませんか。",
+          "grammarIds": [
+            "tokoro-desu"
+          ],
+          "translation": {
+            "vi": "Tôi là Ookawa. Tôi đang sắp nấu ăn đây. Anh chị đến ngay được không?"
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "はい。 …… お待[ま]たせしました。 今[いま] 係員[かかりいん]が 近[ちか]くの お宅[たく]へ 行[い]って いますから、 三十分[さんじゅっぷん]ほどで 着[つ]く はずです。",
+          "kana": "はい。 …… おまたせしました。 いま かかりいんが ちかくの おたくへ いって いますから、 さんじゅっぷんほどで つく はずです。",
+          "grammarIds": [
+            "hazu-desu"
+          ],
+          "translation": {
+            "vi": "Vâng ạ. … Xin lỗi đã để quý khách đợi. Nhân viên đang ở một nhà gần đó nên chắc chắn khoảng 30 phút nữa sẽ tới."
+          },
+          "vocabIds": [
+            "omataseshimashita"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "近[ちか]くですか。 きょうは ついて いますね。 待[ま]って います。",
+          "kana": "ちかくですか。 きょうは ついて いますね。 まって います。",
+          "translation": {
+            "vi": "Gần đây à? Hôm nay may thật. Tôi đợi nhé."
+          },
+          "vocabIds": [
+            "tsuite-imasu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l46-takuhaibin",
+      "title": {
+        "vi": "Mai đợi đồ mẹ gửi"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "母[はは]が 荷物[にもつ]を 送[おく]ったのに、 まだ 届[とど]かないの。",
+          "kana": "ははが にもつを おくったのに、 まだ とどかないの。",
+          "translation": {
+            "vi": "Mẹ em gửi đồ rồi vậy mà vẫn chưa đến."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "いつ 送[おく]ったの？",
+          "kana": "いつ おくったの？",
+          "translation": {
+            "vi": "Gửi khi nào?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "先週[せんしゅう]の 月曜日[げつようび]。 きょう 届[とど]く はず。",
+          "kana": "せんしゅうの げつようび。 きょう とどく はず。",
+          "grammarIds": [
+            "hazu-desu"
+          ],
+          "translation": {
+            "vi": "Thứ Hai tuần trước. Chắc chắn hôm nay phải đến."
+          },
+          "vocabIds": [
+            "todoku"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "インターネットで 調[しら]べて みた？",
+          "kana": "インターネットで しらべて みた？",
+          "translation": {
+            "vi": "Em tra trên mạng thử chưa?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "今[いま] 調[しら]べて いる ところ。 …… あ、 「たった今[いま] 出[で]た ところです」と 書[か]いて ある。",
+          "kana": "いま しらべて いる ところ。 …… あ、 「たったいま でた ところです」と かいて ある。",
+          "grammarIds": [
+            "tokoro-desu"
+          ],
+          "translation": {
+            "vi": "Em đang tra đây. … A, ghi là \"vừa mới xuất phát\"."
+          },
+          "vocabIds": [
+            "tattaima"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "じゃ、 もう そちらに 向[む]かって いるね。",
+          "kana": "じゃ、 もう そちらに むかって いるね。",
+          "translation": {
+            "vi": "Vậy là đang trên đường tới rồi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l46-tsuite-imasen",
+      "title": {
+        "vi": "Một ngày xui xẻo của Mai"
+      },
+      "roles": [
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tomodachi",
+          "jp": "もしもし、 マイ、 今[いま] いい？ …… どう したの？ 元気[げんき]が ないね。",
+          "kana": "もしもし、 マイ、 いま いい？ …… どう したの？ げんきが ないね。",
+          "translation": {
+            "vi": "A lô, Mai, giờ nói chuyện được không? … Sao thế? Nghe buồn vậy."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "きょうは ついて いないの。 朝[あさ] ベルが 鳴[な]って、 慌[あわ]てて 玄関[げんかん]へ 行[い]ったら、 床[ゆか]で 転[ころ]んで……。",
+          "kana": "きょうは ついて いないの。 あさ ベルが なって、 あわてて げんかんへ いったら、 ゆかで ころんで……。",
+          "translation": {
+            "vi": "Hôm nay mình xui lắm. Sáng chuông reo, vội chạy ra cửa thì ngã trên sàn…"
+          },
+          "vocabIds": [
+            "yuka",
+            "beru",
+            "awatete"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "えっ、 けがは？",
+          "kana": "えっ、 けがは？",
+          "translation": {
+            "vi": "Ơ, có bị thương không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "大丈夫[だいじょうぶ]。 でも、 おととい 買[か]った ばかりの 花瓶[かびん]が 割[わ]れて しまったの。",
+          "kana": "だいじょうぶ。 でも、 おととい かった ばかりの かびんが われて しまったの。",
+          "grammarIds": [
+            "ta-bakari"
+          ],
+          "translation": {
+            "vi": "Không sao. Nhưng cái lọ hoa mới mua hôm kia vỡ mất."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "大変[たいへん]だったね。 今[いま]から ケーキを 持[も]って 行[い]くよ。 ちょうど 焼[や]けた ところなんだ。",
+          "kana": "たいへんだったね。 いまから ケーキを もって いくよ。 ちょうど やけた ところなんだ。",
+          "grammarIds": [
+            "tokoro-desu"
+          ],
+          "translation": {
+            "vi": "Khổ thân. Giờ mình mang bánh sang nhé. Vừa nướng xong đây."
+          },
+          "vocabIds": [
+            "choudo"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "わあ、 うれしい。 いい ことも あるね。",
+          "kana": "わあ、 うれしい。 いい ことも あるね。",
+          "translation": {
+            "vi": "Ôi, vui quá. Cũng có chuyện hay đấy chứ."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/new-stove-trouble-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai gọi điện vì bếp ga mới mua đã hỏng."
+    }
+  }
+}

@@ -1,0 +1,1173 @@
+{
+  "level": "n4",
+  "lesson": 40,
+  "words": [
+    {
+      "id": "kazoeru",
+      "word": "数[かぞ]える",
+      "kana": "かぞえる",
+      "meaning": {
+        "en": "to count",
+        "vi": "đếm"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "数[かぞ]える",
+        "dictionaryKana": "かぞえる",
+        "masu": "数[かぞ]えます",
+        "masuKana": "かぞえます",
+        "te": "数[かぞ]えて",
+        "teKana": "かぞえて",
+        "nai": "数[かぞ]えない",
+        "naiKana": "かぞえない",
+        "ta": "数[かぞ]えた",
+        "taKana": "かぞえた"
+      },
+      "hanviet": "SỐ",
+      "example": {
+        "jp": "いすを 数[かぞ]えてください。",
+        "kana": "いすを かぞえてください。",
+        "translation": {
+          "vi": "Hãy đếm số ghế."
+        }
+      }
+    },
+    {
+      "id": "hakaru-hakaru",
+      "word": "測[はか]る・量[はか]る",
+      "kana": "はかる",
+      "meaning": {
+        "en": "to measure, to weigh",
+        "vi": "đo, cân"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "測[はか]る・量[はか]る",
+        "dictionaryKana": "はかる",
+        "masu": "測[はか]ります・量[はか]ります",
+        "masuKana": "はかります",
+        "te": "測[はか]って・量[はか]って",
+        "teKana": "はかって",
+        "nai": "測[はか]らない・量[はか]らない",
+        "naiKana": "はからない",
+        "ta": "測[はか]った・量[はか]った",
+        "taKana": "はかった"
+      },
+      "hanviet": "TRẮC・LƯỢNG",
+      "notes": {
+        "vi": "Đo độ dài, nhiệt độ viết 測[はか]る. Cân nặng, đong viết 量[はか]る."
+      },
+      "example": {
+        "jp": "毎朝[まいあさ] 熱[ねつ]を 測[はか]ります。",
+        "kana": "まいあさ ねつを はかります。",
+        "translation": {
+          "vi": "Sáng nào tôi cũng đo nhiệt độ."
+        }
+      }
+    },
+    {
+      "id": "tashikameru",
+      "word": "確[たし]かめる",
+      "kana": "たしかめる",
+      "meaning": {
+        "en": "to confirm, to check",
+        "vi": "kiểm tra lại, xác nhận"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "確[たし]かめる",
+        "dictionaryKana": "たしかめる",
+        "masu": "確[たし]かめます",
+        "masuKana": "たしかめます",
+        "te": "確[たし]かめて",
+        "teKana": "たしかめて",
+        "nai": "確[たし]かめない",
+        "naiKana": "たしかめない",
+        "ta": "確[たし]かめた",
+        "taKana": "たしかめた"
+      },
+      "hanviet": "XÁC",
+      "example": {
+        "jp": "もう 一度[いちど] 時間[じかん]を 確[たし]かめます。",
+        "kana": "もう いちど じかんを たしかめます。",
+        "translation": {
+          "vi": "Tôi xem lại giờ một lần nữa."
+        }
+      }
+    },
+    {
+      "id": "au-size",
+      "word": "合[あ]う[サイズが〜]",
+      "kana": "あう",
+      "meaning": {
+        "en": "to fit [size]",
+        "vi": "vừa [cỡ]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "合[あ]う[サイズが〜]",
+        "dictionaryKana": "あう",
+        "masu": "合[あ]います[サイズが〜]",
+        "masuKana": "あいます",
+        "te": "合[あ]って[サイズが〜]",
+        "teKana": "あって",
+        "nai": "合[あ]わない[サイズが〜]",
+        "naiKana": "あわない",
+        "ta": "合[あ]った[サイズが〜]",
+        "taKana": "あった"
+      },
+      "hanviet": "HỢP",
+      "example": {
+        "jp": "この ズボンは サイズが 合[あ]いません。",
+        "kana": "この ズボンは サイズが あいません。",
+        "translation": {
+          "vi": "Quần này không vừa cỡ."
+        }
+      }
+    },
+    {
+      "id": "shuppatsusuru",
+      "word": "出発[しゅっぱつ]する",
+      "kana": "しゅっぱつする",
+      "meaning": {
+        "en": "to depart",
+        "vi": "xuất phát"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "出発[しゅっぱつ]する",
+        "dictionaryKana": "しゅっぱつする",
+        "masu": "出発[しゅっぱつ]します",
+        "masuKana": "しゅっぱつします",
+        "te": "出発[しゅっぱつ]して",
+        "teKana": "しゅっぱつして",
+        "nai": "出発[しゅっぱつ]しない",
+        "naiKana": "しゅっぱつしない",
+        "ta": "出発[しゅっぱつ]した",
+        "taKana": "しゅっぱつした"
+      },
+      "hanviet": "XUẤT PHÁT",
+      "example": {
+        "jp": "八時[はちじ]に ホテルを 出発[しゅっぱつ]します。",
+        "kana": "はちじに ホテルを しゅっぱつします。",
+        "translation": {
+          "vi": "8 giờ chúng tôi rời khách sạn."
+        }
+      }
+    },
+    {
+      "id": "touchakusuru",
+      "word": "到着[とうちゃく]する",
+      "kana": "とうちゃくする",
+      "meaning": {
+        "en": "to arrive",
+        "vi": "đến nơi"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "到着[とうちゃく]する",
+        "dictionaryKana": "とうちゃくする",
+        "masu": "到着[とうちゃく]します",
+        "masuKana": "とうちゃくします",
+        "te": "到着[とうちゃく]して",
+        "teKana": "とうちゃくして",
+        "nai": "到着[とうちゃく]しない",
+        "naiKana": "とうちゃくしない",
+        "ta": "到着[とうちゃく]した",
+        "taKana": "とうちゃくした"
+      },
+      "hanviet": "ĐÁO TRƯỚC",
+      "example": {
+        "jp": "飛行機[ひこうき]は 三時[さんじ]に 到着[とうちゃく]します。",
+        "kana": "ひこうきは さんじに とうちゃくします。",
+        "translation": {
+          "vi": "Máy bay đến lúc 3 giờ."
+        }
+      }
+    },
+    {
+      "id": "you",
+      "word": "酔[よ]う",
+      "kana": "よう",
+      "meaning": {
+        "en": "to get drunk, to feel (car/sea) sick",
+        "vi": "say"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "酔[よ]う",
+        "dictionaryKana": "よう",
+        "masu": "酔[よ]います",
+        "masuKana": "よいます",
+        "te": "酔[よ]って",
+        "teKana": "よって",
+        "nai": "酔[よ]わない",
+        "naiKana": "よわない",
+        "ta": "酔[よ]った",
+        "taKana": "よった"
+      },
+      "hanviet": "TÚY",
+      "example": {
+        "jp": "お酒[さけ]を 飲[の]んで、 酔[よ]って しまいました。",
+        "kana": "おさけを のんで、 よって しまいました。",
+        "translation": {
+          "vi": "Tôi uống rượu và say mất rồi."
+        }
+      }
+    },
+    {
+      "id": "umaku-iku",
+      "word": "うまく いく",
+      "kana": "うまくいく",
+      "meaning": {
+        "en": "to go well",
+        "vi": "suôn sẻ"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "うまく いく",
+        "dictionaryKana": "うまくいく",
+        "masu": "うまく いきます",
+        "masuKana": "うまくいきます",
+        "te": "うまく いって",
+        "teKana": "うまくいって",
+        "nai": "うまく いかない",
+        "naiKana": "うまくいかない",
+        "ta": "うまく いった",
+        "taKana": "うまくいった"
+      },
+      "example": {
+        "jp": "発表[はっぴょう]が うまく いきました。",
+        "kana": "はっぴょうが うまく いきました。",
+        "translation": {
+          "vi": "Buổi thuyết trình suôn sẻ."
+        }
+      }
+    },
+    {
+      "id": "deru-mondai",
+      "word": "出[で]る[問題[もんだい]が〜]",
+      "kana": "でる",
+      "meaning": {
+        "en": "to come up [question in an exam]",
+        "vi": "ra [câu hỏi trong bài thi]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "出[で]る[問題[もんだい]が〜]",
+        "dictionaryKana": "でる",
+        "masu": "出[で]ます[問題[もんだい]が〜]",
+        "masuKana": "でます",
+        "te": "出[で]て[問題[もんだい]が〜]",
+        "teKana": "でて",
+        "nai": "出[で]ない[問題[もんだい]が〜]",
+        "naiKana": "でない",
+        "ta": "出[で]た[問題[もんだい]が〜]",
+        "taKana": "でた"
+      },
+      "hanviet": "XUẤT",
+      "example": {
+        "jp": "試験[しけん]に 難[むずか]しい 問題[もんだい]が 出[で]ました。",
+        "kana": "しけんに むずかしい もんだいが でました。",
+        "translation": {
+          "vi": "Bài thi ra câu khó."
+        }
+      }
+    },
+    {
+      "id": "soudansuru",
+      "word": "相談[そうだん]する",
+      "kana": "そうだんする",
+      "meaning": {
+        "en": "to consult",
+        "vi": "bàn bạc, hỏi ý kiến"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "相談[そうだん]する",
+        "dictionaryKana": "そうだんする",
+        "masu": "相談[そうだん]します",
+        "masuKana": "そうだんします",
+        "te": "相談[そうだん]して",
+        "teKana": "そうだんして",
+        "nai": "相談[そうだん]しない",
+        "naiKana": "そうだんしない",
+        "ta": "相談[そうだん]した",
+        "taKana": "そうだんした"
+      },
+      "hanviet": "TƯƠNG ĐÀM",
+      "example": {
+        "jp": "先生[せんせい]に 相談[そうだん]して、 大学[だいがく]を 決[き]めました。",
+        "kana": "せんせいに そうだんして、 だいがくを きめました。",
+        "translation": {
+          "vi": "Tôi hỏi ý kiến thầy rồi chọn trường."
+        }
+      }
+    },
+    {
+      "id": "tenkiyohou",
+      "word": "天気予報[てんきよほう]",
+      "kana": "てんきよほう",
+      "meaning": {
+        "en": "weather forecast",
+        "vi": "dự báo thời tiết"
+      },
+      "type": "noun",
+      "hanviet": "THIÊN KHÍ DỰ BÁO",
+      "example": {
+        "jp": "毎朝[まいあさ] 天気予報[てんきよほう]を 見[み]ます。",
+        "kana": "まいあさ てんきよほうを みます。",
+        "translation": {
+          "vi": "Sáng nào tôi cũng xem dự báo thời tiết."
+        }
+      }
+    },
+    {
+      "id": "bounenkai",
+      "word": "忘年会[ぼうねんかい]",
+      "kana": "ぼうねんかい",
+      "meaning": {
+        "en": "year-end party",
+        "vi": "tiệc tất niên"
+      },
+      "type": "noun",
+      "hanviet": "VONG NIÊN HỘI",
+      "example": {
+        "jp": "忘年会[ぼうねんかい]の 店[みせ]を 予約[よやく]しました。",
+        "kana": "ぼうねんかいの みせを よやくしました。",
+        "translation": {
+          "vi": "Tôi đã đặt quán cho tiệc tất niên."
+        }
+      }
+    },
+    {
+      "id": "shinnenkai",
+      "word": "新年会[しんねんかい]",
+      "kana": "しんねんかい",
+      "meaning": {
+        "en": "New Year party",
+        "vi": "tiệc tân niên"
+      },
+      "type": "noun",
+      "hanviet": "TÂN NIÊN HỘI",
+      "example": {
+        "jp": "新年会[しんねんかい]は 来週[らいしゅう]です。",
+        "kana": "しんねんかいは らいしゅうです。",
+        "translation": {
+          "vi": "Tiệc tân niên vào tuần sau."
+        }
+      }
+    },
+    {
+      "id": "nijikai",
+      "word": "二次会[にじかい]",
+      "kana": "にじかい",
+      "meaning": {
+        "en": "after-party",
+        "vi": "tăng hai"
+      },
+      "type": "noun",
+      "hanviet": "NHỊ THỨ HỘI",
+      "example": {
+        "jp": "二次会[にじかい]は カラオケに 行[い]きました。",
+        "kana": "にじかいは カラオケに いきました。",
+        "translation": {
+          "vi": "Tăng hai chúng tôi đi karaoke."
+        }
+      }
+    },
+    {
+      "id": "happyoukai",
+      "word": "発表会[はっぴょうかい]",
+      "kana": "はっぴょうかい",
+      "meaning": {
+        "en": "recital, presentation event",
+        "vi": "buổi biểu diễn, buổi trình bày"
+      },
+      "type": "noun",
+      "hanviet": "PHÁT BIỂU HỘI",
+      "example": {
+        "jp": "娘[むすめ]の ピアノの 発表会[はっぴょうかい]が あります。",
+        "kana": "むすめの ピアノの はっぴょうかいが あります。",
+        "translation": {
+          "vi": "Con gái tôi có buổi biểu diễn piano."
+        }
+      }
+    },
+    {
+      "id": "taikai",
+      "word": "大会[たいかい]",
+      "kana": "たいかい",
+      "meaning": {
+        "en": "tournament, convention",
+        "vi": "đại hội, giải đấu"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI HỘI",
+      "example": {
+        "jp": "柔道[じゅうどう]の 大会[たいかい]で 勝[か]ちました。",
+        "kana": "じゅうどうの たいかいで かちました。",
+        "translation": {
+          "vi": "Tôi đã thắng ở giải judo."
+        }
+      }
+    },
+    {
+      "id": "marason",
+      "word": "マラソン",
+      "kana": "マラソン",
+      "meaning": {
+        "en": "marathon",
+        "vi": "chạy ma-ra-tông"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "来月[らいげつ] マラソンの 大会[たいかい]に 出[で]ます。",
+        "kana": "らいげつ マラソンの たいかいに でます。",
+        "translation": {
+          "vi": "Tháng sau tôi dự giải ma-ra-tông."
+        }
+      }
+    },
+    {
+      "id": "kontesuto",
+      "word": "コンテスト",
+      "kana": "コンテスト",
+      "meaning": {
+        "en": "contest",
+        "vi": "cuộc thi"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "スピーチの コンテストに 出[で]ました。",
+        "kana": "スピーチの コンテストに でました。",
+        "translation": {
+          "vi": "Tôi đã dự cuộc thi hùng biện."
+        }
+      }
+    },
+    {
+      "id": "omote",
+      "word": "表[おもて]",
+      "kana": "おもて",
+      "meaning": {
+        "en": "front, face",
+        "vi": "mặt trước"
+      },
+      "type": "noun",
+      "hanviet": "BIỂU",
+      "example": {
+        "jp": "封筒[ふうとう]の 表[おもて]に 住所[じゅうしょ]を 書[か]きます。",
+        "kana": "ふうとうの おもてに じゅうしょを かきます。",
+        "translation": {
+          "vi": "Ghi địa chỉ ở mặt trước phong bì."
+        }
+      }
+    },
+    {
+      "id": "ura",
+      "word": "裏[うら]",
+      "kana": "うら",
+      "meaning": {
+        "en": "back, reverse side",
+        "vi": "mặt sau"
+      },
+      "type": "noun",
+      "hanviet": "LÝ",
+      "example": {
+        "jp": "紙[かみ]の 裏[うら]にも 書[か]いてください。",
+        "kana": "かみの うらにも かいてください。",
+        "translation": {
+          "vi": "Hãy viết cả vào mặt sau tờ giấy."
+        }
+      }
+    },
+    {
+      "id": "machigai",
+      "word": "まちがい",
+      "kana": "まちがい",
+      "meaning": {
+        "en": "mistake",
+        "vi": "lỗi sai"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "まちがいが ないか どうか、 もう 一度[いちど] 読[よ]みます。",
+        "kana": "まちがいが ないか どうか、 もう いちど よみます。",
+        "translation": {
+          "vi": "Tôi đọc lại xem có lỗi sai không."
+        }
+      }
+    },
+    {
+      "id": "kizu",
+      "word": "傷[きず]",
+      "kana": "きず",
+      "meaning": {
+        "en": "scratch, wound",
+        "vi": "vết xước, vết thương"
+      },
+      "type": "noun",
+      "hanviet": "THƯƠNG",
+      "example": {
+        "jp": "車[くるま]に 傷[きず]が 付[つ]いて います。",
+        "kana": "くるまに きずが ついて います。",
+        "translation": {
+          "vi": "Trên xe có vết xước."
+        }
+      }
+    },
+    {
+      "id": "zubon",
+      "word": "ズボン",
+      "kana": "ズボン",
+      "meaning": {
+        "en": "trousers",
+        "vi": "quần"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "黒[くろ]い ズボンを はいて います。",
+        "kana": "くろい ズボンを はいて います。",
+        "translation": {
+          "vi": "Tôi mặc quần đen."
+        }
+      }
+    },
+    {
+      "id": "otoshiyori",
+      "word": "[お]年寄[としよ]り",
+      "kana": "[お]としより",
+      "meaning": {
+        "en": "elderly person",
+        "vi": "người già"
+      },
+      "type": "noun",
+      "hanviet": "NIÊN KÝ",
+      "example": {
+        "jp": "この 町[まち]には お年寄[としよ]りが たくさん 住[す]んで います。",
+        "kana": "この まちには おとしよりが たくさん すんで います。",
+        "translation": {
+          "vi": "Thị trấn này có nhiều người già sinh sống."
+        }
+      }
+    },
+    {
+      "id": "nagasa",
+      "word": "長[なが]さ",
+      "kana": "ながさ",
+      "meaning": {
+        "en": "length",
+        "vi": "độ dài"
+      },
+      "type": "noun",
+      "hanviet": "TRƯỜNG",
+      "example": {
+        "jp": "橋[はし]の 長[なが]さを 測[はか]りました。",
+        "kana": "はしの ながさを はかりました。",
+        "translation": {
+          "vi": "Tôi đã đo độ dài cây cầu."
+        }
+      }
+    },
+    {
+      "id": "omosa",
+      "word": "重[おも]さ",
+      "kana": "おもさ",
+      "meaning": {
+        "en": "weight",
+        "vi": "trọng lượng, cân nặng"
+      },
+      "type": "noun",
+      "hanviet": "TRỌNG",
+      "example": {
+        "jp": "荷物[にもつ]の 重[おも]さは 五[ご]キロです。",
+        "kana": "にもつの おもさは ごキロです。",
+        "translation": {
+          "vi": "Hành lý nặng 5 cân."
+        }
+      }
+    },
+    {
+      "id": "takasa",
+      "word": "高[たか]さ",
+      "kana": "たかさ",
+      "meaning": {
+        "en": "height",
+        "vi": "chiều cao"
+      },
+      "type": "noun",
+      "hanviet": "CAO",
+      "example": {
+        "jp": "この 山[やま]の 高[たか]さを 知[し]って いますか。",
+        "kana": "この やまの たかさを しって いますか。",
+        "translation": {
+          "vi": "Bạn có biết ngọn núi này cao bao nhiêu không?"
+        }
+      }
+    },
+    {
+      "id": "ookisa",
+      "word": "大[おお]きさ",
+      "kana": "おおきさ",
+      "meaning": {
+        "en": "size",
+        "vi": "độ lớn, kích cỡ"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI",
+      "example": {
+        "jp": "箱[はこ]の 大[おお]きさは このくらいです。",
+        "kana": "はこの おおきさは このくらいです。",
+        "translation": {
+          "vi": "Cái hộp cỡ chừng này."
+        }
+      }
+    },
+    {
+      "id": "bin",
+      "word": "〜便[びん]",
+      "kana": "びん",
+      "meaning": {
+        "en": "~ flight",
+        "vi": "chuyến bay ~"
+      },
+      "type": "noun",
+      "hanviet": "TIỆN",
+      "example": {
+        "jp": "次[つぎ]の 便[びん]で 国[くに]へ 帰[かえ]ります。",
+        "kana": "つぎの びんで くにへ かえります。",
+        "translation": {
+          "vi": "Tôi về nước bằng chuyến bay tới."
+        }
+      }
+    },
+    {
+      "id": "hon",
+      "word": "〜本[ほん]",
+      "kana": "ほん",
+      "meaning": {
+        "en": "(counter for long things)",
+        "vi": "~ cây, ~ chai, ~ chiếc (vật dài)"
+      },
+      "type": "noun",
+      "hanviet": "BẢN",
+      "example": {
+        "jp": "鉛筆[えんぴつ]を 五本[ごほん] 買[か]いました。",
+        "kana": "えんぴつを ごほん かいました。",
+        "translation": {
+          "vi": "Tôi mua 5 cây bút chì."
+        }
+      }
+    },
+    {
+      "id": "hai",
+      "word": "〜杯[はい]",
+      "kana": "はい",
+      "meaning": {
+        "en": "~ glasses, cups",
+        "vi": "~ cốc, ~ bát"
+      },
+      "type": "noun",
+      "hanviet": "BÔI",
+      "example": {
+        "jp": "水[みず]を 二杯[にはい] 飲[の]みました。",
+        "kana": "みずを にはい のみました。",
+        "translation": {
+          "vi": "Tôi uống 2 cốc nước."
+        }
+      }
+    },
+    {
+      "id": "senchi",
+      "word": "〜センチ",
+      "kana": "センチ",
+      "meaning": {
+        "en": "~ centimetres",
+        "vi": "~ xăng-ti-mét"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "この 箱[はこ]の 長[なが]さは 三十[さんじゅっ]センチです。",
+        "kana": "この はこの ながさは さんじゅっセンチです。",
+        "translation": {
+          "vi": "Cái hộp này dài 30 cm."
+        }
+      }
+    },
+    {
+      "id": "miri",
+      "word": "〜ミリ",
+      "kana": "ミリ",
+      "meaning": {
+        "en": "~ millimetres",
+        "vi": "~ mi-li-mét"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "きのう 雨[あめ]が 五十[ごじゅう]ミリ 降[ふ]りました。",
+        "kana": "きのう あめが ごじゅうミリ ふりました。",
+        "translation": {
+          "vi": "Hôm qua mưa 50 mm."
+        }
+      }
+    },
+    {
+      "id": "ijou",
+      "word": "〜以上[いじょう]",
+      "kana": "いじょう",
+      "meaning": {
+        "en": "~ or more",
+        "vi": "từ ~ trở lên"
+      },
+      "type": "noun",
+      "hanviet": "DĨ THƯỢNG",
+      "example": {
+        "jp": "お酒[さけ]は 二十歳[はたち]以上[いじょう]の 人[ひと]が 飲[の]めます。",
+        "kana": "おさけは はたちいじょうの ひとが のめます。",
+        "translation": {
+          "vi": "Từ 20 tuổi trở lên mới được uống rượu."
+        }
+      }
+    },
+    {
+      "id": "ika",
+      "word": "〜以下[いか]",
+      "kana": "いか",
+      "meaning": {
+        "en": "~ or less",
+        "vi": "từ ~ trở xuống"
+      },
+      "type": "noun",
+      "hanviet": "DĨ HẠ",
+      "example": {
+        "jp": "千円[せんえん]以下[いか]の プレゼントを 探[さが]して います。",
+        "kana": "せんえんいかの プレゼントを さがして います。",
+        "translation": {
+          "vi": "Tôi tìm món quà từ 1.000 yên trở xuống."
+        }
+      }
+    },
+    {
+      "id": "nagasaki",
+      "word": "長崎[ながさき]",
+      "kana": "ながさき",
+      "meaning": {
+        "en": "Nagasaki",
+        "vi": "Nagasaki"
+      },
+      "type": "noun",
+      "hanviet": "TRƯỜNG KỲ",
+      "example": {
+        "jp": "長崎[ながさき]の 港[みなと]は 美[うつく]しいです。",
+        "kana": "ながさきの みなとは うつくしいです。",
+        "translation": {
+          "vi": "Cảng Nagasaki rất đẹp."
+        }
+      }
+    },
+    {
+      "id": "sendai",
+      "word": "仙台[せんだい]",
+      "kana": "せんだい",
+      "meaning": {
+        "en": "Sendai",
+        "vi": "Sendai"
+      },
+      "type": "noun",
+      "hanviet": "TIÊN ĐÀI",
+      "example": {
+        "jp": "仙台[せんだい]は 緑[みどり]が 多[おお]い 町[まち]です。",
+        "kana": "せんだいは みどりが おおい まちです。",
+        "translation": {
+          "vi": "Sendai là thành phố nhiều cây xanh."
+        }
+      }
+    },
+    {
+      "id": "tanabatamatsuri",
+      "word": "七夕祭[たなばたまつ]り",
+      "kana": "たなばたまつり",
+      "meaning": {
+        "en": "Tanabata Festival",
+        "vi": "lễ hội Tanabata (lễ hội Ngưu Lang Chức Nữ)"
+      },
+      "type": "noun",
+      "hanviet": "THẤT TỊCH TẾ",
+      "example": {
+        "jp": "仙台[せんだい]の 七夕祭[たなばたまつ]りは 有名[ゆうめい]です。",
+        "kana": "せんだいの たなばたまつりは ゆうめいです。",
+        "translation": {
+          "vi": "Lễ hội Tanabata ở Sendai rất nổi tiếng."
+        }
+      }
+    },
+    {
+      "id": "doudeshouka",
+      "word": "どうでしょうか。",
+      "kana": "どうでしょうか。",
+      "meaning": {
+        "en": "How is it? (polite)",
+        "vi": "Thế nào ạ? / Có được không ạ?"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "この 作文[さくぶん]は どうでしょうか。",
+        "kana": "この さくぶんは どうでしょうか。",
+        "translation": {
+          "vi": "Bài văn này thế nào ạ?"
+        }
+      }
+    },
+    {
+      "id": "tesuto",
+      "word": "テスト",
+      "kana": "テスト",
+      "meaning": {
+        "en": "test",
+        "vi": "bài kiểm tra"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "あした 漢字[かんじ]の テストが あります。",
+        "kana": "あした かんじの テストが あります。",
+        "translation": {
+          "vi": "Mai có bài kiểm tra chữ Hán."
+        }
+      }
+    },
+    {
+      "id": "seiseki",
+      "word": "成績[せいせき]",
+      "kana": "せいせき",
+      "meaning": {
+        "en": "results, grades",
+        "vi": "thành tích, kết quả học tập"
+      },
+      "type": "noun",
+      "hanviet": "THÀNH TÍCH",
+      "example": {
+        "jp": "弟[おとうと]は 成績[せいせき]が いいです。",
+        "kana": "おとうとは せいせきが いいです。",
+        "translation": {
+          "vi": "Em trai tôi học giỏi."
+        }
+      }
+    },
+    {
+      "id": "tokorode",
+      "word": "ところで",
+      "kana": "ところで",
+      "meaning": {
+        "en": "by the way",
+        "vi": "nhân tiện, à mà"
+      },
+      "type": "conjunction",
+      "example": {
+        "jp": "ところで、 旅行[りょこう]は どうでしたか。",
+        "kana": "ところで、 りょこうは どうでしたか。",
+        "translation": {
+          "vi": "À mà chuyến du lịch thế nào rồi?"
+        }
+      }
+    },
+    {
+      "id": "yousu",
+      "word": "様子[ようす]",
+      "kana": "ようす",
+      "meaning": {
+        "en": "situation, condition, look",
+        "vi": "tình hình, dáng vẻ"
+      },
+      "type": "noun",
+      "hanviet": "DẠNG TỬ",
+      "example": {
+        "jp": "子[こ]どもの 様子[ようす]を 先生[せんせい]に 聞[き]きました。",
+        "kana": "こどもの ようすを せんせいに ききました。",
+        "translation": {
+          "vi": "Tôi hỏi thầy tình hình của con."
+        }
+      }
+    },
+    {
+      "id": "jiken",
+      "word": "事件[じけん]",
+      "kana": "じけん",
+      "meaning": {
+        "en": "incident, case",
+        "vi": "vụ việc, vụ án"
+      },
+      "type": "noun",
+      "hanviet": "SỰ KIỆN",
+      "example": {
+        "jp": "昔[むかし]、 この 町[まち]で 大[おお]きな 事件[じけん]が ありました。",
+        "kana": "むかし、 この まちで おおきな じけんが ありました。",
+        "translation": {
+          "vi": "Ngày xưa thị trấn này xảy ra vụ án lớn."
+        }
+      }
+    },
+    {
+      "id": "ootobai",
+      "word": "オートバイ",
+      "kana": "オートバイ",
+      "meaning": {
+        "en": "motorcycle",
+        "vi": "xe máy"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "兄[あに]は オートバイで 会社[かいしゃ]に 通[かよ]って います。",
+        "kana": "あには オートバイで かいしゃに かよって います。",
+        "translation": {
+          "vi": "Anh tôi đi làm bằng xe máy."
+        }
+      }
+    },
+    {
+      "id": "bakudan",
+      "word": "爆弾[ばくだん]",
+      "kana": "ばくだん",
+      "meaning": {
+        "en": "bomb",
+        "vi": "bom"
+      },
+      "type": "noun",
+      "hanviet": "BỘC ĐẠN",
+      "example": {
+        "jp": "「車[くるま]に 爆弾[ばくだん]が ある！」と だれかが 言[い]いました。",
+        "kana": "「くるまに ばくだんが ある！」と だれかが いいました。",
+        "translation": {
+          "vi": "Có người nói: \"Trên xe có bom!\""
+        }
+      }
+    },
+    {
+      "id": "tsumu",
+      "word": "積[つ]む",
+      "kana": "つむ",
+      "meaning": {
+        "en": "to pile up, to load",
+        "vi": "chất, xếp (hàng)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "積[つ]む",
+        "dictionaryKana": "つむ",
+        "masu": "積[つ]みます",
+        "masuKana": "つみます",
+        "te": "積[つ]んで",
+        "teKana": "つんで",
+        "nai": "積[つ]まない",
+        "naiKana": "つまない",
+        "ta": "積[つ]んだ",
+        "taKana": "つんだ"
+      },
+      "hanviet": "TÍCH",
+      "example": {
+        "jp": "トラックに 荷物[にもつ]を 積[つ]みました。",
+        "kana": "トラックに にもつを つみました。",
+        "translation": {
+          "vi": "Tôi chất hàng lên xe tải."
+        }
+      }
+    },
+    {
+      "id": "untenshu",
+      "word": "運転手[うんてんしゅ]",
+      "kana": "うんてんしゅ",
+      "meaning": {
+        "en": "driver",
+        "vi": "tài xế"
+      },
+      "type": "noun",
+      "hanviet": "VẬN CHUYỂN THỦ",
+      "example": {
+        "jp": "父[ちち]は タクシーの 運転手[うんてんしゅ]です。",
+        "kana": "ちちは タクシーの うんてんしゅです。",
+        "translation": {
+          "vi": "Bố tôi là tài xế taxi."
+        }
+      }
+    },
+    {
+      "id": "hanareru",
+      "word": "離[はな]れる",
+      "kana": "はなれる",
+      "meaning": {
+        "en": "to be away from, to separate",
+        "vi": "cách xa, rời ra"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "離[はな]れる",
+        "dictionaryKana": "はなれる",
+        "masu": "離[はな]れます",
+        "masuKana": "はなれます",
+        "te": "離[はな]れて",
+        "teKana": "はなれて",
+        "nai": "離[はな]れない",
+        "naiKana": "はなれない",
+        "ta": "離[はな]れた",
+        "taKana": "はなれた"
+      },
+      "hanviet": "LY",
+      "example": {
+        "jp": "駅[えき]から 離[はな]れた 所[ところ]に 住[す]んで います。",
+        "kana": "えきから はなれた ところに すんで います。",
+        "translation": {
+          "vi": "Tôi sống ở nơi cách xa nhà ga."
+        }
+      }
+    },
+    {
+      "id": "kyuuni",
+      "word": "急[きゅう]に",
+      "kana": "きゅうに",
+      "meaning": {
+        "en": "suddenly",
+        "vi": "đột nhiên"
+      },
+      "type": "adverb",
+      "hanviet": "CẤP",
+      "example": {
+        "jp": "急[きゅう]に 雨[あめ]が 降[ふ]りました。",
+        "kana": "きゅうに あめが ふりました。",
+        "translation": {
+          "vi": "Trời đột nhiên đổ mưa."
+        }
+      }
+    },
+    {
+      "id": "ugokasu",
+      "word": "動[うご]かす",
+      "kana": "うごかす",
+      "meaning": {
+        "en": "to move, to operate",
+        "vi": "di chuyển, cho chạy"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "動[うご]かす",
+        "dictionaryKana": "うごかす",
+        "masu": "動[うご]かします",
+        "masuKana": "うごかします",
+        "te": "動[うご]かして",
+        "teKana": "うごかして",
+        "nai": "動[うご]かさない",
+        "naiKana": "うごかさない",
+        "ta": "動[うご]かした",
+        "taKana": "うごかした"
+      },
+      "hanviet": "ĐỘNG",
+      "notes": {
+        "vi": "Mình làm cho nó chạy thì dùng 動[うご]かす. Tự nó chạy thì dùng 動[うご]く (bài 21)."
+      },
+      "example": {
+        "jp": "みんなで 机[つくえ]を 動[うご]かしました。",
+        "kana": "みんなで つくえを うごかしました。",
+        "translation": {
+          "vi": "Mọi người cùng khiêng bàn đi chỗ khác."
+        }
+      }
+    },
+    {
+      "id": "hannin",
+      "word": "犯人[はんにん]",
+      "kana": "はんにん",
+      "meaning": {
+        "en": "criminal",
+        "vi": "thủ phạm, tội phạm"
+      },
+      "type": "noun",
+      "hanviet": "PHẠM NHÂN",
+      "example": {
+        "jp": "犯人[はんにん]は まだ 見[み]つかって いません。",
+        "kana": "はんにんは まだ みつかって いません。",
+        "translation": {
+          "vi": "Vẫn chưa tìm ra thủ phạm."
+        }
+      }
+    },
+    {
+      "id": "otoko",
+      "word": "男[おとこ]",
+      "kana": "おとこ",
+      "meaning": {
+        "en": "man",
+        "vi": "đàn ông, người con trai"
+      },
+      "type": "noun",
+      "hanviet": "NAM",
+      "example": {
+        "jp": "知[し]らない 男[おとこ]が 立[た]って いました。",
+        "kana": "しらない おとこが たって いました。",
+        "translation": {
+          "vi": "Có người đàn ông lạ đứng ở đó."
+        }
+      }
+    },
+    {
+      "id": "teni-ireru",
+      "word": "手[て]に 入[い]れる",
+      "kana": "てにいれる",
+      "meaning": {
+        "en": "to obtain, to get",
+        "vi": "có được, lấy được"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "手[て]に 入[い]れる",
+        "dictionaryKana": "てにいれる",
+        "masu": "手[て]に 入[い]れます",
+        "masuKana": "てにいれます",
+        "te": "手[て]に 入[い]れて",
+        "teKana": "てにいれて",
+        "nai": "手[て]に 入[い]れない",
+        "naiKana": "てにいれない",
+        "ta": "手[て]に 入[い]れた",
+        "taKana": "てにいれた"
+      },
+      "hanviet": "THỦ NHẬP",
+      "example": {
+        "jp": "古[ふる]い 切手[きって]を 手[て]に 入[い]れました。",
+        "kana": "ふるい きってを てに いれました。",
+        "translation": {
+          "vi": "Tôi đã kiếm được con tem cổ."
+        }
+      }
+    },
+    {
+      "id": "imademo",
+      "word": "今[いま]でも",
+      "kana": "いまでも",
+      "meaning": {
+        "en": "even now",
+        "vi": "đến bây giờ vẫn"
+      },
+      "type": "adverb",
+      "hanviet": "KIM",
+      "example": {
+        "jp": "今[いま]でも その 歌[うた]を 覚[おぼ]えて います。",
+        "kana": "いまでも その うたを おぼえて います。",
+        "translation": {
+          "vi": "Đến giờ tôi vẫn nhớ bài hát đó."
+        }
+      }
+    }
+  ]
+}

@@ -51,6 +51,28 @@ import vocab25 from '../data/n5/vocab/lesson-25.json' with { type: 'json' };
 import vocab26 from '../data/n4/vocab/lesson-26.json' with { type: 'json' };
 import vocab27 from '../data/n4/vocab/lesson-27.json' with { type: 'json' };
 import vocab28 from '../data/n4/vocab/lesson-28.json' with { type: 'json' };
+import vocab29 from '../data/n4/vocab/lesson-29.json' with { type: 'json' };
+import vocab30 from '../data/n4/vocab/lesson-30.json' with { type: 'json' };
+import vocab31 from '../data/n4/vocab/lesson-31.json' with { type: 'json' };
+import vocab32 from '../data/n4/vocab/lesson-32.json' with { type: 'json' };
+import vocab33 from '../data/n4/vocab/lesson-33.json' with { type: 'json' };
+import vocab34 from '../data/n4/vocab/lesson-34.json' with { type: 'json' };
+import vocab35 from '../data/n4/vocab/lesson-35.json' with { type: 'json' };
+import vocab36 from '../data/n4/vocab/lesson-36.json' with { type: 'json' };
+import vocab37 from '../data/n4/vocab/lesson-37.json' with { type: 'json' };
+import vocab38 from '../data/n4/vocab/lesson-38.json' with { type: 'json' };
+import vocab39 from '../data/n4/vocab/lesson-39.json' with { type: 'json' };
+import vocab40 from '../data/n4/vocab/lesson-40.json' with { type: 'json' };
+import vocab41 from '../data/n4/vocab/lesson-41.json' with { type: 'json' };
+import vocab42 from '../data/n4/vocab/lesson-42.json' with { type: 'json' };
+import vocab43 from '../data/n4/vocab/lesson-43.json' with { type: 'json' };
+import vocab44 from '../data/n4/vocab/lesson-44.json' with { type: 'json' };
+import vocab45 from '../data/n4/vocab/lesson-45.json' with { type: 'json' };
+import vocab46 from '../data/n4/vocab/lesson-46.json' with { type: 'json' };
+import vocab47 from '../data/n4/vocab/lesson-47.json' with { type: 'json' };
+import vocab48 from '../data/n4/vocab/lesson-48.json' with { type: 'json' };
+import vocab49 from '../data/n4/vocab/lesson-49.json' with { type: 'json' };
+import vocab50 from '../data/n4/vocab/lesson-50.json' with { type: 'json' };
 import { LAST_N5_LESSON } from './lesson-range.ts';
 
 const ALL_REFERENCE_DOCS: ReferenceDocument[] = [
@@ -78,7 +100,11 @@ const ALL_VOCAB_LESSONS = [
   vocab11, vocab12, vocab13, vocab14, vocab15,
   vocab16, vocab17, vocab18, vocab19, vocab20,
   vocab21, vocab22, vocab23, vocab24, vocab25,
-  vocab26, vocab27, vocab28,
+  vocab26, vocab27, vocab28, vocab29, vocab30,
+  vocab31, vocab32, vocab33, vocab34, vocab35,
+  vocab36, vocab37, vocab38, vocab39, vocab40,
+  vocab41, vocab42, vocab43, vocab44, vocab45,
+  vocab46, vocab47, vocab48, vocab49, vocab50,
 ];
 
 const KANJI_CHAR_REGEX = /[一-鿿㐀-䶿々〆ヶ]/g;
@@ -101,9 +127,12 @@ export function getKanjiByChar(char: string): KanjiData | undefined {
   return KANJI_MAP.get(char);
 }
 
-/** Chữ N4 chỉ được dạy từ bài 26, dù một số chữ đã xuất hiện trong từ của bài N5. */
+/**
+ * Chữ N4 chỉ được dạy từ bài giới thiệu nó, dù đã xuất hiện trong từ của bài trước. Nhờ vậy thêm chữ mới
+ * không đổi danh sách chữ của các bài đã phát hành (lộ trình so khớp nội dung bài theo danh sách này).
+ */
 export function isKanjiTaughtIn(kanji: KanjiData, lesson: number): boolean {
-  return kanji.level !== 'n4' || lesson > LAST_N5_LESSON;
+  return kanji.level !== 'n4' || lesson >= (kanji.lesson ?? LAST_N5_LESSON + 1);
 }
 
 /**

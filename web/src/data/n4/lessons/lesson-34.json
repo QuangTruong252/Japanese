@@ -1,0 +1,815 @@
+{
+  "level": "n4",
+  "number": 34,
+  "title": {
+    "en": "Doing things in order and as instructed",
+    "vi": "Làm theo hướng dẫn, làm theo thứ tự"
+  },
+  "jpTitle": "私[わたし]が する とおりに、 してください",
+  "description": {
+    "en": "〜とおりに for doing as shown or told, 〜あとで for order, and 〜て ／ 〜ないで for how something is done.",
+    "vi": "Làm đúng theo mẫu bằng 〜とおりに; làm sau việc khác bằng 〜あとで; làm trong tình trạng nào bằng 〜て, 〜ないで."
+  },
+  "grammar": [
+    {
+      "id": "toori-ni",
+      "title": {
+        "en": "V とおりに ／ N の とおりに — just as",
+        "vi": "V とおりに ／ N の とおりに — Làm y như, theo đúng"
+      },
+      "pattern": {
+        "en": "V1 ／ N の とおりに、 V2",
+        "vi": "V1 ／ N の とおりに、 V2"
+      },
+      "slots": [
+        "V",
+        "N"
+      ],
+      "explanation": {
+        "en": "Says that action 2 is done exactly as seen, heard, learned or written in 1.",
+        "vi": "Làm y như mình đã thấy, đã nghe, đã học, hoặc y như trong hình, trong sách."
+      },
+      "examples": [
+        {
+          "jp": "先生[せんせい]に 習[なら]った とおりに、 漢字[かんじ]を 書[か]きます。",
+          "marks": [
+            {
+              "text": "先生[せんせい]に 習[なら]った",
+              "slot": "V"
+            },
+            {
+              "text": " とおりに"
+            }
+          ],
+          "translation": {
+            "en": "I write the kanji just as my teacher taught me.",
+            "vi": "Tôi viết chữ Hán đúng như thầy dạy."
+          }
+        },
+        {
+          "jp": "この 矢印[やじるし]の とおりに 歩[ある]いてください。",
+          "marks": [
+            {
+              "text": "この 矢印[やじるし]",
+              "slot": "N"
+            },
+            {
+              "text": "の とおりに"
+            }
+          ],
+          "translation": {
+            "en": "Please walk following these arrows.",
+            "vi": "Hãy đi theo các mũi tên này."
+          }
+        },
+        {
+          "jp": "ゆうべ 夢[ゆめ]で 見[み]た とおりに、 絵[え]を かきました。",
+          "marks": [
+            {
+              "text": "ゆうべ 夢[ゆめ]で 見[み]た",
+              "slot": "V"
+            },
+            {
+              "text": " とおりに"
+            }
+          ],
+          "translation": {
+            "en": "I drew a picture just as I saw it in last night's dream.",
+            "vi": "Tôi vẽ y như những gì thấy trong giấc mơ đêm qua."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển, V thể た + *とおりに*、 V2",
+          "N の + *とおりに*、 V2"
+        ],
+        "usage": [
+          {
+            "text": "Người khác sắp làm mẫu thì dùng thể từ điển. Đã làm xong rồi thì dùng thể た.",
+            "example": {
+              "jp": "今[いま]から 私[わたし]が 言[い]う とおりに、 書[か]いてください。",
+              "vi": "Hãy viết đúng những gì tôi sắp nói."
+            }
+          },
+          {
+            "text": "Trước とおりに mà là danh từ thì phải có の.",
+            "compare": {
+              "right": "説明書[せつめいしょ]の とおりに 使[つか]います。",
+              "wrong": "説明書[せつめいしょ] とおりに 使[つか]います。"
+            }
+          },
+          {
+            "text": "Có thể thấy viết 通[とお]り bằng chữ Hán, nhưng nghĩa vẫn vậy."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Làm theo cái gì",
+            "Cách nói"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Lời đã nghe",
+                  "聞[き]いた *とおりに* 書[か]きます。"
+                ],
+                [
+                  "Việc đã xem",
+                  "見[み]た *とおりに* 話[はな]します。"
+                ],
+                [
+                  "Việc sắp làm mẫu",
+                  "私[わたし]が する *とおりに* してください。"
+                ],
+                [
+                  "Hình, sách, số",
+                  "図[ず]の *とおりに* 組[く]み立[た]てます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ato-de",
+      "title": {
+        "en": "V た ／ N の あとで — after",
+        "vi": "V た ／ N の あとで — Sau khi"
+      },
+      "pattern": {
+        "en": "V1 た ／ N の あとで、 V2",
+        "vi": "V1 た ／ N の あとで、 V2"
+      },
+      "slots": [
+        "V",
+        "N"
+      ],
+      "explanation": {
+        "en": "Says that action 2 takes place after action 1 or event N.",
+        "vi": "Nói việc nào xong trước, việc nào làm sau."
+      },
+      "examples": [
+        {
+          "jp": "新[あたら]しいのを 買[か]った あとで、 なくした 時計[とけい]が 見[み]つかりました。",
+          "marks": [
+            {
+              "text": "新[あたら]しいのを 買[か]った",
+              "slot": "V"
+            },
+            {
+              "text": " あとで"
+            }
+          ],
+          "translation": {
+            "en": "After I bought a new one, I found the watch I had lost.",
+            "vi": "Mua cái mới rồi tôi lại tìm thấy chiếc đồng hồ đã mất."
+          }
+        },
+        {
+          "jp": "食事[しょくじ]の あとで、 コーヒーを 飲[の]みませんか。",
+          "marks": [
+            {
+              "text": "食事[しょくじ]",
+              "slot": "N"
+            },
+            {
+              "text": "の あとで"
+            }
+          ],
+          "translation": {
+            "en": "Shall we have coffee after the meal?",
+            "vi": "Ăn xong mình uống cà phê nhé?"
+          }
+        },
+        {
+          "jp": "みんなが 帰[かえ]った あとで、 部屋[へや]を 片[かた]づけました。",
+          "marks": [
+            {
+              "text": "みんなが 帰[かえ]った",
+              "slot": "V"
+            },
+            {
+              "text": " あとで"
+            }
+          ],
+          "translation": {
+            "en": "I tidied the room after everyone had left.",
+            "vi": "Mọi người về rồi tôi mới dọn phòng."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể た + *あとで*、 V2",
+          "N の + *あとで*、 V2"
+        ],
+        "usage": [
+          {
+            "text": "Luôn dùng thể た trước あとで, kể cả khi nói về ngày mai.",
+            "compare": {
+              "right": "あした 授業[じゅぎょう]が 終[お]わった あとで、 会[あ]いましょう。",
+              "wrong": "あした 授業[じゅぎょう]が 終[お]わる あとで、 会[あ]いましょう。"
+            }
+          },
+          {
+            "text": "Khác với てから (bài 16): てから nhấn mạnh phải xong việc trước rồi mới tới việc sau.",
+            "example": {
+              "jp": "切符[きっぷ]を 買[か]ってから 乗[の]ってください。",
+              "vi": "Mua vé rồi mới lên tàu nhé."
+            }
+          },
+          {
+            "text": "Dùng một mình, あとで nghĩa là \"lát nữa\".",
+            "example": {
+              "jp": "じゃ、 あとで 電話[でんわ]します。",
+              "vi": "Vậy lát nữa tôi gọi."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "まえに: trước khi",
+            "あとで: sau khi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "食[た]べる *まえに* 手[て]を 洗[あら]います。",
+                  "食[た]べた *あとで* 歯[は]を 磨[みが]きます。"
+                ],
+                [
+                  "会議[かいぎ]の *まえに* コピーします。",
+                  "会議[かいぎ]の *あとで* コピーします。"
+                ],
+                [
+                  "寝[ね]る *まえに* 本[ほん]を 読[よ]みます。",
+                  "仕事[しごと]が 終[お]わった *あとで* 飲[の]みます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-naide-joukyou",
+      "title": {
+        "en": "V て ／ V ないで V2 — with / without doing",
+        "vi": "V て ／ V ないで V2 — Có … rồi làm, không … mà làm"
+      },
+      "pattern": {
+        "en": "V1 て ／ V1 ないで、 V2",
+        "vi": "V1 て ／ V1 ないで、 V2"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Describes the condition in which action 2 is done: with V1 done, or without doing V1.",
+        "vi": "Nói mình làm một việc trong lúc đang có, hoặc không có, một điều kia."
+      },
+      "examples": [
+        {
+          "jp": "朝[あさ]ごはんを 食[た]べないで 仕事[しごと]を 始[はじ]めました。",
+          "marks": [
+            {
+              "text": "朝[あさ]ごはんを 食[た]べないで",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I started work without eating breakfast.",
+            "vi": "Tôi bắt đầu làm việc mà chưa ăn sáng."
+          }
+        },
+        {
+          "jp": "すしは しょうゆを つけて 食[た]べてください。",
+          "marks": [
+            {
+              "text": "しょうゆを つけて",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Please eat sushi with soy sauce.",
+            "vi": "Hãy chấm sushi với xì dầu rồi ăn."
+          }
+        },
+        {
+          "jp": "説明書[せつめいしょ]を 読[よ]まないで 組[く]み立[た]てて、 失敗[しっぱい]しました。",
+          "marks": [
+            {
+              "text": "説明書[せつめいしょ]を 読[よ]まないで",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I put it together without reading the instructions and it went wrong.",
+            "vi": "Tôi lắp mà không đọc hướng dẫn nên bị hỏng."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V1 thể て + V2",
+          "V1 thể ない + *で* + V2"
+        ],
+        "usage": [
+          {
+            "text": "V1 và V2 cùng một người làm, và V1 tả tình trạng khi làm V2.",
+            "example": {
+              "jp": "眼鏡[めがね]を かけて 本[ほん]を 読[よ]みます。",
+              "vi": "Tôi đeo kính đọc sách."
+            }
+          },
+          {
+            "text": "ないで ở giữa câu là \"mà không\". ないで ください ở cuối câu là \"xin đừng\".",
+            "example": {
+              "jp": "予約[よやく]しないで 行[い]ったら、 席[せき]が ありませんでした。",
+              "vi": "Tôi đi mà không đặt chỗ, thế là hết chỗ ngồi."
+            }
+          },
+          {
+            "text": "Không dùng なくて trong mẫu này.",
+            "compare": {
+              "right": "ゆうべ 歯[は]を 磨[みが]かないで 寝[ね]ました。",
+              "wrong": "ゆうべ 歯[は]を 磨[みが]かなくて 寝[ね]ました。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Có làm V1",
+            "Không làm V1"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "傘[かさ]を 持[も]っ*て* 出[で]かけます。",
+                  "傘[かさ]を 持[も]た*ないで* 出[で]かけます。"
+                ],
+                [
+                  "砂糖[さとう]を 入[い]れ*て* 飲[の]みます。",
+                  "砂糖[さとう]を 入[い]れ*ないで* 飲[の]みます。"
+                ],
+                [
+                  "辞書[じしょ]を 使[つか]っ*て* 読[よ]みます。",
+                  "辞書[じしょ]を 使[つか]わ*ないで* 読[よ]みます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "naide-kawarini",
+      "title": {
+        "en": "V1 ないで、 V2 — instead of doing",
+        "vi": "V1 ないで、 V2 — Không làm cái này mà làm cái kia"
+      },
+      "pattern": {
+        "en": "V1 ないで、 V2",
+        "vi": "V1 ないで、 V2"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "When you cannot do both actions, says that you choose 2 rather than 1.",
+        "vi": "Có hai việc chỉ làm được một: bỏ việc trước, chọn việc sau."
+      },
+      "examples": [
+        {
+          "jp": "連休[れんきゅう]は 旅行[りょこう]しないで、 アルバイトを します。",
+          "marks": [
+            {
+              "text": "旅行[りょこう]しないで",
+              "slot": "V"
+            },
+            {
+              "text": "アルバイトを します",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Over the holidays I'll work part-time instead of travelling.",
+            "vi": "Kỳ nghỉ dài tôi không đi du lịch mà đi làm thêm."
+          }
+        },
+        {
+          "jp": "きょうは 外[そと]で 食[た]べないで、 自分[じぶん]で 作[つく]ろう。",
+          "marks": [
+            {
+              "text": "外[そと]で 食[た]べないで",
+              "slot": "V"
+            },
+            {
+              "text": "自分[じぶん]で 作[つく]ろう",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Let's cook for ourselves today instead of eating out.",
+            "vi": "Hôm nay không ăn ngoài nữa, tự nấu đi."
+          }
+        },
+        {
+          "jp": "一人[ひとり]で 考[かんが]えないで、 先生[せんせい]に 質問[しつもん]してください。",
+          "marks": [
+            {
+              "text": "一人[ひとり]で 考[かんが]えないで",
+              "slot": "V"
+            },
+            {
+              "text": "先生[せんせい]に 質問[しつもん]してください",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Don't think about it on your own; ask your teacher.",
+            "vi": "Đừng nghĩ một mình, hãy hỏi thầy cô."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V1 thể ない + *で*、 V2"
+        ],
+        "usage": [
+          {
+            "text": "Nhìn vào việc sau: hai việc không làm cùng lúc được thì hiểu là lựa chọn.",
+            "example": {
+              "jp": "日曜日[にちようび]は どこへも 行[い]かないで、 うちで 休[やす]みます。",
+              "vi": "Chủ nhật tôi không đi đâu cả mà ở nhà nghỉ."
+            }
+          },
+          {
+            "text": "Cả hai động từ là việc của cùng một người.",
+            "example": {
+              "jp": "弟[おとうと]は 勉強[べんきょう]しないで、 ゲームを して います。",
+              "vi": "Em trai tôi không học mà lại chơi game."
+            }
+          },
+          {
+            "text": "Bảo người khác đổi cách làm thì thêm てください ở cuối.",
+            "example": {
+              "jp": "エレベーターを 使[つか]わないで、 階段[かいだん]を 使[つか]ってください。",
+              "vi": "Xin đừng dùng thang máy mà hãy đi cầu thang bộ."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Tình trạng: không … mà làm",
+            "Lựa chọn: không … mà lại"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "朝[あさ]ごはんを 食[た]べ*ないで* 出[で]かけます。",
+                  "きょうは 出[で]かけ*ないで*、 うちに います。"
+                ],
+                [
+                  "傘[かさ]を ささ*ないで* 歩[ある]きます。",
+                  "タクシーに 乗[の]ら*ないで*、 歩[ある]きます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l34-sadou",
+      "title": {
+        "vi": "Lần đầu chị Ookawa rủ Mai thử trà đạo"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "今[いま]から お茶[ちゃ]を たてます。 先[さき]に お菓子[かし]を どうぞ。",
+          "kana": "いまから おちゃを たてます。 さきに おかしを どうぞ。",
+          "translation": {
+            "vi": "Giờ chị pha trà. Em ăn bánh trước đi."
+          },
+          "vocabIds": [
+            "ochawo-tateru",
+            "sakini"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 お茶[ちゃ]を 飲[の]まないで、 お菓子[かし]を 食[た]べるんですか。",
+          "kana": "えっ、 おちゃを のまないで、 おかしを たべるんですか。",
+          "grammarIds": [
+            "te-naide-joukyou"
+          ],
+          "translation": {
+            "vi": "Ơ, chưa uống trà mà đã ăn bánh ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ、 お菓子[かし]を 食[た]べた あとで 飲[の]むと、 お茶[ちゃ]が おいしいですよ。",
+          "kana": "ええ、 おかしを たべた あとで のむと、 おちゃが おいしいですよ。",
+          "grammarIds": [
+            "ato-de"
+          ],
+          "translation": {
+            "vi": "Ừ, ăn bánh rồi uống thì trà ngon hơn."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 …… ちゃわんは どうやって 持[も]ちますか。",
+          "kana": "はい。 …… ちゃわんは どうやって もちますか。",
+          "translation": {
+            "vi": "Vâng. … Cầm chén thế nào ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "私[わたし]が する とおりに、 してください。 右[みぎ]の 手[て]で 取[と]って、 左[ひだり]の 手[て]に 載[の]せます。",
+          "kana": "わたしが する とおりに、 してください。 みぎの てで とって、 ひだりの てに のせます。",
+          "grammarIds": [
+            "toori-ni"
+          ],
+          "translation": {
+            "vi": "Em làm theo chị nhé. Cầm bằng tay phải rồi đặt lên tay trái."
+          },
+          "vocabIds": [
+            "noseru"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "これで いいですか。",
+          "kana": "これで いいですか。",
+          "translation": {
+            "vi": "Thế này được chưa ạ?"
+          },
+          "vocabIds": [
+            "korede-iidesuka"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ、 上手[じょうず]ですよ。 …… 味[あじ]は いかがですか。",
+          "kana": "ええ、 じょうずですよ。 …… あじは いかがですか。",
+          "translation": {
+            "vi": "Ừ, khéo lắm. … Em thấy vị thế nào?"
+          },
+          "vocabIds": [
+            "ikagadesuka"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "少[すこ]し 苦[にが]いですが、 おいしいです。",
+          "kana": "すこし にがいですが、 おいしいです。",
+          "translation": {
+            "vi": "Hơi đắng nhưng ngon ạ."
+          },
+          "vocabIds": [
+            "nigai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l34-hondana",
+      "title": {
+        "vi": "Mai đến nhà anh Tanaka, thấy giá sách lắp sai"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "新[あたら]しい 本棚[ほんだな]？ もう 組[く]み立[た]てた？",
+          "kana": "あたらしい ほんだな？ もう くみたてた？",
+          "translation": {
+            "vi": "Giá sách mới à? Anh lắp xong chưa?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ゆうべ 組[く]み立[た]てたけど、 形[かたち]が おかしいんだ。",
+          "kana": "ゆうべ くみたてたけど、 かたちが おかしいんだ。",
+          "translation": {
+            "vi": "Tối qua anh lắp rồi, mà hình dạng cứ kỳ kỳ."
+          },
+          "vocabIds": [
+            "yuube"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "説明書[せつめいしょ]の とおりに した？",
+          "kana": "せつめいしょの とおりに した？",
+          "grammarIds": [
+            "toori-ni"
+          ],
+          "translation": {
+            "vi": "Anh có làm theo hướng dẫn không?"
+          },
+          "vocabIds": [
+            "setsumeisho"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ううん、 説明書[せつめいしょ]を 読[よ]まないで 作[つく]った。",
+          "kana": "ううん、 せつめいしょを よまないで つくった。",
+          "grammarIds": [
+            "te-naide-joukyou"
+          ],
+          "translation": {
+            "vi": "Không, anh lắp mà chẳng đọc hướng dẫn."
+          },
+          "vocabIds": [
+            "setsumeisho"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "もう。 図[ず]を 見[み]て。 この 線[せん]の とおりに 置[お]くの。",
+          "kana": "もう。 ずを みて。 この せんの とおりに おくの。",
+          "grammarIds": [
+            "toori-ni"
+          ],
+          "translation": {
+            "vi": "Trời ạ. Anh nhìn hình đi. Đặt theo đường kẻ này này."
+          },
+          "vocabIds": [
+            "zu",
+            "sen"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ほんとうだ。 じゃ、 少[すこ]し 休[やす]んだ あとで 直[なお]そう。",
+          "kana": "ほんとうだ。 じゃ、 すこし やすんだ あとで なおそう。",
+          "grammarIds": [
+            "ato-de"
+          ],
+          "translation": {
+            "vi": "Đúng thật. Vậy nghỉ một chút rồi mình sửa."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ううん、 休[やす]まないで、 今[いま] 直[なお]そうよ。",
+          "kana": "ううん、 やすまないで、 いま なおそうよ。",
+          "grammarIds": [
+            "naide-kawarini"
+          ],
+          "translation": {
+            "vi": "Không, đừng nghỉ, sửa luôn bây giờ đi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l34-oyakodon",
+      "title": {
+        "vi": "Bữa trưa ở nhà của Mai và bạn"
+      },
+      "roles": [
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tomodachi",
+          "jp": "おなか すいたね。 レストランへ 行[い]こうか。",
+          "kana": "おなか すいたね。 レストランへ いこうか。",
+          "translation": {
+            "vi": "Đói rồi nhỉ. Mình đi nhà hàng nhé?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "きょうは 外[そと]で 食[た]べないで、 うちで 作[つく]らない？",
+          "kana": "きょうは そとで たべないで、 うちで つくらない？",
+          "grammarIds": [
+            "naide-kawarini"
+          ],
+          "translation": {
+            "vi": "Hôm nay mình không ăn ngoài mà nấu ở nhà đi?"
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "いいよ。 何[なに]を 作[つく]る？",
+          "kana": "いいよ。 なにを つくる？",
+          "translation": {
+            "vi": "Được đấy. Nấu gì?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "親子[おやこ]どんぶり。 材料[ざいりょう]は さっき 買[か]ったから、 大丈夫[だいじょうぶ]。",
+          "kana": "おやこどんぶり。 ざいりょうは さっき かったから、 だいじょうぶ。",
+          "translation": {
+            "vi": "Cơm oyako. Mình mới mua nguyên liệu lúc nãy nên yên tâm."
+          },
+          "vocabIds": [
+            "sakki",
+            "oyakodonburi",
+            "zairyou",
+            "donburi"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "肉[にく]は どうやって 切[き]るの？",
+          "kana": "にくは どうやって きるの？",
+          "translation": {
+            "vi": "Thịt cắt thế nào?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "適当[てきとう]な 大[おお]きさに 切[き]って。 肉[にく]が 煮[に]えた あとで、 卵[たまご]を 入[い]れるよ。",
+          "kana": "てきとうな おおきさに きって。 にくが にえた あとで、 たまごを いれるよ。",
+          "grammarIds": [
+            "ato-de"
+          ],
+          "translation": {
+            "vi": "Cắt thành miếng vừa ăn nhé. Thịt chín rồi mới cho trứng."
+          },
+          "vocabIds": [
+            "tekitouna-ookisani"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "しょうゆか ソースを 入[い]れる？",
+          "kana": "しょうゆか ソースを いれる？",
+          "translation": {
+            "vi": "Cho xì dầu hay nước xốt?"
+          },
+          "vocabIds": [
+            "shouyu",
+            "soosu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "しょうゆ。 それから、 砂糖[さとう]も 少[すこ]し。",
+          "kana": "しょうゆ。 それから、 さとうも すこし。",
+          "translation": {
+            "vi": "Xì dầu. Thêm chút đường nữa."
+          },
+          "vocabIds": [
+            "shouyu"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/first-tea-ceremony-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai làm theo hướng dẫn trong buổi trà đạo."
+    }
+  }
+}

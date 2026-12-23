@@ -1,0 +1,761 @@
+{
+  "level": "n4",
+  "lesson": 31,
+  "words": [
+    {
+      "id": "tsuzukeru",
+      "word": "続[つづ]ける",
+      "kana": "つづける",
+      "meaning": {
+        "en": "to continue",
+        "vi": "tiếp tục"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "続[つづ]ける",
+        "dictionaryKana": "つづける",
+        "masu": "続[つづ]けます",
+        "masuKana": "つづけます",
+        "te": "続[つづ]けて",
+        "teKana": "つづけて",
+        "nai": "続[つづ]けない",
+        "naiKana": "つづけない",
+        "ta": "続[つづ]けた",
+        "taKana": "つづけた"
+      },
+      "hanviet": "TỤC",
+      "example": {
+        "jp": "休憩[きゅうけい]の あとで、 仕事[しごと]を 続[つづ]けます。",
+        "kana": "きゅうけいの あとで、 しごとを つづけます。",
+        "translation": {
+          "vi": "Nghỉ giải lao xong tôi làm việc tiếp."
+        }
+      }
+    },
+    {
+      "id": "mitsukeru",
+      "word": "見[み]つける",
+      "kana": "みつける",
+      "meaning": {
+        "en": "to find",
+        "vi": "tìm thấy, tìm ra"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "見[み]つける",
+        "dictionaryKana": "みつける",
+        "masu": "見[み]つけます",
+        "masuKana": "みつけます",
+        "te": "見[み]つけて",
+        "teKana": "みつけて",
+        "nai": "見[み]つけない",
+        "naiKana": "みつけない",
+        "ta": "見[み]つけた",
+        "taKana": "みつけた"
+      },
+      "hanviet": "KIẾN",
+      "notes": {
+        "vi": "見[み]つける là mình tìm ra. Còn đang tìm thì dùng 探[さが]す (bài 26)."
+      },
+      "example": {
+        "jp": "いい アルバイトを 見[み]つけました。",
+        "kana": "いい アルバイトを みつけました。",
+        "translation": {
+          "vi": "Tôi đã tìm được một việc làm thêm tốt."
+        }
+      }
+    },
+    {
+      "id": "toru-yasumi",
+      "word": "取[と]る[休[やす]みを〜]",
+      "kana": "とる",
+      "meaning": {
+        "en": "to take [a holiday]",
+        "vi": "xin nghỉ, lấy [ngày nghỉ]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "取[と]る[休[やす]みを〜]",
+        "dictionaryKana": "とる",
+        "masu": "取[と]ります[休[やす]みを〜]",
+        "masuKana": "とります",
+        "te": "取[と]って[休[やす]みを〜]",
+        "teKana": "とって",
+        "nai": "取[と]らない[休[やす]みを〜]",
+        "naiKana": "とらない",
+        "ta": "取[と]った[休[やす]みを〜]",
+        "taKana": "とった"
+      },
+      "hanviet": "THỦ",
+      "example": {
+        "jp": "来週[らいしゅう] 休[やす]みを 取[と]って、 国[くに]へ 帰[かえ]ります。",
+        "kana": "らいしゅう やすみを とって、 くにへ かえります。",
+        "translation": {
+          "vi": "Tuần sau tôi xin nghỉ để về nước."
+        }
+      }
+    },
+    {
+      "id": "ukeru",
+      "word": "受[う]ける[試験[しけん]を〜]",
+      "kana": "うける",
+      "meaning": {
+        "en": "to take [an examination]",
+        "vi": "dự, thi [kỳ thi]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "受[う]ける[試験[しけん]を〜]",
+        "dictionaryKana": "うける",
+        "masu": "受[う]けます[試験[しけん]を〜]",
+        "masuKana": "うけます",
+        "te": "受[う]けて[試験[しけん]を〜]",
+        "teKana": "うけて",
+        "nai": "受[う]けない[試験[しけん]を〜]",
+        "naiKana": "うけない",
+        "ta": "受[う]けた[試験[しけん]を〜]",
+        "taKana": "うけた"
+      },
+      "hanviet": "THỤ",
+      "example": {
+        "jp": "七月[しちがつ]に 日本語[にほんご]の 試験[しけん]を 受[う]けます。",
+        "kana": "しちがつに にほんごの しけんを うけます。",
+        "translation": {
+          "vi": "Tháng 7 tôi sẽ thi tiếng Nhật."
+        }
+      }
+    },
+    {
+      "id": "moushikomu",
+      "word": "申[もう]し込[こ]む",
+      "kana": "もうしこむ",
+      "meaning": {
+        "en": "to apply for",
+        "vi": "đăng ký"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "申[もう]し込[こ]む",
+        "dictionaryKana": "もうしこむ",
+        "masu": "申[もう]し込[こ]みます",
+        "masuKana": "もうしこみます",
+        "te": "申[もう]し込[こ]んで",
+        "teKana": "もうしこんで",
+        "nai": "申[もう]し込[こ]まない",
+        "naiKana": "もうしこまない",
+        "ta": "申[もう]し込[こ]んだ",
+        "taKana": "もうしこんだ"
+      },
+      "hanviet": "THÂN VÀO",
+      "example": {
+        "jp": "料理[りょうり]教室[きょうしつ]に 申[もう]し込[こ]みました。",
+        "kana": "りょうりきょうしつに もうしこみました。",
+        "translation": {
+          "vi": "Tôi đã đăng ký lớp dạy nấu ăn."
+        }
+      }
+    },
+    {
+      "id": "kyuukeisuru",
+      "word": "休憩[きゅうけい]する",
+      "kana": "きゅうけいする",
+      "meaning": {
+        "en": "to take a break",
+        "vi": "nghỉ giải lao"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "休憩[きゅうけい]する",
+        "dictionaryKana": "きゅうけいする",
+        "masu": "休憩[きゅうけい]します",
+        "masuKana": "きゅうけいします",
+        "te": "休憩[きゅうけい]して",
+        "teKana": "きゅうけいして",
+        "nai": "休憩[きゅうけい]しない",
+        "naiKana": "きゅうけいしない",
+        "ta": "休憩[きゅうけい]した",
+        "taKana": "きゅうけいした"
+      },
+      "hanviet": "HƯU KHẾ",
+      "example": {
+        "jp": "疲[つか]れましたね。 少[すこ]し 休憩[きゅうけい]しましょう。",
+        "kana": "つかれましたね。 すこし きゅうけいしましょう。",
+        "translation": {
+          "vi": "Mệt nhỉ. Mình nghỉ một chút đi."
+        }
+      }
+    },
+    {
+      "id": "renkyuu",
+      "word": "連休[れんきゅう]",
+      "kana": "れんきゅう",
+      "meaning": {
+        "en": "consecutive holidays",
+        "vi": "kỳ nghỉ dài ngày"
+      },
+      "type": "noun",
+      "hanviet": "LIÊN HƯU",
+      "example": {
+        "jp": "連休[れんきゅう]に 家族[かぞく]と 旅行[りょこう]を しました。",
+        "kana": "れんきゅうに かぞくと りょこうを しました。",
+        "translation": {
+          "vi": "Kỳ nghỉ dài vừa rồi tôi đi du lịch với gia đình."
+        }
+      }
+    },
+    {
+      "id": "sakubun",
+      "word": "作文[さくぶん]",
+      "kana": "さくぶん",
+      "meaning": {
+        "en": "essay, composition",
+        "vi": "bài văn, bài luận"
+      },
+      "type": "noun",
+      "hanviet": "TÁC VĂN",
+      "example": {
+        "jp": "日本語[にほんご]で 作文[さくぶん]を 書[か]きました。",
+        "kana": "にほんごで さくぶんを かきました。",
+        "translation": {
+          "vi": "Tôi đã viết bài luận bằng tiếng Nhật."
+        }
+      }
+    },
+    {
+      "id": "happyou",
+      "word": "発表[はっぴょう]",
+      "kana": "はっぴょう",
+      "meaning": {
+        "en": "presentation, announcement",
+        "vi": "bài thuyết trình, phát biểu"
+      },
+      "type": "noun",
+      "hanviet": "PHÁT BIỂU",
+      "example": {
+        "jp": "あした クラスで 発表[はっぴょう]が あります。",
+        "kana": "あした クラスで はっぴょうが あります。",
+        "translation": {
+          "vi": "Ngày mai tôi có bài thuyết trình trên lớp."
+        }
+      }
+    },
+    {
+      "id": "tenrankai",
+      "word": "展覧会[てんらんかい]",
+      "kana": "てんらんかい",
+      "meaning": {
+        "en": "exhibition",
+        "vi": "triển lãm"
+      },
+      "type": "noun",
+      "hanviet": "TRIỂN LÃM HỘI",
+      "example": {
+        "jp": "美術館[びじゅつかん]で 花[はな]の 絵[え]の 展覧会[てんらんかい]を 見[み]ました。",
+        "kana": "びじゅつかんで はなの えの てんらんかいを みました。",
+        "translation": {
+          "vi": "Tôi đã xem triển lãm tranh hoa ở bảo tàng."
+        }
+      }
+    },
+    {
+      "id": "kekkonshiki",
+      "word": "結婚式[けっこんしき]",
+      "kana": "けっこんしき",
+      "meaning": {
+        "en": "wedding ceremony",
+        "vi": "lễ cưới"
+      },
+      "type": "noun",
+      "hanviet": "KẾT HÔN THỨC",
+      "example": {
+        "jp": "姉[あね]の 結婚式[けっこんしき]は 十月[じゅうがつ]です。",
+        "kana": "あねの けっこんしきは じゅうがつです。",
+        "translation": {
+          "vi": "Đám cưới chị tôi vào tháng 10."
+        }
+      }
+    },
+    {
+      "id": "osoushiki",
+      "word": "[お]葬式[そうしき]",
+      "kana": "[お]そうしき",
+      "meaning": {
+        "en": "funeral",
+        "vi": "đám tang"
+      },
+      "type": "noun",
+      "hanviet": "TÁNG THỨC",
+      "example": {
+        "jp": "黒[くろ]い 服[ふく]を 着[き]て、 お葬式[そうしき]に 行[い]きました。",
+        "kana": "くろい ふくを きて、 おそうしきに いきました。",
+        "translation": {
+          "vi": "Tôi mặc đồ đen đi dự đám tang."
+        }
+      }
+    },
+    {
+      "id": "shiki",
+      "word": "式[しき]",
+      "kana": "しき",
+      "meaning": {
+        "en": "ceremony",
+        "vi": "buổi lễ"
+      },
+      "type": "noun",
+      "hanviet": "THỨC",
+      "example": {
+        "jp": "式[しき]は 十時[じゅうじ]からです。",
+        "kana": "しきは じゅうじからです。",
+        "translation": {
+          "vi": "Buổi lễ bắt đầu từ 10 giờ."
+        }
+      }
+    },
+    {
+      "id": "honsha",
+      "word": "本社[ほんしゃ]",
+      "kana": "ほんしゃ",
+      "meaning": {
+        "en": "head office",
+        "vi": "trụ sở chính"
+      },
+      "type": "noun",
+      "hanviet": "BẢN XÃ",
+      "example": {
+        "jp": "会社[かいしゃ]の 本社[ほんしゃ]は 東京[とうきょう]に あります。",
+        "kana": "かいしゃの ほんしゃは とうきょうに あります。",
+        "translation": {
+          "vi": "Trụ sở chính của công ty ở Tokyo."
+        }
+      }
+    },
+    {
+      "id": "shiten",
+      "word": "支店[してん]",
+      "kana": "してん",
+      "meaning": {
+        "en": "branch office",
+        "vi": "chi nhánh"
+      },
+      "type": "noun",
+      "hanviet": "CHI ĐIẾM",
+      "example": {
+        "jp": "来月[らいげつ] 大阪[おおさか]に 新[あたら]しい 支店[してん]が できます。",
+        "kana": "らいげつ おおさかに あたらしい してんが できます。",
+        "translation": {
+          "vi": "Tháng sau ở Osaka sẽ có chi nhánh mới."
+        }
+      }
+    },
+    {
+      "id": "kyoukai",
+      "word": "教会[きょうかい]",
+      "kana": "きょうかい",
+      "meaning": {
+        "en": "church",
+        "vi": "nhà thờ"
+      },
+      "type": "noun",
+      "hanviet": "GIÁO HỘI",
+      "example": {
+        "jp": "この 教会[きょうかい]は 二百年[にひゃくねん]まえに できました。",
+        "kana": "この きょうかいは にひゃくねんまえに できました。",
+        "translation": {
+          "vi": "Nhà thờ này được xây cách đây 200 năm."
+        }
+      }
+    },
+    {
+      "id": "daigakuin",
+      "word": "大学院[だいがくいん]",
+      "kana": "だいがくいん",
+      "meaning": {
+        "en": "graduate school",
+        "vi": "cao học"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI HỌC VIỆN",
+      "example": {
+        "jp": "兄[あに]は 大学院[だいがくいん]で 経済[けいざい]を 研究[けんきゅう]して います。",
+        "kana": "あには だいがくいんで けいざいを けんきゅうして います。",
+        "translation": {
+          "vi": "Anh tôi nghiên cứu kinh tế ở bậc cao học."
+        }
+      }
+    },
+    {
+      "id": "doubutsuen",
+      "word": "動物園[どうぶつえん]",
+      "kana": "どうぶつえん",
+      "meaning": {
+        "en": "zoo",
+        "vi": "sở thú, vườn bách thú"
+      },
+      "type": "noun",
+      "hanviet": "ĐỘNG VẬT VIÊN",
+      "example": {
+        "jp": "動物園[どうぶつえん]で パンダを 見[み]ました。",
+        "kana": "どうぶつえんで パンダを みました。",
+        "translation": {
+          "vi": "Tôi đã xem gấu trúc ở sở thú."
+        }
+      }
+    },
+    {
+      "id": "onsen",
+      "word": "温泉[おんせん]",
+      "kana": "おんせん",
+      "meaning": {
+        "en": "hot spring",
+        "vi": "suối nước nóng"
+      },
+      "type": "noun",
+      "hanviet": "ÔN TUYỀN",
+      "example": {
+        "jp": "寒[さむ]い 日[ひ]の 温泉[おんせん]は 気分[きぶん]が いいです。",
+        "kana": "さむい ひの おんせんは きぶんが いいです。",
+        "translation": {
+          "vi": "Ngày lạnh mà tắm suối nước nóng thì rất dễ chịu."
+        }
+      }
+    },
+    {
+      "id": "kaeri",
+      "word": "帰[かえ]り",
+      "kana": "かえり",
+      "meaning": {
+        "en": "way back, return",
+        "vi": "lúc về, lượt về"
+      },
+      "type": "noun",
+      "hanviet": "QUY",
+      "example": {
+        "jp": "会社[かいしゃ]の 帰[かえ]りに 本屋[ほんや]へ 行[い]きました。",
+        "kana": "かいしゃの かえりに ほんやへ いきました。",
+        "translation": {
+          "vi": "Trên đường đi làm về tôi ghé hiệu sách."
+        }
+      }
+    },
+    {
+      "id": "okosan",
+      "word": "お子[こ]さん",
+      "kana": "おこさん",
+      "meaning": {
+        "en": "(someone else's) child",
+        "vi": "con (của người khác)"
+      },
+      "type": "noun",
+      "hanviet": "TỬ",
+      "notes": {
+        "vi": "Con mình thì nói 子[こ]ども."
+      },
+      "example": {
+        "jp": "お子[こ]さんは 何歳[なんさい]ですか。",
+        "kana": "おこさんは なんさいですか。",
+        "translation": {
+          "vi": "Con anh chị mấy tuổi rồi ạ?"
+        }
+      }
+    },
+    {
+      "id": "gou",
+      "word": "〜号[ごう]",
+      "kana": "ごう",
+      "meaning": {
+        "en": "number ~ (train, typhoon)",
+        "vi": "số ~ (tàu, bão)"
+      },
+      "type": "expression",
+      "hanviet": "HIỆU",
+      "example": {
+        "jp": "次[つぎ]の のぞみ三十二号[さんじゅうにごう]に 乗[の]ります。",
+        "kana": "つぎの のぞみさんじゅうにごうに のります。",
+        "translation": {
+          "vi": "Tôi sẽ đi chuyến Nozomi số 32 sắp tới."
+        }
+      }
+    },
+    {
+      "id": "zutto-all-the-time",
+      "word": "ずっと",
+      "kana": "ずっと",
+      "meaning": {
+        "en": "all the time, throughout",
+        "vi": "suốt"
+      },
+      "type": "adverb",
+      "notes": {
+        "vi": "Ở bài 12, ずっと trong câu so sánh nghĩa là \"hơn hẳn\"."
+      },
+      "example": {
+        "jp": "きのうは ずっと うちに いました。",
+        "kana": "きのうは ずっと うちに いました。",
+        "translation": {
+          "vi": "Hôm qua tôi ở nhà suốt."
+        }
+      }
+    },
+    {
+      "id": "bari",
+      "word": "バリ",
+      "kana": "バリ",
+      "meaning": {
+        "en": "Bali",
+        "vi": "Bali (đảo ở Indonesia)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "バリの 海[うみ]は とても きれいです。",
+        "kana": "バリの うみは とても きれいです。",
+        "translation": {
+          "vi": "Biển Bali rất đẹp."
+        }
+      }
+    },
+    {
+      "id": "pikaso",
+      "word": "ピカソ",
+      "kana": "ピカソ",
+      "meaning": {
+        "en": "Picasso",
+        "vi": "Picasso (họa sĩ)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "美術館[びじゅつかん]で ピカソの 絵[え]を 見[み]ました。",
+        "kana": "びじゅつかんで ピカソの えを みました。",
+        "translation": {
+          "vi": "Tôi đã xem tranh Picasso ở bảo tàng mỹ thuật."
+        }
+      }
+    },
+    {
+      "id": "nozomi",
+      "word": "のぞみ",
+      "kana": "のぞみ",
+      "meaning": {
+        "en": "Nozomi (Shinkansen service)",
+        "vi": "tàu Nozomi (tàu Shinkansen nhanh)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "のぞみは ほかの 新幹線[しんかんせん]より 速[はや]いです。",
+        "kana": "のぞみは ほかの しんかんせんより はやいです。",
+        "translation": {
+          "vi": "Tàu Nozomi nhanh hơn các tàu Shinkansen khác."
+        }
+      }
+    },
+    {
+      "id": "shinkoube",
+      "word": "新神戸[しんこうべ]",
+      "kana": "しんこうべ",
+      "meaning": {
+        "en": "Shin-Kobe station",
+        "vi": "ga Shin-Kobe"
+      },
+      "type": "noun",
+      "hanviet": "TÂN THẦN HỘ",
+      "example": {
+        "jp": "新神戸[しんこうべ]で 新幹線[しんかんせん]を 降[お]りました。",
+        "kana": "しんこうべで しんかんせんを おりました。",
+        "translation": {
+          "vi": "Tôi xuống tàu Shinkansen ở ga Shin-Kobe."
+        }
+      }
+    },
+    {
+      "id": "nokoru",
+      "word": "残[のこ]る",
+      "kana": "のこる",
+      "meaning": {
+        "en": "to remain, to be left",
+        "vi": "còn lại, ở lại"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "残[のこ]る",
+        "dictionaryKana": "のこる",
+        "masu": "残[のこ]ります",
+        "masuKana": "のこります",
+        "te": "残[のこ]って",
+        "teKana": "のこって",
+        "nai": "残[のこ]らない",
+        "naiKana": "のこらない",
+        "ta": "残[のこ]った",
+        "taKana": "のこった"
+      },
+      "hanviet": "TÀN",
+      "example": {
+        "jp": "会社[かいしゃ]に 残[のこ]って、 仕事[しごと]を しました。",
+        "kana": "かいしゃに のこって、 しごとを しました。",
+        "translation": {
+          "vi": "Tôi ở lại công ty làm việc."
+        }
+      }
+    },
+    {
+      "id": "nyuugakushiken",
+      "word": "入学試験[にゅうがくしけん]",
+      "kana": "にゅうがくしけん",
+      "meaning": {
+        "en": "entrance examination",
+        "vi": "kỳ thi đầu vào"
+      },
+      "type": "noun",
+      "hanviet": "NHẬP HỌC THÍ NGHIỆM",
+      "example": {
+        "jp": "弟[おとうと]は 二月[にがつ]に 大学[だいがく]の 入学試験[にゅうがくしけん]を 受[う]けます。",
+        "kana": "おとうとは にがつに だいがくの にゅうがくしけんを うけます。",
+        "translation": {
+          "vi": "Tháng 2 em trai tôi thi vào đại học."
+        }
+      }
+    },
+    {
+      "id": "tsukini",
+      "word": "月[つき]に",
+      "kana": "つきに",
+      "meaning": {
+        "en": "per month",
+        "vi": "mỗi tháng"
+      },
+      "type": "expression",
+      "hanviet": "NGUYỆT",
+      "example": {
+        "jp": "月[つき]に 一回[いっかい] 映画[えいが]を 見[み]ます。",
+        "kana": "つきに いっかい えいがを みます。",
+        "translation": {
+          "vi": "Mỗi tháng tôi xem phim một lần."
+        }
+      }
+    },
+    {
+      "id": "mura",
+      "word": "村[むら]",
+      "kana": "むら",
+      "meaning": {
+        "en": "village",
+        "vi": "làng"
+      },
+      "type": "noun",
+      "hanviet": "THÔN",
+      "example": {
+        "jp": "両親[りょうしん]は 小[ちい]さい 村[むら]に 住[す]んで います。",
+        "kana": "りょうしんは ちいさい むらに すんで います。",
+        "translation": {
+          "vi": "Bố mẹ tôi sống ở một ngôi làng nhỏ."
+        }
+      }
+    },
+    {
+      "id": "sotsugyousuru",
+      "word": "卒業[そつぎょう]する[大学[だいがく]を〜]",
+      "kana": "そつぎょうする",
+      "meaning": {
+        "en": "to graduate from [university]",
+        "vi": "tốt nghiệp [đại học]"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "卒業[そつぎょう]する[大学[だいがく]を〜]",
+        "dictionaryKana": "そつぎょうする",
+        "masu": "卒業[そつぎょう]します[大学[だいがく]を〜]",
+        "masuKana": "そつぎょうします",
+        "te": "卒業[そつぎょう]して[大学[だいがく]を〜]",
+        "teKana": "そつぎょうして",
+        "nai": "卒業[そつぎょう]しない[大学[だいがく]を〜]",
+        "naiKana": "そつぎょうしない",
+        "ta": "卒業[そつぎょう]した[大学[だいがく]を〜]",
+        "taKana": "そつぎょうした"
+      },
+      "hanviet": "TỐT NGHIỆP",
+      "example": {
+        "jp": "姉[あね]は 去年[きょねん] 大学[だいがく]を 卒業[そつぎょう]しました。",
+        "kana": "あねは きょねん だいがくを そつぎょうしました。",
+        "translation": {
+          "vi": "Chị tôi tốt nghiệp đại học năm ngoái."
+        }
+      }
+    },
+    {
+      "id": "eigakan",
+      "word": "映画館[えいがかん]",
+      "kana": "えいがかん",
+      "meaning": {
+        "en": "cinema",
+        "vi": "rạp chiếu phim"
+      },
+      "type": "noun",
+      "hanviet": "ÁNH HỌA QUÁN",
+      "example": {
+        "jp": "駅前[えきまえ]に 映画館[えいがかん]が できました。",
+        "kana": "えきまえに えいがかんが できました。",
+        "translation": {
+          "vi": "Khu trước ga mới có rạp chiếu phim."
+        }
+      }
+    },
+    {
+      "id": "tojiru",
+      "word": "閉[と]じる",
+      "kana": "とじる",
+      "meaning": {
+        "en": "to close (book, eyes)",
+        "vi": "gấp, nhắm lại"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "閉[と]じる",
+        "dictionaryKana": "とじる",
+        "masu": "閉[と]じます",
+        "masuKana": "とじます",
+        "te": "閉[と]じて",
+        "teKana": "とじて",
+        "nai": "閉[と]じない",
+        "naiKana": "とじない",
+        "ta": "閉[と]じた",
+        "taKana": "とじた"
+      },
+      "hanviet": "BẾ",
+      "notes": {
+        "vi": "閉[し]める dùng cho cửa. 閉[と]じる dùng cho sách, mắt."
+      },
+      "example": {
+        "jp": "本[ほん]を 閉[と]じて、 先生[せんせい]の 話[はなし]を 聞[き]いてください。",
+        "kana": "ほんを とじて、 せんせいの はなしを きいてください。",
+        "translation": {
+          "vi": "Hãy gấp sách lại và nghe thầy nói."
+        }
+      }
+    },
+    {
+      "id": "tokai",
+      "word": "都会[とかい]",
+      "kana": "とかい",
+      "meaning": {
+        "en": "city",
+        "vi": "thành phố lớn, đô thị"
+      },
+      "type": "noun",
+      "hanviet": "ĐÔ HỘI",
+      "example": {
+        "jp": "都会[とかい]の 生活[せいかつ]は 便利[べんり]ですが、 忙[いそが]しいです。",
+        "kana": "とかいの せいかつは べんりですが、 いそがしいです。",
+        "translation": {
+          "vi": "Cuộc sống ở thành phố tiện nhưng bận rộn."
+        }
+      }
+    }
+  ]
+}

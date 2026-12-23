@@ -148,7 +148,7 @@ test('mọi điểm ngữ pháp: mẫu và ví dụ ghép lại đúng chuỗi g
       });
     }
   }
-  assert.equal(points, 141 + 15);
+  assert.equal(points, 141 + 90);
 });
 
 test('patternMarks: ô là slot, phần còn lại fixed', () => {

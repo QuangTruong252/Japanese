@@ -1,0 +1,42 @@
+{
+  "character": "転",
+  "level": "n4",
+  "lesson": 40,
+  "meanings": {
+    "en": [
+      "to turn",
+      "to roll"
+    ],
+    "vi": [
+      "xoay",
+      "lăn"
+    ]
+  },
+  "onyomi": [
+    "テン"
+  ],
+  "kunyomi": [
+    "ころ.ぶ"
+  ],
+  "strokes": 11,
+  "examples": [
+    {
+      "word": "運転手[うんてんしゅ]",
+      "meaning": {
+        "en": "driver",
+        "vi": "tài xế"
+      }
+    },
+    {
+      "word": "自転車[じてんしゃ]",
+      "meaning": {
+        "en": "bicycle",
+        "vi": "xe đạp"
+      }
+    }
+  ],
+  "similar": [
+    "軽"
+  ],
+  "hanviet": "CHUYỂN"
+}

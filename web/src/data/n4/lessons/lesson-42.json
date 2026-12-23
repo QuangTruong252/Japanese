@@ -1,0 +1,683 @@
+{
+  "level": "n4",
+  "number": 42,
+  "title": {
+    "en": "Purposes and uses",
+    "vi": "Nói mục đích và công dụng"
+  },
+  "jpTitle": "家[いえ]を 買[か]う ために、 貯金[ちょきん]して います",
+  "description": {
+    "en": "〜ために for a purpose, and 〜のに ／ N に for what something is used for or how much it takes.",
+    "vi": "Nói mục đích bằng 〜ために; nói đồ dùng để làm gì, cần bao nhiêu tiền, thời gian bằng 〜のに ／ N に."
+  },
+  "grammar": [
+    {
+      "id": "tame-ni",
+      "title": {
+        "en": "V ために ／ N の ために — in order to",
+        "vi": "V ために ／ N の ために — Để, vì"
+      },
+      "pattern": {
+        "en": "V1 る ／ N の ために、 V2",
+        "vi": "V1 る ／ N の ために、 V2"
+      },
+      "slots": [
+        "V",
+        "N"
+      ],
+      "explanation": {
+        "en": "Expresses a purpose the subject intends to achieve. V1 is a verb of will and both actions have the same subject.",
+        "vi": "Nói mục đích mình chủ động nhắm tới: làm việc này để làm được việc kia."
+      },
+      "examples": [
+        {
+          "jp": "自分[じぶん]の 店[みせ]を 持[も]つ ために、 一生懸命[いっしょうけんめい] 働[はたら]いて います。",
+          "marks": [
+            {
+              "text": "自分[じぶん]の 店[みせ]を 持[も]つ",
+              "slot": "V"
+            },
+            {
+              "text": " ために"
+            }
+          ],
+          "translation": {
+            "en": "I'm working hard in order to have my own shop.",
+            "vi": "Tôi làm việc hết sức để mở cửa hàng riêng."
+          }
+        },
+        {
+          "jp": "論文[ろんぶん]を 書[か]く ために、 資料[しりょう]を 集[あつ]めて います。",
+          "marks": [
+            {
+              "text": "論文[ろんぶん]を 書[か]く",
+              "slot": "V"
+            },
+            {
+              "text": " ために"
+            }
+          ],
+          "translation": {
+            "en": "I'm collecting materials in order to write my thesis.",
+            "vi": "Tôi đang gom tài liệu để viết luận văn."
+          }
+        },
+        {
+          "jp": "世界[せかい]の 平和[へいわ]の ために 働[はたら]きたいです。",
+          "marks": [
+            {
+              "text": "世界[せかい]の 平和[へいわ]",
+              "slot": "N"
+            },
+            {
+              "text": "の ために"
+            }
+          ],
+          "translation": {
+            "en": "I want to work for world peace.",
+            "vi": "Tôi muốn làm việc vì hòa bình thế giới."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *ために*、 〜",
+          "N の + *ために*、 〜"
+        ],
+        "usage": [
+          {
+            "text": "Trước ために là động từ chỉ việc mình chủ động làm, để thể từ điển.",
+            "compare": {
+              "right": "日本語[にほんご]を 勉強[べんきょう]する ために、 日本[にほん]へ 来[き]ました。",
+              "wrong": "日本語[にほんご]が わかる ために、 日本[にほん]へ 来[き]ました。"
+            }
+          },
+          {
+            "text": "N の ために còn nghĩa là \"vì ai, cho ai\".",
+            "example": {
+              "jp": "家族[かぞく]の ために、 おいしい 料理[りょうり]を 作[つく]ります。",
+              "vi": "Tôi nấu món ngon cho gia đình."
+            }
+          },
+          {
+            "text": "Hỏi mục đích thì dùng 何[なん]の ために.",
+            "example": {
+              "jp": "何[なん]の ために 貯金[ちょきん]して いますか。",
+              "vi": "Bạn để dành tiền để làm gì?"
+            }
+          },
+          {
+            "text": "Đi đâu đó để làm gì, việc nhỏ hằng ngày, thì vẫn dùng 〜に 行[い]きます.",
+            "compare": {
+              "right": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]いに 行[い]きます。",
+              "wrong": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]う ために 行[い]きます。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "ために: việc mình quyết làm",
+            "ように: để được, để khỏi (bài 36)"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "家[いえ]を 買[か]う *ために*、 貯金[ちょきん]します。",
+                  "家[いえ]が 買[か]える *ように*、 貯金[ちょきん]します。"
+                ],
+                [
+                  "弁護士[べんごし]に なる *ために*、 勉強[べんきょう]します。",
+                  "試験[しけん]に 合格[ごうかく]できる *ように*、 勉強[べんきょう]します。"
+                ],
+                [
+                  "健康[けんこう]の *ために*、 歩[ある]きます。",
+                  "病気[びょうき]に ならない *ように*、 歩[ある]きます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "noni-tsukaimasu",
+      "title": {
+        "en": "V のに ／ N に — for (use)",
+        "vi": "V のに ／ N に — Dùng để làm gì, tốt cho việc gì"
+      },
+      "pattern": {
+        "en": "V のに ／ N に 使[つか]います",
+        "vi": "V のに ／ N に 使[つか]います"
+      },
+      "slots": [
+        "V",
+        "N"
+      ],
+      "explanation": {
+        "en": "States what something is used for, or what it is useful, good or necessary for.",
+        "vi": "Nói đồ vật dùng để làm gì, tiện, tốt, cần cho việc gì."
+      },
+      "examples": [
+        {
+          "jp": "この やかんは お湯[ゆ]を 沸[わ]かすのに 使[つか]います。",
+          "marks": [
+            {
+              "text": "お湯[ゆ]を 沸[わ]かす",
+              "slot": "V"
+            },
+            {
+              "text": "のに"
+            }
+          ],
+          "translation": {
+            "en": "This kettle is used for boiling water.",
+            "vi": "Cái ấm này dùng để đun nước."
+          }
+        },
+        {
+          "jp": "この ふろしきは 物[もの]を 包[つつ]むのに 便利[べんり]です。",
+          "marks": [
+            {
+              "text": "物[もの]を 包[つつ]む",
+              "slot": "V"
+            },
+            {
+              "text": "のに"
+            }
+          ],
+          "translation": {
+            "en": "This wrapping cloth is handy for wrapping things.",
+            "vi": "Khăn vải này tiện để gói đồ."
+          }
+        },
+        {
+          "jp": "この 公園[こうえん]は 散歩[さんぽ]に いいです。",
+          "marks": [
+            {
+              "text": "散歩[さんぽ]",
+              "slot": "N"
+            },
+            {
+              "text": "に"
+            }
+          ],
+          "translation": {
+            "en": "This park is good for walks.",
+            "vi": "Công viên này hợp để đi dạo."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *のに* + 使[つか]います / いいです / 便利[べんり]です / 必要[ひつよう]です / 役[やく]に 立[た]ちます",
+          "N + *に* + 使[つか]います / いいです / 便利[べんり]です…"
+        ],
+        "usage": [
+          {
+            "text": "Phần sau chỉ là 使[つか]います hoặc lời nhận xét. Nói mục đích của việc mình làm thì dùng ために.",
+            "compare": {
+              "right": "論文[ろんぶん]を 書[か]く ために、 図書館[としょかん]へ 通[かよ]います。",
+              "wrong": "論文[ろんぶん]を 書[か]くのに、 図書館[としょかん]へ 通[かよ]います。"
+            }
+          },
+          {
+            "text": "Danh từ chỉ việc làm thì gắn に luôn, không cần する.",
+            "example": {
+              "jp": "この 部屋[へや]は 会議[かいぎ]に いいです。",
+              "vi": "Phòng này hợp để họp."
+            }
+          },
+          {
+            "text": "Hỏi công dụng thì nói thế này.",
+            "example": {
+              "jp": "この はさみは 何[なに]に 使[つか]いますか。…花[はな]を 切[き]るのに 使[つか]います。",
+              "vi": "Cái kéo này dùng làm gì? — Dùng để cắt hoa."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Đồ vật",
+            "Dùng để"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "体温計[たいおんけい]",
+                  "熱[ねつ]を 測[はか]る*のに* 使[つか]います。"
+                ],
+                [
+                  "缶切[かんき]り",
+                  "缶[かん]を 開[あ]ける*のに* 必要[ひつよう]です。"
+                ],
+                [
+                  "この かばん",
+                  "旅行[りょこう]*に* 便利[べんり]です。"
+                ],
+                [
+                  "この 辞書[じしょ]",
+                  "勉強[べんきょう]*に* 役[やく]に 立[た]ちます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "noni-kakarimasu",
+      "title": {
+        "en": "V のに 〜 かかります — it takes … to",
+        "vi": "V のに 〜 かかります — Mất bao lâu, bao nhiêu tiền để …"
+      },
+      "pattern": {
+        "en": "V のに 〜 かかります",
+        "vi": "V のに 〜 かかります"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "States how much time, money or how many people are needed to do something.",
+        "vi": "Nói để làm xong việc gì thì mất bao nhiêu thời gian, tiền, hoặc cần mấy người."
+      },
+      "examples": [
+        {
+          "jp": "駅[えき]まで 歩[ある]くのに 二十分[にじゅっぷん] かかります。",
+          "marks": [
+            {
+              "text": "歩[ある]く",
+              "slot": "V"
+            },
+            {
+              "text": "のに"
+            },
+            {
+              "text": "かかります"
+            }
+          ],
+          "translation": {
+            "en": "It takes twenty minutes to walk to the station.",
+            "vi": "Đi bộ ra ga mất 20 phút."
+          }
+        },
+        {
+          "jp": "車[くるま]を 直[なお]すのに 五万円[ごまんえん] かかりました。",
+          "marks": [
+            {
+              "text": "車[くるま]を 直[なお]す",
+              "slot": "V"
+            },
+            {
+              "text": "のに"
+            },
+            {
+              "text": "かかりました"
+            }
+          ],
+          "translation": {
+            "en": "It cost 50,000 yen to repair the car.",
+            "vi": "Sửa xe hết 50.000 yên."
+          }
+        },
+        {
+          "jp": "この ベッドを 組[く]み立[た]てるのに 三人[さんにん] 必要[ひつよう]です。",
+          "marks": [
+            {
+              "text": "この ベッドを 組[く]み立[た]てる",
+              "slot": "V"
+            },
+            {
+              "text": "のに"
+            },
+            {
+              "text": "必要[ひつよう]です"
+            }
+          ],
+          "translation": {
+            "en": "It takes three people to assemble this bed.",
+            "vi": "Cần 3 người để lắp cái giường này."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *のに* + thời gian / số tiền + *かかります*",
+          "V thể từ điển + *のに* + số lượng + *必要[ひつよう]です* / *要[い]ります*"
+        ],
+        "usage": [
+          {
+            "text": "Đã xong rồi thì đổi thành かかりました.",
+            "example": {
+              "jp": "この 小説[しょうせつ]を 書[か]くのに 三年[さんねん] かかりました。",
+              "vi": "Tôi mất 3 năm để viết cuốn tiểu thuyết này."
+            }
+          },
+          {
+            "text": "Hỏi thì dùng どのくらい hoặc いくら ngay trước かかりますか.",
+            "example": {
+              "jp": "漢字[かんじ]を 覚[おぼ]えるのに どのくらい かかりましたか。",
+              "vi": "Bạn mất bao lâu để nhớ chữ Hán?"
+            }
+          },
+          {
+            "text": "Khác với で ở bài 32: で nói \"trong chừng ấy là xong\", のに nói \"để làm việc ấy cần chừng ấy\".",
+            "example": {
+              "jp": "三十分[さんじゅっぷん]で 作[つく]れます。",
+              "vi": "30 phút là nấu xong."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Thời gian",
+            "Tiền, số người"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "会社[かいしゃ]へ 行[い]く*のに* 一時間[いちじかん] *かかります*。",
+                  "家[いえ]を 建[た]てる*のに* 三千万円[さんぜんまんえん] *かかります*。"
+                ],
+                [
+                  "本[ほん]を 読[よ]む*のに* 二日[ふつか] *かかりました*。",
+                  "机[つくえ]を 運[はこ]ぶ*のに* 二人[ふたり] *必要[ひつよう]です*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l42-boonasu",
+      "title": {
+        "vi": "Tiền thưởng dùng vào việc gì?"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "ボーナスが 出[で]たね。 何[なに]に 使[つか]うの？",
+          "kana": "ボーナスが でたね。 なにに つかうの？",
+          "grammarIds": [
+            "noni-tsukaimasu"
+          ],
+          "translation": {
+            "vi": "Có tiền thưởng rồi nhỉ. Anh tiêu vào việc gì?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "半分[はんぶん]は 旅行[りょこう]に 使[つか]うよ。 半分[はんぶん]は 車[くるま]を 買[か]う ために 貯金[ちょきん]する。",
+          "kana": "はんぶんは りょこうに つかうよ。 はんぶんは くるまを かう ために ちょきんする。",
+          "grammarIds": [
+            "noni-tsukaimasu",
+            "tame-ni"
+          ],
+          "translation": {
+            "vi": "Một nửa anh đi du lịch. Một nửa để dành mua ô tô."
+          },
+          "vocabIds": [
+            "hanbun"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "車[くるま]？ 大阪[おおさか]は 地下鉄[ちかてつ]が 便利[べんり]でしょう？",
+          "kana": "くるま？ おおさかは ちかてつが べんりでしょう？",
+          "translation": {
+            "vi": "Ô tô á? Ở Osaka đi tàu điện ngầm tiện mà?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん。 でも、 マイさんを 迎[むか]えに 行[い]くのに 必要[ひつよう]だから。",
+          "kana": "うん。 でも、 マイさんを むかえに いくのに ひつようだから。",
+          "grammarIds": [
+            "noni-tsukaimasu"
+          ],
+          "translation": {
+            "vi": "Ừ. Nhưng cần để đi đón em chứ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 うれしい。 でも、 ローンは だめだよ。",
+          "kana": "えっ、 うれしい。 でも、 ローンは だめだよ。",
+          "translation": {
+            "vi": "Ơ, vui quá. Nhưng đừng vay trả góp đấy."
+          },
+          "vocabIds": [
+            "roon"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "大丈夫[だいじょうぶ]。 車[くるま]の お金[かね]を 貯金[ちょきん]するのに 二年[にねん]ぐらい かかると 思[おも]うけど。",
+          "kana": "だいじょうぶ。 くるまの おかねを ちょきんするのに にねんぐらい かかると おもうけど。",
+          "grammarIds": [
+            "noni-kakarimasu"
+          ],
+          "translation": {
+            "vi": "Không sao. Chắc mất khoảng 2 năm để dành đủ tiền."
+          },
+          "vocabIds": [
+            "joubu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "じゃ、 楽[たの]しみに 待[ま]って いるね。",
+          "kana": "じゃ、 たのしみに まって いるね。",
+          "translation": {
+            "vi": "Vậy em vui vẻ chờ nhé."
+          },
+          "vocabIds": [
+            "tanoshimi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l42-ronbun",
+      "title": {
+        "vi": "Thầy Mori hỏi mục đích học cao học của Mai"
+      },
+      "roles": [
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "マイさんは 何[なん]の ために 大学院[だいがくいん]に 入[はい]りますか。",
+          "kana": "マイさんは なんの ために だいがくいんに はいりますか。",
+          "grammarIds": [
+            "tame-ni"
+          ],
+          "translation": {
+            "vi": "Em học cao học để làm gì?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "日本[にほん]と ベトナムの 教育[きょういく]に ついて 研究[けんきゅう]する ためです。",
+          "kana": "にほんと ベトナムの きょういくに ついて けんきゅうする ためです。",
+          "grammarIds": [
+            "tame-ni"
+          ],
+          "translation": {
+            "vi": "Để nghiên cứu về giáo dục của Nhật và Việt Nam ạ."
+          },
+          "vocabIds": [
+            "kyouiku"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "なぜ 教育[きょういく]に 興味[きょうみ]が あるんですか。",
+          "kana": "なぜ きょういくに きょうみが あるんですか。",
+          "translation": {
+            "vi": "Tại sao em quan tâm đến giáo dục?"
+          },
+          "vocabIds": [
+            "kyouiku",
+            "naze"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "国[くに]に よって 学校[がっこう]の 文化[ぶんか]が 違[ちが]うのが おもしろいからです。",
+          "kana": "くにに よって がっこうの ぶんかが ちがうのが おもしろいからです。",
+          "translation": {
+            "vi": "Vì em thấy thú vị khi văn hóa trường học mỗi nước một khác ạ."
+          },
+          "vocabIds": [
+            "bunka",
+            "ni-yotte"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "いいですね。 論文[ろんぶん]を 書[か]くのに 二年[にねん] かかりますよ。",
+          "kana": "いいですね。 ろんぶんを かくのに にねん かかりますよ。",
+          "grammarIds": [
+            "noni-kakarimasu"
+          ],
+          "translation": {
+            "vi": "Hay đấy. Viết luận văn mất 2 năm đấy."
+          },
+          "vocabIds": [
+            "ronbun"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 資料[しりょう]を 集[あつ]める ために、 国[くに]へも 帰[かえ]る つもりです。",
+          "kana": "はい。 しりょうを あつめる ために、 くにへも かえる つもりです。",
+          "grammarIds": [
+            "tame-ni"
+          ],
+          "translation": {
+            "vi": "Vâng. Em cũng định về nước để gom tài liệu ạ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l42-oyu",
+      "title": {
+        "vi": "Chị Ookawa chỉ cho Mai các đồ dùng trong nhà"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "これは 何[なに]に 使[つか]うんですか。",
+          "kana": "これは なにに つかうんですか。",
+          "grammarIds": [
+            "noni-tsukaimasu"
+          ],
+          "translation": {
+            "vi": "Cái này dùng làm gì vậy chị?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ふろしきです。 物[もの]を 包[つつ]むのに 使[つか]います。",
+          "kana": "ふろしきです。 ものを つつむのに つかいます。",
+          "grammarIds": [
+            "noni-tsukaimasu"
+          ],
+          "translation": {
+            "vi": "Khăn vải furoshiki. Dùng để gói đồ."
+          },
+          "vocabIds": [
+            "tsutsumu",
+            "furoshiki"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "この きれいな 紙[かみ]は？",
+          "kana": "この きれいな かみは？",
+          "translation": {
+            "vi": "Còn tờ giấy đẹp này ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "お祝[いわ]いの お金[かね]を 包[つつ]む 紙[かみ]です。 でも、 今[いま]は のし袋[ぶくろ]が 便利[べんり]ですよ。",
+          "kana": "おいわいの おかねを つつむ かみです。 でも、 いまは のしぶくろが べんりですよ。",
+          "translation": {
+            "vi": "Giấy để gói tiền mừng. Nhưng bây giờ dùng phong bì mừng tiện hơn."
+          },
+          "vocabIds": [
+            "tsutsumu",
+            "noshibukuro"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "おもしろいですね。 あ、 お湯[ゆ]を 沸[わ]かして います。 お茶[ちゃ]ですか。",
+          "kana": "おもしろいですね。 あ、 おゆを わかして います。 おちゃですか。",
+          "translation": {
+            "vi": "Hay quá. À, chị đang đun nước. Pha trà ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "いいえ、 カップめんです。 三分[さんぷん]で できますから。",
+          "kana": "いいえ、 カップめんです。 さんぷんで できますから。",
+          "translation": {
+            "vi": "Không, mì ly. 3 phút là xong mà."
+          },
+          "vocabIds": [
+            "kappumen",
+            "men"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/household-tools-demo-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Chị Ookawa chỉ Mai cách dùng khăn gói đồ."
+    }
+  }
+}

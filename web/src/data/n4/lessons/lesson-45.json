@@ -1,0 +1,531 @@
+{
+  "level": "n4",
+  "number": 45,
+  "title": {
+    "en": "In case of trouble, and disappointed expectations",
+    "vi": "Trường hợp có chuyện, và \"vậy mà\""
+  },
+  "jpTitle": "書類[しょるい]を なくした 場合[ばあい]は、 連絡[れんらく]してください",
+  "description": {
+    "en": "〜場合は for what to do in a given situation, and 〜のに for a result that goes against what you expected.",
+    "vi": "Dặn cách xử lý khi có chuyện bằng 〜場合は; nói kết quả trái mong đợi, tiếc hoặc bực, bằng 〜のに."
+  },
+  "grammar": [
+    {
+      "id": "baai-wa",
+      "title": {
+        "en": "〜場合は — in the event that",
+        "vi": "〜場合[ばあい]は — Trong trường hợp"
+      },
+      "pattern": {
+        "en": "S 場合[ばあい]は、 〜",
+        "vi": "S 場合[ばあい]は、 〜"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Says what to do in a situation that may arise. It is often used for undesirable events, instructions and rules.",
+        "vi": "Dặn trước: nếu gặp chuyện như thế thì phải làm gì. Hay thấy trong hướng dẫn, nội quy."
+      },
+      "examples": [
+        {
+          "jp": "会議[かいぎ]に 遅[おく]れる 場合[ばあい]は、 電話[でんわ]で 知[し]らせてください。",
+          "marks": [
+            {
+              "text": "会議[かいぎ]に 遅[おく]れる",
+              "slot": "S"
+            },
+            {
+              "text": " 場合[ばあい]は"
+            }
+          ],
+          "translation": {
+            "en": "If you are going to be late for the meeting, please let us know by phone.",
+            "vi": "Nếu đến họp muộn thì gọi điện báo nhé."
+          }
+        },
+        {
+          "jp": "領収書[りょうしゅうしょ]が 必要[ひつよう]な 場合[ばあい]は、 係員[かかりいん]に 言[い]ってください。",
+          "marks": [
+            {
+              "text": "領収書[りょうしゅうしょ]が 必要[ひつよう]な",
+              "slot": "S"
+            },
+            {
+              "text": " 場合[ばあい]は"
+            }
+          ],
+          "translation": {
+            "en": "If you need a receipt, please tell the attendant.",
+            "vi": "Nếu cần hóa đơn, hãy nói với nhân viên."
+          }
+        },
+        {
+          "jp": "雨[あめ]の 場合[ばあい]は、 試合[しあい]は 中止[ちゅうし]です。",
+          "marks": [
+            {
+              "text": "雨[あめ]",
+              "slot": "S"
+            },
+            {
+              "text": "の 場合[ばあい]は"
+            }
+          ],
+          "translation": {
+            "en": "In case of rain, the match will be cancelled.",
+            "vi": "Nếu trời mưa thì hủy trận đấu."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể thông thường (từ điển, た, ない) + *場合[ばあい]は*",
+          "A い + *場合[ばあい]は*",
+          "A な + *な* *場合[ばあい]は*、 N + *の* *場合[ばあい]は*"
+        ],
+        "usage": [
+          {
+            "text": "Phần sau thường là cách xử lý: 〜て ください, 〜なければ なりません….",
+            "example": {
+              "jp": "パスポートを なくした 場合[ばあい]は、 すぐ 警察[けいさつ]に 知[し]らせてください。",
+              "vi": "Nếu mất hộ chiếu, hãy báo ngay cho cảnh sát."
+            }
+          },
+          {
+            "text": "Chỉ dùng cho chuyện chưa chắc xảy ra. Việc chắc chắn sẽ đến thì dùng 〜たら.",
+            "compare": {
+              "right": "春[はる]に なったら、 花見[はなみ]を しましょう。",
+              "wrong": "春[はる]に なった 場合[ばあい]は、 花見[はなみ]を しましょう。"
+            }
+          },
+          {
+            "text": "Chuyện đã xảy ra rồi thì dùng とき, không dùng 場合[ばあい].",
+            "compare": {
+              "right": "日本[にほん]へ 来[き]た とき、 何[なに]も わかりませんでした。",
+              "wrong": "日本[にほん]へ 来[き]た 場合[ばあい]、 何[なに]も わかりませんでした。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Chuyện có thể xảy ra",
+            "Trường hợp"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "遅[おく]れます",
+                  "遅[おく]れる *場合[ばあい]は*"
+                ],
+                [
+                  "かぎを なくしました",
+                  "かぎを なくした *場合[ばあい]は*"
+                ],
+                [
+                  "都合[つごう]が 悪[わる]いです",
+                  "都合[つごう]が 悪[わる]い *場合[ばあい]は*"
+                ],
+                [
+                  "必要[ひつよう]です",
+                  "必要[ひつよう]な *場合[ばあい]は*"
+                ],
+                [
+                  "火事[かじ]です",
+                  "火事[かじ]の *場合[ばあい]は*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "noni",
+      "title": {
+        "en": "〜のに — although, even though",
+        "vi": "〜のに — Vậy mà, thế mà"
+      },
+      "pattern": {
+        "en": "S のに、 〜",
+        "vi": "S のに、 〜"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Used when the result is contrary to what was naturally expected, usually with surprise, disappointment or annoyance.",
+        "vi": "Kết quả trái với điều mình nghĩ là đương nhiên, nên thấy lạ, tiếc hoặc bực."
+      },
+      "examples": [
+        {
+          "jp": "約束[やくそく]を したのに、 彼[かれ]は 来[き]ませんでした。",
+          "marks": [
+            {
+              "text": "約束[やくそく]を した",
+              "slot": "S"
+            },
+            {
+              "text": "のに"
+            }
+          ],
+          "translation": {
+            "en": "Although we'd arranged to meet, he didn't come.",
+            "vi": "Đã hẹn rồi vậy mà anh ấy không đến."
+          }
+        },
+        {
+          "jp": "この レストランは 高[たか]いのに、 おいしくないです。",
+          "marks": [
+            {
+              "text": "高[たか]い",
+              "slot": "S"
+            },
+            {
+              "text": "のに"
+            }
+          ],
+          "translation": {
+            "en": "This restaurant is expensive, yet the food isn't good.",
+            "vi": "Nhà hàng này đắt thế mà không ngon."
+          }
+        },
+        {
+          "jp": "きょうは 休[やす]みなのに、 電話[でんわ]が 何回[なんかい]も 鳴[な]ります。",
+          "marks": [
+            {
+              "text": "きょうは 休[やす]み",
+              "slot": "S"
+            },
+            {
+              "text": "なのに"
+            }
+          ],
+          "translation": {
+            "en": "It's my day off, yet the phone keeps ringing.",
+            "vi": "Hôm nay ngày nghỉ vậy mà điện thoại cứ reo mãi."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *のに*、 〜",
+          "A な, N + *なのに*、 〜"
+        ],
+        "usage": [
+          {
+            "text": "Khác với が và けど: hai từ này chỉ nối hai ý trái nhau, không có ý tiếc hay bực.",
+            "example": {
+              "jp": "この 部屋[へや]は 狭[せま]いですが、 きれいです。",
+              "vi": "Phòng này chật nhưng sạch."
+            }
+          },
+          {
+            "text": "Khác với ても (bài 25): ても nói chuyện giả định \"dù có\", のに nói chuyện có thật.",
+            "example": {
+              "jp": "雨[あめ]が 降[ふ]っても、 行[い]きます。",
+              "vi": "Dù mưa tôi vẫn đi."
+            }
+          },
+          {
+            "text": "Phần sau không nói lời nhờ, lời rủ, ý muốn. Khi ấy dùng けど hoặc が.",
+            "compare": {
+              "right": "高[たか]いですが、 買[か]いましょう。",
+              "wrong": "高[たか]いのに、 買[か]いましょう。"
+            }
+          },
+          {
+            "text": "Bỏ lửng ở cuối câu để tỏ ý tiếc cũng được.",
+            "example": {
+              "jp": "もう 帰[かえ]るんですか。 まだ 早[はや]いのに……。",
+              "vi": "Bạn về rồi à? Còn sớm mà…"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Điều đương nhiên",
+            "Vậy mà"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "薬[くすり]を 飲[の]んだら、 治[なお]ります。",
+                  "薬[くすり]を 飲[の]んだ*のに*、 治[なお]りません。"
+                ],
+                [
+                  "近[ちか]かったら、 歩[ある]きます。",
+                  "近[ちか]い*のに*、 タクシーで 行[い]きます。"
+                ],
+                [
+                  "日曜日[にちようび]は 休[やす]みます。",
+                  "日曜日[にちようび]な*のに*、 働[はたら]きます。"
+                ],
+                [
+                  "上手[じょうず]なら、 歌[うた]います。",
+                  "上手[じょうず]な*のに*、 歌[うた]いません。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l45-marason",
+      "title": {
+        "vi": "Nghe dặn dò trước giờ chạy ma-ra-tông"
+      },
+      "roles": [
+        {
+          "id": "uketsuke",
+          "name": "受付[うけつけ]の 人[ひと]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "コースは この 地図[ちず]の とおりです。 スタートは 九時[くじ]です。",
+          "kana": "コースは この ちずの とおりです。 スタートは くじです。",
+          "translation": {
+            "vi": "Đường chạy như trên bản đồ này ạ. Xuất phát lúc 9 giờ."
+          },
+          "vocabIds": [
+            "koosu",
+            "sutaato"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "道[みち]を まちがえた 場合[ばあい]は、 どう すれば いいですか。",
+          "kana": "みちを まちがえた ばあいは、 どう すれば いいですか。",
+          "grammarIds": [
+            "baai-wa"
+          ],
+          "translation": {
+            "vi": "Nếu chạy nhầm đường thì phải làm sao ạ?"
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "青[あお]い 帽子[ぼうし]の 係員[かかりいん]が いますから、 聞[き]いてください。",
+          "kana": "あおい ぼうしの かかりいんが いますから、 きいてください。",
+          "translation": {
+            "vi": "Có nhân viên đội mũ xanh, bạn hãy hỏi họ."
+          },
+          "vocabIds": [
+            "kakariin"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "気分[きぶん]が 悪[わる]く なった 場合[ばあい]は？",
+          "kana": "きぶんが わるく なった ばあいは？",
+          "grammarIds": [
+            "baai-wa"
+          ],
+          "translation": {
+            "vi": "Còn nếu thấy khó chịu thì sao ạ?"
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "その 場合[ばあい]は、 無理[むり]に 走[はし]らないで、 近[ちか]くの 係員[かかりいん]に 知[し]らせてください。 以上[いじょう]です。",
+          "kana": "その ばあいは、 むりに はしらないで、 ちかくの かかりいんに しらせてください。 いじょうです。",
+          "grammarIds": [
+            "baai-wa"
+          ],
+          "translation": {
+            "vi": "Khi đó đừng cố chạy, hãy báo cho nhân viên gần nhất. Tôi xin hết."
+          },
+          "vocabIds": [
+            "murini",
+            "ijoudesu",
+            "kakariin"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "わかりました。 ありがとう ございます。 楽[たの]しみに して います。",
+          "kana": "わかりました。 ありがとう ございます。 たのしみに して います。",
+          "translation": {
+            "vi": "Em hiểu rồi ạ. Em cảm ơn. Em rất mong đến lúc chạy."
+          },
+          "vocabIds": [
+            "tanoshimini-shite-imasu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l45-mezamashi",
+      "title": {
+        "vi": "Mai bực vì đồng hồ báo thức"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "きのう 目覚[めざ]ましを セットしたのに、 鳴[な]らなかったの。",
+          "kana": "きのう めざましを セットしたのに、 ならなかったの。",
+          "grammarIds": [
+            "noni"
+          ],
+          "translation": {
+            "vi": "Hôm qua mình đặt báo thức rồi vậy mà nó không reo."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "えっ、 じゃ、 マラソンは？",
+          "kana": "えっ、 じゃ、 マラソンは？",
+          "translation": {
+            "vi": "Ơ, thế cuộc chạy ma-ra-tông thì sao?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "間[ま]に 合[あ]ったよ。 でも、 あんなに 練習[れんしゅう]したのに、 三十位[さんじゅうい]だった。",
+          "kana": "まに あったよ。 でも、 あんなに れんしゅうしたのに、 さんじゅういだった。",
+          "grammarIds": [
+            "noni"
+          ],
+          "translation": {
+            "vi": "Vẫn kịp. Nhưng tập nhiều thế mà chỉ đứng hạng 30."
+          },
+          "vocabIds": [
+            "i"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "すごいよ。 私[わたし]は 毎日[まいにち] 走[はし]って いるのに、 五[ご]キロも 走[はし]れない。",
+          "kana": "すごいよ。 わたしは まいにち はしって いるのに、 ごキロも はしれない。",
+          "grammarIds": [
+            "noni"
+          ],
+          "translation": {
+            "vi": "Giỏi rồi mà. Mình ngày nào cũng chạy vậy mà 5 cây còn chưa nổi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ありがとう。 でも、 優勝[ゆうしょう]した 人[ひと]は ほんとうに 速[はや]かった。",
+          "kana": "ありがとう。 でも、 ゆうしょうした ひとは ほんとうに はやかった。",
+          "translation": {
+            "vi": "Cảm ơn cậu. Nhưng người vô địch chạy nhanh thật đấy."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "来年[らいねん]も 頑張[がんば]ってね。 楽[たの]しみに して いるよ。",
+          "kana": "らいねんも がんばってね。 たのしみに して いるよ。",
+          "translation": {
+            "vi": "Sang năm lại cố nhé. Mình mong chờ đấy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l45-kyanpu",
+      "title": {
+        "vi": "Anh Tanaka bàn chuyện đi cắm trại"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "土曜日[どようび]の キャンプ、 楽[たの]しみだね。",
+          "kana": "どようびの キャンプ、 たのしみだね。",
+          "translation": {
+            "vi": "Mong đến buổi cắm trại thứ Bảy nhỉ."
+          },
+          "vocabIds": [
+            "kyanpu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 でも、 天気予報[てんきよほう]は 雨[あめ]だよ。 雨[あめ]の 場合[ばあい]は どう する？",
+          "kana": "うん。 でも、 てんきよほうは あめだよ。 あめの ばあいは どう する？",
+          "grammarIds": [
+            "baai-wa"
+          ],
+          "translation": {
+            "vi": "Vâng. Nhưng dự báo mưa đấy. Nếu mưa thì sao?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "雨[あめ]なら 中止[ちゅうし]だね。 予約[よやく]を キャンセルする 場合[ばあい]は、 前[まえ]の 日[ひ]までに 電話[でんわ]すれば いいよ。",
+          "kana": "あめなら ちゅうしだね。 よやくを キャンセルする ばあいは、 まえの ひまでに でんわすれば いいよ。",
+          "grammarIds": [
+            "baai-wa"
+          ],
+          "translation": {
+            "vi": "Mưa thì hủy thôi. Nếu hủy đặt chỗ thì gọi trước một ngày là được."
+          },
+          "vocabIds": [
+            "kyanserusuru",
+            "chuushi"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "新[あたら]しい 靴[くつ]を 買[か]ったのに……。",
+          "kana": "あたらしい くつを かったのに……。",
+          "grammarIds": [
+            "noni"
+          ],
+          "translation": {
+            "vi": "Em mua giày mới rồi mà…"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "晴[は]れると 信[しん]じよう。 きっと 大丈夫[だいじょうぶ]だよ。",
+          "kana": "はれると しんじよう。 きっと だいじょうぶだよ。",
+          "translation": {
+            "vi": "Cứ tin là trời sẽ nắng. Nhất định ổn mà."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/marathon-briefing-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Các vận động viên nghe dặn dò trước giờ chạy."
+    }
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "level": "n4",
+  "number": 29,
+  "title": {
+    "en": "Things as they are now, and things done for good",
+    "vi": "Nói đồ vật đang thế nào, việc đã xong hoặc lỡ làm"
+  },
+  "jpTitle": "かばんが 開[あ]いて いますよ",
+  "description": {
+    "en": "て います for the state something is in, and て しまいます for finishing completely or doing something by mistake.",
+    "vi": "Nói đồ vật đang ở tình trạng nào bằng 〜ています; làm xong hết hoặc lỡ làm bằng 〜てしまいます."
+  },
+  "grammar": [
+    {
+      "id": "te-imasu-joutai",
+      "title": {
+        "en": "V て います — the state something is in",
+        "vi": "〜が V て います — Đồ vật đang ở tình trạng nào"
+      },
+      "pattern": {
+        "en": "N が V て います",
+        "vi": "N が V て います"
+      },
+      "slots": [
+        "N",
+        "V"
+      ],
+      "explanation": {
+        "en": "Describes the state something has been left in, as you see it. Use が when you report what you notice, and は when you talk about something already known.",
+        "vi": "Tả đồ vật đang thế nào trước mắt mình: cửa đang mở, đèn đang sáng, cốc bị vỡ…."
+      },
+      "examples": [
+        {
+          "jp": "部屋[へや]の 電気[でんき]がついて います。",
+          "marks": [
+            {
+              "text": "部屋[へや]の 電気[でんき]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "ついて",
+              "slot": "V"
+            },
+            {
+              "text": " います"
+            }
+          ],
+          "translation": {
+            "en": "The light in the room is on.",
+            "vi": "Đèn trong phòng đang sáng."
+          }
+        },
+        {
+          "jp": "この 自動販売機[じどうはんばいき]は壊[こわ]れて います。",
+          "marks": [
+            {
+              "text": "自動販売機[じどうはんばいき]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "壊[こわ]れて",
+              "slot": "V"
+            },
+            {
+              "text": " います"
+            }
+          ],
+          "translation": {
+            "en": "This vending machine is out of order.",
+            "vi": "Máy bán hàng này hỏng rồi."
+          }
+        },
+        {
+          "jp": "道[みち]に 大[おお]きい 木[き]が倒[たお]れて います。",
+          "marks": [
+            {
+              "text": "木[き]",
+              "slot": "N"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "倒[たお]れて",
+              "slot": "V"
+            },
+            {
+              "text": " います"
+            }
+          ],
+          "translation": {
+            "en": "There's a big tree lying across the road.",
+            "vi": "Có cái cây to đổ trên đường."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N *が* + V thể て + *います*",
+          "N *は* + V thể て + *います*"
+        ],
+        "usage": [
+          {
+            "text": "Vừa để ý thấy và báo cho người khác thì dùng が.",
+            "example": {
+              "jp": "あ、 ボタンが 外[はず]れて いますよ。",
+              "vi": "A, cúc áo bạn bị tuột kìa."
+            }
+          },
+          {
+            "text": "Nói về thứ hai người đều đã biết thì dùng は.",
+            "example": {
+              "jp": "その いすは 壊[こわ]れて います。",
+              "vi": "Cái ghế đó hỏng rồi."
+            }
+          },
+          {
+            "text": "Các từ này tả chính đồ vật nên đi với が, không đi với を.",
+            "compare": {
+              "right": "ドアが 閉[し]まって います。",
+              "wrong": "ドアを 閉[し]まって います。"
+            }
+          },
+          {
+            "text": "Dịch sang tiếng Việt không phải lúc nào cũng có chữ \"đang\".",
+            "example": {
+              "jp": "この 袋[ふくろ]は 破[やぶ]れて います。",
+              "vi": "Cái túi này bị rách."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Việc vừa xảy ra",
+            "Tình trạng đang thấy"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "窓[まど]が 開[あ]き*ました*。",
+                  "窓[まど]が 開[あ]いて *います*。"
+                ],
+                [
+                  "電気[でんき]が 消[き]え*ました*。",
+                  "電気[でんき]が 消[き]えて *います*。"
+                ],
+                [
+                  "コップが 割[わ]れ*ました*。",
+                  "コップが 割[わ]れて *います*。"
+                ],
+                [
+                  "車[くるま]が 止[と]まり*ました*。",
+                  "車[くるま]が 止[と]まって *います*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-shimaimasu",
+      "title": {
+        "en": "V て しまいます — finishing something completely",
+        "vi": "V て しまいます — Làm xong hết, làm cho xong"
+      },
+      "pattern": {
+        "en": "V て しまいます",
+        "vi": "V て しまいます"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Emphasises that an action has been, or will be, completely finished.",
+        "vi": "Nhấn mạnh việc đã xong hết, hoặc mình sẽ làm cho xong."
+      },
+      "examples": [
+        {
+          "jp": "レポートは もう 書[か]いて しまいました。",
+          "marks": [
+            {
+              "text": "もう 書[か]いて",
+              "slot": "V"
+            },
+            {
+              "text": " しまいました"
+            }
+          ],
+          "translation": {
+            "en": "I've already finished writing the report.",
+            "vi": "Bài báo cáo tôi viết xong rồi."
+          }
+        },
+        {
+          "jp": "ケーキを 全部[ぜんぶ] 食[た]べて しまいました。",
+          "marks": [
+            {
+              "text": "ケーキを 全部[ぜんぶ] 食[た]べて",
+              "slot": "V"
+            },
+            {
+              "text": " しまいました"
+            }
+          ],
+          "translation": {
+            "en": "I ate up all the cake.",
+            "vi": "Tôi ăn hết sạch bánh rồi."
+          }
+        },
+        {
+          "jp": "出[で]かけるまえに 部屋[へや]を 片[かた]づけて しまいます。",
+          "marks": [
+            {
+              "text": "部屋[へや]を 片[かた]づけて",
+              "slot": "V"
+            },
+            {
+              "text": " しまいます"
+            }
+          ],
+          "translation": {
+            "en": "I'll finish tidying my room before I go out.",
+            "vi": "Tôi sẽ dọn xong phòng rồi mới ra ngoài."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *しまいました* (đã xong hết)",
+          "V thể て + *しまいます* (sẽ làm cho xong)"
+        ],
+        "usage": [
+          {
+            "text": "Hay đi với もう và 全部[ぜんぶ].",
+            "example": {
+              "jp": "この 本[ほん]は もう 全部[ぜんぶ] 読[よ]んで しまいました。",
+              "vi": "Cuốn sách này tôi đọc hết rồi."
+            }
+          },
+          {
+            "text": "Nói việc sắp làm thì có ý \"làm luôn cho xong\".",
+            "example": {
+              "jp": "晩[ばん]ごはんの まえに、 宿題[しゅくだい]を して しまいます。",
+              "vi": "Tôi sẽ làm xong bài tập trước bữa tối."
+            }
+          },
+          {
+            "text": "Nói chuyện thân mật, て しまう đọc ngắn thành ちゃう, で しまう thành じゃう. Nghe hiểu là được."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu thường",
+            "Nhấn mạnh xong hết"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "宿題[しゅくだい]を しました。",
+                  "宿題[しゅくだい]を して *しまいました*。"
+                ],
+                [
+                  "全部[ぜんぶ] 飲[の]みました。",
+                  "全部[ぜんぶ] 飲[の]んで *しまいました*。"
+                ],
+                [
+                  "きょう 読[よ]みます。",
+                  "きょう 読[よ]んで *しまいます*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-shimaimashita",
+      "title": {
+        "en": "V て しまいました — by mistake, unfortunately",
+        "vi": "V て しまいました — Lỡ làm, chẳng may"
+      },
+      "pattern": {
+        "en": "V て しまいました",
+        "vi": "V て しまいました"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Expresses regret or embarrassment about something that has happened and cannot be undone.",
+        "vi": "Nói chuyện lỡ xảy ra rồi, mình thấy tiếc, áy náy hoặc xấu hổ."
+      },
+      "examples": [
+        {
+          "jp": "駅[えき]で 財布[さいふ]を 落[お]として しまいました。",
+          "marks": [
+            {
+              "text": "財布[さいふ]を 落[お]として",
+              "slot": "V"
+            },
+            {
+              "text": " しまいました"
+            }
+          ],
+          "translation": {
+            "en": "I dropped my wallet at the station.",
+            "vi": "Tôi lỡ đánh rơi ví ở ga mất rồi."
+          }
+        },
+        {
+          "jp": "電車[でんしゃ]を まちがえて しまったんです。",
+          "marks": [
+            {
+              "text": "電車[でんしゃ]を まちがえて",
+              "slot": "V"
+            },
+            {
+              "text": " しまったんです"
+            }
+          ],
+          "translation": {
+            "en": "I got on the wrong train.",
+            "vi": "Tại tôi lên nhầm tàu mất."
+          }
+        },
+        {
+          "jp": "パソコンが 壊[こわ]れて しまいました。",
+          "marks": [
+            {
+              "text": "壊[こわ]れて",
+              "slot": "V"
+            },
+            {
+              "text": " しまいました"
+            }
+          ],
+          "translation": {
+            "en": "My computer has broken down.",
+            "vi": "Máy tính của tôi hỏng mất rồi."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *しまいました*",
+          "V thể て + *しまったんです* (kể lý do)",
+          "V thể て + *しまった* (nói với bạn bè)"
+        ],
+        "usage": [
+          {
+            "text": "Cùng một mẫu với \"làm xong hết\". Việc không may, không muốn thì hiểu là \"lỡ\".",
+            "example": {
+              "jp": "電車[でんしゃ]に 傘[かさ]を 忘[わす]れて しまいました。",
+              "vi": "Tôi lỡ để quên ô trên tàu mất rồi."
+            }
+          },
+          {
+            "text": "Xin lỗi hay giải thích vì sao thì hay nói て しまったんです.",
+            "example": {
+              "jp": "すみません、 バスが 遅[おく]れて しまったんです。",
+              "vi": "Xin lỗi, tại xe buýt bị trễ mất."
+            }
+          },
+          {
+            "text": "Cũng dùng cho việc không do mình làm.",
+            "example": {
+              "jp": "好[す]きな コップが 割[わ]れて しまいました。",
+              "vi": "Cái cốc tôi thích bị vỡ mất rồi."
+            }
+          },
+          {
+            "text": "Nói với bạn bè thì dùng て しまった.",
+            "example": {
+              "jp": "かぎを なくして しまった。",
+              "vi": "Tớ làm mất chìa khóa rồi."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Xong hết",
+            "Lỡ làm, chẳng may"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "全部[ぜんぶ] 食[た]べて *しまいました*。",
+                  "弟[おとうと]の ケーキを 食[た]べて *しまいました*。"
+                ],
+                [
+                  "資料[しりょう]を 読[よ]んで *しまいました*。",
+                  "資料[しりょう]を なくして *しまいました*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l29-mado",
+      "title": {
+        "vi": "Cửa sổ nhà chị Ookawa đang mở"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さん、 部屋[へや]の 窓[まど]が 開[あ]いて いますよ。",
+          "kana": "おおかわさん、 へやの まどが あいて いますよ。",
+          "grammarIds": [
+            "te-imasu-joutai"
+          ],
+          "translation": {
+            "vi": "Chị Ookawa ơi, cửa sổ phòng chị đang mở kìa."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "えっ、 ほんとうですか。 あ、 電気[でんき]も ついて いますね。",
+          "kana": "えっ、 ほんとうですか。 あ、 でんきも ついて いますね。",
+          "grammarIds": [
+            "te-imasu-joutai"
+          ],
+          "translation": {
+            "vi": "Ơ, thật à? A, đèn cũng đang sáng nữa."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "かぎは 大丈夫[だいじょうぶ]ですか。",
+          "kana": "かぎは だいじょうぶですか。",
+          "translation": {
+            "vi": "Chị khóa cửa chưa ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "かぎは 掛[か]かって います。 けさ 急[いそ]いで いましたから、 窓[まど]の ことを 忘[わす]れて しまいました。",
+          "kana": "かぎは かかって います。 けさ いそいで いましたから、 まどの ことを わすれて しまいました。",
+          "grammarIds": [
+            "te-imasu-joutai",
+            "te-shimaimashita"
+          ],
+          "translation": {
+            "vi": "Cửa thì khóa rồi. Sáng nay chị vội quá nên quên mất cửa sổ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "もうすぐ 雨[あめ]が 降[ふ]ると 思[おも]います。",
+          "kana": "もうすぐ あめが ふると おもいます。",
+          "translation": {
+            "vi": "Em nghĩ sắp mưa đấy ạ."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "そうですね。 じゃ、 ちょっと 部屋[へや]へ 帰[かえ]って、 閉[し]めて 来[き]ます。",
+          "kana": "そうですね。 じゃ、 ちょっと へやへ かえって、 しめて きます。",
+          "translation": {
+            "vi": "Ừ nhỉ. Vậy chị về phòng đóng lại đã."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ここで 待[ま]って います。",
+          "kana": "ここで まって います。",
+          "translation": {
+            "vi": "Em đợi chị ở đây ạ."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "いいえ、 時間[じかん]が かかりますから、 お先[さき]に どうぞ。",
+          "kana": "いいえ、 じかんが かかりますから、 おさきに どうぞ。",
+          "translation": {
+            "vi": "Thôi, chị còn lâu, em cứ đi trước đi."
+          },
+          "vocabIds": [
+            "osakini-douzo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l29-wasuremono",
+      "title": {
+        "vi": "Gọi điện hỏi thư viện về chiếc ô bỏ quên"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "toshokan",
+          "name": "図書館[としょかん]の 人[ひと]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません。 きのう そちらに 傘[かさ]を 忘[わす]れて しまったんですが。",
+          "kana": "すみません。 きのう そちらに かさを わすれて しまったんですが。",
+          "grammarIds": [
+            "te-shimaimashita"
+          ],
+          "translation": {
+            "vi": "Xin lỗi, hôm qua em lỡ để quên ô ở thư viện ạ."
+          }
+        },
+        {
+          "speaker": "toshokan",
+          "jp": "どんな 傘[かさ]ですか。",
+          "kana": "どんな かさですか。",
+          "translation": {
+            "vi": "Ô thế nào vậy bạn?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "青[あお]い 傘[かさ]です。 このくらいの…… あ、 電話[でんわ]ですね。 短[みじか]い 傘[かさ]です。",
+          "kana": "あおい かさです。 このくらいの…… あ、 でんわですね。 みじかい かさです。",
+          "translation": {
+            "vi": "Ô màu xanh ạ. Cỡ chừng này… à, đang nói điện thoại mà. Ô ngắn ạ."
+          },
+          "vocabIds": [
+            "konokurai"
+          ]
+        },
+        {
+          "speaker": "toshokan",
+          "jp": "どの辺[へん]に 座[すわ]って いましたか。",
+          "kana": "どのへんに すわって いましたか。",
+          "translation": {
+            "vi": "Bạn ngồi ở khu nào?"
+          },
+          "vocabIds": [
+            "hen"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "確[たし]か 二階[にかい]の 窓側[まどがわ]です。 番号[ばんごう]は 覚[おぼ]えて いません。",
+          "kana": "たしか にかいの まどがわです。 ばんごうは おぼえて いません。",
+          "translation": {
+            "vi": "Nếu em nhớ không nhầm thì ở tầng 2, phía cửa sổ. Số ghế thì em không nhớ ạ."
+          },
+          "vocabIds": [
+            "gawa",
+            "oboete-imasen",
+            "tashika"
+          ]
+        },
+        {
+          "speaker": "toshokan",
+          "jp": "ちょっと 待[ま]ってください。 …… 青[あお]い 傘[かさ]が ありますよ。 名前[なまえ]が 付[つ]いて いますか。",
+          "kana": "ちょっと まってください。 …… あおい かさが ありますよ。 なまえが ついて いますか。",
+          "grammarIds": [
+            "te-imasu-joutai"
+          ],
+          "translation": {
+            "vi": "Bạn đợi chút nhé. … Có một chiếc ô màu xanh đây. Trên ô có gắn tên không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 マイです。 ああ、 よかった。",
+          "kana": "はい、 マイです。 ああ、 よかった。",
+          "translation": {
+            "vi": "Có ạ, tên Mai. Ôi, may quá."
+          },
+          "vocabIds": [
+            "aa-yokatta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l29-repooto",
+      "title": {
+        "vi": "Anh Tanaka gọi cho Mai lúc Mai vừa viết xong báo cáo"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "もしもし、 マイさん。 今[いま] いい？",
+          "kana": "もしもし、 マイさん。 いま いい？",
+          "translation": {
+            "vi": "A lô, Mai à. Giờ nói chuyện được không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん、 大丈夫[だいじょうぶ]。 レポートを 全部[ぜんぶ] 書[か]いて しまったから。",
+          "kana": "うん、 だいじょうぶ。 レポートを ぜんぶ かいて しまったから。",
+          "grammarIds": [
+            "te-shimaimasu"
+          ],
+          "translation": {
+            "vi": "Vâng, được ạ. Em viết xong hết báo cáo rồi."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "いいね。 ぼくは 会社[かいしゃ]の パソコンが 壊[こわ]れて しまったんだ。",
+          "kana": "いいね。 ぼくは かいしゃの パソコンが こわれて しまったんだ。",
+          "grammarIds": [
+            "te-shimaimashita"
+          ],
+          "translation": {
+            "vi": "Thích thế. Máy tính ở công ty của anh thì hỏng mất rồi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 大変[たいへん]。 会議[かいぎ]の 書類[しょるい]は？",
+          "kana": "えっ、 たいへん。 かいぎの しょるいは？",
+          "translation": {
+            "vi": "Ơ, gay nhỉ. Thế tài liệu họp thì sao?"
+          },
+          "vocabIds": [
+            "shorui"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "それは もう コピーして しまったから、 大丈夫[だいじょうぶ]。",
+          "kana": "それは もう コピーして しまったから、 だいじょうぶ。",
+          "grammarIds": [
+            "te-shimaimasu"
+          ],
+          "translation": {
+            "vi": "Cái đó anh phô tô xong hết rồi nên không sao."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ああ、 よかった。",
+          "kana": "ああ、 よかった。",
+          "translation": {
+            "vi": "Ôi, may quá."
+          },
+          "vocabIds": [
+            "aa-yokatta"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/library-forgotten-umbrella-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Chiếc ô bị bỏ quên bên ghế trong thư viện."
+    }
+  }
+}

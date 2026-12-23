@@ -1,0 +1,790 @@
+{
+  "level": "n4",
+  "lesson": 50,
+  "words": [
+    {
+      "id": "mairu",
+      "word": "参[まい]る",
+      "kana": "まいる",
+      "meaning": {
+        "en": "(humble) to go, to come",
+        "vi": "đi, đến (khiêm nhường)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "参[まい]る",
+        "dictionaryKana": "まいる",
+        "masu": "参[まい]ります",
+        "masuKana": "まいります",
+        "te": "参[まい]って",
+        "teKana": "まいって",
+        "nai": "参[まい]らない",
+        "naiKana": "まいらない",
+        "ta": "参[まい]った",
+        "taKana": "まいった"
+      },
+      "hanviet": "THAM",
+      "notes": {
+        "vi": "Khiêm nhường ngữ của 行[い]く, 来[く]る."
+      },
+      "example": {
+        "jp": "私[わたし]は ベトナムから 参[まい]りました。",
+        "kana": "わたしは ベトナムから まいりました。",
+        "translation": {
+          "vi": "Tôi đến từ Việt Nam."
+        }
+      }
+    },
+    {
+      "id": "oru",
+      "word": "おる",
+      "kana": "おる",
+      "meaning": {
+        "en": "(humble) to be",
+        "vi": "ở, có mặt (khiêm nhường)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "おる",
+        "dictionaryKana": "おる",
+        "masu": "おります",
+        "masuKana": "おります",
+        "te": "おって",
+        "teKana": "おって",
+        "nai": "おらない",
+        "naiKana": "おらない",
+        "ta": "おった",
+        "taKana": "おった"
+      },
+      "notes": {
+        "vi": "Khiêm nhường ngữ của いる."
+      },
+      "example": {
+        "jp": "両親[りょうしん]は ベトナムに おります。",
+        "kana": "りょうしんは ベトナムに おります。",
+        "translation": {
+          "vi": "Bố mẹ tôi ở Việt Nam."
+        }
+      }
+    },
+    {
+      "id": "mousu",
+      "word": "申[もう]す",
+      "kana": "もうす",
+      "meaning": {
+        "en": "(humble) to say; to be called",
+        "vi": "nói, tên là (khiêm nhường)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "申[もう]す",
+        "dictionaryKana": "もうす",
+        "masu": "申[もう]します",
+        "masuKana": "もうします",
+        "te": "申[もう]して",
+        "teKana": "もうして",
+        "nai": "申[もう]さない",
+        "naiKana": "もうさない",
+        "ta": "申[もう]した",
+        "taKana": "もうした"
+      },
+      "hanviet": "THÂN",
+      "notes": {
+        "vi": "Khiêm nhường ngữ của 言[い]う."
+      },
+      "example": {
+        "jp": "はじめまして。 マイと 申[もう]します。",
+        "kana": "はじめまして。 マイと もうします。",
+        "translation": {
+          "vi": "Rất vui được gặp quý vị. Tôi tên là Mai."
+        }
+      }
+    },
+    {
+      "id": "itasu",
+      "word": "いたす",
+      "kana": "いたす",
+      "meaning": {
+        "en": "(humble) to do",
+        "vi": "làm (khiêm nhường)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "いたす",
+        "dictionaryKana": "いたす",
+        "masu": "いたします",
+        "masuKana": "いたします",
+        "te": "いたして",
+        "teKana": "いたして",
+        "nai": "いたさない",
+        "naiKana": "いたさない",
+        "ta": "いたした",
+        "taKana": "いたした"
+      },
+      "notes": {
+        "vi": "Khiêm nhường ngữ của する."
+      },
+      "example": {
+        "jp": "私[わたし]が ご案内[あんない]いたします。",
+        "kana": "わたしが ごあんないいたします。",
+        "translation": {
+          "vi": "Tôi xin dẫn đường ạ."
+        }
+      }
+    },
+    {
+      "id": "haikensuru",
+      "word": "拝見[はいけん]する",
+      "kana": "はいけんする",
+      "meaning": {
+        "en": "(humble) to look at, to see",
+        "vi": "xem (khiêm nhường)"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "拝見[はいけん]する",
+        "dictionaryKana": "はいけんする",
+        "masu": "拝見[はいけん]します",
+        "masuKana": "はいけんします",
+        "te": "拝見[はいけん]して",
+        "teKana": "はいけんして",
+        "nai": "拝見[はいけん]しない",
+        "naiKana": "はいけんしない",
+        "ta": "拝見[はいけん]した",
+        "taKana": "はいけんした"
+      },
+      "hanviet": "BÁI KIẾN",
+      "notes": {
+        "vi": "Khiêm nhường ngữ của 見[み]る."
+      },
+      "example": {
+        "jp": "先生[せんせい]の 絵[え]を 拝見[はいけん]しました。",
+        "kana": "せんせいの えを はいけんしました。",
+        "translation": {
+          "vi": "Tôi đã được xem tranh của thầy."
+        }
+      }
+    },
+    {
+      "id": "zonjiru",
+      "word": "存[ぞん]じる",
+      "kana": "ぞんじる",
+      "meaning": {
+        "en": "(humble) to know, to think",
+        "vi": "biết (khiêm nhường)"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "存[ぞん]じる",
+        "dictionaryKana": "ぞんじる",
+        "masu": "存[ぞん]じます",
+        "masuKana": "ぞんじます",
+        "te": "存[ぞん]じて",
+        "teKana": "ぞんじて",
+        "nai": "存[ぞん]じない",
+        "naiKana": "ぞんじない",
+        "ta": "存[ぞん]じた",
+        "taKana": "ぞんじた"
+      },
+      "hanviet": "TỒN",
+      "notes": {
+        "vi": "Khiêm nhường ngữ của 知[し]る. \"Tôi biết\" nói là 存[ぞん]じて おります."
+      },
+      "example": {
+        "jp": "その 方[かた]は 存[ぞん]じません。",
+        "kana": "その かたは ぞんじません。",
+        "translation": {
+          "vi": "Tôi không biết vị đó ạ."
+        }
+      }
+    },
+    {
+      "id": "ukagau-ask",
+      "word": "伺[うかが]う",
+      "kana": "うかがう",
+      "meaning": {
+        "en": "(humble) to ask, to hear, to visit",
+        "vi": "hỏi, nghe, đến thăm (khiêm nhường)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "伺[うかが]う",
+        "dictionaryKana": "うかがう",
+        "masu": "伺[うかが]います",
+        "masuKana": "うかがいます",
+        "te": "伺[うかが]って",
+        "teKana": "うかがって",
+        "nai": "伺[うかが]わない",
+        "naiKana": "うかがわない",
+        "ta": "伺[うかが]った",
+        "taKana": "うかがった"
+      },
+      "hanviet": "TỨ",
+      "notes": {
+        "vi": "Ở bài 39 là \"đến thăm\". Ở đây thêm nghĩa hỏi, nghe."
+      },
+      "example": {
+        "jp": "ちょっと 伺[うかが]いたいんですが。",
+        "kana": "ちょっと うかがいたいんですが。",
+        "translation": {
+          "vi": "Tôi muốn hỏi một chút ạ."
+        }
+      }
+    },
+    {
+      "id": "omeni-kakaru",
+      "word": "お目[め]に かかる",
+      "kana": "おめにかかる",
+      "meaning": {
+        "en": "(humble) to meet",
+        "vi": "gặp (khiêm nhường)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "お目[め]に かかる",
+        "dictionaryKana": "おめにかかる",
+        "masu": "お目[め]に かかります",
+        "masuKana": "おめにかかります",
+        "te": "お目[め]に かかって",
+        "teKana": "おめにかかって",
+        "nai": "お目[め]に かからない",
+        "naiKana": "おめにかからない",
+        "ta": "お目[め]に かかった",
+        "taKana": "おめにかかった"
+      },
+      "hanviet": "MỤC",
+      "notes": {
+        "vi": "Khiêm nhường ngữ của 会[あ]う."
+      },
+      "example": {
+        "jp": "社長[しゃちょう]の 奥様[おくさま]に お目[め]に かかりました。",
+        "kana": "しゃちょうの おくさまに おめに かかりました。",
+        "translation": {
+          "vi": "Tôi đã được gặp phu nhân giám đốc."
+        }
+      }
+    },
+    {
+      "id": "ireru-coffee",
+      "word": "いれる[コーヒーを〜]",
+      "kana": "いれる",
+      "meaning": {
+        "en": "to make [coffee]",
+        "vi": "pha [cà phê]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "いれる[コーヒーを〜]",
+        "dictionaryKana": "いれる",
+        "masu": "いれます[コーヒーを〜]",
+        "masuKana": "いれます",
+        "te": "いれて[コーヒーを〜]",
+        "teKana": "いれて",
+        "nai": "いれない[コーヒーを〜]",
+        "naiKana": "いれない",
+        "ta": "いれた[コーヒーを〜]",
+        "taKana": "いれた"
+      },
+      "example": {
+        "jp": "お客様[きゃくさま]に コーヒーを いれました。",
+        "kana": "おきゃくさまに コーヒーを いれました。",
+        "translation": {
+          "vi": "Tôi pha cà phê mời khách."
+        }
+      }
+    },
+    {
+      "id": "youisuru",
+      "word": "用意[ようい]する",
+      "kana": "よういする",
+      "meaning": {
+        "en": "to prepare",
+        "vi": "chuẩn bị sẵn"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "用意[ようい]する",
+        "dictionaryKana": "よういする",
+        "masu": "用意[ようい]します",
+        "masuKana": "よういします",
+        "te": "用意[ようい]して",
+        "teKana": "よういして",
+        "nai": "用意[ようい]しない",
+        "naiKana": "よういしない",
+        "ta": "用意[ようい]した",
+        "taKana": "よういした"
+      },
+      "hanviet": "DỤNG Ý",
+      "example": {
+        "jp": "お客様[きゃくさま]の 部屋[へや]を 用意[ようい]しました。",
+        "kana": "おきゃくさまの へやを よういしました。",
+        "translation": {
+          "vi": "Tôi đã chuẩn bị phòng cho khách."
+        }
+      }
+    },
+    {
+      "id": "watakushi",
+      "word": "私[わたくし]",
+      "kana": "わたくし",
+      "meaning": {
+        "en": "I (formal, humble)",
+        "vi": "tôi (trang trọng)"
+      },
+      "type": "noun",
+      "hanviet": "TƯ",
+      "notes": {
+        "vi": "Trang trọng hơn わたし."
+      },
+      "example": {
+        "jp": "私[わたくし]が ご説明[せつめい]します。",
+        "kana": "わたくしが ごせつめいします。",
+        "translation": {
+          "vi": "Tôi xin giải thích ạ."
+        }
+      }
+    },
+    {
+      "id": "gaido",
+      "word": "ガイド",
+      "kana": "ガイド",
+      "meaning": {
+        "en": "guide",
+        "vi": "hướng dẫn viên"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "旅行[りょこう]の ガイドを して います。",
+        "kana": "りょこうの ガイドを して います。",
+        "translation": {
+          "vi": "Tôi làm hướng dẫn viên du lịch."
+        }
+      }
+    },
+    {
+      "id": "meeruadoresu",
+      "word": "メールアドレス",
+      "kana": "メールアドレス",
+      "meaning": {
+        "en": "e-mail address",
+        "vi": "địa chỉ email"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "メールアドレスを 教[おし]えてください。",
+        "kana": "メールアドレスを おしえてください。",
+        "translation": {
+          "vi": "Hãy cho tôi biết địa chỉ email."
+        }
+      }
+    },
+    {
+      "id": "sukejuuru",
+      "word": "スケジュール",
+      "kana": "スケジュール",
+      "meaning": {
+        "en": "schedule",
+        "vi": "lịch trình"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "来週[らいしゅう]の スケジュールを お知[し]らせします。",
+        "kana": "らいしゅうの スケジュールを おしらせします。",
+        "translation": {
+          "vi": "Tôi xin thông báo lịch tuần sau."
+        }
+      }
+    },
+    {
+      "id": "saraishuu",
+      "word": "再来週[さらいしゅう]",
+      "kana": "さらいしゅう",
+      "meaning": {
+        "en": "the week after next",
+        "vi": "tuần sau nữa"
+      },
+      "type": "noun",
+      "hanviet": "TÁI LAI CHU",
+      "example": {
+        "jp": "再来週[さらいしゅう] 引[ひ]っ越[こ]します。",
+        "kana": "さらいしゅう ひっこします。",
+        "translation": {
+          "vi": "Tuần sau nữa tôi chuyển nhà."
+        }
+      }
+    },
+    {
+      "id": "saraigetsu",
+      "word": "再来月[さらいげつ]",
+      "kana": "さらいげつ",
+      "meaning": {
+        "en": "the month after next",
+        "vi": "tháng sau nữa"
+      },
+      "type": "noun",
+      "hanviet": "TÁI LAI NGUYỆT",
+      "example": {
+        "jp": "再来月[さらいげつ] 国[くに]へ 帰[かえ]ります。",
+        "kana": "さらいげつ くにへ かえります。",
+        "translation": {
+          "vi": "Tháng sau nữa tôi về nước."
+        }
+      }
+    },
+    {
+      "id": "sarainen",
+      "word": "再来年[さらいねん]",
+      "kana": "さらいねん",
+      "meaning": {
+        "en": "the year after next",
+        "vi": "năm sau nữa"
+      },
+      "type": "noun",
+      "hanviet": "TÁI LAI NIÊN",
+      "example": {
+        "jp": "再来年[さらいねん] 大学[だいがく]を 卒業[そつぎょう]します。",
+        "kana": "さらいねん だいがくを そつぎょうします。",
+        "translation": {
+          "vi": "Năm sau nữa tôi tốt nghiệp đại học."
+        }
+      }
+    },
+    {
+      "id": "hajimeni",
+      "word": "初[はじ]めに",
+      "kana": "はじめに",
+      "meaning": {
+        "en": "first, at the beginning",
+        "vi": "đầu tiên, mở đầu"
+      },
+      "type": "adverb",
+      "hanviet": "SƠ",
+      "example": {
+        "jp": "初[はじ]めに 社長[しゃちょう]が お話[はな]しします。",
+        "kana": "はじめに しゃちょうが おはなしします。",
+        "translation": {
+          "vi": "Mở đầu, giám đốc sẽ phát biểu."
+        }
+      }
+    },
+    {
+      "id": "edotoukyouhakubutsukan",
+      "word": "江戸東京博物館[えどとうきょうはくぶつかん]",
+      "kana": "えどとうきょうはくぶつかん",
+      "meaning": {
+        "en": "Edo-Tokyo Museum",
+        "vi": "Bảo tàng Edo-Tokyo"
+      },
+      "type": "noun",
+      "hanviet": "GIANG HỘ ĐÔNG KINH BÁC VẬT QUÁN",
+      "example": {
+        "jp": "江戸東京博物館[えどとうきょうはくぶつかん]を ご案内[あんない]します。",
+        "kana": "えどとうきょうはくぶつかんを ごあんないします。",
+        "translation": {
+          "vi": "Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo."
+        }
+      }
+    },
+    {
+      "id": "kinchousuru",
+      "word": "緊張[きんちょう]する",
+      "kana": "きんちょうする",
+      "meaning": {
+        "en": "to be nervous",
+        "vi": "căng thẳng, hồi hộp"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "緊張[きんちょう]する",
+        "dictionaryKana": "きんちょうする",
+        "masu": "緊張[きんちょう]します",
+        "masuKana": "きんちょうします",
+        "te": "緊張[きんちょう]して",
+        "teKana": "きんちょうして",
+        "nai": "緊張[きんちょう]しない",
+        "naiKana": "きんちょうしない",
+        "ta": "緊張[きんちょう]した",
+        "taKana": "きんちょうした"
+      },
+      "hanviet": "KHẨN TRƯƠNG",
+      "example": {
+        "jp": "スピーチの まえは 緊張[きんちょう]します。",
+        "kana": "スピーチの まえは きんちょうします。",
+        "translation": {
+          "vi": "Trước khi phát biểu tôi hồi hộp."
+        }
+      }
+    },
+    {
+      "id": "shoukin",
+      "word": "賞金[しょうきん]",
+      "kana": "しょうきん",
+      "meaning": {
+        "en": "prize money",
+        "vi": "tiền thưởng (giải)"
+      },
+      "type": "noun",
+      "hanviet": "THƯỞNG KIM",
+      "example": {
+        "jp": "優勝[ゆうしょう]の 賞金[しょうきん]は 十万円[じゅうまんえん]です。",
+        "kana": "ゆうしょうの しょうきんは じゅうまんえんです。",
+        "translation": {
+          "vi": "Tiền thưởng vô địch là 100.000 yên."
+        }
+      }
+    },
+    {
+      "id": "kirin",
+      "word": "きりん",
+      "kana": "きりん",
+      "meaning": {
+        "en": "giraffe",
+        "vi": "hươu cao cổ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "動物園[どうぶつえん]で きりんを 見[み]ました。",
+        "kana": "どうぶつえんで きりんを みました。",
+        "translation": {
+          "vi": "Tôi đã xem hươu cao cổ ở sở thú."
+        }
+      }
+    },
+    {
+      "id": "koro",
+      "word": "ころ",
+      "kana": "ころ",
+      "meaning": {
+        "en": "when, the time when",
+        "vi": "hồi, thời"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "子[こ]どもの ころ、 きりんが 大好[だいす]きでした。",
+        "kana": "こどもの ころ、 きりんが だいすきでした。",
+        "translation": {
+          "vi": "Hồi nhỏ tôi rất thích hươu cao cổ."
+        }
+      }
+    },
+    {
+      "id": "kanau",
+      "word": "かなう[夢[ゆめ]が〜]",
+      "kana": "かなう",
+      "meaning": {
+        "en": "to come true [dream]",
+        "vi": "thành hiện thực [ước mơ]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "かなう[夢[ゆめ]が〜]",
+        "dictionaryKana": "かなう",
+        "masu": "かないます[夢[ゆめ]が〜]",
+        "masuKana": "かないます",
+        "te": "かなって[夢[ゆめ]が〜]",
+        "teKana": "かなって",
+        "nai": "かなわない[夢[ゆめ]が〜]",
+        "naiKana": "かなわない",
+        "ta": "かなった[夢[ゆめ]が〜]",
+        "taKana": "かなった"
+      },
+      "example": {
+        "jp": "やっと 夢[ゆめ]が かないました。",
+        "kana": "やっと ゆめが かないました。",
+        "translation": {
+          "vi": "Cuối cùng ước mơ của tôi cũng thành hiện thực."
+        }
+      }
+    },
+    {
+      "id": "ouensuru",
+      "word": "応援[おうえん]する",
+      "kana": "おうえんする",
+      "meaning": {
+        "en": "to support, to cheer",
+        "vi": "cổ vũ, ủng hộ"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "応援[おうえん]する",
+        "dictionaryKana": "おうえんする",
+        "masu": "応援[おうえん]します",
+        "masuKana": "おうえんします",
+        "te": "応援[おうえん]して",
+        "teKana": "おうえんして",
+        "nai": "応援[おうえん]しない",
+        "naiKana": "おうえんしない",
+        "ta": "応援[おうえん]した",
+        "taKana": "おうえんした"
+      },
+      "hanviet": "ỨNG VIỆN",
+      "example": {
+        "jp": "家族[かぞく]が いつも 応援[おうえん]して くれます。",
+        "kana": "かぞくが いつも おうえんして くれます。",
+        "translation": {
+          "vi": "Gia đình luôn ủng hộ tôi."
+        }
+      }
+    },
+    {
+      "id": "kokorokara",
+      "word": "心[こころ]から",
+      "kana": "こころから",
+      "meaning": {
+        "en": "from the heart",
+        "vi": "từ tận đáy lòng"
+      },
+      "type": "adverb",
+      "hanviet": "TÂM",
+      "example": {
+        "jp": "心[こころ]から お礼[れい]を 言[い]います。",
+        "kana": "こころから おれいを いいます。",
+        "translation": {
+          "vi": "Tôi xin cảm ơn từ tận đáy lòng."
+        }
+      }
+    },
+    {
+      "id": "kanshasuru",
+      "word": "感謝[かんしゃ]する",
+      "kana": "かんしゃする",
+      "meaning": {
+        "en": "to be grateful, to thank",
+        "vi": "biết ơn, cảm tạ"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "感謝[かんしゃ]する",
+        "dictionaryKana": "かんしゃする",
+        "masu": "感謝[かんしゃ]します",
+        "masuKana": "かんしゃします",
+        "te": "感謝[かんしゃ]して",
+        "teKana": "かんしゃして",
+        "nai": "感謝[かんしゃ]しない",
+        "naiKana": "かんしゃしない",
+        "ta": "感謝[かんしゃ]した",
+        "taKana": "かんしゃした"
+      },
+      "hanviet": "CẢM TẠ",
+      "example": {
+        "jp": "親[おや]に 感謝[かんしゃ]して います。",
+        "kana": "おやに かんしゃして います。",
+        "translation": {
+          "vi": "Tôi biết ơn cha mẹ."
+        }
+      }
+    },
+    {
+      "id": "orei",
+      "word": "[お]礼[れい]",
+      "kana": "[お]れい",
+      "meaning": {
+        "en": "thanks, token of gratitude",
+        "vi": "lời cảm ơn, quà cảm ơn"
+      },
+      "type": "noun",
+      "hanviet": "LỄ",
+      "example": {
+        "jp": "お礼[れい]の 手紙[てがみ]を 書[か]きました。",
+        "kana": "おれいの てがみを かきました。",
+        "translation": {
+          "vi": "Tôi đã viết thư cảm ơn."
+        }
+      }
+    },
+    {
+      "id": "ogenkide-irasshaimasuka",
+      "word": "お元気[げんき]で いらっしゃいますか。",
+      "kana": "おげんきで いらっしゃいますか。",
+      "meaning": {
+        "en": "How are you? (respectful)",
+        "vi": "Thầy/cô/anh/chị có khỏe không ạ?"
+      },
+      "type": "expression",
+      "hanviet": "NGUYÊN KHÍ",
+      "example": {
+        "jp": "先生[せんせい]、 お元気[げんき]で いらっしゃいますか。",
+        "kana": "せんせい、 おげんきで いらっしゃいますか。",
+        "translation": {
+          "vi": "Thầy có khỏe không ạ?"
+        }
+      }
+    },
+    {
+      "id": "meiwakuwo-kakeru",
+      "word": "迷惑[めいわく]を かける",
+      "kana": "めいわくをかける",
+      "meaning": {
+        "en": "to cause trouble",
+        "vi": "làm phiền"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "迷惑[めいわく]を かける",
+        "dictionaryKana": "めいわくをかける",
+        "masu": "迷惑[めいわく]を かけます",
+        "masuKana": "めいわくをかけます",
+        "te": "迷惑[めいわく]を かけて",
+        "teKana": "めいわくをかけて",
+        "nai": "迷惑[めいわく]を かけない",
+        "naiKana": "めいわくをかけない",
+        "ta": "迷惑[めいわく]を かけた",
+        "taKana": "めいわくをかけた"
+      },
+      "hanviet": "MÊ HOẶC",
+      "example": {
+        "jp": "ご迷惑[めいわく]を かけて、 申[もう]し訳[わけ]ありません。",
+        "kana": "ごめいわくを かけて、 もうしわけありません。",
+        "translation": {
+          "vi": "Tôi vô cùng xin lỗi vì đã làm phiền."
+        }
+      }
+    },
+    {
+      "id": "ikasu",
+      "word": "生[い]かす",
+      "kana": "いかす",
+      "meaning": {
+        "en": "to make good use of",
+        "vi": "phát huy, tận dụng"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "生[い]かす",
+        "dictionaryKana": "いかす",
+        "masu": "生[い]かします",
+        "masuKana": "いかします",
+        "te": "生[い]かして",
+        "teKana": "いかして",
+        "nai": "生[い]かさない",
+        "naiKana": "いかさない",
+        "ta": "生[い]かした",
+        "taKana": "いかした"
+      },
+      "hanviet": "SINH",
+      "example": {
+        "jp": "経験[けいけん]を 生[い]かして 働[はたら]きたいです。",
+        "kana": "けいけんを いかして はたらきたいです。",
+        "translation": {
+          "vi": "Tôi muốn làm việc phát huy kinh nghiệm của mình."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "character": "研",
+  "level": "n4",
+  "lesson": 38,
+  "meanings": {
+    "en": [
+      "to polish",
+      "to study"
+    ],
+    "vi": [
+      "mài",
+      "nghiên cứu"
+    ]
+  },
+  "onyomi": [
+    "ケン"
+  ],
+  "kunyomi": [
+    "と.ぐ"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "研究[けんきゅう]",
+      "meaning": {
+        "en": "research",
+        "vi": "nghiên cứu"
+      }
+    },
+    {
+      "word": "研究室[けんきゅうしつ]",
+      "meaning": {
+        "en": "laboratory",
+        "vi": "phòng nghiên cứu"
+      }
+    }
+  ],
+  "hanviet": "NGHIÊN"
+}

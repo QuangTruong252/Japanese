@@ -1,0 +1,42 @@
+{
+  "character": "旅",
+  "level": "n4",
+  "lesson": 49,
+  "meanings": {
+    "en": [
+      "travel",
+      "trip"
+    ],
+    "vi": [
+      "du lịch",
+      "chuyến đi"
+    ]
+  },
+  "onyomi": [
+    "リョ"
+  ],
+  "kunyomi": [
+    "たび"
+  ],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "旅館[りょかん]",
+      "meaning": {
+        "en": "Japanese inn",
+        "vi": "nhà trọ kiểu Nhật"
+      }
+    },
+    {
+      "word": "旅行[りょこう]",
+      "meaning": {
+        "en": "travel",
+        "vi": "du lịch"
+      }
+    }
+  ],
+  "similar": [
+    "族"
+  ],
+  "hanviet": "LỮ"
+}

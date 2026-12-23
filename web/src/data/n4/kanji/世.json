@@ -1,0 +1,40 @@
+{
+  "character": "世",
+  "level": "n4",
+  "lesson": 37,
+  "meanings": {
+    "en": [
+      "world",
+      "generation"
+    ],
+    "vi": [
+      "đời",
+      "thế giới"
+    ]
+  },
+  "onyomi": [
+    "セイ",
+    "セ"
+  ],
+  "kunyomi": [
+    "よ"
+  ],
+  "strokes": 5,
+  "examples": [
+    {
+      "word": "世界[せかい]",
+      "meaning": {
+        "en": "world",
+        "vi": "thế giới"
+      }
+    },
+    {
+      "word": "世紀[せいき]",
+      "meaning": {
+        "en": "century",
+        "vi": "thế kỷ"
+      }
+    }
+  ],
+  "hanviet": "THẾ"
+}

@@ -1,0 +1,959 @@
+{
+  "level": "n4",
+  "number": 38,
+  "title": {
+    "en": "Talking about actions as things",
+    "vi": "Biến hành động thành danh từ"
+  },
+  "jpTitle": "片[かた]づけるのを 忘[わす]れて しまいました",
+  "description": {
+    "en": "Turning verbs into nouns with の: 〜のは, 〜のが, 〜のを 忘れました, 〜のを 知って いますか, and 〜のは N です.",
+    "vi": "Dùng の biến động từ thành danh từ: 〜のは…です, 〜のが…です, 〜のを忘れました, 〜のを知っていますか; nhấn mạnh bằng 〜のは N です."
+  },
+  "grammar": [
+    {
+      "id": "no-wa",
+      "title": {
+        "en": "V のは A です — doing … is …",
+        "vi": "V のは A です — Làm việc … thì …"
+      },
+      "pattern": {
+        "en": "V のは A です",
+        "vi": "V のは A です"
+      },
+      "slots": [
+        "V",
+        "A"
+      ],
+      "explanation": {
+        "en": "Turns a verb into a noun with の, and gives an opinion about that action.",
+        "vi": "Biến việc làm thành danh từ, rồi nhận xét việc đó khó, vui, tốt, nguy hiểm…."
+      },
+      "examples": [
+        {
+          "jp": "朝[あさ] 早[はや]く 起[お]きるのは 気持[きも]ちが いいです。",
+          "marks": [
+            {
+              "text": "朝[あさ] 早[はや]く 起[お]きる",
+              "slot": "V"
+            },
+            {
+              "text": "のは"
+            },
+            {
+              "text": "気持[きも]ちが いい",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "Getting up early in the morning feels good.",
+            "vi": "Dậy sớm buổi sáng thật dễ chịu."
+          }
+        },
+        {
+          "jp": "一人[ひとり]で 赤[あか]ちゃんを 育[そだ]てるのは 大変[たいへん]です。",
+          "marks": [
+            {
+              "text": "一人[ひとり]で 赤[あか]ちゃんを 育[そだ]てる",
+              "slot": "V"
+            },
+            {
+              "text": "のは"
+            },
+            {
+              "text": "大変[たいへん]",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "It's hard to bring up a baby on your own.",
+            "vi": "Một mình nuôi con nhỏ rất vất vả."
+          }
+        },
+        {
+          "jp": "道[みち]で ボールを 投[な]げるのは 危[あぶ]ないです。",
+          "marks": [
+            {
+              "text": "道[みち]で ボールを 投[な]げる",
+              "slot": "V"
+            },
+            {
+              "text": "のは"
+            },
+            {
+              "text": "危[あぶ]ない",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "It's dangerous to throw balls in the street.",
+            "vi": "Ném bóng ngoài đường thì nguy hiểm."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *のは* + tính từ + *です*"
+        ],
+        "usage": [
+          {
+            "text": "Hay đi với các từ nhận xét: 難[むずか]しい, 易[やさ]しい, おもしろい, 楽[たの]しい, 危[あぶ]ない, 大変[たいへん], 気持[きも]ちが いい.",
+            "example": {
+              "jp": "夜[よる] 一人[ひとり]で 歩[ある]くのは 危[あぶ]ないです。",
+              "vi": "Đi một mình ban đêm thì nguy hiểm."
+            }
+          },
+          {
+            "text": "Phải có の thì mới đặt は sau động từ được.",
+            "compare": {
+              "right": "日本語[にほんご]を 話[はな]すのは おもしろいです。",
+              "wrong": "日本語[にほんご]を 話[はな]すは おもしろいです。"
+            }
+          },
+          {
+            "text": "Trong 趣味[しゅみ]は 〜ことです (bài 18) thì dùng こと, không dùng の.",
+            "compare": {
+              "right": "趣味[しゅみ]は 写真[しゃしん]を 撮[と]る ことです。",
+              "wrong": "趣味[しゅみ]は 写真[しゃしん]を 撮[と]るのです。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Danh từ",
+            "Động từ + の"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "旅行[りょこう]*は* 楽[たの]しいです。",
+                  "旅行[りょこう]する*のは* 楽[たの]しいです。"
+                ],
+                [
+                  "料理[りょうり]*は* 難[むずか]しいです。",
+                  "料理[りょうり]を 作[つく]る*のは* 難[むずか]しいです。"
+                ],
+                [
+                  "水泳[すいえい]*は* 体[からだ]に いいです。",
+                  "泳[およ]ぐ*のは* 体[からだ]に いいです。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-ga",
+      "title": {
+        "en": "V のが A です — like / be good at doing",
+        "vi": "V のが A です — Thích, giỏi làm việc gì"
+      },
+      "pattern": {
+        "en": "V のが A です",
+        "vi": "V のが A です"
+      },
+      "slots": [
+        "V",
+        "A"
+      ],
+      "explanation": {
+        "en": "Uses a verb as the thing you like, are good at, or as something done fast or slowly.",
+        "vi": "Nói mình thích, ghét, giỏi, kém việc gì, hoặc ai làm việc gì nhanh, chậm."
+      },
+      "examples": [
+        {
+          "jp": "私[わたし]は 星[ほし]を 見[み]るのが 好[す]きです。",
+          "marks": [
+            {
+              "text": "星[ほし]を 見[み]る",
+              "slot": "V"
+            },
+            {
+              "text": "のが"
+            },
+            {
+              "text": "好[す]き",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "I like looking at the stars.",
+            "vi": "Tôi thích ngắm sao."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんは ごはんを 食[た]べるのが とても 速[はや]いです。",
+          "marks": [
+            {
+              "text": "ごはんを 食[た]べる",
+              "slot": "V"
+            },
+            {
+              "text": "のが"
+            },
+            {
+              "text": "速[はや]い",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "Mr Tanaka eats very fast.",
+            "vi": "Anh Tanaka ăn cơm rất nhanh."
+          }
+        },
+        {
+          "jp": "弟[おとうと]は 部屋[へや]を 片[かた]づけるのが 嫌[きら]いです。",
+          "marks": [
+            {
+              "text": "部屋[へや]を 片[かた]づける",
+              "slot": "V"
+            },
+            {
+              "text": "のが"
+            },
+            {
+              "text": "嫌[きら]い",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "My brother hates tidying his room.",
+            "vi": "Em trai tôi ghét dọn phòng."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *のが* + 好[す]き / 嫌[きら]い / 上手[じょうず] / 下手[へた] / 速[はや]い / 遅[おそ]い + *です*"
+        ],
+        "usage": [
+          {
+            "text": "Trước 好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた] là が nên động từ cũng dùng のが.",
+            "compare": {
+              "right": "母[はは]は 話[はな]すのが 上手[じょうず]です。",
+              "wrong": "母[はは]は 話[はな]すのを 上手[じょうず]です。"
+            }
+          },
+          {
+            "text": "Nói \"ai làm việc gì nhanh, chậm\" thì cũng dùng のが.",
+            "example": {
+              "jp": "妹[いもうと]は 歩[ある]くのが 遅[おそ]いです。",
+              "vi": "Em gái tôi đi chậm."
+            }
+          },
+          {
+            "text": "Tính từ khác thường dùng のは như ở phần trên.",
+            "example": {
+              "jp": "漢字[かんじ]を 覚[おぼ]えるのは 大変[たいへん]です。",
+              "vi": "Nhớ chữ Hán rất vất vả."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Danh từ",
+            "Động từ + の"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "花[はな]*が* 好[す]きです。",
+                  "花[はな]を 育[そだ]てる*のが* 好[す]きです。"
+                ],
+                [
+                  "歌[うた]*が* 上手[じょうず]です。",
+                  "歌[うた]を 歌[うた]う*のが* 上手[じょうず]です。"
+                ],
+                [
+                  "足[あし]*が* 速[はや]いです。",
+                  "食[た]べる*のが* 速[はや]いです。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-o-wasuremashita",
+      "title": {
+        "en": "V のを 忘れました — forgot to do",
+        "vi": "V のを 忘[わす]れました — Quên làm"
+      },
+      "pattern": {
+        "en": "V のを 忘[わす]れました",
+        "vi": "V のを 忘[わす]れました"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that you forgot to do something you were supposed to do.",
+        "vi": "Nói mình quên không làm một việc đáng lẽ phải làm."
+      },
+      "examples": [
+        {
+          "jp": "牛乳[ぎゅうにゅう]を 買[か]うのを 忘[わす]れました。",
+          "marks": [
+            {
+              "text": "牛乳[ぎゅうにゅう]を 買[か]う",
+              "slot": "V"
+            },
+            {
+              "text": "のを 忘[わす]れました"
+            }
+          ],
+          "translation": {
+            "en": "I forgot to buy milk.",
+            "vi": "Tôi quên mua sữa."
+          }
+        },
+        {
+          "jp": "友達[ともだち]の 誕生日[たんじょうび]に 電話[でんわ]するのを 忘[わす]れました。",
+          "marks": [
+            {
+              "text": "友達[ともだち]の 誕生日[たんじょうび]に 電話[でんわ]する",
+              "slot": "V"
+            },
+            {
+              "text": "のを 忘[わす]れました"
+            }
+          ],
+          "translation": {
+            "en": "I forgot to call my friend on their birthday.",
+            "vi": "Tôi quên gọi điện vào ngày sinh nhật bạn."
+          }
+        },
+        {
+          "jp": "出[で]かけるとき、 窓[まど]を 閉[し]めるのを 忘[わす]れて しまいました。",
+          "marks": [
+            {
+              "text": "窓[まど]を 閉[し]める",
+              "slot": "V"
+            },
+            {
+              "text": "のを 忘[わす]れて"
+            }
+          ],
+          "translation": {
+            "en": "I forgot to close the window when I went out.",
+            "vi": "Lúc ra ngoài tôi quên mất không đóng cửa sổ."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *のを* *忘[わす]れました*"
+        ],
+        "usage": [
+          {
+            "text": "Quên không làm thì dùng thể từ điển.",
+            "example": {
+              "jp": "電話[でんわ]するのを 忘[わす]れました。",
+              "vi": "Tôi quên gọi điện."
+            }
+          },
+          {
+            "text": "Dùng thể た thì nghĩa khác: quên mất là mình đã làm rồi.",
+            "example": {
+              "jp": "電話[でんわ]したのを 忘[わす]れました。",
+              "vi": "Tôi quên mất là mình đã gọi rồi."
+            }
+          },
+          {
+            "text": "Lỡ quên, thấy áy náy thì nói 忘[わす]れて しまいました.",
+            "example": {
+              "jp": "すみません、 はんこを 押[お]すのを 忘[わす]れて しまいました。",
+              "vi": "Xin lỗi, tôi quên mất không đóng dấu."
+            }
+          },
+          {
+            "text": "Nhắc người khác nhớ làm thì nói thế này.",
+            "example": {
+              "jp": "電源[でんげん]を 切[き]るのを 忘[わす]れないでください。",
+              "vi": "Đừng quên tắt nguồn nhé."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Quên đồ",
+            "Quên làm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "宿題[しゅくだい]*を* 忘[わす]れました。",
+                  "宿題[しゅくだい]を する*のを* *忘[わす]れました*。"
+                ],
+                [
+                  "かぎ*を* 忘[わす]れました。",
+                  "かぎを 掛[か]ける*のを* *忘[わす]れました*。"
+                ],
+                [
+                  "薬[くすり]*を* 忘[わす]れました。",
+                  "薬[くすり]を 飲[の]む*のを* *忘[わす]れました*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-o-shitte-imasuka",
+      "title": {
+        "en": "〜のを 知って いますか — do you know that …",
+        "vi": "〜のを 知[し]って いますか — Có biết chuyện … không"
+      },
+      "pattern": {
+        "en": "S のを 知[し]って いますか",
+        "vi": "S のを 知[し]って いますか"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Asks whether the listener knows that something is the case.",
+        "vi": "Hỏi người nghe đã biết một chuyện nào đó chưa."
+      },
+      "examples": [
+        {
+          "jp": "駅前[えきまえ]に 大[おお]きな スーパーが できたのを 知[し]って いますか。",
+          "marks": [
+            {
+              "text": "駅前[えきまえ]に 大[おお]きな スーパーが できた",
+              "slot": "S"
+            },
+            {
+              "text": "のを 知[し]って いますか"
+            }
+          ],
+          "translation": {
+            "en": "Did you know that a big supermarket has opened in front of the station?",
+            "vi": "Bạn có biết trước ga mới mở siêu thị lớn không?"
+          }
+        },
+        {
+          "jp": "大川[おおかわ]さんが 入院[にゅういん]したのを 知[し]って いますか。",
+          "marks": [
+            {
+              "text": "大川[おおかわ]さんが 入院[にゅういん]した",
+              "slot": "S"
+            },
+            {
+              "text": "のを 知[し]って いますか"
+            }
+          ],
+          "translation": {
+            "en": "Did you know that Ms Okawa is in hospital?",
+            "vi": "Bạn có biết chị Ookawa nhập viện không?"
+          }
+        },
+        {
+          "jp": "あの 二人[ふたり]が 双子[ふたご]なのを 知[し]って いますか。",
+          "marks": [
+            {
+              "text": "あの 二人[ふたり]が 双子[ふたご]な",
+              "slot": "S"
+            },
+            {
+              "text": "のを 知[し]って いますか"
+            }
+          ],
+          "translation": {
+            "en": "Did you know that those two are twins?",
+            "vi": "Bạn có biết hai người đó là sinh đôi không?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *のを* *知[し]って* *いますか*",
+          "A な, N + *なのを* *知[し]って* *いますか*"
+        ],
+        "usage": [
+          {
+            "text": "Trả lời \"tôi không biết\" (giờ mới nghe) thì dùng 知[し]りませんでした, không dùng 知[し]りません.",
+            "example": {
+              "jp": "会議[かいぎ]が 三時[さんじ]からなのを 知[し]って いますか。…いいえ、 知[し]りませんでした。",
+              "vi": "Bạn có biết họp từ 3 giờ không? — Không, giờ tôi mới biết."
+            }
+          },
+          {
+            "text": "Người làm việc đó đi với が. Đổi sang は thì thành hỏi chính người đó có biết không.",
+            "example": {
+              "jp": "森[もり]先生[せんせい]が 退院[たいいん]したのを 知[し]って いますか。",
+              "vi": "Bạn có biết thầy Mori đã ra viện không?"
+            }
+          },
+          {
+            "text": "Danh từ và tính từ な thì có thêm な trước の.",
+            "example": {
+              "jp": "この 町[まち]が 有名[ゆうめい]なのを 知[し]って いますか。",
+              "vi": "Bạn có biết thị trấn này nổi tiếng không?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Chuyện muốn hỏi",
+            "Câu hỏi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "田中[たなか]さんは 結婚[けっこん]します。",
+                  "田中[たなか]さんが 結婚[けっこん]する*のを* *知[し]って* *いますか*。"
+                ],
+                [
+                  "あの 店[みせ]は 安[やす]いです。",
+                  "あの 店[みせ]が 安[やす]い*のを* *知[し]って* *いますか*。"
+                ],
+                [
+                  "学校[がっこう]は 休[やす]みです。",
+                  "学校[がっこう]が 休[やす]み*なのを* *知[し]って* *いますか*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "no-wa-n-desu",
+      "title": {
+        "en": "〜のは N です — it is N that …",
+        "vi": "〜のは N です — Cái mà, người mà, nơi mà … là N"
+      },
+      "pattern": {
+        "en": "〜のは N です",
+        "vi": "〜のは N です"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Puts the important information at the end of the sentence. の stands for a person, place, thing or time.",
+        "vi": "Để thông tin quan trọng nhất xuống cuối câu cho nổi bật. の thay cho người, đồ, nơi, lúc."
+      },
+      "examples": [
+        {
+          "jp": "私[わたし]が 日本語[にほんご]の 勉強[べんきょう]を 始[はじ]めたのは おととしです。",
+          "marks": [
+            {
+              "text": "私[わたし]が 日本語[にほんご]の 勉強[べんきょう]を 始[はじ]めた"
+            },
+            {
+              "text": "のは"
+            },
+            {
+              "text": "おととし",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "It was the year before last that I started studying Japanese.",
+            "vi": "Tôi bắt đầu học tiếng Nhật là từ năm kia."
+          }
+        },
+        {
+          "jp": "この 花瓶[かびん]を 壊[こわ]したのは 弟[おとうと]です。",
+          "marks": [
+            {
+              "text": "この 花瓶[かびん]を 壊[こわ]した"
+            },
+            {
+              "text": "のは"
+            },
+            {
+              "text": "弟[おとうと]",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "It was my little brother who broke this vase.",
+            "vi": "Người làm vỡ lọ hoa này là em trai tôi."
+          }
+        },
+        {
+          "jp": "今[いま] いちばん 欲[ほ]しいのは 休[やす]みです。",
+          "marks": [
+            {
+              "text": "今[いま] いちばん 欲[ほ]しい"
+            },
+            {
+              "text": "のは"
+            },
+            {
+              "text": "休[やす]み",
+              "slot": "N"
+            }
+          ],
+          "translation": {
+            "en": "What I want most now is a holiday.",
+            "vi": "Thứ tôi muốn nhất bây giờ là ngày nghỉ."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *のは* + N *です*",
+          "A な + *な* + *のは* + N *です*"
+        ],
+        "usage": [
+          {
+            "text": "Trong phần trước のは, chủ ngữ đi với が.",
+            "compare": {
+              "right": "私[わたし]が 生[う]まれたのは 小[ちい]さな 村[むら]です。",
+              "wrong": "私[わたし]は 生[う]まれたのは 小[ちい]さな 村[むら]です。"
+            }
+          },
+          {
+            "text": "Hay dùng để sửa lại cho đúng.",
+            "example": {
+              "jp": "電話[でんわ]したのは 田中[たなか]さんですか。…いいえ、 私[わたし]です。",
+              "vi": "Người gọi điện là anh Tanaka à? — Không, là tôi."
+            }
+          },
+          {
+            "text": "Tính từ な thì thêm な trước のは.",
+            "example": {
+              "jp": "大切[たいせつ]なのは 毎日[まいにち] 続[つづ]ける ことです。",
+              "vi": "Điều quan trọng là làm đều đặn mỗi ngày."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu thường",
+            "Nhấn mạnh phần cuối"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "私[わたし]は 日本[にほん]で 生[う]まれました。",
+                  "生[う]まれた*のは* 日本[にほん]*です*。"
+                ],
+                [
+                  "大阪[おおさか]が いちばん 好[す]きです。",
+                  "いちばん 好[す]きな*のは* 大阪[おおさか]*です*。"
+                ],
+                [
+                  "来週[らいしゅう] 退院[たいいん]します。",
+                  "退院[たいいん]する*のは* 来週[らいしゅう]*です*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l38-kenkyuushitsu",
+      "title": {
+        "vi": "Dọn phòng nghiên cứu giúp thầy Mori"
+      },
+      "roles": [
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "マイさん、 この 本[ほん]を 本棚[ほんだな]に 並[なら]べて くれますか。",
+          "kana": "マイさん、 この ほんを ほんだなに ならべて くれますか。",
+          "translation": {
+            "vi": "Mai này, em xếp giúp thầy mấy cuốn sách này lên giá nhé?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 …… 先生[せんせい]の 研究室[けんきゅうしつ]は いつも きちんと 片[かた]づいて いますね。 気持[きも]ちが いいです。",
+          "kana": "はい。 …… せんせいの けんきゅうしつは いつも きちんと かたづいて いますね。 きもちが いいです。",
+          "translation": {
+            "vi": "Vâng ạ. … Phòng nghiên cứu của thầy lúc nào cũng gọn gàng, dễ chịu thật đấy ạ."
+          },
+          "vocabIds": [
+            "kimochiga-ii",
+            "kenkyuushitsu",
+            "kichinto"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "整理[せいり]するのが 好[す]きなんです。 片[かた]づいて いないと、 気持[きも]ちが 悪[わる]いですから。",
+          "kana": "せいりするのが すきなんです。 かたづいて いないと、 きもちが わるいですから。",
+          "grammarIds": [
+            "no-ga"
+          ],
+          "translation": {
+            "vi": "Thầy thích sắp xếp mà. Không gọn gàng là thầy thấy khó chịu."
+          },
+          "vocabIds": [
+            "kimochiga-warui",
+            "seirisuru"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "私[わたし]は 片[かた]づけるのが 下手[へた]です。 何[なに]か いい 方法[ほうほう]は ありますか。",
+          "kana": "わたしは かたづけるのが へたです。 なにか いい ほうほうは ありますか。",
+          "grammarIds": [
+            "no-ga"
+          ],
+          "translation": {
+            "vi": "Em thì dọn dẹp kém lắm. Có cách nào hay không ạ?"
+          },
+          "vocabIds": [
+            "houhou"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "大切[たいせつ]なのは 使[つか]った 物[もの]を すぐ 戻[もど]す ことです。",
+          "kana": "たいせつなのは つかった ものを すぐ もどす ことです。",
+          "grammarIds": [
+            "no-wa-n-desu"
+          ],
+          "translation": {
+            "vi": "Điều quan trọng là dùng xong thì cất lại ngay."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "そうですね。 …… あ、 いけない。 書類[しょるい]に はんこを 押[お]すのを 忘[わす]れました。",
+          "kana": "そうですね。 …… あ、 いけない。 しょるいに はんこを おすのを わすれました。",
+          "grammarIds": [
+            "no-o-wasuremashita"
+          ],
+          "translation": {
+            "vi": "Vâng ạ. … Ối, chết rồi! Em quên đóng dấu vào giấy tờ."
+          },
+          "vocabIds": [
+            "a-ikenai",
+            "hanko",
+            "osu-hanko"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "急[いそ]がなくても いいですよ。 受付[うけつけ]は 五時[ごじ]までです。",
+          "kana": "いそがなくても いいですよ。 うけつけは ごじまでです。",
+          "translation": {
+            "vi": "Không cần vội đâu. Phòng tiếp nhận mở đến 5 giờ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 じゃ、 お先[さき]に 失礼[しつれい]します。",
+          "kana": "はい。 じゃ、 おさきに しつれいします。",
+          "translation": {
+            "vi": "Vâng. Vậy em xin phép về trước ạ."
+          },
+          "vocabIds": [
+            "osakini-shitsureishimasu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l38-futago",
+      "title": {
+        "vi": "Mai nghe kể về cặp sinh đôi nhà chị Ookawa"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さんは 小[ちい]さな 赤[あか]ちゃんの 世話[せわ]を した ことが ありますか。",
+          "kana": "おおかわさんは ちいさな あかちゃんの せわを した ことが ありますか。",
+          "translation": {
+            "vi": "Chị Ookawa đã bao giờ chăm em bé còn nhỏ chưa ạ?"
+          },
+          "vocabIds": [
+            "chiisana",
+            "akachan"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ。 姉[あね]が 双子[ふたご]を 育[そだ]てて いますから。 二人[ふたり]の 世話[せわ]を するのは 大変[たいへん]ですよ。",
+          "kana": "ええ。 あねが ふたごを そだてて いますから。 ふたりの せわを するのは たいへんですよ。",
+          "grammarIds": [
+            "no-wa"
+          ],
+          "translation": {
+            "vi": "Rồi. Chị gái chị nuôi cặp sinh đôi mà. Chăm hai đứa vất vả lắm."
+          },
+          "vocabIds": [
+            "futago",
+            "sewawo-suru"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "顔[かお]は 似[に]て いますか。",
+          "kana": "かおは にて いますか。",
+          "translation": {
+            "vi": "Mặt hai bé có giống nhau không ạ?"
+          },
+          "vocabIds": [
+            "nite-imasu"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "とても 似[に]て います。 でも、 性格[せいかく]は 違[ちが]いますね。 双子[ふたご]の お姉[ねえ]さんは おとなしいです。 妹[いもうと]は 気[き]が 強[つよ]いです。",
+          "kana": "とても にて います。 でも、 せいかくは ちがいますね。 ふたごの おねえさんは おとなしいです。 いもうとは きが つよいです。",
+          "translation": {
+            "vi": "Giống lắm. Nhưng tính thì khác. Đứa chị thì hiền, đứa em cá tính mạnh."
+          },
+          "vocabIds": [
+            "futago",
+            "nite-imasu",
+            "seikaku",
+            "otonashii",
+            "kiga-tsuyoi"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "大[おお]きな 声[こえ]を 出[だ]すのは 妹[いもうと]さんですか。",
+          "kana": "おおきな こえを だすのは いもうとさんですか。",
+          "grammarIds": [
+            "no-wa-n-desu"
+          ],
+          "translation": {
+            "vi": "Vậy bé hay la to là cô em ạ?"
+          },
+          "vocabIds": [
+            "ookina"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "いいえ、 お姉[ねえ]さんなんです。 不思議[ふしぎ]でしょう？",
+          "kana": "いいえ、 おねえさんなんです。 ふしぎでしょう？",
+          "translation": {
+            "vi": "Không, là cô chị cơ. Lạ nhỉ?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l38-shiranakatta",
+      "title": {
+        "vi": "Tin trong cuốn thông báo chuyền tay"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "駅前[えきまえ]の 「はる」という 店[みせ]が 今月[こんげつ]で 終[お]わるのを 知[し]って いますか。",
+          "kana": "えきまえの 「はる」という みせが こんげつで おわるのを しって いますか。",
+          "grammarIds": [
+            "no-o-shitte-imasuka"
+          ],
+          "translation": {
+            "vi": "Quán tên là \"Haru\" trước ga hết tháng này là đóng cửa, em biết chưa?"
+          },
+          "vocabIds": [
+            "toiu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 知[し]りませんでした。 どうして わかったんですか。",
+          "kana": "えっ、 しりませんでした。 どうして わかったんですか。",
+          "translation": {
+            "vi": "Ơ, em không biết. Sao chị biết ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "近所[きんじょ]の 回覧[かいらん]に 書[か]いて ありました。",
+          "kana": "きんじょの かいらんに かいて ありました。",
+          "translation": {
+            "vi": "Trong tập thông báo của khu phố có ghi."
+          },
+          "vocabIds": [
+            "kairan"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ああ、 残念[ざんねん]です。 あの 店[みせ]で ケーキを 食[た]べるのが 好[す]きだったんです。",
+          "kana": "ああ、 ざんねんです。 あの みせで ケーキを たべるのが すきだったんです。",
+          "grammarIds": [
+            "no-ga"
+          ],
+          "translation": {
+            "vi": "Ôi, tiếc quá. Em thích ăn bánh ở quán đó lắm."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "じゃ、 金曜日[きんようび]の 夜[よる]、 いっしょに 行[い]きませんか。",
+          "kana": "じゃ、 きんようびの よる、 いっしょに いきませんか。",
+          "translation": {
+            "vi": "Vậy tối thứ Sáu mình cùng đi nhé?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 ぜひ。 予約[よやく]するのを 忘[わす]れないで くださいね。",
+          "kana": "はい、 ぜひ。 よやくするのを わすれないで くださいね。",
+          "grammarIds": [
+            "no-o-wasuremashita"
+          ],
+          "translation": {
+            "vi": "Vâng, em đi ạ. Chị đừng quên đặt chỗ nhé."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/tidying-research-room-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai giúp thầy Mori dọn phòng nghiên cứu."
+    }
+  }
+}

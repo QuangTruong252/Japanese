@@ -1,0 +1,1073 @@
+{
+  "level": "n4",
+  "lesson": 41,
+  "words": [
+    {
+      "id": "itadaku-receive",
+      "word": "いただく",
+      "kana": "いただく",
+      "meaning": {
+        "en": "(humble) to receive",
+        "vi": "nhận (từ người trên)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "いただく",
+        "dictionaryKana": "いただく",
+        "masu": "いただきます",
+        "masuKana": "いただきます",
+        "te": "いただいて",
+        "teKana": "いただいて",
+        "nai": "いただかない",
+        "naiKana": "いただかない",
+        "ta": "いただいた",
+        "taKana": "いただいた"
+      },
+      "notes": {
+        "vi": "Cách nói khiêm nhường của もらう."
+      },
+      "example": {
+        "jp": "先生[せんせい]に 本[ほん]を いただきました。",
+        "kana": "せんせいに ほんを いただきました。",
+        "translation": {
+          "vi": "Tôi được thầy tặng sách."
+        }
+      }
+    },
+    {
+      "id": "kudasaru-give",
+      "word": "くださる",
+      "kana": "くださる",
+      "meaning": {
+        "en": "(respectful) to give (me)",
+        "vi": "cho, tặng (tôi) (người trên cho)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "くださる",
+        "dictionaryKana": "くださる",
+        "masu": "くださいます",
+        "masuKana": "くださいます",
+        "te": "くださって",
+        "teKana": "くださって",
+        "nai": "くださらない",
+        "naiKana": "くださらない",
+        "ta": "くださった",
+        "taKana": "くださった"
+      },
+      "notes": {
+        "vi": "Cách nói kính trọng của くれる. Thể ます là くださいます, không phải くださります."
+      },
+      "example": {
+        "jp": "部長[ぶちょう]が お土産[みやげ]を くださいました。",
+        "kana": "ぶちょうが おみやげを くださいました。",
+        "translation": {
+          "vi": "Trưởng ban đã cho tôi quà."
+        }
+      }
+    },
+    {
+      "id": "yaru-give",
+      "word": "やる",
+      "kana": "やる",
+      "meaning": {
+        "en": "to give (to a younger person, animal, plant)",
+        "vi": "cho (em nhỏ, con vật, cây)"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "やる",
+        "dictionaryKana": "やる",
+        "masu": "やります",
+        "masuKana": "やります",
+        "te": "やって",
+        "teKana": "やって",
+        "nai": "やらない",
+        "naiKana": "やらない",
+        "ta": "やった",
+        "taKana": "やった"
+      },
+      "notes": {
+        "vi": "Nói với người ngoài về trẻ con thì dùng あげる cho lịch sự."
+      },
+      "example": {
+        "jp": "毎朝[まいあさ] 鳥[とり]に えさを やります。",
+        "kana": "まいあさ とりに えさを やります。",
+        "translation": {
+          "vi": "Sáng nào tôi cũng cho chim ăn."
+        }
+      }
+    },
+    {
+      "id": "ageru-raise",
+      "word": "上[あ]げる",
+      "kana": "あげる",
+      "meaning": {
+        "en": "to raise, to lift",
+        "vi": "nâng lên, tăng"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "上[あ]げる",
+        "dictionaryKana": "あげる",
+        "masu": "上[あ]げます",
+        "masuKana": "あげます",
+        "te": "上[あ]げて",
+        "teKana": "あげて",
+        "nai": "上[あ]げない",
+        "naiKana": "あげない",
+        "ta": "上[あ]げた",
+        "taKana": "あげた"
+      },
+      "hanviet": "THƯỢNG",
+      "example": {
+        "jp": "部屋[へや]の 温度[おんど]を 上[あ]げてください。",
+        "kana": "へやの おんどを あげてください。",
+        "translation": {
+          "vi": "Hãy tăng nhiệt độ phòng."
+        }
+      }
+    },
+    {
+      "id": "sageru",
+      "word": "下[さ]げる",
+      "kana": "さげる",
+      "meaning": {
+        "en": "to lower",
+        "vi": "hạ xuống, giảm"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "下[さ]げる",
+        "dictionaryKana": "さげる",
+        "masu": "下[さ]げます",
+        "masuKana": "さげます",
+        "te": "下[さ]げて",
+        "teKana": "さげて",
+        "nai": "下[さ]げない",
+        "naiKana": "さげない",
+        "ta": "下[さ]げた",
+        "taKana": "さげた"
+      },
+      "hanviet": "HẠ",
+      "example": {
+        "jp": "テレビの 音[おと]を 下[さ]げました。",
+        "kana": "テレビの おとを さげました。",
+        "translation": {
+          "vi": "Tôi đã vặn nhỏ tiếng tivi."
+        }
+      }
+    },
+    {
+      "id": "shinsetsuni-suru",
+      "word": "親切[しんせつ]に する",
+      "kana": "しんせつにする",
+      "meaning": {
+        "en": "to be kind to",
+        "vi": "đối xử tử tế"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "親切[しんせつ]に する",
+        "dictionaryKana": "しんせつにする",
+        "masu": "親切[しんせつ]に します",
+        "masuKana": "しんせつにします",
+        "te": "親切[しんせつ]に して",
+        "teKana": "しんせつにして",
+        "nai": "親切[しんせつ]に しない",
+        "naiKana": "しんせつにしない",
+        "ta": "親切[しんせつ]に した",
+        "taKana": "しんせつにした"
+      },
+      "hanviet": "THÂN THIẾT",
+      "example": {
+        "jp": "お年寄[としよ]りに 親切[しんせつ]に して います。",
+        "kana": "おとしよりに しんせつに して います。",
+        "translation": {
+          "vi": "Tôi luôn đối xử tử tế với người già."
+        }
+      }
+    },
+    {
+      "id": "kawaii",
+      "word": "かわいい",
+      "kana": "かわいい",
+      "meaning": {
+        "en": "cute, lovely",
+        "vi": "dễ thương"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "妹[いもうと]の 犬[いぬ]は とても かわいいです。",
+        "kana": "いもうとの いぬは とても かわいいです。",
+        "translation": {
+          "vi": "Con chó của em gái tôi rất dễ thương."
+        }
+      }
+    },
+    {
+      "id": "oiwai",
+      "word": "お祝[いわ]い",
+      "kana": "おいわい",
+      "meaning": {
+        "en": "celebration, congratulatory gift",
+        "vi": "quà mừng, sự chúc mừng"
+      },
+      "type": "noun",
+      "hanviet": "CHÚC",
+      "example": {
+        "jp": "結婚[けっこん]の お祝[いわ]いに 何[なに]を あげましょうか。",
+        "kana": "けっこんの おいわいに なにを あげましょうか。",
+        "translation": {
+          "vi": "Mình tặng gì mừng cưới nhỉ?"
+        }
+      }
+    },
+    {
+      "id": "otoshidama",
+      "word": "お年玉[としだま]",
+      "kana": "おとしだま",
+      "meaning": {
+        "en": "New Year's gift of money",
+        "vi": "tiền mừng tuổi"
+      },
+      "type": "noun",
+      "hanviet": "NIÊN NGỌC",
+      "example": {
+        "jp": "子[こ]どもに お年玉[としだま]を あげました。",
+        "kana": "こどもに おとしだまを あげました。",
+        "translation": {
+          "vi": "Tôi mừng tuổi cho bọn trẻ."
+        }
+      }
+    },
+    {
+      "id": "omimai",
+      "word": "[お]見舞[みま]い",
+      "kana": "[お]みまい",
+      "meaning": {
+        "en": "visit or gift to a sick person",
+        "vi": "thăm người ốm, quà thăm bệnh"
+      },
+      "type": "noun",
+      "hanviet": "KIẾN VŨ",
+      "example": {
+        "jp": "友達[ともだち]の お見舞[みま]いに 行[い]きました。",
+        "kana": "ともだちの おみまいに いきました。",
+        "translation": {
+          "vi": "Tôi đi thăm bạn ốm."
+        }
+      }
+    },
+    {
+      "id": "kyoumi",
+      "word": "興味[きょうみ]",
+      "kana": "きょうみ",
+      "meaning": {
+        "en": "interest",
+        "vi": "sự quan tâm, hứng thú"
+      },
+      "type": "noun",
+      "hanviet": "HỨNG VỊ",
+      "example": {
+        "jp": "私[わたし]は 日本[にほん]の 歴史[れきし]に 興味[きょうみ]が あります。",
+        "kana": "わたしは にほんの れきしに きょうみが あります。",
+        "translation": {
+          "vi": "Tôi quan tâm đến lịch sử Nhật Bản."
+        }
+      }
+    },
+    {
+      "id": "jouhou",
+      "word": "情報[じょうほう]",
+      "kana": "じょうほう",
+      "meaning": {
+        "en": "information",
+        "vi": "thông tin"
+      },
+      "type": "noun",
+      "hanviet": "TÌNH BÁO",
+      "example": {
+        "jp": "インターネットで 情報[じょうほう]を 集[あつ]めます。",
+        "kana": "インターネットで じょうほうを あつめます。",
+        "translation": {
+          "vi": "Tôi tìm thông tin trên mạng."
+        }
+      }
+    },
+    {
+      "id": "bunpou",
+      "word": "文法[ぶんぽう]",
+      "kana": "ぶんぽう",
+      "meaning": {
+        "en": "grammar",
+        "vi": "ngữ pháp"
+      },
+      "type": "noun",
+      "hanviet": "VĂN PHÁP",
+      "example": {
+        "jp": "日本語[にほんご]の 文法[ぶんぽう]は 難[むずか]しいですか。",
+        "kana": "にほんごの ぶんぽうは むずかしいですか。",
+        "translation": {
+          "vi": "Ngữ pháp tiếng Nhật có khó không?"
+        }
+      }
+    },
+    {
+      "id": "hatsuon",
+      "word": "発音[はつおん]",
+      "kana": "はつおん",
+      "meaning": {
+        "en": "pronunciation",
+        "vi": "phát âm"
+      },
+      "type": "noun",
+      "hanviet": "PHÁT ÂM",
+      "example": {
+        "jp": "先生[せんせい]に 発音[はつおん]を 直[なお]して いただきました。",
+        "kana": "せんせいに はつおんを なおして いただきました。",
+        "translation": {
+          "vi": "Tôi được thầy sửa phát âm cho."
+        }
+      }
+    },
+    {
+      "id": "saru",
+      "word": "猿[さる]",
+      "kana": "さる",
+      "meaning": {
+        "en": "monkey",
+        "vi": "con khỉ"
+      },
+      "type": "noun",
+      "hanviet": "VIÊN",
+      "example": {
+        "jp": "山[やま]で 猿[さる]を 見[み]ました。",
+        "kana": "やまで さるを みました。",
+        "translation": {
+          "vi": "Tôi nhìn thấy khỉ trên núi."
+        }
+      }
+    },
+    {
+      "id": "esa",
+      "word": "えさ",
+      "kana": "えさ",
+      "meaning": {
+        "en": "feed, bait",
+        "vi": "thức ăn cho động vật"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "猫[ねこ]に えさを やるのを 忘[わす]れました。",
+        "kana": "ねこに えさを やるのを わすれました。",
+        "translation": {
+          "vi": "Tôi quên cho mèo ăn."
+        }
+      }
+    },
+    {
+      "id": "omocha",
+      "word": "おもちゃ",
+      "kana": "おもちゃ",
+      "meaning": {
+        "en": "toy",
+        "vi": "đồ chơi"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "息子[むすこ]は 車[くるま]の おもちゃが 好[す]きです。",
+        "kana": "むすこは くるまの おもちゃが すきです。",
+        "translation": {
+          "vi": "Con trai tôi thích ô tô đồ chơi."
+        }
+      }
+    },
+    {
+      "id": "ehon",
+      "word": "絵本[えほん]",
+      "kana": "えほん",
+      "meaning": {
+        "en": "picture book",
+        "vi": "sách tranh (cho trẻ)"
+      },
+      "type": "noun",
+      "hanviet": "HỘI BẢN",
+      "example": {
+        "jp": "寝[ね]る まえに 子[こ]どもに 絵本[えほん]を 読[よ]みます。",
+        "kana": "ねる まえに こどもに えほんを よみます。",
+        "translation": {
+          "vi": "Trước khi ngủ tôi đọc sách tranh cho con."
+        }
+      }
+    },
+    {
+      "id": "ehagaki",
+      "word": "絵[え]はがき",
+      "kana": "えはがき",
+      "meaning": {
+        "en": "picture postcard",
+        "vi": "bưu thiếp có hình"
+      },
+      "type": "noun",
+      "hanviet": "HỘI",
+      "example": {
+        "jp": "友達[ともだち]に 絵[え]はがきを 送[おく]りました。",
+        "kana": "ともだちに えはがきを おくりました。",
+        "translation": {
+          "vi": "Tôi gửi bưu thiếp có hình cho bạn."
+        }
+      }
+    },
+    {
+      "id": "doraibaa",
+      "word": "ドライバー",
+      "kana": "ドライバー",
+      "meaning": {
+        "en": "screwdriver",
+        "vi": "tua vít"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ドライバーで いすを 直[なお]しました。",
+        "kana": "ドライバーで いすを なおしました。",
+        "translation": {
+          "vi": "Tôi sửa ghế bằng tua vít."
+        }
+      }
+    },
+    {
+      "id": "hankachi",
+      "word": "ハンカチ",
+      "kana": "ハンカチ",
+      "meaning": {
+        "en": "handkerchief",
+        "vi": "khăn tay"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ハンカチで 手[て]を ふきます。",
+        "kana": "ハンカチで てを ふきます。",
+        "translation": {
+          "vi": "Tôi lau tay bằng khăn tay."
+        }
+      }
+    },
+    {
+      "id": "kutsushita",
+      "word": "靴下[くつした]",
+      "kana": "くつした",
+      "meaning": {
+        "en": "socks",
+        "vi": "tất"
+      },
+      "type": "noun",
+      "hanviet": "NGOA HẠ",
+      "example": {
+        "jp": "うちで 靴下[くつした]を 脱[ぬ]ぎます。",
+        "kana": "うちで くつしたを ぬぎます。",
+        "translation": {
+          "vi": "Ở nhà tôi cởi tất."
+        }
+      }
+    },
+    {
+      "id": "tebukuro",
+      "word": "手袋[てぶくろ]",
+      "kana": "てぶくろ",
+      "meaning": {
+        "en": "gloves",
+        "vi": "găng tay"
+      },
+      "type": "noun",
+      "hanviet": "THỦ ĐẠI",
+      "example": {
+        "jp": "寒[さむ]いので、 手袋[てぶくろ]を して 出[で]かけます。",
+        "kana": "さむいので、 てぶくろを して でかけます。",
+        "translation": {
+          "vi": "Trời lạnh nên tôi đeo găng tay ra ngoài."
+        }
+      }
+    },
+    {
+      "id": "youchien",
+      "word": "幼稚園[ようちえん]",
+      "kana": "ようちえん",
+      "meaning": {
+        "en": "kindergarten",
+        "vi": "trường mẫu giáo"
+      },
+      "type": "noun",
+      "hanviet": "ẤU TRĨ VIÊN",
+      "example": {
+        "jp": "娘[むすめ]は 幼稚園[ようちえん]に 通[かよ]って います。",
+        "kana": "むすめは ようちえんに かよって います。",
+        "translation": {
+          "vi": "Con gái tôi đang học mẫu giáo."
+        }
+      }
+    },
+    {
+      "id": "danbou",
+      "word": "暖房[だんぼう]",
+      "kana": "だんぼう",
+      "meaning": {
+        "en": "heating",
+        "vi": "máy sưởi, sưởi ấm"
+      },
+      "type": "noun",
+      "hanviet": "NOÃN PHÒNG",
+      "example": {
+        "jp": "寒[さむ]いので、 暖房[だんぼう]を つけました。",
+        "kana": "さむいので、 だんぼうを つけました。",
+        "translation": {
+          "vi": "Lạnh nên tôi bật sưởi."
+        }
+      }
+    },
+    {
+      "id": "reibou",
+      "word": "冷房[れいぼう]",
+      "kana": "れいぼう",
+      "meaning": {
+        "en": "air conditioning (cooling)",
+        "vi": "điều hòa lạnh"
+      },
+      "type": "noun",
+      "hanviet": "LÃNH PHÒNG",
+      "example": {
+        "jp": "冷房[れいぼう]を 消[け]しても いいですか。",
+        "kana": "れいぼうを けしても いいですか。",
+        "translation": {
+          "vi": "Tôi tắt điều hòa được không?"
+        }
+      }
+    },
+    {
+      "id": "ondo",
+      "word": "温度[おんど]",
+      "kana": "おんど",
+      "meaning": {
+        "en": "temperature",
+        "vi": "nhiệt độ"
+      },
+      "type": "noun",
+      "hanviet": "ÔN ĐỘ",
+      "example": {
+        "jp": "部屋[へや]の 温度[おんど]が 低[ひく]いので、 寒[さむ]いです。",
+        "kana": "へやの おんどが ひくいので、 さむいです。",
+        "translation": {
+          "vi": "Nhiệt độ trong phòng thấp nên lạnh."
+        }
+      }
+    },
+    {
+      "id": "sofu",
+      "word": "祖父[そふ]",
+      "kana": "そふ",
+      "meaning": {
+        "en": "(my) grandfather",
+        "vi": "ông (của tôi)"
+      },
+      "type": "noun",
+      "hanviet": "TỔ PHỤ",
+      "notes": {
+        "vi": "祖父[そふ], 祖母[そぼ] là nói về ông bà mình. Ông bà người khác thì nói おじいさん, おばあさん."
+      },
+      "example": {
+        "jp": "祖父[そふ]は 八十歳[はちじゅっさい]です。",
+        "kana": "そふは はちじゅっさいです。",
+        "translation": {
+          "vi": "Ông tôi 80 tuổi."
+        }
+      }
+    },
+    {
+      "id": "sobo",
+      "word": "祖母[そぼ]",
+      "kana": "そぼ",
+      "meaning": {
+        "en": "(my) grandmother",
+        "vi": "bà (của tôi)"
+      },
+      "type": "noun",
+      "hanviet": "TỔ MẪU",
+      "example": {
+        "jp": "祖母[そぼ]に 料理[りょうり]を 習[なら]いました。",
+        "kana": "そぼに りょうりを ならいました。",
+        "translation": {
+          "vi": "Tôi học nấu ăn từ bà."
+        }
+      }
+    },
+    {
+      "id": "mago",
+      "word": "孫[まご]",
+      "kana": "まご",
+      "meaning": {
+        "en": "(my) grandchild",
+        "vi": "cháu (của ông bà)"
+      },
+      "type": "noun",
+      "hanviet": "TÔN",
+      "example": {
+        "jp": "孫[まご]に おもちゃを 買[か]って やりました。",
+        "kana": "まごに おもちゃを かって やりました。",
+        "translation": {
+          "vi": "Tôi mua đồ chơi cho cháu."
+        }
+      }
+    },
+    {
+      "id": "omagosan",
+      "word": "お孫[まご]さん",
+      "kana": "おまごさん",
+      "meaning": {
+        "en": "(someone else's) grandchild",
+        "vi": "cháu (của người khác)"
+      },
+      "type": "noun",
+      "hanviet": "TÔN",
+      "example": {
+        "jp": "お孫[まご]さんは 何歳[なんさい]ですか。",
+        "kana": "おまごさんは なんさいですか。",
+        "translation": {
+          "vi": "Cháu của bác mấy tuổi rồi ạ?"
+        }
+      }
+    },
+    {
+      "id": "oji",
+      "word": "おじ",
+      "kana": "おじ",
+      "meaning": {
+        "en": "(my) uncle",
+        "vi": "chú, bác, cậu (của tôi)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "おじは 大阪[おおさか]に 住[す]んで います。",
+        "kana": "おじは おおさかに すんで います。",
+        "translation": {
+          "vi": "Chú tôi sống ở Osaka."
+        }
+      }
+    },
+    {
+      "id": "ojisan",
+      "word": "おじさん",
+      "kana": "おじさん",
+      "meaning": {
+        "en": "uncle; middle-aged man",
+        "vi": "chú, bác (của người khác); ông chú"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "隣[となり]の おじさんは 親切[しんせつ]です。",
+        "kana": "となりの おじさんは しんせつです。",
+        "translation": {
+          "vi": "Bác hàng xóm tốt bụng."
+        }
+      }
+    },
+    {
+      "id": "oba",
+      "word": "おば",
+      "kana": "おば",
+      "meaning": {
+        "en": "(my) aunt",
+        "vi": "cô, dì, bác gái (của tôi)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "おばは 中学校[ちゅうがっこう]の 先生[せんせい]です。",
+        "kana": "おばは ちゅうがっこうの せんせいです。",
+        "translation": {
+          "vi": "Cô tôi là giáo viên cấp hai."
+        }
+      }
+    },
+    {
+      "id": "obasan",
+      "word": "おばさん",
+      "kana": "おばさん",
+      "meaning": {
+        "en": "aunt; middle-aged woman",
+        "vi": "cô, dì (của người khác); bà cô"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "隣[となり]の おばさんに 絵本[えほん]を もらいました。",
+        "kana": "となりの おばさんに えほんを もらいました。",
+        "translation": {
+          "vi": "Tôi được cô hàng xóm cho sách tranh."
+        }
+      }
+    },
+    {
+      "id": "kanrinin",
+      "word": "管理人[かんりにん]",
+      "kana": "かんりにん",
+      "meaning": {
+        "en": "caretaker, janitor",
+        "vi": "người quản lý (tòa nhà)"
+      },
+      "type": "noun",
+      "hanviet": "QUẢN LÝ NHÂN",
+      "example": {
+        "jp": "管理人[かんりにん]さんに かぎを 借[か]りました。",
+        "kana": "かんりにんさんに かぎを かりました。",
+        "translation": {
+          "vi": "Tôi mượn chìa khóa của người quản lý."
+        }
+      }
+    },
+    {
+      "id": "kono-aida",
+      "word": "この 間[あいだ]",
+      "kana": "このあいだ",
+      "meaning": {
+        "en": "the other day",
+        "vi": "hôm nọ, dạo trước"
+      },
+      "type": "noun",
+      "hanviet": "GIAN",
+      "example": {
+        "jp": "この間[あいだ] 森[もり]先生[せんせい]に 会[あ]いました。",
+        "kana": "このあいだ もりせんせいに あいました。",
+        "translation": {
+          "vi": "Hôm nọ tôi gặp thầy Mori."
+        }
+      }
+    },
+    {
+      "id": "hitokoto",
+      "word": "ひとこと",
+      "kana": "ひとこと",
+      "meaning": {
+        "en": "a few words",
+        "vi": "đôi lời, một lời"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "皆様[みなさま]に ひとこと あいさつします。",
+        "kana": "みなさまに ひとこと あいさつします。",
+        "translation": {
+          "vi": "Tôi xin có đôi lời chào quý vị."
+        }
+      }
+    },
+    {
+      "id": "zutsu",
+      "word": "〜ずつ",
+      "kana": "ずつ",
+      "meaning": {
+        "en": "~ each, ~ at a time",
+        "vi": "mỗi … một ít, từng ~ một"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "毎日[まいにち] 漢字[かんじ]を みっつずつ 覚[おぼ]えます。",
+        "kana": "まいにち かんじを みっつずつ おぼえます。",
+        "translation": {
+          "vi": "Mỗi ngày tôi học 3 chữ Hán."
+        }
+      }
+    },
+    {
+      "id": "futari-couple",
+      "word": "二人[ふたり]",
+      "kana": "ふたり",
+      "meaning": {
+        "en": "the two of them, couple",
+        "vi": "hai người (cặp vợ chồng)"
+      },
+      "type": "noun",
+      "hanviet": "NHỊ NHÂN",
+      "example": {
+        "jp": "二人[ふたり]は 来月[らいげつ] 結婚[けっこん]します。",
+        "kana": "ふたりは らいげつ けっこんします。",
+        "translation": {
+          "vi": "Hai người ấy tháng sau cưới."
+        }
+      }
+    },
+    {
+      "id": "otaku",
+      "word": "お宅[たく]",
+      "kana": "おたく",
+      "meaning": {
+        "en": "(someone's) home (polite)",
+        "vi": "nhà (của người khác, lịch sự)"
+      },
+      "type": "noun",
+      "hanviet": "TRẠCH",
+      "example": {
+        "jp": "先生[せんせい]の お宅[たく]は どちらですか。",
+        "kana": "せんせいの おたくは どちらですか。",
+        "translation": {
+          "vi": "Nhà thầy ở đâu ạ?"
+        }
+      }
+    },
+    {
+      "id": "douzo-oshiawaseni",
+      "word": "どうぞ お幸[しあわ]せに。",
+      "kana": "どうぞ おしあわせに。",
+      "meaning": {
+        "en": "I wish you every happiness.",
+        "vi": "Chúc hai bạn hạnh phúc."
+      },
+      "type": "expression",
+      "hanviet": "HẠNH",
+      "example": {
+        "jp": "ご結婚[けっこん] おめでとう ございます。 どうぞ お幸[しあわ]せに。",
+        "kana": "ごけっこん おめでとう ございます。 どうぞ おしあわせに。",
+        "translation": {
+          "vi": "Chúc mừng đám cưới. Chúc hai bạn hạnh phúc."
+        }
+      }
+    },
+    {
+      "id": "mukashibanashi",
+      "word": "昔話[むかしばなし]",
+      "kana": "むかしばなし",
+      "meaning": {
+        "en": "folk tale",
+        "vi": "truyện cổ tích"
+      },
+      "type": "noun",
+      "hanviet": "TÍCH THOẠI",
+      "example": {
+        "jp": "祖母[そぼ]は 昔話[むかしばなし]を たくさん 知[し]って います。",
+        "kana": "そぼは むかしばなしを たくさん しって います。",
+        "translation": {
+          "vi": "Bà tôi biết nhiều truyện cổ tích."
+        }
+      }
+    },
+    {
+      "id": "ijimeru",
+      "word": "いじめる",
+      "kana": "いじめる",
+      "meaning": {
+        "en": "to bully, to ill-treat",
+        "vi": "bắt nạt, hành hạ"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "いじめる",
+        "dictionaryKana": "いじめる",
+        "masu": "いじめます",
+        "masuKana": "いじめます",
+        "te": "いじめて",
+        "teKana": "いじめて",
+        "nai": "いじめない",
+        "naiKana": "いじめない",
+        "ta": "いじめた",
+        "taKana": "いじめた"
+      },
+      "example": {
+        "jp": "動物[どうぶつ]を いじめないでください。",
+        "kana": "どうぶつを いじめないでください。",
+        "translation": {
+          "vi": "Xin đừng hành hạ động vật."
+        }
+      }
+    },
+    {
+      "id": "kame",
+      "word": "かめ",
+      "kana": "かめ",
+      "meaning": {
+        "en": "turtle, tortoise",
+        "vi": "con rùa"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "池[いけ]に かめが います。",
+        "kana": "いけに かめが います。",
+        "translation": {
+          "vi": "Dưới ao có con rùa."
+        }
+      }
+    },
+    {
+      "id": "tasukeru",
+      "word": "助[たす]ける",
+      "kana": "たすける",
+      "meaning": {
+        "en": "to save, to help",
+        "vi": "cứu, giúp"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "助[たす]ける",
+        "dictionaryKana": "たすける",
+        "masu": "助[たす]けます",
+        "masuKana": "たすけます",
+        "te": "助[たす]けて",
+        "teKana": "たすけて",
+        "nai": "助[たす]けない",
+        "naiKana": "たすけない",
+        "ta": "助[たす]けた",
+        "taKana": "たすけた"
+      },
+      "hanviet": "TRỢ",
+      "example": {
+        "jp": "男[おとこ]の 人[ひと]が 子[こ]どもを 助[たす]けました。",
+        "kana": "おとこの ひとが こどもを たすけました。",
+        "translation": {
+          "vi": "Người đàn ông đã cứu đứa bé."
+        }
+      }
+    },
+    {
+      "id": "ohimesama",
+      "word": "お姫様[ひめさま]",
+      "kana": "おひめさま",
+      "meaning": {
+        "en": "princess",
+        "vi": "công chúa"
+      },
+      "type": "noun",
+      "hanviet": "CƠ DẠNG",
+      "example": {
+        "jp": "お姫様[ひめさま]は 海[うみ]の 中[なか]に 住[す]んで いました。",
+        "kana": "おひめさまは うみの なかに すんで いました。",
+        "translation": {
+          "vi": "Nàng công chúa sống dưới biển."
+        }
+      }
+    },
+    {
+      "id": "kurasu",
+      "word": "暮[く]らす",
+      "kana": "くらす",
+      "meaning": {
+        "en": "to live, to spend one's days",
+        "vi": "sinh sống"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "暮[く]らす",
+        "dictionaryKana": "くらす",
+        "masu": "暮[く]らします",
+        "masuKana": "くらします",
+        "te": "暮[く]らして",
+        "teKana": "くらして",
+        "nai": "暮[く]らさない",
+        "naiKana": "くらさない",
+        "ta": "暮[く]らした",
+        "taKana": "くらした"
+      },
+      "hanviet": "MỘ",
+      "example": {
+        "jp": "祖父[そふ]は 田舎[いなか]で 暮[く]らして います。",
+        "kana": "そふは いなかで くらして います。",
+        "translation": {
+          "vi": "Ông tôi sống ở quê."
+        }
+      }
+    },
+    {
+      "id": "riku",
+      "word": "陸[りく]",
+      "kana": "りく",
+      "meaning": {
+        "en": "land, shore",
+        "vi": "đất liền"
+      },
+      "type": "noun",
+      "hanviet": "LỤC",
+      "example": {
+        "jp": "船[ふね]から 陸[りく]が 見[み]えました。",
+        "kana": "ふねから りくが みえました。",
+        "translation": {
+          "vi": "Từ trên tàu nhìn thấy đất liền."
+        }
+      }
+    },
+    {
+      "id": "kemuri",
+      "word": "煙[けむり]",
+      "kana": "けむり",
+      "meaning": {
+        "en": "smoke",
+        "vi": "khói"
+      },
+      "type": "noun",
+      "hanviet": "YÊN",
+      "example": {
+        "jp": "工場[こうじょう]から 煙[けむり]が 出[で]て います。",
+        "kana": "こうじょうから けむりが でて います。",
+        "translation": {
+          "vi": "Khói bốc ra từ nhà máy."
+        }
+      }
+    },
+    {
+      "id": "masshiro",
+      "word": "真[ま]っ白[しろ][な]",
+      "kana": "まっしろ",
+      "meaning": {
+        "en": "pure white",
+        "vi": "trắng tinh, trắng xóa"
+      },
+      "type": "adjective-na",
+      "hanviet": "CHÂN BẠCH",
+      "example": {
+        "jp": "雪[ゆき]で 山[やま]が 真[ま]っ白[しろ]に なりました。",
+        "kana": "ゆきで やまが まっしろに なりました。",
+        "translation": {
+          "vi": "Núi trắng xóa vì tuyết."
+        }
+      }
+    },
+    {
+      "id": "nakami",
+      "word": "中身[なかみ]",
+      "kana": "なかみ",
+      "meaning": {
+        "en": "contents",
+        "vi": "thứ bên trong, ruột"
+      },
+      "type": "noun",
+      "hanviet": "TRUNG THÂN",
+      "example": {
+        "jp": "箱[はこ]の 中身[なかみ]は 何[なん]ですか。",
+        "kana": "はこの なかみは なんですか。",
+        "translation": {
+          "vi": "Bên trong hộp là gì vậy?"
+        }
+      }
+    },
+    {
+      "id": "urashimatarou",
+      "word": "浦島太郎[うらしまたろう]",
+      "kana": "うらしまたろう",
+      "meaning": {
+        "en": "Urashima Taro (folk-tale hero)",
+        "vi": "Urashima Tarou (nhân vật cổ tích)"
+      },
+      "type": "noun",
+      "hanviet": "PHỐ ĐẢO THÁI LANG",
+      "example": {
+        "jp": "「浦島太郎[うらしまたろう]」は 有名[ゆうめい]な 昔話[むかしばなし]です。",
+        "kana": "「うらしまたろう」は ゆうめいな むかしばなしです。",
+        "translation": {
+          "vi": "\"Urashima Tarou\" là truyện cổ tích nổi tiếng."
+        }
+      }
+    }
+  ]
+}

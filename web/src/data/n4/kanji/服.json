@@ -1,0 +1,35 @@
+{
+  "character": "服",
+  "level": "n4",
+  "lesson": 39,
+  "meanings": {
+    "en": [
+      "clothes"
+    ],
+    "vi": [
+      "quần áo"
+    ]
+  },
+  "onyomi": [
+    "フク"
+  ],
+  "kunyomi": [],
+  "strokes": 8,
+  "examples": [
+    {
+      "word": "服[ふく]",
+      "meaning": {
+        "en": "clothes",
+        "vi": "quần áo"
+      }
+    },
+    {
+      "word": "洋服[ようふく]",
+      "meaning": {
+        "en": "Western clothes",
+        "vi": "Âu phục"
+      }
+    }
+  ],
+  "hanviet": "PHỤC"
+}

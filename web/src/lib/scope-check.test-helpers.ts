@@ -37,12 +37,30 @@ export const ALLOWED: { token: string; from: number; reason: string }[] = [
   },
   { token: 'ほう', from: 12, reason: 'mẫu ngữ pháp bài 12: Nのほうが; từ vựng không liệt kê thành phần này.' },
   { token: 'いけ', from: 15, reason: 'mẫu ngữ pháp bài 15: 〜てはいけません; từ vựng không liệt kê thành phần này.' },
+  { token: 'しまう', from: 29, reason: 'mẫu ngữ pháp bài 29: 〜てしまいます; từ vựng bài 30 chỉ có しまう nghĩa là cất đi.' },
+  { token: 'あ', from: 29, reason: 'Thán từ khi chợt nhận ra, như ああ và えっ đã có trong từ vựng.' },
+  { token: 'そのまま', from: 30, reason: 'thành phần của cụm そのままに する học ở bài 30.' },
   { token: 'なり', from: 17, reason: 'mẫu ngữ pháp bài 17: 〜なければなりません; なる chỉ vào từ vựng ở bài 19 nhưng なりません là thành phần cố định của mẫu.' },
   { token: 'こと', from: 18, reason: 'mẫu ngữ pháp bài 18: Vる ことが できます, 趣味は Vる ことです; từ vựng không liệt kê thành phần này.' },
   { token: '大川', from: 24, reason: 'Người hàng xóm đã xuất hiện từ bài 2; Mai nhắc lại người giúp chuẩn bị tiệc khi kể với Tanaka.' },
   { token: 'ん', from: 26, reason: 'mẫu ngữ pháp bài 26: 〜んです; kuromoji gắn nhãn danh từ phi tự lập như の.' },
   { token: 'ない', from: 26, reason: 'phủ định thể thường của ある (học ở bài 20), kuromoji trả về từ gốc ない.' },
   { token: '気分', from: 26, reason: 'Học trong cụm 気分がいい, 気分が悪い; khi cụm chia sang quá khứ thì phần 悪い đổi dạng nên 気分 đứng riêng.' },
+  { token: 'つもり', from: 31, reason: 'mẫu ngữ pháp bài 31: 〜つもりです; từ vựng không liệt kê thành phần này.' },
+  { token: 'しれる', from: 32, reason: 'mẫu ngữ pháp bài 32: 〜かもしれません; kuromoji tách ra động từ しれる.' },
+  { token: 'とおり', from: 34, reason: 'mẫu ngữ pháp bài 34: 〜とおりに; từ vựng không liệt kê thành phần này.' },
+  { token: 'よう', from: 36, reason: 'mẫu ngữ pháp bài 36 và 47: 〜ように, 〜ようです; từ vựng không liệt kê thành phần này.' },
+  { token: 'さ', from: 40, reason: 'mẫu ngữ pháp bài 40: 広さ, 大切さ; kuromoji tách さ khỏi tính từ な.' },
+  { token: 'みたい', from: 40, reason: 'mẫu ngữ pháp bài 40: 〜て みたいです; kuromoji nhầm với みたい nghĩa là "giống như".' },
+  { token: 'うまい', from: 40, reason: 'thành phần của cụm うまく いく học ở bài 40.' },
+  { token: '使い方', from: 14, reason: 'Ghép từ 使う và 〜方 (bài 14); kuromoji gộp thành một danh từ.' },
+  { token: 'ため', from: 42, reason: 'mẫu ngữ pháp bài 42: 〜ために; từ vựng không liệt kê thành phần này.' },
+  { token: 'すぎ', from: 44, reason: 'mẫu ngữ pháp bài 44: 〜すぎます, 食べすぎ; từ vựng không liệt kê thành phần này.' },
+  { token: 'にくい', from: 44, reason: 'mẫu ngữ pháp bài 44: 〜にくいです; kuromoji tách riêng khi chia quá khứ.' },
+  { token: '場合', from: 45, reason: 'mẫu ngữ pháp bài 45: 〜場合は; từ vựng không liệt kê thành phần này.' },
+  { token: '来さ', from: 48, reason: 'Dạng sai khiến 来させる; kuromoji nhầm phần đầu với động từ 来す.' },
+  { token: 'お話', from: 49, reason: 'Kính ngữ お + 話; kuromoji gộp thành một danh từ.' },
+  { token: '東京', from: 26, reason: 'Địa danh quen thuộc; từ vựng chỉ có 東京スカイツリー (bài 19).' },
   { token: '大阪', from: 25, reason: 'Địa danh đích cho tình huống Tanaka chuyển công tác; cần phân biệt nơi đến với nơi đang sống.' },
 ];
 
@@ -110,14 +128,22 @@ export function buildScope(words: VocabWord[], extra: string[] = [], lesson = 0)
     }
     // kuromoji tách động từ する ghép (勉強する) thành danh từ 勉強 + động từ する.
     // Bỏ ghi chú kết hợp ở cuối (連絡する[学校に〜]) để còn thấy đuôi する.
-    const dictionary = word.verbForms && stripFurigana(word.verbForms.dictionary).replace(/\[.*$/u, '');
+    const dictionary = word.verbForms && stripFurigana(word.verbForms.dictionary).replace(/\[.*$/u, '').replaceAll(' ', '');
     if (dictionary && lesson >= FORM_LESSON.potential && word.type === 'verb-godan') {
       for (const form of dictionary.split('・')) basics.add(`${form.slice(0, -1)}${POTENTIAL_TAIL[form.slice(-1)]}る`);
     }
+    // Kính ngữ お〜に なる / お〜する (bài 49–50) dùng gốc ます như danh từ; kuromoji gộp luôn cả お.
+    const stem = word.verbForms && stripFurigana(word.verbForms.masu).replace(/ます(\[.*)?$/u, '').replaceAll(' ', '');
+    if (stem && stem.length > 1 && lesson >= 49) for (const form of [stem, `お${stem}`]) parts.add(form);
     if (dictionary && dictionary.length > 2 && dictionary.endsWith('する')) {
       basics.add(dictionary.slice(0, -2));
+      parts.add(dictionary.slice(0, -2));
       basics.add('する');
     }
+  }
+  // Cụm động từ (目が 覚める): kuromoji tách rời nên từng phần của cụm cũng tính là đã học.
+  for (const word of words) {
+    if (word.verbForms) stripFurigana(word.word).replace(/\[.*$/u, '').split(/ |(?<=を)/u).forEach((part) => basics.add(part.replace(/[をがに]$/u, '')));
   }
   const phrases = words.filter((w) => w.type === 'expression').flatMap(wordParts);
   return { parts: [...parts], basics, phrases };
@@ -179,12 +205,16 @@ export function outOfScope(text: string, scope: Scope): string[] {
   return placed
     .filter(({ token, start, end }, i) => {
       if (FREE_POS.has(token.pos) || token.pos_detail_1 === '数') return false;
+      // kuromoji coi 二月 là một danh từ riêng; 〜月 học ở bài 5.
+      if (/^[一二三四五六七八九十]+月$/u.test(token.surface_form)) return false;
       // Đuôi れる・られる・せる・させる là thể động từ, không phải từ riêng; `verbForms` kiểm bài học của nó.
       if (token.pos === '動詞' && token.pos_detail_1 === '接尾' && /^ら?れる$|^さ?せる$/u.test(token.basic_form)) return false;
       // ある của phủ định です và token じゃ/では đứng ngay trước nó là ngữ pháp, không phải từ riêng.
       if (isCopulaAru(placed, i) || isCopulaAru(placed, i + 1)) return false;
       if (covered.slice(start, end).every(Boolean)) return false;
       // 行って, 行った viết giống nhau ở 行く và 行う; kuromoji hay chọn 行う.
+      // kuromoji coi 正しく là một phó từ riêng, không quy về 正しい.
+      if (token.pos === '副詞' && token.surface_form.endsWith('く') && scope.basics.has(`${token.surface_form.slice(0, -1)}い`)) return false;
       if (token.basic_form === '行う' && token.surface_form === '行っ') return !scope.basics.has('行く');
       return !scope.basics.has(token.basic_form);
     })

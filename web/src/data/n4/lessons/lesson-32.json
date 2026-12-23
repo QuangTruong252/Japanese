@@ -1,0 +1,795 @@
+{
+  "level": "n4",
+  "number": 32,
+  "title": {
+    "en": "Giving advice and saying what may happen",
+    "vi": "Khuyên nhủ và đoán chuyện sắp tới"
+  },
+  "jpTitle": "ゆっくり 休[やす]んだ ほうが いいです",
+  "description": {
+    "en": "〜ほうが いいです for advice, 〜でしょう and 〜かもしれません for how likely something is, and 〜で for a limit.",
+    "vi": "Khuyên người khác bằng 〜ほうがいいです; đoán chuyện bằng 〜でしょう và 〜かもしれません; nói giới hạn giá, thời gian bằng 〜で."
+  },
+  "grammar": [
+    {
+      "id": "hou-ga-ii",
+      "title": {
+        "en": "V た ／ V ない ほうが いいです — you'd better",
+        "vi": "V た ／ V ない ほうが いいです — Nên, không nên"
+      },
+      "pattern": {
+        "en": "V ほうが いいです",
+        "vi": "V ほうが いいです"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Gives advice. It can sound strong, because it implies that things may go badly if the listener does not follow it.",
+        "vi": "Khuyên người nghe nên hay không nên làm gì, không nghe theo thì dễ có chuyện không hay."
+      },
+      "examples": [
+        {
+          "jp": "せきが 出[で]る ときは、 運動[うんどう]しない ほうが いいです。",
+          "marks": [
+            {
+              "text": "運動[うんどう]しない",
+              "slot": "V"
+            },
+            {
+              "text": " ほうが いいです"
+            }
+          ],
+          "translation": {
+            "en": "You'd better not exercise when you have a cough.",
+            "vi": "Khi đang ho thì không nên vận động."
+          }
+        },
+        {
+          "jp": "けがを したら、 すぐ 水[みず]で 洗[あら]った ほうが いいです。",
+          "marks": [
+            {
+              "text": "水[みず]で 洗[あら]った",
+              "slot": "V"
+            },
+            {
+              "text": " ほうが いいです"
+            }
+          ],
+          "translation": {
+            "en": "If you get hurt, you'd better wash it with water at once.",
+            "vi": "Bị thương thì nên rửa ngay bằng nước."
+          }
+        },
+        {
+          "jp": "疲[つか]れて いるでしょう。 きょうは 無理[むり]を しない ほうが いいですよ。",
+          "marks": [
+            {
+              "text": "無理[むり]を しない",
+              "slot": "V"
+            },
+            {
+              "text": " ほうが いいですよ"
+            }
+          ],
+          "translation": {
+            "en": "You must be tired. You'd better not overdo it today.",
+            "vi": "Chắc bạn mệt rồi. Hôm nay đừng cố quá thì hơn."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể た + *ほうが* *いいです* (nên)",
+          "V thể ない + *ほうが* *いいです* (không nên)"
+        ],
+        "usage": [
+          {
+            "text": "Nên làm thì thường dùng thể た, dù là nói việc sắp tới.",
+            "compare": {
+              "right": "今夜[こんや]は 早[はや]く 寝[ね]た ほうが いいです。",
+              "wrong": "今夜[こんや]は 早[はや]く 寝[ね]ます ほうが いいです。"
+            }
+          },
+          {
+            "text": "Nghe khá mạnh, như đang cảnh báo. Gợi ý nhẹ thì dùng 〜たら どうですか (thử … xem sao).",
+            "example": {
+              "jp": "先生[せんせい]に 聞[き]いたら どうですか。",
+              "vi": "Bạn thử hỏi thầy xem sao?"
+            }
+          },
+          {
+            "text": "Thêm よ vào cuối câu khi nói với người quen cho thân thiện.",
+            "example": {
+              "jp": "傘[かさ]を 持[も]って 行[い]った ほうが いいですよ。",
+              "vi": "Bạn nên mang ô đi đấy."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Nên làm",
+            "Không nên làm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "薬[くすり]を 飲[の]んだ *ほうが* *いいです*。",
+                  "お酒[さけ]を 飲[の]まない *ほうが* *いいです*。"
+                ],
+                [
+                  "早[はや]く 寝[ね]た *ほうが* *いいです*。",
+                  "遅[おそ]くまで 起[お]きて いない *ほうが* *いいです*。"
+                ],
+                [
+                  "病院[びょういん]へ 行[い]った *ほうが* *いいです*。",
+                  "会社[かいしゃ]へ 行[い]かない *ほうが* *いいです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "deshou",
+      "title": {
+        "en": "〜でしょう — probably",
+        "vi": "〜でしょう — Chắc là"
+      },
+      "pattern": {
+        "en": "S でしょう",
+        "vi": "S でしょう"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "States what the speaker thinks will probably happen or be true. With a rising tone it asks the listener to agree.",
+        "vi": "Nói điều mình đoán là chắc sẽ như thế, tuy không khẳng định hẳn."
+      },
+      "examples": [
+        {
+          "jp": "今夜[こんや]は 星[ほし]が きれいに 見[み]える でしょう。",
+          "marks": [
+            {
+              "text": "星[ほし]が きれいに 見[み]える",
+              "slot": "S"
+            },
+            {
+              "text": " でしょう"
+            }
+          ],
+          "translation": {
+            "en": "The stars will probably be clearly visible tonight.",
+            "vi": "Tối nay chắc sẽ nhìn rõ sao."
+          }
+        },
+        {
+          "jp": "土曜日[どようび]ですから、 道[みち]は すいて いる でしょう。",
+          "marks": [
+            {
+              "text": "道[みち]は すいて いる",
+              "slot": "S"
+            },
+            {
+              "text": " でしょう"
+            }
+          ],
+          "translation": {
+            "en": "It's Saturday, so the roads are probably empty.",
+            "vi": "Thứ Bảy nên chắc đường vắng."
+          }
+        },
+        {
+          "jp": "新[あたら]しい 仕事[しごと]は 大変[たいへん]でしょう。 でも、 きっと おもしろいですよ。",
+          "marks": [
+            {
+              "text": "大変[たいへん]",
+              "slot": "S"
+            },
+            {
+              "text": "でしょう"
+            }
+          ],
+          "translation": {
+            "en": "The new job will probably be hard, but it'll surely be interesting.",
+            "vi": "Việc mới chắc vất vả đấy. Nhưng nhất định sẽ thú vị."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *でしょう*",
+          "A な, N (bỏ だ) + *でしょう*"
+        ],
+        "usage": [
+          {
+            "text": "Dự báo thời tiết rất hay dùng mẫu này.",
+            "example": {
+              "jp": "あしたは 北[きた]の 風[かぜ]が 強[つよ]いでしょう。",
+              "vi": "Ngày mai gió bắc sẽ mạnh."
+            }
+          },
+          {
+            "text": "Đi với たぶん hoặc きっと thì rõ hơn mình chắc đến đâu.",
+            "example": {
+              "jp": "たぶん 間[ま]に 合[あ]うでしょう。",
+              "vi": "Chắc là kịp thôi."
+            }
+          },
+          {
+            "text": "Không thêm だ sau danh từ và tính từ な.",
+            "compare": {
+              "right": "あしたは いい 天気[てんき]でしょう。",
+              "wrong": "あしたは いい 天気[てんき]だでしょう。"
+            }
+          },
+          {
+            "text": "Lên giọng ở cuối câu thì thành \"… đúng không?\", chờ người nghe đồng ý.",
+            "example": {
+              "jp": "きのうの 映画[えいが]、 おもしろかったでしょう？",
+              "vi": "Phim hôm qua hay đúng không?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Nói chắc",
+            "Đoán"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "あした 雨[あめ]が 降[ふ]ります。",
+                  "あした 雨[あめ]が 降[ふ]る *でしょう*。"
+                ],
+                [
+                  "あの 店[みせ]は 高[たか]いです。",
+                  "あの 店[みせ]は 高[たか]い *でしょう*。"
+                ],
+                [
+                  "山[やま]は きれいです。",
+                  "山[やま]は きれい *でしょう*。"
+                ],
+                [
+                  "あの 人[ひと]は 学生[がくせい]です。",
+                  "あの 人[ひと]は 学生[がくせい] *でしょう*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kamoshiremasen",
+      "title": {
+        "en": "〜かもしれません — might",
+        "vi": "〜かもしれません — Có thể, biết đâu"
+      },
+      "pattern": {
+        "en": "S かもしれません",
+        "vi": "S かもしれません"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Says that something is possible, even if the chance is small.",
+        "vi": "Nói việc có thể xảy ra, nhưng mình không chắc: cũng có thể không."
+      },
+      "examples": [
+        {
+          "jp": "約束[やくそく]の 時間[じかん]に 遅[おく]れる かもしれません。",
+          "marks": [
+            {
+              "text": "遅[おく]れる",
+              "slot": "S"
+            },
+            {
+              "text": " かもしれません"
+            }
+          ],
+          "translation": {
+            "en": "I might be late for the appointment.",
+            "vi": "Có thể tôi sẽ trễ giờ hẹn."
+          }
+        },
+        {
+          "jp": "あの 音[おと]は エンジンの 故障[こしょう] かもしれません。",
+          "marks": [
+            {
+              "text": "エンジンの 故障[こしょう]",
+              "slot": "S"
+            },
+            {
+              "text": " かもしれません"
+            }
+          ],
+          "translation": {
+            "en": "That noise might be an engine fault.",
+            "vi": "Tiếng đó có thể là do hỏng động cơ."
+          }
+        },
+        {
+          "jp": "来年[らいねん]は 今[いま]より 忙[いそが]しい かもしれません。",
+          "marks": [
+            {
+              "text": "今[いま]より 忙[いそが]しい",
+              "slot": "S"
+            },
+            {
+              "text": " かもしれません"
+            }
+          ],
+          "translation": {
+            "en": "Next year may be busier than now.",
+            "vi": "Sang năm có thể còn bận hơn bây giờ."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *かもしれません*",
+          "A な, N (bỏ だ) + *かもしれません*"
+        ],
+        "usage": [
+          {
+            "text": "Dùng để nhắc trước chuyện không hay có thể xảy ra.",
+            "example": {
+              "jp": "道[みち]が 込[こ]んで いますから、 遅[おく]れる かもしれません。",
+              "vi": "Đường đang đông nên có thể tôi sẽ đến muộn."
+            }
+          },
+          {
+            "text": "Không đi với きっと, vì きっと là \"nhất định\".",
+            "compare": {
+              "right": "きっと 合格[ごうかく]するでしょう。",
+              "wrong": "きっと 合格[ごうかく]する かもしれません。"
+            }
+          },
+          {
+            "text": "Nói với bạn bè thì dùng かもしれない, hoặc chỉ かも.",
+            "example": {
+              "jp": "かぜを ひいた かもしれない。",
+              "vi": "Có khi tớ bị cảm rồi."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "でしょう: khá chắc",
+            "かもしれません: không chắc"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "雨[あめ]が 降[ふ]る *でしょう*。",
+                  "雨[あめ]が 降[ふ]る *かもしれません*。"
+                ],
+                [
+                  "試験[しけん]は 難[むずか]しい *でしょう*。",
+                  "試験[しけん]は 難[むずか]しい *かもしれません*。"
+                ],
+                [
+                  "店[みせ]は 休[やす]み *でしょう*。",
+                  "店[みせ]は 休[やす]み *かもしれません*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "de-limit",
+      "title": {
+        "en": "N で — within (a limit)",
+        "vi": "N で — Trong vòng, chỉ cần"
+      },
+      "pattern": {
+        "en": "N で",
+        "vi": "N で"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Shows the limit of price, time or quantity needed for something to happen.",
+        "vi": "Nói việc gì đó xong được với chừng ấy tiền, thời gian hoặc số lượng."
+      },
+      "examples": [
+        {
+          "jp": "この くつは 五千円[ごせんえん]で 買[か]えました。",
+          "marks": [
+            {
+              "text": "五千円[ごせんえん]",
+              "slot": "N"
+            },
+            {
+              "text": "で"
+            }
+          ],
+          "translation": {
+            "en": "I was able to buy these shoes for 5,000 yen.",
+            "vi": "Đôi giày này tôi mua được với giá 5.000 yên."
+          }
+        },
+        {
+          "jp": "この 仕事[しごと]は 十分[じゅっぷん]で できますか。",
+          "marks": [
+            {
+              "text": "十分[じゅっぷん]",
+              "slot": "N"
+            },
+            {
+              "text": "で"
+            }
+          ],
+          "translation": {
+            "en": "Can this job be done in ten minutes?",
+            "vi": "Việc này làm trong 10 phút được không?"
+          }
+        },
+        {
+          "jp": "宿題[しゅくだい]は 一時間[いちじかん]で 終[お]わるでしょう。",
+          "marks": [
+            {
+              "text": "一時間[いちじかん]",
+              "slot": "N"
+            },
+            {
+              "text": "で"
+            }
+          ],
+          "translation": {
+            "en": "The homework will probably be done in an hour.",
+            "vi": "Bài tập chắc 1 tiếng là xong."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Số tiền, thời gian, số lượng + *で*"
+        ],
+        "usage": [
+          {
+            "text": "Với thời gian, で nói \"mất chừng ấy là xong\". Không có で là \"làm suốt chừng ấy\".",
+            "example": {
+              "jp": "三日[みっか]で 本[ほん]を 読[よ]みました。",
+              "vi": "Tôi đọc xong cuốn sách trong 3 ngày."
+            }
+          },
+          {
+            "text": "Đi được với あと, もう khi nói còn bao lâu.",
+            "example": {
+              "jp": "あと 五分[ごふん]で 着[つ]きます。",
+              "vi": "5 phút nữa là đến."
+            }
+          },
+          {
+            "text": "Khác với までに: までに là hạn cuối, còn で là lượng thời gian cần.",
+            "example": {
+              "jp": "五時[ごじ]までに 帰[かえ]ります。",
+              "vi": "Tôi sẽ về trước 5 giờ."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu hỏi",
+            "Trả lời"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "いくらで 買[か]えますか。",
+                  "千円[せんえん] *で* 買[か]えます。"
+                ],
+                [
+                  "どのくらいで できますか。",
+                  "一時間[いちじかん] *で* できます。"
+                ],
+                [
+                  "何日[なんにち]で できますか。",
+                  "三日[みっか] *で* できます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l32-byouin",
+      "title": {
+        "vi": "Anh Tanaka đi khám vì đau dạ dày"
+      },
+      "roles": [
+        {
+          "id": "isha",
+          "name": "医者[いしゃ]"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "isha",
+          "jp": "どう しましたか。",
+          "kana": "どう しましたか。",
+          "translation": {
+            "vi": "Anh bị sao vậy?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "先週[せんしゅう]から 胃[い]が 痛[いた]いです。 夜[よる]も あまり 寝[ね]られません。",
+          "kana": "せんしゅうから いが いたいです。 よるも あまり ねられません。",
+          "translation": {
+            "vi": "Từ tuần trước tôi đau dạ dày. Đêm cũng không ngủ được mấy."
+          },
+          "vocabIds": [
+            "i"
+          ]
+        },
+        {
+          "speaker": "isha",
+          "jp": "それは いけませんね。 仕事[しごと]は 忙[いそが]しいですか。",
+          "kana": "それは いけませんね。 しごとは いそがしいですか。",
+          "translation": {
+            "vi": "Thế thì gay quá nhỉ. Công việc có bận không?"
+          },
+          "vocabIds": [
+            "soreha-ikemasenne"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "はい。 毎晩[まいばん] 遅[おそ]くまで 残業[ざんぎょう]して います。",
+          "kana": "はい。 まいばん おそくまで ざんぎょうして います。",
+          "translation": {
+            "vi": "Vâng. Tối nào tôi cũng làm thêm đến khuya."
+          },
+          "vocabIds": [
+            "osoku"
+          ]
+        },
+        {
+          "speaker": "isha",
+          "jp": "ちょっと 見[み]せてください。 …… たぶん 働[はたら]きすぎの ストレスでしょう。",
+          "kana": "ちょっと みせてください。 …… たぶん はたらきすぎの ストレスでしょう。",
+          "grammarIds": [
+            "deshou"
+          ],
+          "translation": {
+            "vi": "Cho tôi xem chút nhé. … Chắc là do căng thẳng vì làm việc quá sức."
+          },
+          "vocabIds": [
+            "sutoresu",
+            "hatarakisugi"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "薬[くすり]を 飲[の]んだら、 よく なりますか。",
+          "kana": "くすりを のんだら、 よく なりますか。",
+          "translation": {
+            "vi": "Uống thuốc thì có đỡ không ạ?"
+          }
+        },
+        {
+          "speaker": "isha",
+          "jp": "一週間[いっしゅうかん]で よく なるでしょう。 でも、 無理[むり]を しない ほうが いいですよ。",
+          "kana": "いっしゅうかんで よく なるでしょう。 でも、 むりを しない ほうが いいですよ。",
+          "grammarIds": [
+            "de-limit",
+            "deshou",
+            "hou-ga-ii"
+          ],
+          "translation": {
+            "vi": "Chắc một tuần là đỡ. Nhưng anh đừng cố quá sức."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "わかりました。 ありがとう ございました。",
+          "kana": "わかりました。 ありがとう ございました。",
+          "translation": {
+            "vi": "Tôi hiểu rồi. Cảm ơn bác sĩ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l32-denwa",
+      "title": {
+        "vi": "Mai gọi điện hỏi thăm anh Tanaka"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "もしもし、 体[からだ]は 大丈夫[だいじょうぶ]？",
+          "kana": "もしもし、 からだは だいじょうぶ？",
+          "translation": {
+            "vi": "A lô, anh khỏe chưa?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん。 きのう 病院[びょういん]へ 行[い]って、 薬[くすり]を もらった。",
+          "kana": "うん。 きのう びょういんへ いって、 くすりを もらった。",
+          "translation": {
+            "vi": "Ừ. Hôm qua anh đi viện lấy thuốc rồi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "今晩[こんばん]は 早[はや]く 寝[ね]た ほうが いいよ。 ゲームも しない ほうが いい。",
+          "kana": "こんばんは はやく ねた ほうが いいよ。 ゲームも しない ほうが いい。",
+          "grammarIds": [
+            "hou-ga-ii"
+          ],
+          "translation": {
+            "vi": "Tối nay anh nên ngủ sớm đi. Cũng đừng chơi game nữa."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "わかった。 あしたの 約束[やくそく]だけど、 行[い]けない かもしれない。",
+          "kana": "わかった。 あしたの やくそくだけど、 いけない かもしれない。",
+          "grammarIds": [
+            "kamoshiremasen"
+          ],
+          "translation": {
+            "vi": "Anh biết rồi. Còn buổi hẹn mai, có thể anh không đi được."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "大丈夫[だいじょうぶ]。 あしたは 風[かぜ]が 強[つよ]いでしょう？ うちで ゆっくり 休[やす]んで。",
+          "kana": "だいじょうぶ。 あしたは かぜが つよいでしょう？ うちで ゆっくり やすんで。",
+          "grammarIds": [
+            "deshou"
+          ],
+          "translation": {
+            "vi": "Không sao. Mai gió to mà nhỉ? Anh cứ ở nhà nghỉ ngơi đi."
+          },
+          "vocabIds": [
+            "kaze-wind"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ありがとう。 三日[みっか]で 元気[げんき]に なるよ。",
+          "kana": "ありがとう。 みっかで げんきに なるよ。",
+          "grammarIds": [
+            "de-limit"
+          ],
+          "translation": {
+            "vi": "Cảm ơn em. 3 hôm là anh khỏe thôi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l32-hoshiuranai",
+      "title": {
+        "vi": "Đọc bói sao"
+      },
+      "roles": [
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tomodachi",
+          "jp": "星占[ほしうらな]い、 読[よ]む？ マイは 何月[なんがつ]に 生[う]まれたの？",
+          "kana": "ほしうらない、 よむ？ マイは なんがつに うまれたの？",
+          "translation": {
+            "vi": "Đọc bói sao không? Mai sinh tháng mấy?"
+          },
+          "vocabIds": [
+            "hoshi",
+            "hoshiuranai"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "五月[ごがつ]だから、 牡牛座[おうしざ]。 今週[こんしゅう]は どう？",
+          "kana": "ごがつだから、 おうしざ。 こんしゅうは どう？",
+          "translation": {
+            "vi": "Tháng 5, nên là Kim Ngưu. Tuần này thế nào?"
+          },
+          "vocabIds": [
+            "oushiza"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "ええと……、 「健康[けんこう]は いいでしょう。 お金[かね]にも 困[こま]らないでしょう」。",
+          "kana": "ええと……、 「けんこうは いいでしょう。 おかねにも こまらないでしょう」。",
+          "grammarIds": [
+            "deshou"
+          ],
+          "translation": {
+            "vi": "Ờ… \"Sức khỏe sẽ tốt. Tiền bạc cũng không phải lo\"."
+          },
+          "vocabIds": [
+            "kenkou"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "へえ、 宝[たから]くじが 当[あ]たる かもしれないね。",
+          "kana": "へえ、 たからくじが あたる かもしれないね。",
+          "grammarIds": [
+            "kamoshiremasen"
+          ],
+          "translation": {
+            "vi": "Ồ, biết đâu lại trúng xổ số nhỉ."
+          },
+          "vocabIds": [
+            "takarakuji",
+            "ataru"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "「でも、 大切[たいせつ]な 物[もの]を なくす かもしれません。 気[き]を つけた ほうが いいです」。",
+          "kana": "「でも、 たいせつな ものを なくす かもしれません。 きを つけた ほうが いいです」。",
+          "grammarIds": [
+            "kamoshiremasen",
+            "hou-ga-ii"
+          ],
+          "translation": {
+            "vi": "\"Nhưng có thể sẽ mất đồ quan trọng. Nên cẩn thận\"."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 ほんとう？ …… あれ？ かぎが ない！",
+          "kana": "えっ、 ほんとう？ …… あれ？ かぎが ない！",
+          "translation": {
+            "vi": "Hả, thật á? … Ơ? Chìa khóa đâu rồi!"
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/stomachache-clinic-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Anh Tanaka đi khám vì đau dạ dày."
+    }
+  }
+}

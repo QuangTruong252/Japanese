@@ -1,0 +1,39 @@
+{
+  "character": "特",
+  "level": "n4",
+  "lesson": 36,
+  "meanings": {
+    "en": [
+      "special"
+    ],
+    "vi": [
+      "đặc biệt"
+    ]
+  },
+  "onyomi": [
+    "トク"
+  ],
+  "kunyomi": [],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "特別[とくべつ]な",
+      "meaning": {
+        "en": "special",
+        "vi": "đặc biệt"
+      }
+    },
+    {
+      "word": "特急[とっきゅう]",
+      "meaning": {
+        "en": "limited express",
+        "vi": "tàu tốc hành đặc biệt"
+      }
+    }
+  ],
+  "similar": [
+    "持",
+    "待"
+  ],
+  "hanviet": "ĐẶC"
+}

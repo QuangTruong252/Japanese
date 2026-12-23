@@ -1,0 +1,673 @@
+{
+  "level": "n4",
+  "number": 41,
+  "title": {
+    "en": "Giving and receiving politely",
+    "vi": "Cho, nhận một cách kính trọng"
+  },
+  "jpTitle": "先生[せんせい]に 辞書[じしょ]を いただきました",
+  "description": {
+    "en": "いただきます, くださいます and やります for giving and receiving things and favours, and 〜て くださいませんか for polite requests.",
+    "vi": "Cho và nhận với người trên, người dưới: いただきます, くださいます, やります; nhờ vả lịch sự bằng 〜てくださいませんか."
+  },
+  "grammar": [
+    {
+      "id": "itadaku-kudasaru-yaru",
+      "title": {
+        "en": "N を いただきます ／ くださいます ／ やります",
+        "vi": "N を いただきます ／ くださいます ／ やります — Cho, nhận đồ vật"
+      },
+      "pattern": {
+        "en": "N を いただきます ／ くださいます ／ やります",
+        "vi": "N を いただきます ／ くださいます ／ やります"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Polite counterparts of もらいます and くれます used when the giver is a superior, and やります used for giving to children, animals and plants.",
+        "vi": "Vẫn là cho và nhận như ở bài 7 và bài 24, chỉ đổi động từ theo người cho là người trên hay người dưới."
+      },
+      "examples": [
+        {
+          "jp": "私[わたし]は 部長[ぶちょう]に お祝[いわ]いを いただきました。",
+          "marks": [
+            {
+              "text": "お祝[いわ]い",
+              "slot": "N"
+            },
+            {
+              "text": "いただきました"
+            }
+          ],
+          "translation": {
+            "en": "I received a congratulatory gift from the department manager.",
+            "vi": "Tôi được trưởng ban tặng quà mừng."
+          }
+        },
+        {
+          "jp": "森[もり]先生[せんせい]が 絵[え]はがきを くださいました。",
+          "marks": [
+            {
+              "text": "絵[え]はがき",
+              "slot": "N"
+            },
+            {
+              "text": "くださいました"
+            }
+          ],
+          "translation": {
+            "en": "Mr Mori gave me a picture postcard.",
+            "vi": "Thầy Mori đã cho tôi tấm bưu thiếp."
+          }
+        },
+        {
+          "jp": "毎朝[まいあさ] 庭[にわ]の 花[はな]に 水[みず]を やります。",
+          "marks": [
+            {
+              "text": "水[みず]",
+              "slot": "N"
+            },
+            {
+              "text": "やります"
+            }
+          ],
+          "translation": {
+            "en": "I water the flowers in the garden every morning.",
+            "vi": "Sáng nào tôi cũng tưới hoa ngoài vườn."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Tôi *は* người trên *に* đồ *を* *いただきます*",
+          "Người trên *は* / *が* (tôi に) đồ *を* *くださいます*",
+          "Tôi *は* em nhỏ, con vật, cây *に* đồ *を* *やります*"
+        ],
+        "usage": [
+          {
+            "text": "いただきます đi với に, còn くださいます đi với が hoặc は.",
+            "compare": {
+              "right": "先生[せんせい]が 辞書[じしょ]を くださいました。",
+              "wrong": "先生[せんせい]に 辞書[じしょ]を くださいました。"
+            }
+          },
+          {
+            "text": "Mình tặng thầy cô, cấp trên thì đừng dùng やります.",
+            "example": {
+              "jp": "先生[せんせい]に 花[はな]を あげました。",
+              "vi": "Tôi đã tặng hoa cho thầy."
+            }
+          },
+          {
+            "text": "くださる đổi sang ます là くださいます.",
+            "example": {
+              "jp": "課長[かちょう]は いつも お土産[みやげ]を くださいます。",
+              "vi": "Trưởng phòng lúc nào cũng cho tôi quà."
+            }
+          },
+          {
+            "text": "Với con cháu trong nhà cũng có thể dùng あげます, nghe nhẹ nhàng hơn やります.",
+            "example": {
+              "jp": "娘[むすめ]に 絵本[えほん]を あげました。",
+              "vi": "Tôi tặng con gái cuốn sách tranh."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Với người trên ／ người dưới"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "友達[ともだち]に もらいます",
+                  "先生[せんせい]に *いただきます*"
+                ],
+                [
+                  "友達[ともだち]が くれます",
+                  "先生[せんせい]が *くださいます*"
+                ],
+                [
+                  "友達[ともだち]に あげます",
+                  "猫[ねこ]に *やります*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-itadaku",
+      "title": {
+        "en": "V て いただきます ／ くださいます ／ やります",
+        "vi": "V て いただきます ／ くださいます ／ やります — Được làm cho, làm cho"
+      },
+      "pattern": {
+        "en": "V て いただきます ／ くださいます ／ やります",
+        "vi": "V て いただきます ／ くださいます ／ やります"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Expresses favours done by a superior for you, or by you for someone younger or an animal.",
+        "vi": "Người trên làm giúp mình việc gì, hoặc mình làm gì cho em nhỏ, con vật."
+      },
+      "examples": [
+        {
+          "jp": "私[わたし]は 先生[せんせい]に 作文[さくぶん]を 直[なお]して いただきました。",
+          "marks": [
+            {
+              "text": "作文[さくぶん]を 直[なお]して",
+              "slot": "V"
+            },
+            {
+              "text": " いただきました"
+            }
+          ],
+          "translation": {
+            "en": "I had my teacher correct my composition.",
+            "vi": "Tôi được thầy sửa bài văn cho."
+          }
+        },
+        {
+          "jp": "大川[おおかわ]さんの お母[かあ]さんが 日本[にほん]の お祝[いわ]いについて 教[おし]えて くださいました。",
+          "marks": [
+            {
+              "text": "日本[にほん]の お祝[いわ]いについて 教[おし]えて",
+              "slot": "V"
+            },
+            {
+              "text": " くださいました"
+            }
+          ],
+          "translation": {
+            "en": "Ms Okawa's mother taught me about Japanese celebrations.",
+            "vi": "Mẹ chị Ookawa đã giảng cho tôi về các dịp mừng của Nhật."
+          }
+        },
+        {
+          "jp": "私[わたし]は 息子[むすこ]に おもちゃを 直[なお]して やりました。",
+          "marks": [
+            {
+              "text": "おもちゃを 直[なお]して",
+              "slot": "V"
+            },
+            {
+              "text": " やりました"
+            }
+          ],
+          "translation": {
+            "en": "I mended my son's toy for him.",
+            "vi": "Tôi sửa đồ chơi cho con trai."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Tôi *は* người trên *に* V thể て + *いただきます*",
+          "Người trên *は* / *が* V thể て + *くださいます*",
+          "Tôi *は* em nhỏ, con vật *に* V thể て + *やります*"
+        ],
+        "usage": [
+          {
+            "text": "いただきます nhấn mạnh \"tôi được\", còn くださいます nhấn mạnh \"người ấy tốt bụng làm cho\".",
+            "example": {
+              "jp": "部長[ぶちょう]が 駅[えき]まで 送[おく]って くださいました。",
+              "vi": "Trưởng ban đã đưa tôi ra ga."
+            }
+          },
+          {
+            "text": "Đừng nói thẳng với người trên là mình làm giúp họ bằng て あげます hay て やります.",
+            "compare": {
+              "right": "荷物[にもつ]を 持[も]ちましょうか。",
+              "wrong": "荷物[にもつ]を 持[も]って あげましょうか。"
+            }
+          },
+          {
+            "text": "Kể việc mình giúp người trên thì chỉ cần nói việc đã làm.",
+            "example": {
+              "jp": "先生[せんせい]の 荷物[にもつ]を 持[も]ちました。",
+              "vi": "Tôi đã xách đồ cho thầy."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Với người trên ／ người dưới"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "友達[ともだち]に 教[おし]えて もらいます",
+                  "先生[せんせい]に 教[おし]えて *いただきます*"
+                ],
+                [
+                  "友達[ともだち]が 直[なお]して くれます",
+                  "先生[せんせい]が 直[なお]して *くださいます*"
+                ],
+                [
+                  "友達[ともだち]に 作[つく]って あげます",
+                  "息子[むすこ]に 作[つく]って *やります*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "te-kudasaimasenka",
+      "title": {
+        "en": "V て くださいませんか — would you please",
+        "vi": "V て くださいませんか — Anh/chị … giúp tôi được không ạ?"
+      },
+      "pattern": {
+        "en": "V て くださいませんか",
+        "vi": "V て くださいませんか"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "A polite request, softer than ～て ください and a little less formal than ～て いただけませんか.",
+        "vi": "Nhờ vả lịch sự, mềm hơn nhiều so với 〜て ください."
+      },
+      "examples": [
+        {
+          "jp": "ちょっと 手伝[てつだ]って くださいませんか。",
+          "marks": [
+            {
+              "text": "手伝[てつだ]って",
+              "slot": "V"
+            },
+            {
+              "text": " くださいませんか"
+            }
+          ],
+          "translation": {
+            "en": "Would you please help me for a moment?",
+            "vi": "Anh giúp tôi một chút được không ạ?"
+          }
+        },
+        {
+          "jp": "すみませんが、 冷房[れいぼう]の 温度[おんど]を 上[あ]げて くださいませんか。",
+          "marks": [
+            {
+              "text": "冷房[れいぼう]の 温度[おんど]を 上[あ]げて",
+              "slot": "V"
+            },
+            {
+              "text": " くださいませんか"
+            }
+          ],
+          "translation": {
+            "en": "Excuse me, but would you turn up the air-conditioning temperature?",
+            "vi": "Xin lỗi, anh tăng nhiệt độ điều hòa lên giúp tôi được không ạ?"
+          }
+        },
+        {
+          "jp": "コピー機[き]の 使[つか]い方[かた]を 説明[せつめい]して くださいませんか。",
+          "marks": [
+            {
+              "text": "コピー機[き]の 使[つか]い方[かた]を 説明[せつめい]して",
+              "slot": "V"
+            },
+            {
+              "text": " くださいませんか"
+            }
+          ],
+          "translation": {
+            "en": "Would you explain how to use the copier?",
+            "vi": "Anh chỉ giúp tôi cách dùng máy phô tô được không ạ?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + *くださいませんか*"
+        ],
+        "usage": [
+          {
+            "text": "Hay mở lời bằng すみませんが hoặc ちょっと お願[ねが]いが あるんですが.",
+            "example": {
+              "jp": "すみませんが、 かぎを 貸[か]して くださいませんか。",
+              "vi": "Xin lỗi, anh cho tôi mượn chìa khóa được không ạ?"
+            }
+          },
+          {
+            "text": "Người làm là người nghe, không phải mình. Xin cho mình làm thì dùng 〜ても いいですか.",
+            "example": {
+              "jp": "先生[せんせい]の 写真[しゃしん]を 撮[と]っても いいですか。",
+              "vi": "Em chụp ảnh thầy được không ạ?"
+            }
+          },
+          {
+            "text": "Nhờ đừng làm gì thì nói 〜ないで くださいませんか.",
+            "example": {
+              "jp": "ここに 自転車[じてんしゃ]を 置[お]かないで くださいませんか。",
+              "vi": "Anh đừng để xe đạp ở đây được không ạ?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Mức lịch sự",
+            "Cách nhờ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Với bạn bè",
+                  "教[おし]えて。"
+                ],
+                [
+                  "Bình thường",
+                  "教[おし]えて ください。"
+                ],
+                [
+                  "Lịch sự",
+                  "教[おし]えて *くださいませんか*。"
+                ],
+                [
+                  "Rất lịch sự",
+                  "教[おし]えて いただけませんか。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l41-hatsuon",
+      "title": {
+        "vi": "Mai nhờ thầy Mori sửa phát âm"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 ちょっと お願[ねが]いが あるんですが。",
+          "kana": "せんせい、 ちょっと おねがいが あるんですが。",
+          "translation": {
+            "vi": "Thưa thầy, em có việc muốn nhờ ạ."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "はい、 何[なん]ですか。",
+          "kana": "はい、 なんですか。",
+          "translation": {
+            "vi": "Ừ, việc gì vậy em?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "スピーチの 発音[はつおん]を 直[なお]して くださいませんか。",
+          "kana": "スピーチの はつおんを なおして くださいませんか。",
+          "grammarIds": [
+            "te-kudasaimasenka"
+          ],
+          "translation": {
+            "vi": "Thầy sửa phát âm bài phát biểu giúp em được không ạ?"
+          },
+          "vocabIds": [
+            "hatsuon"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "いいですよ。 …… 上手[じょうず]ですね。 だれに 習[なら]いましたか。",
+          "kana": "いいですよ。 …… じょうずですね。 だれに ならいましたか。",
+          "translation": {
+            "vi": "Được chứ. … Giỏi đấy. Em học ai vậy?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さんに 毎日[まいにち] 少[すこ]しずつ 教[おし]えて いただきました。",
+          "kana": "おおかわさんに まいにち すこしずつ おしえて いただきました。",
+          "grammarIds": [
+            "te-itadaku"
+          ],
+          "translation": {
+            "vi": "Em được chị Ookawa dạy mỗi ngày một ít ạ."
+          },
+          "vocabIds": [
+            "zutsu"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "よかったですね。 …… ここは もう 少[すこ]し 大[おお]きい 声[こえ]で 言[い]って みてください。",
+          "kana": "よかったですね。 …… ここは もう すこし おおきい こえで いって みてください。",
+          "translation": {
+            "vi": "Tốt quá. … Chỗ này em thử nói to hơn chút nữa."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 先生[せんせい]が 直[なお]して くださった ところを、 うちで もっと 練習[れんしゅう]します。",
+          "kana": "はい。 せんせいが なおして くださった ところを、 うちで もっと れんしゅうします。",
+          "grammarIds": [
+            "te-itadaku"
+          ],
+          "translation": {
+            "vi": "Vâng. Mấy chỗ thầy sửa cho, về nhà em sẽ luyện thêm ạ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l41-kekkon-oiwai",
+      "title": {
+        "vi": "Đi dự đám cưới của bạn chị Ookawa"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "この間[あいだ] 友達[ともだち]の 結婚式[けっこんしき]に 行[い]きました。 とても きれいでしたよ。",
+          "kana": "このあいだ ともだちの けっこんしきに いきました。 とても きれいでしたよ。",
+          "translation": {
+            "vi": "Hôm nọ chị đi đám cưới bạn. Cô dâu chú rể đẹp lắm."
+          },
+          "vocabIds": [
+            "kono-aida"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "すてきですね。 お祝[いわ]いは 何[なに]を あげましたか。",
+          "kana": "すてきですね。 おいわいは なにを あげましたか。",
+          "translation": {
+            "vi": "Lãng mạn quá. Chị mừng gì ạ?"
+          },
+          "vocabIds": [
+            "oiwai"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "大[おお]きな お皿[さら]を あげました。 それから、 「どうぞ お幸[しあわ]せに」と ひとこと 言[い]いました。",
+          "kana": "おおきな おさらを あげました。 それから、 「どうぞ おしあわせに」と ひとこと いいました。",
+          "translation": {
+            "vi": "Chị tặng cái đĩa to. Rồi nói đôi lời \"chúc hai bạn hạnh phúc\"."
+          },
+          "vocabIds": [
+            "hitokoto",
+            "douzo-oshiawaseni"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "その かわいい ハンカチは？",
+          "kana": "その かわいい ハンカチは？",
+          "translation": {
+            "vi": "Còn chiếc khăn tay xinh kia ạ?"
+          },
+          "vocabIds": [
+            "kawaii",
+            "hankachi"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "二人[ふたり]の ご両親[りょうしん]が くださったんです。 来[き]た 人[ひと]は みんな もらいました。",
+          "kana": "ふたりの ごりょうしんが くださったんです。 きた ひとは みんな もらいました。",
+          "grammarIds": [
+            "itadaku-kudasaru-yaru"
+          ],
+          "translation": {
+            "vi": "Bố mẹ hai bên tặng đấy. Ai đến dự cũng được một cái."
+          },
+          "vocabIds": [
+            "futari-couple"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ご両親[りょうしん]にも 会[あ]ったんですね。",
+          "kana": "ごりょうしんにも あったんですね。",
+          "translation": {
+            "vi": "Chị gặp cả bố mẹ hai bên rồi nhỉ."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ、 とても 親切[しんせつ]に して いただきました。",
+          "kana": "ええ、 とても しんせつに して いただきました。",
+          "grammarIds": [
+            "te-itadaku"
+          ],
+          "translation": {
+            "vi": "Ừ, chị được đối đãi tử tế lắm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l41-neko",
+      "title": {
+        "vi": "Anh Tanaka cho mèo ăn hộ"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "管理人[かんりにん]さんの 猫[ねこ]、 かわいいね。",
+          "kana": "かんりにんさんの ねこ、 かわいいね。",
+          "translation": {
+            "vi": "Mèo của bác quản lý dễ thương nhỉ."
+          },
+          "vocabIds": [
+            "kawaii",
+            "kanrinin"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 えさを やって くださいと 頼[たの]まれたんだ。",
+          "kana": "うん。 えさを やって くださいと たのまれたんだ。",
+          "grammarIds": [
+            "itadaku-kudasaru-yaru"
+          ],
+          "translation": {
+            "vi": "Vâng. Em được nhờ cho nó ăn."
+          },
+          "vocabIds": [
+            "esa"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "へえ。 じゃ、 ぼくが 魚[さかな]を 買[か]って やろう。",
+          "kana": "へえ。 じゃ、 ぼくが さかなを かって やろう。",
+          "grammarIds": [
+            "te-itadaku"
+          ],
+          "translation": {
+            "vi": "Thế à. Vậy để anh mua cá cho nó."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "だめ。 ほかの 物[もの]は やらないでくださいと 言[い]われたの。",
+          "kana": "だめ。 ほかの ものは やらないでくださいと いわれたの。",
+          "translation": {
+            "vi": "Không được. Bác dặn đừng cho nó ăn thứ khác."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "そうか。 おもちゃで 遊[あそ]んで やっても いい？",
+          "kana": "そうか。 おもちゃで あそんで やっても いい？",
+          "grammarIds": [
+            "te-itadaku"
+          ],
+          "translation": {
+            "vi": "Vậy à. Thế anh chơi đồ chơi với nó được không?"
+          },
+          "vocabIds": [
+            "omocha"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 でも、 いじめないでね。",
+          "kana": "うん。 でも、 いじめないでね。",
+          "translation": {
+            "vi": "Vâng. Nhưng đừng trêu nó đấy nhé."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/feeding-cat-favor-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai cho mèo của bác quản lý ăn."
+    }
+  }
+}

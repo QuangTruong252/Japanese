@@ -1,0 +1,755 @@
+{
+  "level": "n4",
+  "lesson": 36,
+  "words": [
+    {
+      "id": "au-jiko",
+      "word": "遭[あ]う[事故[じこ]に〜]",
+      "kana": "あう",
+      "meaning": {
+        "en": "to meet with [an accident]",
+        "vi": "gặp [tai nạn]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "遭[あ]う[事故[じこ]に〜]",
+        "dictionaryKana": "あう",
+        "masu": "遭[あ]います[事故[じこ]に〜]",
+        "masuKana": "あいます",
+        "te": "遭[あ]って[事故[じこ]に〜]",
+        "teKana": "あって",
+        "nai": "遭[あ]わない[事故[じこ]に〜]",
+        "naiKana": "あわない",
+        "ta": "遭[あ]った[事故[じこ]に〜]",
+        "taKana": "あった"
+      },
+      "hanviet": "TAO",
+      "example": {
+        "jp": "姉[あね]は 事故[じこ]に 遭[あ]って、 けがを しました。",
+        "kana": "あねは じこに あって、 けがを しました。",
+        "translation": {
+          "vi": "Chị tôi gặp tai nạn và bị thương."
+        }
+      }
+    },
+    {
+      "id": "jiko",
+      "word": "事故[じこ]",
+      "kana": "じこ",
+      "meaning": {
+        "en": "accident",
+        "vi": "tai nạn"
+      },
+      "type": "noun",
+      "hanviet": "SỰ CỐ",
+      "example": {
+        "jp": "この 道[みち]は 事故[じこ]が 多[おお]いです。",
+        "kana": "この みちは じこが おおいです。",
+        "translation": {
+          "vi": "Con đường này hay xảy ra tai nạn."
+        }
+      }
+    },
+    {
+      "id": "chokinsuru",
+      "word": "貯金[ちょきん]する",
+      "kana": "ちょきんする",
+      "meaning": {
+        "en": "to save money",
+        "vi": "tiết kiệm tiền"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "貯金[ちょきん]する",
+        "dictionaryKana": "ちょきんする",
+        "masu": "貯金[ちょきん]します",
+        "masuKana": "ちょきんします",
+        "te": "貯金[ちょきん]して",
+        "teKana": "ちょきんして",
+        "nai": "貯金[ちょきん]しない",
+        "naiKana": "ちょきんしない",
+        "ta": "貯金[ちょきん]した",
+        "taKana": "ちょきんした"
+      },
+      "hanviet": "TRỮ KIM",
+      "example": {
+        "jp": "車[くるま]を 買[か]いたいですから、 貯金[ちょきん]して います。",
+        "kana": "くるまを かいたいですから、 ちょきんして います。",
+        "translation": {
+          "vi": "Tôi muốn mua ô tô nên đang để dành tiền."
+        }
+      }
+    },
+    {
+      "id": "sugiru",
+      "word": "過[す]ぎる[七時[しちじ]を〜]",
+      "kana": "すぎる",
+      "meaning": {
+        "en": "to pass [seven o'clock]",
+        "vi": "quá [7 giờ]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "過[す]ぎる[七時[しちじ]を〜]",
+        "dictionaryKana": "すぎる",
+        "masu": "過[す]ぎます[七時[しちじ]を〜]",
+        "masuKana": "すぎます",
+        "te": "過[す]ぎて[七時[しちじ]を〜]",
+        "teKana": "すぎて",
+        "nai": "過[す]ぎない[七時[しちじ]を〜]",
+        "naiKana": "すぎない",
+        "ta": "過[す]ぎた[七時[しちじ]を〜]",
+        "taKana": "すぎた"
+      },
+      "hanviet": "QUÁ",
+      "example": {
+        "jp": "もう 七時[しちじ]を 過[す]ぎました。",
+        "kana": "もう しちじを すぎました。",
+        "translation": {
+          "vi": "Đã quá 7 giờ rồi."
+        }
+      }
+    },
+    {
+      "id": "reru",
+      "word": "慣[な]れる[習慣[しゅうかん]に〜]",
+      "kana": "なれる",
+      "meaning": {
+        "en": "to get used to [customs]",
+        "vi": "quen [với phong tục]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "慣[な]れる[習慣[しゅうかん]に〜]",
+        "dictionaryKana": "なれる",
+        "masu": "慣[な]れます[習慣[しゅうかん]に〜]",
+        "masuKana": "なれます",
+        "te": "慣[な]れて[習慣[しゅうかん]に〜]",
+        "teKana": "なれて",
+        "nai": "慣[な]れない[習慣[しゅうかん]に〜]",
+        "naiKana": "なれない",
+        "ta": "慣[な]れた[習慣[しゅうかん]に〜]",
+        "taKana": "なれた"
+      },
+      "hanviet": "QUÁN",
+      "example": {
+        "jp": "日本[にほん]の 生活[せいかつ]に 慣[な]れました。",
+        "kana": "にほんの せいかつに なれました。",
+        "translation": {
+          "vi": "Tôi đã quen với cuộc sống ở Nhật."
+        }
+      }
+    },
+    {
+      "id": "kusaru",
+      "word": "腐[くさ]る[食[た]べ物[もの]が〜]",
+      "kana": "くさる",
+      "meaning": {
+        "en": "to go bad [food]",
+        "vi": "thiu, hỏng [đồ ăn]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "腐[くさ]る[食[た]べ物[もの]が〜]",
+        "dictionaryKana": "くさる",
+        "masu": "腐[くさ]ります[食[た]べ物[もの]が〜]",
+        "masuKana": "くさります",
+        "te": "腐[くさ]って[食[た]べ物[もの]が〜]",
+        "teKana": "くさって",
+        "nai": "腐[くさ]らない[食[た]べ物[もの]が〜]",
+        "naiKana": "くさらない",
+        "ta": "腐[くさ]った[食[た]べ物[もの]が〜]",
+        "taKana": "くさった"
+      },
+      "hanviet": "HỦ",
+      "example": {
+        "jp": "夏[なつ]は 食[た]べ物[もの]が すぐ 腐[くさ]ります。",
+        "kana": "なつは たべものが すぐ くさります。",
+        "translation": {
+          "vi": "Mùa hè đồ ăn nhanh thiu."
+        }
+      }
+    },
+    {
+      "id": "kendou",
+      "word": "剣道[けんどう]",
+      "kana": "けんどう",
+      "meaning": {
+        "en": "kendo",
+        "vi": "kiếm đạo"
+      },
+      "type": "noun",
+      "hanviet": "KIẾM ĐẠO",
+      "example": {
+        "jp": "兄[あに]は 剣道[けんどう]を 習[なら]って います。",
+        "kana": "あには けんどうを ならって います。",
+        "translation": {
+          "vi": "Anh tôi đang học kiếm đạo."
+        }
+      }
+    },
+    {
+      "id": "juudou",
+      "word": "柔道[じゅうどう]",
+      "kana": "じゅうどう",
+      "meaning": {
+        "en": "judo",
+        "vi": "nhu đạo, judo"
+      },
+      "type": "noun",
+      "hanviet": "NHU ĐẠO",
+      "example": {
+        "jp": "柔道[じゅうどう]の 練習[れんしゅう]は 大変[たいへん]です。",
+        "kana": "じゅうどうの れんしゅうは たいへんです。",
+        "translation": {
+          "vi": "Tập judo rất vất vả."
+        }
+      }
+    },
+    {
+      "id": "rasshu",
+      "word": "ラッシュ",
+      "kana": "ラッシュ",
+      "meaning": {
+        "en": "rush hour",
+        "vi": "giờ cao điểm"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "朝[あさ]の ラッシュの 電車[でんしゃ]は 嫌[いや]です。",
+        "kana": "あさの ラッシュの でんしゃは いやです。",
+        "translation": {
+          "vi": "Tôi ngán tàu điện giờ cao điểm buổi sáng."
+        }
+      }
+    },
+    {
+      "id": "kyoku",
+      "word": "曲[きょく]",
+      "kana": "きょく",
+      "meaning": {
+        "en": "piece of music",
+        "vi": "bản nhạc, bài hát"
+      },
+      "type": "noun",
+      "hanviet": "KHÚC",
+      "example": {
+        "jp": "この 曲[きょく]は だれが 作[つく]りましたか。",
+        "kana": "この きょくは だれが つくりましたか。",
+        "translation": {
+          "vi": "Bản nhạc này do ai sáng tác?"
+        }
+      }
+    },
+    {
+      "id": "maishuu",
+      "word": "毎週[まいしゅう]",
+      "kana": "まいしゅう",
+      "meaning": {
+        "en": "every week",
+        "vi": "hàng tuần"
+      },
+      "type": "noun",
+      "hanviet": "MỖI CHU",
+      "example": {
+        "jp": "毎週[まいしゅう] 水曜日[すいようび]に 料理[りょうり]を 習[なら]います。",
+        "kana": "まいしゅう すいようびに りょうりを ならいます。",
+        "translation": {
+          "vi": "Thứ Tư hàng tuần tôi học nấu ăn."
+        }
+      }
+    },
+    {
+      "id": "maitsuki",
+      "word": "毎月[まいつき]",
+      "kana": "まいつき",
+      "meaning": {
+        "en": "every month",
+        "vi": "hàng tháng"
+      },
+      "type": "noun",
+      "hanviet": "MỖI NGUYỆT",
+      "example": {
+        "jp": "毎月[まいつき] お金[かね]を 貯金[ちょきん]します。",
+        "kana": "まいつき おかねを ちょきんします。",
+        "translation": {
+          "vi": "Tháng nào tôi cũng để dành tiền."
+        }
+      }
+    },
+    {
+      "id": "maitoshi",
+      "word": "毎年[まいとし]",
+      "kana": "まいとし",
+      "meaning": {
+        "en": "every year",
+        "vi": "hàng năm"
+      },
+      "type": "noun",
+      "hanviet": "MỖI NIÊN",
+      "example": {
+        "jp": "毎年[まいとし] 家族[かぞく]と 海[うみ]へ 行[い]きます。",
+        "kana": "まいとし かぞくと うみへ いきます。",
+        "translation": {
+          "vi": "Năm nào tôi cũng đi biển cùng gia đình."
+        }
+      }
+    },
+    {
+      "id": "konogoro",
+      "word": "このごろ",
+      "kana": "このごろ",
+      "meaning": {
+        "en": "these days",
+        "vi": "dạo này"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "このごろ よく 雨[あめ]が 降[ふ]ります。",
+        "kana": "このごろ よく あめが ふります。",
+        "translation": {
+          "vi": "Dạo này hay mưa."
+        }
+      }
+    },
+    {
+      "id": "yatto",
+      "word": "やっと",
+      "kana": "やっと",
+      "meaning": {
+        "en": "finally, at last",
+        "vi": "cuối cùng cũng, mãi mới"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "レポートが やっと 終[お]わりました。",
+        "kana": "レポートが やっと おわりました。",
+        "translation": {
+          "vi": "Mãi rồi bài báo cáo cũng xong."
+        }
+      }
+    },
+    {
+      "id": "kanari",
+      "word": "かなり",
+      "kana": "かなり",
+      "meaning": {
+        "en": "fairly, quite",
+        "vi": "khá, tương đối"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "この 店[みせ]は かなり 高[たか]いです。",
+        "kana": "この みせは かなり たかいです。",
+        "translation": {
+          "vi": "Quán này khá đắt."
+        }
+      }
+    },
+    {
+      "id": "kanarazu",
+      "word": "必[かなら]ず",
+      "kana": "かならず",
+      "meaning": {
+        "en": "without fail",
+        "vi": "nhất định, chắc chắn"
+      },
+      "type": "adverb",
+      "hanviet": "TẤT",
+      "example": {
+        "jp": "三時[さんじ]までに 必[かなら]ず 来[き]てください。",
+        "kana": "さんじまでに かならず きてください。",
+        "translation": {
+          "vi": "Nhất định phải đến trước 3 giờ nhé."
+        }
+      }
+    },
+    {
+      "id": "zettaini",
+      "word": "絶対[ぜったい]に",
+      "kana": "ぜったいに",
+      "meaning": {
+        "en": "absolutely, definitely",
+        "vi": "tuyệt đối, nhất quyết"
+      },
+      "type": "adverb",
+      "hanviet": "TUYỆT ĐỐI",
+      "example": {
+        "jp": "絶対[ぜったい]に 遅[おく]れないでください。",
+        "kana": "ぜったいに おくれないでください。",
+        "translation": {
+          "vi": "Tuyệt đối đừng đến muộn."
+        }
+      }
+    },
+    {
+      "id": "jouzuni",
+      "word": "上手[じょうず]に",
+      "kana": "じょうずに",
+      "meaning": {
+        "en": "well, skilfully",
+        "vi": "giỏi, khéo"
+      },
+      "type": "adverb",
+      "hanviet": "THƯỢNG THỦ",
+      "example": {
+        "jp": "妹[いもうと]は 上手[じょうず]に ケーキを 作[つく]ります。",
+        "kana": "いもうとは じょうずに ケーキを つくります。",
+        "translation": {
+          "vi": "Em gái tôi làm bánh rất khéo."
+        }
+      }
+    },
+    {
+      "id": "dekirudake",
+      "word": "できるだけ",
+      "kana": "できるだけ",
+      "meaning": {
+        "en": "as much as possible",
+        "vi": "càng … càng tốt, hết mức có thể"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "できるだけ 早[はや]く 帰[かえ]ります。",
+        "kana": "できるだけ はやく かえります。",
+        "translation": {
+          "vi": "Tôi sẽ về sớm nhất có thể."
+        }
+      }
+    },
+    {
+      "id": "hotondo",
+      "word": "ほとんど",
+      "kana": "ほとんど",
+      "meaning": {
+        "en": "almost all, hardly",
+        "vi": "hầu như, hầu hết"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "宿題[しゅくだい]は ほとんど 終[お]わりました。",
+        "kana": "しゅくだいは ほとんど おわりました。",
+        "translation": {
+          "vi": "Bài tập hầu như xong rồi."
+        }
+      }
+    },
+    {
+      "id": "shopan",
+      "word": "ショパン",
+      "kana": "ショパン",
+      "meaning": {
+        "en": "Chopin",
+        "vi": "Chopin (nhà soạn nhạc)"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "姉[あね]は ピアノで ショパンの 曲[きょく]を 弾[ひ]きます。",
+        "kana": "あねは ピアノで ショパンの きょくを ひきます。",
+        "translation": {
+          "vi": "Chị tôi chơi nhạc Chopin bằng piano."
+        }
+      }
+    },
+    {
+      "id": "okyakusama",
+      "word": "お客様[きゃくさま]",
+      "kana": "おきゃくさま",
+      "meaning": {
+        "en": "customer, guest (polite)",
+        "vi": "quý khách, khách"
+      },
+      "type": "noun",
+      "hanviet": "KHÁCH DẠNG",
+      "example": {
+        "jp": "お客様[きゃくさま]、 こちらへ どうぞ。",
+        "kana": "おきゃくさま、 こちらへ どうぞ。",
+        "translation": {
+          "vi": "Mời quý khách đi lối này."
+        }
+      }
+    },
+    {
+      "id": "tokubetsu",
+      "word": "特別[とくべつ][な]",
+      "kana": "とくべつ",
+      "meaning": {
+        "en": "special",
+        "vi": "đặc biệt"
+      },
+      "type": "adjective-na",
+      "hanviet": "ĐẶC BIỆT",
+      "example": {
+        "jp": "きょうは 特別[とくべつ]な 日[ひ]です。",
+        "kana": "きょうは とくべつな ひです。",
+        "translation": {
+          "vi": "Hôm nay là một ngày đặc biệt."
+        }
+      }
+    },
+    {
+      "id": "shite-irasshaimasu",
+      "word": "して いらっしゃいます",
+      "kana": "して いらっしゃいます",
+      "meaning": {
+        "en": "(respectful) is doing",
+        "vi": "đang làm (kính trọng)"
+      },
+      "type": "expression",
+      "notes": {
+        "vi": "Cách nói kính trọng của して います. Học kỹ ở bài 49."
+      },
+      "example": {
+        "jp": "先生[せんせい]は 毎朝[まいあさ] 運動[うんどう]して いらっしゃいます。",
+        "kana": "せんせいは まいあさ うんどうして いらっしゃいます。",
+        "translation": {
+          "vi": "Sáng nào thầy cũng tập thể dục."
+        }
+      }
+    },
+    {
+      "id": "suiei",
+      "word": "水泳[すいえい]",
+      "kana": "すいえい",
+      "meaning": {
+        "en": "swimming",
+        "vi": "bơi lội"
+      },
+      "type": "noun",
+      "hanviet": "THỦY VỊNH",
+      "example": {
+        "jp": "水泳[すいえい]は 体[からだ]に いい スポーツです。",
+        "kana": "すいえいは からだに いい スポーツです。",
+        "translation": {
+          "vi": "Bơi là môn thể thao tốt cho sức khỏe."
+        }
+      }
+    },
+    {
+      "id": "charenjisuru",
+      "word": "チャレンジする",
+      "kana": "チャレンジする",
+      "meaning": {
+        "en": "to challenge oneself, to try",
+        "vi": "thử sức"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "チャレンジする",
+        "dictionaryKana": "チャレンジする",
+        "masu": "チャレンジします",
+        "masuKana": "チャレンジします",
+        "te": "チャレンジして",
+        "teKana": "チャレンジして",
+        "nai": "チャレンジしない",
+        "naiKana": "チャレンジしない",
+        "ta": "チャレンジした",
+        "taKana": "チャレンジした"
+      },
+      "example": {
+        "jp": "来年[らいねん] 日本語[にほんご]の 試験[しけん]に チャレンジします。",
+        "kana": "らいねん にほんごの しけんに チャレンジします。",
+        "translation": {
+          "vi": "Sang năm tôi sẽ thử sức với kỳ thi tiếng Nhật."
+        }
+      }
+    },
+    {
+      "id": "norimono",
+      "word": "乗[の]り物[もの]",
+      "kana": "のりもの",
+      "meaning": {
+        "en": "vehicle, transport",
+        "vi": "phương tiện đi lại"
+      },
+      "type": "noun",
+      "hanviet": "THỪA VẬT",
+      "example": {
+        "jp": "自転車[じてんしゃ]は 便利[べんり]な 乗[の]り物[もの]です。",
+        "kana": "じてんしゃは べんりな のりものです。",
+        "translation": {
+          "vi": "Xe đạp là phương tiện tiện lợi."
+        }
+      }
+    },
+    {
+      "id": "seiki",
+      "word": "〜世紀[せいき]",
+      "kana": "せいき",
+      "meaning": {
+        "en": "~th century",
+        "vi": "thế kỷ ~"
+      },
+      "type": "noun",
+      "hanviet": "THẾ KỶ",
+      "example": {
+        "jp": "この お寺[てら]は 十世紀[じゅっせいき]に できました。",
+        "kana": "この おてらは じゅっせいきに できました。",
+        "translation": {
+          "vi": "Ngôi chùa này có từ thế kỷ 10."
+        }
+      }
+    },
+    {
+      "id": "tooku",
+      "word": "遠[とお]く",
+      "kana": "とおく",
+      "meaning": {
+        "en": "far away, distant place",
+        "vi": "nơi xa, đằng xa"
+      },
+      "type": "noun",
+      "hanviet": "VIỄN",
+      "example": {
+        "jp": "遠[とお]くに 山[やま]が 見[み]えます。",
+        "kana": "とおくに やまが みえます。",
+        "translation": {
+          "vi": "Đằng xa nhìn thấy núi."
+        }
+      }
+    },
+    {
+      "id": "mezurashii",
+      "word": "珍[めずら]しい",
+      "kana": "めずらしい",
+      "meaning": {
+        "en": "rare, unusual",
+        "vi": "hiếm, lạ"
+      },
+      "type": "adjective-i",
+      "hanviet": "TRÂN",
+      "example": {
+        "jp": "動物園[どうぶつえん]に 珍[めずら]しい 鳥[とり]が います。",
+        "kana": "どうぶつえんに めずらしい とりが います。",
+        "translation": {
+          "vi": "Trong sở thú có loài chim hiếm."
+        }
+      }
+    },
+    {
+      "id": "kisha",
+      "word": "汽車[きしゃ]",
+      "kana": "きしゃ",
+      "meaning": {
+        "en": "steam train",
+        "vi": "tàu hỏa chạy hơi nước"
+      },
+      "type": "noun",
+      "hanviet": "KHÍ XA",
+      "example": {
+        "jp": "昔[むかし]の 人[ひと]は 汽車[きしゃ]で 旅行[りょこう]しました。",
+        "kana": "むかしの ひとは きしゃで りょこうしました。",
+        "translation": {
+          "vi": "Người xưa đi du lịch bằng tàu hỏa hơi nước."
+        }
+      }
+    },
+    {
+      "id": "kisen",
+      "word": "汽船[きせん]",
+      "kana": "きせん",
+      "meaning": {
+        "en": "steamship",
+        "vi": "tàu thủy chạy hơi nước"
+      },
+      "type": "noun",
+      "hanviet": "KHÍ THUYỀN",
+      "example": {
+        "jp": "汽船[きせん]は 汽車[きしゃ]より 早[はや]く できました。",
+        "kana": "きせんは きしゃより はやく できました。",
+        "translation": {
+          "vi": "Tàu thủy hơi nước ra đời trước tàu hỏa."
+        }
+      }
+    },
+    {
+      "id": "oozeino",
+      "word": "大勢[おおぜい]の 〜",
+      "kana": "おおぜいの",
+      "meaning": {
+        "en": "many (people)",
+        "vi": "nhiều (người)"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI THẾ",
+      "example": {
+        "jp": "大勢[おおぜい]の 人[ひと]が 花火[はなび]を 見[み]に 来[き]ました。",
+        "kana": "おおぜいの ひとが はなびを みに きました。",
+        "translation": {
+          "vi": "Rất nhiều người đến xem pháo hoa."
+        }
+      }
+    },
+    {
+      "id": "hakobu",
+      "word": "運[はこ]ぶ",
+      "kana": "はこぶ",
+      "meaning": {
+        "en": "to carry, to transport",
+        "vi": "chở, khuân, mang"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "運[はこ]ぶ",
+        "dictionaryKana": "はこぶ",
+        "masu": "運[はこ]びます",
+        "masuKana": "はこびます",
+        "te": "運[はこ]んで",
+        "teKana": "はこんで",
+        "nai": "運[はこ]ばない",
+        "naiKana": "はこばない",
+        "ta": "運[はこ]んだ",
+        "taKana": "はこんだ"
+      },
+      "hanviet": "VẬN",
+      "example": {
+        "jp": "車[くるま]で 荷物[にもつ]を 運[はこ]びます。",
+        "kana": "くるまで にもつを はこびます。",
+        "translation": {
+          "vi": "Tôi chở đồ bằng ô tô."
+        }
+      }
+    },
+    {
+      "id": "riyousuru",
+      "word": "利用[りよう]する",
+      "kana": "りようする",
+      "meaning": {
+        "en": "to use, to make use of",
+        "vi": "sử dụng (dịch vụ, tiện ích)"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "利用[りよう]する",
+        "dictionaryKana": "りようする",
+        "masu": "利用[りよう]します",
+        "masuKana": "りようします",
+        "te": "利用[りよう]して",
+        "teKana": "りようして",
+        "nai": "利用[りよう]しない",
+        "naiKana": "りようしない",
+        "ta": "利用[りよう]した",
+        "taKana": "りようした"
+      },
+      "hanviet": "LỢI DỤNG",
+      "notes": {
+        "vi": "使[つか]う dùng cho đồ vật. 利用[りよう]する hay dùng cho dịch vụ, thư viện, tàu xe."
+      },
+      "example": {
+        "jp": "毎日[まいにち] 図書館[としょかん]を 利用[りよう]して います。",
+        "kana": "まいにち としょかんを りようして います。",
+        "translation": {
+          "vi": "Ngày nào tôi cũng dùng thư viện."
+        }
+      }
+    }
+  ]
+}

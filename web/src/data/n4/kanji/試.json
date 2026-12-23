@@ -1,0 +1,42 @@
+{
+  "character": "試",
+  "level": "n4",
+  "lesson": 31,
+  "meanings": {
+    "en": [
+      "to try",
+      "to test"
+    ],
+    "vi": [
+      "thử"
+    ]
+  },
+  "onyomi": [
+    "シ"
+  ],
+  "kunyomi": [
+    "ため.す",
+    "こころ.みる"
+  ],
+  "strokes": 13,
+  "examples": [
+    {
+      "word": "試験[しけん]",
+      "meaning": {
+        "en": "examination",
+        "vi": "kỳ thi"
+      }
+    },
+    {
+      "word": "試合[しあい]",
+      "meaning": {
+        "en": "match",
+        "vi": "trận đấu"
+      }
+    }
+  ],
+  "similar": [
+    "説"
+  ],
+  "hanviet": "THÍ"
+}

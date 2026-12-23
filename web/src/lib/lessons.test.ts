@@ -122,7 +122,7 @@ test('mọi từ vựng đều có ví dụ riêng', async () => {
       total++;
     }
   }
-  assert.equal(total, 991 + 44 + 44 + 51);
+  assert.equal(total, 991 + 1014);
 });
 
 test('loadLessonData nạp đồng thời bài học và từ vựng', async () => {
@@ -245,7 +245,7 @@ test('toàn bộ động từ có word thể từ điển, verbGroup và verbFor
     }
   }
 
-  assert.equal(verbCount, 157 + 27);
+  assert.equal(verbCount, 157 + 278);
 });
 
 test('loadLessonData bài 7 trả về động từ ở thể từ điển kèm verbForms', async () => {

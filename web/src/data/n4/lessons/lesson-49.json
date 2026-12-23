@@ -1,0 +1,800 @@
+{
+  "level": "n4",
+  "number": 49,
+  "title": {
+    "en": "Honorific language: raising the other person",
+    "vi": "Kính ngữ: nói về việc người trên làm"
+  },
+  "jpTitle": "社長[しゃちょう]は もう お帰[かえ]りに なりました",
+  "description": {
+    "en": "Honorific expressions: 〜(ら)れます, お〜に なります, special verbs, and お〜ください.",
+    "vi": "Nói kính trọng về việc người khác làm: 〜(ら)れます, お〜になります, động từ đặc biệt, お〜ください."
+  },
+  "grammar": [
+    {
+      "id": "sonkei-rareru",
+      "title": {
+        "en": "V (ら)れます — honorific",
+        "vi": "V (ら)れます — Kính ngữ dạng bị động"
+      },
+      "pattern": {
+        "en": "V (ら)れます",
+        "vi": "V (ら)れます"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "The passive form used as an honorific. It is lighter than the other honorific forms and works with most verbs.",
+        "vi": "Nói kính trọng về việc người trên làm, dùng dạng giống thể bị động. Đây là cách nhẹ nhất."
+      },
+      "examples": [
+        {
+          "jp": "社長[しゃちょう]は 毎朝[まいあさ] 歩[ある]かれます。",
+          "marks": [
+            {
+              "text": "社長[しゃちょう]は 毎朝[まいあさ] 歩[ある]かれます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "The president walks every morning.",
+            "vi": "Sáng nào giám đốc cũng đi bộ."
+          }
+        },
+        {
+          "jp": "先生[せんせい]、 この ニュースを 聞[き]かれましたか。",
+          "marks": [
+            {
+              "text": "この ニュースを 聞[き]かれました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Sir, have you heard this news?",
+            "vi": "Thưa thầy, thầy đã nghe tin này chưa ạ?"
+          }
+        },
+        {
+          "jp": "大川[おおかわ]さんの お父[とう]さんは 昔[むかし] 銀行[ぎんこう]に 勤[つと]められて いました。",
+          "marks": [
+            {
+              "text": "昔[むかし] 銀行[ぎんこう]に 勤[つと]められて",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Ms Okawa's father used to work for a bank.",
+            "vi": "Bố chị Ookawa trước đây làm ở ngân hàng."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: 行[い]く → 行[い]*かれます*",
+          "Nhóm 2: 起[お]きる → 起[お]き*られます*",
+          "Nhóm 3: する → *されます*、 来[く]る → 来[こ]*られます*"
+        ],
+        "usage": [
+          {
+            "text": "Người làm việc đó đi với は hoặc が như câu thường, không dùng に như câu bị động.",
+            "example": {
+              "jp": "部長[ぶちょう]は あした 出張[しゅっちょう]されます。",
+              "vi": "Ngày mai trưởng ban đi công tác."
+            }
+          },
+          {
+            "text": "Không bao giờ dùng để nói về việc của chính mình hay người nhà mình.",
+            "compare": {
+              "right": "私[わたし]は 毎朝[まいあさ] 歩[ある]きます。",
+              "wrong": "私[わたし]は 毎朝[まいあさ] 歩[ある]かれます。"
+            }
+          },
+          {
+            "text": "Hình thức giống bị động, có khi giống cả khả năng. Nhìn xem ai làm việc đó để hiểu.",
+            "example": {
+              "jp": "先生[せんせい]は 毎朝[まいあさ] 何時[なんじ]に 起[お]きられますか。",
+              "vi": "Sáng nào thầy cũng dậy lúc mấy giờ ạ?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Kính trọng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "書[か]きます",
+                  "書[か]*かれます*"
+                ],
+                [
+                  "帰[かえ]ります",
+                  "帰[かえ]*られます*"
+                ],
+                [
+                  "出[で]かけます",
+                  "出[で]かけ*られます*"
+                ],
+                [
+                  "出張[しゅっちょう]します",
+                  "出張[しゅっちょう]*されます*"
+                ],
+                [
+                  "来[き]ます",
+                  "来[こ]*られます*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "o-ni-narimasu",
+      "title": {
+        "en": "お V に なります — honorific",
+        "vi": "お V に なります — Kính ngữ trang trọng hơn"
+      },
+      "pattern": {
+        "en": "お V に なります",
+        "vi": "お V に なります"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "More respectful than ～(ら)れます. It cannot be used with group 3 verbs or with verbs whose masu-stem is one syllable.",
+        "vi": "Kính trọng hơn dạng 〜(ら)れます. Hay dùng với khách hàng, thầy cô, cấp trên."
+      },
+      "examples": [
+        {
+          "jp": "この 本[ほん]は 先生[せんせい]が お書[か]きに なりました。",
+          "marks": [
+            {
+              "text": "先生[せんせい]が お書[か]きに なりました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "My teacher wrote this book.",
+            "vi": "Cuốn sách này do thầy tôi viết."
+          }
+        },
+        {
+          "jp": "新聞[しんぶん]を お読[よ]みに なりますか。",
+          "marks": [
+            {
+              "text": "新聞[しんぶん]を お読[よ]みに なります",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Would you like to read a newspaper?",
+            "vi": "Quý khách có đọc báo không ạ?"
+          }
+        },
+        {
+          "jp": "部長[ぶちょう]は あした 九時[くじ]に お着[つ]きに なります。",
+          "marks": [
+            {
+              "text": "あした 九時[くじ]に お着[つ]きに なります",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "The department manager will arrive at nine tomorrow.",
+            "vi": "Chín giờ sáng mai trưởng ban sẽ đến ạ."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "*お* + V thể ます (bỏ ます) + *に* *なります*"
+        ],
+        "usage": [
+          {
+            "text": "Không dùng với động từ mà bỏ ます chỉ còn một âm, như 見[み]ます, 寝[ね]ます. Khi ấy dùng từ đặc biệt hoặc 〜(ら)れます.",
+            "compare": {
+              "right": "先生[せんせい]は もう お休[やす]みに なりましたか。",
+              "wrong": "先生[せんせい]は もう お寝[ね]に なりましたか。"
+            }
+          },
+          {
+            "text": "Không thêm お vào động từ nhóm 3 như 出張[しゅっちょう]します, 来[き]ます.",
+            "compare": {
+              "right": "社長[しゃちょう]は 来週[らいしゅう] 出張[しゅっちょう]されます。",
+              "wrong": "社長[しゃちょう]は 来週[らいしゅう] お出張[しゅっちょう]に なります。"
+            }
+          },
+          {
+            "text": "Chia thời ở phần なります: なりました, なりますか….",
+            "example": {
+              "jp": "社長[しゃちょう]は もう お帰[かえ]りに なりました。",
+              "vi": "Giám đốc đã về rồi ạ."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Kính trọng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "帰[かえ]ります",
+                  "*お*帰[かえ]り*に* *なります*"
+                ],
+                [
+                  "読[よ]みます",
+                  "*お*読[よ]み*に* *なります*"
+                ],
+                [
+                  "待[ま]ちます",
+                  "*お*待[ま]ち*に* *なります*"
+                ],
+                [
+                  "疲[つか]れます",
+                  "*お*疲[つか]れ*に* *なります*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tokubetsu-sonkei",
+      "title": {
+        "en": "いらっしゃいます, 召し上がります… — special honorific verbs",
+        "vi": "いらっしゃいます、 召[め]し上[あ]がります… — Động từ kính ngữ đặc biệt"
+      },
+      "pattern": {
+        "en": "いらっしゃいます ／ 召[め]し上[あ]がります …",
+        "vi": "いらっしゃいます ／ 召[め]し上[あ]がります …"
+      },
+      "slots": [],
+      "explanation": {
+        "en": "Some common verbs have their own honorific words instead of a regular form.",
+        "vi": "Một số động từ hay gặp có hẳn từ riêng khi nói kính trọng, phải học thuộc."
+      },
+      "examples": [
+        {
+          "jp": "先生[せんせい]は 何時[なんじ]まで 研究室[けんきゅうしつ]に いらっしゃいますか。",
+          "marks": [
+            {
+              "text": "何時[なんじ]まで 研究室[けんきゅうしつ]に いらっしゃいます"
+            }
+          ],
+          "translation": {
+            "en": "Until what time will you be in your office, sir?",
+            "vi": "Thầy ở phòng nghiên cứu đến mấy giờ ạ?"
+          }
+        },
+        {
+          "jp": "どうぞ、 温[あたた]かい お茶[ちゃ]を 召[め]し上[あ]がってください。",
+          "marks": [
+            {
+              "text": "温[あたた]かい お茶[ちゃ]を 召[め]し上[あ]がって"
+            }
+          ],
+          "translation": {
+            "en": "Please have some hot tea.",
+            "vi": "Mời anh chị uống trà nóng."
+          }
+        },
+        {
+          "jp": "お花見[はなみ]の ニュースを ご覧[らん]に なりましたか。",
+          "marks": [
+            {
+              "text": "お花見[はなみ]の ニュースを ご覧[らん]に なりました"
+            }
+          ],
+          "translation": {
+            "en": "Did you see the news about cherry-blossom viewing?",
+            "vi": "Anh chị đã xem tin về ngắm hoa chưa ạ?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Người trên *は* + động từ đặc biệt"
+        ],
+        "usage": [
+          {
+            "text": "Đã có từ riêng thì dùng từ riêng, không thêm (ら)れます vào nữa.",
+            "compare": {
+              "right": "先生[せんせい]は 何[なに]を 召[め]し上[あ]がりますか。",
+              "wrong": "先生[せんせい]は 何[なに]を 召[め]し上[あ]がられますか。"
+            }
+          },
+          {
+            "text": "V て います thì đổi thành V て いらっしゃいます.",
+            "example": {
+              "jp": "先生[せんせい]は 今[いま] 新聞[しんぶん]を 読[よ]んで いらっしゃいます。",
+              "vi": "Thầy đang đọc báo."
+            }
+          },
+          {
+            "text": "Bốn từ いらっしゃる, おっしゃる, なさる, くださる đổi sang ます thì thành い: いらっしゃいます…, không thành り.",
+            "example": {
+              "jp": "社長[しゃちょう]が そう おっしゃいました。",
+              "vi": "Giám đốc nói như vậy."
+            }
+          },
+          {
+            "text": "Kể với người ngoài về người nhà mình thì không dùng kính ngữ.",
+            "compare": {
+              "right": "母[はは]は 今[いま] うちに います。",
+              "wrong": "母[はは]は 今[いま] うちに いらっしゃいます。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Kính trọng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "行[い]きます、 来[き]ます、 います",
+                  "*いらっしゃいます*"
+                ],
+                [
+                  "食[た]べます、 飲[の]みます",
+                  "*召[め]し上[あ]がります*"
+                ],
+                [
+                  "言[い]います",
+                  "*おっしゃいます*"
+                ],
+                [
+                  "します",
+                  "*なさいます*"
+                ],
+                [
+                  "見[み]ます",
+                  "*ご覧[らん]に* *なります*"
+                ],
+                [
+                  "知[し]って います",
+                  "*ご存[ぞん]じです*"
+                ],
+                [
+                  "くれます",
+                  "*くださいます*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "o-kudasai",
+      "title": {
+        "en": "お V ください ／ ご N ください — please (respectful)",
+        "vi": "お V ください ／ ご N ください — Xin mời, xin hãy"
+      },
+      "pattern": {
+        "en": "お V ください",
+        "vi": "お V ください"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "A respectful way of inviting or asking someone to do something.",
+        "vi": "Mời hoặc nhắc người khác làm gì một cách kính trọng. Hay nghe ở cửa hàng, nhà ga."
+      },
+      "examples": [
+        {
+          "jp": "こちらで 少々[しょうしょう] お待[ま]ち ください。",
+          "marks": [
+            {
+              "text": "こちらで 少々[しょうしょう] お待[ま]ち",
+              "slot": "V"
+            },
+            {
+              "text": " ください"
+            }
+          ],
+          "translation": {
+            "en": "Please wait here a moment.",
+            "vi": "Xin quý khách đợi ở đây một chút."
+          }
+        },
+        {
+          "jp": "この ボールペンを お使[つか]い ください。",
+          "marks": [
+            {
+              "text": "この ボールペンを お使[つか]い",
+              "slot": "V"
+            },
+            {
+              "text": " ください"
+            }
+          ],
+          "translation": {
+            "en": "Please use this pen.",
+            "vi": "Mời anh chị dùng cây bút này."
+          }
+        },
+        {
+          "jp": "階段[かいだん]が 滑[すべ]りやすいので、 ご注意[ちゅうい] ください。",
+          "marks": [
+            {
+              "text": "階段[かいだん]が 滑[すべ]りやすいので、 ご注意[ちゅうい]",
+              "slot": "V"
+            },
+            {
+              "text": " ください"
+            }
+          ],
+          "translation": {
+            "en": "The stairs are slippery, so please be careful.",
+            "vi": "Cầu thang dễ trơn, xin quý khách chú ý."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "*お* + V thể ます (bỏ ます) + *ください*",
+          "*ご* + danh từ của động từ する + *ください*"
+        ],
+        "usage": [
+          {
+            "text": "Với từ đặc biệt thì nói 召[め]し上[あ]がって ください, ご覧[らん] ください.",
+            "example": {
+              "jp": "こちらの 地図[ちず]を ご覧[らん] ください。",
+              "vi": "Xin mời xem bản đồ này."
+            }
+          },
+          {
+            "text": "Dùng khi mời, nhắc người nghe. Nhờ làm giúp mình thì dùng 〜て いただけませんか.",
+            "example": {
+              "jp": "写真[しゃしん]を 撮[と]って いただけませんか。",
+              "vi": "Anh chị chụp ảnh giúp tôi được không ạ?"
+            }
+          },
+          {
+            "text": "見[み]ます, 来[き]ます, します có từ riêng, không thêm お.",
+            "example": {
+              "jp": "どうぞ こちらへ いらっしゃって ください。",
+              "vi": "Mời anh chị lại đây."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Kính trọng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "入[はい]って ください",
+                  "*お*入[はい]り*ください*"
+                ],
+                [
+                  "待[ま]って ください",
+                  "*お*待[ま]ち*ください*"
+                ],
+                [
+                  "掛[か]けて ください",
+                  "*お*掛[か]け*ください*"
+                ],
+                [
+                  "注意[ちゅうい]して ください",
+                  "*ご*注意[ちゅうい]*ください*"
+                ],
+                [
+                  "確認[かくにん]して ください",
+                  "*ご*確認[かくにん]*ください*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l49-kouenkai",
+      "title": {
+        "vi": "Mai hỏi về buổi diễn thuyết"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "uketsuke",
+          "name": "受付[うけつけ]の 人[ひと]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません、 山中[やまなか]先生[せんせい]の 講演会[こうえんかい]は こちらですか。",
+          "kana": "すみません、 やまなかせんせいの こうえんかいは こちらですか。",
+          "translation": {
+            "vi": "Xin lỗi, buổi diễn thuyết của giáo sư Yamanaka ở đây phải không ạ?"
+          },
+          "vocabIds": [
+            "kouenkai"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "はい。 どなたでも お入[はい]りに なれます。 こちらに お名前[なまえ]を お書[か]きください。",
+          "kana": "はい。 どなたでも おはいりに なれます。 こちらに おなまえを おかきください。",
+          "grammarIds": [
+            "o-ni-narimasu",
+            "o-kudasai"
+          ],
+          "translation": {
+            "vi": "Vâng. Ai cũng vào được ạ. Xin mời ghi tên vào đây."
+          },
+          "vocabIds": [
+            "donatademo"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]は もう 着[つ]かれましたか。",
+          "kana": "せんせいは もう つかれましたか。",
+          "grammarIds": [
+            "sonkei-rareru"
+          ],
+          "translation": {
+            "vi": "Giáo sư đã đến chưa ạ?"
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "ええ、 たった今[いま] お着[つ]きに なりました。 先生[せんせい]の 経歴[けいれき]は ご存[ぞん]じですか。",
+          "kana": "ええ、 たったいま おつきに なりました。 せんせいの けいれきは ごぞんじですか。",
+          "grammarIds": [
+            "o-ni-narimasu",
+            "tokubetsu-sonkei"
+          ],
+          "translation": {
+            "vi": "Rồi ạ, thầy vừa đến. Bạn có biết quá trình công tác của giáo sư không?"
+          },
+          "vocabIds": [
+            "gozonjidesu",
+            "keireki"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 iPS細胞[さいぼう]を 開発[かいはつ]されて、 ノーベル賞[しょう]を 受賞[じゅしょう]されましたね。",
+          "kana": "はい。 iPSさいぼうを かいはつされて、 ノーベルしょうを じゅしょうされましたね。",
+          "grammarIds": [
+            "sonkei-rareru"
+          ],
+          "translation": {
+            "vi": "Vâng. Thầy đã tạo ra tế bào iPS và nhận giải Nobel ạ."
+          },
+          "vocabIds": [
+            "ips-saibou",
+            "nooberushou"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "では、 あちらの 席[せき]に お掛[か]けに なって、 お待[ま]ちください。",
+          "kana": "では、 あちらの せきに おかけに なって、 おまちください。",
+          "grammarIds": [
+            "o-ni-narimasu",
+            "o-kudasai"
+          ],
+          "translation": {
+            "vi": "Vậy mời bạn ngồi ở ghế đằng kia đợi nhé."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l49-gakkou-e-denwa",
+      "title": {
+        "vi": "Chị Ookawa gọi điện xin nghỉ cho cháu"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "uketsuke",
+          "name": "受付[うけつけ]の 人[ひと]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "はい、 小学校[しょうがっこう]です。",
+          "kana": "はい、 しょうがっこうです。",
+          "translation": {
+            "vi": "Vâng, trường tiểu học xin nghe."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "一年二組[いちねんにくみ]の 生徒[せいと]の おばで、 大川[おおかわ]と いいます。 先生[せんせい]は いらっしゃいますか。",
+          "kana": "いちねんにくみの せいとの おばで、 おおかわと いいます。 せんせいは いらっしゃいますか。",
+          "grammarIds": [
+            "tokubetsu-sonkei"
+          ],
+          "translation": {
+            "vi": "Tôi là Ookawa, dì của học sinh lớp 1/2. Có cô giáo của cháu ở đó không ạ?"
+          },
+          "vocabIds": [
+            "irassharu-verb",
+            "to-iimasu",
+            "nen-kumi"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "すみません、 今[いま] 授業[じゅぎょう]中[ちゅう]です。 どう なさいましたか。",
+          "kana": "すみません、 いま じゅぎょうちゅうです。 どう なさいましたか。",
+          "translation": {
+            "vi": "Xin lỗi chị, giờ cô đang dạy ạ. Chị có việc gì ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ゆうべ 子[こ]どもが 熱[ねつ]を 出[だ]したので、 きょうは 休[やす]ませて いただけませんか。",
+          "kana": "ゆうべ こどもが ねつを だしたので、 きょうは やすませて いただけませんか。",
+          "translation": {
+            "vi": "Tối qua cháu bị sốt nên cho cháu nghỉ hôm nay được không ạ?"
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "わかりました。 病院[びょういん]へは 行[い]かれましたか。",
+          "kana": "わかりました。 びょういんへは いかれましたか。",
+          "grammarIds": [
+            "sonkei-rareru"
+          ],
+          "translation": {
+            "vi": "Vâng ạ. Chị đưa cháu đi viện chưa?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "これから 行[い]きます。 先生[せんせい]に よろしく お伝[つた]えください。",
+          "kana": "これから いきます。 せんせいに よろしく おつたえください。",
+          "translation": {
+            "vi": "Giờ tôi đi đây. Cho tôi gửi lời hỏi thăm cô."
+          },
+          "vocabIds": [
+            "yoroshiku-otsutaekudasai"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "はい。 お大事[だいじ]に。",
+          "kana": "はい。 おだいじに。",
+          "translation": {
+            "vi": "Vâng. Chúc cháu mau khỏe."
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ありがとう ございます。 失礼[しつれい]いたします。",
+          "kana": "ありがとう ございます。 しつれいいたします。",
+          "translation": {
+            "vi": "Cảm ơn chị. Tôi xin phép ạ."
+          },
+          "vocabIds": [
+            "shitsureiitashimasu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l49-paatii",
+      "title": {
+        "vi": "Mai mời thầy Mori dùng trà ở buổi tiệc của trường"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 どうぞ お茶[ちゃ]を 召[め]し上[あ]がって ください。",
+          "kana": "せんせい、 どうぞ おちゃを めしあがって ください。",
+          "grammarIds": [
+            "tokubetsu-sonkei"
+          ],
+          "translation": {
+            "vi": "Mời thầy dùng trà ạ."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "ありがとう。 この パーティーは にぎやかで いいですね。",
+          "kana": "ありがとう。 この パーティーは にぎやかで いいですね。",
+          "translation": {
+            "vi": "Cảm ơn em. Buổi tiệc này đông vui, thích nhỉ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]は 連休[れんきゅう]は いつも どう 過[す]ごされますか。",
+          "kana": "せんせいは れんきゅうは いつも どう すごされますか。",
+          "grammarIds": [
+            "sonkei-rareru"
+          ],
+          "translation": {
+            "vi": "Các kỳ nghỉ dài thầy thường làm gì ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "たいてい うちで 本[ほん]を 読[よ]んで います。 たまに 旅館[りょかん]に 泊[と]まりますよ。",
+          "kana": "たいてい うちで ほんを よんで います。 たまに りょかんに とまりますよ。",
+          "translation": {
+            "vi": "Thầy thường ở nhà đọc sách. Đôi khi cũng đi ở nhà trọ kiểu Nhật."
+          },
+          "vocabIds": [
+            "ryokan",
+            "tamani"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ほかの 先生[せんせい]も あとで いらっしゃると おっしゃって いました。",
+          "kana": "ほかの せんせいも あとで いらっしゃると おっしゃって いました。",
+          "grammarIds": [
+            "tokubetsu-sonkei"
+          ],
+          "translation": {
+            "vi": "Các thầy cô khác cũng nói lát nữa sẽ đến ạ."
+          },
+          "vocabIds": [
+            "irassharu-verb"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "それは 楽[たの]しみですね。 じゃ、 ここで 待[ま]ちましょう。",
+          "kana": "それは たのしみですね。 じゃ、 ここで まちましょう。",
+          "translation": {
+            "vi": "Thế thì vui rồi. Vậy mình đợi ở đây nhé."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/school-party-tea-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai mời thầy Mori dùng trà ở tiệc trường."
+    }
+  }
+}

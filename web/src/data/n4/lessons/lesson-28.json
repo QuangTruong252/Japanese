@@ -983,5 +983,13 @@
     }
   ],
   "references": [],
-  "verification": "unverified"
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/evening-japanese-film-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai xem phim Nhật vào buổi tối."
+    }
+  }
 }

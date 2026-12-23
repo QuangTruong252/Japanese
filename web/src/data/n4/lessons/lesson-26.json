@@ -1219,5 +1219,13 @@
     }
   ],
   "references": [],
-  "verification": "unverified"
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/sorting-bags-advice-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai hỏi chị Ookawa chỗ đổ rác."
+    }
+  }
 }

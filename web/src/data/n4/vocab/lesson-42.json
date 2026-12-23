@@ -1,0 +1,895 @@
+{
+  "level": "n4",
+  "lesson": 42,
+  "words": [
+    {
+      "id": "tsutsumu",
+      "word": "包[つつ]む",
+      "kana": "つつむ",
+      "meaning": {
+        "en": "to wrap",
+        "vi": "gói, bọc"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "包[つつ]む",
+        "dictionaryKana": "つつむ",
+        "masu": "包[つつ]みます",
+        "masuKana": "つつみます",
+        "te": "包[つつ]んで",
+        "teKana": "つつんで",
+        "nai": "包[つつ]まない",
+        "naiKana": "つつまない",
+        "ta": "包[つつ]んだ",
+        "taKana": "つつんだ"
+      },
+      "hanviet": "BAO",
+      "example": {
+        "jp": "プレゼントを きれいな 紙[かみ]で 包[つつ]みました。",
+        "kana": "プレゼントを きれいな かみで つつみました。",
+        "translation": {
+          "vi": "Tôi gói quà bằng giấy đẹp."
+        }
+      }
+    },
+    {
+      "id": "wakasu",
+      "word": "沸[わ]かす",
+      "kana": "わかす",
+      "meaning": {
+        "en": "to boil (water)",
+        "vi": "đun sôi"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "沸[わ]かす",
+        "dictionaryKana": "わかす",
+        "masu": "沸[わ]かします",
+        "masuKana": "わかします",
+        "te": "沸[わ]かして",
+        "teKana": "わかして",
+        "nai": "沸[わ]かさない",
+        "naiKana": "わかさない",
+        "ta": "沸[わ]かした",
+        "taKana": "わかした"
+      },
+      "hanviet": "PHÍ",
+      "example": {
+        "jp": "お茶[ちゃ]を いれる まえに、 お湯[ゆ]を 沸[わ]かします。",
+        "kana": "おちゃを いれる まえに、 おゆを わかします。",
+        "translation": {
+          "vi": "Trước khi pha trà phải đun nước."
+        }
+      }
+    },
+    {
+      "id": "mazeru",
+      "word": "混[ま]ぜる",
+      "kana": "まぜる",
+      "meaning": {
+        "en": "to mix",
+        "vi": "trộn"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "混[ま]ぜる",
+        "dictionaryKana": "まぜる",
+        "masu": "混[ま]ぜます",
+        "masuKana": "まぜます",
+        "te": "混[ま]ぜて",
+        "teKana": "まぜて",
+        "nai": "混[ま]ぜない",
+        "naiKana": "まぜない",
+        "ta": "混[ま]ぜた",
+        "taKana": "まぜた"
+      },
+      "hanviet": "HỖN",
+      "example": {
+        "jp": "卵[たまご]と 砂糖[さとう]を よく 混[ま]ぜてください。",
+        "kana": "たまごと さとうを よく まぜてください。",
+        "translation": {
+          "vi": "Hãy trộn đều trứng và đường."
+        }
+      }
+    },
+    {
+      "id": "keisansuru",
+      "word": "計算[けいさん]する",
+      "kana": "けいさんする",
+      "meaning": {
+        "en": "to calculate",
+        "vi": "tính toán"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "計算[けいさん]する",
+        "dictionaryKana": "けいさんする",
+        "masu": "計算[けいさん]します",
+        "masuKana": "けいさんします",
+        "te": "計算[けいさん]して",
+        "teKana": "けいさんして",
+        "nai": "計算[けいさん]しない",
+        "naiKana": "けいさんしない",
+        "ta": "計算[けいさん]した",
+        "taKana": "けいさんした"
+      },
+      "hanviet": "KẾ TOÁN",
+      "example": {
+        "jp": "旅行[りょこう]に いくら かかるか、 計算[けいさん]しました。",
+        "kana": "りょこうに いくら かかるか、 けいさんしました。",
+        "translation": {
+          "vi": "Tôi đã tính xem chuyến đi tốn bao nhiêu."
+        }
+      }
+    },
+    {
+      "id": "narabu",
+      "word": "並[なら]ぶ",
+      "kana": "ならぶ",
+      "meaning": {
+        "en": "to line up, to queue",
+        "vi": "xếp hàng"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "並[なら]ぶ",
+        "dictionaryKana": "ならぶ",
+        "masu": "並[なら]びます",
+        "masuKana": "ならびます",
+        "te": "並[なら]んで",
+        "teKana": "ならんで",
+        "nai": "並[なら]ばない",
+        "naiKana": "ならばない",
+        "ta": "並[なら]んだ",
+        "taKana": "ならんだ"
+      },
+      "hanviet": "TỊNH",
+      "notes": {
+        "vi": "Mình xếp đồ thì dùng 並[なら]べる (bài 30). Người, đồ tự thành hàng thì dùng 並[なら]ぶ."
+      },
+      "example": {
+        "jp": "人気[にんき]の 店[みせ]の 前[まえ]に 大勢[おおぜい] 並[なら]んで います。",
+        "kana": "にんきの みせの まえに おおぜい ならんで います。",
+        "translation": {
+          "vi": "Rất đông người xếp hàng trước quán nổi tiếng."
+        }
+      }
+    },
+    {
+      "id": "joubu",
+      "word": "丈夫[じょうぶ][な]",
+      "kana": "じょうぶ",
+      "meaning": {
+        "en": "strong, sturdy, healthy",
+        "vi": "bền, chắc; khỏe mạnh"
+      },
+      "type": "adjective-na",
+      "hanviet": "TRƯỢNG PHU",
+      "example": {
+        "jp": "この かばんは 軽[かる]くて、 丈夫[じょうぶ]です。",
+        "kana": "この かばんは かるくて、 じょうぶです。",
+        "translation": {
+          "vi": "Cái cặp này nhẹ mà bền."
+        }
+      }
+    },
+    {
+      "id": "apaato",
+      "word": "アパート",
+      "kana": "アパート",
+      "meaning": {
+        "en": "apartment",
+        "vi": "nhà trọ, căn hộ nhỏ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "駅[えき]の 近[ちか]くの アパートに 住[す]んで います。",
+        "kana": "えきの ちかくの アパートに すんで います。",
+        "translation": {
+          "vi": "Tôi sống ở căn hộ nhỏ gần ga."
+        }
+      }
+    },
+    {
+      "id": "bengoshi",
+      "word": "弁護士[べんごし]",
+      "kana": "べんごし",
+      "meaning": {
+        "en": "lawyer",
+        "vi": "luật sư"
+      },
+      "type": "noun",
+      "hanviet": "BIỆN HỘ SĨ",
+      "example": {
+        "jp": "兄[あに]は 弁護士[べんごし]に なりたいと 言[い]って います。",
+        "kana": "あには べんごしに なりたいと いって います。",
+        "translation": {
+          "vi": "Anh tôi nói muốn làm luật sư."
+        }
+      }
+    },
+    {
+      "id": "ongakuka",
+      "word": "音楽家[おんがくか]",
+      "kana": "おんがくか",
+      "meaning": {
+        "en": "musician",
+        "vi": "nhạc sĩ, nhạc công"
+      },
+      "type": "noun",
+      "hanviet": "ÂM NHẠC GIA",
+      "example": {
+        "jp": "ショパンは 有名[ゆうめい]な 音楽家[おんがくか]です。",
+        "kana": "ショパンは ゆうめいな おんがくかです。",
+        "translation": {
+          "vi": "Chopin là nhạc sĩ nổi tiếng."
+        }
+      }
+    },
+    {
+      "id": "shizen",
+      "word": "自然[しぜん]",
+      "kana": "しぜん",
+      "meaning": {
+        "en": "nature",
+        "vi": "thiên nhiên"
+      },
+      "type": "noun",
+      "hanviet": "TỰ NHIÊN",
+      "example": {
+        "jp": "田舎[いなか]は 自然[しぜん]が 多[おお]いです。",
+        "kana": "いなかは しぜんが おおいです。",
+        "translation": {
+          "vi": "Ở quê có nhiều thiên nhiên."
+        }
+      }
+    },
+    {
+      "id": "kyouiku",
+      "word": "教育[きょういく]",
+      "kana": "きょういく",
+      "meaning": {
+        "en": "education",
+        "vi": "giáo dục"
+      },
+      "type": "noun",
+      "hanviet": "GIÁO DỤC",
+      "example": {
+        "jp": "子[こ]どもの 教育[きょういく]に お金[かね]が かかります。",
+        "kana": "こどもの きょういくに おかねが かかります。",
+        "translation": {
+          "vi": "Việc học của con cái tốn kém."
+        }
+      }
+    },
+    {
+      "id": "bunka",
+      "word": "文化[ぶんか]",
+      "kana": "ぶんか",
+      "meaning": {
+        "en": "culture",
+        "vi": "văn hóa"
+      },
+      "type": "noun",
+      "hanviet": "VĂN HÓA",
+      "example": {
+        "jp": "日本[にほん]の 文化[ぶんか]に 興味[きょうみ]が あります。",
+        "kana": "にほんの ぶんかに きょうみが あります。",
+        "translation": {
+          "vi": "Tôi quan tâm đến văn hóa Nhật Bản."
+        }
+      }
+    },
+    {
+      "id": "shakai",
+      "word": "社会[しゃかい]",
+      "kana": "しゃかい",
+      "meaning": {
+        "en": "society",
+        "vi": "xã hội"
+      },
+      "type": "noun",
+      "hanviet": "XÃ HỘI",
+      "example": {
+        "jp": "社会[しゃかい]の 役[やく]に 立[た]つ 仕事[しごと]が したいです。",
+        "kana": "しゃかいの やくに たつ しごとが したいです。",
+        "translation": {
+          "vi": "Tôi muốn làm công việc có ích cho xã hội."
+        }
+      }
+    },
+    {
+      "id": "seiji",
+      "word": "政治[せいじ]",
+      "kana": "せいじ",
+      "meaning": {
+        "en": "politics",
+        "vi": "chính trị"
+      },
+      "type": "noun",
+      "hanviet": "CHÍNH TRỊ",
+      "example": {
+        "jp": "父[ちち]と 政治[せいじ]の 話[はなし]を しました。",
+        "kana": "ちちと せいじの はなしを しました。",
+        "translation": {
+          "vi": "Tôi nói chuyện chính trị với bố."
+        }
+      }
+    },
+    {
+      "id": "houritsu",
+      "word": "法律[ほうりつ]",
+      "kana": "ほうりつ",
+      "meaning": {
+        "en": "law",
+        "vi": "luật pháp"
+      },
+      "type": "noun",
+      "hanviet": "PHÁP LUẬT",
+      "example": {
+        "jp": "大学[だいがく]で 法律[ほうりつ]を 勉強[べんきょう]して います。",
+        "kana": "だいがくで ほうりつを べんきょうして います。",
+        "translation": {
+          "vi": "Tôi học luật ở đại học."
+        }
+      }
+    },
+    {
+      "id": "sensou",
+      "word": "戦争[せんそう]",
+      "kana": "せんそう",
+      "meaning": {
+        "en": "war",
+        "vi": "chiến tranh"
+      },
+      "type": "noun",
+      "hanviet": "CHIẾN TRANH",
+      "example": {
+        "jp": "戦争[せんそう]の ない 世界[せかい]に したいです。",
+        "kana": "せんそうの ない せかいに したいです。",
+        "translation": {
+          "vi": "Tôi mong một thế giới không có chiến tranh."
+        }
+      }
+    },
+    {
+      "id": "heiwa",
+      "word": "平和[へいわ]",
+      "kana": "へいわ",
+      "meaning": {
+        "en": "peace",
+        "vi": "hòa bình"
+      },
+      "type": "noun",
+      "hanviet": "BÌNH HÒA",
+      "example": {
+        "jp": "平和[へいわ]が いちばん 大切[たいせつ]です。",
+        "kana": "へいわが いちばん たいせつです。",
+        "translation": {
+          "vi": "Hòa bình là quan trọng nhất."
+        }
+      }
+    },
+    {
+      "id": "mokuteki",
+      "word": "目的[もくてき]",
+      "kana": "もくてき",
+      "meaning": {
+        "en": "purpose, objective",
+        "vi": "mục đích"
+      },
+      "type": "noun",
+      "hanviet": "MỤC ĐÍCH",
+      "example": {
+        "jp": "旅行[りょこう]の 目的[もくてき]は 何[なん]ですか。",
+        "kana": "りょこうの もくてきは なんですか。",
+        "translation": {
+          "vi": "Mục đích chuyến đi là gì?"
+        }
+      }
+    },
+    {
+      "id": "ronbun",
+      "word": "論文[ろんぶん]",
+      "kana": "ろんぶん",
+      "meaning": {
+        "en": "thesis, academic paper",
+        "vi": "luận văn, bài luận khoa học"
+      },
+      "type": "noun",
+      "hanviet": "LUẬN VĂN",
+      "example": {
+        "jp": "姉[あね]は 大学院[だいがくいん]の 論文[ろんぶん]を 書[か]いて います。",
+        "kana": "あねは だいがくいんの ろんぶんを かいて います。",
+        "translation": {
+          "vi": "Chị tôi đang viết luận văn cao học."
+        }
+      }
+    },
+    {
+      "id": "tanoshimi",
+      "word": "楽[たの]しみ",
+      "kana": "たのしみ",
+      "meaning": {
+        "en": "pleasure, enjoyment",
+        "vi": "niềm vui, điều mong chờ"
+      },
+      "type": "noun",
+      "hanviet": "LẠC",
+      "example": {
+        "jp": "毎週[まいしゅう]の サッカーが 楽[たの]しみです。",
+        "kana": "まいしゅうの サッカーが たのしみです。",
+        "translation": {
+          "vi": "Tôi luôn mong buổi đá bóng hàng tuần."
+        }
+      }
+    },
+    {
+      "id": "mikisaa",
+      "word": "ミキサー",
+      "kana": "ミキサー",
+      "meaning": {
+        "en": "blender, mixer",
+        "vi": "máy xay"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ミキサーで ジュースを 作[つく]ります。",
+        "kana": "ミキサーで ジュースを つくります。",
+        "translation": {
+          "vi": "Tôi làm nước ép bằng máy xay."
+        }
+      }
+    },
+    {
+      "id": "yakan",
+      "word": "やかん",
+      "kana": "やかん",
+      "meaning": {
+        "en": "kettle",
+        "vi": "ấm đun nước"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "やかんで お湯[ゆ]を 沸[わ]かしました。",
+        "kana": "やかんで おゆを わかしました。",
+        "translation": {
+          "vi": "Tôi đun nước bằng ấm."
+        }
+      }
+    },
+    {
+      "id": "futa",
+      "word": "ふた",
+      "kana": "ふた",
+      "meaning": {
+        "en": "lid, cover",
+        "vi": "nắp"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "なべの ふたが 熱[あつ]いです。",
+        "kana": "なべの ふたが あついです。",
+        "translation": {
+          "vi": "Nắp nồi nóng."
+        }
+      }
+    },
+    {
+      "id": "sennuki",
+      "word": "栓抜[せんぬ]き",
+      "kana": "せんぬき",
+      "meaning": {
+        "en": "bottle opener",
+        "vi": "cái mở nắp chai"
+      },
+      "type": "noun",
+      "hanviet": "THUYÊN BẠT",
+      "example": {
+        "jp": "栓抜[せんぬ]きは 引[ひ]き出[だ]しに あります。",
+        "kana": "せんぬきは ひきだしに あります。",
+        "translation": {
+          "vi": "Cái mở nắp chai ở trong ngăn kéo."
+        }
+      }
+    },
+    {
+      "id": "kankiri",
+      "word": "缶切[かんき]り",
+      "kana": "かんきり",
+      "meaning": {
+        "en": "can opener",
+        "vi": "cái mở hộp"
+      },
+      "type": "noun",
+      "hanviet": "QUÁN THIẾT",
+      "example": {
+        "jp": "缶切[かんき]りが ないと、 この 缶[かん]は 開[あ]きません。",
+        "kana": "かんきりが ないと、 この かんは あきません。",
+        "translation": {
+          "vi": "Không có cái mở hộp thì không mở được hộp này."
+        }
+      }
+    },
+    {
+      "id": "kanzume",
+      "word": "缶詰[かんづめ]",
+      "kana": "かんづめ",
+      "meaning": {
+        "en": "canned food",
+        "vi": "đồ hộp"
+      },
+      "type": "noun",
+      "hanviet": "QUÁN CẬT",
+      "example": {
+        "jp": "魚[さかな]の 缶詰[かんづめ]を 買[か]って おきました。",
+        "kana": "さかなの かんづめを かって おきました。",
+        "translation": {
+          "vi": "Tôi mua sẵn cá hộp."
+        }
+      }
+    },
+    {
+      "id": "noshibukuro",
+      "word": "のし袋[ぶくろ]",
+      "kana": "のしぶくろ",
+      "meaning": {
+        "en": "gift-money envelope",
+        "vi": "phong bì đựng tiền mừng"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI",
+      "example": {
+        "jp": "お祝[いわ]いの お金[かね]を のし袋[ぶくろ]に 入[い]れます。",
+        "kana": "おいわいの おかねを のしぶくろに いれます。",
+        "translation": {
+          "vi": "Cho tiền mừng vào phong bì mừng."
+        }
+      }
+    },
+    {
+      "id": "furoshiki",
+      "word": "ふろしき",
+      "kana": "ふろしき",
+      "meaning": {
+        "en": "wrapping cloth",
+        "vi": "khăn vải gói đồ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ふろしきで 荷物[にもつ]を 包[つつ]みました。",
+        "kana": "ふろしきで にもつを つつみました。",
+        "translation": {
+          "vi": "Tôi gói đồ bằng khăn vải."
+        }
+      }
+    },
+    {
+      "id": "soroban",
+      "word": "そろばん",
+      "kana": "そろばん",
+      "meaning": {
+        "en": "abacus",
+        "vi": "bàn tính"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "昔[むかし]は そろばんで 計算[けいさん]しました。",
+        "kana": "むかしは そろばんで けいさんしました。",
+        "translation": {
+          "vi": "Ngày xưa người ta tính bằng bàn tính."
+        }
+      }
+    },
+    {
+      "id": "taionkei",
+      "word": "体温計[たいおんけい]",
+      "kana": "たいおんけい",
+      "meaning": {
+        "en": "(clinical) thermometer",
+        "vi": "nhiệt kế"
+      },
+      "type": "noun",
+      "hanviet": "THỂ ÔN KẾ",
+      "example": {
+        "jp": "体温計[たいおんけい]で 熱[ねつ]を 測[はか]ります。",
+        "kana": "たいおんけいで ねつを はかります。",
+        "translation": {
+          "vi": "Đo nhiệt độ bằng nhiệt kế."
+        }
+      }
+    },
+    {
+      "id": "naze",
+      "word": "なぜ",
+      "kana": "なぜ",
+      "meaning": {
+        "en": "why",
+        "vi": "tại sao"
+      },
+      "type": "expression",
+      "notes": {
+        "vi": "Trang trọng hơn どうして một chút."
+      },
+      "example": {
+        "jp": "なぜ 弁護士[べんごし]に なりたいんですか。",
+        "kana": "なぜ べんごしに なりたいんですか。",
+        "translation": {
+          "vi": "Tại sao bạn muốn làm luật sư?"
+        }
+      }
+    },
+    {
+      "id": "kokuren",
+      "word": "国連[こくれん]",
+      "kana": "こくれん",
+      "meaning": {
+        "en": "the United Nations",
+        "vi": "Liên hợp quốc"
+      },
+      "type": "noun",
+      "hanviet": "QUỐC LIÊN",
+      "example": {
+        "jp": "国連[こくれん]で 働[はたら]くのが 私[わたし]の 夢[ゆめ]です。",
+        "kana": "こくれんで はたらくのが わたしの ゆめです。",
+        "translation": {
+          "vi": "Làm việc ở Liên hợp quốc là ước mơ của tôi."
+        }
+      }
+    },
+    {
+      "id": "deru-boonasu",
+      "word": "出[で]る[ボーナスが〜]",
+      "kana": "でる",
+      "meaning": {
+        "en": "to be paid [bonus]",
+        "vi": "được phát, nhận được [tiền thưởng]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "出[で]る[ボーナスが〜]",
+        "dictionaryKana": "でる",
+        "masu": "出[で]ます[ボーナスが〜]",
+        "masuKana": "でます",
+        "te": "出[で]て[ボーナスが〜]",
+        "teKana": "でて",
+        "nai": "出[で]ない[ボーナスが〜]",
+        "naiKana": "でない",
+        "ta": "出[で]た[ボーナスが〜]",
+        "taKana": "でた"
+      },
+      "hanviet": "XUẤT",
+      "example": {
+        "jp": "六月[ろくがつ]に ボーナスが 出[で]ます。",
+        "kana": "ろくがつに ボーナスが でます。",
+        "translation": {
+          "vi": "Tháng 6 có tiền thưởng."
+        }
+      }
+    },
+    {
+      "id": "hanbun",
+      "word": "半分[はんぶん]",
+      "kana": "はんぶん",
+      "meaning": {
+        "en": "half",
+        "vi": "một nửa"
+      },
+      "type": "noun",
+      "hanviet": "BÁN PHÂN",
+      "example": {
+        "jp": "ケーキを 半分[はんぶん] 食[た]べました。",
+        "kana": "ケーキを はんぶん たべました。",
+        "translation": {
+          "vi": "Tôi ăn nửa cái bánh."
+        }
+      }
+    },
+    {
+      "id": "roon",
+      "word": "ローン",
+      "kana": "ローン",
+      "meaning": {
+        "en": "loan",
+        "vi": "tiền vay trả góp"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "家[いえ]の ローンが まだ 残[のこ]って います。",
+        "kana": "いえの ローンが まだ のこって います。",
+        "translation": {
+          "vi": "Tiền vay mua nhà vẫn chưa trả hết."
+        }
+      }
+    },
+    {
+      "id": "kappumen",
+      "word": "カップめん",
+      "kana": "カップめん",
+      "meaning": {
+        "en": "cup noodles",
+        "vi": "mì ly"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "カップめんは お湯[ゆ]を 入[い]れれば 食[た]べられます。",
+        "kana": "カップめんは おゆを いれれば たべられます。",
+        "translation": {
+          "vi": "Mì ly thì chỉ cần rót nước sôi là ăn được."
+        }
+      }
+    },
+    {
+      "id": "sekaihatsu",
+      "word": "世界初[せかいはつ]",
+      "kana": "せかいはつ",
+      "meaning": {
+        "en": "the world's first",
+        "vi": "đầu tiên trên thế giới"
+      },
+      "type": "noun",
+      "hanviet": "THẾ GIỚI SƠ",
+      "example": {
+        "jp": "これは 世界初[せかいはつ]の カップめんです。",
+        "kana": "これは せかいはつの カップめんです。",
+        "translation": {
+          "vi": "Đây là mì ly đầu tiên trên thế giới."
+        }
+      }
+    },
+    {
+      "id": "ni-yotte",
+      "word": "〜に よって",
+      "kana": "に よって",
+      "meaning": {
+        "en": "depending on ~",
+        "vi": "tùy theo ~"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "国[くに]に よって 食[た]べ物[もの]が 違[ちが]います。",
+        "kana": "くにに よって たべものが ちがいます。",
+        "translation": {
+          "vi": "Đồ ăn mỗi nước một khác."
+        }
+      }
+    },
+    {
+      "id": "men",
+      "word": "めん",
+      "kana": "めん",
+      "meaning": {
+        "en": "noodles",
+        "vi": "sợi mì"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "めんが 軟[やわ]らかく なりました。",
+        "kana": "めんが やわらかく なりました。",
+        "translation": {
+          "vi": "Sợi mì đã mềm."
+        }
+      }
+    },
+    {
+      "id": "hiromeru",
+      "word": "広[ひろ]める",
+      "kana": "ひろめる",
+      "meaning": {
+        "en": "to spread, to popularize",
+        "vi": "phổ biến, quảng bá"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "広[ひろ]める",
+        "dictionaryKana": "ひろめる",
+        "masu": "広[ひろ]めます",
+        "masuKana": "ひろめます",
+        "te": "広[ひろ]めて",
+        "teKana": "ひろめて",
+        "nai": "広[ひろ]めない",
+        "naiKana": "ひろめない",
+        "ta": "広[ひろ]めた",
+        "taKana": "ひろめた"
+      },
+      "hanviet": "QUẢNG",
+      "example": {
+        "jp": "日本[にほん]の 文化[ぶんか]を 世界[せかい]に 広[ひろ]めたいです。",
+        "kana": "にほんの ぶんかを せかいに ひろめたいです。",
+        "translation": {
+          "vi": "Tôi muốn quảng bá văn hóa Nhật ra thế giới."
+        }
+      }
+    },
+    {
+      "id": "shijouchousa",
+      "word": "市場調査[しじょうちょうさ]",
+      "kana": "しじょうちょうさ",
+      "meaning": {
+        "en": "market research",
+        "vi": "khảo sát thị trường"
+      },
+      "type": "noun",
+      "hanviet": "THỊ TRƯỜNG ĐIỀU TRA",
+      "example": {
+        "jp": "アメリカで 市場調査[しじょうちょうさ]を しました。",
+        "kana": "アメリカで しじょうちょうさを しました。",
+        "translation": {
+          "vi": "Chúng tôi đã khảo sát thị trường ở Mỹ."
+        }
+      }
+    },
+    {
+      "id": "waru",
+      "word": "割[わ]る",
+      "kana": "わる",
+      "meaning": {
+        "en": "to break, to split",
+        "vi": "làm vỡ, bẻ, đập"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "割[わ]る",
+        "dictionaryKana": "わる",
+        "masu": "割[わ]ります",
+        "masuKana": "わります",
+        "te": "割[わ]って",
+        "teKana": "わって",
+        "nai": "割[わ]らない",
+        "naiKana": "わらない",
+        "ta": "割[わ]った",
+        "taKana": "わった"
+      },
+      "hanviet": "CÁT",
+      "notes": {
+        "vi": "Mình làm vỡ thì dùng 割[わ]る. Tự nó vỡ thì dùng 割[わ]れる (bài 29)."
+      },
+      "example": {
+        "jp": "卵[たまご]を 割[わ]って、 混[ま]ぜてください。",
+        "kana": "たまごを わって、 まぜてください。",
+        "translation": {
+          "vi": "Hãy đập trứng rồi trộn."
+        }
+      }
+    },
+    {
+      "id": "sosogu",
+      "word": "注[そそ]ぐ",
+      "kana": "そそぐ",
+      "meaning": {
+        "en": "to pour",
+        "vi": "rót, đổ vào"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "注[そそ]ぐ",
+        "dictionaryKana": "そそぐ",
+        "masu": "注[そそ]ぎます",
+        "masuKana": "そそぎます",
+        "te": "注[そそ]いで",
+        "teKana": "そそいで",
+        "nai": "注[そそ]がない",
+        "naiKana": "そそがない",
+        "ta": "注[そそ]いだ",
+        "taKana": "そそいだ"
+      },
+      "hanviet": "CHÚ",
+      "example": {
+        "jp": "コップに お湯[ゆ]を 注[そそ]ぎます。",
+        "kana": "コップに おゆを そそぎます。",
+        "translation": {
+          "vi": "Rót nước sôi vào cốc."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "character": "図",
+  "level": "n4",
+  "lesson": 34,
+  "meanings": {
+    "en": [
+      "drawing",
+      "plan"
+    ],
+    "vi": [
+      "hình vẽ"
+    ]
+  },
+  "onyomi": [
+    "ズ",
+    "ト"
+  ],
+  "kunyomi": [
+    "はか.る"
+  ],
+  "strokes": 7,
+  "examples": [
+    {
+      "word": "図[ず]",
+      "meaning": {
+        "en": "figure",
+        "vi": "hình vẽ"
+      }
+    },
+    {
+      "word": "地図[ちず]",
+      "meaning": {
+        "en": "map",
+        "vi": "bản đồ"
+      }
+    },
+    {
+      "word": "図書館[としょかん]",
+      "meaning": {
+        "en": "library",
+        "vi": "thư viện"
+      }
+    }
+  ],
+  "hanviet": "ĐỒ"
+}

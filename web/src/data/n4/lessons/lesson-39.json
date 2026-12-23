@@ -1,0 +1,643 @@
+{
+  "level": "n4",
+  "number": 39,
+  "title": {
+    "en": "Reasons and causes",
+    "vi": "Nói lý do, nguyên nhân"
+  },
+  "jpTitle": "ニュースを 聞[き]いて、 びっくりしました",
+  "description": {
+    "en": "Giving causes with 〜て ／ 〜で, N で and 〜ので.",
+    "vi": "Nói nguyên nhân bằng 〜て ／ 〜で, danh từ + で; nêu lý do nhẹ nhàng, lịch sự bằng 〜ので."
+  },
+  "grammar": [
+    {
+      "id": "te-gen-in",
+      "title": {
+        "en": "〜て ／ 〜で — because (emotion, inability)",
+        "vi": "〜て ／ 〜で — Vì … nên (thấy thế này, không thể…)"
+      },
+      "pattern": {
+        "en": "V て ／ A くて ／ A な で、 〜",
+        "vi": "V て ／ A くて ／ A な で、 〜"
+      },
+      "slots": [
+        "V",
+        "A"
+      ],
+      "explanation": {
+        "en": "The first part gives the cause, and the second part gives the resulting feeling, state or inability. The second part cannot express will.",
+        "vi": "Phần đầu là nguyên nhân, phần sau là cảm xúc, tình trạng hoặc việc không làm được."
+      },
+      "examples": [
+        {
+          "jp": "地震[じしん]の ニュースを 聞[き]いて、 びっくりしました。",
+          "marks": [
+            {
+              "text": "地震[じしん]の ニュースを 聞[き]いて",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I was shocked to hear the news of the earthquake.",
+            "vi": "Nghe tin động đất, tôi giật mình."
+          }
+        },
+        {
+          "jp": "発表[はっぴょう]の まえは 心配[しんぱい]で、 何[なに]も 食[た]べられませんでした。",
+          "marks": [
+            {
+              "text": "発表[はっぴょう]の まえは 心配[しんぱい]で",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "I was so worried before the presentation that I couldn't eat anything.",
+            "vi": "Trước buổi thuyết trình tôi lo quá, không ăn được gì."
+          }
+        },
+        {
+          "jp": "いい 席[せき]が なくて、 がっかりしました。",
+          "marks": [
+            {
+              "text": "いい 席[せき]が なくて",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I was disappointed that there were no good seats.",
+            "vi": "Không có chỗ ngồi tốt nên tôi thất vọng."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể て + 、 〜",
+          "V thể ない → V な*くて*",
+          "A い (bỏ い) + *くて*",
+          "A な (bỏ な) + *で*"
+        ],
+        "usage": [
+          {
+            "text": "Phần sau hay là cảm xúc: びっくりする, 安心[あんしん]する, 困[こま]る, うれしい, 悲[かな]しい….",
+            "example": {
+              "jp": "家族[かぞく]に 会[あ]えなくて、 寂[さび]しいです。",
+              "vi": "Không gặp được gia đình nên tôi buồn."
+            }
+          },
+          {
+            "text": "Phần sau không nói ý muốn, lời nhờ, lời rủ. Khi ấy dùng から hoặc ので.",
+            "compare": {
+              "right": "危[あぶ]ないですから、 触[さわ]らないでください。",
+              "wrong": "危[あぶ]なくて、 触[さわ]らないでください。"
+            }
+          },
+          {
+            "text": "Việc phía trước phải xảy ra trước hoặc đang có sẵn.",
+            "example": {
+              "jp": "ゆうべ 遅[おそ]く 寝[ね]て、 けさは 眠[ねむ]いです。",
+              "vi": "Tối qua ngủ muộn nên sáng nay buồn ngủ."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Nguyên nhân",
+            "Kết quả"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "手紙[てがみ]を 読[よ]ん*で*、",
+                  "安心[あんしん]しました。"
+                ],
+                [
+                  "説明[せつめい]が わからな*くて*、",
+                  "困[こま]りました。"
+                ],
+                [
+                  "荷物[にもつ]が 重[おも]*くて*、",
+                  "持[も]てません。"
+                ],
+                [
+                  "操作[そうさ]が 複雑[ふくざつ]*で*、",
+                  "わかりません。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n-de-gen-in",
+      "title": {
+        "en": "N で — because of (an event)",
+        "vi": "N で — Vì (sự cố, thiên tai, bệnh)"
+      },
+      "pattern": {
+        "en": "N で、 〜",
+        "vi": "N で、 〜"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Used with nouns such as accidents, natural phenomena and illnesses to show a cause.",
+        "vi": "Đi với danh từ chỉ tai nạn, thiên tai, bệnh tật để nói nguyên nhân."
+      },
+      "examples": [
+        {
+          "jp": "台風[たいふう]で 大[おお]きな 木[き]が 倒[たお]れました。",
+          "marks": [
+            {
+              "text": "台風[たいふう]",
+              "slot": "N"
+            },
+            {
+              "text": "で"
+            }
+          ],
+          "translation": {
+            "en": "A big tree fell down because of the typhoon.",
+            "vi": "Cây to đổ vì bão."
+          }
+        },
+        {
+          "jp": "病気[びょうき]で 旅行[りょこう]を あきらめました。",
+          "marks": [
+            {
+              "text": "病気[びょうき]",
+              "slot": "N"
+            },
+            {
+              "text": "で"
+            }
+          ],
+          "translation": {
+            "en": "I gave up on the trip because of illness.",
+            "vi": "Vì ốm nên tôi đành bỏ chuyến du lịch."
+          }
+        },
+        {
+          "jp": "火事[かじ]で 工場[こうじょう]が 焼[や]けました。",
+          "marks": [
+            {
+              "text": "火事[かじ]",
+              "slot": "N"
+            },
+            {
+              "text": "で"
+            }
+          ],
+          "translation": {
+            "en": "The factory burned down in a fire.",
+            "vi": "Nhà máy bị thiêu rụi vì hỏa hoạn."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "事故[じこ] / 地震[じしん] / 台風[たいふう] / 火事[かじ] / 病気[びょうき] … + *で*、 〜"
+        ],
+        "usage": [
+          {
+            "text": "Phần sau không nói ý muốn, lời nhờ. Khi ấy dùng ですから.",
+            "compare": {
+              "right": "雨[あめ]ですから、 タクシーで 行[い]きましょう。",
+              "wrong": "雨[あめ]で、 タクシーで 行[い]きましょう。"
+            }
+          },
+          {
+            "text": "Khác với で chỉ phương tiện (bài 5) và で chỉ giới hạn (bài 32). Nhìn danh từ phía trước là biết.",
+            "example": {
+              "jp": "地下鉄[ちかてつ]で 来[き]ました。",
+              "vi": "Tôi đến bằng tàu điện ngầm."
+            }
+          },
+          {
+            "text": "Hỏi nguyên nhân thì dùng どうして.",
+            "example": {
+              "jp": "どうして 電車[でんしゃ]が 止[と]まったんですか。…事故[じこ]で 止[と]まったんです。",
+              "vi": "Sao tàu dừng vậy? — Tại có tai nạn."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Nguyên nhân",
+            "Kết quả"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "地震[じしん] *で*",
+                  "ビルが 倒[たお]れました。"
+                ],
+                [
+                  "かぜ *で*",
+                  "会社[かいしゃ]を 休[やす]みました。"
+                ],
+                [
+                  "雪[ゆき] *で*",
+                  "新幹線[しんかんせん]が 遅[おく]れました。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node",
+      "title": {
+        "en": "〜ので — because (soft)",
+        "vi": "〜ので — Vì … nên (nhẹ nhàng, lịch sự)"
+      },
+      "pattern": {
+        "en": "S ので、 〜",
+        "vi": "S ので、 〜"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Gives a cause or reason objectively and softly, so it suits excuses and requests for permission.",
+        "vi": "Nêu lý do một cách nhẹ nhàng, nên hợp để xin phép, xin lỗi, từ chối khéo."
+      },
+      "examples": [
+        {
+          "jp": "日本語[にほんご]が わからないので、 英語[えいご]で 話[はな]して いただけませんか。",
+          "marks": [
+            {
+              "text": "日本語[にほんご]が わからない",
+              "slot": "S"
+            },
+            {
+              "text": "ので"
+            }
+          ],
+          "translation": {
+            "en": "I don't understand Japanese, so could you speak in English?",
+            "vi": "Tôi không hiểu tiếng Nhật, anh nói tiếng Anh giúp được không ạ?"
+          }
+        },
+        {
+          "jp": "この 部屋[へや]は 狭[せま]いので、 引[ひ]っ越[こ]したいです。",
+          "marks": [
+            {
+              "text": "この 部屋[へや]は 狭[せま]い",
+              "slot": "S"
+            },
+            {
+              "text": "ので"
+            }
+          ],
+          "translation": {
+            "en": "This room is small, so I'd like to move.",
+            "vi": "Phòng này chật nên tôi muốn chuyển nhà."
+          }
+        },
+        {
+          "jp": "きょうは 誕生日[たんじょうび]なので、 ワインを 買[か]いました。",
+          "marks": [
+            {
+              "text": "きょうは 誕生日[たんじょうび]な",
+              "slot": "S"
+            },
+            {
+              "text": "ので"
+            }
+          ],
+          "translation": {
+            "en": "It's my birthday today, so I bought some wine.",
+            "vi": "Hôm nay là sinh nhật nên tôi mua rượu vang."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *ので*",
+          "A な, N + *な* + *ので*"
+        ],
+        "usage": [
+          {
+            "text": "Danh từ và tính từ な phải thêm な.",
+            "compare": {
+              "right": "日曜日[にちようび]なので、 銀行[ぎんこう]は 休[やす]みです。",
+              "wrong": "日曜日[にちようび]だので、 銀行[ぎんこう]は 休[やす]みです。"
+            }
+          },
+          {
+            "text": "Hay dùng để xin phép với お先[さき]に 失礼[しつれい]します, 〜ても いいですか….",
+            "example": {
+              "jp": "用事[ようじ]が あるので、 お先[さき]に 失礼[しつれい]します。",
+              "vi": "Tôi có việc nên xin phép về trước."
+            }
+          },
+          {
+            "text": "Không dùng khi phần sau là mệnh lệnh, cấm đoán. Khi ấy dùng から.",
+            "compare": {
+              "right": "危[あぶ]ないから、 触[さわ]るな。",
+              "wrong": "危[あぶ]ないので、 触[さわ]るな。"
+            }
+          },
+          {
+            "text": "から nhấn mạnh ý kiến của mình hơn, còn ので nghe khách quan, mềm hơn.",
+            "example": {
+              "jp": "気分[きぶん]が 悪[わる]いので、 帰[かえ]っても いいですか。",
+              "vi": "Em thấy khó chịu, em xin về được không ạ?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu thường",
+            "Thêm ので"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "用事[ようじ]が あります。",
+                  "用事[ようじ]が ある*ので*、 …"
+                ],
+                [
+                  "荷物[にもつ]が 重[おも]いです。",
+                  "荷物[にもつ]が 重[おも]い*ので*、 …"
+                ],
+                [
+                  "ここは 静[しず]かです。",
+                  "ここは 静[しず]かな*ので*、 …"
+                ],
+                [
+                  "きょうは 休[やす]みです。",
+                  "きょうは 休[やす]みな*ので*、 …"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l39-okuremashita",
+      "title": {
+        "vi": "Mai đến lớp muộn"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 遅[おく]れて すみません。",
+          "kana": "せんせい、 おくれて すみません。",
+          "grammarIds": [
+            "te-gen-in"
+          ],
+          "translation": {
+            "vi": "Thưa thầy, em xin lỗi đến muộn ạ."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "どう したんですか。",
+          "kana": "どう したんですか。",
+          "translation": {
+            "vi": "Có chuyện gì vậy em?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "来[く]る 途中[とちゅう]で 事故[じこ]が あって、 バスが 遅[おく]れて しまったんです。",
+          "kana": "くる とちゅうで じこが あって、 バスが おくれて しまったんです。",
+          "grammarIds": [
+            "te-gen-in"
+          ],
+          "translation": {
+            "vi": "Trên đường đến có tai nạn nên xe buýt bị trễ ạ."
+          },
+          "vocabIds": [
+            "tochuude"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "事故[じこ]？ 大丈夫[だいじょうぶ]でしたか。",
+          "kana": "じこ？ だいじょうぶでしたか。",
+          "translation": {
+            "vi": "Tai nạn à? Có sao không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 トラックが 自転車[じてんしゃ]に ぶつかったんです。 びっくりしました。",
+          "kana": "はい。 トラックが じてんしゃに ぶつかったんです。 びっくりしました。",
+          "translation": {
+            "vi": "Vâng, không sao ạ. Xe tải đâm vào xe đạp. Em giật cả mình."
+          },
+          "vocabIds": [
+            "torakku"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "けがを した 人[ひと]は いませんでしたか。",
+          "kana": "けがを した ひとは いませんでしたか。",
+          "translation": {
+            "vi": "Có ai bị thương không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 だれも いませんでした。 それを 聞[き]いて、 安心[あんしん]しました。",
+          "kana": "はい、 だれも いませんでした。 それを きいて、 あんしんしました。",
+          "grammarIds": [
+            "te-gen-in"
+          ],
+          "translation": {
+            "vi": "Không có ai ạ. Nghe vậy em mới yên tâm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l39-taifuu",
+      "title": {
+        "vi": "Anh Tanaka không về được vì bão"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "もしもし、 マイさん。 ごめん、 台風[たいふう]で 新幹線[しんかんせん]が 止[と]まったんだ。",
+          "kana": "もしもし、 マイさん。 ごめん、 たいふうで しんかんせんが とまったんだ。",
+          "grammarIds": [
+            "n-de-gen-in"
+          ],
+          "translation": {
+            "vi": "A lô, Mai à. Xin lỗi em, bão nên Shinkansen ngừng chạy rồi."
+          },
+          "vocabIds": [
+            "taifuu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 今[いま] どこ？",
+          "kana": "えっ、 いま どこ？",
+          "translation": {
+            "vi": "Ơ, giờ anh ở đâu?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "まだ 大阪[おおさか]。 切符[きっぷ]は 買[か]えたけど、 動[うご]かなくて 困[こま]って いる。",
+          "kana": "まだ おおさか。 きっぷは かえたけど、 うごかなくて こまって いる。",
+          "grammarIds": [
+            "te-gen-in"
+          ],
+          "translation": {
+            "vi": "Vẫn ở Osaka. Mua được vé rồi mà tàu không chạy, anh đang khổ đây."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "会[あ]えなくて 寂[さび]しいけど、 無理[むり]を しないで。",
+          "kana": "あえなくて さびしいけど、 むりを しないで。",
+          "grammarIds": [
+            "te-gen-in"
+          ],
+          "translation": {
+            "vi": "Không gặp được thì buồn, nhưng anh đừng cố quá."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん。 あしたは 休[やす]みなので、 朝[あさ] 早[はや]く 行[い]くよ。",
+          "kana": "うん。 あしたは やすみなので、 あさ はやく いくよ。",
+          "grammarIds": [
+            "node"
+          ],
+          "translation": {
+            "vi": "Ừ. Mai anh nghỉ nên sáng sớm anh sẽ đi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "わかった。 気[き]を つけてね。",
+          "kana": "わかった。 きを つけてね。",
+          "translation": {
+            "vi": "Vâng. Anh đi cẩn thận nhé."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l39-arubaito",
+      "title": {
+        "vi": "Mai xin người làm cùng cho về sớm ở chỗ làm thêm"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ten-in",
+          "name": "店員[てんいん]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません。 ちょっと 気分[きぶん]が 悪[わる]いので、 先[さき]に 帰[かえ]っても いいですか。",
+          "kana": "すみません。 ちょっと きぶんが わるいので、 さきに かえっても いいですか。",
+          "grammarIds": [
+            "node"
+          ],
+          "translation": {
+            "vi": "Xin lỗi chị. Em thấy hơi khó chịu, em về trước được không ạ?"
+          }
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "いいですよ。 大丈夫[だいじょうぶ]ですか。",
+          "kana": "いいですよ。 だいじょうぶですか。",
+          "translation": {
+            "vi": "Được chứ. Em có sao không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 ゆうべ レポートを 書[か]いて いて、 あまり 眠[ねむ]れなかったんです。",
+          "kana": "はい。 ゆうべ レポートを かいて いて、 あまり ねむれなかったんです。",
+          "grammarIds": [
+            "te-gen-in"
+          ],
+          "translation": {
+            "vi": "Vâng. Tối qua em viết báo cáo nên không ngủ được mấy."
+          }
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "それは いけませんね。 早[はや]く 帰[かえ]って、 ゆっくり 休[やす]んでください。",
+          "kana": "それは いけませんね。 はやく かえって、 ゆっくり やすんでください。",
+          "translation": {
+            "vi": "Thế thì không ổn rồi. Em về sớm nghỉ ngơi đi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ありがとう ございます。 お先[さき]に 失礼[しつれい]します。",
+          "kana": "ありがとう ございます。 おさきに しつれいします。",
+          "translation": {
+            "vi": "Em cảm ơn chị. Em xin phép về trước ạ."
+          }
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "お疲[つか]れさまでした。",
+          "kana": "おつかれさまでした。",
+          "translation": {
+            "vi": "Em vất vả rồi."
+          },
+          "vocabIds": [
+            "otsukaresamadeshita"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/typhoon-delayed-return-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Anh Tanaka không về được vì bão."
+    }
+  }
+}

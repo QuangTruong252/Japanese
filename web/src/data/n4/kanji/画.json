@@ -1,0 +1,38 @@
+{
+  "character": "画",
+  "level": "n4",
+  "lesson": 31,
+  "meanings": {
+    "en": [
+      "picture",
+      "plan"
+    ],
+    "vi": [
+      "tranh vẽ",
+      "kế hoạch"
+    ]
+  },
+  "onyomi": [
+    "ガ",
+    "カク"
+  ],
+  "kunyomi": [],
+  "strokes": 8,
+  "examples": [
+    {
+      "word": "映画[えいが]",
+      "meaning": {
+        "en": "film",
+        "vi": "phim"
+      }
+    },
+    {
+      "word": "計画[けいかく]",
+      "meaning": {
+        "en": "plan",
+        "vi": "kế hoạch"
+      }
+    }
+  ],
+  "hanviet": "HỌA"
+}

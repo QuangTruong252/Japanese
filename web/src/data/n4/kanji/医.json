@@ -1,0 +1,37 @@
+{
+  "character": "医",
+  "level": "n4",
+  "lesson": 47,
+  "meanings": {
+    "en": [
+      "medicine",
+      "doctor"
+    ],
+    "vi": [
+      "y",
+      "chữa bệnh"
+    ]
+  },
+  "onyomi": [
+    "イ"
+  ],
+  "kunyomi": [],
+  "strokes": 7,
+  "examples": [
+    {
+      "word": "医学[いがく]",
+      "meaning": {
+        "en": "medicine",
+        "vi": "y học"
+      }
+    },
+    {
+      "word": "医者[いしゃ]",
+      "meaning": {
+        "en": "doctor",
+        "vi": "bác sĩ"
+      }
+    }
+  ],
+  "hanviet": "Y"
+}

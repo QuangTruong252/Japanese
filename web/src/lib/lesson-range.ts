@@ -1,5 +1,5 @@
 /** Bài cuối cùng đã có nội dung trong app. Thêm bài mới thì tăng số này cùng lúc với thêm file dữ liệu. */
-export const LAST_LESSON = 28;
+export const LAST_LESSON = 50;
 
 /** Bài cuối của Minna I. Từ bài 26 là Minna II, trình độ N4. */
 export const LAST_N5_LESSON = 25;

@@ -1,0 +1,39 @@
+{
+  "character": "別",
+  "level": "n4",
+  "lesson": 36,
+  "meanings": {
+    "en": [
+      "to separate",
+      "another"
+    ],
+    "vi": [
+      "khác",
+      "tách riêng"
+    ]
+  },
+  "onyomi": [
+    "ベツ"
+  ],
+  "kunyomi": [
+    "わか.れる"
+  ],
+  "strokes": 7,
+  "examples": [
+    {
+      "word": "特別[とくべつ]な",
+      "meaning": {
+        "en": "special",
+        "vi": "đặc biệt"
+      }
+    },
+    {
+      "word": "別[わか]れる",
+      "meaning": {
+        "en": "to part",
+        "vi": "chia tay"
+      }
+    }
+  ],
+  "hanviet": "BIỆT"
+}

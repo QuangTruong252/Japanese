@@ -1,0 +1,31 @@
+{
+  "character": "死",
+  "level": "n4",
+  "lesson": 39,
+  "meanings": {
+    "en": [
+      "to die",
+      "death"
+    ],
+    "vi": [
+      "chết"
+    ]
+  },
+  "onyomi": [
+    "シ"
+  ],
+  "kunyomi": [
+    "し.ぬ"
+  ],
+  "strokes": 6,
+  "examples": [
+    {
+      "word": "死[し]ぬ",
+      "meaning": {
+        "en": "to die",
+        "vi": "chết"
+      }
+    }
+  ],
+  "hanviet": "TỬ"
+}

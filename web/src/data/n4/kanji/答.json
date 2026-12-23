@@ -1,0 +1,38 @@
+{
+  "character": "答",
+  "level": "n4",
+  "lesson": 39,
+  "meanings": {
+    "en": [
+      "to answer"
+    ],
+    "vi": [
+      "trả lời"
+    ]
+  },
+  "onyomi": [
+    "トウ"
+  ],
+  "kunyomi": [
+    "こた.える",
+    "こた.え"
+  ],
+  "strokes": 12,
+  "examples": [
+    {
+      "word": "答[こた]える",
+      "meaning": {
+        "en": "to answer",
+        "vi": "trả lời"
+      }
+    },
+    {
+      "word": "答[こた]え",
+      "meaning": {
+        "en": "answer",
+        "vi": "câu trả lời"
+      }
+    }
+  ],
+  "hanviet": "ĐÁP"
+}

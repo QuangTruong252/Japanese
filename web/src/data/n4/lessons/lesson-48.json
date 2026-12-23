@@ -1,0 +1,709 @@
+{
+  "level": "n4",
+  "number": 48,
+  "title": {
+    "en": "Making and letting people do things",
+    "vi": "Bắt làm, cho phép làm"
+  },
+  "jpTitle": "娘[むすめ]を 塾[じゅく]へ 行[い]かせます",
+  "description": {
+    "en": "The causative form for making or letting someone do something, and 〜させて いただけませんか for asking permission.",
+    "vi": "Thể sai khiến: bắt ai làm, cho ai làm; xin phép lịch sự bằng 〜(さ)せていただけませんか."
+  },
+  "grammar": [
+    {
+      "id": "shieki-o",
+      "title": {
+        "en": "N を V (さ)せます — make / let someone do (intransitive)",
+        "vi": "N を V (さ)せます — Bắt ai, cho ai làm (không có を khác)"
+      },
+      "pattern": {
+        "en": "N を V (さ)せます",
+        "vi": "N を V (さ)せます"
+      },
+      "slots": [
+        "N",
+        "V"
+      ],
+      "explanation": {
+        "en": "Causative sentence with an intransitive verb. The person made or allowed to act is marked with を.",
+        "vi": "Người trên bắt người dưới làm, hoặc cho phép làm. Động từ không kèm món đồ nào."
+      },
+      "examples": [
+        {
+          "jp": "部長[ぶちょう]は 田中[たなか]さんを 出張[しゅっちょう]させました。",
+          "marks": [
+            {
+              "text": "田中[たなか]さん",
+              "slot": "N"
+            },
+            {
+              "text": "出張[しゅっちょう]させました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "The department manager sent Mr Tanaka on a business trip.",
+            "vi": "Trưởng ban cử anh Tanaka đi công tác."
+          }
+        },
+        {
+          "jp": "母[はは]は 弟[おとうと]を 早[はや]く 寝[ね]させます。",
+          "marks": [
+            {
+              "text": "弟[おとうと]",
+              "slot": "N"
+            },
+            {
+              "text": "早[はや]く 寝[ね]させます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Mother makes my brother go to bed early.",
+            "vi": "Mẹ bắt em trai tôi đi ngủ sớm."
+          }
+        },
+        {
+          "jp": "熱[ねつ]が あるので、 娘[むすめ]を 休[やす]ませました。",
+          "marks": [
+            {
+              "text": "娘[むすめ]",
+              "slot": "N"
+            },
+            {
+              "text": "休[やす]ませました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "My daughter has a fever, so I let her take the day off.",
+            "vi": "Con gái bị sốt nên tôi cho nghỉ học."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: 行[い]く → 行[い]*かせる*",
+          "Nhóm 2: 食[た]べる → 食[た]べ*させる*",
+          "Nhóm 3: する → *させる*、 来[く]る → 来[こ]*させる*",
+          "Người trên *は* + người làm *を* + V sai khiến"
+        ],
+        "usage": [
+          {
+            "text": "Dịch là \"bắt\" hay \"cho\" tùy việc người kia có muốn làm hay không.",
+            "example": {
+              "jp": "子[こ]どもを 公園[こうえん]で 遊[あそ]ばせました。",
+              "vi": "Tôi cho con chơi ở công viên."
+            }
+          },
+          {
+            "text": "Người bắt, người cho phép là người trên: cha mẹ với con, thầy với trò, sếp với nhân viên.",
+            "compare": {
+              "right": "先生[せんせい]に 来[き]て いただきました。",
+              "wrong": "私[わたし]は 先生[せんせい]を 来[こ]させました。"
+            }
+          },
+          {
+            "text": "Cũng dùng khi mình làm ai đó phải đợi, phải lo.",
+            "example": {
+              "jp": "友達[ともだち]を 三十分[さんじゅっぷん] 待[ま]たせて しまいました。",
+              "vi": "Tôi để bạn phải đợi 30 phút."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Thể từ điển",
+            "Thể sai khiến"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1: âm cuối u đổi thành a, thêm せる",
+              "rows": [
+                [
+                  "行[い]く",
+                  "行[い]*かせる*"
+                ],
+                [
+                  "休[やす]む",
+                  "休[やす]*ませる*"
+                ],
+                [
+                  "手伝[てつだ]う",
+                  "手伝[てつだ]*わせる*"
+                ],
+                [
+                  "待[ま]つ",
+                  "待[ま]*たせる*"
+                ],
+                [
+                  "帰[かえ]る",
+                  "帰[かえ]*らせる*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2: bỏ る, thêm させる",
+              "rows": [
+                [
+                  "調[しら]べる",
+                  "調[しら]べ*させる*"
+                ],
+                [
+                  "届[とど]ける",
+                  "届[とど]け*させる*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "勉強[べんきょう]する",
+                  "勉強[べんきょう]*させる*"
+                ],
+                [
+                  "来[く]る",
+                  "来[こ]*させる*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shieki-ni",
+      "title": {
+        "en": "N1 に N2 を V (さ)せます — make / let someone do something",
+        "vi": "N1 に N2 を V (さ)せます — Bắt ai, cho ai làm việc gì"
+      },
+      "pattern": {
+        "en": "N1 に N2 を V (さ)せます",
+        "vi": "N1 に N2 を V (さ)せます"
+      },
+      "slots": [
+        "N1",
+        "N2",
+        "V"
+      ],
+      "explanation": {
+        "en": "When the verb already has an object with を, the person made to act is marked with に.",
+        "vi": "Vẫn là bắt làm, cho làm, nhưng câu đã có một chữ を nên người làm đổi sang に."
+      },
+      "examples": [
+        {
+          "jp": "先生[せんせい]は 生徒[せいと]に 作文[さくぶん]を 書[か]かせました。",
+          "marks": [
+            {
+              "text": "生徒[せいと]",
+              "slot": "N1"
+            },
+            {
+              "text": "作文[さくぶん]",
+              "slot": "N2"
+            },
+            {
+              "text": "書[か]かせました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "The teacher had the pupils write a composition.",
+            "vi": "Thầy bắt học sinh viết bài văn."
+          }
+        },
+        {
+          "jp": "私[わたし]は 息子[むすこ]に 皿[さら]を 洗[あら]わせます。",
+          "marks": [
+            {
+              "text": "息子[むすこ]",
+              "slot": "N1"
+            },
+            {
+              "text": "皿[さら]",
+              "slot": "N2"
+            },
+            {
+              "text": "洗[あら]わせます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I make my son wash the dishes.",
+            "vi": "Tôi bắt con trai rửa bát."
+          }
+        },
+        {
+          "jp": "両親[りょうしん]は 妹[いもうと]に 好[す]きな ことを させて います。",
+          "marks": [
+            {
+              "text": "妹[いもうと]",
+              "slot": "N1"
+            },
+            {
+              "text": "好[す]きな こと",
+              "slot": "N2"
+            },
+            {
+              "text": "させて います",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "My parents let my sister do what she likes.",
+            "vi": "Bố mẹ để em gái tôi làm điều nó thích."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Người trên *は* + người làm *に* + món đồ *を* + V sai khiến"
+        ],
+        "usage": [
+          {
+            "text": "Một câu không để hai chữ を.",
+            "compare": {
+              "right": "子[こ]どもに 牛乳[ぎゅうにゅう]を 飲[の]ませます。",
+              "wrong": "子[こ]どもを 牛乳[ぎゅうにゅう]を 飲[の]ませます。"
+            }
+          },
+          {
+            "text": "Cho con làm điều con thích thì hay thêm 好[す]きな hoặc 自由[じゆう]に.",
+            "example": {
+              "jp": "子[こ]どもに 好[す]きな 絵[え]を かかせます。",
+              "vi": "Tôi cho con vẽ những gì nó thích."
+            }
+          },
+          {
+            "text": "Nhờ bạn bè, người ngoài thì đừng dùng thể này. Hãy dùng 〜て もらいます.",
+            "compare": {
+              "right": "友達[ともだち]に 写真[しゃしん]を 撮[と]って もらいました。",
+              "wrong": "友達[ともだち]に 写真[しゃしん]を 撮[と]らせました。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Không có món đồ: người を",
+            "Có món đồ: người に"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "子[こ]ども*を* 走[はし]らせます。",
+                  "子[こ]ども*に* 本[ほん]を 読[よ]ませます。"
+                ],
+                [
+                  "娘[むすめ]*を* 休[やす]ませます。",
+                  "娘[むすめ]*に* 部屋[へや]を 片[かた]づけさせます。"
+                ],
+                [
+                  "生徒[せいと]*を* 帰[かえ]らせます。",
+                  "生徒[せいと]*に* 意見[いけん]を 言[い]わせます。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sasete-itadakemasenka",
+      "title": {
+        "en": "V (さ)せて いただけませんか — may I please",
+        "vi": "V (さ)せて いただけませんか — Cho phép tôi … được không ạ?"
+      },
+      "pattern": {
+        "en": "V (さ)せて いただけませんか",
+        "vi": "V (さ)せて いただけませんか"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Politely asks for permission to do something yourself.",
+        "vi": "Xin phép người khác cho mình làm việc gì, rất lịch sự."
+      },
+      "examples": [
+        {
+          "jp": "先生[せんせい]の 話[はなし]を 録音[ろくおん]させて いただけませんか。",
+          "marks": [
+            {
+              "text": "録音[ろくおん]させて",
+              "slot": "V"
+            },
+            {
+              "text": " いただけませんか"
+            }
+          ],
+          "translation": {
+            "en": "Would you let me record your talk?",
+            "vi": "Thầy cho em ghi âm bài nói được không ạ?"
+          }
+        },
+        {
+          "jp": "すみませんが、 ちょっと 電話[でんわ]を 使[つか]わせて いただけませんか。",
+          "marks": [
+            {
+              "text": "ちょっと 電話[でんわ]を 使[つか]わせて",
+              "slot": "V"
+            },
+            {
+              "text": " いただけませんか"
+            }
+          ],
+          "translation": {
+            "en": "Excuse me, but would you let me use the phone for a moment?",
+            "vi": "Xin lỗi, cho tôi dùng điện thoại một chút được không ạ?"
+          }
+        },
+        {
+          "jp": "この 仕事[しごと]を やらせて いただけませんか。",
+          "marks": [
+            {
+              "text": "この 仕事[しごと]を やらせて",
+              "slot": "V"
+            },
+            {
+              "text": " いただけませんか"
+            }
+          ],
+          "translation": {
+            "en": "Would you let me do this job?",
+            "vi": "Cho em làm việc này được không ạ?"
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V sai khiến thể て + *いただけませんか*"
+        ],
+        "usage": [
+          {
+            "text": "Mình xin làm thì dùng thể sai khiến. Nhờ người kia làm thì dùng 〜て いただけませんか.",
+            "example": {
+              "jp": "きょうは 早[はや]く 帰[かえ]って いただけませんか。",
+              "vi": "Hôm nay anh chị về sớm giúp được không ạ?"
+            }
+          },
+          {
+            "text": "Nói lý do trước bằng ので thì lời xin nhẹ nhàng hơn.",
+            "example": {
+              "jp": "熱[ねつ]が あるので、 休[やす]ませて いただけませんか。",
+              "vi": "Em bị sốt, cho em xin nghỉ được không ạ?"
+            }
+          },
+          {
+            "text": "Với người quen thì chỉ cần 〜ても いいですか.",
+            "example": {
+              "jp": "この 本[ほん]、 借[か]りても いいですか。",
+              "vi": "Mình mượn cuốn này được không?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Ai làm?",
+            "Cách nói"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Nhờ người khác làm",
+                  "写真[しゃしん]を 撮[と]*って* *いただけませんか*。"
+                ],
+                [
+                  "Xin cho mình làm",
+                  "写真[しゃしん]を 撮[と]*らせて* *いただけませんか*。"
+                ],
+                [
+                  "Nhờ người khác làm",
+                  "説明[せつめい]*して* *いただけませんか*。"
+                ],
+                [
+                  "Xin cho mình làm",
+                  "説明[せつめい]*させて* *いただけませんか*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l48-yasumi",
+      "title": {
+        "vi": "Anh Tanaka xin nghỉ phép"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "kachou",
+          "name": "課長[かちょう]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "課長[かちょう]、 今[いま] お忙[いそが]しいですか。",
+          "kana": "かちょう、 いま おいそがしいですか。",
+          "translation": {
+            "vi": "Anh ơi, giờ anh có bận không ạ?"
+          },
+          "vocabIds": [
+            "oisogashiidesuka"
+          ]
+        },
+        {
+          "speaker": "kachou",
+          "jp": "ううん、 大丈夫[だいじょうぶ]だよ。 何[なん]？",
+          "kana": "ううん、 だいじょうぶだよ。 なん？",
+          "translation": {
+            "vi": "Không, không sao. Gì thế?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "来月[らいげつ] 友達[ともだち]の 結婚式[けっこんしき]が あるんです。 三日間[みっかかん] 休[やす]ませて いただけませんか。",
+          "kana": "らいげつ ともだちの けっこんしきが あるんです。 みっかかん やすませて いただけませんか。",
+          "grammarIds": [
+            "sasete-itadakemasenka"
+          ],
+          "translation": {
+            "vi": "Tháng sau có đám cưới bạn em. Anh cho em nghỉ 3 ngày được không ạ?"
+          },
+          "vocabIds": [
+            "kan"
+          ]
+        },
+        {
+          "speaker": "kachou",
+          "jp": "いいよ。 でも、 営業[えいぎょう]の 資料[しりょう]は？",
+          "kana": "いいよ。 でも、 えいぎょうの しりょうは？",
+          "translation": {
+            "vi": "Được. Nhưng còn tài liệu bên kinh doanh?"
+          },
+          "vocabIds": [
+            "eigyou"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "それまでに 作[つく]って おきます。 できたら、 ファイルを 課長[かちょう]に 届[とど]けます。",
+          "kana": "それまでに つくって おきます。 できたら、 ファイルを かちょうに とどけます。",
+          "translation": {
+            "vi": "Em sẽ làm xong trước lúc đó. Xong em mang tập hồ sơ đến cho anh."
+          },
+          "vocabIds": [
+            "todokeru",
+            "fuairu",
+            "soremadeni"
+          ]
+        },
+        {
+          "speaker": "kachou",
+          "jp": "わかった。 じゃ、 ゆっくり 楽[たの]しんで。",
+          "kana": "わかった。 じゃ、 ゆっくり たのしんで。",
+          "translation": {
+            "vi": "Được rồi. Vậy cứ thoải mái vui chơi nhé."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l48-juku",
+      "title": {
+        "vi": "Chị Ookawa kể chuyện cho cháu học thêm"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "お姉[ねえ]さんの 双子[ふたご]は もう 小学生[しょうがくせい]ですか。",
+          "kana": "おねえさんの ふたごは もう しょうがくせいですか。",
+          "translation": {
+            "vi": "Cặp sinh đôi nhà chị gái chị đã học tiểu học chưa ạ?"
+          },
+          "vocabIds": [
+            "shougakusei"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ。 姉[あね]は 二人[ふたり]を 水泳[すいえい]教室[きょうしつ]に 通[かよ]わせて います。",
+          "kana": "ええ。 あねは ふたりを すいえいきょうしつに かよわせて います。",
+          "grammarIds": [
+            "shieki-o"
+          ],
+          "translation": {
+            "vi": "Rồi. Chị gái chị cho hai đứa đi học bơi."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "いい ことですね。 塾[じゅく]は どうですか。",
+          "kana": "いい ことですね。 じゅくは どうですか。",
+          "translation": {
+            "vi": "Tốt quá nhỉ. Còn học thêm thì sao ạ?"
+          },
+          "vocabIds": [
+            "juku",
+            "ii-kotodesune"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "塾[じゅく]には 行[い]かせて いません。 子[こ]どもの ときは 自由[じゆう]に 遊[あそ]ばせると 言[い]って います。",
+          "kana": "じゅくには いかせて いません。 こどもの ときは じゆうに あそばせると いって います。",
+          "grammarIds": [
+            "shieki-o"
+          ],
+          "translation": {
+            "vi": "Không cho đi học thêm. Chị ấy nói lúc còn nhỏ thì để con chơi thoải mái."
+          },
+          "vocabIds": [
+            "juku"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うちの 親[おや]も 私[わたし]に 好[す]きな ことを させて くれました。",
+          "kana": "うちの おやも わたしに すきな ことを させて くれました。",
+          "grammarIds": [
+            "shieki-ni"
+          ],
+          "translation": {
+            "vi": "Bố mẹ em cũng để em làm điều mình thích."
+          },
+          "vocabIds": [
+            "oya"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "でも、 姉[あね]は 毎日[まいにち] 子[こ]どもに 部屋[へや]を 片[かた]づけさせて いますよ。",
+          "kana": "でも、 あねは まいにち こどもに へやを かたづけさせて いますよ。",
+          "grammarIds": [
+            "shieki-ni"
+          ],
+          "translation": {
+            "vi": "Nhưng ngày nào chị ấy cũng bắt con dọn phòng đấy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l48-rokuon",
+      "title": {
+        "vi": "Mai xin thầy Mori cho ghi âm"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 あしたの 講義[こうぎ]を 録音[ろくおん]させて いただけませんか。",
+          "kana": "せんせい、 あしたの こうぎを ろくおんさせて いただけませんか。",
+          "grammarIds": [
+            "sasete-itadakemasenka"
+          ],
+          "translation": {
+            "vi": "Thưa thầy, cho em ghi âm giờ giảng ngày mai được không ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "かまいませんよ。 どうしてですか。",
+          "kana": "かまいませんよ。 どうしてですか。",
+          "translation": {
+            "vi": "Không sao. Sao vậy em?"
+          },
+          "vocabIds": [
+            "kamaimasen"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "うちで もう 一度[いちど] 聞[き]いて、 復習[ふくしゅう]したいんです。",
+          "kana": "うちで もう いちど きいて、 ふくしゅうしたいんです。",
+          "translation": {
+            "vi": "Về nhà em muốn nghe lại để ôn ạ."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "それは いい ことですね。 あしたは 学生[がくせい]に 自分[じぶん]の 意見[いけん]を 言[い]わせる 予定[よてい]です。",
+          "kana": "それは いい ことですね。 あしたは がくせいに じぶんの いけんを いわせる よていです。",
+          "grammarIds": [
+            "shieki-ni"
+          ],
+          "translation": {
+            "vi": "Tốt đấy. Mai thầy định cho sinh viên nói ý kiến của mình."
+          },
+          "vocabIds": [
+            "ii-kotodesune"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 私[わたし]にも 話[はな]させて いただけませんか。",
+          "kana": "えっ、 わたしにも はなさせて いただけませんか。",
+          "grammarIds": [
+            "sasete-itadakemasenka"
+          ],
+          "translation": {
+            "vi": "Ơ, thầy cho em nói nữa được không ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "もちろん。 まず 私[わたし]が 話[はな]して、 その 次[つぎ]が マイさんです。 それまでに よく 考[かんが]えて おいてください。",
+          "kana": "もちろん。 まず わたしが はなして、 その つぎが マイさんです。 それまでに よく かんがえて おいてください。",
+          "translation": {
+            "vi": "Tất nhiên rồi. Thầy nói trước, tiếp theo là em Mai. Trước lúc đó em nhớ suy nghĩ kỹ nhé."
+          },
+          "vocabIds": [
+            "soremadeni",
+            "sono-tsugi"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/recording-permission-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai xin phép thầy Mori ghi âm."
+    }
+  }
+}

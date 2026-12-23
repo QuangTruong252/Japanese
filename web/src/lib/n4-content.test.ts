@@ -123,3 +123,36 @@ test('thể khả năng chỉ được dùng từ bài 27', async () => {
     assert.equal(await flagged(27, text), false, text);
   }
 });
+
+/** Từ ghép thật sự có nhiều cách đọc; mỗi cách ở đây đều đã được dạy. */
+const KNOWN_READINGS: Record<string, string[]> = {
+  会社: ['かいしゃ', 'がいしゃ'],
+  時計: ['とけい', 'どけい'],
+  十分: ['じゅっぷん', 'じゅうぶん'],
+  一日: ['いちにち', 'ついたち'],
+  五十: ['ごじゅう', 'ごじゅっ'],
+};
+
+test('furigana của từ ghép chữ Hán đọc thống nhất ở mọi bài', async () => {
+  const readings = new Map<string, Map<string, number>>();
+  const collect = (value: unknown, n: number): void => {
+    if (typeof value === 'string') {
+      for (const [, base, reading] of value.matchAll(/([一-鿿々〇]{2,})\[([ぁ-ん]+)\]/gu)) {
+        const seen = readings.get(base!) ?? new Map<string, number>();
+        if (!seen.has(reading!)) seen.set(reading!, n);
+        readings.set(base!, seen);
+      }
+    } else if (value && typeof value === 'object') for (const item of Object.values(value)) collect(item, n);
+  };
+  for (const n of AVAILABLE_LESSONS) collect([await loadLesson(n), await loadVocab(n)], n);
+  const problems = [...readings]
+    .filter(([base, seen]) => seen.size > 1 && ![...seen.keys()].every((r) => KNOWN_READINGS[base]?.includes(r)))
+    .map(([base, seen]) => `${base}: ${[...seen].map(([r, n]) => `${r} (bài ${n})`).join(', ')}`);
+  assert.deepEqual(problems, []);
+  // Dạng biến âm chỉ đứng sau từ khác, không đứng đầu cụm.
+  for (const n of AVAILABLE_LESSONS) {
+    const text = JSON.stringify([await loadLesson(n), await loadVocab(n)]);
+    assert.doesNotMatch(text, /[雨雪]\[[^\]]+\][^。]{0,12}降\[お\]/u, `bài ${n}: mưa, tuyết 降る đọc là ふ`);
+    assert.doesNotMatch(text, /(?:^|[ 、。「"*|])会社\[がいしゃ\]/u, `bài ${n}: 会社 đứng riêng đọc là かいしゃ`);
+  }
+});

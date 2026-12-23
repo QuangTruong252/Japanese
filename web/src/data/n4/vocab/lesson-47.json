@@ -1,0 +1,533 @@
+{
+  "level": "n4",
+  "lesson": 47,
+  "words": [
+    {
+      "id": "fuku",
+      "word": "吹[ふ]く[風[かぜ]が〜]",
+      "kana": "ふく",
+      "meaning": {
+        "en": "to blow [wind]",
+        "vi": "thổi [gió]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "吹[ふ]く[風[かぜ]が〜]",
+        "dictionaryKana": "ふく",
+        "masu": "吹[ふ]きます[風[かぜ]が〜]",
+        "masuKana": "ふきます",
+        "te": "吹[ふ]いて[風[かぜ]が〜]",
+        "teKana": "ふいて",
+        "nai": "吹[ふ]かない[風[かぜ]が〜]",
+        "naiKana": "ふかない",
+        "ta": "吹[ふ]いた[風[かぜ]が〜]",
+        "taKana": "ふいた"
+      },
+      "hanviet": "XUY",
+      "example": {
+        "jp": "強[つよ]い 風[かぜ]が 吹[ふ]いて います。",
+        "kana": "つよい かぜが ふいて います。",
+        "translation": {
+          "vi": "Gió đang thổi mạnh."
+        }
+      }
+    },
+    {
+      "id": "kunaru",
+      "word": "亡[な]くなる",
+      "kana": "なくなる",
+      "meaning": {
+        "en": "to pass away",
+        "vi": "qua đời, mất"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "亡[な]くなる",
+        "dictionaryKana": "なくなる",
+        "masu": "亡[な]くなります",
+        "masuKana": "なくなります",
+        "te": "亡[な]くなって",
+        "teKana": "なくなって",
+        "nai": "亡[な]くならない",
+        "naiKana": "なくならない",
+        "ta": "亡[な]くなった",
+        "taKana": "なくなった"
+      },
+      "hanviet": "VONG",
+      "notes": {
+        "vi": "Nói về người, lịch sự hơn 死[し]ぬ."
+      },
+      "example": {
+        "jp": "去年[きょねん] 祖父[そふ]が 亡[な]くなりました。",
+        "kana": "きょねん そふが なくなりました。",
+        "translation": {
+          "vi": "Ông tôi mất năm ngoái."
+        }
+      }
+    },
+    {
+      "id": "atsumaru",
+      "word": "集[あつ]まる[人[ひと]が〜]",
+      "kana": "あつまる",
+      "meaning": {
+        "en": "to gather [people]",
+        "vi": "tập trung, tụ họp [người]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "集[あつ]まる[人[ひと]が〜]",
+        "dictionaryKana": "あつまる",
+        "masu": "集[あつ]まります[人[ひと]が〜]",
+        "masuKana": "あつまります",
+        "te": "集[あつ]まって[人[ひと]が〜]",
+        "teKana": "あつまって",
+        "nai": "集[あつ]まらない[人[ひと]が〜]",
+        "naiKana": "あつまらない",
+        "ta": "集[あつ]まった[人[ひと]が〜]",
+        "taKana": "あつまった"
+      },
+      "hanviet": "TẬP",
+      "notes": {
+        "vi": "Mình gom lại thì dùng 集[あつ]める (bài 18). Người tự tụ lại thì dùng 集[あつ]まる."
+      },
+      "example": {
+        "jp": "駅前[えきまえ]に 人[ひと]が 集[あつ]まって います。",
+        "kana": "えきまえに ひとが あつまって います。",
+        "translation": {
+          "vi": "Mọi người đang tụ tập trước ga."
+        }
+      }
+    },
+    {
+      "id": "suru-sense",
+      "word": "する[音[おと]・声[こえ]・味[あじ]・においが〜]",
+      "kana": "する",
+      "meaning": {
+        "en": "there is [a sound, voice, taste, smell]",
+        "vi": "có [tiếng, giọng, vị, mùi]"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "する[音[おと]・声[こえ]・味[あじ]・においが〜]",
+        "dictionaryKana": "する",
+        "masu": "します[音[おと]・声[こえ]・味[あじ]・においが〜]",
+        "masuKana": "します",
+        "te": "して[音[おと]・声[こえ]・味[あじ]・においが〜]",
+        "teKana": "して",
+        "nai": "しない[音[おと]・声[こえ]・味[あじ]・においが〜]",
+        "naiKana": "しない",
+        "ta": "した[音[おと]・声[こえ]・味[あじ]・においが〜]",
+        "taKana": "した"
+      },
+      "example": {
+        "jp": "台所[だいどころ]から いい においが します。",
+        "kana": "だいどころから いい においが します。",
+        "translation": {
+          "vi": "Từ bếp có mùi thơm."
+        }
+      }
+    },
+    {
+      "id": "kibishii",
+      "word": "厳[きび]しい",
+      "kana": "きびしい",
+      "meaning": {
+        "en": "strict, severe",
+        "vi": "nghiêm khắc, khắc nghiệt"
+      },
+      "type": "adjective-i",
+      "hanviet": "NGHIÊM",
+      "example": {
+        "jp": "父[ちち]は 厳[きび]しい 人[ひと]です。",
+        "kana": "ちちは きびしい ひとです。",
+        "translation": {
+          "vi": "Bố tôi là người nghiêm khắc."
+        }
+      }
+    },
+    {
+      "id": "hidoi",
+      "word": "ひどい",
+      "kana": "ひどい",
+      "meaning": {
+        "en": "terrible, awful",
+        "vi": "tệ, khủng khiếp"
+      },
+      "type": "adjective-i",
+      "example": {
+        "jp": "ゆうべ ひどい 雨[あめ]が 降[ふ]りました。",
+        "kana": "ゆうべ ひどい あめが ふりました。",
+        "translation": {
+          "vi": "Đêm qua mưa kinh khủng."
+        }
+      }
+    },
+    {
+      "id": "jikken",
+      "word": "実験[じっけん]",
+      "kana": "じっけん",
+      "meaning": {
+        "en": "experiment",
+        "vi": "thí nghiệm"
+      },
+      "type": "noun",
+      "hanviet": "THỰC NGHIỆM",
+      "example": {
+        "jp": "研究室[けんきゅうしつ]で 実験[じっけん]を して います。",
+        "kana": "けんきゅうしつで じっけんを して います。",
+        "translation": {
+          "vi": "Tôi đang làm thí nghiệm trong phòng nghiên cứu."
+        }
+      }
+    },
+    {
+      "id": "deeta",
+      "word": "データ",
+      "kana": "データ",
+      "meaning": {
+        "en": "data",
+        "vi": "dữ liệu, số liệu"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "実験[じっけん]の データを 整理[せいり]しました。",
+        "kana": "じっけんの データを せいりしました。",
+        "translation": {
+          "vi": "Tôi đã sắp xếp số liệu thí nghiệm."
+        }
+      }
+    },
+    {
+      "id": "jinkou",
+      "word": "人口[じんこう]",
+      "kana": "じんこう",
+      "meaning": {
+        "en": "population",
+        "vi": "dân số"
+      },
+      "type": "noun",
+      "hanviet": "NHÂN KHẨU",
+      "example": {
+        "jp": "この 町[まち]の 人口[じんこう]は 増[ふ]えて います。",
+        "kana": "この まちの じんこうは ふえて います。",
+        "translation": {
+          "vi": "Dân số thị trấn này đang tăng."
+        }
+      }
+    },
+    {
+      "id": "nioi",
+      "word": "におい",
+      "kana": "におい",
+      "meaning": {
+        "en": "smell",
+        "vi": "mùi"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "変[へん]な においが しませんか。",
+        "kana": "へんな においが しませんか。",
+        "translation": {
+          "vi": "Bạn có thấy mùi lạ không?"
+        }
+      }
+    },
+    {
+      "id": "kagaku",
+      "word": "科学[かがく]",
+      "kana": "かがく",
+      "meaning": {
+        "en": "science",
+        "vi": "khoa học"
+      },
+      "type": "noun",
+      "hanviet": "KHOA HỌC",
+      "example": {
+        "jp": "弟[おとうと]は 科学[かがく]に 興味[きょうみ]が あります。",
+        "kana": "おとうとは かがくに きょうみが あります。",
+        "translation": {
+          "vi": "Em trai tôi thích khoa học."
+        }
+      }
+    },
+    {
+      "id": "igaku",
+      "word": "医学[いがく]",
+      "kana": "いがく",
+      "meaning": {
+        "en": "medicine, medical science",
+        "vi": "y học"
+      },
+      "type": "noun",
+      "hanviet": "Y HỌC",
+      "example": {
+        "jp": "姉[あね]は 大学[だいがく]で 医学[いがく]を 勉強[べんきょう]して います。",
+        "kana": "あねは だいがくで いがくを べんきょうして います。",
+        "translation": {
+          "vi": "Chị tôi học y ở đại học."
+        }
+      }
+    },
+    {
+      "id": "bungaku",
+      "word": "文学[ぶんがく]",
+      "kana": "ぶんがく",
+      "meaning": {
+        "en": "literature",
+        "vi": "văn học"
+      },
+      "type": "noun",
+      "hanviet": "VĂN HỌC",
+      "example": {
+        "jp": "日本[にほん]の 文学[ぶんがく]を 研究[けんきゅう]して います。",
+        "kana": "にほんの ぶんがくを けんきゅうして います。",
+        "translation": {
+          "vi": "Tôi nghiên cứu văn học Nhật Bản."
+        }
+      }
+    },
+    {
+      "id": "patokaa",
+      "word": "パトカー",
+      "kana": "パトカー",
+      "meaning": {
+        "en": "police car",
+        "vi": "xe cảnh sát"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "パトカーが 止[と]まって います。",
+        "kana": "パトカーが とまって います。",
+        "translation": {
+          "vi": "Có xe cảnh sát đang đỗ."
+        }
+      }
+    },
+    {
+      "id": "kyuukyuusha",
+      "word": "救急車[きゅうきゅうしゃ]",
+      "kana": "きゅうきゅうしゃ",
+      "meaning": {
+        "en": "ambulance",
+        "vi": "xe cấp cứu"
+      },
+      "type": "noun",
+      "hanviet": "CỨU CẤP XA",
+      "example": {
+        "jp": "けがを した 人[ひと]が いるので、 救急車[きゅうきゅうしゃ]を 呼[よ]びました。",
+        "kana": "けがを した ひとが いるので、 きゅうきゅうしゃを よびました。",
+        "translation": {
+          "vi": "Có người bị thương nên tôi gọi xe cấp cứu."
+        }
+      }
+    },
+    {
+      "id": "sansei",
+      "word": "賛成[さんせい]",
+      "kana": "さんせい",
+      "meaning": {
+        "en": "agreement, approval",
+        "vi": "tán thành, đồng ý"
+      },
+      "type": "noun",
+      "hanviet": "TÁN THÀNH",
+      "example": {
+        "jp": "私[わたし]は その 意見[いけん]に 賛成[さんせい]です。",
+        "kana": "わたしは その いけんに さんせいです。",
+        "translation": {
+          "vi": "Tôi tán thành ý kiến đó."
+        }
+      }
+    },
+    {
+      "id": "hantai",
+      "word": "反対[はんたい]",
+      "kana": "はんたい",
+      "meaning": {
+        "en": "opposition, disagreement",
+        "vi": "phản đối"
+      },
+      "type": "noun",
+      "hanviet": "PHẢN ĐỐI",
+      "example": {
+        "jp": "父[ちち]は 結婚[けっこん]に 反対[はんたい]です。",
+        "kana": "ちちは けっこんに はんたいです。",
+        "translation": {
+          "vi": "Bố tôi phản đối đám cưới."
+        }
+      }
+    },
+    {
+      "id": "daitouryou",
+      "word": "大統領[だいとうりょう]",
+      "kana": "だいとうりょう",
+      "meaning": {
+        "en": "president",
+        "vi": "tổng thống"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI THỐNG LĨNH",
+      "example": {
+        "jp": "アメリカの 大統領[だいとうりょう]が 日本[にほん]へ 来[き]ます。",
+        "kana": "アメリカの だいとうりょうが にほんへ きます。",
+        "translation": {
+          "vi": "Tổng thống Mỹ sẽ đến Nhật."
+        }
+      }
+    },
+    {
+      "id": "ni-yoruto",
+      "word": "〜に よると",
+      "kana": "に よると",
+      "meaning": {
+        "en": "according to ~",
+        "vi": "theo ~"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "ニュースに よると、 地震[じしん]が あったそうです。",
+        "kana": "ニュースに よると、 じしんが あったそうです。",
+        "translation": {
+          "vi": "Theo thời sự thì đã có động đất."
+        }
+      }
+    },
+    {
+      "id": "kon-yakusuru",
+      "word": "婚約[こんやく]する",
+      "kana": "こんやくする",
+      "meaning": {
+        "en": "to get engaged",
+        "vi": "đính hôn"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "婚約[こんやく]する",
+        "dictionaryKana": "こんやくする",
+        "masu": "婚約[こんやく]します",
+        "masuKana": "こんやくします",
+        "te": "婚約[こんやく]して",
+        "teKana": "こんやくして",
+        "nai": "婚約[こんやく]しない",
+        "naiKana": "こんやくしない",
+        "ta": "婚約[こんやく]した",
+        "taKana": "こんやくした"
+      },
+      "hanviet": "HÔN ƯỚC",
+      "example": {
+        "jp": "兄[あに]は 恋人[こいびと]と 婚約[こんやく]しました。",
+        "kana": "あには こいびとと こんやくしました。",
+        "translation": {
+          "vi": "Anh tôi đã đính hôn với người yêu."
+        }
+      }
+    },
+    {
+      "id": "doumo-seems",
+      "word": "どうも",
+      "kana": "どうも",
+      "meaning": {
+        "en": "apparently, somehow",
+        "vi": "hình như, có vẻ"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "どうも かぜを ひいたようです。",
+        "kana": "どうも かぜを ひいたようです。",
+        "translation": {
+          "vi": "Hình như tôi bị cảm rồi."
+        }
+      }
+    },
+    {
+      "id": "keshou",
+      "word": "化粧[けしょう]",
+      "kana": "けしょう",
+      "meaning": {
+        "en": "make-up",
+        "vi": "trang điểm"
+      },
+      "type": "noun",
+      "hanviet": "HÓA TRANG",
+      "example": {
+        "jp": "出[で]かけるまえに 化粧[けしょう]を します。",
+        "kana": "でかけるまえに けしょうを します。",
+        "translation": {
+          "vi": "Tôi trang điểm trước khi ra ngoài."
+        }
+      }
+    },
+    {
+      "id": "josei",
+      "word": "女性[じょせい]",
+      "kana": "じょせい",
+      "meaning": {
+        "en": "woman",
+        "vi": "phụ nữ, nữ giới"
+      },
+      "type": "noun",
+      "hanviet": "NỮ TÍNH",
+      "example": {
+        "jp": "この 店[みせ]は 女性[じょせい]に 人気[にんき]が あります。",
+        "kana": "この みせは じょせいに にんきが あります。",
+        "translation": {
+          "vi": "Quán này được phụ nữ ưa chuộng."
+        }
+      }
+    },
+    {
+      "id": "dansei",
+      "word": "男性[だんせい]",
+      "kana": "だんせい",
+      "meaning": {
+        "en": "man",
+        "vi": "đàn ông, nam giới"
+      },
+      "type": "noun",
+      "hanviet": "NAM TÍNH",
+      "example": {
+        "jp": "料理[りょうり]教室[きょうしつ]には 男性[だんせい]も います。",
+        "kana": "りょうりきょうしつには だんせいも います。",
+        "translation": {
+          "vi": "Lớp nấu ăn có cả nam giới."
+        }
+      }
+    },
+    {
+      "id": "nagaikisuru",
+      "word": "長生[ながい]きする",
+      "kana": "ながいきする",
+      "meaning": {
+        "en": "to live long",
+        "vi": "sống lâu"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "長生[ながい]きする",
+        "dictionaryKana": "ながいきする",
+        "masu": "長生[ながい]きします",
+        "masuKana": "ながいきします",
+        "te": "長生[ながい]きして",
+        "teKana": "ながいきして",
+        "nai": "長生[ながい]きしない",
+        "naiKana": "ながいきしない",
+        "ta": "長生[ながい]きした",
+        "taKana": "ながいきした"
+      },
+      "hanviet": "TRƯỜNG SINH",
+      "example": {
+        "jp": "女性[じょせい]は 男性[だんせい]より 長生[ながい]きすると 言[い]われて います。",
+        "kana": "じょせいは だんせいより ながいきすると いわれて います。",
+        "translation": {
+          "vi": "Người ta nói phụ nữ sống lâu hơn nam giới."
+        }
+      }
+    }
+  ]
+}

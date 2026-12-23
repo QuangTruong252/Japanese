@@ -1,0 +1,47 @@
+{
+  "character": "海",
+  "level": "n4",
+  "lesson": 38,
+  "meanings": {
+    "en": [
+      "sea"
+    ],
+    "vi": [
+      "biển"
+    ]
+  },
+  "onyomi": [
+    "カイ"
+  ],
+  "kunyomi": [
+    "うみ"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "海[うみ]",
+      "meaning": {
+        "en": "sea",
+        "vi": "biển"
+      }
+    },
+    {
+      "word": "海岸[かいがん]",
+      "meaning": {
+        "en": "seashore",
+        "vi": "bờ biển"
+      }
+    },
+    {
+      "word": "海外[かいがい]",
+      "meaning": {
+        "en": "overseas",
+        "vi": "nước ngoài"
+      }
+    }
+  ],
+  "similar": [
+    "母"
+  ],
+  "hanviet": "HẢI"
+}

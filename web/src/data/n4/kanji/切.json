@@ -1,0 +1,45 @@
+{
+  "character": "切",
+  "level": "n4",
+  "lesson": 41,
+  "meanings": {
+    "en": [
+      "to cut"
+    ],
+    "vi": [
+      "cắt"
+    ]
+  },
+  "onyomi": [
+    "セツ"
+  ],
+  "kunyomi": [
+    "き.る",
+    "き.れる"
+  ],
+  "strokes": 4,
+  "examples": [
+    {
+      "word": "切[き]る",
+      "meaning": {
+        "en": "to cut",
+        "vi": "cắt"
+      }
+    },
+    {
+      "word": "切手[きって]",
+      "meaning": {
+        "en": "stamp",
+        "vi": "tem"
+      }
+    },
+    {
+      "word": "親切[しんせつ]な",
+      "meaning": {
+        "en": "kind",
+        "vi": "tử tế"
+      }
+    }
+  ],
+  "hanviet": "THIẾT"
+}

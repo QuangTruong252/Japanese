@@ -1,0 +1,510 @@
+{
+  "level": "n4",
+  "lesson": 45,
+  "words": [
+    {
+      "id": "shinjiru",
+      "word": "信[しん]じる",
+      "kana": "しんじる",
+      "meaning": {
+        "en": "to believe, to trust",
+        "vi": "tin"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "信[しん]じる",
+        "dictionaryKana": "しんじる",
+        "masu": "信[しん]じます",
+        "masuKana": "しんじます",
+        "te": "信[しん]じて",
+        "teKana": "しんじて",
+        "nai": "信[しん]じない",
+        "naiKana": "しんじない",
+        "ta": "信[しん]じた",
+        "taKana": "しんじた"
+      },
+      "hanviet": "TÍN",
+      "example": {
+        "jp": "私[わたし]は 友達[ともだち]の 話[はなし]を 信[しん]じます。",
+        "kana": "わたしは ともだちの はなしを しんじます。",
+        "translation": {
+          "vi": "Tôi tin lời bạn tôi."
+        }
+      }
+    },
+    {
+      "id": "kyanserusuru",
+      "word": "キャンセルする",
+      "kana": "キャンセルする",
+      "meaning": {
+        "en": "to cancel",
+        "vi": "hủy (đặt chỗ)"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "キャンセルする",
+        "dictionaryKana": "キャンセルする",
+        "masu": "キャンセルします",
+        "masuKana": "キャンセルします",
+        "te": "キャンセルして",
+        "teKana": "キャンセルして",
+        "nai": "キャンセルしない",
+        "naiKana": "キャンセルしない",
+        "ta": "キャンセルした",
+        "taKana": "キャンセルした"
+      },
+      "example": {
+        "jp": "ホテルの 予約[よやく]を キャンセルしました。",
+        "kana": "ホテルの よやくを キャンセルしました。",
+        "translation": {
+          "vi": "Tôi đã hủy đặt phòng khách sạn."
+        }
+      }
+    },
+    {
+      "id": "shiraseru",
+      "word": "知[し]らせる",
+      "kana": "しらせる",
+      "meaning": {
+        "en": "to inform, to notify",
+        "vi": "báo cho biết"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "知[し]らせる",
+        "dictionaryKana": "しらせる",
+        "masu": "知[し]らせます",
+        "masuKana": "しらせます",
+        "te": "知[し]らせて",
+        "teKana": "しらせて",
+        "nai": "知[し]らせない",
+        "naiKana": "しらせない",
+        "ta": "知[し]らせた",
+        "taKana": "しらせた"
+      },
+      "hanviet": "TRI",
+      "example": {
+        "jp": "会議[かいぎ]の 時間[じかん]が 変[か]わったら、 知[し]らせてください。",
+        "kana": "かいぎの じかんが かわったら、 しらせてください。",
+        "translation": {
+          "vi": "Nếu giờ họp thay đổi thì báo cho tôi biết."
+        }
+      }
+    },
+    {
+      "id": "hoshousho",
+      "word": "保証書[ほしょうしょ]",
+      "kana": "ほしょうしょ",
+      "meaning": {
+        "en": "guarantee, warranty card",
+        "vi": "phiếu bảo hành"
+      },
+      "type": "noun",
+      "hanviet": "BẢO CHỨNG THƯ",
+      "example": {
+        "jp": "時計[とけい]の 保証書[ほしょうしょ]を しまって おきます。",
+        "kana": "とけいの ほしょうしょを しまって おきます。",
+        "translation": {
+          "vi": "Tôi cất kỹ phiếu bảo hành đồng hồ."
+        }
+      }
+    },
+    {
+      "id": "ryoushuusho",
+      "word": "領収書[りょうしゅうしょ]",
+      "kana": "りょうしゅうしょ",
+      "meaning": {
+        "en": "receipt",
+        "vi": "hóa đơn, biên lai"
+      },
+      "type": "noun",
+      "hanviet": "LÃNH THU THƯ",
+      "example": {
+        "jp": "領収書[りょうしゅうしょ]を ください。",
+        "kana": "りょうしゅうしょを ください。",
+        "translation": {
+          "vi": "Cho tôi xin hóa đơn."
+        }
+      }
+    },
+    {
+      "id": "kyanpu",
+      "word": "キャンプ",
+      "kana": "キャンプ",
+      "meaning": {
+        "en": "camp, camping",
+        "vi": "cắm trại"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "夏[なつ]は 山[やま]で キャンプを します。",
+        "kana": "なつは やまで キャンプを します。",
+        "translation": {
+          "vi": "Mùa hè tôi cắm trại trên núi."
+        }
+      }
+    },
+    {
+      "id": "chuushi",
+      "word": "中止[ちゅうし]",
+      "kana": "ちゅうし",
+      "meaning": {
+        "en": "cancellation (of an event)",
+        "vi": "hủy bỏ, dừng lại (sự kiện)"
+      },
+      "type": "noun",
+      "hanviet": "TRUNG CHỈ",
+      "example": {
+        "jp": "雨[あめ]で 試合[しあい]は 中止[ちゅうし]に なりました。",
+        "kana": "あめで しあいは ちゅうしに なりました。",
+        "translation": {
+          "vi": "Trận đấu bị hủy vì mưa."
+        }
+      }
+    },
+    {
+      "id": "hyakutooban",
+      "word": "一一〇番[ひゃくとおばん]",
+      "kana": "ひゃくとおばん",
+      "meaning": {
+        "en": "emergency police number",
+        "vi": "số 110 (gọi cảnh sát)"
+      },
+      "type": "noun",
+      "hanviet": "NHẤT NHẤT LINH PHIÊN",
+      "example": {
+        "jp": "泥棒[どろぼう]を 見[み]たら、 一一〇番[ひゃくとおばん]に 電話[でんわ]してください。",
+        "kana": "どろぼうを みたら、 ひゃくとおばんに でんわしてください。",
+        "translation": {
+          "vi": "Nếu thấy trộm hãy gọi 110."
+        }
+      }
+    },
+    {
+      "id": "hyakujuukyuuban",
+      "word": "一一九番[ひゃくじゅうきゅうばん]",
+      "kana": "ひゃくじゅうきゅうばん",
+      "meaning": {
+        "en": "emergency fire and ambulance number",
+        "vi": "số 119 (gọi cứu hỏa, cấp cứu)"
+      },
+      "type": "noun",
+      "hanviet": "NHẤT NHẤT CỬU PHIÊN",
+      "example": {
+        "jp": "火事[かじ]の 場合[ばあい]は、 一一九番[ひゃくじゅうきゅうばん]に 電話[でんわ]します。",
+        "kana": "かじの ばあいは、 ひゃくじゅうきゅうばんに でんわします。",
+        "translation": {
+          "vi": "Khi có cháy thì gọi 119."
+        }
+      }
+    },
+    {
+      "id": "murini",
+      "word": "無理[むり]に",
+      "kana": "むりに",
+      "meaning": {
+        "en": "by force, against one's will",
+        "vi": "cố ép, gượng ép"
+      },
+      "type": "adverb",
+      "hanviet": "VÔ LÝ",
+      "example": {
+        "jp": "ドアを 無理[むり]に 開[あ]けないでください。",
+        "kana": "ドアを むりに あけないでください。",
+        "translation": {
+          "vi": "Xin đừng cố mở cửa."
+        }
+      }
+    },
+    {
+      "id": "tanoshimini-shite-imasu",
+      "word": "楽[たの]しみに して います。",
+      "kana": "たのしみに して います。",
+      "meaning": {
+        "en": "I'm looking forward to it.",
+        "vi": "Tôi rất mong chờ."
+      },
+      "type": "expression",
+      "hanviet": "LẠC",
+      "example": {
+        "jp": "来月[らいげつ]の 旅行[りょこう]を 楽[たの]しみに して います。",
+        "kana": "らいげつの りょこうを たのしみに して います。",
+        "translation": {
+          "vi": "Tôi rất mong chuyến du lịch tháng sau."
+        }
+      }
+    },
+    {
+      "id": "ijoudesu",
+      "word": "以上[いじょう]です。",
+      "kana": "いじょうです。",
+      "meaning": {
+        "en": "That's all.",
+        "vi": "Tôi xin hết."
+      },
+      "type": "expression",
+      "hanviet": "DĨ THƯỢNG",
+      "example": {
+        "jp": "私[わたし]の 発表[はっぴょう]は 以上[いじょう]です。",
+        "kana": "わたしの はっぴょうは いじょうです。",
+        "translation": {
+          "vi": "Bài trình bày của tôi đến đây là hết."
+        }
+      }
+    },
+    {
+      "id": "kakariin",
+      "word": "係員[かかりいん]",
+      "kana": "かかりいん",
+      "meaning": {
+        "en": "person in charge, attendant",
+        "vi": "nhân viên phụ trách"
+      },
+      "type": "noun",
+      "hanviet": "HỆ VIÊN",
+      "example": {
+        "jp": "わからない 場合[ばあい]は、 係員[かかりいん]に 聞[き]いてください。",
+        "kana": "わからない ばあいは、 かかりいんに きいてください。",
+        "translation": {
+          "vi": "Nếu không rõ hãy hỏi nhân viên phụ trách."
+        }
+      }
+    },
+    {
+      "id": "koosu",
+      "word": "コース",
+      "kana": "コース",
+      "meaning": {
+        "en": "course, route",
+        "vi": "đường chạy, lộ trình"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "マラソンの コースを 歩[ある]いて みました。",
+        "kana": "マラソンの コースを あるいて みました。",
+        "translation": {
+          "vi": "Tôi đã đi thử đường chạy ma-ra-tông."
+        }
+      }
+    },
+    {
+      "id": "sutaato",
+      "word": "スタート",
+      "kana": "スタート",
+      "meaning": {
+        "en": "start",
+        "vi": "xuất phát"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "スタートは 九時[くじ]です。",
+        "kana": "スタートは くじです。",
+        "translation": {
+          "vi": "Xuất phát lúc 9 giờ."
+        }
+      }
+    },
+    {
+      "id": "i",
+      "word": "〜位[い]",
+      "kana": "い",
+      "meaning": {
+        "en": "~th place (ranking)",
+        "vi": "hạng ~"
+      },
+      "type": "noun",
+      "hanviet": "VỊ",
+      "example": {
+        "jp": "兄[あに]は マラソンで 三位[さんい]に なりました。",
+        "kana": "あには マラソンで さんいに なりました。",
+        "translation": {
+          "vi": "Anh tôi đứng hạng 3 cuộc chạy ma-ra-tông."
+        }
+      }
+    },
+    {
+      "id": "yuushousuru",
+      "word": "優勝[ゆうしょう]する",
+      "kana": "ゆうしょうする",
+      "meaning": {
+        "en": "to win the championship",
+        "vi": "vô địch"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "優勝[ゆうしょう]する",
+        "dictionaryKana": "ゆうしょうする",
+        "masu": "優勝[ゆうしょう]します",
+        "masuKana": "ゆうしょうします",
+        "te": "優勝[ゆうしょう]して",
+        "teKana": "ゆうしょうして",
+        "nai": "優勝[ゆうしょう]しない",
+        "naiKana": "ゆうしょうしない",
+        "ta": "優勝[ゆうしょう]した",
+        "taKana": "ゆうしょうした"
+      },
+      "hanviet": "ƯU THẮNG",
+      "example": {
+        "jp": "わたしたちの チームが 優勝[ゆうしょう]しました。",
+        "kana": "わたしたちの チームが ゆうしょうしました。",
+        "translation": {
+          "vi": "Đội chúng tôi đã vô địch."
+        }
+      }
+    },
+    {
+      "id": "nayami",
+      "word": "悩[なや]み",
+      "kana": "なやみ",
+      "meaning": {
+        "en": "worry, trouble",
+        "vi": "nỗi lo, phiền muộn"
+      },
+      "type": "noun",
+      "hanviet": "NÃO",
+      "example": {
+        "jp": "友達[ともだち]に 悩[なや]みを 話[はな]しました。",
+        "kana": "ともだちに なやみを はなしました。",
+        "translation": {
+          "vi": "Tôi tâm sự nỗi lo với bạn."
+        }
+      }
+    },
+    {
+      "id": "mezamashidokei",
+      "word": "目覚[めざ]まし[時計[どけい]]",
+      "kana": "めざまし[どけい]",
+      "meaning": {
+        "en": "alarm clock",
+        "vi": "đồng hồ báo thức"
+      },
+      "type": "noun",
+      "hanviet": "MỤC GIÁC",
+      "example": {
+        "jp": "目覚[めざ]ましを 六時[ろくじ]に セットしました。",
+        "kana": "めざましを ろくじに セットしました。",
+        "translation": {
+          "vi": "Tôi đặt báo thức lúc 6 giờ."
+        }
+      }
+    },
+    {
+      "id": "daigakusei",
+      "word": "大学生[だいがくせい]",
+      "kana": "だいがくせい",
+      "meaning": {
+        "en": "university student",
+        "vi": "sinh viên đại học"
+      },
+      "type": "noun",
+      "hanviet": "ĐẠI HỌC SINH",
+      "example": {
+        "jp": "兄[あに]は 大学生[だいがくせい]です。",
+        "kana": "あには だいがくせいです。",
+        "translation": {
+          "vi": "Anh tôi là sinh viên đại học."
+        }
+      }
+    },
+    {
+      "id": "kaitou",
+      "word": "回答[かいとう]",
+      "kana": "かいとう",
+      "meaning": {
+        "en": "answer, reply",
+        "vi": "câu trả lời, phản hồi"
+      },
+      "type": "noun",
+      "hanviet": "HỒI ĐÁP",
+      "example": {
+        "jp": "悩[なや]みの 相談[そうだん]に 回答[かいとう]を もらいました。",
+        "kana": "なやみの そうだんに かいとうを もらいました。",
+        "translation": {
+          "vi": "Tôi nhận được câu trả lời cho nỗi lo của mình."
+        }
+      }
+    },
+    {
+      "id": "ru",
+      "word": "鳴[な]る",
+      "kana": "なる",
+      "meaning": {
+        "en": "to ring, to sound",
+        "vi": "reo, kêu"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "鳴[な]る",
+        "dictionaryKana": "なる",
+        "masu": "鳴[な]ります",
+        "masuKana": "なります",
+        "te": "鳴[な]って",
+        "teKana": "なって",
+        "nai": "鳴[な]らない",
+        "naiKana": "ならない",
+        "ta": "鳴[な]った",
+        "taKana": "なった"
+      },
+      "hanviet": "MINH",
+      "example": {
+        "jp": "朝[あさ] 六時[ろくじ]に 目覚[めざ]ましが 鳴[な]ります。",
+        "kana": "あさ ろくじに めざましが なります。",
+        "translation": {
+          "vi": "6 giờ sáng chuông báo thức reo."
+        }
+      }
+    },
+    {
+      "id": "settosuru",
+      "word": "セットする",
+      "kana": "セットする",
+      "meaning": {
+        "en": "to set",
+        "vi": "cài, đặt (giờ)"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "セットする",
+        "dictionaryKana": "セットする",
+        "masu": "セットします",
+        "masuKana": "セットします",
+        "te": "セットして",
+        "teKana": "セットして",
+        "nai": "セットしない",
+        "naiKana": "セットしない",
+        "ta": "セットした",
+        "taKana": "セットした"
+      },
+      "example": {
+        "jp": "エアコンの 温度[おんど]を セットしました。",
+        "kana": "エアコンの おんどを セットしました。",
+        "translation": {
+          "vi": "Tôi đã đặt nhiệt độ điều hòa."
+        }
+      }
+    },
+    {
+      "id": "soredemo",
+      "word": "それでも",
+      "kana": "それでも",
+      "meaning": {
+        "en": "nevertheless, still",
+        "vi": "dù vậy vẫn"
+      },
+      "type": "conjunction",
+      "example": {
+        "jp": "薬[くすり]を 飲[の]みました。 それでも、 熱[ねつ]が 下[さ]がりません。",
+        "kana": "くすりを のみました。 それでも、 ねつが さがりません。",
+        "translation": {
+          "vi": "Tôi uống thuốc rồi. Dù vậy vẫn không hạ sốt."
+        }
+      }
+    }
+  ]
+}

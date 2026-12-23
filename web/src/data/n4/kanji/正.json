@@ -1,0 +1,43 @@
+{
+  "character": "正",
+  "level": "n4",
+  "lesson": 35,
+  "meanings": {
+    "en": [
+      "correct",
+      "right"
+    ],
+    "vi": [
+      "đúng"
+    ]
+  },
+  "onyomi": [
+    "セイ",
+    "ショウ"
+  ],
+  "kunyomi": [
+    "ただ.しい",
+    "まさ"
+  ],
+  "strokes": 5,
+  "examples": [
+    {
+      "word": "正[ただ]しい",
+      "meaning": {
+        "en": "correct",
+        "vi": "đúng"
+      }
+    },
+    {
+      "word": "お正月[しょうがつ]",
+      "meaning": {
+        "en": "New Year",
+        "vi": "Tết"
+      }
+    }
+  ],
+  "similar": [
+    "止"
+  ],
+  "hanviet": "CHÍNH"
+}

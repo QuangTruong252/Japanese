@@ -1,0 +1,43 @@
+{
+  "character": "起",
+  "level": "n4",
+  "lesson": 44,
+  "meanings": {
+    "en": [
+      "to rise",
+      "to happen"
+    ],
+    "vi": [
+      "dậy",
+      "xảy ra"
+    ]
+  },
+  "onyomi": [
+    "キ"
+  ],
+  "kunyomi": [
+    "お.きる",
+    "お.こす"
+  ],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "縁起[えんぎ]が 悪[わる]い",
+      "meaning": {
+        "en": "unlucky",
+        "vi": "xui"
+      }
+    },
+    {
+      "word": "起[お]きる",
+      "meaning": {
+        "en": "to get up",
+        "vi": "thức dậy"
+      }
+    }
+  ],
+  "similar": [
+    "走"
+  ],
+  "hanviet": "KHỞI"
+}

@@ -1,0 +1,40 @@
+{
+  "character": "夕",
+  "level": "n4",
+  "lesson": 32,
+  "meanings": {
+    "en": [
+      "evening"
+    ],
+    "vi": [
+      "chiều tối"
+    ]
+  },
+  "onyomi": [
+    "セキ"
+  ],
+  "kunyomi": [
+    "ゆう"
+  ],
+  "strokes": 3,
+  "examples": [
+    {
+      "word": "夕方[ゆうがた]",
+      "meaning": {
+        "en": "early evening",
+        "vi": "chiều tối"
+      }
+    },
+    {
+      "word": "夕飯[ゆうはん]",
+      "meaning": {
+        "en": "dinner",
+        "vi": "bữa tối"
+      }
+    }
+  ],
+  "similar": [
+    "名"
+  ],
+  "hanviet": "TỊCH"
+}

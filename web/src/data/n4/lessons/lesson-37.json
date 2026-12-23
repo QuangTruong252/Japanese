@@ -1,0 +1,931 @@
+{
+  "level": "n4",
+  "number": 37,
+  "title": {
+    "en": "Things done to me, things made by people",
+    "vi": "Bị, được người khác làm gì"
+  },
+  "jpTitle": "子[こ]どもの とき、 よく 母[はは]に しかられました",
+  "description": {
+    "en": "The passive: being acted on by someone, having something of yours acted on, and describing things without saying who did it.",
+    "vi": "Thể bị động: được, bị ai làm gì; đồ của mình bị ai làm gì; nói về đồ vật, sự kiện mà không cần nêu ai làm."
+  },
+  "grammar": [
+    {
+      "id": "ukemi-hito",
+      "title": {
+        "en": "N1 は N2 に V (ら)れます — be done by someone",
+        "vi": "N1 は N2 に V (ら)れます — Được, bị ai làm gì"
+      },
+      "pattern": {
+        "en": "N1 は N2 に V",
+        "vi": "N1 は N2 に V"
+      },
+      "slots": [
+        "N1",
+        "N2",
+        "V"
+      ],
+      "explanation": {
+        "en": "Describes an action from the viewpoint of the person who receives it. The doer is marked with に.",
+        "vi": "Kể từ phía người nhận: tôi được khen, tôi bị mắng, tôi được nhờ…."
+      },
+      "examples": [
+        {
+          "jp": "私[わたし]は 課長[かちょう]に 仕事[しごと]を 頼[たの]まれました。",
+          "marks": [
+            {
+              "text": "課長[かちょう]",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "仕事[しごと]を 頼[たの]まれました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I was asked by my section chief to do some work.",
+            "vi": "Tôi được trưởng phòng giao việc."
+          }
+        },
+        {
+          "jp": "弟[おとうと]は 姉[あね]に よく しかられます。",
+          "marks": [
+            {
+              "text": "姉[あね]",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "しかられます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "My little brother is often scolded by our big sister.",
+            "vi": "Em trai tôi hay bị chị mắng."
+          }
+        },
+        {
+          "jp": "大川[おおかわ]さんに パーティーに 招待[しょうたい]されました。",
+          "marks": [
+            {
+              "text": "大川[おおかわ]さん",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "パーティーに 招待[しょうたい]されました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I was invited to a party by Ms Okawa.",
+            "vi": "Tôi được chị Ookawa mời dự tiệc."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: 書[か]く → 書[か]*かれる*",
+          "Nhóm 2: 食[た]べる → 食[た]べ*られる*",
+          "Nhóm 3: する → *される*、 来[く]る → 来[こ]*られる*",
+          "Người nhận *は* + người làm *に* + V bị động"
+        ],
+        "usage": [
+          {
+            "text": "Người làm việc đó đi với に.",
+            "compare": {
+              "right": "私[わたし]は 母[はは]に しかられました。",
+              "wrong": "私[わたし]は 母[はは]が しかられました。"
+            }
+          },
+          {
+            "text": "Dịch là \"được\" hay \"bị\" tùy việc đó vui hay buồn.",
+            "example": {
+              "jp": "先生[せんせい]に 褒[ほ]められました。",
+              "vi": "Tôi được thầy khen."
+            }
+          },
+          {
+            "text": "Thường bỏ 私[わたし]は vì ai cũng hiểu là nói về mình.",
+            "example": {
+              "jp": "きのう 友達[ともだち]に 映画[えいが]に 誘[さそ]われました。",
+              "vi": "Hôm qua tôi được bạn rủ đi xem phim."
+            }
+          },
+          {
+            "text": "Việc làm hộ mình, thấy biết ơn thì dùng 〜て くれる/もらう (bài 24), không dùng bị động.",
+            "compare": {
+              "right": "友達[ともだち]に 道[みち]を 教[おし]えて もらいました。",
+              "wrong": "友達[ともだち]に 道[みち]を 教[おし]えられました。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Thể từ điển",
+            "Thể bị động"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1: âm cuối u đổi thành a, thêm れる",
+              "rows": [
+                [
+                  "頼[たの]む",
+                  "頼[たの]*まれる*"
+                ],
+                [
+                  "踏[ふ]む",
+                  "踏[ふ]*まれる*"
+                ],
+                [
+                  "呼[よ]ぶ",
+                  "呼[よ]*ばれる*"
+                ],
+                [
+                  "しかる",
+                  "しか*られる*"
+                ],
+                [
+                  "言[い]う",
+                  "言[い]*われる*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2: bỏ る, thêm られる",
+              "rows": [
+                [
+                  "褒[ほ]める",
+                  "褒[ほ]め*られる*"
+                ],
+                [
+                  "見[み]る",
+                  "見[み]*られる*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "招待[しょうたい]する",
+                  "招待[しょうたい]*される*"
+                ],
+                [
+                  "来[く]る",
+                  "来[こ]*られる*"
+                ]
+              ]
+            },
+            {
+              "label": "Sau đó chia như động từ nhóm 2",
+              "rows": [
+                [
+                  "褒[ほ]められる",
+                  "褒[ほ]められ*ます*、 褒[ほ]められ*ない*、 褒[ほ]められ*た*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ukemi-mono",
+      "title": {
+        "en": "N1 は N2 に N3 を V (ら)れます — have one's … done",
+        "vi": "N1 は N2 に N3 を V (ら)れます — Bị ai làm gì đồ của mình"
+      },
+      "pattern": {
+        "en": "N1 は N2 に N3 を V",
+        "vi": "N1 は N2 に N3 を V"
+      },
+      "slots": [
+        "N1",
+        "N2",
+        "N3",
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that someone did something to a possession or part of the body of N1, usually causing trouble.",
+        "vi": "Kể chuyện người khác động đến đồ đạc, cơ thể của mình, làm mình khó chịu."
+      },
+      "examples": [
+        {
+          "jp": "私[わたし]は 犬[いぬ]に 手[て]を かまれました。",
+          "marks": [
+            {
+              "text": "犬[いぬ]",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "手[て]",
+              "slot": "N3"
+            },
+            {
+              "text": "かまれました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I was bitten on the hand by a dog.",
+            "vi": "Tôi bị chó cắn vào tay."
+          }
+        },
+        {
+          "jp": "妹[いもうと]に ケーキを 全部[ぜんぶ] 食[た]べられました。",
+          "marks": [
+            {
+              "text": "妹[いもうと]",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "ケーキ",
+              "slot": "N3"
+            },
+            {
+              "text": "食[た]べられました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "My little sister ate all my cake.",
+            "vi": "Tôi bị em gái ăn hết sạch bánh."
+          }
+        },
+        {
+          "jp": "子[こ]どもに 新[あたら]しい 服[ふく]を 汚[よご]されました。",
+          "marks": [
+            {
+              "text": "子[こ]ども",
+              "slot": "N2"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "新[あたら]しい 服[ふく]",
+              "slot": "N3"
+            },
+            {
+              "text": "汚[よご]されました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "My new clothes were made dirty by a child.",
+            "vi": "Tôi bị đứa bé làm bẩn quần áo mới."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Mình *は* + người làm *に* + đồ của mình *を* + V bị động"
+        ],
+        "usage": [
+          {
+            "text": "Người bị phiền đứng đầu câu với は, không phải món đồ.",
+            "compare": {
+              "right": "私[わたし]は 財布[さいふ]を とられました。",
+              "wrong": "私[わたし]の 財布[さいふ]は とられました。"
+            }
+          },
+          {
+            "text": "Không biết ai làm thì bỏ luôn phần người làm.",
+            "example": {
+              "jp": "電車[でんしゃ]で 財布[さいふ]を とられました。",
+              "vi": "Tôi bị móc ví trên tàu."
+            }
+          },
+          {
+            "text": "Nếu là việc tốt cho mình thì dùng 〜て もらいます.",
+            "example": {
+              "jp": "兄[あに]に パソコンを 直[なお]して もらいました。",
+              "vi": "Tôi được anh trai sửa máy tính cho."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Người kia đã làm",
+            "Mình bị"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "弟[おとうと]が 私[わたし]の パソコンを 壊[こわ]しました。",
+                  "私[わたし]は 弟[おとうと]に パソコンを 壊[こわ]*されました*。"
+                ],
+                [
+                  "だれかが 私[わたし]の 足[あし]を 踏[ふ]みました。",
+                  "私[わたし]は だれかに 足[あし]を 踏[ふ]*まれました*。"
+                ],
+                [
+                  "母[はは]が 私[わたし]の 手紙[てがみ]を 読[よ]みました。",
+                  "私[わたし]は 母[はは]に 手紙[てがみ]を 読[よ]*まれました*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ukemi-jibutsu",
+      "title": {
+        "en": "N は V (ら)れます — is/was done",
+        "vi": "N は V (ら)れます — Được tổ chức, được xây, được làm từ"
+      },
+      "pattern": {
+        "en": "N が ／ は V (ら)れます",
+        "vi": "N が ／ は V (ら)れます"
+      },
+      "slots": [
+        "N",
+        "V"
+      ],
+      "explanation": {
+        "en": "States facts about things and events when it is not necessary to say who does the action.",
+        "vi": "Nói về đồ vật, sự kiện, công trình khi không cần nêu ai làm."
+      },
+      "examples": [
+        {
+          "jp": "次[つぎ]の 会議[かいぎ]は 東京[とうきょう]で 行[おこな]われます。",
+          "marks": [
+            {
+              "text": "次[つぎ]の 会議[かいぎ]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "行[おこな]われます",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "The next meeting will be held in Tokyo.",
+            "vi": "Cuộc họp tới được tổ chức ở Tokyo."
+          }
+        },
+        {
+          "jp": "この 小説[しょうせつ]は いろいろな ことばに 翻訳[ほんやく]されました。",
+          "marks": [
+            {
+              "text": "この 小説[しょうせつ]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "翻訳[ほんやく]されました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "This novel has been translated into various languages.",
+            "vi": "Tiểu thuyết này đã được dịch ra nhiều thứ tiếng."
+          }
+        },
+        {
+          "jp": "日本[にほん]の 車[くるま]は 世界中[せかいじゅう]で 使[つか]われて います。",
+          "marks": [
+            {
+              "text": "日本[にほん]の 車[くるま]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "使[つか]われて います",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Japanese cars are used all over the world.",
+            "vi": "Ô tô Nhật được dùng trên khắp thế giới."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N *は* / *が* + V bị động",
+          "N *は* + nguyên liệu *から* / chất liệu *で* + *作[つく]られます*"
+        ],
+        "usage": [
+          {
+            "text": "Vật liệu nhìn thấy được thì dùng で. Nguyên liệu đã biến đổi thì dùng から.",
+            "example": {
+              "jp": "ビールは 麦[むぎ]から 作[つく]られます。",
+              "vi": "Bia được làm từ lúa mạch."
+            }
+          },
+          {
+            "text": "Việc vẫn đúng từ trước đến nay thì dùng 〜(ら)れて います.",
+            "example": {
+              "jp": "この マンガは 世界中[せかいじゅう]で 読[よ]まれて います。",
+              "vi": "Bộ truyện này được đọc trên khắp thế giới."
+            }
+          },
+          {
+            "text": "Đồ vật ở đây đứng làm chủ, không phải người bị phiền.",
+            "example": {
+              "jp": "この お寺[てら]は 五百年[ごひゃくねん]まえに 建[た]てられました。",
+              "vi": "Ngôi chùa này được xây 500 năm trước."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Có nêu người làm",
+            "Không cần nêu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "会社[かいしゃ]が 会議[かいぎ]を 行[おこな]います。",
+                  "会議[かいぎ]が 行[おこな]*われます*。"
+                ],
+                [
+                  "昔[むかし]の 人[ひと]が 寺[てら]を 建[た]てました。",
+                  "寺[てら]が 建[た]て*られました*。"
+                ],
+                [
+                  "日本[にほん]が 車[くるま]を 輸出[ゆしゅつ]します。",
+                  "車[くるま]が 輸出[ゆしゅつ]*されます*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ni-yotte",
+      "title": {
+        "en": "N は N2 に よって V (ら)れます — was created by",
+        "vi": "N は N2 に よって V (ら)れます — Do ai làm ra"
+      },
+      "pattern": {
+        "en": "N は N2 に よって V",
+        "vi": "N は N2 に よって V"
+      },
+      "slots": [
+        "N",
+        "N2",
+        "V"
+      ],
+      "explanation": {
+        "en": "With verbs of creation or discovery, the person who made the thing is marked with に よって instead of に.",
+        "vi": "Nói tác phẩm, phát minh, công trình là do ai tạo ra."
+      },
+      "examples": [
+        {
+          "jp": "この 絵[え]は ピカソによって かかれました。",
+          "marks": [
+            {
+              "text": "この 絵[え]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "ピカソ",
+              "slot": "N2"
+            },
+            {
+              "text": "によって"
+            },
+            {
+              "text": "かかれました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "This picture was painted by Picasso.",
+            "vi": "Bức tranh này do Picasso vẽ."
+          }
+        },
+        {
+          "jp": "この 小説[しょうせつ]は 有名[ゆうめい]な 小説家[しょうせつか]によって 書[か]かれました。",
+          "marks": [
+            {
+              "text": "この 小説[しょうせつ]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "有名[ゆうめい]な 小説家[しょうせつか]",
+              "slot": "N2"
+            },
+            {
+              "text": "によって"
+            },
+            {
+              "text": "書[か]かれました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "This novel was written by a famous novelist.",
+            "vi": "Tiểu thuyết này do một nhà văn nổi tiếng viết."
+          }
+        },
+        {
+          "jp": "この 星[ほし]は 高校[こうこう]の 学生[がくせい]によって 発見[はっけん]されました。",
+          "marks": [
+            {
+              "text": "この 星[ほし]",
+              "slot": "N"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "高校[こうこう]の 学生[がくせい]",
+              "slot": "N2"
+            },
+            {
+              "text": "によって"
+            },
+            {
+              "text": "発見[はっけん]されました",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "This star was discovered by a high-school student.",
+            "vi": "Ngôi sao này do một học sinh cấp ba phát hiện ra."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Tác phẩm *は* + người tạo ra *に* *よって* + V bị động"
+        ],
+        "usage": [
+          {
+            "text": "Chỉ dùng に よって với việc tạo ra, tìm ra. Bị ai mắng, ai cắn thì vẫn dùng に.",
+            "compare": {
+              "right": "私[わたし]は 母[はは]に しかられました。",
+              "wrong": "私[わたし]は 母[はは]に よって しかられました。"
+            }
+          },
+          {
+            "text": "Hỏi ai tạo ra thì dùng だれに よって.",
+            "example": {
+              "jp": "この 絵[え]は だれに よって かかれましたか。",
+              "vi": "Bức tranh này do ai vẽ?"
+            }
+          },
+          {
+            "text": "Câu này nghe trang trọng, hay gặp trong sách và lời hướng dẫn viên. Nói thường thì dùng câu này.",
+            "example": {
+              "jp": "この 曲[きょく]は ショパンが 作[つく]りました。",
+              "vi": "Bản nhạc này do Chopin viết."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Hay đi với",
+            "Ví dụ"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "書[か]く",
+                  "書[か]*かれました*"
+                ],
+                [
+                  "作[つく]る",
+                  "作[つく]*られました*"
+                ],
+                [
+                  "発明[はつめい]する",
+                  "発明[はつめい]*されました*"
+                ],
+                [
+                  "発見[はっけん]する",
+                  "発見[はっけん]*されました*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l37-densha",
+      "title": {
+        "vi": "Mai gặp toàn chuyện xui trên tàu"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "きょうは 大変[たいへん]だった。 電車[でんしゃ]で だれかに 足[あし]を 踏[ふ]まれたの。",
+          "kana": "きょうは たいへんだった。 でんしゃで だれかに あしを ふまれたの。",
+          "grammarIds": [
+            "ukemi-mono"
+          ],
+          "translation": {
+            "vi": "Hôm nay khổ quá. Trên tàu mình bị ai đó giẫm vào chân."
+          },
+          "vocabIds": [
+            "dareka"
+          ]
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "大丈夫[だいじょうぶ]？",
+          "kana": "だいじょうぶ？",
+          "translation": {
+            "vi": "Có sao không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 でも、 それから 子[こ]どもに ジュースで 服[ふく]を 汚[よご]されて……。",
+          "kana": "うん。 でも、 それから こどもに ジュースで ふくを よごされて……。",
+          "grammarIds": [
+            "ukemi-mono"
+          ],
+          "translation": {
+            "vi": "Ừ. Nhưng rồi còn bị một đứa bé làm đổ nước trái cây bẩn hết áo…"
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "ああ、 それは 嫌[いや]だね。",
+          "kana": "ああ、 それは いやだね。",
+          "translation": {
+            "vi": "Ôi, khó chịu thật."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "でも、 いい ことも あったよ。 森[もり]先生[せんせい]に 作文[さくぶん]を 褒[ほ]められたんだ。",
+          "kana": "でも、 いい ことも あったよ。 もりせんせいに さくぶんを ほめられたんだ。",
+          "grammarIds": [
+            "ukemi-hito",
+            "ukemi-mono"
+          ],
+          "translation": {
+            "vi": "Nhưng cũng có chuyện vui. Mình được thầy Mori khen bài văn."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "へえ、 よかったね。 私[わたし]は 先生[せんせい]に「もっと 勉強[べんきょう]しろ」と 言[い]われた。",
+          "kana": "へえ、 よかったね。 わたしは せんせいに「もっと べんきょうしろ」と いわれた。",
+          "grammarIds": [
+            "ukemi-hito"
+          ],
+          "translation": {
+            "vi": "Ồ, thích thế. Mình thì bị thầy bảo \"học nhiều hơn đi\"."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "じゃ、 いっしょに 頑張[がんば]ろう。",
+          "kana": "じゃ、 いっしょに がんばろう。",
+          "translation": {
+            "vi": "Vậy cùng cố gắng nhé."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l37-toudaiji",
+      "title": {
+        "vi": "Chị Ookawa đưa Mai đi xem chùa Todaiji"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "ここが 東大寺[とうだいじ]です。 世界遺産[せかいいさん]の ひとつですよ。",
+          "kana": "ここが とうだいじです。 せかいいさんの ひとつですよ。",
+          "translation": {
+            "vi": "Đây là chùa Todaiji. Một trong những di sản thế giới đấy."
+          },
+          "vocabIds": [
+            "toudaiji",
+            "sekaiisan",
+            "no-hitotsu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "大[おお]きいですね。 いつ 建[た]てられましたか。",
+          "kana": "おおきいですね。 いつ たてられましたか。",
+          "grammarIds": [
+            "ukemi-jibutsu"
+          ],
+          "translation": {
+            "vi": "To quá ạ. Chùa được xây khi nào vậy chị?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "八世紀[はっせいき]です。 でも、 何回[なんかい]も 焼[や]けましたから、 この 建物[たてもの]は 江戸時代[えどじだい]に 建[た]てられました。",
+          "kana": "はっせいきです。 でも、 なんかいも やけましたから、 この たてものは えどじだいに たてられました。",
+          "grammarIds": [
+            "ukemi-jibutsu"
+          ],
+          "translation": {
+            "vi": "Thế kỷ 8. Nhưng chùa cháy nhiều lần nên tòa nhà này được dựng vào thời Edo."
+          },
+          "vocabIds": [
+            "edojidai"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "この 大仏[だいぶつ]は 金[きん]で 作[つく]られて いるんですか。",
+          "kana": "この だいぶつは きんで つくられて いるんですか。",
+          "grammarIds": [
+            "ukemi-jibutsu"
+          ],
+          "translation": {
+            "vi": "Tượng Phật này làm bằng vàng ạ?"
+          },
+          "vocabIds": [
+            "daibutsu",
+            "kin"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "いいえ。 でも、 昔[むかし]は 金色[きんいろ]だったと 言[い]われて います。 この 大仏[だいぶつ]も 焼[や]けて、 そのあと 直[なお]されました。",
+          "kana": "いいえ。 でも、 むかしは きんいろだったと いわれて います。 この だいぶつも やけて、 そのあと なおされました。",
+          "grammarIds": [
+            "ukemi-jibutsu"
+          ],
+          "translation": {
+            "vi": "Không. Nhưng người ta nói ngày xưa tượng có màu vàng kim. Tượng cũng từng bị cháy, sau đó được sửa lại."
+          },
+          "vocabIds": [
+            "daibutsu",
+            "kin-iro",
+            "kin",
+            "sono-ato"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "直[なお]ったんですか。 よかったですね。",
+          "kana": "なおったんですか。 よかったですね。",
+          "translation": {
+            "vi": "Sửa lại được ạ? May quá nhỉ."
+          },
+          "vocabIds": [
+            "yokattadesune"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l37-nemurineko",
+      "title": {
+        "vi": "Mai và anh Tanaka xem tượng Mèo ngủ ở Nikko"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "見[み]て。 あれが 有名[ゆうめい]な 眠[ねむ]り猫[ねこ]だよ。",
+          "kana": "みて。 あれが ゆうめいな ねむりねこだよ。",
+          "translation": {
+            "vi": "Nhìn kìa. Kia là \"Mèo ngủ\" nổi tiếng đấy."
+          },
+          "vocabIds": [
+            "nemurineko"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "へえ、 すてき。 だれが 作[つく]ったの？",
+          "kana": "へえ、 すてき。 だれが つくったの？",
+          "translation": {
+            "vi": "Ồ, đẹp quá. Ai làm vậy anh?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "左甚五郎[ひだりじんごろう]に よって 彫[ほ]られたと 言[い]われて いるんだ。 江戸時代[えどじだい]の 人[ひと]だよ。",
+          "kana": "ひだりじんごろうに よって ほられたと いわれて いるんだ。 えどじだいの ひとだよ。",
+          "grammarIds": [
+            "ni-yotte",
+            "ukemi-jibutsu"
+          ],
+          "translation": {
+            "vi": "Người ta nói là do Hidari Jingorou khắc. Người thời Edo đấy."
+          },
+          "vocabIds": [
+            "edojidai",
+            "hidarijingorou"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "猫[ねこ]が いるから、 ここには ねずみが 来[こ]ないの？",
+          "kana": "ねこが いるから、 ここには ねずみが こないの？",
+          "translation": {
+            "vi": "Có mèo nên chuột không đến đây à?"
+          },
+          "vocabIds": [
+            "nezumi"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うん。 ここに 「ねずみは 一匹[いっぴき]も いません」と 書[か]いて あるよ。",
+          "kana": "うん。 ここに 「ねずみは いっぴきも いません」と かいて あるよ。",
+          "translation": {
+            "vi": "Ừ. Ở đây có ghi \"không có con chuột nào\" này."
+          },
+          "vocabIds": [
+            "nezumi",
+            "ippikimo-imasen"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "この 猫[ねこ]は 本物[ほんもの]の 猫[ねこ]より 有名[ゆうめい]だね。",
+          "kana": "この ねこは ほんものの ねこより ゆうめいだね。",
+          "translation": {
+            "vi": "Con mèo này còn nổi tiếng hơn mèo thật nhỉ."
+          },
+          "vocabIds": [
+            "honmono"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/todaiji-visit-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai và chị Ookawa đi thăm chùa Todaiji."
+    }
+  }
+}

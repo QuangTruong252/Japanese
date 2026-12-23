@@ -1,0 +1,972 @@
+{
+  "level": "n4",
+  "number": 31,
+  "title": {
+    "en": "Plans and intentions",
+    "vi": "Nói dự định và kế hoạch"
+  },
+  "jpTitle": "来年[らいねん] 日本[にほん]へ 行[い]こうと 思[おも]って います",
+  "description": {
+    "en": "The volitional form, 〜と 思って います, 〜つもりです, 〜予定です, and まだ 〜て いません.",
+    "vi": "Thể ý chí; nói dự định bằng 〜（よ）うと思っています, 〜つもりです, 〜予定です; việc chưa làm bằng まだ 〜ていません."
+  },
+  "grammar": [
+    {
+      "id": "ikoukei",
+      "title": {
+        "en": "Volitional form — let's",
+        "vi": "Thể ý chí — Rủ nhau, tự nhủ \"mình làm nhé\""
+      },
+      "pattern": {
+        "en": "V (thể ý chí)",
+        "vi": "V (thể ý chí)"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "The volitional form is the plain equivalent of ～ましょう. It is used to invite friends or family to do something, or to offer to do it.",
+        "vi": "Cách nói thân mật của 〜ましょう: rủ bạn bè cùng làm, hoặc đề nghị để mình làm."
+      },
+      "examples": [
+        {
+          "jp": "もう 遅[おそ]いから、 帰[かえ]ろう。",
+          "marks": [
+            {
+              "text": "帰[かえ]ろう",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "It's late, so let's go home.",
+            "vi": "Muộn rồi, về thôi."
+          }
+        },
+        {
+          "jp": "いっしょに サッカーを しよう。",
+          "marks": [
+            {
+              "text": "サッカーを しよう",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "Let's play football together.",
+            "vi": "Cùng đá bóng đi."
+          }
+        },
+        {
+          "jp": "重[おも]い 荷物[にもつ]だね。 手伝[てつだ]おうか。…うん、 ありがとう。",
+          "marks": [
+            {
+              "text": "手伝[てつだ]おうか",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "That looks heavy. Shall I help? — Yes, thanks.",
+            "vi": "Đồ nặng nhỉ. Tớ giúp nhé? — Ừ, cảm ơn cậu."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: 書[か]く → 書[か]*こう*",
+          "Nhóm 2: 食[た]べる → 食[た]べ*よう*",
+          "Nhóm 3: する → *しよう*",
+          "Nhóm 3: 来[く]る → 来[こ]*よう*"
+        ],
+        "usage": [
+          {
+            "text": "Chỉ dùng với bạn bè, người nhà. Nói lịch sự thì vẫn dùng 〜ましょう.",
+            "example": {
+              "jp": "疲[つか]れたね。 少[すこ]し 休[やす]もう。",
+              "vi": "Mệt nhỉ. Nghỉ chút đi."
+            }
+          },
+          {
+            "text": "Thêm か ở cuối câu thì thành câu hỏi ý bạn.",
+            "example": {
+              "jp": "何[なに]か 食[た]べようか。",
+              "vi": "Mình ăn gì đó nhé?"
+            }
+          },
+          {
+            "text": "Cũng dùng khi tự nhủ sẽ làm gì.",
+            "example": {
+              "jp": "あしたから 早[はや]く 起[お]きよう。",
+              "vi": "Từ mai mình sẽ dậy sớm."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Thể từ điển",
+            "Thể ý chí"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1: âm cuối u đổi thành o, thêm う",
+              "rows": [
+                [
+                  "会[あ]う",
+                  "会[あ]*おう*"
+                ],
+                [
+                  "書[か]く",
+                  "書[か]*こう*"
+                ],
+                [
+                  "急[いそ]ぐ",
+                  "急[いそ]*ごう*"
+                ],
+                [
+                  "話[はな]す",
+                  "話[はな]*そう*"
+                ],
+                [
+                  "待[ま]つ",
+                  "待[ま]*とう*"
+                ],
+                [
+                  "遊[あそ]ぶ",
+                  "遊[あそ]*ぼう*"
+                ],
+                [
+                  "飲[の]む",
+                  "飲[の]*もう*"
+                ],
+                [
+                  "帰[かえ]る",
+                  "帰[かえ]*ろう*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2: bỏ る, thêm よう",
+              "rows": [
+                [
+                  "食[た]べる",
+                  "食[た]べ*よう*"
+                ],
+                [
+                  "見[み]る",
+                  "見[み]*よう*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "する",
+                  "*しよう*"
+                ],
+                [
+                  "来[く]る",
+                  "来[こ]*よう*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "you-to-omotte-imasu",
+      "title": {
+        "en": "V (volitional) と 思って います — I'm thinking of doing",
+        "vi": "V (thể ý chí) と 思[おも]って います — Đang định làm"
+      },
+      "pattern": {
+        "en": "V と 思[おも]って います",
+        "vi": "V と 思[おも]って います"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "States an intention the speaker already has, and politely tells it to others.",
+        "vi": "Nói cho người khác biết mình đang định làm gì, và đã nghĩ tới việc đó từ trước."
+      },
+      "examples": [
+        {
+          "jp": "連休[れんきゅう]に 温泉[おんせん]に 入[はい]ろうと 思[おも]って います。",
+          "marks": [
+            {
+              "text": "温泉[おんせん]に 入[はい]ろう",
+              "slot": "V"
+            },
+            {
+              "text": "と 思[おも]って います"
+            }
+          ],
+          "translation": {
+            "en": "I'm thinking of bathing in a hot spring over the holidays.",
+            "vi": "Kỳ nghỉ dài này tôi định đi tắm suối nước nóng."
+          }
+        },
+        {
+          "jp": "将来[しょうらい]、 自分[じぶん]の 店[みせ]を 持[も]とうと 思[おも]って います。",
+          "marks": [
+            {
+              "text": "自分[じぶん]の 店[みせ]を 持[も]とう",
+              "slot": "V"
+            },
+            {
+              "text": "と 思[おも]って います"
+            }
+          ],
+          "translation": {
+            "en": "I intend to have my own shop someday.",
+            "vi": "Sau này tôi định mở một cửa hàng của riêng mình."
+          }
+        },
+        {
+          "jp": "今晩[こんばん]は 早[はや]く 寝[ね]ようと 思[おも]います。",
+          "marks": [
+            {
+              "text": "早[はや]く 寝[ね]よう",
+              "slot": "V"
+            },
+            {
+              "text": "と 思[おも]います"
+            }
+          ],
+          "translation": {
+            "en": "I think I'll go to bed early tonight.",
+            "vi": "Tối nay tôi sẽ đi ngủ sớm."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể ý chí + *と* *思[おも]って* *います*",
+          "V thể ý chí + *と* *思[おも]います* (vừa mới quyết)"
+        ],
+        "usage": [
+          {
+            "text": "Đi với thể ý chí, không đi với thể từ điển.",
+            "compare": {
+              "right": "車[くるま]を 買[か]おうと 思[おも]って います。",
+              "wrong": "車[くるま]を 買[か]うと 思[おも]って います。"
+            }
+          },
+          {
+            "text": "Nói về dự định của người khác thì chỉ dùng と 思[おも]って います.",
+            "example": {
+              "jp": "兄[あに]は 会社[かいしゃ]を やめようと 思[おも]って います。",
+              "vi": "Anh tôi đang định nghỉ việc."
+            }
+          },
+          {
+            "text": "Khác với と 思[おも]います ở bài 21. Đi với thể thông thường thì nghĩa là \"tôi nghĩ rằng\".",
+            "example": {
+              "jp": "あしたは 雨[あめ]が 降[ふ]ると 思[おも]います。",
+              "vi": "Tôi nghĩ ngày mai sẽ mưa."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "と 思[おも]います: vừa quyết",
+            "と 思[おも]って います: đã định từ trước"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "もう 遅[おそ]いですから、 帰[かえ]ろうと *思[おも]います*。",
+                  "来年[らいねん] 国[くに]へ 帰[かえ]ろうと *思[おも]って* *います*。"
+                ],
+                [
+                  "熱[ねつ]が ありますから、 休[やす]もうと *思[おも]います*。",
+                  "連休[れんきゅう]は うちで 休[やす]もうと *思[おも]って* *います*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tsumori",
+      "title": {
+        "en": "V つもりです — intend to",
+        "vi": "V つもりです — Định làm, quyết làm"
+      },
+      "pattern": {
+        "en": "V つもりです",
+        "vi": "V つもりです"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Expresses a fairly firm intention. For \"intend not to\", use ～ない つもりです.",
+        "vi": "Nói ý định đã khá chắc: sẽ làm, hoặc sẽ không làm."
+      },
+      "examples": [
+        {
+          "jp": "仕事[しごと]を 始[はじ]めても、 日本語[にほんご]の 勉強[べんきょう]を 続[つづ]ける つもりです。",
+          "marks": [
+            {
+              "text": "仕事[しごと]を 始[はじ]めても、 日本語[にほんご]の 勉強[べんきょう]を 続[つづ]ける",
+              "slot": "V"
+            },
+            {
+              "text": " つもりです"
+            }
+          ],
+          "translation": {
+            "en": "I intend to keep studying Japanese even after I start work.",
+            "vi": "Dù đi làm rồi tôi vẫn sẽ học tiếp tiếng Nhật."
+          }
+        },
+        {
+          "jp": "あしたからは だれにも お金[かね]を 借[か]りない つもりです。",
+          "marks": [
+            {
+              "text": "あしたからは だれにも お金[かね]を 借[か]りない",
+              "slot": "V"
+            },
+            {
+              "text": " つもりです"
+            }
+          ],
+          "translation": {
+            "en": "From tomorrow I don't intend to borrow money from anyone.",
+            "vi": "Từ mai tôi quyết không vay tiền ai nữa."
+          }
+        },
+        {
+          "jp": "ことしの 夏[なつ]は どこへも 行[い]かない つもりです。",
+          "marks": [
+            {
+              "text": "どこへも 行[い]かない",
+              "slot": "V"
+            },
+            {
+              "text": " つもりです"
+            }
+          ],
+          "translation": {
+            "en": "I don't plan to go anywhere this summer.",
+            "vi": "Hè năm nay tôi định không đi đâu cả."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *つもりです*",
+          "V thể ない + *つもりです*"
+        ],
+        "usage": [
+          {
+            "text": "Gần nghĩa với と 思[おも]って います, nhưng nghe chắc chắn hơn.",
+            "example": {
+              "jp": "たばこは もう 吸[す]わない つもりです。",
+              "vi": "Tôi quyết không hút thuốc nữa."
+            }
+          },
+          {
+            "text": "Việc nhỏ làm ngay bây giờ thì không dùng つもり.",
+            "compare": {
+              "right": "じゃ、 今[いま]から 帰[かえ]ります。",
+              "wrong": "じゃ、 今[いま]から 帰[かえ]る つもりです。"
+            }
+          },
+          {
+            "text": "Đừng hỏi thẳng thầy cô, cấp trên bằng つもりですか, nghe như chất vấn. Hỏi thường như dưới đây là được.",
+            "example": {
+              "jp": "先生[せんせい]、 連休[れんきゅう]に どこか 行[い]きますか。",
+              "vi": "Thưa thầy, kỳ nghỉ này thầy có đi đâu không ạ?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Định làm",
+            "Định không làm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "大学院[だいがくいん]に 入[はい]る *つもりです*。",
+                  "大学院[だいがくいん]に 入[はい]らない *つもりです*。"
+                ],
+                [
+                  "車[くるま]を 買[か]う *つもりです*。",
+                  "車[くるま]を 買[か]わない *つもりです*。"
+                ],
+                [
+                  "パーティーに 出[で]る *つもりです*。",
+                  "パーティーに 出[で]ない *つもりです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "yotei",
+      "title": {
+        "en": "V ／ N の 予定です — be scheduled to",
+        "vi": "V ／ N の 予定[よてい]です — Có lịch, theo kế hoạch"
+      },
+      "pattern": {
+        "en": "V ／ N の 予定[よてい]です",
+        "vi": "V ／ N の 予定[よてい]です"
+      },
+      "slots": [
+        "V",
+        "N"
+      ],
+      "explanation": {
+        "en": "States a plan or schedule that has already been arranged.",
+        "vi": "Nói việc đã có lịch hoặc đã lên kế hoạch xong."
+      },
+      "examples": [
+        {
+          "jp": "来月[らいげつ] 本社[ほんしゃ]で 会議[かいぎ]を する 予定[よてい]です。",
+          "marks": [
+            {
+              "text": "来月[らいげつ] 本社[ほんしゃ]で 会議[かいぎ]を する",
+              "slot": "V"
+            },
+            {
+              "text": " 予定[よてい]です"
+            }
+          ],
+          "translation": {
+            "en": "We're scheduled to hold a meeting at head office next month.",
+            "vi": "Theo lịch thì tháng sau chúng tôi họp ở trụ sở chính."
+          }
+        },
+        {
+          "jp": "旅行[りょこう]は 一週間[いっしゅうかん]の 予定[よてい]です。",
+          "marks": [
+            {
+              "text": "一週間[いっしゅうかん]",
+              "slot": "N"
+            },
+            {
+              "text": "の 予定[よてい]です"
+            }
+          ],
+          "translation": {
+            "en": "The trip is scheduled to last a week.",
+            "vi": "Chuyến đi dự kiến kéo dài một tuần."
+          }
+        },
+        {
+          "jp": "展覧会[てんらんかい]は 来週[らいしゅう]の 金曜日[きんようび]に 終[お]わる 予定[よてい]です。",
+          "marks": [
+            {
+              "text": "展覧会[てんらんかい]は 来週[らいしゅう]の 金曜日[きんようび]に 終[お]わる",
+              "slot": "V"
+            },
+            {
+              "text": " 予定[よてい]です"
+            }
+          ],
+          "translation": {
+            "en": "The exhibition is due to end next Friday.",
+            "vi": "Triển lãm dự kiến kết thúc vào thứ Sáu tuần sau."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể từ điển + *予定[よてい]です*",
+          "N の + *予定[よてい]です*"
+        ],
+        "usage": [
+          {
+            "text": "Việc không phải do mình quyết cũng dùng được, miễn là đã có lịch.",
+            "example": {
+              "jp": "飛行機[ひこうき]は 九時[くじ]に 着[つ]く 予定[よてい]です。",
+              "vi": "Máy bay theo lịch sẽ hạ cánh lúc 9 giờ."
+            }
+          },
+          {
+            "text": "Với danh từ thì phải có の.",
+            "compare": {
+              "right": "会議[かいぎ]は 二時間[にじかん]の 予定[よてい]です。",
+              "wrong": "会議[かいぎ]は 二時間[にじかん] 予定[よてい]です。"
+            }
+          },
+          {
+            "text": "Hỏi lịch của người khác thì nói thế này.",
+            "example": {
+              "jp": "週末[しゅうまつ]は 何[なに]か 予定[よてい]が ありますか。",
+              "vi": "Cuối tuần bạn có kế hoạch gì không?"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "つもり: ý định của mình",
+            "予定[よてい]: đã có lịch"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "来年[らいねん] 結婚[けっこん]する *つもりです*。",
+                  "六月[ろくがつ]に 結婚式[けっこんしき]を する *予定[よてい]です*。"
+                ],
+                [
+                  "早[はや]く 帰[かえ]る *つもりです*。",
+                  "六時[ろくじ]の 新幹線[しんかんせん]で 帰[かえ]る *予定[よてい]です*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mada-te-imasen",
+      "title": {
+        "en": "まだ V て いません — have not done yet",
+        "vi": "まだ V て いません — Vẫn chưa làm"
+      },
+      "pattern": {
+        "en": "まだ V て いません",
+        "vi": "まだ V て いません"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that something has not happened or been done up to now.",
+        "vi": "Nói một việc đến giờ vẫn chưa làm, hoặc vẫn chưa xảy ra."
+      },
+      "examples": [
+        {
+          "jp": "発表[はっぴょう]の 準備[じゅんび]は まだして いません。",
+          "marks": [
+            {
+              "text": "まだ"
+            },
+            {
+              "text": "して",
+              "slot": "V"
+            },
+            {
+              "text": " いません"
+            }
+          ],
+          "translation": {
+            "en": "I haven't prepared for the presentation yet.",
+            "vi": "Tôi vẫn chưa chuẩn bị bài thuyết trình."
+          }
+        },
+        {
+          "jp": "あの 映画[えいが]は もう 見[み]ましたか。…いいえ、 まだ見[み]て いません。",
+          "marks": [
+            {
+              "text": "まだ"
+            },
+            {
+              "text": "見[み]て",
+              "slot": "V"
+            },
+            {
+              "text": " いません"
+            }
+          ],
+          "translation": {
+            "en": "Have you seen that film yet? — No, not yet.",
+            "vi": "Bạn xem phim đó chưa? — Chưa, tôi chưa xem."
+          }
+        },
+        {
+          "jp": "友達[ともだち]から 返事[へんじ]が まだ来[き]て いません。",
+          "marks": [
+            {
+              "text": "まだ"
+            },
+            {
+              "text": "来[き]て",
+              "slot": "V"
+            },
+            {
+              "text": " いません"
+            }
+          ],
+          "translation": {
+            "en": "My friend hasn't replied yet.",
+            "vi": "Bạn tôi vẫn chưa trả lời."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "*まだ* + V thể て + *いません*"
+        ],
+        "usage": [
+          {
+            "text": "Câu hỏi \"đã… chưa\" ở thì quá khứ, nhưng khi trả lời chưa thì không dùng ませんでした.",
+            "compare": {
+              "right": "いいえ、 まだ 読[よ]んで いません。",
+              "wrong": "いいえ、 まだ 読[よ]みませんでした。"
+            }
+          },
+          {
+            "text": "Trả lời gọn thì chỉ cần いいえ、 まだです (bài 7).",
+            "example": {
+              "jp": "宿題[しゅくだい]は 終[お]わりましたか。…いいえ、 まだです。",
+              "vi": "Bài tập xong chưa? — Chưa."
+            }
+          },
+          {
+            "text": "Nói với bạn bè thì dùng て いない.",
+            "example": {
+              "jp": "まだ 決[き]めて いない。",
+              "vi": "Tớ vẫn chưa quyết."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu hỏi",
+            "Trả lời khi chưa làm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "もう 昼[ひる]ごはんを 食[た]べましたか。",
+                  "いいえ、 *まだ* 食[た]べて *いません*。"
+                ],
+                [
+                  "もう レポートを 出[だ]しましたか。",
+                  "いいえ、 *まだ* 出[だ]して *いません*。"
+                ],
+                [
+                  "もう 銀行[ぎんこう]は 開[あ]きましたか。",
+                  "いいえ、 *まだ* 開[あ]いて *いません*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l31-renkyuu",
+      "title": {
+        "vi": "Rủ nhau đi chơi dịp nghỉ dài"
+      },
+      "roles": [
+        {
+          "id": "tomodachi",
+          "name": "友達[ともだち]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tomodachi",
+          "jp": "連休[れんきゅう]は 何[なに]か 予定[よてい]が ある？",
+          "kana": "れんきゅうは なにか よていが ある？",
+          "translation": {
+            "vi": "Kỳ nghỉ dài cậu có kế hoạch gì chưa?"
+          },
+          "vocabIds": [
+            "renkyuu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "まだ 何[なに]も 決[き]めて いない。",
+          "kana": "まだ なにも きめて いない。",
+          "grammarIds": [
+            "mada-te-imasen"
+          ],
+          "translation": {
+            "vi": "Mình vẫn chưa quyết gì cả."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "じゃ、 いっしょに 動物園[どうぶつえん]に 行[い]こうよ。 パンダが 見[み]たいんだ。",
+          "kana": "じゃ、 いっしょに どうぶつえんに いこうよ。 パンダが みたいんだ。",
+          "grammarIds": [
+            "ikoukei"
+          ],
+          "translation": {
+            "vi": "Thế đi sở thú với mình đi. Mình muốn xem gấu trúc."
+          },
+          "vocabIds": [
+            "doubutsuen"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいね。 行[い]こう。",
+          "kana": "いいね。 いこう。",
+          "grammarIds": [
+            "ikoukei"
+          ],
+          "translation": {
+            "vi": "Hay đấy. Đi đi."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "帰[かえ]りに 新[あたら]しい 映画館[えいがかん]にも 行[い]こうと 思[おも]って いるんだけど、 どう？",
+          "kana": "かえりに あたらしい えいがかんにも いこうと おもって いるんだけど、 どう？",
+          "grammarIds": [
+            "you-to-omotte-imasu"
+          ],
+          "translation": {
+            "vi": "Lúc về mình còn định ghé rạp chiếu phim mới nữa, cậu thấy sao?"
+          },
+          "vocabIds": [
+            "kaeri",
+            "eigakan"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ううん、 映画[えいが]は ちょっと……。 レポートが まだ 残[のこ]って いるから、 早[はや]く 帰[かえ]る つもり。",
+          "kana": "ううん、 えいがは ちょっと……。 レポートが まだ のこって いるから、 はやく かえる つもり。",
+          "grammarIds": [
+            "tsumori"
+          ],
+          "translation": {
+            "vi": "Thôi, phim thì… Mình vẫn còn bài báo cáo nên định về sớm."
+          }
+        },
+        {
+          "speaker": "tomodachi",
+          "jp": "わかった。 じゃ、 動物園[どうぶつえん]だけに しよう。",
+          "kana": "わかった。 じゃ、 どうぶつえんだけに しよう。",
+          "grammarIds": [
+            "ikoukei"
+          ],
+          "translation": {
+            "vi": "Hiểu rồi. Vậy chỉ đi sở thú thôi."
+          },
+          "vocabIds": [
+            "doubutsuen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l31-shourai",
+      "title": {
+        "vi": "Thầy Mori hỏi dự định sau khi tốt nghiệp"
+      },
+      "roles": [
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "マイさんは 卒業[そつぎょう]したら、 どう しますか。",
+          "kana": "マイさんは そつぎょうしたら、 どう しますか。",
+          "translation": {
+            "vi": "Tốt nghiệp xong em định thế nào, Mai?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "日本[にほん]の 大学院[だいがくいん]に 入[はい]ろうと 思[おも]って います。",
+          "kana": "にほんの だいがくいんに はいろうと おもって います。",
+          "grammarIds": [
+            "you-to-omotte-imasu"
+          ],
+          "translation": {
+            "vi": "Em đang định học lên cao học ở Nhật ạ."
+          },
+          "vocabIds": [
+            "daigakuin"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "そうですか。 何[なに]を 研究[けんきゅう]する つもりですか。",
+          "kana": "そうですか。 なにを けんきゅうする つもりですか。",
+          "grammarIds": [
+            "tsumori"
+          ],
+          "translation": {
+            "vi": "Thế à. Em định nghiên cứu gì?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "まだ はっきり 決[き]めて いません。 経済[けいざい]も 好[す]きですが、 日本語[にほんご]も……。 うーん、 難[むずか]しいです。",
+          "kana": "まだ はっきり きめて いません。 けいざいも すきですが、 にほんごも……。 うーん、 むずかしいです。",
+          "grammarIds": [
+            "mada-te-imasen"
+          ],
+          "translation": {
+            "vi": "Em chưa quyết hẳn ạ. Kinh tế em cũng thích, mà tiếng Nhật cũng… Ừm, khó quá ạ."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "ゆっくり 考[かんが]えてください。 入学試験[にゅうがくしけん]は いつですか。",
+          "kana": "ゆっくり かんがえてください。 にゅうがくしけんは いつですか。",
+          "translation": {
+            "vi": "Em cứ từ từ suy nghĩ. Kỳ thi đầu vào khi nào?"
+          },
+          "vocabIds": [
+            "nyuugakushiken"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "卒業[そつぎょう]する 年[とし]の 二月[にがつ]の 予定[よてい]です。",
+          "kana": "そつぎょうする としの にがつの よていです。",
+          "grammarIds": [
+            "yotei"
+          ],
+          "translation": {
+            "vi": "Dự kiến là tháng 2 của năm em tốt nghiệp ạ."
+          },
+          "vocabIds": [
+            "sotsugyousuru"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "大学院[だいがくいん]では 月[つき]に 一回[いっかい] 学生[がくせい]の 発表[はっぴょう]が あります。 来週[らいしゅう] いっしょに 聞[き]きに 行[い]きましょうか。",
+          "kana": "だいがくいんでは つきに いっかい がくせいの はっぴょうが あります。 らいしゅう いっしょに ききに いきましょうか。",
+          "translation": {
+            "vi": "Ở cao học, mỗi tháng có một buổi học viên thuyết trình. Tuần sau em đi nghe cùng thầy nhé?"
+          },
+          "vocabIds": [
+            "happyou",
+            "daigakuin",
+            "tsukini"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 ぜひ お願[ねが]いします。",
+          "kana": "はい、 ぜひ おねがいします。",
+          "translation": {
+            "vi": "Vâng, em rất muốn đi ạ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l31-shucchou",
+      "title": {
+        "vi": "Anh Tanaka sắp lên Tokyo"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "来週[らいしゅう] 出張[しゅっちょう]で 東京[とうきょう]の 本社[ほんしゃ]へ 行[い]く 予定[よてい]なんだ。",
+          "kana": "らいしゅう しゅっちょうで とうきょうの ほんしゃへ いく よていなんだ。",
+          "grammarIds": [
+            "yotei"
+          ],
+          "translation": {
+            "vi": "Tuần sau anh có lịch đi công tác ở trụ sở Tokyo."
+          },
+          "vocabIds": [
+            "honsha"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ほんとう？ いつ 着[つ]くの？",
+          "kana": "ほんとう？ いつ つくの？",
+          "translation": {
+            "vi": "Thật ạ? Khi nào anh tới?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "金曜日[きんようび]の 朝[あさ]。 のぞみ十号[じゅうごう]に 乗[の]る つもり。",
+          "kana": "きんようびの あさ。 のぞみじゅうごうに のる つもり。",
+          "grammarIds": [
+            "tsumori"
+          ],
+          "translation": {
+            "vi": "Sáng thứ Sáu. Anh định đi chuyến Nozomi số 10."
+          },
+          "vocabIds": [
+            "gou",
+            "nozomi"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "じゃ、 いっしょに 晩[ばん]ごはんを 食[た]べようよ。",
+          "kana": "じゃ、 いっしょに ばんごはんを たべようよ。",
+          "grammarIds": [
+            "ikoukei"
+          ],
+          "translation": {
+            "vi": "Vậy mình ăn tối với nhau đi."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "いいね。 店[みせ]は もう 決[き]めた？",
+          "kana": "いいね。 みせは もう きめた？",
+          "translation": {
+            "vi": "Hay đấy. Em chọn quán chưa?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ううん、 まだ 決[き]めて いない。 あした 調[しら]べようと 思[おも]って いる。",
+          "kana": "ううん、 まだ きめて いない。 あした しらべようと おもって いる。",
+          "grammarIds": [
+            "mada-te-imasen",
+            "you-to-omotte-imasu"
+          ],
+          "translation": {
+            "vi": "Chưa, em chưa chọn. Em định mai tìm xem."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/holiday-route-planning-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Hai người bạn bàn kế hoạch đi chơi kỳ nghỉ dài."
+    }
+  }
+}

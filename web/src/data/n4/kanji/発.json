@@ -1,0 +1,38 @@
+{
+  "character": "発",
+  "level": "n4",
+  "lesson": 31,
+  "meanings": {
+    "en": [
+      "to depart",
+      "to emit"
+    ],
+    "vi": [
+      "phát ra",
+      "xuất phát"
+    ]
+  },
+  "onyomi": [
+    "ハツ",
+    "ホツ"
+  ],
+  "kunyomi": [],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "発表[はっぴょう]",
+      "meaning": {
+        "en": "announcement",
+        "vi": "bài thuyết trình, phát biểu"
+      }
+    },
+    {
+      "word": "出発[しゅっぱつ]",
+      "meaning": {
+        "en": "departure",
+        "vi": "xuất phát"
+      }
+    }
+  ],
+  "hanviet": "PHÁT"
+}

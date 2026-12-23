@@ -1,0 +1,47 @@
+{
+  "character": "員",
+  "level": "n4",
+  "lesson": 29,
+  "meanings": {
+    "en": [
+      "member",
+      "staff"
+    ],
+    "vi": [
+      "nhân viên",
+      "thành viên"
+    ]
+  },
+  "onyomi": [
+    "イン"
+  ],
+  "kunyomi": [],
+  "strokes": 10,
+  "examples": [
+    {
+      "word": "駅員[えきいん]",
+      "meaning": {
+        "en": "station attendant",
+        "vi": "nhân viên nhà ga"
+      }
+    },
+    {
+      "word": "会社員[かいしゃいん]",
+      "meaning": {
+        "en": "company employee",
+        "vi": "nhân viên công ty"
+      }
+    },
+    {
+      "word": "店員[てんいん]",
+      "meaning": {
+        "en": "shop assistant",
+        "vi": "nhân viên bán hàng"
+      }
+    }
+  ],
+  "similar": [
+    "買"
+  ],
+  "hanviet": "VIÊN"
+}

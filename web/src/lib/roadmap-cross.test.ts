@@ -8,7 +8,8 @@ import type {
 } from './roadmap-contract.ts';
 import { DEFAULT_SETTINGS } from './roadmap-contract.ts';
 import { createComposeDay } from './roadmap-daily.ts';
-import { loadRoadmapSources } from './roadmap-plan-data.ts';
+import { normalizePlan } from './roadmap-plan.ts';
+import { loadPlanBundle, loadRoadmapSources } from './roadmap-plan-data.ts';
 import { summarize } from './roadmap-progress.ts';
 import { previewMove, previewUndo, validateMove } from './roadmap-recovery.ts';
 import { createRoadmapStore } from './roadmap-store.ts';
@@ -25,8 +26,14 @@ async function real() {
 }
 
 // Test-side stand-in for the root integration: it only assembles Inputs from stored history and the plan.
-async function harness(opts: { start?: string; learnedThroughLesson?: number } = {}) {
-  const { plan, catalog } = await real();
+async function harness(opts: { start?: string; learnedThroughLesson?: number; missingLesson?: number } = {}) {
+  let { plan, catalog } = await real();
+  if (opts.missingLesson) {
+    const lessons = { ...catalog.lessons };
+    delete lessons[opts.missingLesson];
+    catalog = { ...catalog, lessons, unsupportedLessons: [opts.missingLesson] };
+    plan = value(normalizePlan(await loadPlanBundle(), catalog));
+  }
   await Promise.all(db.tables.map(t => t.clear()));
   let clock = new Date(plan.start + 'T05:00:00Z');
   let calendar: Calendar | undefined;
@@ -336,8 +343,17 @@ test('week 14 (lesson 26) opens the lesson in the app', async () => {
   assert.ok(value(resolveLaunch(vocab, h.catalog)).href.startsWith('/hoc/26/tu-vung?work='));
 });
 
-test('week 17 (lesson 29) is outside the app: no catalog lesson, manual launch, learner confirms, no review data written', async () => {
+test('week 17 (lesson 29) opens the lesson in the app', async () => {
   const h = await harness();
+  const mon = value(await h.open('2027-04-26'));
+  const vocab = h.lookup(mon, 'w17-mon-2');
+  assert.equal(vocab.mode, 'vocab');
+  assert.ok(vocab.targetIds.length > 0 && vocab.targetIds.every(id => id.startsWith('vocab-29-')));
+  assert.ok(value(resolveLaunch(vocab, h.catalog)).href.startsWith('/hoc/29/tu-vung?work='));
+});
+
+test('a lesson the app does not ship: no catalog lesson, manual launch, learner confirms, no review data written', async () => {
+  const h = await harness({ missingLesson: 29 });
   assert.ok(!h.catalog.lessons[29]);
   const mon = value(await h.open('2027-04-26'));
   const vocab = h.lookup(mon, 'w17-mon-2');

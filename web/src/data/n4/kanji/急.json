@@ -1,0 +1,49 @@
+{
+  "character": "急",
+  "level": "n4",
+  "lesson": 40,
+  "meanings": {
+    "en": [
+      "to hurry",
+      "sudden"
+    ],
+    "vi": [
+      "gấp",
+      "đột ngột"
+    ]
+  },
+  "onyomi": [
+    "キュウ"
+  ],
+  "kunyomi": [
+    "いそ.ぐ"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "急[きゅう]に",
+      "meaning": {
+        "en": "suddenly",
+        "vi": "đột nhiên"
+      }
+    },
+    {
+      "word": "急[いそ]ぐ",
+      "meaning": {
+        "en": "to hurry",
+        "vi": "vội"
+      }
+    },
+    {
+      "word": "特急[とっきゅう]",
+      "meaning": {
+        "en": "limited express",
+        "vi": "tàu tốc hành đặc biệt"
+      }
+    }
+  ],
+  "similar": [
+    "思"
+  ],
+  "hanviet": "CẤP"
+}

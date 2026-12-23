@@ -1,0 +1,881 @@
+{
+  "level": "n4",
+  "lesson": 35,
+  "words": [
+    {
+      "id": "saku",
+      "word": "咲[さ]く[花[はな]が〜]",
+      "kana": "さく",
+      "meaning": {
+        "en": "to bloom",
+        "vi": "nở [hoa]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "咲[さ]く[花[はな]が〜]",
+        "dictionaryKana": "さく",
+        "masu": "咲[さ]きます[花[はな]が〜]",
+        "masuKana": "さきます",
+        "te": "咲[さ]いて[花[はな]が〜]",
+        "teKana": "さいて",
+        "nai": "咲[さ]かない[花[はな]が〜]",
+        "naiKana": "さかない",
+        "ta": "咲[さ]いた[花[はな]が〜]",
+        "taKana": "さいた"
+      },
+      "hanviet": "TIẾU",
+      "example": {
+        "jp": "春[はる]に なると、 桜[さくら]が 咲[さ]きます。",
+        "kana": "はるに なると、 さくらが さきます。",
+        "translation": {
+          "vi": "Đến mùa xuân hoa anh đào nở."
+        }
+      }
+    },
+    {
+      "id": "kawaru",
+      "word": "変[か]わる[色[いろ]が〜]",
+      "kana": "かわる",
+      "meaning": {
+        "en": "to change [color]",
+        "vi": "đổi, thay đổi [màu]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "変[か]わる[色[いろ]が〜]",
+        "dictionaryKana": "かわる",
+        "masu": "変[か]わります[色[いろ]が〜]",
+        "masuKana": "かわります",
+        "te": "変[か]わって[色[いろ]が〜]",
+        "teKana": "かわって",
+        "nai": "変[か]わらない[色[いろ]が〜]",
+        "naiKana": "かわらない",
+        "ta": "変[か]わった[色[いろ]が〜]",
+        "taKana": "かわった"
+      },
+      "hanviet": "BIẾN",
+      "notes": {
+        "vi": "Mình đổi thì dùng 変[か]える (bài 23). Tự nó đổi thì dùng 変[か]わる."
+      },
+      "example": {
+        "jp": "秋[あき]に なると、 山[やま]の 色[いろ]が 変[か]わります。",
+        "kana": "あきに なると、 やまの いろが かわります。",
+        "translation": {
+          "vi": "Đến mùa thu màu núi thay đổi."
+        }
+      }
+    },
+    {
+      "id": "tsukeru-maru",
+      "word": "付[つ]ける[丸[まる]を〜]",
+      "kana": "つける",
+      "meaning": {
+        "en": "to mark with [a circle]",
+        "vi": "khoanh, đánh [dấu tròn]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "付[つ]ける[丸[まる]を〜]",
+        "dictionaryKana": "つける",
+        "masu": "付[つ]けます[丸[まる]を〜]",
+        "masuKana": "つけます",
+        "te": "付[つ]けて[丸[まる]を〜]",
+        "teKana": "つけて",
+        "nai": "付[つ]けない[丸[まる]を〜]",
+        "naiKana": "つけない",
+        "ta": "付[つ]けた[丸[まる]を〜]",
+        "taKana": "つけた"
+      },
+      "hanviet": "PHÓ",
+      "example": {
+        "jp": "正[ただ]しい 答[こた]えに 丸[まる]を 付[つ]けてください。",
+        "kana": "ただしい こたえに まるを つけてください。",
+        "translation": {
+          "vi": "Hãy khoanh tròn đáp án đúng."
+        }
+      }
+    },
+    {
+      "id": "naoru-naoru",
+      "word": "治[なお]る・直[なお]る[病気[びょうき]が〜・故障[こしょう]が〜]",
+      "kana": "なおる",
+      "meaning": {
+        "en": "to recover, to be fixed",
+        "vi": "khỏi [bệnh], được sửa xong [chỗ hỏng]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "治[なお]る・直[なお]る[病気[びょうき]が〜・故障[こしょう]が〜]",
+        "dictionaryKana": "なおる",
+        "masu": "治[なお]ります・直[なお]ります[病気[びょうき]が〜・故障[こしょう]が〜]",
+        "masuKana": "なおります",
+        "te": "治[なお]って・直[なお]って[病気[びょうき]が〜・故障[こしょう]が〜]",
+        "teKana": "なおって",
+        "nai": "治[なお]らない・直[なお]らない[病気[びょうき]が〜・故障[こしょう]が〜]",
+        "naiKana": "なおらない",
+        "ta": "治[なお]った・直[なお]った[病気[びょうき]が〜・故障[こしょう]が〜]",
+        "taKana": "なおった"
+      },
+      "hanviet": "TRỊ・TRỰC",
+      "notes": {
+        "vi": "Bệnh khỏi viết 治[なお]る. Máy móc hết hỏng viết 直[なお]る."
+      },
+      "example": {
+        "jp": "薬[くすり]を 飲[の]んで、 かぜが 治[なお]りました。",
+        "kana": "くすりを のんで、 かぜが なおりました。",
+        "translation": {
+          "vi": "Tôi uống thuốc và khỏi cảm."
+        }
+      }
+    },
+    {
+      "id": "kurikkusuru",
+      "word": "クリックする",
+      "kana": "クリックする",
+      "meaning": {
+        "en": "to click",
+        "vi": "nhấp chuột"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "クリックする",
+        "dictionaryKana": "クリックする",
+        "masu": "クリックします",
+        "masuKana": "クリックします",
+        "te": "クリックして",
+        "teKana": "クリックして",
+        "nai": "クリックしない",
+        "naiKana": "クリックしない",
+        "ta": "クリックした",
+        "taKana": "クリックした"
+      },
+      "example": {
+        "jp": "この ボタンを クリックしてください。",
+        "kana": "この ボタンを クリックしてください。",
+        "translation": {
+          "vi": "Hãy nhấp vào nút này."
+        }
+      }
+    },
+    {
+      "id": "nyuuryokusuru",
+      "word": "入力[にゅうりょく]する",
+      "kana": "にゅうりょくする",
+      "meaning": {
+        "en": "to input",
+        "vi": "nhập (dữ liệu)"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "入力[にゅうりょく]する",
+        "dictionaryKana": "にゅうりょくする",
+        "masu": "入力[にゅうりょく]します",
+        "masuKana": "にゅうりょくします",
+        "te": "入力[にゅうりょく]して",
+        "teKana": "にゅうりょくして",
+        "nai": "入力[にゅうりょく]しない",
+        "naiKana": "にゅうりょくしない",
+        "ta": "入力[にゅうりょく]した",
+        "taKana": "にゅうりょくした"
+      },
+      "hanviet": "NHẬP LỰC",
+      "example": {
+        "jp": "ここに 名前[なまえ]を 入力[にゅうりょく]してください。",
+        "kana": "ここに なまえを にゅうりょくしてください。",
+        "translation": {
+          "vi": "Hãy nhập tên vào đây."
+        }
+      }
+    },
+    {
+      "id": "tadashii",
+      "word": "正[ただ]しい",
+      "kana": "ただしい",
+      "meaning": {
+        "en": "correct, right",
+        "vi": "đúng"
+      },
+      "type": "adjective-i",
+      "hanviet": "CHÍNH",
+      "example": {
+        "jp": "正[ただ]しい 答[こた]えは どれですか。",
+        "kana": "ただしい こたえは どれですか。",
+        "translation": {
+          "vi": "Đáp án đúng là cái nào?"
+        }
+      }
+    },
+    {
+      "id": "mukou",
+      "word": "向[む]こう",
+      "kana": "むこう",
+      "meaning": {
+        "en": "over there, the other side",
+        "vi": "phía bên kia, đằng kia"
+      },
+      "type": "noun",
+      "hanviet": "HƯỚNG",
+      "example": {
+        "jp": "川[かわ]の 向[む]こうに 公園[こうえん]が あります。",
+        "kana": "かわの むこうに こうえんが あります。",
+        "translation": {
+          "vi": "Bên kia sông có công viên."
+        }
+      }
+    },
+    {
+      "id": "shima",
+      "word": "島[しま]",
+      "kana": "しま",
+      "meaning": {
+        "en": "island",
+        "vi": "hòn đảo"
+      },
+      "type": "noun",
+      "hanviet": "ĐẢO",
+      "example": {
+        "jp": "船[ふね]で 小[ちい]さい 島[しま]へ 渡[わた]りました。",
+        "kana": "ふねで ちいさい しまへ わたりました。",
+        "translation": {
+          "vi": "Tôi đi thuyền ra một hòn đảo nhỏ."
+        }
+      }
+    },
+    {
+      "id": "minato",
+      "word": "港[みなと]",
+      "kana": "みなと",
+      "meaning": {
+        "en": "port, harbour",
+        "vi": "cảng"
+      },
+      "type": "noun",
+      "hanviet": "CẢNG",
+      "example": {
+        "jp": "港[みなと]に 大[おお]きい 船[ふね]が 着[つ]きました。",
+        "kana": "みなとに おおきい ふねが つきました。",
+        "translation": {
+          "vi": "Một con tàu lớn đã cập cảng."
+        }
+      }
+    },
+    {
+      "id": "kinjo",
+      "word": "近所[きんじょ]",
+      "kana": "きんじょ",
+      "meaning": {
+        "en": "neighbourhood",
+        "vi": "hàng xóm, gần nhà"
+      },
+      "type": "noun",
+      "hanviet": "CẬN SỞ",
+      "example": {
+        "jp": "近所[きんじょ]の 人[ひと]は みんな 親切[しんせつ]です。",
+        "kana": "きんじょの ひとは みんな しんせつです。",
+        "translation": {
+          "vi": "Người trong xóm ai cũng tốt bụng."
+        }
+      }
+    },
+    {
+      "id": "okujou",
+      "word": "屋上[おくじょう]",
+      "kana": "おくじょう",
+      "meaning": {
+        "en": "rooftop",
+        "vi": "sân thượng"
+      },
+      "type": "noun",
+      "hanviet": "ỐC THƯỢNG",
+      "example": {
+        "jp": "屋上[おくじょう]から 海[うみ]が 見[み]えます。",
+        "kana": "おくじょうから うみが みえます。",
+        "translation": {
+          "vi": "Từ sân thượng nhìn thấy biển."
+        }
+      }
+    },
+    {
+      "id": "kaigai",
+      "word": "海外[かいがい]",
+      "kana": "かいがい",
+      "meaning": {
+        "en": "overseas",
+        "vi": "nước ngoài"
+      },
+      "type": "noun",
+      "hanviet": "HẢI NGOẠI",
+      "example": {
+        "jp": "海外[かいがい]で 働[はたら]きたいです。",
+        "kana": "かいがいで はたらきたいです。",
+        "translation": {
+          "vi": "Tôi muốn làm việc ở nước ngoài."
+        }
+      }
+    },
+    {
+      "id": "yamanobori",
+      "word": "山[やま]登[のぼ]り",
+      "kana": "やまのぼり",
+      "meaning": {
+        "en": "mountain climbing",
+        "vi": "leo núi"
+      },
+      "type": "noun",
+      "hanviet": "SƠN ĐĂNG",
+      "example": {
+        "jp": "父[ちち]の 趣味[しゅみ]は 山[やま]登[のぼ]りです。",
+        "kana": "ちちの しゅみは やまのぼりです。",
+        "translation": {
+          "vi": "Sở thích của bố tôi là leo núi."
+        }
+      }
+    },
+    {
+      "id": "rekishi",
+      "word": "歴史[れきし]",
+      "kana": "れきし",
+      "meaning": {
+        "en": "history",
+        "vi": "lịch sử"
+      },
+      "type": "noun",
+      "hanviet": "LỊCH SỬ",
+      "example": {
+        "jp": "日本[にほん]の 歴史[れきし]を 勉強[べんきょう]して います。",
+        "kana": "にほんの れきしを べんきょうして います。",
+        "translation": {
+          "vi": "Tôi đang học lịch sử Nhật Bản."
+        }
+      }
+    },
+    {
+      "id": "kikai",
+      "word": "機会[きかい]",
+      "kana": "きかい",
+      "meaning": {
+        "en": "opportunity, chance",
+        "vi": "cơ hội, dịp"
+      },
+      "type": "noun",
+      "hanviet": "CƠ HỘI",
+      "example": {
+        "jp": "日本[にほん]の 人[ひと]と 話[はな]す 機会[きかい]が 少[すく]ないです。",
+        "kana": "にほんの ひとと はなす きかいが すくないです。",
+        "translation": {
+          "vi": "Tôi có ít dịp nói chuyện với người Nhật."
+        }
+      }
+    },
+    {
+      "id": "kyoka",
+      "word": "許可[きょか]",
+      "kana": "きょか",
+      "meaning": {
+        "en": "permission",
+        "vi": "sự cho phép"
+      },
+      "type": "noun",
+      "hanviet": "HỨA KHẢ",
+      "example": {
+        "jp": "ここで 写真[しゃしん]を 撮[と]る とき、 許可[きょか]が 要[い]ります。",
+        "kana": "ここで しゃしんを とる とき、 きょかが いります。",
+        "translation": {
+          "vi": "Muốn chụp ảnh ở đây phải xin phép."
+        }
+      }
+    },
+    {
+      "id": "maru",
+      "word": "丸[まる]",
+      "kana": "まる",
+      "meaning": {
+        "en": "circle",
+        "vi": "hình tròn, dấu khoanh tròn"
+      },
+      "type": "noun",
+      "hanviet": "HOÀN",
+      "example": {
+        "jp": "カレンダーの 誕生日[たんじょうび]に 丸[まる]を 付[つ]けました。",
+        "kana": "カレンダーの たんじょうびに まるを つけました。",
+        "translation": {
+          "vi": "Tôi khoanh tròn ngày sinh nhật trên lịch."
+        }
+      }
+    },
+    {
+      "id": "furigana",
+      "word": "ふりがな",
+      "kana": "ふりがな",
+      "meaning": {
+        "en": "kana reading aid",
+        "vi": "chữ kana ghi cách đọc"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "この 本[ほん]は 漢字[かんじ]に ふりがなが 付[つ]いて います。",
+        "kana": "この ほんは かんじに ふりがなが ついて います。",
+        "translation": {
+          "vi": "Sách này chữ Hán có ghi cách đọc."
+        }
+      }
+    },
+    {
+      "id": "setsubi",
+      "word": "設備[せつび]",
+      "kana": "せつび",
+      "meaning": {
+        "en": "facilities, equipment",
+        "vi": "thiết bị, trang bị"
+      },
+      "type": "noun",
+      "hanviet": "THIẾT BỊ",
+      "example": {
+        "jp": "この 体育館[たいいくかん]は 設備[せつび]が 新[あたら]しいです。",
+        "kana": "この たいいくかんは せつびが あたらしいです。",
+        "translation": {
+          "vi": "Nhà thi đấu này có trang thiết bị mới."
+        }
+      }
+    },
+    {
+      "id": "rebaa",
+      "word": "レバー",
+      "kana": "レバー",
+      "meaning": {
+        "en": "lever",
+        "vi": "cần gạt"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "レバーを 下[した]に 引[ひ]いてください。",
+        "kana": "レバーを したに ひいてください。",
+        "translation": {
+          "vi": "Hãy kéo cần gạt xuống."
+        }
+      }
+    },
+    {
+      "id": "kii",
+      "word": "キー",
+      "kana": "キー",
+      "meaning": {
+        "en": "key (keyboard, car)",
+        "vi": "phím; chìa khóa xe"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "この キーを 押[お]すと、 音[おと]が 消[き]えます。",
+        "kana": "この キーを おすと、 おとが きえます。",
+        "translation": {
+          "vi": "Bấm phím này là tắt tiếng."
+        }
+      }
+    },
+    {
+      "id": "kaaten",
+      "word": "カーテン",
+      "kana": "カーテン",
+      "meaning": {
+        "en": "curtain",
+        "vi": "rèm cửa"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "カーテンを 閉[し]めて、 寝[ね]ました。",
+        "kana": "カーテンを しめて、 ねました。",
+        "translation": {
+          "vi": "Tôi kéo rèm rồi đi ngủ."
+        }
+      }
+    },
+    {
+      "id": "himo",
+      "word": "ひも",
+      "kana": "ひも",
+      "meaning": {
+        "en": "string",
+        "vi": "dây"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "箱[はこ]に ひもを かけました。",
+        "kana": "はこに ひもを かけました。",
+        "translation": {
+          "vi": "Tôi buộc dây vào hộp."
+        }
+      }
+    },
+    {
+      "id": "suihanki",
+      "word": "炊飯器[すいはんき]",
+      "kana": "すいはんき",
+      "meaning": {
+        "en": "rice cooker",
+        "vi": "nồi cơm điện"
+      },
+      "type": "noun",
+      "hanviet": "XUY PHẠN KHÍ",
+      "example": {
+        "jp": "炊飯器[すいはんき]で ごはんを 作[つく]ります。",
+        "kana": "すいはんきで ごはんを つくります。",
+        "translation": {
+          "vi": "Tôi nấu cơm bằng nồi cơm điện."
+        }
+      }
+    },
+    {
+      "id": "ha",
+      "word": "葉[は]",
+      "kana": "は",
+      "meaning": {
+        "en": "leaf",
+        "vi": "lá cây"
+      },
+      "type": "noun",
+      "hanviet": "DIỆP",
+      "example": {
+        "jp": "秋[あき]に なると、 葉[は]が 赤[あか]く なります。",
+        "kana": "あきに なると、 はが あかく なります。",
+        "translation": {
+          "vi": "Đến mùa thu lá chuyển sang đỏ."
+        }
+      }
+    },
+    {
+      "id": "korede-owarimashou",
+      "word": "これで 終[お]わりましょう。",
+      "kana": "これで おわりましょう。",
+      "meaning": {
+        "en": "Let's finish here.",
+        "vi": "Mình dừng ở đây nhé."
+      },
+      "type": "expression",
+      "hanviet": "CHUNG",
+      "example": {
+        "jp": "五時[ごじ]ですね。 これで 終[お]わりましょう。",
+        "kana": "ごじですね。 これで おわりましょう。",
+        "translation": {
+          "vi": "5 giờ rồi nhỉ. Mình dừng ở đây nhé."
+        }
+      }
+    },
+    {
+      "id": "hakone",
+      "word": "箱根[はこね]",
+      "kana": "はこね",
+      "meaning": {
+        "en": "Hakone (hot-spring resort)",
+        "vi": "Hakone (vùng suối nước nóng)"
+      },
+      "type": "noun",
+      "hanviet": "TƯƠNG CĂN",
+      "example": {
+        "jp": "箱根[はこね]は 温泉[おんせん]が 有名[ゆうめい]です。",
+        "kana": "はこねは おんせんが ゆうめいです。",
+        "translation": {
+          "vi": "Hakone nổi tiếng về suối nước nóng."
+        }
+      }
+    },
+    {
+      "id": "nikkou",
+      "word": "日光[にっこう]",
+      "kana": "にっこう",
+      "meaning": {
+        "en": "Nikko (tourist town)",
+        "vi": "Nikko (nơi có nhiều đền chùa)"
+      },
+      "type": "noun",
+      "hanviet": "NHẬT QUANG",
+      "example": {
+        "jp": "日光[にっこう]には 有名[ゆうめい]な 神社[じんじゃ]が あります。",
+        "kana": "にっこうには ゆうめいな じんじゃが あります。",
+        "translation": {
+          "vi": "Ở Nikko có đền thờ nổi tiếng."
+        }
+      }
+    },
+    {
+      "id": "afurika",
+      "word": "アフリカ",
+      "kana": "アフリカ",
+      "meaning": {
+        "en": "Africa",
+        "vi": "châu Phi"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "アフリカで 象[ぞう]を 見[み]たいです。",
+        "kana": "アフリカで ぞうを みたいです。",
+        "translation": {
+          "vi": "Tôi muốn xem voi ở châu Phi."
+        }
+      }
+    },
+    {
+      "id": "sorenara",
+      "word": "それなら",
+      "kana": "それなら",
+      "meaning": {
+        "en": "in that case",
+        "vi": "nếu vậy thì"
+      },
+      "type": "conjunction",
+      "example": {
+        "jp": "きょうは 暇[ひま]です。…それなら、 手伝[てつだ]ってください。",
+        "kana": "きょうは ひまです。…それなら、 てつだってください。",
+        "translation": {
+          "vi": "Hôm nay tôi rảnh. — Nếu vậy thì giúp tôi nhé."
+        }
+      }
+    },
+    {
+      "id": "yakoubasu",
+      "word": "夜行[やこう]バス",
+      "kana": "やこうバス",
+      "meaning": {
+        "en": "overnight bus",
+        "vi": "xe buýt chạy đêm"
+      },
+      "type": "noun",
+      "hanviet": "DẠ HÀNH",
+      "example": {
+        "jp": "夜行[やこう]バスは 新幹線[しんかんせん]より 安[やす]いです。",
+        "kana": "やこうバスは しんかんせんより やすいです。",
+        "translation": {
+          "vi": "Xe buýt đêm rẻ hơn tàu Shinkansen."
+        }
+      }
+    },
+    {
+      "id": "ryokousha",
+      "word": "旅行社[りょこうしゃ]",
+      "kana": "りょこうしゃ",
+      "meaning": {
+        "en": "travel agency",
+        "vi": "công ty du lịch"
+      },
+      "type": "noun",
+      "hanviet": "LỮ HÀNH XÃ",
+      "example": {
+        "jp": "旅行社[りょこうしゃ]で 切符[きっぷ]を 予約[よやく]しました。",
+        "kana": "りょこうしゃで きっぷを よやくしました。",
+        "translation": {
+          "vi": "Tôi đặt vé ở công ty du lịch."
+        }
+      }
+    },
+    {
+      "id": "kuwashii",
+      "word": "詳[くわ]しい",
+      "kana": "くわしい",
+      "meaning": {
+        "en": "detailed, knowledgeable",
+        "vi": "chi tiết, rành"
+      },
+      "type": "adjective-i",
+      "hanviet": "TƯỜNG",
+      "example": {
+        "jp": "もっと 詳[くわ]しい 地図[ちず]は ありませんか。",
+        "kana": "もっと くわしい ちずは ありませんか。",
+        "translation": {
+          "vi": "Có bản đồ nào chi tiết hơn không?"
+        }
+      }
+    },
+    {
+      "id": "sukiijou",
+      "word": "スキー場[じょう]",
+      "kana": "スキーじょう",
+      "meaning": {
+        "en": "ski resort",
+        "vi": "khu trượt tuyết"
+      },
+      "type": "noun",
+      "hanviet": "TRƯỜNG",
+      "example": {
+        "jp": "スキー場[じょう]まで バスで 二時間[にじかん]です。",
+        "kana": "スキーじょうまで バスで にじかんです。",
+        "translation": {
+          "vi": "Đến khu trượt tuyết mất 2 tiếng xe buýt."
+        }
+      }
+    },
+    {
+      "id": "kusatsu",
+      "word": "草津[くさつ]",
+      "kana": "くさつ",
+      "meaning": {
+        "en": "Kusatsu (hot-spring resort)",
+        "vi": "Kusatsu (vùng suối nước nóng)"
+      },
+      "type": "noun",
+      "hanviet": "THẢO TÂN",
+      "example": {
+        "jp": "草津[くさつ]の 温泉[おんせん]は とても 熱[あつ]いです。",
+        "kana": "くさつの おんせんは とても あついです。",
+        "translation": {
+          "vi": "Suối nước nóng ở Kusatsu rất nóng."
+        }
+      }
+    },
+    {
+      "id": "shigakougen",
+      "word": "志賀高原[しがこうげん]",
+      "kana": "しがこうげん",
+      "meaning": {
+        "en": "Shiga Kogen (ski area)",
+        "vi": "Shiga Kogen (vùng trượt tuyết)"
+      },
+      "type": "noun",
+      "hanviet": "CHÍ HẠ CAO NGUYÊN",
+      "example": {
+        "jp": "冬[ふゆ]は 志賀高原[しがこうげん]で スキーを します。",
+        "kana": "ふゆは しがこうげんで スキーを します。",
+        "translation": {
+          "vi": "Mùa đông tôi trượt tuyết ở Shiga Kogen."
+        }
+      }
+    },
+    {
+      "id": "shu",
+      "word": "朱[しゅ]",
+      "kana": "しゅ",
+      "meaning": {
+        "en": "vermilion",
+        "vi": "màu đỏ son"
+      },
+      "type": "noun",
+      "hanviet": "CHU",
+      "example": {
+        "jp": "この 着物[きもの]の 朱[しゅ]は きれいです。",
+        "kana": "この きものの しゅは きれいです。",
+        "translation": {
+          "vi": "Màu đỏ son của bộ kimono này đẹp."
+        }
+      }
+    },
+    {
+      "id": "majiwaru",
+      "word": "交[まじ]わる",
+      "kana": "まじわる",
+      "meaning": {
+        "en": "to mix with, to keep company",
+        "vi": "giao du, chơi với"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "交[まじ]わる",
+        "dictionaryKana": "まじわる",
+        "masu": "交[まじ]わります",
+        "masuKana": "まじわります",
+        "te": "交[まじ]わって",
+        "teKana": "まじわって",
+        "nai": "交[まじ]わらない",
+        "naiKana": "まじわらない",
+        "ta": "交[まじ]わった",
+        "taKana": "まじわった"
+      },
+      "hanviet": "GIAO",
+      "example": {
+        "jp": "いい 人[ひと]と 交[まじ]われば、 自分[じぶん]も よく なります。",
+        "kana": "いい ひとと まじわれば、 じぶんも よく なります。",
+        "translation": {
+          "vi": "Chơi với người tốt thì mình cũng tốt lên."
+        }
+      }
+    },
+    {
+      "id": "kotowaza",
+      "word": "ことわざ",
+      "kana": "ことわざ",
+      "meaning": {
+        "en": "proverb",
+        "vi": "tục ngữ"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "日本[にほん]の ことわざを ひとつ 覚[おぼ]えました。",
+        "kana": "にほんの ことわざを ひとつ おぼえました。",
+        "translation": {
+          "vi": "Tôi đã thuộc một câu tục ngữ Nhật."
+        }
+      }
+    },
+    {
+      "id": "kankei",
+      "word": "関係[かんけい]",
+      "kana": "かんけい",
+      "meaning": {
+        "en": "relationship",
+        "vi": "mối quan hệ"
+      },
+      "type": "noun",
+      "hanviet": "QUAN HỆ",
+      "example": {
+        "jp": "会社[かいしゃ]の 人[ひと]との 関係[かんけい]は 大切[たいせつ]です。",
+        "kana": "かいしゃの ひととの かんけいは たいせつです。",
+        "translation": {
+          "vi": "Quan hệ với người trong công ty rất quan trọng."
+        }
+      }
+    },
+    {
+      "id": "nakayokusuru",
+      "word": "仲[なか]よくする",
+      "kana": "なかよくする",
+      "meaning": {
+        "en": "to get on well",
+        "vi": "chơi thân, hòa thuận"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "仲[なか]よくする",
+        "dictionaryKana": "なかよくする",
+        "masu": "仲[なか]よくします",
+        "masuKana": "なかよくします",
+        "te": "仲[なか]よくして",
+        "teKana": "なかよくして",
+        "nai": "仲[なか]よくしない",
+        "naiKana": "なかよくしない",
+        "ta": "仲[なか]よくした",
+        "taKana": "なかよくした"
+      },
+      "hanviet": "TRỌNG",
+      "example": {
+        "jp": "妹[いもうと]と 仲[なか]よくして います。",
+        "kana": "いもうとと なかよくして います。",
+        "translation": {
+          "vi": "Tôi hòa thuận với em gái."
+        }
+      }
+    },
+    {
+      "id": "hitsuyou",
+      "word": "必要[ひつよう][な]",
+      "kana": "ひつよう",
+      "meaning": {
+        "en": "necessary",
+        "vi": "cần thiết"
+      },
+      "type": "adjective-na",
+      "hanviet": "TẤT YẾU",
+      "example": {
+        "jp": "旅行[りょこう]には パスポートが 必要[ひつよう]です。",
+        "kana": "りょこうには パスポートが ひつようです。",
+        "translation": {
+          "vi": "Đi du lịch thì cần hộ chiếu."
+        }
+      }
+    }
+  ]
+}

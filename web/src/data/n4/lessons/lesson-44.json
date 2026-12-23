@@ -1,0 +1,803 @@
+{
+  "level": "n4",
+  "number": 44,
+  "title": {
+    "en": "Too much, easy to do, changing things",
+    "vi": "Quá mức, dễ làm, đổi cho khác đi"
+  },
+  "jpTitle": "ゆうべ お酒[さけ]を 飲[の]みすぎました",
+  "description": {
+    "en": "〜すぎます, 〜やすい ／ 〜にくい, 〜く ／ に します, and N に します for choosing.",
+    "vi": "Nói quá mức bằng 〜すぎます; dễ, khó làm bằng 〜やすい, 〜にくい; làm cho khác đi bằng 〜く/〜にします; chọn bằng N にします."
+  },
+  "grammar": [
+    {
+      "id": "sugimasu",
+      "title": {
+        "en": "V ／ A すぎます — too much",
+        "vi": "V ／ A すぎます — Quá, quá mức"
+      },
+      "pattern": {
+        "en": "V ／ A すぎます",
+        "vi": "V ／ A すぎます"
+      },
+      "slots": [
+        "V",
+        "A"
+      ],
+      "explanation": {
+        "en": "Says that an action or state goes beyond the right degree, so it is usually negative.",
+        "vi": "Nói việc gì đó vượt mức vừa phải, thường là không hay."
+      },
+      "examples": [
+        {
+          "jp": "ゆうべ ワインを 飲[の]みすぎて、 頭[あたま]が 痛[いた]いです。",
+          "marks": [
+            {
+              "text": "ワインを 飲[の]み",
+              "slot": "V"
+            },
+            {
+              "text": "すぎて"
+            }
+          ],
+          "translation": {
+            "en": "I drank too much wine last night and have a headache.",
+            "vi": "Đêm qua uống nhiều rượu vang quá nên giờ đau đầu."
+          }
+        },
+        {
+          "jp": "この セーターは 私[わたし]には 大[おお]きすぎます。",
+          "marks": [
+            {
+              "text": "私[わたし]には 大[おお]き",
+              "slot": "A"
+            },
+            {
+              "text": "すぎます"
+            }
+          ],
+          "translation": {
+            "en": "This sweater is too big for me.",
+            "vi": "Cái áo len này to quá so với tôi."
+          }
+        },
+        {
+          "jp": "この 問題[もんだい]は 難[むずか]しすぎて、 だれも わかりません。",
+          "marks": [
+            {
+              "text": "難[むずか]し",
+              "slot": "A"
+            },
+            {
+              "text": "すぎて"
+            }
+          ],
+          "translation": {
+            "en": "This problem is so difficult that nobody understands it.",
+            "vi": "Câu hỏi này khó quá, không ai hiểu."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể ます (bỏ ます) + *すぎます*",
+          "A い (bỏ い) + *すぎます*",
+          "A な (bỏ な) + *すぎます*"
+        ],
+        "usage": [
+          {
+            "text": "Chuyện đã rồi thì dùng すぎました.",
+            "example": {
+              "jp": "ゆうべ カラオケで 歌[うた]いすぎました。",
+              "vi": "Đêm qua tôi hát karaoke quá nhiều."
+            }
+          },
+          {
+            "text": "すぎる chia như động từ nhóm 2: すぎて, すぎない, すぎた.",
+            "example": {
+              "jp": "重[おも]すぎて、 一人[ひとり]で 運[はこ]べません。",
+              "vi": "Nặng quá, một mình không khiêng nổi."
+            }
+          },
+          {
+            "text": "Có thể dùng như danh từ: 食[た]べすぎ, 飲[の]みすぎ.",
+            "example": {
+              "jp": "食[た]べすぎは 体[からだ]に よくないです。",
+              "vi": "Ăn quá nhiều không tốt cho sức khỏe."
+            }
+          },
+          {
+            "text": "すぎます đã có nghĩa là \"quá\", không thêm とても nữa.",
+            "compare": {
+              "right": "この 靴[くつ]は 大[おお]きすぎて、 歩[ある]けません。",
+              "wrong": "この 靴[くつ]は とても 大[おお]きすぎて、 歩[ある]けません。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Câu thường",
+            "Quá mức"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "お酒[さけ]を 飲[の]みます。",
+                  "お酒[さけ]を 飲[の]み*すぎます*。"
+                ],
+                [
+                  "この 部屋[へや]は 狭[せま]いです。",
+                  "この 部屋[へや]は 狭[せま]*すぎます*。"
+                ],
+                [
+                  "説明[せつめい]が 複雑[ふくざつ]です。",
+                  "説明[せつめい]が 複雑[ふくざつ]*すぎます*。"
+                ],
+                [
+                  "荷物[にもつ]が 多[おお]いです。",
+                  "荷物[にもつ]が 多[おお]*すぎます*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "yasui-nikui",
+      "title": {
+        "en": "V やすいです ／ にくいです — easy / hard to do",
+        "vi": "V やすいです ／ にくいです — Dễ làm, khó làm"
+      },
+      "pattern": {
+        "en": "V やすいです ／ にくいです",
+        "vi": "V やすいです ／ にくいです"
+      },
+      "slots": [
+        "V"
+      ],
+      "explanation": {
+        "en": "Says that something is easy or difficult to do, or that something tends, or does not tend, to happen.",
+        "vi": "Nói việc gì dễ làm hay khó làm, hoặc chuyện gì dễ xảy ra hay khó xảy ra."
+      },
+      "examples": [
+        {
+          "jp": "この 辞書[じしょ]は 字[じ]が 大[おお]きくて、 読[よ]みやすいです。",
+          "marks": [
+            {
+              "text": "字[じ]が 大[おお]きくて、 読[よ]み",
+              "slot": "V"
+            },
+            {
+              "text": "やすいです"
+            }
+          ],
+          "translation": {
+            "en": "This dictionary has big letters and is easy to read.",
+            "vi": "Từ điển này chữ to, dễ đọc."
+          }
+        },
+        {
+          "jp": "太[ふと]い ボールペンは 小[ちい]さい 字[じ]が 書[か]きにくいです。",
+          "marks": [
+            {
+              "text": "太[ふと]い ボールペンは 小[ちい]さい 字[じ]が 書[か]き",
+              "slot": "V"
+            },
+            {
+              "text": "にくいです"
+            }
+          ],
+          "translation": {
+            "en": "It's hard to write small letters with a thick pen.",
+            "vi": "Bút nét to khó viết chữ nhỏ."
+          }
+        },
+        {
+          "jp": "雪[ゆき]の 日[ひ]は 道[みち]が 滑[すべ]りやすいですから、 注意[ちゅうい]してください。",
+          "marks": [
+            {
+              "text": "道[みち]が 滑[すべ]り",
+              "slot": "V"
+            },
+            {
+              "text": "やすいです"
+            }
+          ],
+          "translation": {
+            "en": "On snowy days the roads get slippery easily, so be careful.",
+            "vi": "Ngày tuyết đường dễ trơn, hãy chú ý."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể ます (bỏ ます) + *やすいです*",
+          "V thể ます (bỏ ます) + *にくいです*"
+        ],
+        "usage": [
+          {
+            "text": "やすい và にくい chia như tính từ い.",
+            "example": {
+              "jp": "前[まえ]の パソコンは 使[つか]いにくかったです。",
+              "vi": "Máy tính trước khó dùng."
+            }
+          },
+          {
+            "text": "Với chuyện tự xảy ra, やすい là \"hay bị\", にくい là \"khó bị\".",
+            "example": {
+              "jp": "冬[ふゆ]は かぜを ひきやすいです。",
+              "vi": "Mùa đông dễ bị cảm."
+            }
+          },
+          {
+            "text": "Gắn vào thể ます bỏ ます, không gắn vào thể từ điển.",
+            "compare": {
+              "right": "この 靴[くつ]は 歩[ある]きやすいです。",
+              "wrong": "この 靴[くつ]は 歩[ある]くやすいです。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "やすい: dễ",
+            "にくい: khó"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "この 鉛筆[えんぴつ]は 書[か]き*やすいです*。",
+                  "この 鉛筆[えんぴつ]は 書[か]き*にくいです*。"
+                ],
+                [
+                  "先生[せんせい]の 説明[せつめい]は わかり*やすいです*。",
+                  "この 地図[ちず]は わかり*にくいです*。"
+                ],
+                [
+                  "薄[うす]い 紙[かみ]は 破[やぶ]れ*やすいです*。",
+                  "この コップは 割[わ]れ*にくいです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ku-ni-shimasu",
+      "title": {
+        "en": "A く ／ A に ／ N に します — make something …",
+        "vi": "A く ／ A に ／ N に します — Làm cho thành thế khác"
+      },
+      "pattern": {
+        "en": "A く ／ A に ／ N に します",
+        "vi": "A く ／ A に ／ N に します"
+      },
+      "slots": [
+        "A",
+        "N"
+      ],
+      "explanation": {
+        "en": "Says that someone deliberately changes something into another state.",
+        "vi": "Mình chủ động làm cho đồ vật khác đi: ngắn hơn, sáng hơn, gấp đôi…."
+      },
+      "examples": [
+        {
+          "jp": "字[じ]が 薄[うす]いので、 もっと 濃[こ]く して ください。",
+          "marks": [
+            {
+              "text": "もっと 濃[こ]",
+              "slot": "A"
+            },
+            {
+              "text": "く して"
+            }
+          ],
+          "translation": {
+            "en": "The letters are faint, so please make them darker.",
+            "vi": "Chữ mờ quá, làm đậm hơn giúp tôi."
+          }
+        },
+        {
+          "jp": "ズボンを 五[ご]センチ 短[みじか]く しました。",
+          "marks": [
+            {
+              "text": "五[ご]センチ 短[みじか]",
+              "slot": "A"
+            },
+            {
+              "text": "く しました"
+            }
+          ],
+          "translation": {
+            "en": "I shortened the trousers by five centimetres.",
+            "vi": "Tôi đã cắt ngắn quần 5 cm."
+          }
+        },
+        {
+          "jp": "砂糖[さとう]の 量[りょう]を 二倍[にばい]に します。",
+          "marks": [
+            {
+              "text": "二倍[にばい]",
+              "slot": "N"
+            },
+            {
+              "text": "に します"
+            }
+          ],
+          "translation": {
+            "en": "I'll double the amount of sugar.",
+            "vi": "Tôi sẽ tăng lượng đường lên gấp đôi."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "A い (bỏ い) + *く* *します*",
+          "A な (bỏ な) + *に* *します*",
+          "N + *に* *します*"
+        ],
+        "usage": [
+          {
+            "text": "Món đồ bị thay đổi đi với を. Với なります thì đi với が.",
+            "compare": {
+              "right": "音[おと]を 小[ちい]さく します。",
+              "wrong": "音[おと]が 小[ちい]さく します。"
+            }
+          },
+          {
+            "text": "いい đổi thành よく.",
+            "example": {
+              "jp": "もっと 味[あじ]を よく します。",
+              "vi": "Tôi sẽ làm cho vị ngon hơn."
+            }
+          },
+          {
+            "text": "Nhờ người khác thì nói して ください.",
+            "example": {
+              "jp": "もう 少[すこ]し 静[しず]かに して ください。",
+              "vi": "Xin giữ trật tự một chút."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Tự thay đổi (bài 19)",
+            "Có người làm thay đổi"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "髪[かみ]が 短[みじか]*く* *なりました*。",
+                  "髪[かみ]を 短[みじか]*く* *しました*。"
+                ],
+                [
+                  "部屋[へや]が きれい*に* *なりました*。",
+                  "部屋[へや]を きれい*に* *しました*。"
+                ],
+                [
+                  "量[りょう]が 半分[はんぶん]*に* *なりました*。",
+                  "量[りょう]を 半分[はんぶん]*に* *しました*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n-ni-shimasu-choose",
+      "title": {
+        "en": "N に します — decide on",
+        "vi": "N に します — Chọn, lấy cái này"
+      },
+      "pattern": {
+        "en": "N に します",
+        "vi": "N に します"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Expresses a choice or a decision.",
+        "vi": "Nói mình chọn cái gì, quyết lấy cái gì trong nhiều thứ."
+      },
+      "examples": [
+        {
+          "jp": "部屋[へや]は シングルに します。",
+          "marks": [
+            {
+              "text": "シングル",
+              "slot": "N"
+            },
+            {
+              "text": "に します"
+            }
+          ],
+          "translation": {
+            "en": "I'll take a single room.",
+            "vi": "Tôi chọn phòng đơn."
+          }
+        },
+        {
+          "jp": "お祝[いわ]いは 花瓶[かびん]に しました。",
+          "marks": [
+            {
+              "text": "花瓶[かびん]",
+              "slot": "N"
+            },
+            {
+              "text": "に しました"
+            }
+          ],
+          "translation": {
+            "en": "We decided on a vase as the congratulatory gift.",
+            "vi": "Chúng tôi chọn lọ hoa làm quà mừng."
+          }
+        },
+        {
+          "jp": "出発[しゅっぱつ]は 七時[しちじ]に しよう。",
+          "marks": [
+            {
+              "text": "七時[しちじ]",
+              "slot": "N"
+            },
+            {
+              "text": "に しよう"
+            }
+          ],
+          "translation": {
+            "en": "Let's make it seven o'clock for departure.",
+            "vi": "Mình chốt 7 giờ xuất phát nhé."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N + *に* *します*"
+        ],
+        "usage": [
+          {
+            "text": "Hay dùng khi gọi món, đặt phòng, chốt ngày.",
+            "example": {
+              "jp": "きょうの 晩[ばん]ごはんは 和食[わしょく]に しましょう。",
+              "vi": "Tối nay mình ăn món Nhật đi."
+            }
+          },
+          {
+            "text": "Đã quen gọi món bằng を ください, をお願[ねが]いします thì vẫn dùng được, nhưng に します nói rõ là mình đã chọn.",
+            "example": {
+              "jp": "じゃ、 私[わたし]は 魚[さかな]に します。",
+              "vi": "Vậy tôi lấy món cá."
+            }
+          },
+          {
+            "text": "Có thể thêm trợ từ khác trước に: から, まで….",
+            "example": {
+              "jp": "旅行[りょこう]は 三日[みっか]からに しました。",
+              "vi": "Tôi quyết bắt đầu chuyến đi từ ngày mùng 3."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Người hỏi",
+            "Người chọn"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "飲[の]み物[もの]は 何[なに]*に* *しますか*。",
+                  "コーヒー*に* *します*。"
+                ],
+                [
+                  "部屋[へや]は どちら*に* *しますか*。",
+                  "ツイン*に* *します*。"
+                ],
+                [
+                  "会議[かいぎ]は いつ*に* *しますか*。",
+                  "金曜日[きんようび]*に* *します*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l44-biyouin",
+      "title": {
+        "vi": "Mai đi cắt tóc"
+      },
+      "roles": [
+        {
+          "id": "ten-in",
+          "name": "店員[てんいん]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ten-in",
+          "jp": "いらっしゃいませ。 今日[きょう]は どう なさいますか。",
+          "kana": "いらっしゃいませ。 きょうは どう なさいますか。",
+          "translation": {
+            "vi": "Xin chào quý khách. Hôm nay quý khách muốn làm gì ạ?"
+          },
+          "vocabIds": [
+            "dou-nasaimasuka"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "カットと シャンプーを お願[ねが]いします。",
+          "kana": "カットと シャンプーを おねがいします。",
+          "translation": {
+            "vi": "Cho em cắt và gội đầu ạ."
+          },
+          "vocabIds": [
+            "katto",
+            "shanpuu"
+          ]
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "カットは どういうふうに なさいますか。",
+          "kana": "カットは どういうふうに なさいますか。",
+          "translation": {
+            "vi": "Quý khách muốn cắt kiểu nào ạ?"
+          },
+          "vocabIds": [
+            "katto",
+            "douiufuuni-nasaimasuka"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ショートに します。 この 写真[しゃしん]みたいに して ください。",
+          "kana": "ショートに します。 この しゃしんみたいに して ください。",
+          "grammarIds": [
+            "n-ni-shimasu-choose"
+          ],
+          "translation": {
+            "vi": "Em chọn tóc ngắn. Làm giống như trong ảnh này giúp em."
+          },
+          "vocabIds": [
+            "shooto",
+            "mitaini-shite-kudasai"
+          ]
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "はい。 この 長[なが]さで 切[き]りますね。 …… これで よろしいでしょうか。",
+          "kana": "はい。 この ながさで きりますね。 …… これで よろしいでしょうか。",
+          "translation": {
+            "vi": "Vâng. Em cắt độ dài này nhé. … Thế này được chưa ạ?"
+          },
+          "vocabIds": [
+            "korede-yoroshiideshouka"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "前[まえ]の 髪[かみ]を もう 少[すこ]し 短[みじか]く して ください。",
+          "kana": "まえの かみを もう すこし みじかく して ください。",
+          "grammarIds": [
+            "ku-ni-shimasu"
+          ],
+          "translation": {
+            "vi": "Chị cắt phần mái ngắn thêm chút nữa ạ."
+          }
+        },
+        {
+          "speaker": "ten-in",
+          "jp": "はい。 短[みじか]い 髪[かみ]は 洗[あら]いやすくて、 楽[らく]ですよ。",
+          "kana": "はい。 みじかい かみは あらいやすくて、 らくですよ。",
+          "grammarIds": [
+            "yasui-nikui"
+          ],
+          "translation": {
+            "vi": "Vâng. Tóc ngắn dễ gội, thoải mái lắm ạ."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ありがとう ございます。 ちょうど いいです。 前[まえ]は 長[なが]すぎました。",
+          "kana": "ありがとう ございます。 ちょうど いいです。 まえは ながすぎました。",
+          "grammarIds": [
+            "sugimasu"
+          ],
+          "translation": {
+            "vi": "Em cảm ơn chị. Vừa đẹp ạ. Trước đây dài quá."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l44-koi-aji",
+      "title": {
+        "vi": "Hai người nấu ăn, vị mặn quá"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "どう？ おかずの 味[あじ]は。",
+          "kana": "どう？ おかずの あじは。",
+          "translation": {
+            "vi": "Sao anh? Món ăn vị thế nào?"
+          },
+          "vocabIds": [
+            "okazu"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "うーん、 ちょっと 濃[こ]すぎるね。",
+          "kana": "うーん、 ちょっと こすぎるね。",
+          "grammarIds": [
+            "sugimasu"
+          ],
+          "translation": {
+            "vi": "Ừm, hơi đậm quá."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 塩[しお]を 入[い]れすぎたかな。 味[あじ]を 薄[うす]く するね。",
+          "kana": "えっ、 しおを いれすぎたかな。 あじを うすく するね。",
+          "grammarIds": [
+            "sugimasu",
+            "ku-ni-shimasu"
+          ],
+          "translation": {
+            "vi": "Ơ, chắc em cho nhiều muối quá. Để em làm nhạt bớt."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "お湯[ゆ]を 入[い]れれば いいよ。 …… あ、 この 肉[にく]、 厚[あつ]くて 食[た]べにくい。",
+          "kana": "おゆを いれれば いいよ。 …… あ、 この にく、 あつくて たべにくい。",
+          "grammarIds": [
+            "yasui-nikui"
+          ],
+          "translation": {
+            "vi": "Cho thêm nước sôi là được. … À, thịt này dày, khó ăn."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "もう。 じゃ、 あしたは 洋食[ようしょく]の レストランに しよう。",
+          "kana": "もう。 じゃ、 あしたは ようしょくの レストランに しよう。",
+          "grammarIds": [
+            "n-ni-shimasu-choose"
+          ],
+          "translation": {
+            "vi": "Thôi được rồi. Vậy mai mình đi nhà hàng món Tây."
+          },
+          "vocabIds": [
+            "youshoku"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "はは、 ごめん。 おいしいよ。 ほんとうに。",
+          "kana": "はは、 ごめん。 おいしいよ。 ほんとうに。",
+          "translation": {
+            "vi": "Ha ha, xin lỗi. Ngon mà. Thật đấy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l44-engi",
+      "title": {
+        "vi": "Từ nên tránh trong đám cưới"
+      },
+      "roles": [
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "結婚式[けっこんしき]の スピーチでは、 使[つか]わない ほうが いい ことばが あります。",
+          "kana": "けっこんしきの スピーチでは、 つかわない ほうが いい ことばが あります。",
+          "translation": {
+            "vi": "Trong bài phát biểu đám cưới có những từ không nên dùng."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "どんな ことばですか。",
+          "kana": "どんな ことばですか。",
+          "translation": {
+            "vi": "Những từ nào ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "例[たと]えば、 「別[わか]れる」や 「切[き]れる」です。 縁起[えんぎ]が 悪[わる]いですから、 みんな 嫌[いや]がります。",
+          "kana": "たとえば、 「わかれる」や 「きれる」です。 えんぎが わるいですから、 みんな いやがります。",
+          "translation": {
+            "vi": "Ví dụ \"chia tay\" hay \"đứt\". Vì xui nên ai cũng tránh."
+          },
+          "vocabIds": [
+            "iyagaru",
+            "wakareru",
+            "engiga-warui"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "そうですか。 気[き]を つけないと、 使[つか]って しまいそうですね。",
+          "kana": "そうですか。 きを つけないと、 つかって しまいそうですね。",
+          "translation": {
+            "vi": "Vậy ạ. Không để ý là dễ lỡ dùng mất nhỉ."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "また、 スピーチが 長[なが]すぎるのも よくないです。 短[みじか]く して ください。",
+          "kana": "また、 スピーチが ながすぎるのも よくないです。 みじかく して ください。",
+          "grammarIds": [
+            "sugimasu",
+            "ku-ni-shimasu"
+          ],
+          "translation": {
+            "vi": "Ngoài ra bài phát biểu dài quá cũng không hay. Em nói ngắn thôi."
+          },
+          "vocabIds": [
+            "mata-also"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 これらの ことばは 手帳[てちょう]に 書[か]いて おきます。",
+          "kana": "はい。 これらの ことばは てちょうに かいて おきます。",
+          "translation": {
+            "vi": "Vâng. Em ghi những từ này vào sổ ạ."
+          },
+          "vocabIds": [
+            "korera"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/salty-soup-tasting-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Hai người bạn nếm món ăn quá mặn."
+    }
+  }
+}

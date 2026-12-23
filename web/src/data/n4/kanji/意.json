@@ -1,0 +1,47 @@
+{
+  "character": "意",
+  "level": "n4",
+  "lesson": 33,
+  "meanings": {
+    "en": [
+      "mind",
+      "meaning"
+    ],
+    "vi": [
+      "ý",
+      "ý nghĩa"
+    ]
+  },
+  "onyomi": [
+    "イ"
+  ],
+  "kunyomi": [],
+  "strokes": 13,
+  "examples": [
+    {
+      "word": "意味[いみ]",
+      "meaning": {
+        "en": "meaning",
+        "vi": "ý nghĩa"
+      }
+    },
+    {
+      "word": "意見[いけん]",
+      "meaning": {
+        "en": "opinion",
+        "vi": "ý kiến"
+      }
+    },
+    {
+      "word": "注意[ちゅうい]",
+      "meaning": {
+        "en": "attention",
+        "vi": "chú ý"
+      }
+    }
+  ],
+  "similar": [
+    "音"
+  ],
+  "hanviet": "Ý"
+}

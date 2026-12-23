@@ -1,0 +1,650 @@
+{
+  "level": "n4",
+  "number": 50,
+  "title": {
+    "en": "Humble language: lowering yourself",
+    "vi": "Khiêm nhường ngữ: nói về việc mình làm"
+  },
+  "jpTitle": "心[こころ]から 感謝[かんしゃ]いたします",
+  "description": {
+    "en": "Humble expressions: お〜します ／ ご〜します, special humble verbs, and polite words for talking about yourself.",
+    "vi": "Nói khiêm nhường về việc mình làm: お〜します / ご〜します, động từ đặc biệt, và cách tự giới thiệu trang trọng."
+  },
+  "grammar": [
+    {
+      "id": "o-shimasu",
+      "title": {
+        "en": "お V します ／ ご N します — humble, for the other person",
+        "vi": "お V します ／ ご N します — Để tôi làm cho ạ"
+      },
+      "pattern": {
+        "en": "お V します ／ ご N します",
+        "vi": "お V します ／ ご N します"
+      },
+      "slots": [
+        "V",
+        "N"
+      ],
+      "explanation": {
+        "en": "Humbly expresses something the speaker does for the listener or for a person of higher status.",
+        "vi": "Mình làm việc gì cho người nghe, người trên, và nói khiêm nhường."
+      },
+      "examples": [
+        {
+          "jp": "重[おも]そうですね。 お持[も]ちしましょうか。",
+          "marks": [
+            {
+              "text": "お持[も]ちしましょう",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "That looks heavy. Shall I carry it?",
+            "vi": "Trông nặng quá ạ. Để tôi xách cho nhé?"
+          }
+        },
+        {
+          "jp": "私[わたくし]が 今月[こんげつ]の スケジュールを お知[し]らせします。",
+          "marks": [
+            {
+              "text": "私[わたくし]が 今月[こんげつ]の スケジュールを お知[し]らせします",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "I will tell you this month's schedule.",
+            "vi": "Tôi xin thông báo lịch tháng này."
+          }
+        },
+        {
+          "jp": "江戸東京博物館[えどとうきょうはくぶつかん]を ご案内[あんない]します。",
+          "marks": [
+            {
+              "text": "江戸東京博物館[えどとうきょうはくぶつかん]を ご案内[あんない]",
+              "slot": "N"
+            },
+            {
+              "text": "します"
+            }
+          ],
+          "translation": {
+            "en": "I will show you around the Edo-Tokyo Museum.",
+            "vi": "Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "*お* + V thể ます (bỏ ます) + *します*",
+          "*ご* + danh từ của động từ する + *します*"
+        ],
+        "usage": [
+          {
+            "text": "Việc đó phải dính tới người nghe, người trên: làm cho họ, mượn của họ, đợi họ.",
+            "compare": {
+              "right": "毎朝[まいあさ] 七時[しちじ]に 起[お]きます。",
+              "wrong": "毎朝[まいあさ] 七時[しちじ]に お起[お]きします。"
+            }
+          },
+          {
+            "text": "Việc của người trên thì dùng お〜に なります (bài 49), không dùng お〜します.",
+            "compare": {
+              "right": "先生[せんせい]が お書[か]きに なりました。",
+              "wrong": "先生[せんせい]が お書[か]きしました。"
+            }
+          },
+          {
+            "text": "Không dùng với động từ mà bỏ ます chỉ còn một âm, như 見[み]ます, います. Khi ấy dùng từ đặc biệt.",
+            "example": {
+              "jp": "切符[きっぷ]を 拝見[はいけん]します。",
+              "vi": "Cho tôi xem vé ạ."
+            }
+          },
+          {
+            "text": "Muốn khiêm nhường hơn nữa thì đổi します thành いたします.",
+            "example": {
+              "jp": "すぐ お届[とど]けいたします。",
+              "vi": "Tôi xin mang đến ngay ạ."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Khiêm nhường"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "持[も]ちます",
+                  "*お*持[も]ち*します*"
+                ],
+                [
+                  "送[おく]ります",
+                  "*お*送[おく]り*します*"
+                ],
+                [
+                  "知[し]らせます",
+                  "*お*知[し]らせ*します*"
+                ],
+                [
+                  "案内[あんない]します",
+                  "*ご*案内[あんない]*します*"
+                ],
+                [
+                  "説明[せつめい]します",
+                  "*ご*説明[せつめい]*します*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tokubetsu-kenjou",
+      "title": {
+        "en": "伺います, 拝見します… — special humble verbs",
+        "vi": "伺[うかが]います、 拝見[はいけん]します… — Động từ khiêm nhường đặc biệt"
+      },
+      "pattern": {
+        "en": "伺[うかが]います ／ 拝見[はいけん]します …",
+        "vi": "伺[うかが]います ／ 拝見[はいけん]します …"
+      },
+      "slots": [],
+      "explanation": {
+        "en": "Special humble verbs for actions that directly concern a person of higher status.",
+        "vi": "Những từ riêng để nói khiêm nhường khi việc mình làm có dính tới người trên."
+      },
+      "examples": [
+        {
+          "jp": "先生[せんせい]、 あした 三時[さんじ]に 伺[うかが]います。",
+          "marks": [
+            {
+              "text": "あした 三時[さんじ]に 伺[うかが]います"
+            }
+          ],
+          "translation": {
+            "en": "I will come to see you at three tomorrow, sir.",
+            "vi": "Thưa thầy, 3 giờ chiều mai em sẽ đến ạ."
+          }
+        },
+        {
+          "jp": "先生[せんせい]の お手紙[てがみ]を 拝見[はいけん]しました。",
+          "marks": [
+            {
+              "text": "先生[せんせい]の お手紙[てがみ]を 拝見[はいけん]しました"
+            }
+          ],
+          "translation": {
+            "en": "I have read your letter, sir.",
+            "vi": "Em đã đọc thư của thầy ạ."
+          }
+        },
+        {
+          "jp": "パーティーで 社長[しゃちょう]に お目[め]にかかりました。",
+          "marks": [
+            {
+              "text": "パーティーで 社長[しゃちょう]に お目[め]にかかりました"
+            }
+          ],
+          "translation": {
+            "en": "I met the president at the party.",
+            "vi": "Tôi đã được gặp giám đốc ở buổi tiệc."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Tôi *は* + động từ khiêm nhường"
+        ],
+        "usage": [
+          {
+            "text": "Chỉ dùng khi có người trên liên quan: nhà thầy, sách của thầy, gặp giám đốc.",
+            "compare": {
+              "right": "スーパーへ 行[い]きます。",
+              "wrong": "スーパーへ 伺[うかが]います。"
+            }
+          },
+          {
+            "text": "Chủ ngữ luôn là mình hoặc người phía mình. Hỏi người trên thì dùng kính ngữ của bài 49.",
+            "compare": {
+              "right": "先生[せんせい]は この 絵[え]を ご覧[らん]に なりましたか。",
+              "wrong": "先生[せんせい]は この 絵[え]を 拝見[はいけん]しましたか。"
+            }
+          },
+          {
+            "text": "Một từ có thể có nhiều nghĩa. 伺[うかが]います vừa là đến thăm, vừa là hỏi, nghe.",
+            "example": {
+              "jp": "先生[せんせい]の お話[はなし]を 伺[うかが]いました。",
+              "vi": "Tôi đã được nghe thầy nói chuyện."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Khiêm nhường"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "行[い]きます (tới chỗ người trên)",
+                  "*伺[うかが]います*"
+                ],
+                [
+                  "聞[き]きます",
+                  "*伺[うかが]います*"
+                ],
+                [
+                  "見[み]ます",
+                  "*拝見[はいけん]します*"
+                ],
+                [
+                  "会[あ]います",
+                  "*お目[め]に* *かかります*"
+                ],
+                [
+                  "もらいます、 食[た]べます",
+                  "*いただきます*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "teichou-moushimasu",
+      "title": {
+        "en": "申します, 参ります, おります, いたします — formal self-introduction",
+        "vi": "申[もう]します、 参[まい]ります、 おります、 いたします — Nói về mình thật trang trọng"
+      },
+      "pattern": {
+        "en": "申[もう]します ／ 参[まい]ります ／ おります …",
+        "vi": "申[もう]します ／ 参[まい]ります ／ おります …"
+      },
+      "slots": [],
+      "explanation": {
+        "en": "Humble verbs that make your speech formal and polite to the listener. No superior needs to be involved in the action.",
+        "vi": "Nói về bản thân thật trang trọng với người đang nghe: tự giới thiệu, phát biểu, nói với khách."
+      },
+      "examples": [
+        {
+          "jp": "はじめまして。 マイと 申[もう]します。",
+          "marks": [
+            {
+              "text": "マイと 申[もう]します"
+            }
+          ],
+          "translation": {
+            "en": "How do you do? My name is Mai.",
+            "vi": "Rất vui được gặp quý vị. Tôi tên là Mai."
+          }
+        },
+        {
+          "jp": "ベトナムから 参[まい]りました。",
+          "marks": [
+            {
+              "text": "ベトナムから 参[まい]りました"
+            }
+          ],
+          "translation": {
+            "en": "I come from Vietnam.",
+            "vi": "Tôi đến từ Việt Nam."
+          }
+        },
+        {
+          "jp": "家族[かぞく]は 国[くに]に おります。",
+          "marks": [
+            {
+              "text": "家族[かぞく]は 国[くに]に おります"
+            }
+          ],
+          "translation": {
+            "en": "My family are back in my country.",
+            "vi": "Gia đình tôi ở quê nhà."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Tôi *は* tên + *と* *申[もう]します*",
+          "Tôi *は* nơi chốn + *から* *参[まい]りました* / *に* *おります*"
+        ],
+        "usage": [
+          {
+            "text": "Khác với 伺[うかが]います ở phần trên: đi đâu cũng dùng 参[まい]ります được, không cần có người trên ở đó.",
+            "example": {
+              "jp": "来週[らいしゅう] 大阪[おおさか]へ 参[まい]ります。",
+              "vi": "Tuần sau tôi đi Osaka ạ."
+            }
+          },
+          {
+            "text": "V て います thì đổi thành V て おります.",
+            "example": {
+              "jp": "大学[だいがく]で 経済[けいざい]を 勉強[べんきょう]して おります。",
+              "vi": "Tôi đang học kinh tế ở đại học ạ."
+            }
+          },
+          {
+            "text": "Không dùng để nói về việc của người nghe hay người trên.",
+            "compare": {
+              "right": "どちらから いらっしゃいましたか。",
+              "wrong": "どちらから 参[まい]りましたか。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Bình thường",
+            "Trang trọng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "言[い]います",
+                  "*申[もう]します*"
+                ],
+                [
+                  "行[い]きます、 来[き]ます",
+                  "*参[まい]ります*"
+                ],
+                [
+                  "います",
+                  "*おります*"
+                ],
+                [
+                  "します",
+                  "*いたします*"
+                ],
+                [
+                  "知[し]って います",
+                  "*存[ぞん]じて* *おります*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l50-supiichi",
+      "title": {
+        "vi": "Mai được phỏng vấn sau khi thắng cuộc thi"
+      },
+      "roles": [
+        {
+          "id": "uketsuke",
+          "name": "受付[うけつけ]の 人[ひと]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "優勝[ゆうしょう] おめでとう ございます。 お名前[なまえ]を お願[ねが]いします。",
+          "kana": "ゆうしょう おめでとう ございます。 おなまえを おねがいします。",
+          "translation": {
+            "vi": "Chúc mừng bạn đã đoạt giải nhất. Xin cho biết tên bạn."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "マイと 申[もう]します。 ベトナムから 参[まい]りました。",
+          "kana": "マイと もうします。 ベトナムから まいりました。",
+          "grammarIds": [
+            "teichou-moushimasu"
+          ],
+          "translation": {
+            "vi": "Tôi tên là Mai. Tôi đến từ Việt Nam ạ."
+          },
+          "vocabIds": [
+            "mousu"
+          ]
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "すばらしい スピーチでした。 緊張[きんちょう]されましたか。",
+          "kana": "すばらしい スピーチでした。 きんちょうされましたか。",
+          "translation": {
+            "vi": "Bài phát biểu tuyệt vời lắm. Bạn có hồi hộp không?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 とても 緊張[きんちょう]いたしました。 でも、 夢[ゆめ]が かなって、 うれしいです。",
+          "kana": "はい、 とても きんちょういたしました。 でも、 ゆめが かなって、 うれしいです。",
+          "grammarIds": [
+            "teichou-moushimasu"
+          ],
+          "translation": {
+            "vi": "Vâng, tôi rất hồi hộp ạ. Nhưng ước mơ thành hiện thực nên tôi vui lắm."
+          }
+        },
+        {
+          "speaker": "uketsuke",
+          "jp": "賞金[しょうきん]は 何[なに]に お使[つか]いに なりますか。",
+          "kana": "しょうきんは なにに おつかいに なりますか。",
+          "translation": {
+            "vi": "Bạn sẽ dùng tiền thưởng vào việc gì?"
+          },
+          "vocabIds": [
+            "shoukin"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "両親[りょうしん]が 国[くに]に おりますので、 日本[にほん]へ 呼[よ]びたいです。 応援[おうえん]して くださった 先生[せんせい]と 友達[ともだち]に 心[こころ]から 感謝[かんしゃ]いたします。",
+          "kana": "りょうしんが くにに おりますので、 にほんへ よびたいです。 おうえんして くださった せんせいと ともだちに こころから かんしゃいたします。",
+          "grammarIds": [
+            "teichou-moushimasu"
+          ],
+          "translation": {
+            "vi": "Bố mẹ tôi ở quê nhà nên tôi muốn mời sang Nhật. Tôi xin chân thành cảm ơn thầy cô và bạn bè đã ủng hộ."
+          },
+          "vocabIds": [
+            "oru",
+            "itasu",
+            "kokorokara"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l50-orei",
+      "title": {
+        "vi": "Mai gọi điện cảm ơn thầy Mori"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "もしもし、 先生[せんせい]、 マイです。 お元気[げんき]で いらっしゃいますか。",
+          "kana": "もしもし、 せんせい、 マイです。 おげんきで いらっしゃいますか。",
+          "translation": {
+            "vi": "A lô, thưa thầy, em Mai đây ạ. Thầy có khỏe không ạ?"
+          },
+          "vocabIds": [
+            "ogenkide-irasshaimasuka"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "はい、 元気[げんき]ですよ。 スピーチ、 よかったですね。",
+          "kana": "はい、 げんきですよ。 スピーチ、 よかったですね。",
+          "translation": {
+            "vi": "Ừ, thầy khỏe. Bài phát biểu hay lắm."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ありがとう ございます。 お礼[れい]に 伺[うかが]いたいんですが、 再来週[さらいしゅう]は いかがですか。",
+          "kana": "ありがとう ございます。 おれいに うかがいたいんですが、 さらいしゅうは いかがですか。",
+          "grammarIds": [
+            "tokubetsu-kenjou"
+          ],
+          "translation": {
+            "vi": "Em cảm ơn thầy. Em muốn đến cảm ơn thầy, tuần sau nữa có được không ạ?"
+          },
+          "vocabIds": [
+            "saraishuu"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "金曜日[きんようび]の 午後[ごご]なら、 うちに いますよ。",
+          "kana": "きんようびの ごごなら、 うちに いますよ。",
+          "translation": {
+            "vi": "Chiều thứ Sáu thì thầy ở nhà."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "では、 金曜日[きんようび]に お目[め]に かかります。 ベトナムの コーヒーを お持[も]ちします。",
+          "kana": "では、 きんようびに おめに かかります。 ベトナムの コーヒーを おもちします。",
+          "grammarIds": [
+            "tokubetsu-kenjou",
+            "o-shimasu"
+          ],
+          "translation": {
+            "vi": "Vậy thứ Sáu em xin gặp thầy ạ. Em sẽ mang cà phê Việt Nam đến."
+          },
+          "vocabIds": [
+            "omeni-kakaru"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "それは うれしいですね。 待[ま]って います。",
+          "kana": "それは うれしいですね。 まって います。",
+          "translation": {
+            "vi": "Vui quá. Thầy đợi em nhé."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l50-annai",
+      "title": {
+        "vi": "Chị Ookawa làm tình nguyện, dẫn khách đi thăm bảo tàng"
+      },
+      "roles": [
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        },
+        {
+          "id": "otoko",
+          "name": "男[おとこ]の 人[ひと]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "ボランティアの ガイドの 大川[おおかわ]と 申[もう]します。 江戸東京博物館[えどとうきょうはくぶつかん]を ご案内[あんない]します。",
+          "kana": "ボランティアの ガイドの おおかわと もうします。 えどとうきょうはくぶつかんを ごあんないします。",
+          "grammarIds": [
+            "teichou-moushimasu",
+            "o-shimasu"
+          ],
+          "translation": {
+            "vi": "Tôi là Ookawa, hướng dẫn viên tình nguyện. Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo."
+          },
+          "vocabIds": [
+            "mousu",
+            "gaido",
+            "edotoukyouhakubutsukan"
+          ]
+        },
+        {
+          "speaker": "otoko",
+          "jp": "お願[ねが]いします。 どこから 見[み]ますか。",
+          "kana": "おねがいします。 どこから みますか。",
+          "translation": {
+            "vi": "Nhờ chị ạ. Mình xem từ đâu?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "初[はじ]めに 六階[ろっかい]へ 参[まい]ります。 お荷物[にもつ]を お持[も]ちしましょうか。",
+          "kana": "はじめに ろっかいへ まいります。 おにもつを おもちしましょうか。",
+          "grammarIds": [
+            "teichou-moushimasu",
+            "o-shimasu"
+          ],
+          "translation": {
+            "vi": "Đầu tiên mình lên tầng 6 ạ. Để tôi xách đồ giúp anh nhé?"
+          },
+          "vocabIds": [
+            "mairu",
+            "hajimeni"
+          ]
+        },
+        {
+          "speaker": "otoko",
+          "jp": "いいえ、 大丈夫[だいじょうぶ]です。 ちょっと 伺[うかが]いますが、 この 絵[え]は いつごろの 絵[え]ですか。",
+          "kana": "いいえ、 だいじょうぶです。 ちょっと うかがいますが、 この えは いつごろの えですか。",
+          "grammarIds": [
+            "tokubetsu-kenjou"
+          ],
+          "translation": {
+            "vi": "Không sao đâu. Cho tôi hỏi chút, bức tranh này vẽ khoảng thời nào?"
+          },
+          "vocabIds": [
+            "ukagau-ask"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "江戸時代[えどじだい]の 終[お]わりの ころの 絵[え]です。 詳[くわ]しい ことは こちらの 紙[かみ]で ご説明[せつめい]します。",
+          "kana": "えどじだいの おわりの ころの えです。 くわしい ことは こちらの かみで ごせつめいします。",
+          "grammarIds": [
+            "o-shimasu"
+          ],
+          "translation": {
+            "vi": "Tranh vào khoảng cuối thời Edo ạ. Tôi xin giải thích chi tiết bằng tờ giấy này."
+          },
+          "vocabIds": [
+            "koro"
+          ]
+        },
+        {
+          "speaker": "otoko",
+          "jp": "ありがとう ございます。 よく わかりました。",
+          "kana": "ありがとう ございます。 よく わかりました。",
+          "translation": {
+            "vi": "Cảm ơn chị. Tôi hiểu rồi."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/contest-winner-interview-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai được phỏng vấn sau khi thắng cuộc thi."
+    }
+  }
+}

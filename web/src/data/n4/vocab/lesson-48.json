@@ -1,0 +1,401 @@
+{
+  "level": "n4",
+  "lesson": 48,
+  "words": [
+    {
+      "id": "orosu-orosu",
+      "word": "降[お]ろす・下[お]ろす",
+      "kana": "おろす",
+      "meaning": {
+        "en": "to take down, to unload, to let off",
+        "vi": "hạ xuống, dỡ xuống, cho xuống xe"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "降[お]ろす・下[お]ろす",
+        "dictionaryKana": "おろす",
+        "masu": "降[お]ろします・下[お]ろします",
+        "masuKana": "おろします",
+        "te": "降[お]ろして・下[お]ろして",
+        "teKana": "おろして",
+        "nai": "降[お]ろさない・下[お]ろさない",
+        "naiKana": "おろさない",
+        "ta": "降[お]ろした・下[お]ろした",
+        "taKana": "おろした"
+      },
+      "hanviet": "GIÁNG・HẠ",
+      "notes": {
+        "vi": "下[お]ろす còn là rút tiền (bài 16)."
+      },
+      "example": {
+        "jp": "棚[たな]から 荷物[にもつ]を 下[お]ろしました。",
+        "kana": "たなから にもつを おろしました。",
+        "translation": {
+          "vi": "Tôi lấy hành lý từ trên giá xuống."
+        }
+      }
+    },
+    {
+      "id": "todokeru",
+      "word": "届[とど]ける",
+      "kana": "とどける",
+      "meaning": {
+        "en": "to deliver, to report",
+        "vi": "đưa đến tận nơi, trình báo"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "届[とど]ける",
+        "dictionaryKana": "とどける",
+        "masu": "届[とど]けます",
+        "masuKana": "とどけます",
+        "te": "届[とど]けて",
+        "teKana": "とどけて",
+        "nai": "届[とど]けない",
+        "naiKana": "とどけない",
+        "ta": "届[とど]けた",
+        "taKana": "とどけた"
+      },
+      "hanviet": "GIỚI",
+      "notes": {
+        "vi": "Đồ tự đến nơi thì dùng 届[とど]く (bài 46). Mình mang đến thì dùng 届[とど]ける."
+      },
+      "example": {
+        "jp": "拾[ひろ]った 財布[さいふ]を 交番[こうばん]に 届[とど]けました。",
+        "kana": "ひろった さいふを こうばんに とどけました。",
+        "translation": {
+          "vi": "Tôi mang chiếc ví nhặt được đến đồn cảnh sát."
+        }
+      }
+    },
+    {
+      "id": "rokuonsuru",
+      "word": "録音[ろくおん]する",
+      "kana": "ろくおんする",
+      "meaning": {
+        "en": "to record (sound)",
+        "vi": "ghi âm"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "録音[ろくおん]する",
+        "dictionaryKana": "ろくおんする",
+        "masu": "録音[ろくおん]します",
+        "masuKana": "ろくおんします",
+        "te": "録音[ろくおん]して",
+        "teKana": "ろくおんして",
+        "nai": "録音[ろくおん]しない",
+        "naiKana": "ろくおんしない",
+        "ta": "録音[ろくおん]した",
+        "taKana": "ろくおんした"
+      },
+      "hanviet": "LỤC ÂM",
+      "example": {
+        "jp": "先生[せんせい]の 話[はなし]を 録音[ろくおん]しました。",
+        "kana": "せんせいの はなしを ろくおんしました。",
+        "translation": {
+          "vi": "Tôi đã ghi âm lời thầy."
+        }
+      }
+    },
+    {
+      "id": "juku",
+      "word": "塾[じゅく]",
+      "kana": "じゅく",
+      "meaning": {
+        "en": "cram school",
+        "vi": "trung tâm học thêm"
+      },
+      "type": "noun",
+      "hanviet": "THỤC",
+      "example": {
+        "jp": "弟[おとうと]は 塾[じゅく]で 英語[えいご]を 習[なら]って います。",
+        "kana": "おとうとは じゅくで えいごを ならって います。",
+        "translation": {
+          "vi": "Em trai tôi học tiếng Anh ở lớp học thêm."
+        }
+      }
+    },
+    {
+      "id": "seito",
+      "word": "生徒[せいと]",
+      "kana": "せいと",
+      "meaning": {
+        "en": "pupil",
+        "vi": "học sinh"
+      },
+      "type": "noun",
+      "hanviet": "SINH ĐỒ",
+      "example": {
+        "jp": "クラスに 生徒[せいと]が 三十人[さんじゅうにん] います。",
+        "kana": "クラスに せいとが さんじゅうにん います。",
+        "translation": {
+          "vi": "Lớp có 30 học sinh."
+        }
+      }
+    },
+    {
+      "id": "fuairu",
+      "word": "ファイル",
+      "kana": "ファイル",
+      "meaning": {
+        "en": "file, folder",
+        "vi": "tập hồ sơ, tệp"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "書類[しょるい]を ファイルに 入[い]れて おきます。",
+        "kana": "しょるいを ファイルに いれて おきます。",
+        "translation": {
+          "vi": "Tôi cất giấy tờ vào tập hồ sơ."
+        }
+      }
+    },
+    {
+      "id": "kan",
+      "word": "〜間[かん]",
+      "kana": "かん",
+      "meaning": {
+        "en": "for (a period of time)",
+        "vi": "trong (khoảng thời gian)"
+      },
+      "type": "noun",
+      "hanviet": "GIAN",
+      "example": {
+        "jp": "三日間[みっかかん] 会社[かいしゃ]を 休[やす]みます。",
+        "kana": "みっかかん かいしゃを やすみます。",
+        "translation": {
+          "vi": "Tôi nghỉ làm 3 ngày."
+        }
+      }
+    },
+    {
+      "id": "ii-kotodesune",
+      "word": "いい ことですね。",
+      "kana": "いい ことですね。",
+      "meaning": {
+        "en": "That's good.",
+        "vi": "Hay quá nhỉ. / Tốt đấy."
+      },
+      "type": "expression",
+      "example": {
+        "jp": "毎日[まいにち] 歩[ある]いて いるんですか。 いい ことですね。",
+        "kana": "まいにち あるいて いるんですか。 いい ことですね。",
+        "translation": {
+          "vi": "Bạn đi bộ mỗi ngày à? Tốt đấy."
+        }
+      }
+    },
+    {
+      "id": "oisogashiidesuka",
+      "word": "お忙[いそが]しいですか。",
+      "kana": "おいそがしいですか。",
+      "meaning": {
+        "en": "Are you busy? (polite)",
+        "vi": "Anh/chị có bận không ạ?"
+      },
+      "type": "expression",
+      "hanviet": "MANG",
+      "example": {
+        "jp": "課長[かちょう]、 今[いま] お忙[いそが]しいですか。",
+        "kana": "かちょう、 いま おいそがしいですか。",
+        "translation": {
+          "vi": "Trưởng phòng, giờ anh có bận không ạ?"
+        }
+      }
+    },
+    {
+      "id": "eigyou",
+      "word": "営業[えいぎょう]",
+      "kana": "えいぎょう",
+      "meaning": {
+        "en": "business, sales",
+        "vi": "kinh doanh, bán hàng"
+      },
+      "type": "noun",
+      "hanviet": "DOANH NGHIỆP",
+      "example": {
+        "jp": "兄[あに]は 会社[かいしゃ]で 営業[えいぎょう]の 仕事[しごと]を して います。",
+        "kana": "あには かいしゃで えいぎょうの しごとを して います。",
+        "translation": {
+          "vi": "Anh tôi làm kinh doanh ở công ty."
+        }
+      }
+    },
+    {
+      "id": "soremadeni",
+      "word": "それまでに",
+      "kana": "それまでに",
+      "meaning": {
+        "en": "by then",
+        "vi": "trước lúc đó"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "会議[かいぎ]は 三時[さんじ]です。 それまでに 資料[しりょう]を 作[つく]ってください。",
+        "kana": "かいぎは さんじです。 それまでに しりょうを つくってください。",
+        "translation": {
+          "vi": "Họp lúc 3 giờ. Làm xong tài liệu trước lúc đó nhé."
+        }
+      }
+    },
+    {
+      "id": "kamaimasen",
+      "word": "かまいません。",
+      "kana": "かまいません。",
+      "meaning": {
+        "en": "It's all right. / I don't mind.",
+        "vi": "Không sao đâu."
+      },
+      "type": "expression",
+      "example": {
+        "jp": "遅[おく]れても かまいません。",
+        "kana": "おくれても かまいません。",
+        "translation": {
+          "vi": "Đến muộn cũng không sao."
+        }
+      }
+    },
+    {
+      "id": "tanoshimu",
+      "word": "楽[たの]しむ",
+      "kana": "たのしむ",
+      "meaning": {
+        "en": "to enjoy",
+        "vi": "tận hưởng, vui chơi"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "楽[たの]しむ",
+        "dictionaryKana": "たのしむ",
+        "masu": "楽[たの]しみます",
+        "masuKana": "たのしみます",
+        "te": "楽[たの]しんで",
+        "teKana": "たのしんで",
+        "nai": "楽[たの]しまない",
+        "naiKana": "たのしまない",
+        "ta": "楽[たの]しんだ",
+        "taKana": "たのしんだ"
+      },
+      "hanviet": "LẠC",
+      "example": {
+        "jp": "旅行[りょこう]を 楽[たの]しんでください。",
+        "kana": "りょこうを たのしんでください。",
+        "translation": {
+          "vi": "Chúc bạn đi chơi vui vẻ."
+        }
+      }
+    },
+    {
+      "id": "oya",
+      "word": "親[おや]",
+      "kana": "おや",
+      "meaning": {
+        "en": "parent",
+        "vi": "cha mẹ"
+      },
+      "type": "noun",
+      "hanviet": "THÂN",
+      "example": {
+        "jp": "親[おや]の 意見[いけん]も 大切[たいせつ]です。",
+        "kana": "おやの いけんも たいせつです。",
+        "translation": {
+          "vi": "Ý kiến của cha mẹ cũng quan trọng."
+        }
+      }
+    },
+    {
+      "id": "shougakusei",
+      "word": "小学生[しょうがくせい]",
+      "kana": "しょうがくせい",
+      "meaning": {
+        "en": "elementary school pupil",
+        "vi": "học sinh tiểu học"
+      },
+      "type": "noun",
+      "hanviet": "TIỂU HỌC SINH",
+      "example": {
+        "jp": "妹[いもうと]は 小学生[しょうがくせい]です。",
+        "kana": "いもうとは しょうがくせいです。",
+        "translation": {
+          "vi": "Em gái tôi là học sinh tiểu học."
+        }
+      }
+    },
+    {
+      "id": "paasento",
+      "word": "〜パーセント",
+      "kana": "パーセント",
+      "meaning": {
+        "en": "~ per cent",
+        "vi": "~ phần trăm"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "小学生[しょうがくせい]の 五十[ごじゅっ]パーセントが 塾[じゅく]へ 行[い]って います。",
+        "kana": "しょうがくせいの ごじゅっパーセントが じゅくへ いって います。",
+        "translation": {
+          "vi": "50% học sinh tiểu học đi học thêm."
+        }
+      }
+    },
+    {
+      "id": "sono-tsugi",
+      "word": "その 次[つぎ]",
+      "kana": "その つぎ",
+      "meaning": {
+        "en": "next after that",
+        "vi": "tiếp theo đó"
+      },
+      "type": "expression",
+      "hanviet": "THỨ",
+      "example": {
+        "jp": "いちばん 人気[にんき]が あるのは 水泳[すいえい]で、 その 次[つぎ]は ピアノです。",
+        "kana": "いちばん にんきが あるのは すいえいで、 その つぎは ピアノです。",
+        "translation": {
+          "vi": "Được yêu thích nhất là bơi, tiếp theo là piano."
+        }
+      }
+    },
+    {
+      "id": "shuuji",
+      "word": "習字[しゅうじ]",
+      "kana": "しゅうじ",
+      "meaning": {
+        "en": "calligraphy",
+        "vi": "viết chữ đẹp (bằng bút lông)"
+      },
+      "type": "noun",
+      "hanviet": "TẬP TỰ",
+      "example": {
+        "jp": "子[こ]どもの とき、 習字[しゅうじ]を 習[なら]いました。",
+        "kana": "こどもの とき、 しゅうじを ならいました。",
+        "translation": {
+          "vi": "Hồi nhỏ tôi học viết chữ bút lông."
+        }
+      }
+    },
+    {
+      "id": "futsuuno",
+      "word": "普通[ふつう]の",
+      "kana": "ふつうの",
+      "meaning": {
+        "en": "ordinary, normal",
+        "vi": "bình thường"
+      },
+      "type": "noun",
+      "hanviet": "PHỔ THÔNG",
+      "example": {
+        "jp": "普通[ふつう]の 日[ひ]は 七時[しちじ]に 起[お]きます。",
+        "kana": "ふつうの ひは しちじに おきます。",
+        "translation": {
+          "vi": "Ngày thường tôi dậy lúc 7 giờ."
+        }
+      }
+    }
+  ]
+}

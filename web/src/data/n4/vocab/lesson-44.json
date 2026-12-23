@@ -1,0 +1,806 @@
+{
+  "level": "n4",
+  "lesson": 44,
+  "words": [
+    {
+      "id": "ku",
+      "word": "泣[な]く",
+      "kana": "なく",
+      "meaning": {
+        "en": "to cry",
+        "vi": "khóc"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "泣[な]く",
+        "dictionaryKana": "なく",
+        "masu": "泣[な]きます",
+        "masuKana": "なきます",
+        "te": "泣[な]いて",
+        "teKana": "ないて",
+        "nai": "泣[な]かない",
+        "naiKana": "なかない",
+        "ta": "泣[な]いた",
+        "taKana": "ないた"
+      },
+      "hanviet": "KHẤP",
+      "example": {
+        "jp": "赤[あか]ちゃんが 泣[な]いて います。",
+        "kana": "あかちゃんが ないて います。",
+        "translation": {
+          "vi": "Em bé đang khóc."
+        }
+      }
+    },
+    {
+      "id": "warau",
+      "word": "笑[わら]う",
+      "kana": "わらう",
+      "meaning": {
+        "en": "to laugh, to smile",
+        "vi": "cười"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "笑[わら]う",
+        "dictionaryKana": "わらう",
+        "masu": "笑[わら]います",
+        "masuKana": "わらいます",
+        "te": "笑[わら]って",
+        "teKana": "わらって",
+        "nai": "笑[わら]わない",
+        "naiKana": "わらわない",
+        "ta": "笑[わら]った",
+        "taKana": "わらった"
+      },
+      "hanviet": "TIẾU",
+      "example": {
+        "jp": "みんな 大[おお]きな 声[こえ]で 笑[わら]いました。",
+        "kana": "みんな おおきな こえで わらいました。",
+        "translation": {
+          "vi": "Mọi người cười to."
+        }
+      }
+    },
+    {
+      "id": "kawaku",
+      "word": "乾[かわ]く[シャツが〜]",
+      "kana": "かわく",
+      "meaning": {
+        "en": "to dry [shirt]",
+        "vi": "khô [áo sơ mi]"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "乾[かわ]く[シャツが〜]",
+        "dictionaryKana": "かわく",
+        "masu": "乾[かわ]きます[シャツが〜]",
+        "masuKana": "かわきます",
+        "te": "乾[かわ]いて[シャツが〜]",
+        "teKana": "かわいて",
+        "nai": "乾[かわ]かない[シャツが〜]",
+        "naiKana": "かわかない",
+        "ta": "乾[かわ]いた[シャツが〜]",
+        "taKana": "かわいた"
+      },
+      "hanviet": "CÀN",
+      "example": {
+        "jp": "天気[てんき]が いいので、 シャツが すぐ 乾[かわ]きます。",
+        "kana": "てんきが いいので、 シャツが すぐ かわきます。",
+        "translation": {
+          "vi": "Trời đẹp nên áo nhanh khô."
+        }
+      }
+    },
+    {
+      "id": "nureru",
+      "word": "ぬれる[シャツが〜]",
+      "kana": "ぬれる",
+      "meaning": {
+        "en": "to get wet [shirt]",
+        "vi": "ướt [áo sơ mi]"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "ぬれる[シャツが〜]",
+        "dictionaryKana": "ぬれる",
+        "masu": "ぬれます[シャツが〜]",
+        "masuKana": "ぬれます",
+        "te": "ぬれて[シャツが〜]",
+        "teKana": "ぬれて",
+        "nai": "ぬれない[シャツが〜]",
+        "naiKana": "ぬれない",
+        "ta": "ぬれた[シャツが〜]",
+        "taKana": "ぬれた"
+      },
+      "example": {
+        "jp": "雨[あめ]で 服[ふく]が ぬれました。",
+        "kana": "あめで ふくが ぬれました。",
+        "translation": {
+          "vi": "Quần áo bị ướt vì mưa."
+        }
+      }
+    },
+    {
+      "id": "suberu",
+      "word": "滑[すべ]る",
+      "kana": "すべる",
+      "meaning": {
+        "en": "to slip, to slide",
+        "vi": "trơn, trượt"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "滑[すべ]る",
+        "dictionaryKana": "すべる",
+        "masu": "滑[すべ]ります",
+        "masuKana": "すべります",
+        "te": "滑[すべ]って",
+        "teKana": "すべって",
+        "nai": "滑[すべ]らない",
+        "naiKana": "すべらない",
+        "ta": "滑[すべ]った",
+        "taKana": "すべった"
+      },
+      "hanviet": "HOẠT",
+      "example": {
+        "jp": "雪[ゆき]の 日[ひ]は 道[みち]が 滑[すべ]ります。",
+        "kana": "ゆきの ひは みちが すべります。",
+        "translation": {
+          "vi": "Ngày tuyết đường trơn."
+        }
+      }
+    },
+    {
+      "id": "chousetsusuru",
+      "word": "調節[ちょうせつ]する",
+      "kana": "ちょうせつする",
+      "meaning": {
+        "en": "to adjust",
+        "vi": "điều chỉnh"
+      },
+      "type": "verb-irregular",
+      "verbGroup": 3,
+      "verbForms": {
+        "dictionary": "調節[ちょうせつ]する",
+        "dictionaryKana": "ちょうせつする",
+        "masu": "調節[ちょうせつ]します",
+        "masuKana": "ちょうせつします",
+        "te": "調節[ちょうせつ]して",
+        "teKana": "ちょうせつして",
+        "nai": "調節[ちょうせつ]しない",
+        "naiKana": "ちょうせつしない",
+        "ta": "調節[ちょうせつ]した",
+        "taKana": "ちょうせつした"
+      },
+      "hanviet": "ĐIỀU TIẾT",
+      "example": {
+        "jp": "いすの 高[たか]さを 調節[ちょうせつ]します。",
+        "kana": "いすの たかさを ちょうせつします。",
+        "translation": {
+          "vi": "Điều chỉnh chiều cao của ghế."
+        }
+      }
+    },
+    {
+      "id": "anzen",
+      "word": "安全[あんぜん][な]",
+      "kana": "あんぜん",
+      "meaning": {
+        "en": "safe",
+        "vi": "an toàn"
+      },
+      "type": "adjective-na",
+      "hanviet": "AN TOÀN",
+      "example": {
+        "jp": "この 町[まち]は 夜[よる]も 安全[あんぜん]です。",
+        "kana": "この まちは よるも あんぜんです。",
+        "translation": {
+          "vi": "Thị trấn này ban đêm cũng an toàn."
+        }
+      }
+    },
+    {
+      "id": "koi",
+      "word": "濃[こ]い",
+      "kana": "こい",
+      "meaning": {
+        "en": "strong (taste), dark (colour)",
+        "vi": "đậm, đặc"
+      },
+      "type": "adjective-i",
+      "hanviet": "NỒNG",
+      "example": {
+        "jp": "この コーヒーは 濃[こ]いです。",
+        "kana": "この コーヒーは こいです。",
+        "translation": {
+          "vi": "Cà phê này đậm."
+        }
+      }
+    },
+    {
+      "id": "usui",
+      "word": "薄[うす]い",
+      "kana": "うすい",
+      "meaning": {
+        "en": "weak, light, thin",
+        "vi": "nhạt; mỏng"
+      },
+      "type": "adjective-i",
+      "hanviet": "BẠC",
+      "example": {
+        "jp": "味[あじ]が 薄[うす]いので、 塩[しお]を 入[い]れました。",
+        "kana": "あじが うすいので、 しおを いれました。",
+        "translation": {
+          "vi": "Vị nhạt nên tôi cho thêm muối."
+        }
+      }
+    },
+    {
+      "id": "atsui",
+      "word": "厚[あつ]い",
+      "kana": "あつい",
+      "meaning": {
+        "en": "thick",
+        "vi": "dày"
+      },
+      "type": "adjective-i",
+      "hanviet": "HẬU",
+      "example": {
+        "jp": "厚[あつ]い 辞書[じしょ]は 重[おも]いです。",
+        "kana": "あつい じしょは おもいです。",
+        "translation": {
+          "vi": "Từ điển dày thì nặng."
+        }
+      }
+    },
+    {
+      "id": "futoi",
+      "word": "太[ふと]い",
+      "kana": "ふとい",
+      "meaning": {
+        "en": "thick (long object), fat",
+        "vi": "to, đậm (vật dài)"
+      },
+      "type": "adjective-i",
+      "hanviet": "THÁI",
+      "example": {
+        "jp": "太[ふと]い ボールペンで 名前[なまえ]を 書[か]きました。",
+        "kana": "ふとい ボールペンで なまえを かきました。",
+        "translation": {
+          "vi": "Tôi viết tên bằng bút nét to."
+        }
+      }
+    },
+    {
+      "id": "hosoi",
+      "word": "細[ほそ]い",
+      "kana": "ほそい",
+      "meaning": {
+        "en": "thin, slender",
+        "vi": "mảnh, nhỏ (vật dài)"
+      },
+      "type": "adjective-i",
+      "hanviet": "TẾ",
+      "example": {
+        "jp": "この 箱[はこ]に 細[ほそ]い ひもを かけてください。",
+        "kana": "この はこに ほそい ひもを かけてください。",
+        "translation": {
+          "vi": "Hãy buộc sợi dây mảnh vào cái hộp này."
+        }
+      }
+    },
+    {
+      "id": "kuuki",
+      "word": "空気[くうき]",
+      "kana": "くうき",
+      "meaning": {
+        "en": "air",
+        "vi": "không khí"
+      },
+      "type": "noun",
+      "hanviet": "KHÔNG KHÍ",
+      "example": {
+        "jp": "山[やま]は 空気[くうき]が きれいです。",
+        "kana": "やまは くうきが きれいです。",
+        "translation": {
+          "vi": "Trên núi không khí trong lành."
+        }
+      }
+    },
+    {
+      "id": "namida",
+      "word": "涙[なみだ]",
+      "kana": "なみだ",
+      "meaning": {
+        "en": "tear",
+        "vi": "nước mắt"
+      },
+      "type": "noun",
+      "hanviet": "LỆ",
+      "example": {
+        "jp": "映画[えいが]を 見[み]て、 涙[なみだ]が 出[で]ました。",
+        "kana": "えいがを みて、 なみだが でました。",
+        "translation": {
+          "vi": "Xem phim mà tôi chảy nước mắt."
+        }
+      }
+    },
+    {
+      "id": "washoku",
+      "word": "和食[わしょく]",
+      "kana": "わしょく",
+      "meaning": {
+        "en": "Japanese food",
+        "vi": "món Nhật"
+      },
+      "type": "noun",
+      "hanviet": "HÒA THỰC",
+      "example": {
+        "jp": "晩[ばん]ごはんは 和食[わしょく]でした。",
+        "kana": "ばんごはんは わしょくでした。",
+        "translation": {
+          "vi": "Bữa tối là món Nhật."
+        }
+      }
+    },
+    {
+      "id": "youshoku",
+      "word": "洋食[ようしょく]",
+      "kana": "ようしょく",
+      "meaning": {
+        "en": "Western food",
+        "vi": "món Tây"
+      },
+      "type": "noun",
+      "hanviet": "DƯƠNG THỰC",
+      "example": {
+        "jp": "昼[ひる]は 洋食[ようしょく]を 食[た]べます。",
+        "kana": "ひるは ようしょくを たべます。",
+        "translation": {
+          "vi": "Buổi trưa tôi ăn món Tây."
+        }
+      }
+    },
+    {
+      "id": "okazu",
+      "word": "おかず",
+      "kana": "おかず",
+      "meaning": {
+        "en": "side dish, dish eaten with rice",
+        "vi": "món ăn kèm cơm"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "お弁当[べんとう]の おかずは 魚[さかな]と 卵[たまご]です。",
+        "kana": "おべんとうの おかずは さかなと たまごです。",
+        "translation": {
+          "vi": "Món mặn trong hộp cơm là cá và trứng."
+        }
+      }
+    },
+    {
+      "id": "ryou",
+      "word": "量[りょう]",
+      "kana": "りょう",
+      "meaning": {
+        "en": "quantity",
+        "vi": "lượng"
+      },
+      "type": "noun",
+      "hanviet": "LƯỢNG",
+      "example": {
+        "jp": "ごはんの 量[りょう]が 多[おお]すぎます。",
+        "kana": "ごはんの りょうが おおすぎます。",
+        "translation": {
+          "vi": "Lượng cơm nhiều quá."
+        }
+      }
+    },
+    {
+      "id": "bai",
+      "word": "〜倍[ばい]",
+      "kana": "ばい",
+      "meaning": {
+        "en": "~ times",
+        "vi": "gấp ~ lần"
+      },
+      "type": "noun",
+      "hanviet": "BỘI",
+      "example": {
+        "jp": "値段[ねだん]が 二倍[にばい]に なりました。",
+        "kana": "ねだんが にばいに なりました。",
+        "translation": {
+          "vi": "Giá đã tăng gấp đôi."
+        }
+      }
+    },
+    {
+      "id": "shinguru",
+      "word": "シングル",
+      "kana": "シングル",
+      "meaning": {
+        "en": "single room",
+        "vi": "phòng đơn"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "シングルを 一晩[ひとばん] 予約[よやく]しました。",
+        "kana": "シングルを ひとばん よやくしました。",
+        "translation": {
+          "vi": "Tôi đặt phòng đơn một đêm."
+        }
+      }
+    },
+    {
+      "id": "tsuin",
+      "word": "ツイン",
+      "kana": "ツイン",
+      "meaning": {
+        "en": "twin room",
+        "vi": "phòng hai giường"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "ツインの 部屋[へや]は ありますか。",
+        "kana": "ツインの へやは ありますか。",
+        "translation": {
+          "vi": "Có phòng hai giường không ạ?"
+        }
+      }
+    },
+    {
+      "id": "sentakumono",
+      "word": "洗濯物[せんたくもの]",
+      "kana": "せんたくもの",
+      "meaning": {
+        "en": "washing, laundry",
+        "vi": "quần áo giặt, đồ giặt"
+      },
+      "type": "noun",
+      "hanviet": "TẨY TRẠC VẬT",
+      "example": {
+        "jp": "洗濯物[せんたくもの]が まだ 乾[かわ]いて いません。",
+        "kana": "せんたくものが まだ かわいて いません。",
+        "translation": {
+          "vi": "Quần áo giặt vẫn chưa khô."
+        }
+      }
+    },
+    {
+      "id": "dvd",
+      "word": "DVD",
+      "kana": "DVD",
+      "meaning": {
+        "en": "DVD",
+        "vi": "đĩa DVD"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "映画[えいが]の DVDを 借[か]りました。",
+        "kana": "えいがの DVDを かりました。",
+        "translation": {
+          "vi": "Tôi đã mượn đĩa DVD phim."
+        }
+      }
+    },
+    {
+      "id": "dou-nasaimasuka",
+      "word": "どう なさいますか。",
+      "kana": "どう なさいますか。",
+      "meaning": {
+        "en": "What would you like to do? (respectful)",
+        "vi": "Quý khách muốn thế nào ạ?"
+      },
+      "type": "expression",
+      "notes": {
+        "vi": "Cách nói kính trọng của どう しますか."
+      },
+      "example": {
+        "jp": "お部屋[へや]は どう なさいますか。",
+        "kana": "おへやは どう なさいますか。",
+        "translation": {
+          "vi": "Quý khách muốn phòng thế nào ạ?"
+        }
+      }
+    },
+    {
+      "id": "katto",
+      "word": "カット",
+      "kana": "カット",
+      "meaning": {
+        "en": "haircut",
+        "vi": "cắt tóc"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "カットは 四千円[よんせんえん]です。",
+        "kana": "カットは よんせんえんです。",
+        "translation": {
+          "vi": "Cắt tóc giá 4.000 yên."
+        }
+      }
+    },
+    {
+      "id": "shanpuu",
+      "word": "シャンプー",
+      "kana": "シャンプー",
+      "meaning": {
+        "en": "shampoo",
+        "vi": "gội đầu, dầu gội"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "シャンプーを お願[ねが]いします。",
+        "kana": "シャンプーを おねがいします。",
+        "translation": {
+          "vi": "Cho tôi gội đầu."
+        }
+      }
+    },
+    {
+      "id": "douiufuuni-nasaimasuka",
+      "word": "どういうふうに なさいますか。",
+      "kana": "どういうふうに なさいますか。",
+      "meaning": {
+        "en": "How would you like it done? (respectful)",
+        "vi": "Quý khách muốn làm kiểu như thế nào ạ?"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "カットですね。 どういうふうに なさいますか。",
+        "kana": "カットですね。 どういうふうに なさいますか。",
+        "translation": {
+          "vi": "Cắt tóc ạ? Quý khách muốn cắt kiểu nào ạ?"
+        }
+      }
+    },
+    {
+      "id": "shooto",
+      "word": "ショート",
+      "kana": "ショート",
+      "meaning": {
+        "en": "short (hair style)",
+        "vi": "kiểu tóc ngắn"
+      },
+      "type": "noun",
+      "example": {
+        "jp": "夏[なつ]なので、 ショートに しました。",
+        "kana": "なつなので、 ショートに しました。",
+        "translation": {
+          "vi": "Mùa hè nên tôi cắt tóc ngắn."
+        }
+      }
+    },
+    {
+      "id": "mitaini-shite-kudasai",
+      "word": "〜みたいに して ください。",
+      "kana": "みたいに して ください。",
+      "meaning": {
+        "en": "Make it like ~, please.",
+        "vi": "Làm giống như ~ giúp tôi."
+      },
+      "type": "expression",
+      "example": {
+        "jp": "この 写真[しゃしん]みたいに して ください。",
+        "kana": "この しゃしんみたいに して ください。",
+        "translation": {
+          "vi": "Làm giống như trong ảnh này giúp tôi."
+        }
+      }
+    },
+    {
+      "id": "korede-yoroshiideshouka",
+      "word": "これで よろしいでしょうか。",
+      "kana": "これで よろしいでしょうか。",
+      "meaning": {
+        "en": "Will this be all right? (polite)",
+        "vi": "Thế này được chưa ạ?"
+      },
+      "type": "expression",
+      "notes": {
+        "vi": "Lịch sự hơn これで いいですか (bài 34)."
+      },
+      "example": {
+        "jp": "長[なが]さは これで よろしいでしょうか。",
+        "kana": "ながさは これで よろしいでしょうか。",
+        "translation": {
+          "vi": "Độ dài thế này được chưa ạ?"
+        }
+      }
+    },
+    {
+      "id": "iyagaru",
+      "word": "嫌[いや]がる",
+      "kana": "いやがる",
+      "meaning": {
+        "en": "to show dislike, to be unwilling",
+        "vi": "tỏ ra không thích, không chịu"
+      },
+      "type": "verb-godan",
+      "verbGroup": 1,
+      "verbForms": {
+        "dictionary": "嫌[いや]がる",
+        "dictionaryKana": "いやがる",
+        "masu": "嫌[いや]がります",
+        "masuKana": "いやがります",
+        "te": "嫌[いや]がって",
+        "teKana": "いやがって",
+        "nai": "嫌[いや]がらない",
+        "naiKana": "いやがらない",
+        "ta": "嫌[いや]がった",
+        "taKana": "いやがった"
+      },
+      "hanviet": "HIỀM",
+      "notes": {
+        "vi": "Dùng khi nói người khác không thích. Mình không thích thì nói 嫌[いや]です."
+      },
+      "example": {
+        "jp": "弟[おとうと]は 薬[くすり]を 飲[の]むのを 嫌[いや]がります。",
+        "kana": "おとうとは くすりを のむのを いやがります。",
+        "translation": {
+          "vi": "Em trai tôi không chịu uống thuốc."
+        }
+      }
+    },
+    {
+      "id": "mata-also",
+      "word": "また",
+      "kana": "また",
+      "meaning": {
+        "en": "also, moreover",
+        "vi": "ngoài ra, hơn nữa"
+      },
+      "type": "conjunction",
+      "example": {
+        "jp": "この アパートは 広[ひろ]いです。 また、 駅[えき]にも 近[ちか]いです。",
+        "kana": "この アパートは ひろいです。 また、 えきにも ちかいです。",
+        "translation": {
+          "vi": "Căn hộ này rộng. Ngoài ra còn gần ga."
+        }
+      }
+    },
+    {
+      "id": "umaku",
+      "word": "うまく",
+      "kana": "うまく",
+      "meaning": {
+        "en": "well, successfully",
+        "vi": "khéo, trôi chảy"
+      },
+      "type": "adverb",
+      "example": {
+        "jp": "まだ 日本語[にほんご]が うまく 話[はな]せません。",
+        "kana": "まだ にほんごが うまく はなせません。",
+        "translation": {
+          "vi": "Tôi vẫn chưa nói trôi chảy tiếng Nhật."
+        }
+      }
+    },
+    {
+      "id": "junjo",
+      "word": "順序[じゅんじょ]",
+      "kana": "じゅんじょ",
+      "meaning": {
+        "en": "order, sequence",
+        "vi": "thứ tự"
+      },
+      "type": "noun",
+      "hanviet": "THUẬN TỰ",
+      "example": {
+        "jp": "話[はなし]の 順序[じゅんじょ]が 変[へん]です。",
+        "kana": "はなしの じゅんじょが へんです。",
+        "translation": {
+          "vi": "Thứ tự câu chuyện hơi lạ."
+        }
+      }
+    },
+    {
+      "id": "anshin",
+      "word": "安心[あんしん][な]",
+      "kana": "あんしん",
+      "meaning": {
+        "en": "reassuring, safe",
+        "vi": "yên tâm, đáng tin"
+      },
+      "type": "adjective-na",
+      "hanviet": "AN TÂM",
+      "example": {
+        "jp": "安心[あんしん]な 野菜[やさい]を 買[か]いたいです。",
+        "kana": "あんしんな やさいを かいたいです。",
+        "translation": {
+          "vi": "Tôi muốn mua rau yên tâm về chất lượng."
+        }
+      }
+    },
+    {
+      "id": "hyougen",
+      "word": "表現[ひょうげん]",
+      "kana": "ひょうげん",
+      "meaning": {
+        "en": "expression",
+        "vi": "cách diễn đạt"
+      },
+      "type": "noun",
+      "hanviet": "BIỂU HIỆN",
+      "example": {
+        "jp": "この 表現[ひょうげん]は よく 使[つか]います。",
+        "kana": "この ひょうげんは よく つかいます。",
+        "translation": {
+          "vi": "Cách diễn đạt này hay dùng."
+        }
+      }
+    },
+    {
+      "id": "wakareru",
+      "word": "別[わか]れる",
+      "kana": "わかれる",
+      "meaning": {
+        "en": "to part, to split up",
+        "vi": "chia tay"
+      },
+      "type": "verb-ichidan",
+      "verbGroup": 2,
+      "verbForms": {
+        "dictionary": "別[わか]れる",
+        "dictionaryKana": "わかれる",
+        "masu": "別[わか]れます",
+        "masuKana": "わかれます",
+        "te": "別[わか]れて",
+        "teKana": "わかれて",
+        "nai": "別[わか]れない",
+        "naiKana": "わかれない",
+        "ta": "別[わか]れた",
+        "taKana": "わかれた"
+      },
+      "hanviet": "BIỆT",
+      "example": {
+        "jp": "駅[えき]で 友達[ともだち]と 別[わか]れました。",
+        "kana": "えきで ともだちと わかれました。",
+        "translation": {
+          "vi": "Tôi chia tay bạn ở ga."
+        }
+      }
+    },
+    {
+      "id": "korera",
+      "word": "これら",
+      "kana": "これら",
+      "meaning": {
+        "en": "these",
+        "vi": "những cái này"
+      },
+      "type": "expression",
+      "example": {
+        "jp": "これらの 漢字[かんじ]は 全部[ぜんぶ] 習[なら]いました。",
+        "kana": "これらの かんじは ぜんぶ ならいました。",
+        "translation": {
+          "vi": "Những chữ Hán này tôi học hết rồi."
+        }
+      }
+    },
+    {
+      "id": "engiga-warui",
+      "word": "縁起[えんぎ]が 悪[わる]い",
+      "kana": "えんぎが わるい",
+      "meaning": {
+        "en": "unlucky, ill-omened",
+        "vi": "xui, điềm gở"
+      },
+      "type": "expression",
+      "hanviet": "DUYÊN KHỞI ÁC",
+      "example": {
+        "jp": "結婚式[けっこんしき]では 「切[き]れる」は 縁起[えんぎ]が 悪[わる]い ことばです。",
+        "kana": "けっこんしきでは 「きれる」は えんぎが わるい ことばです。",
+        "translation": {
+          "vi": "Trong đám cưới, \"切れる\" (đứt) là từ xui."
+        }
+      }
+    }
+  ]
+}

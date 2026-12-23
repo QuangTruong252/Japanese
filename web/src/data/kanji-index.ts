@@ -171,26 +171,71 @@ import kanji_166 from './n5/kanji/高.json' with { type: 'json' };
 import kanji_167 from './n5/kanji/魚.json' with { type: 'json' };
 import kanji_168 from './n5/kanji/鳥.json' with { type: 'json' };
 import kanji_169 from './n4/kanji/不.json' with { type: 'json' };
-import kanji_170 from './n4/kanji/主.json' with { type: 'json' };
-import kanji_171 from './n4/kanji/公.json' with { type: 'json' };
-import kanji_172 from './n4/kanji/台.json' with { type: 'json' };
-import kanji_173 from './n4/kanji/味.json' with { type: 'json' };
-import kanji_174 from './n4/kanji/品.json' with { type: 'json' };
-import kanji_175 from './n4/kanji/堂.json' with { type: 'json' };
-import kanji_176 from './n4/kanji/場.json' with { type: 'json' };
-import kanji_177 from './n4/kanji/室.json' with { type: 'json' };
-import kanji_178 from './n4/kanji/度.json' with { type: 'json' };
-import kanji_179 from './n4/kanji/建.json' with { type: 'json' };
-import kanji_180 from './n4/kanji/料.json' with { type: 'json' };
-import kanji_181 from './n4/kanji/歌.json' with { type: 'json' };
-import kanji_182 from './n4/kanji/色.json' with { type: 'json' };
-import kanji_183 from './n4/kanji/説.json' with { type: 'json' };
-import kanji_184 from './n4/kanji/走.json' with { type: 'json' };
-import kanji_185 from './n4/kanji/通.json' with { type: 'json' };
-import kanji_186 from './n4/kanji/運.json' with { type: 'json' };
-import kanji_187 from './n4/kanji/院.json' with { type: 'json' };
-import kanji_188 from './n4/kanji/館.json' with { type: 'json' };
-import kanji_189 from './n4/kanji/験.json' with { type: 'json' };
+import kanji_170 from './n4/kanji/世.json' with { type: 'json' };
+import kanji_171 from './n4/kanji/主.json' with { type: 'json' };
+import kanji_172 from './n4/kanji/京.json' with { type: 'json' };
+import kanji_173 from './n4/kanji/代.json' with { type: 'json' };
+import kanji_174 from './n4/kanji/以.json' with { type: 'json' };
+import kanji_175 from './n4/kanji/公.json' with { type: 'json' };
+import kanji_176 from './n4/kanji/切.json' with { type: 'json' };
+import kanji_177 from './n4/kanji/別.json' with { type: 'json' };
+import kanji_178 from './n4/kanji/医.json' with { type: 'json' };
+import kanji_179 from './n4/kanji/台.json' with { type: 'json' };
+import kanji_180 from './n4/kanji/同.json' with { type: 'json' };
+import kanji_181 from './n4/kanji/味.json' with { type: 'json' };
+import kanji_182 from './n4/kanji/品.json' with { type: 'json' };
+import kanji_183 from './n4/kanji/員.json' with { type: 'json' };
+import kanji_184 from './n4/kanji/問.json' with { type: 'json' };
+import kanji_185 from './n4/kanji/図.json' with { type: 'json' };
+import kanji_186 from './n4/kanji/堂.json' with { type: 'json' };
+import kanji_187 from './n4/kanji/場.json' with { type: 'json' };
+import kanji_188 from './n4/kanji/夕.json' with { type: 'json' };
+import kanji_189 from './n4/kanji/室.json' with { type: 'json' };
+import kanji_190 from './n4/kanji/工.json' with { type: 'json' };
+import kanji_191 from './n4/kanji/度.json' with { type: 'json' };
+import kanji_192 from './n4/kanji/建.json' with { type: 'json' };
+import kanji_193 from './n4/kanji/急.json' with { type: 'json' };
+import kanji_194 from './n4/kanji/意.json' with { type: 'json' };
+import kanji_195 from './n4/kanji/料.json' with { type: 'json' };
+import kanji_196 from './n4/kanji/旅.json' with { type: 'json' };
+import kanji_197 from './n4/kanji/映.json' with { type: 'json' };
+import kanji_198 from './n4/kanji/服.json' with { type: 'json' };
+import kanji_199 from './n4/kanji/業.json' with { type: 'json' };
+import kanji_200 from './n4/kanji/歌.json' with { type: 'json' };
+import kanji_201 from './n4/kanji/止.json' with { type: 'json' };
+import kanji_202 from './n4/kanji/正.json' with { type: 'json' };
+import kanji_203 from './n4/kanji/死.json' with { type: 'json' };
+import kanji_204 from './n4/kanji/注.json' with { type: 'json' };
+import kanji_205 from './n4/kanji/洋.json' with { type: 'json' };
+import kanji_206 from './n4/kanji/海.json' with { type: 'json' };
+import kanji_207 from './n4/kanji/特.json' with { type: 'json' };
+import kanji_208 from './n4/kanji/理.json' with { type: 'json' };
+import kanji_209 from './n4/kanji/用.json' with { type: 'json' };
+import kanji_210 from './n4/kanji/画.json' with { type: 'json' };
+import kanji_211 from './n4/kanji/界.json' with { type: 'json' };
+import kanji_212 from './n4/kanji/発.json' with { type: 'json' };
+import kanji_213 from './n4/kanji/真.json' with { type: 'json' };
+import kanji_214 from './n4/kanji/研.json' with { type: 'json' };
+import kanji_215 from './n4/kanji/究.json' with { type: 'json' };
+import kanji_216 from './n4/kanji/答.json' with { type: 'json' };
+import kanji_217 from './n4/kanji/色.json' with { type: 'json' };
+import kanji_218 from './n4/kanji/親.json' with { type: 'json' };
+import kanji_219 from './n4/kanji/計.json' with { type: 'json' };
+import kanji_220 from './n4/kanji/試.json' with { type: 'json' };
+import kanji_221 from './n4/kanji/説.json' with { type: 'json' };
+import kanji_222 from './n4/kanji/質.json' with { type: 'json' };
+import kanji_223 from './n4/kanji/走.json' with { type: 'json' };
+import kanji_224 from './n4/kanji/起.json' with { type: 'json' };
+import kanji_225 from './n4/kanji/転.json' with { type: 'json' };
+import kanji_226 from './n4/kanji/通.json' with { type: 'json' };
+import kanji_227 from './n4/kanji/運.json' with { type: 'json' };
+import kanji_228 from './n4/kanji/院.json' with { type: 'json' };
+import kanji_229 from './n4/kanji/集.json' with { type: 'json' };
+import kanji_230 from './n4/kanji/音.json' with { type: 'json' };
+import kanji_231 from './n4/kanji/風.json' with { type: 'json' };
+import kanji_232 from './n4/kanji/館.json' with { type: 'json' };
+import kanji_233 from './n4/kanji/験.json' with { type: 'json' };
+import kanji_234 from './n4/kanji/黒.json' with { type: 'json' };
 
 export const ALL_KANJI: KanjiData[] = [
   kanji_0 as unknown as KanjiData,
@@ -383,6 +428,51 @@ export const ALL_KANJI: KanjiData[] = [
   kanji_187 as unknown as KanjiData,
   kanji_188 as unknown as KanjiData,
   kanji_189 as unknown as KanjiData,
+  kanji_190 as unknown as KanjiData,
+  kanji_191 as unknown as KanjiData,
+  kanji_192 as unknown as KanjiData,
+  kanji_193 as unknown as KanjiData,
+  kanji_194 as unknown as KanjiData,
+  kanji_195 as unknown as KanjiData,
+  kanji_196 as unknown as KanjiData,
+  kanji_197 as unknown as KanjiData,
+  kanji_198 as unknown as KanjiData,
+  kanji_199 as unknown as KanjiData,
+  kanji_200 as unknown as KanjiData,
+  kanji_201 as unknown as KanjiData,
+  kanji_202 as unknown as KanjiData,
+  kanji_203 as unknown as KanjiData,
+  kanji_204 as unknown as KanjiData,
+  kanji_205 as unknown as KanjiData,
+  kanji_206 as unknown as KanjiData,
+  kanji_207 as unknown as KanjiData,
+  kanji_208 as unknown as KanjiData,
+  kanji_209 as unknown as KanjiData,
+  kanji_210 as unknown as KanjiData,
+  kanji_211 as unknown as KanjiData,
+  kanji_212 as unknown as KanjiData,
+  kanji_213 as unknown as KanjiData,
+  kanji_214 as unknown as KanjiData,
+  kanji_215 as unknown as KanjiData,
+  kanji_216 as unknown as KanjiData,
+  kanji_217 as unknown as KanjiData,
+  kanji_218 as unknown as KanjiData,
+  kanji_219 as unknown as KanjiData,
+  kanji_220 as unknown as KanjiData,
+  kanji_221 as unknown as KanjiData,
+  kanji_222 as unknown as KanjiData,
+  kanji_223 as unknown as KanjiData,
+  kanji_224 as unknown as KanjiData,
+  kanji_225 as unknown as KanjiData,
+  kanji_226 as unknown as KanjiData,
+  kanji_227 as unknown as KanjiData,
+  kanji_228 as unknown as KanjiData,
+  kanji_229 as unknown as KanjiData,
+  kanji_230 as unknown as KanjiData,
+  kanji_231 as unknown as KanjiData,
+  kanji_232 as unknown as KanjiData,
+  kanji_233 as unknown as KanjiData,
+  kanji_234 as unknown as KanjiData,
 ];
 
 export const KANJI_MAP: Map<string, KanjiData> = new Map(

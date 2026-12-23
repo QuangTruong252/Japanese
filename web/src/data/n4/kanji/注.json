@@ -1,0 +1,43 @@
+{
+  "character": "注",
+  "level": "n4",
+  "lesson": 33,
+  "meanings": {
+    "en": [
+      "to pour",
+      "to note"
+    ],
+    "vi": [
+      "rót",
+      "chú ý"
+    ]
+  },
+  "onyomi": [
+    "チュウ"
+  ],
+  "kunyomi": [
+    "そそ.ぐ"
+  ],
+  "strokes": 8,
+  "examples": [
+    {
+      "word": "注意[ちゅうい]",
+      "meaning": {
+        "en": "attention",
+        "vi": "chú ý"
+      }
+    },
+    {
+      "word": "注文[ちゅうもん]",
+      "meaning": {
+        "en": "order",
+        "vi": "gọi món"
+      }
+    }
+  ],
+  "similar": [
+    "主",
+    "住"
+  ],
+  "hanviet": "CHÚ"
+}

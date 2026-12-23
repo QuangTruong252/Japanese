@@ -1,0 +1,551 @@
+{
+  "level": "n4",
+  "number": 47,
+  "title": {
+    "en": "What I heard and how it seems to me",
+    "vi": "Nghe nói là, hình như là"
+  },
+  "jpTitle": "天気予報[てんきよほう]に よると、 あしたは 寒[さむ]く なるそうです",
+  "description": {
+    "en": "〜そうです for passing on what you have heard or read, and 〜ようです for a judgement based on what you sense.",
+    "vi": "Kể lại điều nghe được, đọc được bằng 〜そうです; đoán theo điều mình thấy, nghe, ngửi được bằng 〜ようです."
+  },
+  "grammar": [
+    {
+      "id": "sou-desu-denbun",
+      "title": {
+        "en": "〜そうです — I hear that",
+        "vi": "〜そうです — Nghe nói là"
+      },
+      "pattern": {
+        "en": "S そうです",
+        "vi": "S そうです"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "Passes on information you have heard or read, without adding your own opinion.",
+        "vi": "Kể lại nguyên vẹn điều mình nghe hoặc đọc được, không thêm ý kiến riêng."
+      },
+      "examples": [
+        {
+          "jp": "ニュースに よると、 台風[たいふう]が 来[く]るそうです。",
+          "marks": [
+            {
+              "text": "ニュースに よると"
+            },
+            {
+              "text": "台風[たいふう]が 来[く]る",
+              "slot": "S"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "According to the news, a typhoon is coming.",
+            "vi": "Theo thời sự thì sắp có bão."
+          }
+        },
+        {
+          "jp": "二人[ふたり]は 旅行[りょこう]で 知[し]り合[あ]ったそうです。",
+          "marks": [
+            {
+              "text": "二人[ふたり]は 旅行[りょこう]で 知[し]り合[あ]った",
+              "slot": "S"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "I hear the two of them met on a trip.",
+            "vi": "Nghe nói hai người quen nhau trong chuyến du lịch."
+          }
+        },
+        {
+          "jp": "大川[おおかわ]さんの お母[かあ]さんは 若[わか]い とき、 とても 有名[ゆうめい]だったそうです。",
+          "marks": [
+            {
+              "text": "若[わか]い とき、 とても 有名[ゆうめい]だった",
+              "slot": "S"
+            },
+            {
+              "text": "そうです"
+            }
+          ],
+          "translation": {
+            "en": "I hear Ms Okawa's mother was very famous when she was young.",
+            "vi": "Nghe nói mẹ chị Ookawa hồi trẻ rất nổi tiếng."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *そうです*",
+          "A な, N + *だそうです*",
+          "Nguồn tin + *に* *よると*、 〜*そうです*"
+        ],
+        "usage": [
+          {
+            "text": "Khác với そうです \"trông có vẻ\" ở bài 43: chỗ này giữ nguyên thể thông thường.",
+            "example": {
+              "jp": "雨[あめ]が 降[ふ]るそうです。",
+              "vi": "Nghe nói trời sẽ mưa."
+            }
+          },
+          {
+            "text": "Danh từ và tính từ な phải có だ.",
+            "compare": {
+              "right": "田中[たなか]さんは 病気[びょうき]だそうです。",
+              "wrong": "田中[たなか]さんは 病気[びょうき]そうです。"
+            }
+          },
+          {
+            "text": "そうです không đổi sang phủ định hay quá khứ. Phần trước mới đổi.",
+            "compare": {
+              "right": "事故[じこ]が あったそうです。",
+              "wrong": "事故[じこ]が あるそうでした。"
+            }
+          },
+          {
+            "text": "Khác với と 言[い]って いました (bài 33): mẫu kia nêu rõ ai nói, そうです thì chỉ cần nội dung.",
+            "example": {
+              "jp": "森[もり]先生[せんせい]は あした 休[やす]むと 言[い]って いました。",
+              "vi": "Thầy Mori nói mai thầy nghỉ."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Tin nghe được",
+            "Kể lại"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "雨[あめ]が 降[ふ]ります。",
+                  "雨[あめ]が 降[ふ]る*そうです*。"
+                ],
+                [
+                  "事故[じこ]が ありました。",
+                  "事故[じこ]が あった*そうです*。"
+                ],
+                [
+                  "試験[しけん]は 難[むずか]しくないです。",
+                  "試験[しけん]は 難[むずか]しくない*そうです*。"
+                ],
+                [
+                  "あの 人[ひと]は 元気[げんき]です。",
+                  "あの 人[ひと]は 元気[げんき]だ*そうです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "you-desu",
+      "title": {
+        "en": "〜ようです — it seems that",
+        "vi": "〜ようです — Hình như, có vẻ như"
+      },
+      "pattern": {
+        "en": "S ようです",
+        "vi": "S ようです"
+      },
+      "slots": [
+        "S"
+      ],
+      "explanation": {
+        "en": "States a judgement the speaker makes from what they see, hear, smell or feel.",
+        "vi": "Mình tự đoán từ những gì mắt thấy, tai nghe, mũi ngửi, người cảm nhận được."
+      },
+      "examples": [
+        {
+          "jp": "人[ひと]が 大勢[おおぜい] 集[あつ]まって いますね。 事故[じこ]の ようです。",
+          "marks": [
+            {
+              "text": "事故[じこ]の",
+              "slot": "S"
+            },
+            {
+              "text": " ようです"
+            }
+          ],
+          "translation": {
+            "en": "A lot of people have gathered. There seems to have been an accident.",
+            "vi": "Đông người tụ tập nhỉ. Hình như có tai nạn."
+          }
+        },
+        {
+          "jp": "ゆうべから 熱[ねつ]が あります。 どうも かぜを ひいた ようです。",
+          "marks": [
+            {
+              "text": "かぜを ひいた",
+              "slot": "S"
+            },
+            {
+              "text": " ようです"
+            }
+          ],
+          "translation": {
+            "en": "I've had a fever since last night. I seem to have caught a cold.",
+            "vi": "Từ tối qua tôi bị sốt. Hình như bị cảm rồi."
+          }
+        },
+        {
+          "jp": "田中[たなか]さんは このごろ 忙[いそが]しい ようです。",
+          "marks": [
+            {
+              "text": "このごろ 忙[いそが]しい",
+              "slot": "S"
+            },
+            {
+              "text": " ようです"
+            }
+          ],
+          "translation": {
+            "en": "Mr Tanaka seems to be busy these days.",
+            "vi": "Dạo này anh Tanaka có vẻ bận."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V, A い thể thông thường + *ようです*",
+          "A な + *な* *ようです*、 N + *の* *ようです*"
+        ],
+        "usage": [
+          {
+            "text": "Hay đi với どうも để nói \"hình như\".",
+            "example": {
+              "jp": "どうも 道[みち]を まちがえた ようです。",
+              "vi": "Hình như tôi đi nhầm đường rồi."
+            }
+          },
+          {
+            "text": "Khác với そうです \"nghe nói\": ようです là mình tự đoán, không phải nghe kể.",
+            "example": {
+              "jp": "隣[となり]の 部屋[へや]で 声[こえ]が しますね。 だれか いる ようです。",
+              "vi": "Phòng bên có tiếng người. Hình như có ai đó."
+            }
+          },
+          {
+            "text": "Danh từ thì phải có の, tính từ な phải có な.",
+            "compare": {
+              "right": "あの 人[ひと]は 医者[いしゃ]の ようです。",
+              "wrong": "あの 人[ひと]は 医者[いしゃ]だ ようです。"
+            }
+          },
+          {
+            "text": "Nhìn thoáng qua bề ngoài (trông ngon, trông nặng) thì dùng 〜そうです của bài 43.",
+            "example": {
+              "jp": "おいしそうな ケーキですね。",
+              "vi": "Bánh trông ngon nhỉ."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Điều mình nhận thấy",
+            "Đoán"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "部屋[へや]の 電気[でんき]が 消[き]えて います。",
+                  "留守[るす]の *ようです*。"
+                ],
+                [
+                  "変[へん]な 音[おと]が します。",
+                  "エンジンが 故障[こしょう]した *ようです*。"
+                ],
+                [
+                  "だれも 食[た]べません。",
+                  "この 料理[りょうり]は まずい *ようです*。"
+                ],
+                [
+                  "毎日[まいにち] 歌[うた]って います。",
+                  "歌[うた]が 好[す]きな *ようです*。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l47-konyaku",
+      "title": {
+        "vi": "Tin vui ở công ty anh Tanaka"
+      },
+      "roles": [
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "知[し]って いる？ 課長[かちょう]が 婚約[こんやく]したそうだよ。",
+          "kana": "しって いる？ かちょうが こんやくしたそうだよ。",
+          "grammarIds": [
+            "sou-desu-denbun"
+          ],
+          "translation": {
+            "vi": "Em biết chưa? Nghe nói trưởng phòng đính hôn rồi đấy."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "えっ、 ほんとう？ 相手[あいて]は どんな 人[ひと]？",
+          "kana": "えっ、 ほんとう？ あいては どんな ひと？",
+          "translation": {
+            "vi": "Ơ, thật á? Người kia là ai thế?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "会社[かいしゃ]の 人[ひと]の 話[はなし]に よると、 大学[だいがく]で 科学[かがく]を 教[おし]えて いる 女性[じょせい]だそうだ。",
+          "kana": "かいしゃの ひとの はなしに よると、 だいがくで かがくを おしえて いる じょせいだそうだ。",
+          "grammarIds": [
+            "sou-desu-denbun"
+          ],
+          "translation": {
+            "vi": "Theo người trong công ty thì là một chị dạy khoa học ở đại học."
+          },
+          "vocabIds": [
+            "kagaku",
+            "ni-yoruto",
+            "josei"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "へえ、 どこで 知[し]り合[あ]ったの？",
+          "kana": "へえ、 どこで しりあったの？",
+          "translation": {
+            "vi": "Ồ, họ quen nhau ở đâu vậy?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "マラソンの 大会[たいかい]で 知[し]り合[あ]ったそうだよ。 課長[かちょう]、 このごろ とても 楽[たの]しい ようだ。",
+          "kana": "マラソンの たいかいで しりあったそうだよ。 かちょう、 このごろ とても たのしい ようだ。",
+          "grammarIds": [
+            "sou-desu-denbun",
+            "you-desu"
+          ],
+          "translation": {
+            "vi": "Nghe nói quen ở giải ma-ra-tông. Dạo này trưởng phòng có vẻ vui lắm."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "いいね。 お祝[いわ]いは もう 送[おく]った？",
+          "kana": "いいね。 おいわいは もう おくった？",
+          "translation": {
+            "vi": "Thích nhỉ. Anh gửi quà mừng chưa?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "l47-nioi",
+      "title": {
+        "vi": "Có mùi lạ trong tòa nhà"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さん、 変[へん]な においが しませんか。",
+          "kana": "おおかわさん、 へんな においが しませんか。",
+          "translation": {
+            "vi": "Chị Ookawa ơi, chị có thấy mùi lạ không ạ?"
+          },
+          "vocabIds": [
+            "nioi"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "しますね。 何[なに]か 燃[も]えて いる ようです。",
+          "kana": "しますね。 なにか もえて いる ようです。",
+          "grammarIds": [
+            "you-desu"
+          ],
+          "translation": {
+            "vi": "Có. Hình như có gì đang cháy."
+          },
+          "vocabIds": [
+            "suru-sense"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "外[そと]に 人[ひと]が 集[あつ]まって いますよ。 パトカーも 来[き]ました。",
+          "kana": "そとに ひとが あつまって いますよ。 パトカーも きました。",
+          "translation": {
+            "vi": "Bên ngoài người ta đang tụ tập kìa. Xe cảnh sát cũng đến rồi."
+          },
+          "vocabIds": [
+            "patokaa"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "どうも 近所[きんじょ]で 火事[かじ]が あった ようですね。 聞[き]いて 来[き]ます。",
+          "kana": "どうも きんじょで かじが あった ようですね。 きいて きます。",
+          "grammarIds": [
+            "you-desu"
+          ],
+          "translation": {
+            "vi": "Hình như gần đây có cháy. Chị ra hỏi xem."
+          },
+          "vocabIds": [
+            "doumo-seems"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "…… どうでしたか。 けがを した 人[ひと]は？",
+          "kana": "…… どうでしたか。 けがを した ひとは？",
+          "translation": {
+            "vi": "… Sao rồi chị? Có ai bị thương không?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "近所[きんじょ]の 人[ひと]に よると、 台所[だいどころ]の 火事[かじ]だったそうです。 救急車[きゅうきゅうしゃ]も 来[き]ましたが、 みんな 大丈夫[だいじょうぶ]だそうですよ。",
+          "kana": "きんじょの ひとに よると、 だいどころの かじだったそうです。 きゅうきゅうしゃも きましたが、 みんな だいじょうぶだそうですよ。",
+          "grammarIds": [
+            "sou-desu-denbun"
+          ],
+          "translation": {
+            "vi": "Theo người trong xóm thì cháy ở bếp. Xe cấp cứu có đến nhưng mọi người đều không sao."
+          },
+          "vocabIds": [
+            "kyuukyuusha",
+            "ni-yoruto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l47-nagaiki",
+      "title": {
+        "vi": "Chuyện sống lâu trong giờ học của thầy Mori"
+      },
+      "roles": [
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        },
+        {
+          "id": "mai",
+          "name": "マイ"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "この データに よると、 女性[じょせい]は 男性[だんせい]より 長生[ながい]きだそうです。",
+          "kana": "この データに よると、 じょせいは だんせいより ながいきだそうです。",
+          "grammarIds": [
+            "sou-desu-denbun"
+          ],
+          "translation": {
+            "vi": "Theo số liệu này thì phụ nữ sống lâu hơn nam giới."
+          },
+          "vocabIds": [
+            "deeta",
+            "ni-yoruto",
+            "josei",
+            "dansei"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "どうしてですか。",
+          "kana": "どうしてですか。",
+          "translation": {
+            "vi": "Vì sao ạ?"
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "いろいろな 実験[じっけん]を して いますが、 まだ 理由[りゆう]は はっきり わからないそうです。",
+          "kana": "いろいろな じっけんを して いますが、 まだ りゆうは はっきり わからないそうです。",
+          "grammarIds": [
+            "sou-desu-denbun"
+          ],
+          "translation": {
+            "vi": "Người ta đang làm nhiều thí nghiệm nhưng nghe nói vẫn chưa rõ lý do."
+          },
+          "vocabIds": [
+            "jikken"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "私[わたし]の 国[くに]でも 同[おな]じです。 祖母[そぼ]は 元気[げんき]ですが、 祖父[そふ]は もう 亡[な]くなりました。",
+          "kana": "わたしの くにでも おなじです。 そぼは げんきですが、 そふは もう なくなりました。",
+          "translation": {
+            "vi": "Ở nước em cũng vậy ạ. Bà em còn khỏe nhưng ông em mất rồi."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "そうですか。 おばあさんは いくつですか。",
+          "kana": "そうですか。 おばあさんは いくつですか。",
+          "translation": {
+            "vi": "Thế à. Bà em bao nhiêu tuổi rồi?"
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "八十五歳[はちじゅうごさい]です。 よく 笑[わら]うのが 体[からだ]に いい ようです。",
+          "kana": "はちじゅうごさいです。 よく わらうのが からだに いい ようです。",
+          "grammarIds": [
+            "you-desu"
+          ],
+          "translation": {
+            "vi": "85 tuổi ạ. Hình như hay cười thì tốt cho sức khỏe."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/odd-smell-hallway-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Hai người nhận thấy mùi lạ trong tòa nhà."
+    }
+  }
+}

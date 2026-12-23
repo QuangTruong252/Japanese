@@ -1,0 +1,40 @@
+{
+  "character": "洋",
+  "level": "n4",
+  "lesson": 39,
+  "meanings": {
+    "en": [
+      "ocean",
+      "Western"
+    ],
+    "vi": [
+      "biển lớn",
+      "phương Tây"
+    ]
+  },
+  "onyomi": [
+    "ヨウ"
+  ],
+  "kunyomi": [],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "洋服[ようふく]",
+      "meaning": {
+        "en": "Western clothes",
+        "vi": "Âu phục"
+      }
+    },
+    {
+      "word": "西洋[せいよう]",
+      "meaning": {
+        "en": "the West",
+        "vi": "phương Tây"
+      }
+    }
+  ],
+  "similar": [
+    "海"
+  ],
+  "hanviet": "DƯƠNG"
+}

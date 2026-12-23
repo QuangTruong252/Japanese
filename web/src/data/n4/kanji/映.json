@@ -1,0 +1,40 @@
+{
+  "character": "映",
+  "level": "n4",
+  "lesson": 31,
+  "meanings": {
+    "en": [
+      "to reflect",
+      "to project"
+    ],
+    "vi": [
+      "chiếu",
+      "phản chiếu"
+    ]
+  },
+  "onyomi": [
+    "エイ"
+  ],
+  "kunyomi": [
+    "うつ.る",
+    "うつ.す"
+  ],
+  "strokes": 9,
+  "examples": [
+    {
+      "word": "映画[えいが]",
+      "meaning": {
+        "en": "film",
+        "vi": "phim"
+      }
+    },
+    {
+      "word": "映画館[えいがかん]",
+      "meaning": {
+        "en": "cinema",
+        "vi": "rạp chiếu phim"
+      }
+    }
+  ],
+  "hanviet": "ÁNH"
+}

@@ -1,0 +1,734 @@
+{
+  "level": "n4",
+  "number": 35,
+  "title": {
+    "en": "If you do this, that will happen",
+    "vi": "Nếu thế này thì sẽ thế kia"
+  },
+  "jpTitle": "春[はる]に なれば、 桜[さくら]が 咲[さ]きます",
+  "description": {
+    "en": "The conditional form 〜ば, 〜なら for giving information on a topic, and 〜ば 〜ほど.",
+    "vi": "Thể điều kiện 〜ば; nói \"nếu là … thì\" bằng 〜なら; \"càng … càng …\" bằng 〜ば〜ほど."
+  },
+  "grammar": [
+    {
+      "id": "jouken-ba",
+      "title": {
+        "en": "〜ば — if",
+        "vi": "〜ば — Nếu … thì"
+      },
+      "pattern": {
+        "en": "V ば ／ A ければ、 〜",
+        "vi": "V ば ／ A ければ、 〜"
+      },
+      "slots": [
+        "V",
+        "A"
+      ],
+      "explanation": {
+        "en": "The conditional form states the condition needed for the main clause to hold.",
+        "vi": "Nêu điều kiện: có đủ điều đó thì việc sau mới xảy ra."
+      },
+      "examples": [
+        {
+          "jp": "この レバーを 引[ひ]けば、 いすが 動[うご]きます。",
+          "marks": [
+            {
+              "text": "レバーを 引[ひ]けば",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "If you pull this lever, the chair moves.",
+            "vi": "Kéo cần gạt này là ghế di chuyển."
+          }
+        },
+        {
+          "jp": "急[いそ]がなければ、 夜行[やこう]バスに 乗[の]れません。",
+          "marks": [
+            {
+              "text": "急[いそ]がなければ",
+              "slot": "V"
+            }
+          ],
+          "translation": {
+            "en": "If we don't hurry, we won't be able to catch the overnight bus.",
+            "vi": "Không nhanh lên thì không lên được xe buýt đêm."
+          }
+        },
+        {
+          "jp": "安[やす]ければ、 新[あたら]しい 炊飯器[すいはんき]を 買[か]いたいです。",
+          "marks": [
+            {
+              "text": "安[やす]ければ",
+              "slot": "A"
+            }
+          ],
+          "translation": {
+            "en": "If it's cheap, I'd like to buy a new rice cooker.",
+            "vi": "Nếu rẻ thì tôi muốn mua nồi cơm điện mới."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "Nhóm 1: 書[か]く → 書[か]*けば*",
+          "Nhóm 2: 食[た]べる → 食[た]べ*れば*",
+          "Nhóm 3: する → *すれば*、 来[く]る → 来[く]*れば*",
+          "A い: 安[やす]い → 安[やす]*ければ*",
+          "A な, N → *なら*"
+        ],
+        "usage": [
+          {
+            "text": "Hay dùng khi chỉ cách làm: làm thế này là được.",
+            "example": {
+              "jp": "ここを クリックすれば、 詳[くわ]しい 説明[せつめい]が 見[み]られます。",
+              "vi": "Nhấp vào đây là xem được giải thích chi tiết."
+            }
+          },
+          {
+            "text": "V + ば thì sau đó không nói ý muốn, lời nhờ, mệnh lệnh. Khi ấy dùng 〜たら.",
+            "compare": {
+              "right": "駅[えき]に 着[つ]いたら、 電話[でんわ]してください。",
+              "wrong": "駅[えき]に 着[つ]けば、 電話[でんわ]してください。"
+            }
+          },
+          {
+            "text": "Tính từ, ある và thể phủ định thì phía sau nói ý muốn, lời nhờ được.",
+            "example": {
+              "jp": "時間[じかん]が あれば、 手伝[てつだ]ってください。",
+              "vi": "Nếu có thời gian thì giúp tôi nhé."
+            }
+          },
+          {
+            "text": "いい đổi thành よければ, không phải いければ.",
+            "example": {
+              "jp": "天気[てんき]が よければ、 向[む]こうに 島[しま]が 見[み]えます。",
+              "vi": "Trời đẹp thì nhìn thấy hòn đảo ở phía bên kia."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Thể từ điển",
+            "Thể điều kiện"
+          ],
+          "groups": [
+            {
+              "label": "Nhóm 1: âm cuối u đổi thành e, thêm ば",
+              "rows": [
+                [
+                  "押[お]す",
+                  "押[お]*せば*"
+                ],
+                [
+                  "急[いそ]ぐ",
+                  "急[いそ]*げば*"
+                ],
+                [
+                  "待[ま]つ",
+                  "待[ま]*てば*"
+                ],
+                [
+                  "飲[の]む",
+                  "飲[の]*めば*"
+                ],
+                [
+                  "ある",
+                  "あ*れば*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 2: bỏ る, thêm れば",
+              "rows": [
+                [
+                  "見[み]る",
+                  "見[み]*れば*"
+                ],
+                [
+                  "付[つ]ける",
+                  "付[つ]け*れば*"
+                ]
+              ]
+            },
+            {
+              "label": "Nhóm 3",
+              "rows": [
+                [
+                  "する",
+                  "*すれば*"
+                ],
+                [
+                  "来[く]る",
+                  "来[く]*れば*"
+                ]
+              ]
+            },
+            {
+              "label": "Tính từ い: bỏ い, thêm ければ",
+              "rows": [
+                [
+                  "安[やす]い",
+                  "安[やす]*ければ*"
+                ],
+                [
+                  "いい",
+                  "*よければ*"
+                ]
+              ]
+            },
+            {
+              "label": "Phủ định: bỏ い của ない, thêm ければ",
+              "rows": [
+                [
+                  "行[い]かない",
+                  "行[い]かな*ければ*"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nara",
+      "title": {
+        "en": "N なら — if it's …",
+        "vi": "N なら — Nếu là … thì"
+      },
+      "pattern": {
+        "en": "N なら、 〜",
+        "vi": "N なら、 〜"
+      },
+      "slots": [
+        "N"
+      ],
+      "explanation": {
+        "en": "Takes up what the other person has mentioned and gives information or advice about it.",
+        "vi": "Người kia vừa nhắc tới chuyện gì, mình cho thông tin hoặc lời khuyên về đúng chuyện đó."
+      },
+      "examples": [
+        {
+          "jp": "スキー場[じょう]は どこが いいですか。…スキー場[じょう]なら、 志賀高原[しがこうげん]が いいです。",
+          "marks": [
+            {
+              "text": "スキー場[じょう]",
+              "slot": "N"
+            },
+            {
+              "text": "なら"
+            }
+          ],
+          "translation": {
+            "en": "Where's a good ski resort? — For skiing, Shiga Kogen is good.",
+            "vi": "Khu trượt tuyết nào hay nhỉ? — Khu trượt tuyết thì Shiga Kogen hay đấy."
+          }
+        },
+        {
+          "jp": "日本[にほん]の 歴史[れきし]の 本[ほん]なら、 図書館[としょかん]に たくさん ありますよ。",
+          "marks": [
+            {
+              "text": "日本[にほん]の 歴史[れきし]の 本[ほん]",
+              "slot": "N"
+            },
+            {
+              "text": "なら"
+            }
+          ],
+          "translation": {
+            "en": "If it's books on Japanese history you want, the library has plenty.",
+            "vi": "Sách lịch sử Nhật thì ở thư viện có nhiều đấy."
+          }
+        },
+        {
+          "jp": "土曜日[どようび]なら、 いっしょに 買[か]い物[もの]が できます。",
+          "marks": [
+            {
+              "text": "土曜日[どようび]",
+              "slot": "N"
+            },
+            {
+              "text": "なら"
+            }
+          ],
+          "translation": {
+            "en": "If it's Saturday, I can go shopping with you.",
+            "vi": "Nếu là thứ Bảy thì tôi đi mua sắm cùng bạn được."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "N + *なら*、 〜",
+          "A な (bỏ な) + *なら*、 〜"
+        ],
+        "usage": [
+          {
+            "text": "Khác với は: なら mang ý \"nếu bạn đang nói tới chuyện đó thì\".",
+            "example": {
+              "jp": "山[やま]登[のぼ]りなら、 田中[たなか]さんが 詳[くわ]しいですよ。",
+              "vi": "Leo núi thì anh Tanaka rành lắm."
+            }
+          },
+          {
+            "text": "Cũng là dạng điều kiện của danh từ và tính từ な ở phần 〜ば.",
+            "example": {
+              "jp": "あした 雨[あめ]なら、 うちで 本[ほん]を 読[よ]みます。",
+              "vi": "Nếu mai mưa thì tôi ở nhà đọc sách."
+            }
+          },
+          {
+            "text": "Không thêm だ trước なら.",
+            "compare": {
+              "right": "暇[ひま]なら、 手伝[てつだ]ってください。",
+              "wrong": "暇[ひま]だなら、 手伝[てつだ]ってください。"
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Người kia nói",
+            "Mình mách"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "温泉[おんせん]へ 行[い]きたいです。",
+                  "温泉[おんせん]*なら*、 箱根[はこね]が いいです。"
+                ],
+                [
+                  "地図[ちず]は ありますか。",
+                  "地図[ちず]*なら*、 駅[えき]に ありますよ。"
+                ],
+                [
+                  "日曜日[にちようび]は 暇[ひま]ですか。",
+                  "午後[ごご]*なら*、 時間[じかん]が あります。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ba-hodo",
+      "title": {
+        "en": "〜ば 〜ほど — the more … the more",
+        "vi": "〜ば 〜ほど — Càng … càng"
+      },
+      "pattern": {
+        "en": "V ば V ほど ／ A ければ A ほど",
+        "vi": "V ば V ほど ／ A ければ A ほど"
+      },
+      "slots": [
+        "V",
+        "A"
+      ],
+      "explanation": {
+        "en": "Says that as one thing increases or changes, another changes along with it.",
+        "vi": "Một điều tăng lên thì điều kia cũng tăng, giảm theo."
+      },
+      "examples": [
+        {
+          "jp": "この 歌[うた]は 聞[き]けば 聞[き]くほど 好[す]きに なります。",
+          "marks": [
+            {
+              "text": "聞[き]けば 聞[き]く",
+              "slot": "V"
+            },
+            {
+              "text": "ほど"
+            }
+          ],
+          "translation": {
+            "en": "The more I hear this song, the more I like it.",
+            "vi": "Bài hát này càng nghe càng thích."
+          }
+        },
+        {
+          "jp": "部屋[へや]は 広[ひろ]ければ 広[ひろ]いほど いいです。",
+          "marks": [
+            {
+              "text": "広[ひろ]ければ 広[ひろ]い",
+              "slot": "A"
+            },
+            {
+              "text": "ほど"
+            }
+          ],
+          "translation": {
+            "en": "The bigger the room, the better.",
+            "vi": "Phòng càng rộng càng tốt."
+          }
+        },
+        {
+          "jp": "日本語[にほんご]は 勉強[べんきょう]すれば するほど おもしろく なります。",
+          "marks": [
+            {
+              "text": "勉強[べんきょう]すれば する",
+              "slot": "V"
+            },
+            {
+              "text": "ほど"
+            }
+          ],
+          "translation": {
+            "en": "The more you study Japanese, the more interesting it gets.",
+            "vi": "Tiếng Nhật càng học càng thấy hay."
+          }
+        }
+      ],
+      "guide": {
+        "formulas": [
+          "V thể ば + V thể từ điển + *ほど*",
+          "A い*ければ* + A い + *ほど*",
+          "A な *なら* + A な*な* + *ほど*"
+        ],
+        "usage": [
+          {
+            "text": "Nhắc lại cùng một từ hai lần: lần đầu thể ば, lần sau để nguyên trước ほど.",
+            "compare": {
+              "right": "練習[れんしゅう]すれば するほど、 上手[じょうず]に なります。",
+              "wrong": "練習[れんしゅう]すれば、 上手[じょうず]に なるほど。"
+            }
+          },
+          {
+            "text": "Phần sau hay là いいです: càng … càng tốt.",
+            "example": {
+              "jp": "説明[せつめい]は 短[みじか]ければ 短[みじか]いほど いいです。",
+              "vi": "Giải thích càng ngắn càng tốt."
+            }
+          },
+          {
+            "text": "Phần sau hay dùng tính từ, hoặc 〜く/〜に なります.",
+            "example": {
+              "jp": "考[かんが]えれば 考[かんが]えるほど、 わからなく なります。",
+              "vi": "Càng nghĩ càng không hiểu."
+            }
+          }
+        ],
+        "table": {
+          "headers": [
+            "Từ",
+            "Càng … càng"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "読[よ]む",
+                  "読[よ]めば 読[よ]む *ほど* おもしろいです。"
+                ],
+                [
+                  "新[あたら]しい",
+                  "新[あたら]しければ 新[あたら]しい *ほど* 高[たか]いです。"
+                ],
+                [
+                  "簡単[かんたん]な",
+                  "簡単[かんたん]なら 簡単[かんたん]な *ほど* いいです。"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "l35-onsen",
+      "title": {
+        "vi": "Mai hỏi chị Ookawa nên đi suối nước nóng nào"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "ookawa",
+          "name": "大川[おおかわ]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "大川[おおかわ]さん、 連休[れんきゅう]に 温泉[おんせん]へ 行[い]きたいんですが、 どこが いいですか。",
+          "kana": "おおかわさん、 れんきゅうに おんせんへ いきたいんですが、 どこが いいですか。",
+          "translation": {
+            "vi": "Chị Ookawa ơi, kỳ nghỉ dài em muốn đi suối nước nóng, đi đâu thì hay ạ?"
+          }
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "温泉[おんせん]なら、 草津[くさつ]が いいですよ。 近[ちか]くに スキー場[じょう]も あります。",
+          "kana": "おんせんなら、 くさつが いいですよ。 ちかくに スキーじょうも あります。",
+          "grammarIds": [
+            "nara"
+          ],
+          "translation": {
+            "vi": "Suối nước nóng thì Kusatsu hay đấy. Gần đó còn có khu trượt tuyết nữa."
+          },
+          "vocabIds": [
+            "kii",
+            "sukiijou",
+            "kusatsu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "草津[くさつ]まで どうやって 行[い]けば いいですか。",
+          "kana": "くさつまで どうやって いけば いいですか。",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Đi tới Kusatsu bằng cách nào ạ?"
+          },
+          "vocabIds": [
+            "kusatsu"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "夜行[やこう]バスに 乗[の]れば、 朝[あさ] 早[はや]く 着[つ]きます。 新幹線[しんかんせん]より 安[やす]いですよ。",
+          "kana": "やこうバスに のれば、 あさ はやく つきます。 しんかんせんより やすいですよ。",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Đi xe buýt đêm thì sáng sớm là tới. Rẻ hơn Shinkansen đấy."
+          },
+          "vocabIds": [
+            "yakoubasu"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "それなら、 夜行[やこう]バスに します。 予約[よやく]は 早[はや]い ほうが いいですか。",
+          "kana": "それなら、 やこうバスに します。 よやくは はやい ほうが いいですか。",
+          "translation": {
+            "vi": "Vậy em đi xe buýt đêm. Có nên đặt sớm không ạ?"
+          },
+          "vocabIds": [
+            "sorenara",
+            "yakoubasu"
+          ]
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "ええ、 早[はや]ければ 早[はや]いほど 安[やす]く なります。 旅行社[りょこうしゃ]に 聞[き]けば、 詳[くわ]しい ことが わかりますよ。",
+          "kana": "ええ、 はやければ はやいほど やすく なります。 りょこうしゃに きけば、 くわしい ことが わかりますよ。",
+          "grammarIds": [
+            "ba-hodo",
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Ừ, càng sớm càng rẻ. Hỏi công ty du lịch thì biết chi tiết."
+          },
+          "vocabIds": [
+            "ryokousha",
+            "kuwashii"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "ありがとう ございます。 すぐ 調[しら]べます。",
+          "kana": "ありがとう ございます。 すぐ しらべます。",
+          "translation": {
+            "vi": "Em cảm ơn chị. Em tra ngay ạ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l35-pasokon",
+      "title": {
+        "vi": "Anh Tanaka chỉ Mai cài phần mềm"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "tanaka",
+          "name": "田中[たなか]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "この ソフト、 どう すれば いいの？",
+          "kana": "この ソフト、 どう すれば いいの？",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Phần mềm này phải làm sao đây anh?"
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ここに 名前[なまえ]を 入力[にゅうりょく]して、 青[あお]い ボタンを クリックすれば いいよ。",
+          "kana": "ここに なまえを にゅうりょくして、 あおい ボタンを クリックすれば いいよ。",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Em nhập tên vào đây rồi nhấp nút màu xanh là được."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "うん。 …… 何[なに]も 変[か]わらないよ。",
+          "kana": "うん。 …… なにも かわらないよ。",
+          "translation": {
+            "vi": "Vâng. … Có gì thay đổi đâu."
+          }
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "ふりがなも 必要[ひつよう]だよ。 正[ただ]しく 入力[にゅうりょく]しなければ、 動[うご]かないんだ。",
+          "kana": "ふりがなも ひつようだよ。 ただしく にゅうりょくしなければ、 うごかないんだ。",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Phải có cả cách đọc nữa. Không nhập đúng thì nó không chạy."
+          },
+          "vocabIds": [
+            "furigana",
+            "hitsuyou"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "あ、 動[うご]いた！ ほんとうに 詳[くわ]しいね。",
+          "kana": "あ、 うごいた！ ほんとうに くわしいね。",
+          "translation": {
+            "vi": "A, chạy rồi! Anh rành thật đấy."
+          },
+          "vocabIds": [
+            "kuwashii"
+          ]
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "パソコンなら、 何[なん]でも 聞[き]いて。",
+          "kana": "パソコンなら、 なんでも きいて。",
+          "grammarIds": [
+            "nara"
+          ],
+          "translation": {
+            "vi": "Máy tính thì cứ hỏi anh."
+          }
+        }
+      ]
+    },
+    {
+      "id": "l35-kotowaza",
+      "title": {
+        "vi": "Thầy Mori giải thích một câu tục ngữ"
+      },
+      "roles": [
+        {
+          "id": "mai",
+          "name": "マイ"
+        },
+        {
+          "id": "mori",
+          "name": "森[もり]"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 「朱[しゅ]に 交[まじ]われば 赤[あか]く なる」は どういう 意味[いみ]ですか。",
+          "kana": "せんせい、 「しゅに まじわれば あかく なる」は どういう いみですか。",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Thưa thầy, \"朱に 交われば 赤く なる\" nghĩa là gì ạ?"
+          },
+          "vocabIds": [
+            "shu"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "友達[ともだち]との 関係[かんけい]の ことわざです。 朱[しゅ]は 赤[あか]い 色[いろ]です。",
+          "kana": "ともだちとの かんけいの ことわざです。 しゅは あかい いろです。",
+          "translation": {
+            "vi": "Đó là câu tục ngữ về quan hệ bạn bè. 朱 là màu đỏ."
+          },
+          "vocabIds": [
+            "shu",
+            "kotowaza",
+            "kankei"
+          ]
+        },
+        {
+          "speaker": "mai",
+          "jp": "赤[あか]い 物[もの]の 近[ちか]くに いれば、 自分[じぶん]も 赤[あか]く なりますね。",
+          "kana": "あかい ものの ちかくに いれば、 じぶんも あかく なりますね。",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Ở gần thứ màu đỏ thì mình cũng đỏ theo nhỉ."
+          }
+        },
+        {
+          "speaker": "mori",
+          "jp": "そうです。 いい 人[ひと]と 仲[なか]よくすれば、 自分[じぶん]も よく なるという 意味[いみ]です。",
+          "kana": "そうです。 いい ひとと なかよくすれば、 じぶんも よく なるという いみです。",
+          "grammarIds": [
+            "jouken-ba"
+          ],
+          "translation": {
+            "vi": "Đúng rồi. Nghĩa là chơi thân với người tốt thì mình cũng tốt lên."
+          }
+        },
+        {
+          "speaker": "mai",
+          "jp": "ベトナムにも 同[おな]じ ことわざが あります。 ことわざは 知[し]れば 知[し]るほど おもしろいですね。",
+          "kana": "ベトナムにも おなじ ことわざが あります。 ことわざは しれば しるほど おもしろいですね。",
+          "grammarIds": [
+            "ba-hodo"
+          ],
+          "translation": {
+            "vi": "Việt Nam cũng có câu tục ngữ y như vậy. Tục ngữ càng biết nhiều càng thấy hay ạ."
+          },
+          "vocabIds": [
+            "kotowaza"
+          ]
+        },
+        {
+          "speaker": "mori",
+          "jp": "そうですね。 …… もう 時間[じかん]ですね。 きょうは これで 終[お]わりましょう。",
+          "kana": "そうですね。 …… もう じかんですね。 きょうは これで おわりましょう。",
+          "translation": {
+            "vi": "Đúng thế. … Hết giờ rồi. Hôm nay mình dừng ở đây nhé."
+          },
+          "vocabIds": [
+            "korede-owarimashou"
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [],
+  "verification": "unverified",
+  "cover": {
+    "src": "/assets/illustrations/scenes/mountain-onsen-advice-v1.webp",
+    "width": 800,
+    "height": 600,
+    "alt": {
+      "vi": "Mai hỏi chị Ookawa nên đi suối nước nóng nào."
+    }
+  }
+}

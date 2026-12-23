@@ -1,0 +1,41 @@
+{
+  "character": "工",
+  "level": "n4",
+  "lesson": 38,
+  "meanings": {
+    "en": [
+      "craft",
+      "construction"
+    ],
+    "vi": [
+      "thợ",
+      "công trình"
+    ]
+  },
+  "onyomi": [
+    "コウ",
+    "ク"
+  ],
+  "kunyomi": [],
+  "strokes": 3,
+  "examples": [
+    {
+      "word": "工場[こうじょう]",
+      "meaning": {
+        "en": "factory",
+        "vi": "nhà máy"
+      }
+    },
+    {
+      "word": "工事[こうじ]",
+      "meaning": {
+        "en": "construction work",
+        "vi": "công trình"
+      }
+    }
+  ],
+  "similar": [
+    "土"
+  ],
+  "hanviet": "CÔNG"
+}

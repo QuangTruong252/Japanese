@@ -16,9 +16,9 @@ import {
 } from './lookup.ts';
 import { isLessonNumber, LAST_LESSON, LAST_N5_LESSON } from './lesson-range.ts';
 
-test('getAllKanji trả về đủ 169 chữ N5 và 21 chữ N4', () => {
+test('getAllKanji trả về đủ 169 chữ N5 và 66 chữ N4', () => {
   const kanjiList = getAllKanji();
-  assert.equal(kanjiList.length, 169 + 21);
+  assert.equal(kanjiList.length, 169 + 66);
   
   for (const k of kanjiList) {
     assert.ok(k.character, 'Phải có character');
@@ -45,9 +45,9 @@ test('getKanjiByChar tìm đúng chữ Hán hoặc trả về undefined', () => 
   assert.equal(notFound, undefined);
 });
 
-test('getAllVerbs trả về đủ 183 động từ với đầy đủ thể', () => {
+test('getAllVerbs trả về đủ 434 động từ với đầy đủ thể', () => {
   const verbs = getAllVerbs();
-  assert.equal(verbs.length, 156 + 27);
+  assert.equal(verbs.length, 156 + 278);
 
   const au = verbs.find((v) => v.dictionary === 'あう');
   assert.ok(au);
@@ -201,7 +201,7 @@ interface VocabWordEntry {
 
 test('mọi động từ có nghĩa tiếng Việt khớp chính xác với vocab tương ứng', () => {
   const allVerbs = getAllVerbs();
-  assert.equal(allVerbs.length, 156 + 27);
+  assert.equal(allVerbs.length, 156 + 278);
 
   const vocabByLesson = new Map<number, VocabWordEntry[]>();
   for (let l = 1; l <= LAST_LESSON; l++) {

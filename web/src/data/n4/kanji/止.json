@@ -1,0 +1,49 @@
+{
+  "character": "止",
+  "level": "n4",
+  "lesson": 29,
+  "meanings": {
+    "en": [
+      "to stop"
+    ],
+    "vi": [
+      "dừng",
+      "ngừng"
+    ]
+  },
+  "onyomi": [
+    "シ"
+  ],
+  "kunyomi": [
+    "と.まる",
+    "と.める"
+  ],
+  "strokes": 4,
+  "examples": [
+    {
+      "word": "止[と]まる",
+      "meaning": {
+        "en": "to stop",
+        "vi": "dừng"
+      }
+    },
+    {
+      "word": "止[と]める",
+      "meaning": {
+        "en": "to stop, to park",
+        "vi": "dừng (xe)"
+      }
+    },
+    {
+      "word": "中止[ちゅうし]",
+      "meaning": {
+        "en": "cancellation",
+        "vi": "hủy bỏ"
+      }
+    }
+  ],
+  "similar": [
+    "正"
+  ],
+  "hanviet": "CHỈ"
+}
