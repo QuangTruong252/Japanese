@@ -1,6 +1,7 @@
 import type { ConjugationMeta, Lesson, QuestionItem, VocabWord } from '../types/index.ts';
 import verbsN5 from '../data/n5/verbs/verbs.json' with { type: 'json' };
 import verbsN4 from '../data/n4/verbs/verbs.json' with { type: 'json' };
+import { normalizeJapaneseInput } from './japanese.ts';
 import { shuffle } from './practice.ts';
 
 interface RawVerb {
@@ -375,6 +376,61 @@ function verbDistractors(v: RawVerb, form: VerbFormId, answer: string): string[]
   }
 
   return uniqueDistractors(answer, candidates);
+}
+
+/** Đuôi nối thẳng vào thể ます khi chia động từ nhóm 1 như nhóm 2: かき → かきて. */
+const AS_GROUP_2: Partial<Record<string, string>> = {
+  te: 'て', ta: 'た', nai: 'ない', nakatta: 'なかった', dictionary: 'る', potential: 'られる', volitional: 'よう',
+  imperative: 'ろ', ba: 'れば', passive: 'られる', causative: 'させる', sonkei: 'られます',
+};
+
+/**
+ * Đuôi khi chia nhóm 2 như nhóm 1, tức coi る như của 帰る: たべ → たべって. Không có thể khả năng, vì 食べれる
+ * nhiều người Nhật vẫn nói nên không chắc là nhầm nhóm; các thể khác vắng mặt vì cách này ra đúng đáp án.
+ * Lỗi coi おきます như かきます (→ おく, おいて) không được nhận ra ở đây.
+ */
+const AS_GROUP_1: Partial<Record<string, string>> = {
+  te: 'って', ta: 'った', nai: 'らない', nakatta: 'らなかった', volitional: 'ろう', imperative: 'れ', causative: 'らせる',
+};
+
+export interface ConjugationGroupCheck {
+  kind: 'verb' | 'adjective';
+  /** Bên của đáp án: 0 là nhóm 1 hoặc tính từ い, 1 là nhóm 2 hoặc tính từ な. */
+  side: 0 | 1;
+  /** true: chia theo luật của bên kia; false: chia đúng. */
+  mixedUp: boolean;
+}
+
+/**
+ * Câu trả lời `given` của một câu `conj-*` là đúng hay chia theo luật của nhóm kia. Trả null khi không kết luận được:
+ * sai kiểu khác, nhóm 3, hoặc thể mà hai nhóm chia ra giống nhau (はなして vừa là đáp án vừa là はなし + て).
+ */
+export function checkConjugationGroup(questionId: string, answer: string, given: string): ConjugationGroupCheck | null {
+  const right = normalizeJapaneseInput(answer);
+  const typed = normalizeJapaneseInput(given);
+  if (/^conj-l\d+-adj-/.test(questionId)) {
+    // Mã câu không ghi loại tính từ nên đọc từ đuôi của đáp án. Thử な trước: じゃなかった cũng kết thúc bằng かった.
+    const na = /^(.+?)(?:じゃ(?:ない|なかった|ありません(?:でした)?)|でした|だった)$/.exec(right)?.[1];
+    const stem = na ?? /^(.+?)(?:くない|くなかった|かった)(?:です)?$/.exec(right)?.[1];
+    if (!stem) return null;
+    const side = na ? 1 : 0;
+    if (typed === right) return { kind: 'adjective', side, mixedUp: false };
+    // きれい, きらい hay bị coi là tính từ い nên người học bỏ luôn い: きれくない.
+    const bases = na ? [stem, ...(stem.endsWith('い') ? [stem.slice(0, -1)] : [])] : [`${stem}い`, ...(stem === 'よ' ? ['いい'] : [])];
+    const otherEnding = na ? /^(?:く|かった)/ : /^(?:じゃ|でした|だった)/;
+    const mixedUp = bases.some((base) => typed.startsWith(base) && otherEnding.test(typed.slice(base.length)));
+    return mixedUp ? { kind: 'adjective', side, mixedUp } : null;
+  }
+
+  const [, id, form] = /^conj-l\d+-(.+)-([a-z]+)-(?:mc|cloze)$/.exec(questionId) ?? [];
+  const verb = VERBS.find((v) => v.id === id);
+  if (!verb || !form || verb.group === 3) return null;
+  const ending = (verb.group === 1 ? AS_GROUP_2 : AS_GROUP_1)[form];
+  // Lịch sử cũ có thể trỏ tới mã động từ đã đổi nội dung: đáp án không còn khớp thì không suy ra gì.
+  if (!ending || normalizeJapaneseInput(verbAnswer(verb, form as VerbFormId)) !== right) return null;
+  const wrong = normalizeJapaneseInput(`${verbStem(verb)}${ending}`);
+  if (wrong === right || (typed !== right && typed !== wrong)) return null;
+  return { kind: 'verb', side: verb.group === 1 ? 0 : 1, mixedUp: typed === wrong };
 }
 
 function isEligibleAdj(w: VocabWord): boolean {

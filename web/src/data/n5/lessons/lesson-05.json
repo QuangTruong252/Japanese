@@ -454,6 +454,13 @@
           },
           {
             "text": "と ở bài 4 nghĩa là \"và\", nối hai danh từ. と ở đây nghĩa là \"cùng với\", đi với động từ."
+          },
+          {
+            "text": "Người đi cùng mình thì đi với と, không đi với に. に ở bài 4 đi với giờ và ngày.",
+            "compare": {
+              "right": "家族[かぞく]と 日本[にほん]へ 来[き]ました。",
+              "wrong": "家族[かぞく]に 日本[にほん]へ 来[き]ました。"
+            }
           }
         ]
       },

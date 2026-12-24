@@ -238,7 +238,7 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | `/luyen-tap/nghe-hieu/phien` | **v3** — G2 đã duyệt | `design/bai-tap/mockup-v2-nghe-hieu.png`, `mockup-v2-nghe-hieu-dung.png` |
 | Phản hồi ghép cặp (khối cặp sai trong phản hồi, kết quả phiên, Điểm yếu) | **v3** — G2 đã duyệt | `design/luyen-tap/mockup-matching-feedback-{A,B}.png` |
 | `/luyen-tap`, `/luyen-tap/bai-tap`, `/luyen-tap/hoi-thoai` | **v3** — nav và tách màn mobile G1 đã duyệt 2026-10-27, chờ review G2 | `design/navigation/` |
-| `/on-tap`, `/on-tap/diem-yeu` | **v3** — G2 đã duyệt | `design/on-tap/` |
+| `/on-tap`, `/on-tap/diem-yeu` | **v3** — G2 đã duyệt. Khối "Hay nhầm" và chi tiết cặp (`?pair=`) ở Điểm yếu: đã code 24/12/2026, không có mockup ảnh, chờ G2 | `design/on-tap/` |
 | `/luyen-tap/phien`, `/on-tap/phien` | **v3** — G2 đã duyệt | `design/phien/` |
 | `/luyen-viet`, `/luyen-viet/phien` | **v3** — kana và kanji: G2 đã duyệt 2026-10-21 | `design/luyen-viet/` |
 | `/nghe-moi-ngay`, `/nghe-moi-ngay/phien` | **v3** — đã triển khai, chờ người dùng review G2 | — |
