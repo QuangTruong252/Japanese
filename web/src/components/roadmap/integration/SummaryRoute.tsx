@@ -5,6 +5,7 @@ import type { ComponentType } from 'react';
 import { BlockSkeleton, ErrorNotice, TopBar } from '@/components/roadmap/main/shared';
 import { useRoadmap, type ProgressPanelProps } from '@/components/roadmap/Provider';
 import { useRoadmapEnv } from '@/components/roadmap/Root';
+import { BackupReminder } from '@/components/settings/BackupReminder';
 import { summarize } from '@/lib/roadmap-progress';
 import { saveWeeklyAssessment, weekScope } from '@/lib/roadmap-weekly-write';
 import { useHistory } from './hooks';
@@ -43,10 +44,14 @@ export function SummaryRoute({ week }: { week: number }) {
   // Tuần chưa đến: để panel tự khóa bằng progress của tuần hiện tại (progress.week < week).
   const progress = summarize(hist.history, today, scope === 'future' ? undefined : week);
   return shell(
-    <Panel
-      day={today} week={week} history={hist.history} progress={progress}
-      onSave={a => saveWeeklyAssessment(rm.actions, a, env.preview ? env.now : new Date().toISOString())} onClose={() => env.go('/lo-trinh?tuan=' + week)} onReload={hist.reload}
-      empty={false} busy={hist.status === 'ready' && hist.refreshing} error={null}
-    />,
+    <>
+      <Panel
+        day={today} week={week} history={hist.history} progress={progress}
+        onSave={a => saveWeeklyAssessment(rm.actions, a, env.preview ? env.now : new Date().toISOString())} onClose={() => env.go('/lo-trinh?tuan=' + week)} onReload={hist.reload}
+        empty={false} busy={hist.status === 'ready' && hist.refreshing} error={null}
+      />
+      {/* Bản thử dùng dữ liệu mẫu, còn nút này xuất dữ liệu thật của máy. */}
+      {!env.preview && <div className="mt-8"><BackupReminder /></div>}
+    </>,
   );
 }

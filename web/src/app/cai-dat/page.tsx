@@ -44,13 +44,14 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
-  createExportData,
-  downloadExportFile,
   executeImport,
   wipeAllLocalData,
   parseAndValidateImport,
+  saveBackup,
   type ParsedImportData,
 } from '@/lib/backup';
+import { lastBackupText, readLastBackup, subscribeLastBackup } from '@/lib/backup-status';
+import { readWeek0, serverWeek0, subscribeWeek0 } from '@/lib/week0-storage';
 import { db } from '@/lib/db';
 import { audioCredits } from '@/lib/audio-clip';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
@@ -108,7 +109,11 @@ export default function SettingsPage() {
   const writingExtra = writingCount > 0 ? `, ${writingCount} chữ luyện viết` : '';
   const audioCount = useLiveQuery(() => (AUDIO_IMPORT_ENABLED ? db.audioFiles.count() : 0), []) ?? 0;
 
+  const lastBackup = useSyncExternalStore(subscribeLastBackup, readLastBackup, () => null);
+  const week0 = useSyncExternalStore(subscribeWeek0, readWeek0, serverWeek0);
+
   // 3. Trạng thái Export / Import / Wipe
+  const [isExporting, setIsExporting] = useState(false);
   const [notification, setNotification] = useState<SettingsNotice | null>(null);
 
   // Hộp thoại xem trước Import
@@ -126,9 +131,9 @@ export default function SettingsPage() {
 
   // 4. Xử lý xuất file JSON
   const handleExport = async () => {
+    setIsExporting(true);
     try {
-      const data = await createExportData();
-      downloadExportFile(data);
+      if ((await saveBackup()) === 'cancelled') return;
       setNotification({
         type: 'success',
         message: 'Đã xuất file tiến độ học tập thành công.',
@@ -138,6 +143,8 @@ export default function SettingsPage() {
         type: 'error',
         message: 'Không thể xuất file. Vui lòng thử lại sau.',
       });
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -197,7 +204,7 @@ export default function SettingsPage() {
 
       setNotification({
         type: 'success',
-        message: `Đã nhập thành công ${result.reviewCount} mục ôn tập${result.writingCount > 0 ? `, ${result.writingCount} chữ luyện viết` : ''}${result.dictationCount > 0 ? `, ${result.dictationCount} bài nghe` : ''}${result.translationCount > 0 ? `, ${result.translationCount} lượt dịch` : ''}${result.readingCount > 0 ? `, ${result.readingCount} phiên đọc` : ''}${result.readingDuplicates > 0 ? ` (bỏ qua ${result.readingDuplicates} phiên đọc trùng)` : ''} và ${result.sessionCount} phiên luyện tập (${mode === 'replace' ? 'chế độ Thay thế' : 'chế độ Gộp'}).`,
+        message: `Đã nhập thành công ${result.reviewCount} mục ôn tập${result.writingCount > 0 ? `, ${result.writingCount} chữ luyện viết` : ''}${result.dictationCount > 0 ? `, ${result.dictationCount} bài nghe` : ''}${result.translationCount > 0 ? `, ${result.translationCount} lượt dịch` : ''}${result.readingCount > 0 ? `, ${result.readingCount} phiên đọc` : ''}${result.readingDuplicates > 0 ? ` (bỏ qua ${result.readingDuplicates} phiên đọc trùng)` : ''} và ${result.sessionCount} phiên luyện tập (${mode === 'replace' ? 'chế độ Thay thế' : 'chế độ Gộp'}).${result.week0Saved ? '' : ' Chưa lưu được kết quả kiểm tra tuần 1.'}`,
       });
       setImportPreview(null);
       setConfirmReplaceOpen(false);
@@ -240,7 +247,11 @@ export default function SettingsPage() {
     );
   }
 
-  const hasAnyData = roadmapCount > 0 || reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0 || bookmarksCount > 0;
+  const skippedCount = importPreview
+    ? importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0) + (importPreview.skippedWeek0Count ?? 0)
+    : 0;
+  const hasAnyData = roadmapCount > 0 || reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0 || bookmarksCount > 0
+    || week0.result !== null || week0.test !== null || Object.keys(week0.ratings).length > 0;
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 pb-28 md:max-w-3xl md:px-6 md:pb-12 lg:max-w-[1100px] lg:px-8">
@@ -419,8 +430,8 @@ export default function SettingsPage() {
           <ActionRow
             icon={<CloudUpload />}
             title="Sao lưu dữ liệu"
-            detail={`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}${bookmarksExtra}${roadmapCount > 0 ? ' · Lộ trình' : ''}`}
-            disabled={!hasAnyData}
+            detail={<>{`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}${bookmarksExtra}${roadmapCount > 0 ? ' · Lộ trình' : ''}`}<span className="block">{lastBackupText(lastBackup)}</span></>}
+            disabled={!hasAnyData || isExporting}
             onClick={handleExport}
           />
           <ActionRow
@@ -561,11 +572,11 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0) > 0 && (
+              {skippedCount > 0 && (
                 <div className="flex items-start gap-2 rounded-xl border border-warning/40 bg-card p-3 text-sm text-foreground">
                   <AlertCircle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
                   <span>
-                    {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0)} bản
+                    {skippedCount} bản
                     ghi không đọc được và sẽ bị bỏ qua.
                   </span>
                 </div>
