@@ -13,6 +13,7 @@ hiện; không bịa số trang hay liên kết audio.
 - Kho câu Dịch phản xạ (mốc bài, từ khóa, cách sinh lại): [`translation.md`](translation.md).
 - Bài Luyện đọc (soạn draft, kiểm, phát hành): [`reading.md`](reading.md).
 - `drills.json`: câu kiểu sách của phần "Trợ từ & câu" (điền, ghép, xếp), đọc qua `lib/drills-data.ts`. `comprehension.json`: mục Nghe hiểu (văn bản hoặc lời thoại `lines`, câu hỏi chọn hoặc nhập số), đọc qua `lib/comprehension-data.ts`. Cả hai kiểm phạm vi bằng `drills-data.test.ts` / `comprehension-data.test.ts`.
+- `hanviet-guess.json` (ngay trong `web/src/data/`): `clues` là gợi ý đoán nghĩa cho từ bài 26 trở đi (mỗi phần chữ Hán trỏ tới một từ bài trước, dạng `bài:id`), `traps` là nghĩa dễ hiểu nhầm theo âm Hán Việt (không ngoặc kép, không dấu chấm). Đọc qua `lib/hanviet-guess.ts`, kiểm bằng `hanviet-guess.test.ts`.
 - Nhân vật (canon, xưng hô, thêm nhân vật mới): [`characters.md`](characters.md). Đọc trước khi soạn hội thoại hay bài đọc.
 
 ## Tiếng Nhật
