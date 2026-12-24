@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Trước khi ngủ tôi đánh răng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/brushing-teeth-morning-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai đánh răng bên bồn rửa mặt."
+        }
       }
     },
     {
@@ -302,6 +310,14 @@
         "translation": {
           "vi": "Hãy đọc hướng dẫn trước khi dùng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/instruction-book-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "sách hướng dẫn sử dụng"
+        }
       }
     },
     {
@@ -355,6 +371,14 @@
         "kana": "やじるしの ほうへ あるいてください。",
         "translation": {
           "vi": "Hãy đi theo hướng mũi tên."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/arrow-sign-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "dấu mũi tên"
         }
       }
     },
@@ -502,6 +526,14 @@
         "translation": {
           "vi": "Xì dầu ở trong bếp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/soy-sauce-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "xì dầu"
+        }
       }
     },
     {
@@ -518,6 +550,14 @@
         "kana": "にくに ソースを かけました。",
         "translation": {
           "vi": "Tôi rưới nước xốt lên thịt."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sauce-worcestershire-sauce-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nước xốt"
         }
       }
     },
@@ -536,6 +576,14 @@
         "kana": "きょうは おきゃくさんが おおいです。",
         "translation": {
           "vi": "Hôm nay đông khách."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/shop-clerk-assisting-customer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Khách hàng đứng trước quầy trò chuyện với nhân viên cửa hàng."
         }
       }
     },
@@ -605,6 +653,14 @@
         "kana": "いちど さどうを ならいたいです。",
         "translation": {
           "vi": "Tôi muốn học trà đạo một lần."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tea-ceremony-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người phụ nữ mặc kimono pha trà trong buổi trà đạo."
         }
       }
     },
@@ -756,6 +812,14 @@
         "translation": {
           "vi": "Cơm oyako làm từ thịt gà và trứng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rice-topped-with-chicken-and-egg-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cơm bát thịt gà và trứng"
+        }
       }
     },
     {
@@ -773,6 +837,14 @@
         "kana": "りょうりの ざいりょうを かいに いきます。",
         "translation": {
           "vi": "Tôi đi mua nguyên liệu nấu ăn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ingredients-materials-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nguyên liệu"
         }
       }
     },
@@ -843,6 +915,14 @@
         "kana": "たまねぎと たまごで りょうりを つくります。",
         "translation": {
           "vi": "Tôi nấu món ăn từ hành tây và trứng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/onion-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "hành tây"
         }
       }
     },
@@ -915,6 +995,14 @@
         "translation": {
           "vi": "Cho nước vào nồi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pan-pot-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cái nồi"
+        }
       }
     },
     {
@@ -932,6 +1020,14 @@
         "kana": "ひを けしてから でかけます。",
         "translation": {
           "vi": "Tắt bếp rồi tôi mới ra ngoài."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fire-heat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "lửa"
         }
       }
     },
@@ -1045,6 +1141,14 @@
         "kana": "どんぶりに ごはんを いれます。",
         "translation": {
           "vi": "Cho cơm vào bát to."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rice-bowl-large-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "bát to đựng cơm"
         }
       }
     },

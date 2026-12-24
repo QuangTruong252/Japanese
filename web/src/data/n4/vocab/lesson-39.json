@@ -618,6 +618,14 @@
         "translation": {
           "vi": "Tôi đã thay khăn tắm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/towel-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "khăn mặt, khăn tắm"
+        }
       }
     },
     {
@@ -634,6 +642,14 @@
         "kana": "せっけんで てを あらいます。",
         "translation": {
           "vi": "Tôi rửa tay bằng xà phòng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/soap-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "xà phòng"
         }
       }
     },
@@ -739,6 +755,14 @@
         "kana": "トラックが とまって います。",
         "translation": {
           "vi": "Có chiếc xe tải đang đỗ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/truck-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "xe tải"
         }
       }
     },

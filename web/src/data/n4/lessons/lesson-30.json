@@ -152,6 +152,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/festive-pictorial-poster-depicting-lanterns-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trên tường có dán áp phích lễ hội."
+        }
       }
     },
     {
@@ -274,6 +282,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-hurriedly-cleaning-room-before-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trước khi bạn đến, tôi dọn phòng sẵn."
         }
       }
     },
@@ -404,6 +420,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/snowflakes-still-falling-beyond-warm-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Bên ngoài tuyết vẫn đang rơi."
+        }
       }
     }
   ],
@@ -506,7 +530,15 @@
             "vi": "Vâng, hôm nay em sẽ mua sẵn."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/emergency-bag-ready-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa cho Mai xem túi đồ khẩn cấp."
+        }
+      }
     },
     {
       "id": "l30-kaigishitsu",
@@ -625,7 +657,15 @@
             "motono-tokoro"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/office-workers-arranging-chairs-documents-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chuẩn bị phòng họp"
+        }
+      }
     },
     {
       "id": "l30-yume",
@@ -697,7 +737,15 @@
             "vi": "Nhưng chưa kịp ăn thì tỉnh mất."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/waking-from-unusual-dream-cozy-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Giấc mơ lạ của Mai"
+        }
+      }
     }
   ],
   "references": [],

@@ -140,6 +140,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-woman-offering-carry-heavy-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trông nặng quá ạ. Để tôi xách cho nhé?"
+        }
       }
     },
     {
@@ -253,6 +261,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-professional-arranging-formal-visit-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thưa thầy, 3 giờ chiều mai em sẽ đến ạ."
         }
       }
     },
@@ -369,6 +385,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/introducing-herself-with-polite-acquaintances-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Rất vui được gặp quý vị. Tôi tên là Mai."
+        }
       }
     }
   ],
@@ -457,7 +481,15 @@
             "kokorokara"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/contest-winner-interview-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai được phỏng vấn sau khi thắng cuộc thi."
+        }
+      }
     },
     {
       "id": "l50-orei",
@@ -539,7 +571,15 @@
             "vi": "Vui quá. Thầy đợi em nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/gratefully-calling-professor-after-speech-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai gọi điện cảm ơn thầy Mori"
+        }
+      }
     },
     {
       "id": "l50-annai",
@@ -634,7 +674,15 @@
             "vi": "Cảm ơn chị. Tôi hiểu rồi."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-woman-volunteering-museum-guide-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa làm tình nguyện, dẫn khách đi thăm bảo tàng"
+        }
+      }
     }
   ],
   "references": [],

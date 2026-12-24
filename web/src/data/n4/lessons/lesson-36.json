@@ -122,6 +122,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-back-classroom-asking-teacher-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hãy viết chữ to để nhìn cho rõ."
+        }
       }
     },
     {
@@ -248,6 +256,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-delighted-finally-enjoy-slice-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mãi rồi tôi cũng ăn được sashimi."
+        }
       }
     },
     {
@@ -370,6 +386,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-foreign-student-practicing-conversation-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi cố nói tiếng Nhật nhiều nhất có thể."
+        }
       }
     }
   ],
@@ -463,7 +487,15 @@
             "vi": "Hay đấy. Bắt đầu từ từ thôi cho khỏi mệt."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/active-older-woman-telling-about-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa kể bí quyết khỏe mạnh"
+        }
+      }
     },
     {
       "id": "l36-asa-no-rasshu",
@@ -545,7 +577,15 @@
             "vi": "Tại anh cố không chơi game đến khuya nữa."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/young-businessman-struggling-packed-osaka-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh Tanaka vẫn chưa quen tàu ở Osaka"
+        }
+      }
     },
     {
       "id": "l36-shiken",
@@ -625,7 +665,15 @@
             "charenjisuru"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/exam-study-habits-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy Mori hướng dẫn Mai ôn thi."
+        }
+      }
     }
   ],
   "references": [],

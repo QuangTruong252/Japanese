@@ -138,6 +138,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/aspiring-shopkeeper-working-hard-late-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi làm việc hết sức để mở cửa hàng riêng."
+        }
       }
     },
     {
@@ -263,6 +271,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/kettle-boiling-stove-with-gentle-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Cái ấm này dùng để đun nước."
         }
       }
     },
@@ -390,6 +406,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/commuter-walking-down-long-residential-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đi bộ ra ga mất 20 phút."
+        }
       }
     }
   ],
@@ -491,7 +515,15 @@
             "tanoshimi"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/office-employees-discussing-spend-bonus-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tiền thưởng dùng vào việc gì?"
+        }
+      }
     },
     {
       "id": "l42-ronbun",
@@ -583,7 +615,15 @@
             "vi": "Vâng. Em cũng định về nước để gom tài liệu ạ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/discussing-graduate-school-research-with-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy Mori hỏi mục đích học cao học của Mai"
+        }
+      }
     },
     {
       "id": "l42-oyu",
@@ -667,7 +707,15 @@
             "men"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/household-tools-demo-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa chỉ Mai cách dùng khăn gói đồ."
+        }
+      }
     }
   ],
   "references": [],

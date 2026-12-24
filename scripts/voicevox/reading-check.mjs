@@ -63,7 +63,7 @@ export const normalizeReading = (text) =>
     .join('');
 
 /** Cách đọc chấp nhận cho token chữ Latin trong câu nguồn. */
-const LATIN_READINGS = { ATM: ['エイティイエム', 'エーティーエム'] };
+const LATIN_READINGS = { ATM: ['エイティイエム', 'エーティーエム'], iPS: ['アイピーエス'] };
 
 /** `moras` là chuỗi mora katakana của engine; `jp` là câu có furigana trong dữ liệu. */
 export function readingMatches(jp, moras) {
@@ -73,7 +73,13 @@ export function readingMatches(jp, moras) {
   let pattern = '^';
   for (let i = 0; i < expected.length; i++) {
     const { c, particle, latin } = expected[i];
-    if (!latin) { pattern += particle ? PARTICLE_SOUND[c] : c; continue; }
+    if (!latin) {
+      // VOICEVOX ghi づ bằng ズ và có thể đọc どういう thành ドーユー trong hội thoại.
+      if (c === 'ヅ') pattern += '[ヅズ]';
+      else if (c === 'イ' && expected[i - 2]?.c === 'ド' && expected[i - 1]?.c === 'オ' && expected[i + 1]?.c === 'ウ') pattern += '[イユ]';
+      else pattern += particle ? PARTICLE_SOUND[c] : c;
+      continue;
+    }
     let token = latin;
     while (expected[i + 1]?.latin) token += expected[++i].latin;
     const readings = LATIN_READINGS[token];

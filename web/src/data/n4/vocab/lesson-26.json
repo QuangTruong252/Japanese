@@ -34,6 +34,14 @@
         "translation": {
           "vi": "Tôi đã được bác sĩ khám họng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/examine-patient-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đã được bác sĩ khám họng."
+        }
       }
     },
     {
@@ -66,6 +74,14 @@
         "jp": "大学[だいがく]の 近[ちか]くで 部屋[へや]を 探[さが]して います。",
         "kana": "だいがくの ちかくで へやを さがして います。",
         "translation": {
+          "vi": "Tôi đang tìm phòng ở gần trường đại học."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/look-for-to-search-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đang tìm phòng ở gần trường đại học."
         }
       }
@@ -102,6 +118,14 @@
         "translation": {
           "vi": "Sáng nay tôi đã đến họp muộn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-late-for-time-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sáng nay tôi đã đến họp muộn."
+        }
       }
     },
     {
@@ -134,6 +158,14 @@
         "jp": "タクシーで 行[い]ったら、 会議[かいぎ]に 間[ま]に 合[あ]いますよ。",
         "kana": "タクシーで いったら、 かいぎに まに あいますよ。",
         "translation": {
+          "vi": "Nếu đi taxi thì kịp giờ họp đấy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-in-time-for-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Nếu đi taxi thì kịp giờ họp đấy."
         }
       }
@@ -197,6 +229,14 @@
         "translation": {
           "vi": "Tôi đã nhặt rác ở công viên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pick-up-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đã nhặt rác ở công viên."
+        }
       }
     },
     {
@@ -228,6 +268,14 @@
         "translation": {
           "vi": "Khi nghỉ học, hãy báo cho thầy cô nhé."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/contact-to-get-in-touch-with-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Khi nghỉ học, hãy báo cho thầy cô nhé."
+        }
       }
     },
     {
@@ -246,7 +294,15 @@
           "vi": "Trời đẹp nên tôi thấy dễ chịu."
         }
       },
-      "hanviet": "KHÍ PHÂN"
+      "hanviet": "KHÍ PHÂN",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/feel-well-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trời đẹp nên tôi thấy dễ chịu."
+        }
+      }
     },
     {
       "id": "kibun-ga-warui",
@@ -264,7 +320,15 @@
           "vi": "Từ hôm qua tôi thấy khó chịu trong người."
         }
       },
-      "hanviet": "KHÍ PHÂN ÁC"
+      "hanviet": "KHÍ PHÂN ÁC",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/feel-unwell-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Từ hôm qua tôi thấy khó chịu trong người."
+        }
+      }
     },
     {
       "id": "undoukai",
@@ -282,7 +346,15 @@
           "vi": "Thứ Bảy ở trường có hội thao."
         }
       },
-      "hanviet": "VẬN ĐỘNG HỘI"
+      "hanviet": "VẬN ĐỘNG HỘI",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/athletic-meet-sports-day-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thứ Bảy ở trường có hội thao."
+        }
+      }
     },
     {
       "id": "bon-odori",
@@ -300,7 +372,15 @@
           "vi": "Một tối mùa hè, tôi đã xem múa Bon ở công viên."
         }
       },
-      "hanviet": "BỒN DŨNG"
+      "hanviet": "BỒN DŨNG",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bon-festival-dance-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Một tối mùa hè, tôi đã xem múa Bon ở công viên."
+        }
+      }
     },
     {
       "id": "furii-maaketto",
@@ -315,6 +395,14 @@
         "jp": "フリーマーケットで 古[ふる]い カメラを 買[か]いました。",
         "kana": "フリーマーケットで ふるい カメラを かいました。",
         "translation": {
+          "vi": "Tôi đã mua một chiếc máy ảnh cũ ở chợ đồ cũ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/flea-market-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã mua một chiếc máy ảnh cũ ở chợ đồ cũ."
         }
       }
@@ -352,6 +440,14 @@
         "translation": {
           "vi": "Cuối tuần tôi dạy tiếng Nhật tình nguyện."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/volunteer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cuối tuần tôi dạy tiếng Nhật tình nguyện."
+        }
       }
     },
     {
@@ -370,7 +466,15 @@
           "vi": "Tôi đã để quên ví ở nhà."
         }
       },
-      "hanviet": "TÀI BỐ"
+      "hanviet": "TÀI BỐ",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wallet-purse-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "ví, bóp"
+        }
+      }
     },
     {
       "id": "gomi",
@@ -386,6 +490,14 @@
         "kana": "ここに ごみを すてないでください。",
         "translation": {
           "vi": "Xin đừng vứt rác ở đây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rubbish-garbage-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "rác"
         }
       }
     },
@@ -405,7 +517,15 @@
           "vi": "Tuần trước tôi đã tham quan tòa nhà Quốc hội."
         }
       },
-      "hanviet": "QUỐC HỘI NGHỊ SỰ ĐƯỜNG"
+      "hanviet": "QUỐC HỘI NGHỊ SỰ ĐƯỜNG",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/diet-building-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tuần trước tôi đã tham quan tòa nhà Quốc hội."
+        }
+      }
     },
     {
       "id": "heijitsu",
@@ -679,6 +799,14 @@
         "translation": {
           "vi": "Sáng thứ Hai tôi đem đổ rác."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/put-out-rubbish-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sáng thứ Hai tôi đem đổ rác."
+        }
       }
     },
     {
@@ -697,7 +825,15 @@
           "vi": "Rác cháy được thì hãy đổ vào thứ Ba."
         }
       },
-      "hanviet": "NHIÊN"
+      "hanviet": "NHIÊN",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/burnable-rubbish-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "rác cháy được"
+        }
+      }
     },
     {
       "id": "okiba",
@@ -715,7 +851,15 @@
           "vi": "Chỗ để xe đạp ở đâu vậy?"
         }
       },
-      "hanviet": "TRÍ TRƯỜNG"
+      "hanviet": "TRÍ TRƯỜNG",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/place-for-storing-or-leaving-things-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chỗ để xe đạp ở đâu vậy?"
+        }
+      }
     },
     {
       "id": "yoko",
@@ -754,7 +898,15 @@
           "vi": "Hãy cho đường vào lọ này."
         }
       },
-      "hanviet": "BÌNH"
+      "hanviet": "BÌNH",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bottle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "chai, lọ"
+        }
+      }
     },
     {
       "id": "kan",
@@ -772,7 +924,15 @@
           "vi": "Lon thì bỏ vào thùng này nhé."
         }
       },
-      "hanviet": "QUÁN"
+      "hanviet": "QUÁN",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/can-tin-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "lon, hộp kim loại"
+        }
+      }
     },
     {
       "id": "gasu",
@@ -788,6 +948,14 @@
         "kana": "でかけるまえに、 ガスを けしてください。",
         "translation": {
           "vi": "Trước khi ra ngoài, hãy tắt ga."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gas-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "ga, khí đốt"
         }
       }
     },
@@ -864,7 +1032,15 @@
           "vi": "Em trai tôi thích tranh vẽ tàu vũ trụ."
         }
       },
-      "hanviet": "VŨ TRỤ THUYỀN"
+      "hanviet": "VŨ TRỤ THUYỀN",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/spaceship-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tàu vũ trụ"
+        }
+      }
     },
     {
       "id": "kowai",
@@ -882,7 +1058,15 @@
           "vi": "Đường tối thì đáng sợ."
         }
       },
-      "hanviet": "BỐ"
+      "hanviet": "BỐ",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/scary-afraid-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đường tối thì đáng sợ."
+        }
+      }
     },
     {
       "id": "chigau",
@@ -934,7 +1118,15 @@
           "vi": "Ước mơ của tôi là trở thành phi hành gia."
         }
       },
-      "hanviet": "VŨ TRỤ PHI HÀNH SĨ"
+      "hanviet": "VŨ TRỤ PHI HÀNH SĨ",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/astronaut-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ước mơ của tôi là trở thành phi hành gia."
+        }
+      }
     }
   ]
 }

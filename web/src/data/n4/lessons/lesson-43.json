@@ -136,6 +136,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/dangerously-leaning-tree-with-split-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Cái cây sắp đổ đến nơi rồi."
+        }
       }
     },
     {
@@ -269,6 +277,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/delighted-diner-leaning-admire-appetizing-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Ôi, trông ngon quá."
+        }
       }
     },
     {
@@ -390,6 +406,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/friend-walking-over-ticket-machine-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi đi mua vé rồi quay lại ngay."
+        }
       }
     }
   ],
@@ -480,7 +504,15 @@
             "vi": "Đường có vẻ sẽ đông, mình về sớm đi."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/rental-car-rainclouds-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hai người bạn thấy trời sắp mưa khi đi thuê xe."
+        }
+      }
     },
     {
       "id": "l43-nimotsu",
@@ -561,7 +593,15 @@
             "vi": "Vâng. Hộp này thì không lo ạ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-neighbor-handing-wrapped-regional-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa mang quà quê sang"
+        }
+      }
     },
     {
       "id": "l43-genki-nai",
@@ -642,7 +682,15 @@
             "vi": "Ừ nhỉ. Anh đi một lát nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/looking-concerned-young-male-office-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tanaka trông buồn"
+        }
+      }
     }
   ],
   "references": [],

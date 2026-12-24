@@ -157,6 +157,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-eating-rice-breakfast-while-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Buổi sáng tôi vừa ăn vừa xem thời sự."
+        }
       }
     },
     {
@@ -282,6 +290,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-woman-writing-diary-under-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tối nào tôi cũng viết nhật ký trước khi ngủ."
+        }
       }
     },
     {
@@ -477,6 +493,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/happy-diner-enjoying-delicious-meal-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Nhà hàng này đồ ăn ngon, giá lại vừa phải."
+        }
       }
     },
     {
@@ -629,6 +653,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/cozy-student-wrapped-blanket-home-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hôm nay trời mưa, lại lạnh nên tôi ở nhà."
+        }
       }
     }
   ],
@@ -757,7 +789,15 @@
             "vi": "Vâng ạ. Dễ lắm, lại có buổi tập nữa nên thầy đừng lo ạ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/inviting-professor-community-event-showing-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mời thầy Mori tham gia sự kiện"
+        }
+      }
     },
     {
       "id": "l28-biyouin",
@@ -855,7 +895,15 @@
             "choudo-ii"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-female-neighbor-recommending-hair-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa giới thiệu tiệm làm tóc"
+        }
+      }
     },
     {
       "id": "l28-denwa",
@@ -979,7 +1027,15 @@
             "uun"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/evening-japanese-film-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai xem phim Nhật vào buổi tối."
+        }
+      }
     }
   ],
   "references": [],

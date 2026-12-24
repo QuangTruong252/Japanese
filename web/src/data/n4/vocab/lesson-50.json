@@ -559,6 +559,14 @@
         "translation": {
           "vi": "Tôi đã xem hươu cao cổ ở sở thú."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/giraffe-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "hươu cao cổ"
+        }
       }
     },
     {

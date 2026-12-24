@@ -377,6 +377,14 @@
         "translation": {
           "vi": "Đổ xăng rồi hãy đi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/petrol-gasoline-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "xăng"
+        }
       }
     },
     {
@@ -393,6 +401,14 @@
         "kana": "りょこうしゃで パンフレットを もらいました。",
         "translation": {
           "vi": "Tôi lấy tờ giới thiệu ở công ty du lịch."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pamphlet-brochure-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tờ giới thiệu"
         }
       }
     },
@@ -445,6 +461,14 @@
         "kana": "あかい ばらを もらいました。",
         "translation": {
           "vi": "Tôi được tặng hoa hồng đỏ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rose-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "hoa hồng"
         }
       }
     },

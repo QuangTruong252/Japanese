@@ -9,6 +9,14 @@ test('cách viết khác nhưng cùng âm thì khớp', () => {
   assert.ok(readingMatches('私[わたし]は', 'ワタシワ'));
 });
 
+test('đọc hội thoại N4 giữ các âm còn lại khi chấp nhận biến thể phát âm', () => {
+  assert.ok(readingMatches('片[かた]づいた？', 'カタズイタ'));
+  assert.ok(readingMatches('どういう 意味[いみ]ですか。', 'ドオユウイミデスカ'));
+  assert.ok(readingMatches('iPS細胞[さいぼう]', 'アイピイエスサイボオ'));
+  assert.ok(!readingMatches('iPS細胞[さいぼう]', 'アイエスサイボオ'));
+  assert.ok(!readingMatches('どういう 意味[いみ]ですか。', 'ドオユウイメデスカ'));
+});
+
 test('engine đọc khác furigana thì không khớp', () => {
   assert.ok(!readingMatches('日本[にほん]', 'ニッポン'));
   assert.ok(!readingMatches('暇[ひま]', 'イトマ'));

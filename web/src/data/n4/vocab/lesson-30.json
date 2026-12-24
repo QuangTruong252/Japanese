@@ -456,6 +456,14 @@
         "translation": {
           "vi": "Tôi đã tìm nhà hàng ngon trong sách hướng dẫn du lịch."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/guidebook-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "sách hướng dẫn du lịch"
+        }
       }
     },
     {
@@ -473,6 +481,14 @@
         "translation": {
           "vi": "Tôi đã ghi sinh nhật của người nhà vào lịch."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/calendar-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "lịch (treo tường, để bàn)"
+        }
       }
     },
     {
@@ -489,6 +505,14 @@
         "kana": "えきに はなびの ポスターが あります。",
         "translation": {
           "vi": "Ở ga có áp phích về pháo hoa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/poster-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "áp phích"
         }
       }
     },
@@ -526,6 +550,14 @@
         "translation": {
           "vi": "Hãy vứt giấy này vào thùng rác."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dustbin-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "thùng rác"
+        }
       }
     },
     {
@@ -543,6 +575,14 @@
         "kana": "いもうとは にんぎょうを たくさん もって います。",
         "translation": {
           "vi": "Em gái tôi có nhiều búp bê."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/doll-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "búp bê"
         }
       }
     },
@@ -562,6 +602,14 @@
         "translation": {
           "vi": "Tôi đã đổ nước vào lọ hoa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/vase-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "lọ hoa"
+        }
       }
     },
     {
@@ -580,6 +628,14 @@
         "translation": {
           "vi": "Trước khi ra ngoài tôi soi gương."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mirror-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "gương"
+        }
       }
     },
     {
@@ -597,6 +653,14 @@
         "kana": "はさみは ひきだしの なかに あります。",
         "translation": {
           "vi": "Kéo ở trong ngăn kéo."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/drawer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "ngăn kéo"
         }
       }
     },
@@ -761,6 +825,14 @@
         "translation": {
           "vi": "Tôi đã cho nước và bánh kẹo vào ba lô."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rucksack-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "ba lô"
+        }
       }
     },
     {
@@ -778,6 +850,14 @@
         "kana": "ひじょうぶくろは げんかんに あります。",
         "translation": {
           "vi": "Túi đồ khẩn cấp để ở cửa ra vào."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/emergency-bag-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "túi đồ khẩn cấp"
         }
       }
     },
@@ -845,6 +925,14 @@
         "kana": "くらいですから、 かいちゅうでんとうを つけましょう。",
         "translation": {
           "vi": "Tối quá, mình bật đèn pin đi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/torch-flashlight-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "đèn pin"
         }
       }
     },

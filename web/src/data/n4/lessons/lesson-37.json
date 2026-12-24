@@ -197,6 +197,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/supervisor-entrusting-employee-with-folder-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi được trưởng phòng giao việc."
+        }
       }
     },
     {
@@ -344,6 +352,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/startled-adult-pulling-hand-away-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi bị chó cắn vào tay."
+        }
       }
     },
     {
@@ -477,6 +493,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/delegates-gathering-conference-room-overlooking-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Cuộc họp tới được tổ chức ở Tokyo."
         }
       }
     },
@@ -637,6 +661,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/gallery-visitors-admiring-original-cubist-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Bức tranh này do Picasso vẽ."
+        }
       }
     }
   ],
@@ -729,7 +761,15 @@
             "vi": "Vậy cùng cố gắng nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/wincing-another-commuter-steps-foot-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai gặp toàn chuyện xui trên tàu"
+        }
+      }
     },
     {
       "id": "l37-toudaiji",
@@ -828,7 +868,15 @@
             "yokattadesune"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/todaiji-visit-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai và chị Ookawa đi thăm chùa Todaiji."
+        }
+      }
     },
     {
       "id": "l37-nemurineko",
@@ -915,7 +963,15 @@
             "honmono"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/friend-examining-small-carved-sleeping-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai và anh Tanaka xem tượng Mèo ngủ ở Nikko"
+        }
+      }
     }
   ],
   "references": [],

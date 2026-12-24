@@ -171,6 +171,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/manager-sending-young-office-worker-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trưởng ban cử anh Tanaka đi công tác."
+        }
       }
     },
     {
@@ -308,6 +316,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/teacher-supervising-pupils-writing-compositions-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy bắt học sinh viết bài văn."
+        }
       }
     },
     {
@@ -432,6 +448,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/listener-politely-asking-lecturer-allow-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy cho em ghi âm bài nói được không ạ?"
+        }
       }
     }
   ],
@@ -517,7 +541,15 @@
             "vi": "Được rồi. Vậy cứ thoải mái vui chơi nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/young-office-worker-politely-requesting-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh Tanaka xin nghỉ phép"
+        }
+      }
     },
     {
       "id": "l48-juku",
@@ -608,7 +640,15 @@
             "vi": "Nhưng ngày nào chị ấy cũng bắt con dọn phòng đấy."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-neighbor-talking-with-about-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa kể chuyện cho cháu học thêm"
+        }
+      }
     },
     {
       "id": "l48-rokuon",
@@ -693,7 +733,15 @@
             "sono-tsugi"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/recording-permission-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai xin phép thầy Mori ghi âm."
+        }
+      }
     }
   ],
   "references": [],

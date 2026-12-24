@@ -138,6 +138,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/senior-manager-presenting-neatly-wrapped-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi được trưởng ban tặng quà mừng."
+        }
       }
     },
     {
@@ -259,6 +267,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/teacher-correcting-students-composition-with-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi được thầy sửa bài văn cho."
         }
       }
     },
@@ -384,6 +400,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/person-carrying-awkward-stack-boxes-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh giúp tôi một chút được không ạ?"
+        }
       }
     }
   ],
@@ -475,7 +499,15 @@
             "vi": "Vâng. Mấy chỗ thầy sửa cho, về nhà em sẽ luyện thêm ạ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/practicing-pronunciation-face-face-with-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai nhờ thầy Mori sửa phát âm"
+        }
+      }
     },
     {
       "id": "l41-kekkon-oiwai",
@@ -572,7 +604,15 @@
             "vi": "Ừ, chị được đối đãi tử tế lắm."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/formally-dressed-women-discussing-wedding-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đi dự đám cưới của bạn chị Ookawa"
+        }
+      }
     },
     {
       "id": "l41-neko",
@@ -657,7 +697,15 @@
             "vi": "Vâng. Nhưng đừng trêu nó đấy nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/feeding-cat-favor-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai cho mèo của bác quản lý ăn."
+        }
+      }
     }
   ],
   "references": [],

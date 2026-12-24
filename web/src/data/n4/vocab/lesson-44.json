@@ -329,6 +329,14 @@
         "translation": {
           "vi": "Xem phim mà tôi chảy nước mắt."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tear-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nước mắt"
+        }
       }
     },
     {
@@ -346,6 +354,14 @@
         "kana": "ばんごはんは わしょくでした。",
         "translation": {
           "vi": "Bữa tối là món Nhật."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/japanese-food-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "món Nhật"
         }
       }
     },
@@ -365,6 +381,14 @@
         "translation": {
           "vi": "Buổi trưa tôi ăn món Tây."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/western-food-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "món Tây"
+        }
       }
     },
     {
@@ -381,6 +405,14 @@
         "kana": "おべんとうの おかずは さかなと たまごです。",
         "translation": {
           "vi": "Món mặn trong hộp cơm là cá và trứng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/side-dish-dish-eaten-with-rice-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "món ăn kèm cơm"
         }
       }
     },
@@ -487,6 +519,14 @@
         "translation": {
           "vi": "Tôi đã mượn đĩa DVD phim."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dvd-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "đĩa DVD"
+        }
       }
     },
     {
@@ -540,6 +580,14 @@
         "kana": "シャンプーを おねがいします。",
         "translation": {
           "vi": "Cho tôi gội đầu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/shampoo-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "gội đầu, dầu gội"
         }
       }
     },

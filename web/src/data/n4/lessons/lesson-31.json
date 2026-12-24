@@ -170,6 +170,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/friends-leaving-cafe-after-dark-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Muộn rồi, về thôi."
+        }
       }
     },
     {
@@ -286,6 +294,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-dreaming-steaming-outdoor-spring-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Kỳ nghỉ dài này tôi định đi tắm suối nước nóng."
         }
       }
     },
@@ -408,6 +424,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-office-worker-studying-japanese-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Dù đi làm rồi tôi vẫn sẽ học tiếp tiếng Nhật."
+        }
       }
     },
     {
@@ -525,6 +549,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/colleagues-arranging-upcoming-meeting-around-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Theo lịch thì tháng sau chúng tôi họp ở trụ sở chính."
         }
       }
     },
@@ -655,6 +687,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/worried-speaker-staring-completely-empty-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi vẫn chưa chuẩn bị bài thuyết trình."
+        }
       }
     }
   ],
@@ -762,7 +802,15 @@
             "doubutsuen"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/holiday-route-planning-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hai người bạn bàn kế hoạch đi chơi kỳ nghỉ dài."
+        }
+      }
     },
     {
       "id": "l31-shourai",
@@ -870,7 +918,15 @@
             "vi": "Vâng, em rất muốn đi ạ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/middle-aged-teacher-asking-about-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy Mori hỏi dự định sau khi tốt nghiệp"
+        }
+      }
     },
     {
       "id": "l31-shucchou",
@@ -956,7 +1012,15 @@
             "vi": "Chưa, em chưa chọn. Em định mai tìm xem."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/young-businessman-call-preparing-travel-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh Tanaka sắp lên Tokyo"
+        }
+      }
     }
   ],
   "references": [],

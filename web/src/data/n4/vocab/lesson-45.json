@@ -128,6 +128,14 @@
         "translation": {
           "vi": "Cho tôi xin hóa đơn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/receipt-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "hóa đơn, biên lai"
+        }
       }
     },
     {
@@ -389,6 +397,14 @@
         "kana": "めざましを ろくじに セットしました。",
         "translation": {
           "vi": "Tôi đặt báo thức lúc 6 giờ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/alarm-clock-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "đồng hồ báo thức"
         }
       }
     },

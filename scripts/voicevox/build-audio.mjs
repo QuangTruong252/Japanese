@@ -1,7 +1,7 @@
 // Tạo audio VOICEVOX cho câu thoại và câu nghe, kèm kiểm cách đọc so với furigana.
 //   node scripts/voicevox/build-audio.mjs <dialogues|dictation|reading|reading-male|listening> [--lessons 1-3] [--out <thư mục>]
 //     reading (giọng nữ) và reading-male (giọng nam) chỉ lấy bài đọc kind 'passage' (không có số bài nên --lessons không lọc được).
-//   node scripts/voicevox/build-audio.mjs export [--from <thư mục audio>] [--to web/public/assets/audio]
+//   node scripts/voicevox/build-audio.mjs export [--from <thư mục audio>] [--to web/public/assets/audio] [--merge]
 //     đổi WAV (trừ câu needs-review) sang mp3 cho app và ghi web/src/data/n5/audio-index.json; không cần engine.
 // Cần engine đang chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021
 import { execFileSync } from 'node:child_process';
@@ -34,9 +34,10 @@ const fail = (msg) => {
 /** Đổi WAV đã duyệt sang mp3 mono 24 kHz 32 kbps; chỉ xuất lại khi nội dung WAV hoặc tham số mã hóa đổi (dấu vân tay lưu cạnh WAV). */
 function exportMp3(argv) {
   const opts = { from: path.join(root, '.work/20261105-after-lesson/audio'), to: path.join(root, 'web/public/assets/audio') };
-  for (let i = 1; i < argv.length; i += 2) {
-    if (argv[i] === '--from') opts.from = path.resolve(argv[i + 1]);
-    else if (argv[i] === '--to') opts.to = path.resolve(argv[i + 1]);
+  for (let i = 1; i < argv.length; i++) {
+    if (argv[i] === '--merge') opts.merge = true;
+    else if (argv[i] === '--from') opts.from = path.resolve(argv[++i]);
+    else if (argv[i] === '--to') opts.to = path.resolve(argv[++i]);
     else fail(`Tham số lạ: ${argv[i]}`);
   }
   const ffmpeg = process.env.FFMPEG || 'ffmpeg';
@@ -63,6 +64,11 @@ function exportMp3(argv) {
     converted++;
   }
   writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n');
+  // Một đợt thu bổ sung chỉ có WAV của các câu mới. Giữ cả các bản thu và ghi nguồn đã phát hành.
+  if (opts.merge) {
+    const previous = readJson(path.join(data, 'audio-index.json'));
+    for (const key of Object.keys(index)) index[key] = [...new Set([...previous[key], ...index[key]])].sort();
+  }
   for (const k of ['dictation', 'dialogues', 'reading', 'reading-male', 'listening']) index[k].sort();
   writeFileSync(path.join(data, 'audio-index.json'), JSON.stringify(index, null, 2) + '\n');
   console.log(`export: ${approved.length} câu (xuất mới ${converted}, giữ nguyên ${approved.length - converted}), bỏ ${sentences.length - approved.length} câu needs-review`);
@@ -96,7 +102,7 @@ async function loadStyles() {
   try {
     await call('/version', {});
   } catch {
-    fail(`Engine VOICEVOX chưa chạy. Chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021 (khoảng 4 giây), rồi thử lại.`);
+    fail(String.raw`Engine VOICEVOX chưa chạy. Chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021 (khoảng 4 giây), rồi thử lại.`);
   }
   const speakers = await (await call('/speakers', {})).json();
   return new Map(speakers.flatMap((s) => s.styles.map((st) => [`${s.name}/${st.name}`, st.id])));
@@ -125,7 +131,7 @@ function collectItems({ source, lessons }) {
     return items;
   }
   for (let n = 1; ; n++) {
-    const file = path.join(data, 'lessons', `lesson-${String(n).padStart(2, '0')}.json`);
+    const file = path.join(data, '..', n <= 25 ? 'n5' : 'n4', 'lessons', `lesson-${String(n).padStart(2, '0')}.json`);
     if (!existsSync(file)) break;
     if (lessons && !lessons(n)) continue;
     for (const dialogue of readJson(file).dialogues ?? []) addLines(dialogue.id, dialogue.lines);

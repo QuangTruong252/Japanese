@@ -189,6 +189,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/close-view-hand-pulling-adjustment-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Kéo cần gạt này là ghế di chuyển."
+        }
       }
     },
     {
@@ -309,6 +317,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/friends-discussing-vacation-with-photo-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Khu trượt tuyết nào hay nhỉ? — Khu trượt tuyết thì Shiga Kogen hay đấy."
         }
       }
     },
@@ -433,6 +449,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/smiling-listener-replaying-favorite-song-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Bài hát này càng nghe càng thích."
+        }
       }
     }
   ],
@@ -541,7 +565,15 @@
             "vi": "Em cảm ơn chị. Em tra ngay ạ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/mountain-onsen-advice-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai hỏi chị Ookawa nên đi suối nước nóng nào."
+        }
+      }
     },
     {
       "id": "l35-pasokon",
@@ -626,7 +658,15 @@
             "vi": "Máy tính thì cứ hỏi anh."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/helping-friend-install-software-laptop-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh Tanaka chỉ Mai cài phần mềm"
+        }
+      }
     },
     {
       "id": "l35-kotowaza",
@@ -718,7 +758,15 @@
             "korede-owarimashou"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/teacher-explaining-proverb-curious-during-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy Mori giải thích một câu tục ngữ"
+        }
+      }
     }
   ],
   "references": [],

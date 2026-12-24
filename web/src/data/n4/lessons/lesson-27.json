@@ -235,6 +235,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-student-struggling-with-large-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi vẫn chưa đọc được báo tiếng Nhật."
+        }
       }
     },
     {
@@ -355,6 +363,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/clear-blue-visible-between-rooftops-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hôm nào trời đẹp thì từ đây nhìn thấy biển."
+        }
       }
     },
     {
@@ -497,6 +513,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/apartment-tower-opposite-railway-station-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trước ga mới có một tòa chung cư mới."
+        }
       }
     },
     {
@@ -630,6 +654,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/beginner-hesitating-over-small-stack-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chữ Hán thì tôi mới viết được có 50 chữ."
+        }
       }
     },
     {
@@ -781,6 +813,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/disappointed-hiker-looking-mountain-almost-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hôm qua thì nhìn rõ núi, còn hôm nay thì không thấy."
+        }
       }
     }
   ],
@@ -911,7 +951,15 @@
             "go-suffix"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/listening-to-fireworks-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai và chị Ookawa nghe tiếng pháo hoa từ xa."
+        }
+      }
     },
     {
       "id": "l27-kyoushitsu",
@@ -1030,7 +1078,15 @@
             "vi": "Dạ, em đến được. Em đăng ký ạ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/registering-reception-desk-cooking-class-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đăng ký lớp dạy nấu ăn"
+        }
+      }
     },
     {
       "id": "l27-manshon",
@@ -1170,7 +1226,15 @@
             "vi": "Ừ, được anh."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/young-male-office-worker-proudly-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Căn hộ mới của anh Tanaka"
+        }
+      }
     }
   ],
   "references": [],

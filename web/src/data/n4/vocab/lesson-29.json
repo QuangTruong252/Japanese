@@ -34,6 +34,14 @@
         "translation": {
           "vi": "Cửa này mở lúc 7 giờ sáng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/open-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cửa này mở lúc 7 giờ sáng."
+        }
       }
     },
     {
@@ -68,6 +76,14 @@
         "translation": {
           "vi": "Thư viện đóng cửa lúc 8 giờ tối."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/close-to-shut-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thư viện đóng cửa lúc 8 giờ tối."
+        }
       }
     },
     {
@@ -96,6 +112,14 @@
         "jp": "暗[くら]く なったら、 この 電気[でんき]は つきます。",
         "kana": "くらく なったら、 この でんきは つきます。",
         "translation": {
+          "vi": "Khi trời tối thì đèn này sáng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/come-on-light-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Khi trời tối thì đèn này sáng."
         }
       }
@@ -129,6 +153,14 @@
         "translation": {
           "vi": "5 phút sau đèn sẽ tắt."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/go-off-to-disappear-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "5 phút sau đèn sẽ tắt."
+        }
       }
     },
     {
@@ -158,6 +190,14 @@
         "jp": "その いすは 壊[こわ]れて いますから、 座[すわ]らないでください。",
         "kana": "その いすは こわれて いますから、 すわらないでください。",
         "translation": {
+          "vi": "Cái ghế đó hỏng rồi nên đừng ngồi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/break-to-be-broken-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Cái ghế đó hỏng rồi nên đừng ngồi."
         }
       }
@@ -191,6 +231,14 @@
         "translation": {
           "vi": "Lúc động đất, kính cửa sổ bị vỡ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/crack-to-smash-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lúc động đất, kính cửa sổ bị vỡ."
+        }
       }
     },
     {
@@ -220,6 +268,14 @@
         "jp": "きのう 雪[ゆき]が たくさん 降[ふ]りましたから、 木[き]の 枝[えだ]が 折[お]れました。",
         "kana": "きのう ゆきが たくさん ふりましたから、 きの えだが おれました。",
         "translation": {
+          "vi": "Hôm qua tuyết rơi nhiều nên cành cây bị gãy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/snap-to-break-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hôm qua tuyết rơi nhiều nên cành cây bị gãy."
         }
       }
@@ -253,6 +309,14 @@
         "translation": {
           "vi": "Giấy này yếu nên rách ngay."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tear-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Giấy này yếu nên rách ngay."
+        }
       }
     },
     {
@@ -284,6 +348,14 @@
         "translation": {
           "vi": "Quần áo trắng nhanh bẩn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/get-dirty-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Quần áo trắng nhanh bẩn."
+        }
       }
     },
     {
@@ -313,6 +385,14 @@
         "jp": "この シャツには ポケットが 付[つ]いて います。",
         "kana": "この シャツには ポケットが ついて います。",
         "translation": {
+          "vi": "Áo sơ mi này có túi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-attached-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Áo sơ mi này có túi."
         }
       }
@@ -379,6 +459,14 @@
         "kana": "いえの まえに くるまが とまって います。",
         "translation": {
           "vi": "Có chiếc xe đang đỗ trước nhà."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parking-car-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ô tô đỗ giữa hai vạch trong bãi xe."
         }
       }
     },
@@ -585,6 +673,14 @@
         "translation": {
           "vi": "Hãy đặt bánh mì kẹp lên đĩa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/plate-dish-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cái đĩa"
+        }
       }
     },
     {
@@ -601,6 +697,14 @@
         "kana": "これは ちちの ちゃわんです。",
         "translation": {
           "vi": "Đây là bát ăn cơm của bố tôi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rice-bowl-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "bát ăn cơm"
         }
       }
     },
@@ -619,6 +723,14 @@
         "translation": {
           "vi": "Tôi uống nước bằng cốc."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/glass-tumbler-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cái cốc"
+        }
       }
     },
     {
@@ -635,6 +747,14 @@
         "kana": "これは ガラスの つくえです。",
         "translation": {
           "vi": "Đây là cái bàn bằng kính."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/glass-material-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "thủy tinh, kính"
         }
       }
     },
@@ -654,6 +774,14 @@
         "translation": {
           "vi": "Tôi đã cho táo vào túi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bag-paper-plastic-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "túi (giấy, ni lông)"
+        }
       }
     },
     {
@@ -672,6 +800,14 @@
         "translation": {
           "vi": "Tôi đã phô tô tài liệu họp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/document-papers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "giấy tờ, tài liệu"
+        }
       }
     },
     {
@@ -689,6 +825,14 @@
         "kana": "とりが きの えだに います。",
         "translation": {
           "vi": "Có con chim trên cành cây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/branch-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cành cây"
         }
       }
     },
@@ -1028,6 +1172,14 @@
         "kana": "とけいの はりが とまって います。",
         "translation": {
           "vi": "Kim đồng hồ đứng im rồi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/hand-of-clock-needle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "kim (đồng hồ, khâu)"
         }
       }
     },

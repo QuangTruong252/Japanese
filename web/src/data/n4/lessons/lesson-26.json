@@ -215,6 +215,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-waiting-anxiously-alone-stop-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Sao bạn đến muộn? — Là vì xe buýt không đến."
+        }
       }
     },
     {
@@ -356,6 +364,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/breathless-employee-arriving-meeting-already-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Sao anh lại đến họp muộn vậy?"
+        }
       }
     },
     {
@@ -492,6 +508,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/traveler-checking-empty-pockets-while-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi bị mất ví, không biết có ở đây không ạ?"
+        }
       }
     },
     {
@@ -624,6 +648,14 @@
             "text": "Nhận lời thì nói いいですよ. Không giúp được thì nói すみません、 ちょっと……。"
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-woman-hands-folded-letter-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thưa thầy, thầy sửa giúp em lá thư này được không ạ?"
+        }
       }
     },
     {
@@ -764,6 +796,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/traveler-asking-station-staff-directions-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi nên mua vé ở đâu ạ?"
+        }
       }
     },
     {
@@ -889,6 +929,14 @@
             }
           }
         ]
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/people-talking-osaka-canal-listener-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Bạn có hiểu tiếng Osaka không?"
+        }
       }
     }
   ],
@@ -994,7 +1042,15 @@
             "dashimasu-gomi"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/sorting-bags-advice-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai hỏi chị Ookawa chỗ đổ rác."
+        }
+      }
     },
     {
       "id": "l26-kibun",
@@ -1103,7 +1159,15 @@
             "itsudemo"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/arriving-late-feeling-sick-apologizing-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đến lớp muộn vì thấy khó chịu trong người"
+        }
+      }
     },
     {
       "id": "l26-oosaka",
@@ -1215,7 +1279,15 @@
             "bon-odori"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/making-phone-call-friend-osaka-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Gọi điện cho anh Tanaka ở Osaka"
+        }
+      }
     }
   ],
   "references": [],

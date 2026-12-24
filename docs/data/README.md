@@ -65,4 +65,12 @@ Chạy ở root repo sau khi đổi dữ liệu tương ứng:
 | `node scripts/voicevox/build-audio.mjs <dialogues\|dictation\|reading\|reading-male\|listening> [--lessons 1-3]` | Tạo audio VOICEVOX (bật engine trước, script in hướng dẫn nếu chưa) và kiểm cách đọc so với furigana; ghi vào `.work/`. Nguồn `reading` (giọng nữ, giọng Mai) và `reading-male` (giọng nam, giọng thầy Mori) chỉ lấy bài `kind: 'passage'`, không lọc `--lessons`; `listening` là lời thoại `source.kind = 'lines'` trong `comprehension.json`, giọng theo `characters.json`, id `<itemId>-<n>`. Người học chọn giọng đoạn văn ở Cài đặt đọc, câu thiếu mp3 ở giọng đã chọn dùng giọng còn lại. Test: `node --test scripts/voicevox/*.test.mjs`. |
 | `node scripts/voicevox/build-audio.mjs export` | Sau khi tạo hoặc tạo lại audio: đổi WAV đã duyệt (trừ `needs-review`) sang mp3 ở `web/public/assets/audio` và sinh lại `audio-index.json`. Cần ffmpeg (biến `FFMPEG` hoặc trên PATH), không cần engine. File đã xuất không bị xuất lại. |
 
+Hội thoại dùng chung chỉ mục cho N5 và N4. Khi chỉ thu bổ sung một đợt, dùng thư mục riêng và
+`--merge` để giữ clip và ghi nguồn của các đợt trước. Ví dụ cho N4:
+
+```sh
+node scripts/voicevox/build-audio.mjs dialogues --lessons 26-50 --out .work/n4/audio
+node scripts/voicevox/build-audio.mjs export --from .work/n4/audio --merge
+```
+
 Sau đó chạy `pnpm check` và `pnpm test` trong `web/`.

@@ -1,0 +1,1108 @@
+{
+  "name": "n4-dialogues",
+  "referenceImages": [
+    "artwork/illustrations/reference/paper-town-style-v1.png"
+  ],
+  "jobs": [
+    {
+      "reuse": "scenes/sorting-bags-advice-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "dialogue": "l26-gomi"
+      },
+      "alt": {
+        "vi": "Mai hỏi chị Ookawa chỗ đổ rác."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "arriving-late-feeling-sick-apologizing-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) arriving late and feeling sick, apologizing to her teacher at the classroom door",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "dialogue": "l26-kibun"
+      },
+      "alt": {
+        "vi": "Đến lớp muộn vì thấy khó chịu trong người"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "making-phone-call-friend-osaka-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) making a phone call to her friend in Osaka from her apartment",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "dialogue": "l26-oosaka"
+      },
+      "alt": {
+        "vi": "Gọi điện cho anh Tanaka ở Osaka"
+      }
+    },
+    {
+      "reuse": "scenes/listening-to-fireworks-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "dialogue": "l27-hanabi"
+      },
+      "alt": {
+        "vi": "Mai và chị Ookawa nghe tiếng pháo hoa từ xa."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "registering-reception-desk-cooking-class-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) registering at the reception desk of a cooking class, students in aprons preparing food behind",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "dialogue": "l27-kyoushitsu"
+      },
+      "alt": {
+        "vi": "Đăng ký lớp dạy nấu ăn"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "young-male-office-worker-proudly-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A young male office worker proudly showing the view from his new apartment balcony",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "dialogue": "l27-manshon"
+      },
+      "alt": {
+        "vi": "Căn hộ mới của anh Tanaka"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "inviting-professor-community-event-showing-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) inviting her professor to a community event, showing an illustrated flyer with no lettering",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-28.json",
+        "dialogue": "l28-ibento"
+      },
+      "alt": {
+        "vi": "Mời thầy Mori tham gia sự kiện"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-female-neighbor-recommending-hair-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Older female neighbor recommending a hair salon to Mai (the young woman with bob haircut) outside a shop with a barber pole",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-28.json",
+        "dialogue": "l28-biyouin"
+      },
+      "alt": {
+        "vi": "Chị Ookawa giới thiệu tiệm làm tóc"
+      }
+    },
+    {
+      "reuse": "scenes/evening-japanese-film-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-28.json",
+        "dialogue": "l28-denwa"
+      },
+      "alt": {
+        "vi": "Mai xem phim Nhật vào buổi tối."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-female-neighbor-noticing-wide-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) and her older female neighbor noticing a wide open window in the apartment",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-29.json",
+        "dialogue": "l29-mado"
+      },
+      "alt": {
+        "vi": "Cửa sổ nhà chị Ookawa đang mở"
+      }
+    },
+    {
+      "reuse": "scenes/library-forgotten-umbrella-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-29.json",
+        "dialogue": "l29-wasuremono"
+      },
+      "alt": {
+        "vi": "Chiếc ô bị bỏ quên bên ghế trong thư viện."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "finishing-final-page-report-just-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) finishing the final page of her report just as her phone rings",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-29.json",
+        "dialogue": "l29-repooto"
+      },
+      "alt": {
+        "vi": "Anh Tanaka gọi cho Mai lúc Mai vừa viết xong báo cáo"
+      }
+    },
+    {
+      "reuse": "scenes/emergency-bag-ready-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-30.json",
+        "dialogue": "l30-hijoubukuro"
+      },
+      "alt": {
+        "vi": "Chị Ookawa cho Mai xem túi đồ khẩn cấp."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "office-workers-arranging-chairs-documents-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Office workers arranging chairs and documents in advance of a meeting",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-30.json",
+        "dialogue": "l30-kaigishitsu"
+      },
+      "alt": {
+        "vi": "Chuẩn bị phòng họp"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "waking-from-unusual-dream-cozy-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) waking from an unusual dream in her cozy bedroom",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-30.json",
+        "dialogue": "l30-yume"
+      },
+      "alt": {
+        "vi": "Giấc mơ lạ của Mai"
+      }
+    },
+    {
+      "reuse": "scenes/holiday-route-planning-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "dialogue": "l31-renkyuu"
+      },
+      "alt": {
+        "vi": "Hai người bạn bàn kế hoạch đi chơi kỳ nghỉ dài."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "middle-aged-teacher-asking-about-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A middle aged teacher asking Mai (the young woman with bob haircut) about her future plans after graduation",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "dialogue": "l31-shourai"
+      },
+      "alt": {
+        "vi": "Thầy Mori hỏi dự định sau khi tốt nghiệp"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "young-businessman-call-preparing-travel-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young businessman on a call preparing a travel bag for a business trip to Tokyo",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "dialogue": "l31-shucchou"
+      },
+      "alt": {
+        "vi": "Anh Tanaka sắp lên Tokyo"
+      }
+    },
+    {
+      "reuse": "scenes/stomachache-clinic-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-32.json",
+        "dialogue": "l32-byouin"
+      },
+      "alt": {
+        "vi": "Anh Tanaka đi khám vì đau dạ dày."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "calling-sick-friend-feeling-worried-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) calling to ask how her sick friend is feeling, worried face, tea cooling on a low table",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-32.json",
+        "dialogue": "l32-denwa"
+      },
+      "alt": {
+        "vi": "Mai gọi điện hỏi thăm anh Tanaka"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "friends-looking-horoscope-page-filled-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Two friends looking at a horoscope page filled only with small zodiac pictures",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-32.json",
+        "dialogue": "l32-hoshiuranai"
+      },
+      "alt": {
+        "vi": "Đọc bói sao"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-woman-discovers-blank-parking-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Older woman discovers a blank parking notice tucked under the windshield wiper of her car",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-33.json",
+        "dialogue": "l33-chuusha"
+      },
+      "alt": {
+        "vi": "Tờ giấy dán trên xe của chị Ookawa"
+      }
+    },
+    {
+      "reuse": "scenes/football-supporters-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-33.json",
+        "dialogue": "l33-ouen"
+      },
+      "alt": {
+        "vi": "Hai người bạn cổ vũ trên sân bóng."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "politely-asking-someone-relay-message-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) politely asking someone to relay a message to her professor at a university office",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-33.json",
+        "dialogue": "l33-dengon"
+      },
+      "alt": {
+        "vi": "Mai nhờ nhắn lại cho thầy Mori"
+      }
+    },
+    {
+      "reuse": "scenes/first-tea-ceremony-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-34.json",
+        "dialogue": "l34-sadou"
+      },
+      "alt": {
+        "vi": "Mai làm theo hướng dẫn trong buổi trà đạo."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "friend-comparing-crooked-bookshelf-with-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) and her friend comparing a crooked bookshelf with an illustrated assembly diagram",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-34.json",
+        "dialogue": "l34-hondana"
+      },
+      "alt": {
+        "vi": "Mai đến nhà anh Tanaka, thấy giá sách lắp sai"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "friend-making-bowl-chicken-rice-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) and a friend making a bowl of chicken and egg rice in a home kitchen",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-34.json",
+        "dialogue": "l34-oyakodon"
+      },
+      "alt": {
+        "vi": "Bữa trưa ở nhà của Mai và bạn"
+      }
+    },
+    {
+      "reuse": "scenes/mountain-onsen-advice-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-35.json",
+        "dialogue": "l35-onsen"
+      },
+      "alt": {
+        "vi": "Mai hỏi chị Ookawa nên đi suối nước nóng nào."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "helping-friend-install-software-laptop-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) helping a friend install software on a laptop, screen turned away",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-35.json",
+        "dialogue": "l35-pasokon"
+      },
+      "alt": {
+        "vi": "Anh Tanaka chỉ Mai cài phần mềm"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "teacher-explaining-proverb-curious-during-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Teacher explaining a proverb to a curious Mai (the young woman with bob haircut) during class",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-35.json",
+        "dialogue": "l35-kotowaza"
+      },
+      "alt": {
+        "vi": "Thầy Mori giải thích một câu tục ngữ"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "active-older-woman-telling-about-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Active older woman telling Mai (the young woman with bob haircut) about her healthy habits on a morning walk",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-36.json",
+        "dialogue": "l36-kenkou"
+      },
+      "alt": {
+        "vi": "Chị Ookawa kể bí quyết khỏe mạnh"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "young-businessman-struggling-packed-osaka-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young businessman struggling in a packed Osaka suburban train during morning rush hour",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-36.json",
+        "dialogue": "l36-asa-no-rasshu"
+      },
+      "alt": {
+        "vi": "Anh Tanaka vẫn chưa quen tàu ở Osaka"
+      }
+    },
+    {
+      "reuse": "scenes/exam-study-habits-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-36.json",
+        "dialogue": "l36-shiken"
+      },
+      "alt": {
+        "vi": "Thầy Mori hướng dẫn Mai ôn thi."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "wincing-another-commuter-steps-foot-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) wincing as another commuter steps on her foot on a crowded train",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-37.json",
+        "dialogue": "l37-densha"
+      },
+      "alt": {
+        "vi": "Mai gặp toàn chuyện xui trên tàu"
+      }
+    },
+    {
+      "reuse": "scenes/todaiji-visit-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-37.json",
+        "dialogue": "l37-toudaiji"
+      },
+      "alt": {
+        "vi": "Mai và chị Ookawa đi thăm chùa Todaiji."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "friend-examining-small-carved-sleeping-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) and her friend examining the small carved sleeping cat above the doorway at a shrine in Nikko",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-37.json",
+        "dialogue": "l37-nemurineko"
+      },
+      "alt": {
+        "vi": "Mai và anh Tanaka xem tượng Mèo ngủ ở Nikko"
+      }
+    },
+    {
+      "reuse": "scenes/tidying-research-room-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "dialogue": "l38-kenkyuushitsu"
+      },
+      "alt": {
+        "vi": "Mai giúp thầy Mori dọn phòng nghiên cứu."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-neighbor-showing-family-photograph-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Older neighbor showing Mai (the young woman with bob haircut) a family photograph of twins",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "dialogue": "l38-futago"
+      },
+      "alt": {
+        "vi": "Mai nghe kể về cặp sinh đôi nhà chị Ookawa"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "neighbors-passing-neighborhood-circular-plain-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Two neighbors passing a neighborhood circular in a plain folder at the front door",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "dialogue": "l38-shiranakatta"
+      },
+      "alt": {
+        "vi": "Tin trong cuốn thông báo chuyền tay"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "arriving-late-apologizing-professor-while-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) arriving late and apologizing to her professor while classmates are already seated",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-39.json",
+        "dialogue": "l39-okuremashita"
+      },
+      "alt": {
+        "vi": "Mai đến lớp muộn"
+      }
+    },
+    {
+      "reuse": "scenes/typhoon-delayed-return-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-39.json",
+        "dialogue": "l39-taifuu"
+      },
+      "alt": {
+        "vi": "Anh Tanaka không về được vì bão."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "politely-asking-supervisor-permission-leave-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) politely asking a supervisor for permission to leave a part time shift early",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-39.json",
+        "dialogue": "l39-arubaito"
+      },
+      "alt": {
+        "vi": "Mai xin người làm cùng cho về sớm ở chỗ làm thêm"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "office-colleagues-planning-year-party-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Office colleagues planning a year end party around a desk with photos of restaurant interiors",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-40.json",
+        "dialogue": "l40-bounenkai"
+      },
+      "alt": {
+        "vi": "Phòng của anh Tanaka chuẩn bị tiệc tất niên"
+      }
+    },
+    {
+      "reuse": "scenes/trousers-fitting-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-40.json",
+        "dialogue": "l40-zubon"
+      },
+      "alt": {
+        "vi": "Mai thử quần ở cửa hàng."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "professor-asking-about-speech-competition-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Professor asking Mai (the young woman with bob haircut) about a speech competition, a lectern and microphone in the background",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-40.json",
+        "dialogue": "l40-yousu"
+      },
+      "alt": {
+        "vi": "Thầy Mori hỏi chuyện cuộc thi hùng biện"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "practicing-pronunciation-face-face-with-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) practicing pronunciation face to face with a kind male professor",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-41.json",
+        "dialogue": "l41-hatsuon"
+      },
+      "alt": {
+        "vi": "Mai nhờ thầy Mori sửa phát âm"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "formally-dressed-women-discussing-wedding-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Two formally dressed women discussing a wedding gift in a traditional decorative envelope",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-41.json",
+        "dialogue": "l41-kekkon-oiwai"
+      },
+      "alt": {
+        "vi": "Đi dự đám cưới của bạn chị Ookawa"
+      }
+    },
+    {
+      "reuse": "scenes/feeding-cat-favor-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-41.json",
+        "dialogue": "l41-neko"
+      },
+      "alt": {
+        "vi": "Mai cho mèo của bác quản lý ăn."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "office-employees-discussing-spend-bonus-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Office employees discussing how to spend a bonus with an unopened white envelope on the table",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-42.json",
+        "dialogue": "l42-boonasu"
+      },
+      "alt": {
+        "vi": "Tiền thưởng dùng vào việc gì?"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "discussing-graduate-school-research-with-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) discussing graduate school research with her professor in a university office",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-42.json",
+        "dialogue": "l42-ronbun"
+      },
+      "alt": {
+        "vi": "Thầy Mori hỏi mục đích học cao học của Mai"
+      }
+    },
+    {
+      "reuse": "scenes/household-tools-demo-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-42.json",
+        "dialogue": "l42-oyu"
+      },
+      "alt": {
+        "vi": "Chị Ookawa chỉ Mai cách dùng khăn gói đồ."
+      }
+    },
+    {
+      "reuse": "scenes/rental-car-rainclouds-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-43.json",
+        "dialogue": "l43-doraibu"
+      },
+      "alt": {
+        "vi": "Hai người bạn thấy trời sắp mưa khi đi thuê xe."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-neighbor-handing-wrapped-regional-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Older neighbor handing Mai (the young woman with bob haircut) a wrapped regional souvenir at her doorstep",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-43.json",
+        "dialogue": "l43-nimotsu"
+      },
+      "alt": {
+        "vi": "Chị Ookawa mang quà quê sang"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "looking-concerned-young-male-office-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) looking concerned as a young male office worker sits with slumped shoulders",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-43.json",
+        "dialogue": "l43-genki-nai"
+      },
+      "alt": {
+        "vi": "Tanaka trông buồn"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "hair-salon-discussing-shorter-haircut-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) at the hair salon discussing a shorter haircut with a stylist in front of a mirror",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-44.json",
+        "dialogue": "l44-biyouin"
+      },
+      "alt": {
+        "vi": "Mai đi cắt tóc"
+      }
+    },
+    {
+      "reuse": "scenes/salty-soup-tasting-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-44.json",
+        "dialogue": "l44-koi-aji"
+      },
+      "alt": {
+        "vi": "Hai người bạn nếm món ăn quá mặn."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "friends-formal-attire-quietly-discussing-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Friends in formal attire quietly discussing a wedding speech in a reception hall with flowers",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-44.json",
+        "dialogue": "l44-engi"
+      },
+      "alt": {
+        "vi": "Từ nên tránh trong đám cưới"
+      }
+    },
+    {
+      "reuse": "scenes/marathon-briefing-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-45.json",
+        "dialogue": "l45-marason"
+      },
+      "alt": {
+        "vi": "Các vận động viên nghe dặn dò trước giờ chạy."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "staring-crossly-silent-bedside-alarm-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) staring crossly at a silent bedside alarm clock after oversleeping",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-45.json",
+        "dialogue": "l45-mezamashi"
+      },
+      "alt": {
+        "vi": "Mai bực vì đồng hồ báo thức"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "friends-planning-camping-trip-over-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Friends planning a camping trip over a small tent and camping supplies at home",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-45.json",
+        "dialogue": "l45-kyanpu"
+      },
+      "alt": {
+        "vi": "Anh Tanaka bàn chuyện đi cắm trại"
+      }
+    },
+    {
+      "reuse": "scenes/new-stove-trouble-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-46.json",
+        "dialogue": "l46-gasu"
+      },
+      "alt": {
+        "vi": "Mai gọi điện vì bếp ga mới mua đã hỏng."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "looking-expectantly-toward-front-door-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) looking expectantly toward the front door for a parcel from her mother",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-46.json",
+        "dialogue": "l46-takuhaibin"
+      },
+      "alt": {
+        "vi": "Mai đợi đồ mẹ gửi"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "looking-exhausted-discouraged-unlucky-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) looking exhausted and discouraged at the end of an unlucky day",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-46.json",
+        "dialogue": "l46-tsuite-imasen"
+      },
+      "alt": {
+        "vi": "Một ngày xui xẻo của Mai"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "young-office-workers-smiling-news-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young office workers smiling at the news of an engagement, colleague showing a ring",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-47.json",
+        "dialogue": "l47-konyaku"
+      },
+      "alt": {
+        "vi": "Tin vui ở công ty anh Tanaka"
+      }
+    },
+    {
+      "reuse": "scenes/odd-smell-hallway-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-47.json",
+        "dialogue": "l47-nioi"
+      },
+      "alt": {
+        "vi": "Hai người nhận thấy mùi lạ trong tòa nhà."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "teacher-leading-classroom-discussion-about-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Teacher leading a classroom discussion about longevity with a photograph of a smiling elderly couple",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-47.json",
+        "dialogue": "l47-nagaiki"
+      },
+      "alt": {
+        "vi": "Chuyện sống lâu trong giờ học của thầy Mori"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "young-office-worker-politely-requesting-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young office worker politely requesting time off from his manager",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-48.json",
+        "dialogue": "l48-yasumi"
+      },
+      "alt": {
+        "vi": "Anh Tanaka xin nghỉ phép"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-neighbor-talking-with-about-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Older neighbor talking with Mai (the young woman with bob haircut) about tutoring for a child, schoolbag and books nearby",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-48.json",
+        "dialogue": "l48-juku"
+      },
+      "alt": {
+        "vi": "Chị Ookawa kể chuyện cho cháu học thêm"
+      }
+    },
+    {
+      "reuse": "scenes/recording-permission-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-48.json",
+        "dialogue": "l48-rokuon"
+      },
+      "alt": {
+        "vi": "Mai xin phép thầy Mori ghi âm."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "asking-about-upcoming-academic-lecture-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai (the young woman with bob haircut) asking about an upcoming academic lecture outside a lecture hall with rows of seats",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-49.json",
+        "dialogue": "l49-kouenkai"
+      },
+      "alt": {
+        "vi": "Mai hỏi về buổi diễn thuyết"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-female-neighbor-phone-with-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Older female neighbor on the phone with the school explaining a child's absence",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-49.json",
+        "dialogue": "l49-gakkou-e-denwa"
+      },
+      "alt": {
+        "vi": "Chị Ookawa gọi điện xin nghỉ cho cháu"
+      }
+    },
+    {
+      "reuse": "scenes/school-party-tea-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-49.json",
+        "dialogue": "l49-paatii"
+      },
+      "alt": {
+        "vi": "Mai mời thầy Mori dùng trà ở tiệc trường."
+      }
+    },
+    {
+      "reuse": "scenes/contest-winner-interview-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-50.json",
+        "dialogue": "l50-supiichi"
+      },
+      "alt": {
+        "vi": "Mai được phỏng vấn sau khi thắng cuộc thi."
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "gratefully-calling-professor-after-speech-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Only ONE person in a private student bedroom. Mai, the young woman with bob haircut, is clearly pressing a dark smartphone to her ear with one hand and smiling gratefully as she calls her professor. A golden speech competition trophy on her desk. The professor is far away and NOT visible. No other people.",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-50.json",
+        "dialogue": "l50-orei"
+      },
+      "alt": {
+        "vi": "Mai gọi điện cảm ơn thầy Mori"
+      }
+    },
+    {
+      "group": "scenes",
+      "stem": "older-woman-volunteering-museum-guide-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Older woman volunteering as a museum guide, showing visitors a display of antique pottery",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-50.json",
+        "dialogue": "l50-annai"
+      },
+      "alt": {
+        "vi": "Chị Ookawa làm tình nguyện, dẫn khách đi thăm bảo tàng"
+      }
+    }
+  ]
+}

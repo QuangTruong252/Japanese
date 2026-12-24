@@ -648,6 +648,14 @@
         "translation": {
           "vi": "Người xưa đi du lịch bằng tàu hỏa hơi nước."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/steam-train-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tàu hỏa chạy hơi nước"
+        }
       }
     },
     {
@@ -665,6 +673,14 @@
         "kana": "きせんは きしゃより はやく できました。",
         "translation": {
           "vi": "Tàu thủy hơi nước ra đời trước tàu hỏa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/steamship-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tàu thủy chạy hơi nước"
         }
       }
     },

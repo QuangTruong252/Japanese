@@ -131,6 +131,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-carefully-copying-brush-posture-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi viết chữ Hán đúng như thầy dạy."
+        }
       }
     },
     {
@@ -253,6 +261,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/surprised-person-finding-lost-watch-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mua cái mới rồi tôi lại tìm thấy chiếc đồng hồ đã mất."
+        }
       }
     },
     {
@@ -364,6 +380,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/worker-laptop-early-morning-untouched-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi bắt đầu làm việc mà chưa ăn sáng."
         }
       }
     },
@@ -484,6 +508,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-working-parttime-cafe-shift-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Kỳ nghỉ dài tôi không đi du lịch mà đi làm thêm."
+        }
       }
     }
   ],
@@ -593,7 +625,15 @@
             "nigai"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/first-tea-ceremony-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai làm theo hướng dẫn trong buổi trà đạo."
+        }
+      }
     },
     {
       "id": "l34-hondana",
@@ -695,7 +735,15 @@
             "vi": "Không, đừng nghỉ, sửa luôn bây giờ đi."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/friend-comparing-crooked-bookshelf-with-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai đến nhà anh Tanaka, thấy giá sách lắp sai"
+        }
+      }
     },
     {
       "id": "l34-oyakodon",
@@ -799,7 +847,15 @@
             "shouyu"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/friend-making-bowl-chicken-rice-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Bữa trưa ở nhà của Mai và bạn"
+        }
+      }
     }
   ],
   "references": [],

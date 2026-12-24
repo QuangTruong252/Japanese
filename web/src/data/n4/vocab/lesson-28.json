@@ -34,6 +34,14 @@
         "translation": {
           "vi": "Bánh mì của tiệm này bán rất chạy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sell-to-be-sold-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bánh mì của tiệm này bán rất chạy."
+        }
       }
     },
     {
@@ -65,6 +73,14 @@
         "translation": {
           "vi": "Tôi đã múa cùng mọi người ở lễ hội."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dancing-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người bạn nắm tay nhau nhảy múa."
+        }
       }
     },
     {
@@ -93,6 +109,14 @@
         "jp": "ごはんは よく かんで 食[た]べてください。",
         "kana": "ごはんは よく かんで たべてください。",
         "translation": {
+          "vi": "Ăn cơm thì nhớ nhai kỹ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/chew-to-bite-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Ăn cơm thì nhớ nhai kỹ."
         }
       }
@@ -124,6 +148,14 @@
         "jp": "父[ちち]の プレゼントに ネクタイを 選[えら]びました。",
         "kana": "ちちの プレゼントに ネクタイを えらびました。",
         "translation": {
+          "vi": "Tôi đã chọn cà vạt làm quà tặng bố."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/choose-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã chọn cà vạt làm quà tặng bố."
         }
       }
@@ -160,6 +192,14 @@
         "translation": {
           "vi": "Anh tôi đi làm bằng xe đạp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/go-to-and-from-university-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Anh tôi đi làm bằng xe đạp."
+        }
       }
     },
     {
@@ -188,6 +228,14 @@
         "jp": "先生[せんせい]の 話[はなし]を ノートに メモしました。",
         "kana": "せんせいの はなしを ノートに メモしました。",
         "translation": {
+          "vi": "Tôi đã ghi lại lời thầy vào vở."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/take-memo-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã ghi lại lời thầy vào vở."
         }
       }
@@ -278,6 +326,14 @@
         "translation": {
           "vi": "Phong cảnh trên núi đẹp tuyệt vời."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/scenery-view-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Phong cảnh trên núi đẹp tuyệt vời."
+        }
       }
     },
     {
@@ -299,6 +355,14 @@
         "translation": {
           "vi": "Tuần sau tôi sẽ đi làm tóc."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/beauty-salon-hairdresser-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tuần sau tôi sẽ đi làm tóc."
+        }
       }
     },
     {
@@ -318,6 +382,14 @@
         "jp": "母[はは]は 台所[だいどころ]で 料理[りょうり]を 作[つく]って います。",
         "kana": "ははは だいどころで りょうりを つくって います。",
         "translation": {
+          "vi": "Mẹ tôi đang nấu ăn trong bếp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kitchen-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Mẹ tôi đang nấu ăn trong bếp."
         }
       }
@@ -430,6 +502,14 @@
         "translation": {
           "vi": "Khi buồn ngủ, tôi nhai kẹo cao su."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/chewing-gum-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "kẹo cao su"
+        }
       }
     },
     {
@@ -518,6 +598,14 @@
         "translation": {
           "vi": "Em trai tôi lúc nào cũng chơi game ở nhà."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/game-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em trai tôi lúc nào cũng chơi game ở nhà."
+        }
       }
     },
     {
@@ -535,6 +623,14 @@
         "kana": "にちようびの あさは りょうりの ばんぐみを みます。",
         "translation": {
           "vi": "Sáng Chủ nhật tôi xem chương trình nấu ăn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tv-radio-programme-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "chương trình (tivi, đài)"
         }
       }
     },
@@ -571,6 +667,14 @@
         "translation": {
           "vi": "Ước mơ của em gái tôi là trở thành ca sĩ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/singer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ước mơ của em gái tôi là trở thành ca sĩ."
+        }
       }
     },
     {
@@ -589,6 +693,14 @@
         "translation": {
           "vi": "Tôi đọc tiểu thuyết trên tàu điện."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/novel-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tiểu thuyết"
+        }
       }
     },
     {
@@ -605,6 +717,14 @@
         "jp": "好[す]きな 小説家[しょうせつか]は だれですか。",
         "kana": "すきな しょうせつかは だれですか。",
         "translation": {
+          "vi": "Nhà văn bạn thích là ai?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/novelist-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Nhà văn bạn thích là ai?"
         }
       }
@@ -915,6 +1035,14 @@
         "translation": {
           "vi": "Tôi sẽ tham gia bữa tiệc hôm thứ Bảy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/take-part-in-party-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi sẽ tham gia bữa tiệc hôm thứ Bảy."
+        }
       }
     },
     {
@@ -972,6 +1100,14 @@
         "translation": {
           "vi": "Hôm nào mưa thì chúng tôi tập ở nhà thể chất."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gymnasium-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hôm nào mưa thì chúng tôi tập ở nhà thể chất."
+        }
       }
     },
     {
@@ -1019,6 +1155,14 @@
         "jp": "友達[ともだち]を 花見[はなみ]に 誘[さそ]いました。",
         "kana": "ともだちを はなみに さそいました。",
         "translation": {
+          "vi": "Tôi đã rủ bạn đi ngắm hoa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/invite-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã rủ bạn đi ngắm hoa."
         }
       }

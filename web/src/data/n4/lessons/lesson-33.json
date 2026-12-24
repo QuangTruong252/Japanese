@@ -170,6 +170,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/people-evacuating-shaking-room-hanging-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Động đất! Chạy mau!"
+        }
       }
     },
     {
@@ -293,6 +301,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/learner-pointing-page-turned-away-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chữ Hán này đọc là \"mamoru\"."
         }
       }
     },
@@ -437,6 +453,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/guide-gesturing-toward-open-emergency-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "\"非常口\" nghĩa là lúc nguy hiểm thì thoát ra từ đây."
+        }
       }
     },
     {
@@ -573,6 +597,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/employee-relaying-phone-message-near-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trưởng phòng nói 3 giờ sẽ quay lại."
+        }
       }
     }
   ],
@@ -685,7 +717,15 @@
             "hodo"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-woman-discovers-blank-parking-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tờ giấy dán trên xe của chị Ookawa"
+        }
+      }
     },
     {
       "id": "l33-ouen",
@@ -765,7 +805,15 @@
             "aru-denwa"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/football-supporters-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hai người bạn cổ vũ trên sân bóng."
+        }
+      }
     },
     {
       "id": "l33-dengon",
@@ -852,7 +900,15 @@
             "vi": "Vậy tôi sẽ nhắn thầy. Bạn giữ sức khỏe nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/politely-asking-someone-relay-message-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai nhờ nhắn lại cho thầy Mori"
+        }
+      }
     }
   ],
   "references": [],

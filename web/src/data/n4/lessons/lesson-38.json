@@ -142,6 +142,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-woman-stretching-beside-open-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Dậy sớm buổi sáng thật dễ chịu."
+        }
       }
     },
     {
@@ -275,6 +283,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/young-woman-happily-observing-stars-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi thích ngắm sao."
+        }
       }
     },
     {
@@ -402,6 +418,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/shopper-unpacking-groceries-realizing-milk-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi quên mua sữa."
+        }
       }
     },
     {
@@ -522,6 +546,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/commuters-noticing-large-supermarket-opposite-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Bạn có biết trước ga mới mở siêu thị lớn không?"
         }
       }
     },
@@ -653,6 +685,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-looking-fondly-older-photograph-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi bắt đầu học tiếng Nhật là từ năm kia."
+        }
       }
     }
   ],
@@ -769,7 +809,15 @@
             "osakini-shitsureishimasu"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/tidying-research-room-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai giúp thầy Mori dọn phòng nghiên cứu."
+        }
+      }
     },
     {
       "id": "l38-futago",
@@ -862,7 +910,15 @@
             "vi": "Không, là cô chị cơ. Lạ nhỉ?"
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-neighbor-showing-family-photograph-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai nghe kể về cặp sinh đôi nhà chị Ookawa"
+        }
+      }
     },
     {
       "id": "l38-shiranakatta",
@@ -943,7 +999,15 @@
             "vi": "Vâng, em đi ạ. Chị đừng quên đặt chỗ nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/neighbors-passing-neighborhood-circular-plain-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tin trong cuốn thông báo chuyền tay"
+        }
+      }
     }
   ],
   "references": [],

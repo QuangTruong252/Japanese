@@ -480,6 +480,14 @@
         "translation": {
           "vi": "Tôi ngồi chỗ này được không?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/seat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "chỗ ngồi"
+        }
       }
     },
     {
@@ -513,6 +521,14 @@
         "kana": "にわで おとうとと ボールで あそびます。",
         "translation": {
           "vi": "Tôi chơi bóng với em trai ngoài vườn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ball-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "quả bóng"
         }
       }
     },

@@ -139,6 +139,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/delayed-commuter-making-phone-call-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Nếu đến họp muộn thì gọi điện báo nhé."
+        }
       }
     },
     {
@@ -271,6 +279,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/disappointed-woman-waiting-alone-outdoor-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đã hẹn rồi vậy mà anh ấy không đến."
+        }
       }
     }
   ],
@@ -363,7 +379,15 @@
             "tanoshimini-shite-imasu"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/marathon-briefing-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Các vận động viên nghe dặn dò trước giờ chạy."
+        }
+      }
     },
     {
       "id": "l45-mezamashi",
@@ -441,7 +465,15 @@
             "vi": "Sang năm lại cố nhé. Mình mong chờ đấy."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/staring-crossly-silent-bedside-alarm-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai bực vì đồng hồ báo thức"
+        }
+      }
     },
     {
       "id": "l45-kyanpu",
@@ -515,7 +547,15 @@
             "vi": "Cứ tin là trời sẽ nắng. Nhất định ổn mà."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/friends-planning-camping-trip-over-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh Tanaka bàn chuyện đi cắm trại"
+        }
+      }
     }
   ],
   "references": [],

@@ -130,6 +130,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/senior-company-president-taking-brisk-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Sáng nào giám đốc cũng đi bộ."
+        }
       }
     },
     {
@@ -244,6 +252,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/proud-student-holding-book-beside-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Cuốn sách này do thầy tôi viết."
         }
       }
     },
@@ -374,6 +390,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/visitor-asking-older-professor-about-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy ở phòng nghiên cứu đến mấy giờ ạ?"
+        }
       }
     },
     {
@@ -503,6 +527,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/receptionist-politely-directing-visitor-waiting-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Xin quý khách đợi ở đây một chút."
+        }
       }
     }
   ],
@@ -603,7 +635,15 @@
             "vi": "Vậy mời bạn ngồi ở ghế đằng kia đợi nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/asking-about-upcoming-academic-lecture-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai hỏi về buổi diễn thuyết"
+        }
+      }
     },
     {
       "id": "l49-gakkou-e-denwa",
@@ -702,7 +742,15 @@
             "shitsureiitashimasu"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-female-neighbor-phone-with-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chị Ookawa gọi điện xin nghỉ cho cháu"
+        }
+      }
     },
     {
       "id": "l49-paatii",
@@ -784,7 +832,15 @@
             "vi": "Thế thì vui rồi. Vậy mình đợi ở đây nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/school-party-tea-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai mời thầy Mori dùng trà ở tiệc trường."
+        }
+      }
     }
   ],
   "references": [],

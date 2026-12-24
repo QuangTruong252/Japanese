@@ -145,6 +145,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/weather-presenter-gesturing-stylized-swirling-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Theo thời sự thì sắp có bão."
+        }
       }
     },
     {
@@ -277,6 +285,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/curious-passersby-gathering-distance-near-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đông người tụ tập nhỉ. Hình như có tai nạn."
+        }
       }
     }
   ],
@@ -360,7 +376,15 @@
             "vi": "Thích nhỉ. Anh gửi quà mừng chưa?"
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/young-office-workers-smiling-news-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tin vui ở công ty anh Tanaka"
+        }
+      }
     },
     {
       "id": "l47-nioi",
@@ -451,7 +475,15 @@
             "ni-yoruto"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/odd-smell-hallway-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hai người nhận thấy mùi lạ trong tòa nhà."
+        }
+      }
     },
     {
       "id": "l47-nagaiki",
@@ -535,7 +567,15 @@
             "vi": "85 tuổi ạ. Hình như hay cười thì tốt cho sức khỏe."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/teacher-leading-classroom-discussion-about-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chuyện sống lâu trong giờ học của thầy Mori"
+        }
+      }
     }
   ],
   "references": [],

@@ -152,6 +152,14 @@
         "translation": {
           "vi": "Tôi cất giấy tờ vào tập hồ sơ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/file-folder-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tập hồ sơ, tệp"
+        }
       }
     },
     {
@@ -376,6 +384,14 @@
         "kana": "こどもの とき、 しゅうじを ならいました。",
         "translation": {
           "vi": "Hồi nhỏ tôi học viết chữ bút lông."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kanji-brush-calligraphy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bút lông, nghiên mực và những nét mực đậm trên giấy."
         }
       }
     },

@@ -88,6 +88,26 @@ test('gọi lần mới dừng lần cũ', async () => {
   await second;
 });
 
+test('câu thoại N4 có cả mục trong chỉ mục và tệp MP3', async () => {
+  const { hasClip } = await import('./audio-clip.ts');
+  const { statSync } = await import('node:fs');
+  const { AVAILABLE_LESSONS, loadLessonData } = await import('./lessons.ts');
+  const ids = new Set<string>();
+  for (const number of AVAILABLE_LESSONS.filter(n => n >= 26)) {
+    const { lesson } = await loadLessonData(number);
+    for (const dialogue of lesson.dialogues ?? []) {
+      dialogue.lines.forEach((_, i) => {
+        const id = `${dialogue.id}-${i + 1}`;
+        assert.ok(!ids.has(id), id);
+        ids.add(id);
+        assert.ok(hasClip('dialogues', id), id);
+        assert.ok(statSync(new URL(`../../public/assets/audio/dialogues/${id}.mp3`, import.meta.url)).size > 0, id);
+      });
+    }
+  }
+  assert.ok(ids.size > 0);
+});
+
 test('mọi câu nghe chép, câu thoại bài 1–25 và câu bài đọc hội thoại đều có mp3 trong chỉ mục', async () => {
   const { hasClip } = await import('./audio-clip.ts');
   const { readFileSync, readdirSync } = await import('node:fs');

@@ -245,6 +245,14 @@
         "translation": {
           "vi": "Tôi đi thuyền ra một hòn đảo nhỏ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/island-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "hòn đảo"
+        }
       }
     },
     {
@@ -459,6 +467,14 @@
         "translation": {
           "vi": "Hãy kéo cần gạt xuống."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lever-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cần gạt"
+        }
       }
     },
     {
@@ -475,6 +491,14 @@
         "kana": "この キーを おすと、 おとが きえます。",
         "translation": {
           "vi": "Bấm phím này là tắt tiếng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/key-keyboard-car-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "phím; chìa khóa xe"
         }
       }
     },
@@ -493,6 +517,14 @@
         "translation": {
           "vi": "Tôi kéo rèm rồi đi ngủ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/curtain-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "rèm cửa"
+        }
       }
     },
     {
@@ -509,6 +541,14 @@
         "kana": "はこに ひもを かけました。",
         "translation": {
           "vi": "Tôi buộc dây vào hộp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/string-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "dây"
         }
       }
     },
@@ -528,6 +568,14 @@
         "translation": {
           "vi": "Tôi nấu cơm bằng nồi cơm điện."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rice-cooker-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nồi cơm điện"
+        }
       }
     },
     {
@@ -545,6 +593,14 @@
         "kana": "あきに なると、 はが あかく なります。",
         "translation": {
           "vi": "Đến mùa thu lá chuyển sang đỏ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/leaf-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "lá cây"
         }
       }
     },

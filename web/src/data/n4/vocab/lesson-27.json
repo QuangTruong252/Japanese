@@ -34,6 +34,14 @@
         "translation": {
           "vi": "Nhà tôi nuôi chó."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/keep-pet-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhà tôi nuôi chó."
+        }
       }
     },
     {
@@ -68,6 +76,14 @@
         "translation": {
           "vi": "Sáng nào tôi cũng chạy trong công viên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/run-along-road-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sáng nào tôi cũng chạy trong công viên."
+        }
       }
     },
     {
@@ -97,6 +113,14 @@
         "jp": "私[わたし]の 部屋[へや]から 山[やま]が 見[み]えます。",
         "kana": "わたしの へやから やまが みえます。",
         "translation": {
+          "vi": "Từ phòng tôi nhìn thấy núi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-visible-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Từ phòng tôi nhìn thấy núi."
         }
       }
@@ -130,6 +154,14 @@
         "translation": {
           "vi": "Nghe thấy tiếng tivi từ phòng bên cạnh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-audible-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nghe thấy tiếng tivi từ phòng bên cạnh."
+        }
       }
     },
     {
@@ -161,6 +193,14 @@
         "jp": "駅[えき]の 前[まえ]に 新[あたら]しい スーパーが できました。",
         "kana": "えきの まえに あたらしい スーパーが できました。",
         "translation": {
+          "vi": "Trước ga mới có một siêu thị mới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-built-to-come-into-being-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Trước ga mới có một siêu thị mới."
         }
       }
@@ -197,6 +237,14 @@
         "translation": {
           "vi": "Mẹ tôi mở lớp dạy nấu ăn tại nhà."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/open-to-start-class-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mẹ tôi mở lớp dạy nấu ăn tại nhà."
+        }
       }
     },
     {
@@ -218,6 +266,14 @@
         "translation": {
           "vi": "Tôi lo cho bệnh tình của mẹ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/worrying-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái lo lắng nhìn điện thoại."
+        }
       }
     },
     {
@@ -234,6 +290,14 @@
         "kana": "この マンションでは ペットを かう ことが できません。",
         "translation": {
           "vi": "Ở chung cư này không được nuôi thú cưng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pet-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "thú cưng, vật nuôi"
         }
       }
     },
@@ -252,6 +316,14 @@
         "kana": "あの きの うえに とりが います。",
         "translation": {
           "vi": "Trên cái cây kia có con chim."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bird-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "chim"
         }
       }
     },
@@ -292,6 +364,14 @@
         "translation": {
           "vi": "Hôm nay sóng cao nên xin đừng bơi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wave-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "sóng"
+        }
       }
     },
     {
@@ -310,6 +390,14 @@
         "translation": {
           "vi": "Một tối mùa hè, cả nhóm đã cùng ngắm pháo hoa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fireworks-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "pháo hoa"
+        }
       }
     },
     {
@@ -327,6 +415,14 @@
         "kana": "デパートで りょうりの どうぐを かいました。",
         "translation": {
           "vi": "Tôi đã mua dụng cụ nấu ăn ở cửa hàng bách hóa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tool-equipment-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "dụng cụ, đồ nghề"
         }
       }
     },
@@ -366,6 +462,14 @@
         "translation": {
           "vi": "Trước nhà có một cái cây to."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/house-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trước nhà có một cái cây to."
+        }
       }
     },
     {
@@ -386,6 +490,14 @@
         "translation": {
           "vi": "Anh tôi sống ở một căn hộ chung cư gần ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/apartment-flat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Anh tôi sống ở một căn hộ chung cư gần ga."
+        }
       }
     },
     {
@@ -401,6 +513,14 @@
         "jp": "この マンションの キッチンは とても 広[ひろ]いです。",
         "kana": "この マンションの キッチンは とても ひろいです。",
         "translation": {
+          "vi": "Bếp của căn hộ này rất rộng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kitchen-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Bếp của căn hộ này rất rộng."
         }
       }
@@ -439,6 +559,14 @@
         "jp": "この マンションには パーティールームが あります。",
         "kana": "この マンションには パーティールームが あります。",
         "translation": {
+          "vi": "Chung cư này có phòng tổ chức tiệc."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/party-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chung cư này có phòng tổ chức tiệc."
         }
       }
@@ -549,6 +677,14 @@
         "translation": {
           "vi": "Trước khi chuyển nhà, tôi sẽ mua đồ nội thất mới."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/furniture-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "đồ nội thất (bàn, tủ, giường…)"
+        }
       }
     },
     {
@@ -566,6 +702,14 @@
         "kana": "この ほんだなは ちちが つくりました。",
         "translation": {
           "vi": "Giá sách này là bố tôi đóng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bookshelf-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "giá sách, kệ sách"
         }
       }
     },
@@ -615,6 +759,14 @@
         "translation": {
           "vi": "Bố mẹ tôi đã xây nhà ở quê."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/build-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ tôi đã xây nhà ở quê."
+        }
       }
     },
     {
@@ -648,6 +800,14 @@
         "jp": "公園[こうえん]で 子[こ]どもたちが サッカーを して います。",
         "kana": "こうえんで こどもたちが サッカーを して います。",
         "translation": {
+          "vi": "Bọn trẻ đang đá bóng ở công viên."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/children-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Bọn trẻ đang đá bóng ở công viên."
         }
       }
@@ -739,6 +899,14 @@
         "translation": {
           "vi": "Tôi đã cho chìa khóa vào túi áo khoác."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pocket-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "túi (áo, quần)"
+        }
       }
     },
     {
@@ -791,6 +959,14 @@
         "translation": {
           "vi": "Tôi đã may thêm túi vào áo sơ mi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/attach-to-put-on-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đã may thêm túi vào áo sơ mi."
+        }
       }
     },
     {
@@ -827,6 +1003,14 @@
         "translation": {
           "vi": "Trời tối nhỉ. Tôi nghĩ sẽ mưa đấy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sky-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trời tối nhỉ. Tôi nghĩ sẽ mưa đấy."
+        }
       }
     },
     {
@@ -856,6 +1040,14 @@
         "jp": "鳥[とり]が 海[うみ]の 上[うえ]を 飛[と]んで います。",
         "kana": "とりが うみの うえを とんで います。",
         "translation": {
+          "vi": "Chim đang bay trên mặt biển."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fly-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chim đang bay trên mặt biển."
         }
       }

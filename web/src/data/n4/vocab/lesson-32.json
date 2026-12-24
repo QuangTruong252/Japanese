@@ -572,6 +572,14 @@
         "translation": {
           "vi": "Mặt trời to hơn trái đất rất nhiều."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sun-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "mặt trời"
+        }
       }
     },
     {
@@ -589,6 +597,14 @@
         "kana": "いなかは ほしが よく みえます。",
         "translation": {
           "vi": "Ở quê nhìn rõ sao."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/star-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "ngôi sao"
         }
       }
     },
@@ -714,6 +730,14 @@
         "kana": "くるまの エンジンの おとが おかしいです。",
         "translation": {
           "vi": "Tiếng động cơ xe nghe lạ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/engine-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "động cơ"
         }
       }
     },
@@ -854,6 +878,14 @@
         "kana": "けさから いが いたいです。",
         "translation": {
           "vi": "Từ sáng nay tôi đau dạ dày."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/stomach-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "dạ dày"
         }
       }
     },
@@ -1111,6 +1143,14 @@
         "kana": "かわで きれいな いしを ひろいました。",
         "translation": {
           "vi": "Tôi nhặt được hòn đá đẹp ở sông."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/stone-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "hòn đá"
         }
       }
     }

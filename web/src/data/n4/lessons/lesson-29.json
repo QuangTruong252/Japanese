@@ -163,6 +163,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/empty-room-with-ceiling-light-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đèn trong phòng đang sáng."
+        }
       }
     },
     {
@@ -279,6 +287,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/satisfied-office-worker-setting-down-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Bài báo cáo tôi viết xong rồi."
         }
       }
     },
@@ -405,6 +421,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/wallet-falling-unnoticed-from-commuters-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi lỡ đánh rơi ví ở ga mất rồi."
+        }
       }
     }
   ],
@@ -502,7 +526,15 @@
             "osakini-douzo"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/older-female-neighbor-noticing-wide-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Cửa sổ nhà chị Ookawa đang mở"
+        }
+      }
     },
     {
       "id": "l29-wasuremono",
@@ -596,7 +628,15 @@
             "aa-yokatta"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/library-forgotten-umbrella-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chiếc ô bị bỏ quên bên ghế trong thư viện."
+        }
+      }
     },
     {
       "id": "l29-repooto",
@@ -677,7 +717,15 @@
             "aa-yokatta"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/finishing-final-page-report-just-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh Tanaka gọi cho Mai lúc Mai vừa viết xong báo cáo"
+        }
+      }
     }
   ],
   "references": [],

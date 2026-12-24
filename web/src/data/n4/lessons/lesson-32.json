@@ -130,6 +130,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/friend-gesturing-coughing-runner-rest-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Khi đang ho thì không nên vận động."
+        }
       }
     },
     {
@@ -262,6 +270,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/pair-stargazers-looking-brilliant-clear-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tối nay chắc sẽ nhìn rõ sao."
+        }
       }
     },
     {
@@ -383,6 +399,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/anxious-young-rushing-meet-someone-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Có thể tôi sẽ trễ giờ hẹn."
+        }
       }
     },
     {
@@ -503,6 +527,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/happy-shopper-with-shoes-small-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đôi giày này tôi mua được với giá 5.000 yên."
+        }
       }
     }
   ],
@@ -608,7 +640,15 @@
             "vi": "Tôi hiểu rồi. Cảm ơn bác sĩ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/stomachache-clinic-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Anh Tanaka đi khám vì đau dạ dày."
+        }
+      }
     },
     {
       "id": "l32-denwa",
@@ -689,7 +729,15 @@
             "vi": "Cảm ơn em. 3 hôm là anh khỏe thôi."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/calling-sick-friend-feeling-worried-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai gọi điện hỏi thăm anh Tanaka"
+        }
+      }
     },
     {
       "id": "l32-hoshiuranai",
@@ -779,7 +827,15 @@
             "vi": "Hả, thật á? … Ơ? Chìa khóa đâu rồi!"
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/friends-looking-horoscope-page-filled-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đọc bói sao"
+        }
+      }
     }
   ],
   "references": [],

@@ -542,6 +542,14 @@
         "translation": {
           "vi": "Tôi mặc quần đen."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/trousers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "quần"
+        }
       }
     },
     {
@@ -931,6 +939,14 @@
         "kana": "あには オートバイで かいしゃに かよって います。",
         "translation": {
           "vi": "Anh tôi đi làm bằng xe máy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/motorcycle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "xe máy"
         }
       }
     },

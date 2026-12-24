@@ -62,6 +62,14 @@
         "translation": {
           "vi": "Mời anh chị ngồi xuống ghế."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sitting-down-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai ngồi xuống ghế."
+        }
       }
     },
     {
@@ -316,6 +324,14 @@
         "kana": "バスていは びょういんの まえです。",
         "translation": {
           "vi": "Trạm xe buýt ở trước bệnh viện."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bus-stop-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "trạm xe buýt"
         }
       }
     },
@@ -637,6 +653,14 @@
         "kana": "マウスを つかって じっけんします。",
         "translation": {
           "vi": "Người ta làm thí nghiệm trên chuột."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/laboratory-mouse-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "chuột thí nghiệm"
         }
       }
     },

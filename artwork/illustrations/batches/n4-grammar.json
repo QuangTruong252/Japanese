@@ -1,0 +1,1538 @@
+{
+  "name": "n4-grammar",
+  "referenceImages": [
+    "artwork/illustrations/reference/paper-town-style-v1.png"
+  ],
+  "jobs": [
+    {
+      "group": "grammar",
+      "stem": "student-waiting-anxiously-alone-stop-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student waiting anxiously alone at a bus stop beside an empty road, glancing at a wristwatch",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "id": "n-desu"
+      },
+      "alt": {
+        "vi": "Sao bạn đến muộn? — Là vì xe buýt không đến."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "breathless-employee-arriving-meeting-already-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Breathless employee arriving at a meeting already underway, colleagues turning to look",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "id": "n-desu-ka"
+      },
+      "alt": {
+        "vi": "Sao anh lại đến họp muộn vậy?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "traveler-checking-empty-pockets-while-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Traveler checking empty pockets while asking at the lost property counter about a missing wallet",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "id": "n-desu-ga"
+      },
+      "alt": {
+        "vi": "Tôi bị mất ví, không biết có ở đây không ạ?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-woman-hands-folded-letter-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young woman hands a folded letter to a teacher holding a red pencil",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "id": "te-itadakemasenka"
+      },
+      "alt": {
+        "vi": "Thưa thầy, thầy sửa giúp em lá thư này được không ạ?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "traveler-asking-station-staff-directions-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Traveler asking station staff for directions to a ticket machine",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "id": "tara-ii-desuka"
+      },
+      "alt": {
+        "vi": "Tôi nên mua vé ở đâu ạ?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "people-talking-osaka-canal-listener-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Two people talking in Osaka by a canal, the listener tilts her head in puzzlement",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-26.json",
+        "id": "taishou-wa"
+      },
+      "alt": {
+        "vi": "Bạn có hiểu tiếng Osaka không?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-student-struggling-with-large-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young student struggling with a large folded newspaper held with its back to the viewer",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "id": "kanoukei"
+      },
+      "alt": {
+        "vi": "Tôi vẫn chưa đọc được báo tiếng Nhật."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "clear-blue-visible-between-rooftops-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A clear blue sea visible between rooftops from a sunny hillside",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "id": "mieru-kikoeru"
+      },
+      "alt": {
+        "vi": "Hôm nào trời đẹp thì từ đây nhìn thấy biển."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "apartment-tower-opposite-railway-station-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "New apartment tower opposite the railway station entrance, train visible behind",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "id": "dekimasu-new"
+      },
+      "alt": {
+        "vi": "Trước ga mới có một tòa chung cư mới."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "beginner-hesitating-over-small-stack-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Beginner hesitating over a small stack of blank-backed kanji flashcards with a pencil",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "id": "shika"
+      },
+      "alt": {
+        "vi": "Chữ Hán thì tôi mới viết được có 50 chữ."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "disappointed-hiker-looking-mountain-almost-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A disappointed hiker looking at a mountain almost completely hidden by low mist",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-27.json",
+        "id": "wa-wa"
+      },
+      "alt": {
+        "vi": "Hôm qua thì nhìn rõ núi, còn hôm nay thì không thấy."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-eating-rice-breakfast-while-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student eating a rice breakfast while watching a TV news presenter",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-28.json",
+        "id": "nagara"
+      },
+      "alt": {
+        "vi": "Buổi sáng tôi vừa ăn vừa xem thời sự."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-woman-writing-diary-under-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young woman writing in a diary by the bed under a warm reading lamp",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-28.json",
+        "id": "te-imasu-shuukan"
+      },
+      "alt": {
+        "vi": "Tối nào tôi cũng viết nhật ký trước khi ngủ."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "happy-diner-enjoying-delicious-meal-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Happy diner enjoying a delicious set meal with a few coins beside the tray",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-28.json",
+        "id": "shi-narabe"
+      },
+      "alt": {
+        "vi": "Nhà hàng này đồ ăn ngon, giá lại vừa phải."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "cozy-student-wrapped-blanket-home-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Cozy student wrapped in a blanket at home as cold rain beats against the window",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-28.json",
+        "id": "shi-riyuu"
+      },
+      "alt": {
+        "vi": "Hôm nay trời mưa, lại lạnh nên tôi ở nhà."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "empty-room-with-ceiling-light-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "An empty room with the ceiling light switched on at dusk",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-29.json",
+        "id": "te-imasu-joutai"
+      },
+      "alt": {
+        "vi": "Đèn trong phòng đang sáng."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "satisfied-office-worker-setting-down-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Satisfied office worker setting down a pen beside a neatly finished report",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-29.json",
+        "id": "te-shimaimasu"
+      },
+      "alt": {
+        "vi": "Bài báo cáo tôi viết xong rồi."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "wallet-falling-unnoticed-from-commuters-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Wallet falling unnoticed from a commuter's pocket onto a station platform",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-29.json",
+        "id": "te-shimaimashita"
+      },
+      "alt": {
+        "vi": "Tôi lỡ đánh rơi ví ở ga mất rồi."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "festive-pictorial-poster-depicting-lanterns-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A festive pictorial poster depicting lanterns and fireworks pinned to a wall",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-30.json",
+        "id": "te-arimasu"
+      },
+      "alt": {
+        "vi": "Trên tường có dán áp phích lễ hội."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-hurriedly-cleaning-room-before-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student hurriedly cleaning a room before guests arrive, spare slippers lined up by the door",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-30.json",
+        "id": "te-okimasu"
+      },
+      "alt": {
+        "vi": "Trước khi bạn đến, tôi dọn phòng sẵn."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "snowflakes-still-falling-beyond-warm-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Snowflakes still falling beyond a warm living room window",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-30.json",
+        "id": "mada-te-imasu"
+      },
+      "alt": {
+        "vi": "Bên ngoài tuyết vẫn đang rơi."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "friends-leaving-cafe-after-dark-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Two friends leaving a cafe after dark as staff stack chairs",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "id": "ikoukei"
+      },
+      "alt": {
+        "vi": "Muộn rồi, về thôi."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-dreaming-steaming-outdoor-spring-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A student dreaming of a steaming outdoor hot spring, holding a scenic spa brochure",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "id": "you-to-omotte-imasu"
+      },
+      "alt": {
+        "vi": "Kỳ nghỉ dài này tôi định đi tắm suối nước nóng."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-office-worker-studying-japanese-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young office worker studying Japanese with flashcards after work, briefcase beside desk",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "id": "tsumori"
+      },
+      "alt": {
+        "vi": "Dù đi làm rồi tôi vẫn sẽ học tiếp tiếng Nhật."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "colleagues-arranging-upcoming-meeting-around-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Colleagues arranging an upcoming meeting around a calendar with a blank grid in a corporate boardroom",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "id": "yotei"
+      },
+      "alt": {
+        "vi": "Theo lịch thì tháng sau chúng tôi họp ở trụ sở chính."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "worried-speaker-staring-completely-empty-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Worried speaker staring at a completely empty presentation board and blank note cards",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-31.json",
+        "id": "mada-te-imasen"
+      },
+      "alt": {
+        "vi": "Tôi vẫn chưa chuẩn bị bài thuyết trình."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "friend-gesturing-coughing-runner-rest-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Friend gesturing for a coughing runner to rest on a park bench",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-32.json",
+        "id": "hou-ga-ii"
+      },
+      "alt": {
+        "vi": "Khi đang ho thì không nên vận động."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "pair-stargazers-looking-brilliant-clear-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A pair of stargazers looking up at a brilliant clear starry night",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-32.json",
+        "id": "deshou"
+      },
+      "alt": {
+        "vi": "Tối nay chắc sẽ nhìn rõ sao."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "anxious-young-rushing-meet-someone-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Anxious young man rushing to meet someone and checking his watch",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-32.json",
+        "id": "kamoshiremasen"
+      },
+      "alt": {
+        "vi": "Có thể tôi sẽ trễ giờ hẹn."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "happy-shopper-with-shoes-small-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Happy shopper with new shoes and a small coin purse at checkout",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-32.json",
+        "id": "de-limit"
+      },
+      "alt": {
+        "vi": "Đôi giày này tôi mua được với giá 5.000 yên."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "people-evacuating-shaking-room-hanging-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "People evacuating a shaking room, hanging lamp swinging, books slipping off a shelf",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-33.json",
+        "id": "meirei-kinshi"
+      },
+      "alt": {
+        "vi": "Động đất! Chạy mau!"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "learner-pointing-page-turned-away-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A learner pointing at a page turned away from the viewer while asking a teacher how to pronounce a character",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-33.json",
+        "id": "to-yomimasu"
+      },
+      "alt": {
+        "vi": "Chữ Hán này đọc là \"mamoru\"."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "guide-gesturing-toward-open-emergency-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A guide gesturing toward an open emergency exit leading to safety, no signage",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-33.json",
+        "id": "to-iu-imi"
+      },
+      "alt": {
+        "vi": "\"非常口\" nghĩa là lúc nguy hiểm thì thoát ra từ đây."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "employee-relaying-phone-message-near-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "An employee relaying a phone message near an absent manager's empty desk and an unnumbered clock showing three",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-33.json",
+        "id": "to-itte-imashita"
+      },
+      "alt": {
+        "vi": "Trưởng phòng nói 3 giờ sẽ quay lại."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-carefully-copying-brush-posture-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student carefully copying the brush posture of a calligraphy teacher, page viewed edge-on",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-34.json",
+        "id": "toori-ni"
+      },
+      "alt": {
+        "vi": "Tôi viết chữ Hán đúng như thầy dạy."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "surprised-person-finding-lost-watch-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Surprised person finding a lost watch under a cushion while already wearing a brand new watch",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-34.json",
+        "id": "ato-de"
+      },
+      "alt": {
+        "vi": "Mua cái mới rồi tôi lại tìm thấy chiếc đồng hồ đã mất."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "worker-laptop-early-morning-untouched-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Worker at a laptop early in the morning, untouched breakfast still on a plate",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-34.json",
+        "id": "te-naide-joukyou"
+      },
+      "alt": {
+        "vi": "Tôi bắt đầu làm việc mà chưa ăn sáng."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-working-parttime-cafe-shift-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student working a part-time cafe shift while travelers with luggage stroll outside",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-34.json",
+        "id": "naide-kawarini"
+      },
+      "alt": {
+        "vi": "Kỳ nghỉ dài tôi không đi du lịch mà đi làm thêm."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "close-view-hand-pulling-adjustment-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Close view of a hand pulling the adjustment lever beneath an office chair",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-35.json",
+        "id": "jouken-ba"
+      },
+      "alt": {
+        "vi": "Kéo cần gạt này là ghế di chuyển."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "friends-discussing-vacation-with-photo-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Two friends discussing a ski vacation with a photo of snowy slopes and ski lifts",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-35.json",
+        "id": "nara"
+      },
+      "alt": {
+        "vi": "Khu trượt tuyết nào hay nhỉ? — Khu trượt tuyết thì Shiga Kogen hay đấy."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "smiling-listener-replaying-favorite-song-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A smiling listener replaying a favorite song on headphones, tapping the rhythm",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-35.json",
+        "id": "ba-hodo"
+      },
+      "alt": {
+        "vi": "Bài hát này càng nghe càng thích."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-back-classroom-asking-teacher-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student at the back of a classroom asking a teacher with chalk to make the writing bigger, board outside frame",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-36.json",
+        "id": "you-ni"
+      },
+      "alt": {
+        "vi": "Hãy viết chữ to để nhìn cho rõ."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-delighted-finally-enjoy-slice-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student delighted to finally enjoy a slice of sashimi with chopsticks",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-36.json",
+        "id": "you-ni-narimasu"
+      },
+      "alt": {
+        "vi": "Mãi rồi tôi cũng ăn được sashimi."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-foreign-student-practicing-conversation-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young foreign student practicing conversation with a friendly shopkeeper in Japan",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-36.json",
+        "id": "you-ni-shite-imasu"
+      },
+      "alt": {
+        "vi": "Tôi cố nói tiếng Nhật nhiều nhất có thể."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "supervisor-entrusting-employee-with-folder-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A supervisor entrusting an employee with a folder of work",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-37.json",
+        "id": "ukemi-hito"
+      },
+      "alt": {
+        "vi": "Tôi được trưởng phòng giao việc."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "startled-adult-pulling-hand-away-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Startled adult pulling a hand away from a small dog, small bandage, no injury detail",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-37.json",
+        "id": "ukemi-mono"
+      },
+      "alt": {
+        "vi": "Tôi bị chó cắn vào tay."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "delegates-gathering-conference-room-overlooking-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Delegates gathering in a conference room overlooking the Tokyo skyline",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-37.json",
+        "id": "ukemi-jibutsu"
+      },
+      "alt": {
+        "vi": "Cuộc họp tới được tổ chức ở Tokyo."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "gallery-visitors-admiring-original-cubist-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Gallery visitors admiring an original cubist still life with angular fruit and a guitar, no signature",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-37.json",
+        "id": "ni-yotte"
+      },
+      "alt": {
+        "vi": "Bức tranh này do Picasso vẽ."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-woman-stretching-beside-open-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young woman stretching beside an open window in the early morning sun",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "id": "no-wa"
+      },
+      "alt": {
+        "vi": "Dậy sớm buổi sáng thật dễ chịu."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-woman-happily-observing-stars-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young woman happily observing stars through a telescope",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "id": "no-ga"
+      },
+      "alt": {
+        "vi": "Tôi thích ngắm sao."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "shopper-unpacking-groceries-realizing-milk-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Shopper unpacking groceries and realizing the milk is missing, empty milk carton beside her",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "id": "no-o-wasuremashita"
+      },
+      "alt": {
+        "vi": "Tôi quên mua sữa."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "commuters-noticing-large-supermarket-opposite-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Commuters noticing a large new supermarket opposite the railway station, produce displays by entrance",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "id": "no-o-shitte-imasuka"
+      },
+      "alt": {
+        "vi": "Bạn có biết trước ga mới mở siêu thị lớn không?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-looking-fondly-older-photograph-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student looking fondly at an older photograph of herself beginning Japanese study with her first textbook",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-38.json",
+        "id": "no-wa-n-desu"
+      },
+      "alt": {
+        "vi": "Tôi bắt đầu học tiếng Nhật là từ năm kia."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "shocked-viewer-watching-television-coverage-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Shocked viewer watching television coverage of earthquake damage to buildings",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-39.json",
+        "id": "te-gen-in"
+      },
+      "alt": {
+        "vi": "Nghe tin động đất, tôi giật mình."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "large-tree-blown-over-typhoon-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A large tree blown over by a typhoon, roots exposed, heavy rain",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-39.json",
+        "id": "n-de-gen-in"
+      },
+      "alt": {
+        "vi": "Cây to đổ vì bão."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "confused-visitor-politely-asking-japanese-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Confused visitor politely asking a Japanese information attendant to switch languages",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-39.json",
+        "id": "node"
+      },
+      "alt": {
+        "vi": "Tôi không hiểu tiếng Nhật, anh nói tiếng Anh giúp được không ạ?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "traveler-checking-airport-arrivals-screen-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Traveler checking an airport arrivals screen viewed from behind, plane landing outside",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-40.json",
+        "id": "gimonshi-ka"
+      },
+      "alt": {
+        "vi": "Tôi tra xem mấy giờ máy bay đến."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "colleague-requesting-response-party-invitation-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Colleague requesting a response to a party invitation, handing out small blank invitation cards",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-40.json",
+        "id": "ka-dou-ka"
+      },
+      "alt": {
+        "vi": "Trước ngày mai hãy trả lời xem có dự tiệc tất niên được không."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "home-cook-opening-electric-rice-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Home cook opening a new electric rice cooker for the first time, rising steam",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-40.json",
+        "id": "te-mimasu"
+      },
+      "alt": {
+        "vi": "Tôi đã dùng thử nồi cơm điện mới."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "very-heavy-bulging-suitcase-airport-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A very heavy bulging suitcase on an airport luggage scale, traveler struggling to lift it",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-40.json",
+        "id": "sa-noun"
+      },
+      "alt": {
+        "vi": "Hành lý này nặng từ 20 cân trở lên."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "senior-manager-presenting-neatly-wrapped-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Senior manager presenting a neatly wrapped congratulatory gift to a grateful employee",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-41.json",
+        "id": "itadaku-kudasaru-yaru"
+      },
+      "alt": {
+        "vi": "Tôi được trưởng ban tặng quà mừng."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "teacher-correcting-students-composition-with-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Teacher correcting a student's composition with a red pen, sheet turned away",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-41.json",
+        "id": "te-itadaku"
+      },
+      "alt": {
+        "vi": "Tôi được thầy sửa bài văn cho."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "person-carrying-awkward-stack-boxes-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Person carrying an awkward stack of boxes asking a nearby friend for help",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-41.json",
+        "id": "te-kudasaimasenka"
+      },
+      "alt": {
+        "vi": "Anh giúp tôi một chút được không ạ?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "aspiring-shopkeeper-working-hard-late-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Aspiring shopkeeper working hard late at night on plans for a small storefront, miniature shop model nearby",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-42.json",
+        "id": "tame-ni"
+      },
+      "alt": {
+        "vi": "Tôi làm việc hết sức để mở cửa hàng riêng."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "kettle-boiling-stove-with-gentle-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A kettle boiling on a stove with a gentle plume of steam",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-42.json",
+        "id": "noni-tsukaimasu"
+      },
+      "alt": {
+        "vi": "Cái ấm này dùng để đun nước."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "commuter-walking-down-long-residential-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Commuter walking down a long residential street toward a distant railway station",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-42.json",
+        "id": "noni-kakarimasu"
+      },
+      "alt": {
+        "vi": "Đi bộ ra ga mất 20 phút."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "dangerously-leaning-tree-with-split-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A dangerously leaning tree with a split trunk about to topple, pedestrians keeping well away",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-43.json",
+        "id": "sou-desu-verb"
+      },
+      "alt": {
+        "vi": "Cái cây sắp đổ đến nơi rồi."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "delighted-diner-leaning-admire-appetizing-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Delighted diner leaning in to admire an appetizing steaming meal",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-43.json",
+        "id": "sou-desu-adj"
+      },
+      "alt": {
+        "vi": "Ôi, trông ngon quá."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "friend-walking-over-ticket-machine-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A friend walking over to a ticket machine while companions wait nearby",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-43.json",
+        "id": "te-kimasu"
+      },
+      "alt": {
+        "vi": "Tôi đi mua vé rồi quay lại ngay."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "adult-rubbing-temples-next-morning-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Adult rubbing temples the next morning beside an empty wine glass and bottle",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-44.json",
+        "id": "sugimasu"
+      },
+      "alt": {
+        "vi": "Đêm qua uống nhiều rượu vang quá nên giờ đau đầu."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "reader-comfortably-using-oversized-dictionary-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Reader comfortably using an oversized dictionary, pages angled away",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-44.json",
+        "id": "yasui-nikui"
+      },
+      "alt": {
+        "vi": "Từ điển này chữ to, dễ đọc."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "student-handing-faint-photocopy-clerk-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Student handing a faint photocopy to a clerk adjusting the copier darkness controls",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-44.json",
+        "id": "ku-ni-shimasu"
+      },
+      "alt": {
+        "vi": "Chữ mờ quá, làm đậm hơn giúp tôi."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "solo-traveler-checking-into-hotel-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Solo traveler checking into a hotel, receptionist showing a photo of a room with one single bed",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-44.json",
+        "id": "n-ni-shimasu-choose"
+      },
+      "alt": {
+        "vi": "Tôi chọn phòng đơn."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "delayed-commuter-making-phone-call-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Delayed commuter making a phone call while hurrying to a meeting",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-45.json",
+        "id": "baai-wa"
+      },
+      "alt": {
+        "vi": "Nếu đến họp muộn thì gọi điện báo nhé."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "disappointed-woman-waiting-alone-outdoor-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Disappointed woman waiting alone at an outdoor cafe opposite an empty chair and untouched drink",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-45.json",
+        "id": "noni"
+      },
+      "alt": {
+        "vi": "Đã hẹn rồi vậy mà anh ấy không đến."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "football-teams-lined-kickoff-referee-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Football teams lined up for kickoff, referee lifting whistle and ball on center spot",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-46.json",
+        "id": "tokoro-desu"
+      },
+      "alt": {
+        "vi": "Trận đấu sắp bắt đầu ngay đây."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "university-student-with-fresh-school-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "New university student with fresh school bag entering a campus lined with spring blossoms",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-46.json",
+        "id": "ta-bakari"
+      },
+      "alt": {
+        "vi": "Em trai tôi mới vào đại học tháng trước."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "office-worker-expectantly-checking-mail-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Office worker expectantly checking the mail tray for a large document envelope",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-46.json",
+        "id": "hazu-desu"
+      },
+      "alt": {
+        "vi": "Giấy tờ chắc chắn tuần này sẽ đến."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "weather-presenter-gesturing-stylized-swirling-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "TV weather presenter gesturing at a stylized swirling typhoon over the sea on an unlabeled map",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-47.json",
+        "id": "sou-desu-denbun"
+      },
+      "alt": {
+        "vi": "Theo thời sự thì sắp có bão."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "curious-passersby-gathering-distance-near-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Curious passersby gathering at a distance near a stopped ambulance on a city street",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-47.json",
+        "id": "you-desu"
+      },
+      "alt": {
+        "vi": "Đông người tụ tập nhỉ. Hình như có tai nạn."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "manager-sending-young-office-worker-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Manager sending a young office worker on a business trip, handing him travel tickets beside a suitcase",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-48.json",
+        "id": "shieki-o"
+      },
+      "alt": {
+        "vi": "Trưởng ban cử anh Tanaka đi công tác."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "teacher-supervising-pupils-writing-compositions-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Teacher supervising pupils writing compositions at their desks, pages angled away",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-48.json",
+        "id": "shieki-ni"
+      },
+      "alt": {
+        "vi": "Thầy bắt học sinh viết bài văn."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "listener-politely-asking-lecturer-allow-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A listener politely asking a lecturer to allow a small handheld audio recorder",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-48.json",
+        "id": "sasete-itadakemasenka"
+      },
+      "alt": {
+        "vi": "Thầy cho em ghi âm bài nói được không ạ?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "senior-company-president-taking-brisk-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Senior company president taking a brisk morning walk in the park",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-49.json",
+        "id": "sonkei-rareru"
+      },
+      "alt": {
+        "vi": "Sáng nào giám đốc cũng đi bộ."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "proud-student-holding-book-beside-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "A proud student holding up a book beside the teacher who wrote it",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-49.json",
+        "id": "o-ni-narimasu"
+      },
+      "alt": {
+        "vi": "Cuốn sách này do thầy tôi viết."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "visitor-asking-older-professor-about-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Visitor asking an older professor about office hours at the office doorway, wall clock visible",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-49.json",
+        "id": "tokubetsu-sonkei"
+      },
+      "alt": {
+        "vi": "Thầy ở phòng nghiên cứu đến mấy giờ ạ?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "receptionist-politely-directing-visitor-waiting-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Receptionist politely directing a visitor to a waiting chair",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-49.json",
+        "id": "o-kudasai"
+      },
+      "alt": {
+        "vi": "Xin quý khách đợi ở đây một chút."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-woman-offering-carry-heavy-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young woman offering to carry a heavy suitcase for an older traveler",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-50.json",
+        "id": "o-shimasu"
+      },
+      "alt": {
+        "vi": "Trông nặng quá ạ. Để tôi xách cho nhé?"
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "young-professional-arranging-formal-visit-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Young professional arranging a formal visit by phone with an unnumbered clock set to three",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-50.json",
+        "id": "tokubetsu-kenjou"
+      },
+      "alt": {
+        "vi": "Thưa thầy, 3 giờ chiều mai em sẽ đến ạ."
+      }
+    },
+    {
+      "group": "grammar",
+      "stem": "introducing-herself-with-polite-acquaintances-v1",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "subject": "Mai introducing herself with a polite bow to new acquaintances",
+      "target": {
+        "dataFile": "web/src/data/n4/lessons/lesson-50.json",
+        "id": "teichou-moushimasu"
+      },
+      "alt": {
+        "vi": "Rất vui được gặp quý vị. Tôi tên là Mai."
+      }
+    }
+  ]
+}

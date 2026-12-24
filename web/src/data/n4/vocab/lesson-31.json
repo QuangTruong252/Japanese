@@ -369,6 +369,14 @@
         "translation": {
           "vi": "Nhà thờ này được xây cách đây 200 năm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/church-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nhà thờ"
+        }
       }
     },
     {
@@ -550,6 +558,14 @@
         "kana": "のぞみは ほかの しんかんせんより はやいです。",
         "translation": {
           "vi": "Tàu Nozomi nhanh hơn các tàu Shinkansen khác."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/nozomi-shinkansen-service-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tàu Nozomi (tàu Shinkansen nhanh)"
         }
       }
     },

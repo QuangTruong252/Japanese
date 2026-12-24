@@ -1,0 +1,1827 @@
+{
+  "name": "n4-objects",
+  "referenceImages": [
+    "artwork/illustrations/reference/paper-town-style-v1.png"
+  ],
+  "jobs": [
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/wallet-purse-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "wallet-purse-v1",
+          "subject": "One isolated, easily recognizable wallet, purse, meaning ví, bóp.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+            "id": "saifu"
+          },
+          "alt": {
+            "vi": "ví, bóp"
+          }
+        },
+        {
+          "stem": "rubbish-garbage-v1",
+          "subject": "One isolated, easily recognizable rubbish, garbage, meaning rác.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+            "id": "gomi"
+          },
+          "alt": {
+            "vi": "rác"
+          }
+        },
+        {
+          "stem": "burnable-rubbish-v1",
+          "subject": "One isolated, easily recognizable burnable rubbish, meaning rác cháy được.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+            "id": "moeru-gomi"
+          },
+          "alt": {
+            "vi": "rác cháy được"
+          },
+          "skip": "atlas cell r1c0: 11 border px alpha 1-1"
+        },
+        {
+          "stem": "bottle-v1",
+          "subject": "One isolated, easily recognizable bottle, meaning chai, lọ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+            "id": "bin"
+          },
+          "alt": {
+            "vi": "chai, lọ"
+          },
+          "skip": "atlas cell r1c1: 49 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/can-tin-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "can-tin-v1",
+          "subject": "One isolated, easily recognizable can, tin, meaning lon, hộp kim loại.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+            "id": "kan"
+          },
+          "alt": {
+            "vi": "lon, hộp kim loại"
+          },
+          "skip": "atlas cell r0c0: 645 border px alpha 1-3"
+        },
+        {
+          "stem": "gas-v1",
+          "subject": "One isolated, easily recognizable gas, meaning ga, khí đốt.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+            "id": "gasu"
+          },
+          "alt": {
+            "vi": "ga, khí đốt"
+          },
+          "skip": "atlas cell r0c1: 1427 border px alpha 1-4"
+        },
+        {
+          "stem": "spaceship-v1",
+          "subject": "One isolated, easily recognizable spaceship, meaning tàu vũ trụ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+            "id": "uchuusen"
+          },
+          "alt": {
+            "vi": "tàu vũ trụ"
+          },
+          "skip": "atlas cell r1c0: 56 border px alpha 1-1"
+        },
+        {
+          "stem": "pet-v1",
+          "subject": "One isolated, easily recognizable pet, meaning thú cưng, vật nuôi.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "petto"
+          },
+          "alt": {
+            "vi": "thú cưng, vật nuôi"
+          },
+          "skip": "atlas cell r1c1: 41 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/bird-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "bird-v1",
+          "subject": "One isolated, easily recognizable bird, meaning chim.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "tori"
+          },
+          "alt": {
+            "vi": "chim"
+          },
+          "skip": "atlas cell r0c0: 1048 border px alpha 1-253; 34530 px of another cell inside crop"
+        },
+        {
+          "stem": "wave-v1",
+          "subject": "One isolated, easily recognizable wave, meaning sóng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "nami"
+          },
+          "alt": {
+            "vi": "sóng"
+          },
+          "skip": "atlas cell r0c1: 1500 border px alpha 1-255; 74133 px of another cell inside crop"
+        },
+        {
+          "stem": "fireworks-v1",
+          "subject": "One isolated, easily recognizable fireworks, meaning pháo hoa.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "hanabi"
+          },
+          "alt": {
+            "vi": "pháo hoa"
+          },
+          "skip": "atlas cell r1c0: 4791 border px alpha 1-22; 834 px of another cell inside crop"
+        },
+        {
+          "stem": "tool-equipment-v1",
+          "subject": "One isolated, easily recognizable tool, equipment, meaning dụng cụ, đồ nghề.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "dougu"
+          },
+          "alt": {
+            "vi": "dụng cụ, đồ nghề"
+          },
+          "skip": "atlas cell r1c1: empty cell"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/furniture-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "furniture-v1",
+          "subject": "One isolated, easily recognizable furniture, meaning đồ nội thất (bàn, tủ, giường…).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "kagu"
+          },
+          "alt": {
+            "vi": "đồ nội thất (bàn, tủ, giường…)"
+          }
+        },
+        {
+          "stem": "bookshelf-v1",
+          "subject": "One isolated, easily recognizable bookshelf, meaning giá sách, kệ sách.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "hondana"
+          },
+          "alt": {
+            "vi": "giá sách, kệ sách"
+          }
+        },
+        {
+          "stem": "pocket-v1",
+          "subject": "One isolated, easily recognizable pocket, meaning túi (áo, quần).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+            "id": "poketto"
+          },
+          "alt": {
+            "vi": "túi (áo, quần)"
+          }
+        },
+        {
+          "stem": "chewing-gum-v1",
+          "subject": "One isolated, easily recognizable chewing gum, meaning kẹo cao su.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+            "id": "gamu"
+          },
+          "alt": {
+            "vi": "kẹo cao su"
+          },
+          "skip": "atlas cell r1c1: 8 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/novel-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "novel-v1",
+          "subject": "One isolated, easily recognizable novel, meaning tiểu thuyết.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+            "id": "shousetsu"
+          },
+          "alt": {
+            "vi": "tiểu thuyết"
+          }
+        },
+        {
+          "stem": "tv-radio-programme-v1",
+          "subject": "One isolated, easily recognizable (TV, radio) programme, meaning chương trình (tivi, đài).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+            "id": "bangumi"
+          },
+          "alt": {
+            "vi": "chương trình (tivi, đài)"
+          }
+        },
+        {
+          "stem": "plate-dish-v1",
+          "subject": "One isolated, easily recognizable plate, dish, meaning cái đĩa.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "osara"
+          },
+          "alt": {
+            "vi": "cái đĩa"
+          },
+          "skip": "atlas cell r1c0: 5 border px alpha 1-1"
+        },
+        {
+          "stem": "rice-bowl-study-v1",
+          "subject": "One isolated, easily recognizable rice bowl, meaning bát ăn cơm.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "ochawan"
+          },
+          "alt": {
+            "vi": "bát ăn cơm"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/glass-tumbler-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "glass-tumbler-v1",
+          "subject": "One isolated, easily recognizable glass, tumbler, meaning cái cốc.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "koppu"
+          },
+          "alt": {
+            "vi": "cái cốc"
+          }
+        },
+        {
+          "stem": "glass-material-v1",
+          "subject": "One isolated, easily recognizable glass (material), meaning thủy tinh, kính.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "garasu"
+          },
+          "alt": {
+            "vi": "thủy tinh, kính"
+          }
+        },
+        {
+          "stem": "bag-paper-plastic-v1",
+          "subject": "One isolated, easily recognizable bag (paper, plastic), meaning túi (giấy, ni lông).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "fukuro"
+          },
+          "alt": {
+            "vi": "túi (giấy, ni lông)"
+          }
+        },
+        {
+          "stem": "document-papers-v1",
+          "subject": "One isolated, easily recognizable document, papers, meaning giấy tờ, tài liệu.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "shorui"
+          },
+          "alt": {
+            "vi": "giấy tờ, tài liệu"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/branch-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "branch-v1",
+          "subject": "One isolated, easily recognizable branch, meaning cành cây.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "eda"
+          },
+          "alt": {
+            "vi": "cành cây"
+          },
+          "skip": "atlas cell r0c0: 47 border px alpha 1-1"
+        },
+        {
+          "stem": "hand-of-clock-needle-v1",
+          "subject": "One isolated, easily recognizable hand (of a clock), needle, meaning kim (đồng hồ, khâu).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "hari"
+          },
+          "alt": {
+            "vi": "kim (đồng hồ, khâu)"
+          }
+        },
+        {
+          "stem": "guidebook-v1",
+          "subject": "One isolated, easily recognizable guidebook, meaning sách hướng dẫn du lịch.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "gaidobukku"
+          },
+          "alt": {
+            "vi": "sách hướng dẫn du lịch"
+          },
+          "skip": "atlas cell r1c0: 31 border px alpha 1-1"
+        },
+        {
+          "stem": "calendar-v1",
+          "subject": "One isolated, easily recognizable calendar, meaning lịch (treo tường, để bàn).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "karendaa"
+          },
+          "alt": {
+            "vi": "lịch (treo tường, để bàn)"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/poster-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "poster-v1",
+          "subject": "One isolated, easily recognizable poster, meaning áp phích.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "posutaa"
+          },
+          "alt": {
+            "vi": "áp phích"
+          }
+        },
+        {
+          "stem": "dustbin-v1",
+          "subject": "One isolated, easily recognizable dustbin, meaning thùng rác.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "gomibako"
+          },
+          "alt": {
+            "vi": "thùng rác"
+          }
+        },
+        {
+          "stem": "doll-v1",
+          "subject": "One isolated, easily recognizable doll, meaning búp bê.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "ningyou"
+          },
+          "alt": {
+            "vi": "búp bê"
+          },
+          "skip": "atlas cell r1c0: 13 border px alpha 1-1"
+        },
+        {
+          "stem": "vase-v1",
+          "subject": "One isolated, easily recognizable vase, meaning lọ hoa.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "kabin"
+          },
+          "alt": {
+            "vi": "lọ hoa"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/mirror-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "mirror-v1",
+          "subject": "One isolated, easily recognizable mirror, meaning gương.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "kagami"
+          },
+          "alt": {
+            "vi": "gương"
+          }
+        },
+        {
+          "stem": "drawer-v1",
+          "subject": "One isolated, easily recognizable drawer, meaning ngăn kéo.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "hikidashi"
+          },
+          "alt": {
+            "vi": "ngăn kéo"
+          },
+          "skip": "atlas cell r0c1: 50 border px alpha 1-1"
+        },
+        {
+          "stem": "rucksack-v1",
+          "subject": "One isolated, easily recognizable rucksack, meaning ba lô.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "ryukku"
+          },
+          "alt": {
+            "vi": "ba lô"
+          }
+        },
+        {
+          "stem": "emergency-bag-v1",
+          "subject": "One isolated, easily recognizable emergency bag, meaning túi đồ khẩn cấp.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "hijoubukuro"
+          },
+          "alt": {
+            "vi": "túi đồ khẩn cấp"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/torch-flashlight-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "torch-flashlight-v1",
+          "subject": "One isolated, easily recognizable torch, flashlight, meaning đèn pin.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+            "id": "kaichuudentou"
+          },
+          "alt": {
+            "vi": "đèn pin"
+          }
+        },
+        {
+          "stem": "church-v1",
+          "subject": "One isolated, easily recognizable church, meaning nhà thờ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+            "id": "kyoukai"
+          },
+          "alt": {
+            "vi": "nhà thờ"
+          },
+          "skip": "atlas cell r0c1: 33 border px alpha 1-1"
+        },
+        {
+          "stem": "nozomi-shinkansen-service-v1",
+          "subject": "One isolated, easily recognizable Nozomi (Shinkansen service), meaning tàu Nozomi (tàu Shinkansen nhanh).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+            "id": "nozomi"
+          },
+          "alt": {
+            "vi": "tàu Nozomi (tàu Shinkansen nhanh)"
+          }
+        },
+        {
+          "stem": "sun-v1",
+          "subject": "One isolated, easily recognizable sun, meaning mặt trời.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "taiyou"
+          },
+          "alt": {
+            "vi": "mặt trời"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/star-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "star-v1",
+          "subject": "One isolated, easily recognizable star, meaning ngôi sao.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "hoshi"
+          },
+          "alt": {
+            "vi": "ngôi sao"
+          }
+        },
+        {
+          "stem": "engine-v1",
+          "subject": "One isolated, easily recognizable engine, meaning động cơ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "enjin"
+          },
+          "alt": {
+            "vi": "động cơ"
+          }
+        },
+        {
+          "stem": "stomach-v1",
+          "subject": "One isolated, easily recognizable stomach, meaning dạ dày.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "i"
+          },
+          "alt": {
+            "vi": "dạ dày"
+          }
+        },
+        {
+          "stem": "stone-v1",
+          "subject": "One isolated, easily recognizable stone, meaning hòn đá.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "ishi"
+          },
+          "alt": {
+            "vi": "hòn đá"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/seat-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "seat-v1",
+          "subject": "One isolated, easily recognizable seat, meaning chỗ ngồi.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+            "id": "seki"
+          },
+          "alt": {
+            "vi": "chỗ ngồi"
+          }
+        },
+        {
+          "stem": "ball-v1",
+          "subject": "One isolated, easily recognizable ball, meaning quả bóng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+            "id": "booru"
+          },
+          "alt": {
+            "vi": "quả bóng"
+          }
+        },
+        {
+          "stem": "instruction-book-v1",
+          "subject": "One isolated, easily recognizable instruction book, meaning sách hướng dẫn sử dụng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "setsumeisho"
+          },
+          "alt": {
+            "vi": "sách hướng dẫn sử dụng"
+          }
+        },
+        {
+          "stem": "arrow-sign-v1",
+          "subject": "One isolated, easily recognizable arrow (sign), meaning dấu mũi tên.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "yajirushi"
+          },
+          "alt": {
+            "vi": "dấu mũi tên"
+          },
+          "skip": "atlas cell r1c1: 18 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/soy-sauce-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "soy-sauce-v1",
+          "subject": "One isolated, easily recognizable soy sauce, meaning xì dầu.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "shouyu"
+          },
+          "alt": {
+            "vi": "xì dầu"
+          },
+          "skip": "atlas cell r0c0: 10 border px alpha 1-1"
+        },
+        {
+          "stem": "sauce-worcestershire-sauce-v1",
+          "subject": "One isolated, easily recognizable sauce, Worcestershire sauce, meaning nước xốt.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "soosu"
+          },
+          "alt": {
+            "vi": "nước xốt"
+          }
+        },
+        {
+          "stem": "rice-topped-with-chicken-and-egg-v1",
+          "subject": "One isolated, easily recognizable rice topped with chicken and egg, meaning cơm bát thịt gà và trứng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "oyakodonburi"
+          },
+          "alt": {
+            "vi": "cơm bát thịt gà và trứng"
+          },
+          "skip": "atlas cell r1c0: 36 border px alpha 1-1"
+        },
+        {
+          "stem": "ingredients-materials-v1",
+          "subject": "One isolated, easily recognizable ingredients, materials, meaning nguyên liệu.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "zairyou"
+          },
+          "alt": {
+            "vi": "nguyên liệu"
+          },
+          "skip": "atlas cell r1c1: 111 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/onion-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "onion-v1",
+          "subject": "One isolated, easily recognizable onion, meaning hành tây.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "tamanegi"
+          },
+          "alt": {
+            "vi": "hành tây"
+          },
+          "skip": "atlas cell r0c0: 19 border px alpha 1-1"
+        },
+        {
+          "stem": "pan-pot-v1",
+          "subject": "One isolated, easily recognizable pan, pot, meaning cái nồi.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "nabe"
+          },
+          "alt": {
+            "vi": "cái nồi"
+          }
+        },
+        {
+          "stem": "fire-heat-v1",
+          "subject": "One isolated, easily recognizable fire, heat, meaning lửa.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "hi"
+          },
+          "alt": {
+            "vi": "lửa"
+          },
+          "skip": "atlas cell r1c0: 108 border px alpha 1-2"
+        },
+        {
+          "stem": "rice-bowl-large-v1",
+          "subject": "One isolated, easily recognizable rice bowl (large), meaning bát to đựng cơm.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "donburi"
+          },
+          "alt": {
+            "vi": "bát to đựng cơm"
+          },
+          "skip": "atlas cell r1c1: 46 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/island-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "island-v1",
+          "subject": "One isolated, easily recognizable island, meaning hòn đảo.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "shima"
+          },
+          "alt": {
+            "vi": "hòn đảo"
+          }
+        },
+        {
+          "stem": "lever-v1",
+          "subject": "One isolated, easily recognizable lever, meaning cần gạt.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "rebaa"
+          },
+          "alt": {
+            "vi": "cần gạt"
+          }
+        },
+        {
+          "stem": "key-keyboard-car-v1",
+          "subject": "One isolated, easily recognizable key (keyboard, car), meaning phím; chìa khóa xe.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "kii"
+          },
+          "alt": {
+            "vi": "phím; chìa khóa xe"
+          }
+        },
+        {
+          "stem": "curtain-v1",
+          "subject": "One isolated, easily recognizable curtain, meaning rèm cửa.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "kaaten"
+          },
+          "alt": {
+            "vi": "rèm cửa"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/string-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "string-v1",
+          "subject": "One isolated, easily recognizable string, meaning dây.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "himo"
+          },
+          "alt": {
+            "vi": "dây"
+          }
+        },
+        {
+          "stem": "rice-cooker-v1",
+          "subject": "One isolated, easily recognizable rice cooker, meaning nồi cơm điện.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "suihanki"
+          },
+          "alt": {
+            "vi": "nồi cơm điện"
+          }
+        },
+        {
+          "stem": "leaf-v1",
+          "subject": "One isolated, easily recognizable leaf, meaning lá cây.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "ha"
+          },
+          "alt": {
+            "vi": "lá cây"
+          },
+          "skip": "atlas cell r1c0: 12 border px alpha 1-1"
+        },
+        {
+          "stem": "steam-train-v1",
+          "subject": "One isolated, easily recognizable steam train, meaning tàu hỏa chạy hơi nước.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+            "id": "kisha"
+          },
+          "alt": {
+            "vi": "tàu hỏa chạy hơi nước"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/steamship-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "steamship-v1",
+          "subject": "One isolated, easily recognizable steamship, meaning tàu thủy chạy hơi nước.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+            "id": "kisen"
+          },
+          "alt": {
+            "vi": "tàu thủy chạy hơi nước"
+          },
+          "skip": "atlas cell r0c0: 227 border px alpha 1-1"
+        },
+        {
+          "stem": "rice-uncooked-v1",
+          "subject": "One isolated, easily recognizable rice (uncooked), meaning gạo.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+            "id": "kome"
+          },
+          "alt": {
+            "vi": "gạo"
+          },
+          "skip": "atlas cell r0c1: 464 border px alpha 1-1"
+        },
+        {
+          "stem": "barley-wheat-v1",
+          "subject": "One isolated, easily recognizable barley, wheat, meaning lúa mạch, lúa mì.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+            "id": "mugi"
+          },
+          "alt": {
+            "vi": "lúa mạch, lúa mì"
+          },
+          "skip": "atlas cell r1c0: 419 border px alpha 1-2"
+        },
+        {
+          "stem": "oil-petroleum-v1",
+          "subject": "One isolated, easily recognizable oil, petroleum, meaning dầu mỏ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+            "id": "sekiyu"
+          },
+          "alt": {
+            "vi": "dầu mỏ"
+          },
+          "skip": "atlas cell r1c1: 273 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/instant-noodles-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "instant-noodles-v1",
+          "subject": "One isolated, easily recognizable instant noodles, meaning mì ăn liền.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+            "id": "insutantoraamen"
+          },
+          "alt": {
+            "vi": "mì ăn liền"
+          },
+          "skip": "atlas cell r0c0: 5016 border px alpha 1-77"
+        },
+        {
+          "stem": "gold-v1",
+          "subject": "One isolated, easily recognizable gold, meaning vàng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+            "id": "kin"
+          },
+          "alt": {
+            "vi": "vàng"
+          },
+          "skip": "atlas cell r0c1: empty cell"
+        },
+        {
+          "stem": "sculpture-carving-v1",
+          "subject": "One isolated, easily recognizable sculpture, carving, meaning tác phẩm điêu khắc.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+            "id": "choukoku"
+          },
+          "alt": {
+            "vi": "tác phẩm điêu khắc"
+          },
+          "skip": "atlas cell r1c0: empty cell"
+        },
+        {
+          "stem": "mouse-rat-v1",
+          "subject": "One isolated, easily recognizable mouse, rat, meaning con chuột.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+            "id": "nezumi"
+          },
+          "alt": {
+            "vi": "con chuột"
+          },
+          "skip": "atlas cell r1c1: empty cell"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/ring-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "ring-v1",
+          "subject": "One isolated, easily recognizable ring, meaning nhẫn.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+            "id": "yubiwa"
+          },
+          "alt": {
+            "vi": "nhẫn"
+          }
+        },
+        {
+          "stem": "power-switch-power-supply-v1",
+          "subject": "One isolated, easily recognizable power switch, power supply, meaning nguồn điện.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+            "id": "dengen"
+          },
+          "alt": {
+            "vi": "nguồn điện"
+          }
+        },
+        {
+          "stem": "seal-stamp-v1",
+          "subject": "One isolated, easily recognizable seal, stamp, meaning con dấu.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+            "id": "hanko"
+          },
+          "alt": {
+            "vi": "con dấu"
+          }
+        },
+        {
+          "stem": "towel-v1",
+          "subject": "One isolated, easily recognizable towel, meaning khăn mặt, khăn tắm.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+            "id": "taoru"
+          },
+          "alt": {
+            "vi": "khăn mặt, khăn tắm"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/soap-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "soap-v1",
+          "subject": "One isolated, easily recognizable soap, meaning xà phòng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+            "id": "sekken"
+          },
+          "alt": {
+            "vi": "xà phòng"
+          }
+        },
+        {
+          "stem": "truck-v1",
+          "subject": "One isolated, easily recognizable truck, meaning xe tải.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+            "id": "torakku"
+          },
+          "alt": {
+            "vi": "xe tải"
+          },
+          "skip": "atlas cell r0c1: 28 border px alpha 1-1"
+        },
+        {
+          "stem": "trousers-v1",
+          "subject": "One isolated, easily recognizable trousers, meaning quần.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+            "id": "zubon"
+          },
+          "alt": {
+            "vi": "quần"
+          },
+          "skip": "atlas cell r1c0: 29 border px alpha 1-1"
+        },
+        {
+          "stem": "motorcycle-v1",
+          "subject": "One isolated, easily recognizable motorcycle, meaning xe máy.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+            "id": "ootobai"
+          },
+          "alt": {
+            "vi": "xe máy"
+          },
+          "skip": "atlas cell r1c1: 22 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/new-year-gift-of-money-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "new-year-gift-of-money-v1",
+          "subject": "One isolated, easily recognizable New Year's gift of money, meaning tiền mừng tuổi.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "otoshidama"
+          },
+          "alt": {
+            "vi": "tiền mừng tuổi"
+          },
+          "skip": "atlas cell r0c0: 132 border px alpha 1-1"
+        },
+        {
+          "stem": "monkey-v1",
+          "subject": "One isolated, easily recognizable monkey, meaning con khỉ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "saru"
+          },
+          "alt": {
+            "vi": "con khỉ"
+          },
+          "skip": "atlas cell r0c1: 381 border px alpha 1-1"
+        },
+        {
+          "stem": "feed-bait-v1",
+          "subject": "One isolated, easily recognizable feed, bait, meaning thức ăn cho động vật.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "esa"
+          },
+          "alt": {
+            "vi": "thức ăn cho động vật"
+          },
+          "skip": "atlas cell r1c0: 262 border px alpha 1-1"
+        },
+        {
+          "stem": "toy-v1",
+          "subject": "One isolated, easily recognizable toy, meaning đồ chơi.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "omocha"
+          },
+          "alt": {
+            "vi": "đồ chơi"
+          },
+          "skip": "atlas cell r1c1: 173 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/picture-book-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "picture-book-v1",
+          "subject": "One isolated, easily recognizable picture book, meaning sách tranh (cho trẻ).",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "ehon"
+          },
+          "alt": {
+            "vi": "sách tranh (cho trẻ)"
+          }
+        },
+        {
+          "stem": "picture-postcard-v1",
+          "subject": "One isolated, easily recognizable picture postcard, meaning bưu thiếp có hình.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "ehagaki"
+          },
+          "alt": {
+            "vi": "bưu thiếp có hình"
+          }
+        },
+        {
+          "stem": "screwdriver-v1",
+          "subject": "One isolated, easily recognizable screwdriver, meaning tua vít.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "doraibaa"
+          },
+          "alt": {
+            "vi": "tua vít"
+          },
+          "skip": "atlas cell r1c0: 10 border px alpha 1-1"
+        },
+        {
+          "stem": "handkerchief-v1",
+          "subject": "One isolated, easily recognizable handkerchief, meaning khăn tay.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "hankachi"
+          },
+          "alt": {
+            "vi": "khăn tay"
+          },
+          "skip": "atlas cell r1c1: 13 border px alpha 1-1"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/socks-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "socks-v1",
+          "subject": "One isolated, easily recognizable socks, meaning tất.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "kutsushita"
+          },
+          "alt": {
+            "vi": "tất"
+          }
+        },
+        {
+          "stem": "gloves-v1",
+          "subject": "One isolated, easily recognizable gloves, meaning găng tay.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "tebukuro"
+          },
+          "alt": {
+            "vi": "găng tay"
+          }
+        },
+        {
+          "stem": "heating-v1",
+          "subject": "One isolated, easily recognizable heating, meaning máy sưởi, sưởi ấm.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "danbou"
+          },
+          "alt": {
+            "vi": "máy sưởi, sưởi ấm"
+          }
+        },
+        {
+          "stem": "air-conditioning-cooling-v1",
+          "subject": "One isolated, easily recognizable air conditioning (cooling), meaning điều hòa lạnh.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "reibou"
+          },
+          "alt": {
+            "vi": "điều hòa lạnh"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/turtle-tortoise-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "turtle-tortoise-v1",
+          "subject": "One isolated, easily recognizable turtle, tortoise, meaning con rùa.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+            "id": "kame"
+          },
+          "alt": {
+            "vi": "con rùa"
+          },
+          "skip": "atlas cell r0c0: 14 border px alpha 1-1"
+        },
+        {
+          "stem": "blender-mixer-v1",
+          "subject": "One isolated, easily recognizable blender, mixer, meaning máy xay.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "mikisaa"
+          },
+          "alt": {
+            "vi": "máy xay"
+          }
+        },
+        {
+          "stem": "kettle-v1",
+          "subject": "One isolated, easily recognizable kettle, meaning ấm đun nước.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "yakan"
+          },
+          "alt": {
+            "vi": "ấm đun nước"
+          }
+        },
+        {
+          "stem": "lid-cover-v1",
+          "subject": "a single compact, clearly recognizable lid, cover, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "futa"
+          },
+          "alt": {
+            "vi": "nắp"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/bottle-opener-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "bottle-opener-v1",
+          "subject": "a single compact, clearly recognizable bottle opener, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "sennuki"
+          },
+          "alt": {
+            "vi": "cái mở nắp chai"
+          }
+        },
+        {
+          "stem": "can-opener-v1",
+          "subject": "a single compact, clearly recognizable can opener, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "kankiri"
+          },
+          "alt": {
+            "vi": "cái mở hộp"
+          }
+        },
+        {
+          "stem": "canned-food-v1",
+          "subject": "One isolated, easily recognizable canned food, meaning đồ hộp.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "kanzume"
+          },
+          "alt": {
+            "vi": "đồ hộp"
+          }
+        },
+        {
+          "stem": "gift-money-envelope-v1",
+          "subject": "One isolated, easily recognizable gift-money envelope, meaning phong bì đựng tiền mừng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "noshibukuro"
+          },
+          "alt": {
+            "vi": "phong bì đựng tiền mừng"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/wrapping-cloth-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "wrapping-cloth-v1",
+          "subject": "One isolated, easily recognizable wrapping cloth, meaning khăn vải gói đồ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "furoshiki"
+          },
+          "alt": {
+            "vi": "khăn vải gói đồ"
+          }
+        },
+        {
+          "stem": "abacus-v1",
+          "subject": "One isolated, easily recognizable abacus, meaning bàn tính.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "soroban"
+          },
+          "alt": {
+            "vi": "bàn tính"
+          },
+          "skip": "atlas cell r0c1: 15 border px alpha 1-1"
+        },
+        {
+          "stem": "cup-noodles-v1",
+          "subject": "One isolated, easily recognizable cup noodles, meaning mì ly.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "kappumen"
+          },
+          "alt": {
+            "vi": "mì ly"
+          },
+          "skip": "atlas cell r1c0: 85 border px alpha 1-1"
+        },
+        {
+          "stem": "noodles-v1",
+          "subject": "One isolated, easily recognizable noodles, meaning sợi mì.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+            "id": "men"
+          },
+          "alt": {
+            "vi": "sợi mì"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/petrol-gasoline-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "petrol-gasoline-v1",
+          "subject": "a single compact, clearly recognizable petrol, gasoline, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+            "id": "gasorin"
+          },
+          "alt": {
+            "vi": "xăng"
+          },
+          "skip": "atlas cell r0c0: 2540 border px alpha 1-10"
+        },
+        {
+          "stem": "pamphlet-brochure-v1",
+          "subject": "a single compact, clearly recognizable pamphlet, brochure, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+            "id": "panfuretto"
+          },
+          "alt": {
+            "vi": "tờ giới thiệu"
+          },
+          "skip": "atlas cell r0c1: 2188 border px alpha 1-10"
+        },
+        {
+          "stem": "rose-v1",
+          "subject": "One isolated, easily recognizable rose, meaning hoa hồng.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+            "id": "bara"
+          },
+          "alt": {
+            "vi": "hoa hồng"
+          },
+          "skip": "atlas cell r1c0: 2094 border px alpha 1-8"
+        },
+        {
+          "stem": "tear-study-v1",
+          "subject": "a single compact, clearly recognizable tear, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+            "id": "namida"
+          },
+          "alt": {
+            "vi": "nước mắt"
+          },
+          "skip": "atlas cell r1c1: 1300 border px alpha 1-7"
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/japanese-food-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "japanese-food-v1",
+          "subject": "One isolated, easily recognizable Japanese food, meaning món Nhật.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+            "id": "washoku"
+          },
+          "alt": {
+            "vi": "món Nhật"
+          },
+          "skip": "atlas cell r0c0: 30 border px alpha 1-1"
+        },
+        {
+          "stem": "western-food-v1",
+          "subject": "One isolated, easily recognizable Western food, meaning món Tây.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+            "id": "youshoku"
+          },
+          "alt": {
+            "vi": "món Tây"
+          }
+        },
+        {
+          "stem": "side-dish-dish-eaten-with-rice-v1",
+          "subject": "a single compact, clearly recognizable side dish, dish eaten with rice, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+            "id": "okazu"
+          },
+          "alt": {
+            "vi": "món ăn kèm cơm"
+          }
+        },
+        {
+          "stem": "dvd-v1",
+          "subject": "a single compact, clearly recognizable DVD, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+            "id": "dvd"
+          },
+          "alt": {
+            "vi": "đĩa DVD"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/shampoo-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "shampoo-v1",
+          "subject": "a single compact, clearly recognizable shampoo, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+            "id": "shanpuu"
+          },
+          "alt": {
+            "vi": "gội đầu, dầu gội"
+          }
+        },
+        {
+          "stem": "receipt-v1",
+          "subject": "a single compact, clearly recognizable receipt, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+            "id": "ryoushuusho"
+          },
+          "alt": {
+            "vi": "hóa đơn, biên lai"
+          }
+        },
+        {
+          "stem": "alarm-clock-v1",
+          "subject": "One isolated, easily recognizable alarm clock, meaning đồng hồ báo thức.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+            "id": "mezamashidokei"
+          },
+          "alt": {
+            "vi": "đồng hồ báo thức"
+          },
+          "skip": "atlas cell r1c0: 42 border px alpha 1-1"
+        },
+        {
+          "stem": "gas-cooker-gas-stove-v1",
+          "subject": "One isolated, easily recognizable gas cooker, gas stove, meaning bếp ga.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+            "id": "gasurenji"
+          },
+          "alt": {
+            "vi": "bếp ga"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/bell-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "bell-v1",
+          "subject": "One isolated, easily recognizable bell, meaning chuông.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+            "id": "beru"
+          },
+          "alt": {
+            "vi": "chuông"
+          }
+        },
+        {
+          "stem": "police-car-v1",
+          "subject": "One isolated, easily recognizable police car, meaning xe cảnh sát.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+            "id": "patokaa"
+          },
+          "alt": {
+            "vi": "xe cảnh sát"
+          }
+        },
+        {
+          "stem": "ambulance-v1",
+          "subject": "One isolated, easily recognizable ambulance, meaning xe cấp cứu.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+            "id": "kyuukyuusha"
+          },
+          "alt": {
+            "vi": "xe cấp cứu"
+          }
+        },
+        {
+          "stem": "make-up-v1",
+          "subject": "a single compact, clearly recognizable make-up, centered and shown alone",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+            "id": "keshou"
+          },
+          "alt": {
+            "vi": "trang điểm"
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/file-folder-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "file-folder-v1",
+          "subject": "One isolated, easily recognizable file, folder, meaning tập hồ sơ, tệp.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-48.json",
+            "id": "fuairu"
+          },
+          "alt": {
+            "vi": "tập hồ sơ, tệp"
+          }
+        },
+        {
+          "stem": "bus-stop-study-v1",
+          "subject": "One isolated, easily recognizable bus stop, meaning trạm xe buýt.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+            "id": "basutei"
+          },
+          "alt": {
+            "vi": "trạm xe buýt"
+          },
+          "skip": "atlas cell r0c1: 30 border px alpha 1-1"
+        },
+        {
+          "stem": "laboratory-mouse-v1",
+          "subject": "One isolated, easily recognizable laboratory mouse, meaning chuột thí nghiệm.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+            "id": "mausu"
+          },
+          "alt": {
+            "vi": "chuột thí nghiệm"
+          }
+        },
+        {
+          "stem": "giraffe-v1",
+          "subject": "One isolated, easily recognizable giraffe, meaning hươu cao cổ.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-50.json",
+            "id": "kirin"
+          },
+          "alt": {
+            "vi": "hươu cao cổ"
+          }
+        }
+      ]
+    }
+  ]
+}

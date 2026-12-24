@@ -143,6 +143,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/adult-rubbing-temples-next-morning-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Đêm qua uống nhiều rượu vang quá nên giờ đau đầu."
+        }
       }
     },
     {
@@ -263,6 +271,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/reader-comfortably-using-oversized-dictionary-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Từ điển này chữ to, dễ đọc."
         }
       }
     },
@@ -387,6 +403,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/student-handing-faint-photocopy-clerk-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Chữ mờ quá, làm đậm hơn giúp tôi."
+        }
       }
     },
     {
@@ -507,6 +531,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/solo-traveler-checking-into-hotel-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi chọn phòng đơn."
+        }
       }
     }
   ],
@@ -621,7 +653,15 @@
             "vi": "Em cảm ơn chị. Vừa đẹp ạ. Trước đây dài quá."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/hair-salon-discussing-shorter-haircut-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai đi cắt tóc"
+        }
+      }
     },
     {
       "id": "l44-koi-aji",
@@ -706,7 +746,15 @@
             "vi": "Ha ha, xin lỗi. Ngon mà. Thật đấy."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/salty-soup-tasting-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hai người bạn nếm món ăn quá mặn."
+        }
+      }
     },
     {
       "id": "l44-engi",
@@ -787,7 +835,15 @@
             "korera"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/friends-formal-attire-quietly-discussing-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Từ nên tránh trong đám cưới"
+        }
+      }
     }
   ],
   "references": [],

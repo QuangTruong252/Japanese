@@ -1,0 +1,85 @@
+{
+  "name": "n4-vocab-reuse",
+  "jobs": [
+    {
+      "reuse": "vocab/worrying-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+        "id": "shinpai"
+      },
+      "alt": {
+        "vi": "Cô gái lo lắng nhìn điện thoại."
+      }
+    },
+    {
+      "reuse": "vocab/dancing-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "odoru"
+      },
+      "alt": {
+        "vi": "Hai người bạn nắm tay nhau nhảy múa."
+      }
+    },
+    {
+      "reuse": "vocab/parking-car-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+        "id": "tomaru"
+      },
+      "alt": {
+        "vi": "Ô tô đỗ giữa hai vạch trong bãi xe."
+      }
+    },
+    {
+      "reuse": "vocab/brushing-teeth-morning-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "migaku"
+      },
+      "alt": {
+        "vi": "Chàng trai đánh răng bên bồn rửa mặt."
+      }
+    },
+    {
+      "reuse": "vocab/tea-ceremony-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "sadou"
+      },
+      "alt": {
+        "vi": "Người phụ nữ mặc kimono pha trà trong buổi trà đạo."
+      }
+    },
+    {
+      "reuse": "vocab/shop-clerk-assisting-customer-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "okyakusan"
+      },
+      "alt": {
+        "vi": "Khách hàng đứng trước quầy trò chuyện với nhân viên cửa hàng."
+      }
+    },
+    {
+      "reuse": "vocab/kanji-brush-calligraphy-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-48.json",
+        "id": "shuuji"
+      },
+      "alt": {
+        "vi": "Bút lông, nghiên mực và những nét mực đậm trên giấy."
+      }
+    },
+    {
+      "reuse": "vocab/sitting-down-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "kakeru-sit"
+      },
+      "alt": {
+        "vi": "Chàng trai ngồi xuống ghế."
+      }
+    }
+  ]
+}

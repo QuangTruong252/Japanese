@@ -245,6 +245,14 @@
         "translation": {
           "vi": "Tôi mừng tuổi cho bọn trẻ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/new-year-gift-of-money-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tiền mừng tuổi"
+        }
       }
     },
     {
@@ -353,6 +361,14 @@
         "translation": {
           "vi": "Tôi nhìn thấy khỉ trên núi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/monkey-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "con khỉ"
+        }
       }
     },
     {
@@ -370,6 +386,14 @@
         "translation": {
           "vi": "Tôi quên cho mèo ăn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/feed-bait-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "thức ăn cho động vật"
+        }
       }
     },
     {
@@ -386,6 +410,14 @@
         "kana": "むすこは くるまの おもちゃが すきです。",
         "translation": {
           "vi": "Con trai tôi thích ô tô đồ chơi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/toy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "đồ chơi"
         }
       }
     },
@@ -405,6 +437,14 @@
         "translation": {
           "vi": "Trước khi ngủ tôi đọc sách tranh cho con."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/picture-book-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "sách tranh (cho trẻ)"
+        }
       }
     },
     {
@@ -423,6 +463,14 @@
         "translation": {
           "vi": "Tôi gửi bưu thiếp có hình cho bạn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/picture-postcard-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "bưu thiếp có hình"
+        }
       }
     },
     {
@@ -440,6 +488,14 @@
         "translation": {
           "vi": "Tôi sửa ghế bằng tua vít."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/screwdriver-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tua vít"
+        }
       }
     },
     {
@@ -456,6 +512,14 @@
         "kana": "ハンカチで てを ふきます。",
         "translation": {
           "vi": "Tôi lau tay bằng khăn tay."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/handkerchief-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "khăn tay"
         }
       }
     },
@@ -475,6 +539,14 @@
         "translation": {
           "vi": "Ở nhà tôi cởi tất."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/socks-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "tất"
+        }
       }
     },
     {
@@ -492,6 +564,14 @@
         "kana": "さむいので、 てぶくろを して でかけます。",
         "translation": {
           "vi": "Trời lạnh nên tôi đeo găng tay ra ngoài."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gloves-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "găng tay"
         }
       }
     },
@@ -529,6 +609,14 @@
         "translation": {
           "vi": "Lạnh nên tôi bật sưởi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/heating-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "máy sưởi, sưởi ấm"
+        }
       }
     },
     {
@@ -546,6 +634,14 @@
         "kana": "れいぼうを けしても いいですか。",
         "translation": {
           "vi": "Tôi tắt điều hòa được không?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/air-conditioning-cooling-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "điều hòa lạnh"
         }
       }
     },
@@ -896,6 +992,14 @@
         "kana": "いけに かめが います。",
         "translation": {
           "vi": "Dưới ao có con rùa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/turtle-tortoise-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "con rùa"
         }
       }
     },

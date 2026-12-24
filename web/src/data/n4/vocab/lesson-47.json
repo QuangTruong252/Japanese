@@ -305,6 +305,14 @@
         "translation": {
           "vi": "Có xe cảnh sát đang đỗ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/police-car-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "xe cảnh sát"
+        }
       }
     },
     {
@@ -322,6 +330,14 @@
         "kana": "けがを した ひとが いるので、 きゅうきゅうしゃを よびました。",
         "translation": {
           "vi": "Có người bị thương nên tôi gọi xe cấp cứu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ambulance-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "xe cấp cứu"
         }
       }
     },
@@ -459,6 +475,14 @@
         "kana": "でかけるまえに けしょうを します。",
         "translation": {
           "vi": "Tôi trang điểm trước khi ra ngoài."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/make-up-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "trang điểm"
         }
       }
     },

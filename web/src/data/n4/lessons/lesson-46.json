@@ -138,6 +138,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/football-teams-lined-kickoff-referee-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trận đấu sắp bắt đầu ngay đây."
+        }
       }
     },
     {
@@ -267,6 +275,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/university-student-with-fresh-school-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Em trai tôi mới vào đại học tháng trước."
+        }
       }
     },
     {
@@ -395,6 +411,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/office-worker-expectantly-checking-mail-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Giấy tờ chắc chắn tuần này sẽ đến."
+        }
       }
     }
   ],
@@ -487,7 +511,15 @@
             "tsuite-imasu"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/new-stove-trouble-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai gọi điện vì bếp ga mới mua đã hỏng."
+        }
+      }
     },
     {
       "id": "l46-takuhaibin",
@@ -565,7 +597,15 @@
             "vi": "Vậy là đang trên đường tới rồi."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/looking-expectantly-toward-front-door-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai đợi đồ mẹ gửi"
+        }
+      }
     },
     {
       "id": "l46-tsuite-imasen",
@@ -645,7 +685,15 @@
             "vi": "Ôi, vui quá. Cũng có chuyện hay đấy chứ."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/looking-exhausted-discouraged-unlucky-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Một ngày xui xẻo của Mai"
+        }
+      }
     }
   ],
   "references": [],

@@ -416,6 +416,14 @@
         "translation": {
           "vi": "Tôi được người yêu tặng nhẫn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ring-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nhẫn"
+        }
       }
     },
     {
@@ -433,6 +441,14 @@
         "kana": "この でんげんを きらないでください。",
         "translation": {
           "vi": "Xin đừng tắt nguồn điện này."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/power-switch-power-supply-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nguồn điện"
         }
       }
     },
@@ -693,6 +709,14 @@
         "kana": "しょるいに はんこが いります。",
         "translation": {
           "vi": "Giấy tờ này cần đóng dấu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/seal-stamp-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "con dấu"
         }
       }
     },

@@ -453,6 +453,14 @@
         "translation": {
           "vi": "Rượu sake làm từ gạo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rice-uncooked-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "gạo"
+        }
       }
     },
     {
@@ -471,6 +479,14 @@
         "translation": {
           "vi": "Bia làm từ lúa mạch."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/barley-wheat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "lúa mạch, lúa mì"
+        }
       }
     },
     {
@@ -488,6 +504,14 @@
         "kana": "にほんは せきゆを ゆにゅうして います。",
         "translation": {
           "vi": "Nhật Bản nhập khẩu dầu mỏ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/oil-petroleum-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "dầu mỏ"
         }
       }
     },
@@ -526,6 +550,14 @@
         "kana": "ひるごはんは インスタントラーメンでした。",
         "translation": {
           "vi": "Bữa trưa tôi ăn mì ăn liền."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/instant-noodles-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "mì ăn liền"
         }
       }
     },
@@ -935,6 +967,14 @@
         "translation": {
           "vi": "Đồng hồ này làm bằng vàng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gold-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "vàng"
+        }
       }
     },
     {
@@ -1005,6 +1045,14 @@
         "kana": "びじゅつかんで ちょうこくを みました。",
         "translation": {
           "vi": "Tôi đã xem điêu khắc ở bảo tàng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sculpture-carving-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người đứng ngắm bức tượng đá trên bệ."
         }
       }
     },
@@ -1172,6 +1220,14 @@
         "kana": "だいどころに ねずみが いました。",
         "translation": {
           "vi": "Có con chuột trong bếp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mouse-rat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "con chuột"
         }
       }
     },

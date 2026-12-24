@@ -134,6 +134,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/traveler-checking-airport-arrivals-screen-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi tra xem mấy giờ máy bay đến."
+        }
       }
     },
     {
@@ -255,6 +263,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/colleague-requesting-response-party-invitation-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Trước ngày mai hãy trả lời xem có dự tiệc tất niên được không."
+        }
       }
     },
     {
@@ -374,6 +390,14 @@
               ]
             }
           ]
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/home-cook-opening-electric-rice-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Tôi đã dùng thử nồi cơm điện mới."
         }
       }
     },
@@ -505,6 +529,14 @@
             }
           ]
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/grammar/very-heavy-bulging-suitcase-airport-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Hành lý này nặng từ 20 cân trở lên."
+        }
       }
     }
   ],
@@ -608,7 +640,15 @@
             "vi": "Hay đấy. Nhưng cố đừng say quá nhé."
           }
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/office-colleagues-planning-year-party-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Phòng của anh Tanaka chuẩn bị tiệc tất niên"
+        }
+      }
     },
     {
       "id": "l40-zubon",
@@ -697,7 +737,15 @@
             "tashikameru"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/trousers-fitting-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Mai thử quần ở cửa hàng."
+        }
+      }
     },
     {
       "id": "l40-yousu",
@@ -793,7 +841,15 @@
             "umaku-iku"
           ]
         }
-      ]
+      ],
+      "illustration": {
+        "src": "/assets/illustrations/scenes/professor-asking-about-speech-competition-v1.webp",
+        "width": 800,
+        "height": 600,
+        "alt": {
+          "vi": "Thầy Mori hỏi chuyện cuộc thi hùng biện"
+        }
+      }
     }
   ],
   "references": [],

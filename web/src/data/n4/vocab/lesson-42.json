@@ -444,6 +444,14 @@
         "translation": {
           "vi": "Tôi làm nước ép bằng máy xay."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/blender-mixer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "máy xay"
+        }
       }
     },
     {
@@ -461,6 +469,14 @@
         "translation": {
           "vi": "Tôi đun nước bằng ấm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kettle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "ấm đun nước"
+        }
       }
     },
     {
@@ -477,6 +493,14 @@
         "kana": "なべの ふたが あついです。",
         "translation": {
           "vi": "Nắp nồi nóng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lid-cover-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "nắp"
         }
       }
     },
@@ -496,6 +520,14 @@
         "translation": {
           "vi": "Cái mở nắp chai ở trong ngăn kéo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bottle-opener-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cái mở nắp chai"
+        }
       }
     },
     {
@@ -513,6 +545,14 @@
         "kana": "かんきりが ないと、 この かんは あきません。",
         "translation": {
           "vi": "Không có cái mở hộp thì không mở được hộp này."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/can-opener-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "cái mở hộp"
         }
       }
     },
@@ -532,6 +572,14 @@
         "translation": {
           "vi": "Tôi mua sẵn cá hộp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/canned-food-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "đồ hộp"
+        }
       }
     },
     {
@@ -550,6 +598,14 @@
         "translation": {
           "vi": "Cho tiền mừng vào phong bì mừng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gift-money-envelope-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "phong bì đựng tiền mừng"
+        }
       }
     },
     {
@@ -567,6 +623,14 @@
         "translation": {
           "vi": "Tôi gói đồ bằng khăn vải."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wrapping-cloth-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "khăn vải gói đồ"
+        }
       }
     },
     {
@@ -583,6 +647,14 @@
         "kana": "むかしは そろばんで けいさんしました。",
         "translation": {
           "vi": "Ngày xưa người ta tính bằng bàn tính."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/abacus-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "bàn tính"
         }
       }
     },
@@ -723,6 +795,14 @@
         "translation": {
           "vi": "Mì ly thì chỉ cần rót nước sôi là ăn được."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cup-noodles-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "mì ly"
+        }
       }
     },
     {
@@ -774,6 +854,14 @@
         "kana": "めんが やわらかく なりました。",
         "translation": {
           "vi": "Sợi mì đã mềm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/noodles-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "sợi mì"
         }
       }
     },

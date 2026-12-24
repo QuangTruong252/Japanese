@@ -362,6 +362,14 @@
         "translation": {
           "vi": "Bếp ga bị hỏng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gas-cooker-gas-stove-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "bếp ga"
+        }
       }
     },
     {
@@ -547,6 +555,14 @@
         "kana": "ベルが なって います。",
         "translation": {
           "vi": "Chuông đang reo."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bell-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "chuông"
         }
       }
     },
