@@ -10,7 +10,6 @@ import { Furigana } from '@/components/Furigana';
 import { Accent, ListRow, SectionHeader, SoftScene, TornCard } from '@/components/PaperKit';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
-  clearNewSessionRequest,
   recordSeenLessonIds,
   savePracticeDraft,
   PRACTICE_DRAFT_VERSION,
@@ -135,7 +134,6 @@ export function SessionResult({
       setMoreError('Không mở được lượt làm lại. Hãy thử lại.');
       return;
     }
-    clearNewSessionRequest();
 
     const href = `/luyen-tap/phien?resume=${Date.now()}`;
     router.push(href);
@@ -175,7 +173,6 @@ export function SessionResult({
         config: nextConfig,
       });
       if (!saved) throw new Error('draft');
-      clearNewSessionRequest();
       router.push(`/luyen-tap/phien?resume=${Date.now()}`);
     } catch {
       setMoreError('Không mở được lượt mới. Hãy thử lại.');

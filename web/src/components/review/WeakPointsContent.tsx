@@ -11,7 +11,7 @@ import { buildTargetLabels, lessonFromTargetId } from '@/lib/review-queue';
 import { studyHref } from '@/lib/lesson-links';
 import { useJapaneseVoice, useQuestionPool } from '@/lib/use-question-pool';
 import { DEFAULT_SETTINGS, getSettingsSnapshot, subscribeSettings } from '@/lib/settings';
-import { clearNewSessionRequest, loadPracticeDraft, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
+import { loadPracticeDraft, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
 import { selectWeakQuestions, summarizeWeakPoints } from '@/lib/weak-points';
 import { localDayKey } from '@/lib/stats';
 import { containsJapanese } from '@/lib/japanese';
@@ -143,7 +143,6 @@ export function WeakPointsContent() {
       },
     });
     if (!saved) { setStarting(false); setStartError('Không lưu được phiên. Hãy thử lại.'); return; }
-    clearNewSessionRequest();
     router.push(`/luyen-tap/phien?resume=${encodeURIComponent(sessionId)}`);
   };
   const requestPractice = (savedAt: number) => {
@@ -198,7 +197,7 @@ export function WeakPointsContent() {
           <h1 ref={headingRef} tabIndex={-1} className="mb-7 font-serif text-3xl font-semibold tracking-tight outline-none">Điểm yếu</h1>
           <div role="group" aria-label="Trạng thái điểm yếu" className="flex gap-1 rounded-xl bg-secondary p-1">
             {[false, true].map((improved) => <Button key={String(improved)} variant="ghost" aria-pressed={improvedTab === improved}
-              onClick={() => router.replace(queryHref({ status: improved ? 'improved' : null }), { scroll: false })}
+              onClick={() => window.history.replaceState(null, '', queryHref({ status: improved ? 'improved' : null }))}
               className={cn('min-h-11 min-w-0 flex-1 px-2 text-sm sm:text-base', improvedTab === improved && 'bg-card font-semibold text-primary shadow-sm hover:bg-card')}>
               {improved ? 'Đã cải thiện' : 'Cần luyện'} <span className="ml-1 tabular-nums">{filtered.filter((point) => point.improved === improved).length}</span>
             </Button>)}
@@ -229,7 +228,7 @@ export function WeakPointsContent() {
         </Button>{ready && practiceQuestions.length === 0 && <p className="mt-2 text-center text-xs text-muted-foreground">Chưa có câu phù hợp với phạm vi đã học và audio trên máy.</p>}</div>
       </div>}
       <Dialog open={filterOpen} onOpenChange={setFilterOpen}><DialogContent><DialogHeader><DialogTitle>Lọc điểm yếu</DialogTitle><DialogDescription>Chọn loại nội dung.</DialogDescription></DialogHeader><div className="flex flex-wrap gap-2">
-        {(['all', ...TYPES] as const).map((type) => <Chip key={type} pressed={filter === type} onClick={() => { router.replace(queryHref({ type: type === 'all' ? null : type }), { scroll: false }); setFilterOpen(false); }}>{type === 'all' ? 'Tất cả' : TARGET_TYPE_LABEL[type]}</Chip>)}
+        {(['all', ...TYPES] as const).map((type) => <Chip key={type} pressed={filter === type} onClick={() => { window.history.replaceState(null, '', queryHref({ type: type === 'all' ? null : type })); setFilterOpen(false); }}>{type === 'all' ? 'Tất cả' : TARGET_TYPE_LABEL[type]}</Chip>)}
       </div></DialogContent></Dialog>
       <ReplaceDraftDialog pending={pendingReplace} onClose={() => setPendingReplace(null)} />
     </main>

@@ -6,17 +6,16 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ListRow, TornCard } from '@/components/PaperKit';
 import { buttonVariants } from '@/components/ui/button';
 import { describePracticeDraft, useActiveDrafts } from '@/lib/active-drafts';
-import { clearNewSessionRequest } from '@/lib/practice-draft';
 import { db } from '@/lib/db';
 
-function FeaturedDraft({ href, onClick, title, detail }: { href: string; onClick?: () => void; title: string; detail: string }) {
+function FeaturedDraft({ href, title, detail }: { href: string; title: string; detail: string }) {
   return (
     <TornCard className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className="min-w-0">
         <h2 className="font-serif text-xl font-semibold text-foreground sm:text-2xl">{title}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{detail}</p>
       </div>
-      <Link href={href} onClick={onClick} className={buttonVariants({ size: 'quiz' })} aria-label={title}>
+      <Link href={href} className={buttonVariants({ size: 'quiz' })} aria-label={title}>
         Tiếp tục <ArrowRight aria-hidden="true" />
       </Link>
     </TornCard>
@@ -61,14 +60,12 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
       {practiceDraft && (featured ? (
         <FeaturedDraft
           href={practiceDraft.resumeHref}
-          onClick={clearNewSessionRequest}
           title={practiceDraft.label === 'Ôn tập' ? 'Tiếp tục ôn tập' : 'Tiếp tục bài tập'}
           detail={`Câu ${practiceDraft.currentQuestionIndex}/${practiceDraft.totalQuestions}`}
         />
       ) : (
         <ListRow
           href={practiceDraft.resumeHref}
-          onClick={clearNewSessionRequest}
           icon={<Clock />}
           title="Phiên đang dở"
           detail={describePracticeDraft(practiceDraft)}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useEffect, useRef, type ReactNode } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Search, X, FilterX, ChevronDown, ChevronRight } from 'lucide-react';
 import type { VerbItem } from '@/types/lookup';
 import { filterVerbs } from '@/lib/lookup';
@@ -79,7 +79,6 @@ interface VerbTableProps {
 }
 
 export function VerbTable({ verbs, header }: VerbTableProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   const paramQuery = searchParams.get('q') ?? '';
@@ -107,7 +106,8 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
     if (newLesson !== null) params.set('bai', String(newLesson));
 
     const str = params.toString();
-    router.replace(str ? `?${str}` : window.location.pathname, { scroll: false });
+    // router.replace phải hỏi server nên mất mạng thì mỗi phím gõ lại tải lại cả trang.
+    window.history.replaceState(null, '', str ? `?${str}` : window.location.pathname);
   };
 
   const handleQueryChange = (val: string) => {

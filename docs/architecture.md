@@ -72,3 +72,10 @@ Luồng chính:
   `localStorage` để học tiếp.
 - **Audio:** đang tạm ẩn mọi lối vào (cờ `AUDIO_IMPORT_ENABLED` trong `lib/features.ts`). Khi bật: người học nạp ZIP (`lib/audio-zip.ts`, `hooks/use-audio-import.ts`) → `audioFiles` →
   `ShadowingPlayer`. Audio nguồn không nằm trong repo.
+- **Mở app khi mất mạng** (chỉ bản production): `pnpm build` chạy thêm `web/scripts/offline-manifest.mjs`, ghi
+  `public/offline-manifest.json` (mã bản build, JS/CSS, trang dựng sẵn, số từ mỗi bài). `OfflineDownload` → `lib/offline.ts`
+  tính bài đang học rồi nhờ `public/sw.js` tải vào cache `offline-<mã>`: mọi JS/CSS, trang chung, trang của bài trước, bài
+  đang học và hai bài sau, trang đã mở. Cache bản cũ chỉ bị xóa khi bản mới đủ. Mở trang: mạng trước, lỗi hoặc quá 3 giây
+  thì lấy HTML đã lưu theo đường dẫn, chưa lưu thì `public/offline.html`. RSC không bị chặn: `experimental.useOffline` phải
+  tắt để Next tự mở lại cả trang khi yêu cầu RSC lỗi. Vì vậy chuyển trang lúc mất mạng làm mất trạng thái trong
+  bộ nhớ: phiên phải ghi nháp trước khi mở, và chỉ đổi query thì dùng `history.replaceState`, không `router.replace`.

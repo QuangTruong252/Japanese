@@ -20,6 +20,9 @@
 # production
 /build
 
+# danh sách file tải sẵn, scripts/offline-manifest.mjs ghi lại sau mỗi lần build
+/public/offline-manifest.json
+
 # misc
 .DS_Store
 *.pem

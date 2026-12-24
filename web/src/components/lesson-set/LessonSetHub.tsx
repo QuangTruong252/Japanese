@@ -15,7 +15,7 @@ import { startComprehension } from '@/lib/comprehension-store';
 import { createLessonDictationSession } from '@/lib/dictation-session';
 import { startDictation } from '@/lib/dictation-store';
 import { CHECKPOINT_PART, LESSON_SET_PARTS, partScore, practiceConfig, readingsForLesson, selectPracticeQuestions, type PartScore, type PracticePart } from '@/lib/lesson-set';
-import { clearNewSessionRequest, loadPracticeDraft, loadSeenLessonIds, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
+import { loadPracticeDraft, loadSeenLessonIds, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
 import { DEFAULT_READING_FILTER } from '@/lib/reading';
 import { readingScore } from '@/lib/reading-session';
 import { openReadingSession } from '@/lib/reading-store';
@@ -148,7 +148,6 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
       });
       if (!saved) throw new Error('draft');
     }
-    clearNewSessionRequest();
     router.push(`/luyen-tap/phien?resume=${Date.now()}`);
   }
 

@@ -20,9 +20,8 @@ const nextConfig: NextConfig = {
     }];
   },
   experimental: {
-    // Service worker chỉ cache ảnh, không đụng điều hướng: điều hướng khi mất mạng giữ ở trạng thái chờ và tự chạy lại
-    // khi có mạng, thay vì rơi về trang lỗi của trình duyệt.
-    useOffline: true,
+    // Không bật `useOffline`: cờ đó giữ mọi lần chuyển trang ở trạng thái chờ đến khi có mạng. Tắt đi thì Next mở lại
+    // cả trang, và service worker trả được bản đã lưu.
     // Route học đều tĩnh theo build (dữ liệu học ở Dexie): giữ bản prefetch cả ngày để
     // mở phiên học được khi đang offline trong trang đã tải.
     staleTimes: { static: 86400 },
