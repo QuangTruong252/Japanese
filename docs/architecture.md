@@ -70,5 +70,7 @@ Luồng chính:
   khi đăng nhập) → hàng đợi đến hạn tính lại.
 - **Luyện tập:** câu hỏi sinh từ dữ liệu bài (`lib/questions.ts`, `lib/practice.ts`), nháp lưu
   `localStorage` để học tiếp.
+- **Thu giọng khi đóng vai:** `lib/voice-take.ts` → bản thu chỉ ở bộ nhớ của `RolePlay`, rời màn là mất; không vào
+  Dexie, sao lưu hay đồng bộ. Phát qua `lib/audio-clip.ts` như mọi tiếng khác.
 - **Audio:** đang tạm ẩn mọi lối vào (cờ `AUDIO_IMPORT_ENABLED` trong `lib/features.ts`). Khi bật: người học nạp ZIP (`lib/audio-zip.ts`, `hooks/use-audio-import.ts`) → `audioFiles` →
   `ShadowingPlayer`. Audio nguồn không nằm trong repo.

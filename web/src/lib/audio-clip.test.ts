@@ -180,3 +180,46 @@ test('createLatest: chỉ lần bấm mới nhất còn hiệu lực', async () 
   assert.equal(first(), false);
   assert.equal(second(), true);
 });
+
+test('playUrl dừng mp3 đang phát, và mp3 dừng lại bản thu', async () => {
+  const { player, audios } = setup(true);
+  const sample = player.play(clip, 0.8, 0.5, 1);
+  const take = player.playUrl('blob:take', 0.5);
+  assert.equal(await sample, false);
+  assert.equal(audios[0].paused, true);
+  assert.deepEqual([audios[1].url, audios[1].volume, audios[1].playbackRate], ['blob:take', 0.5, 1]);
+  const next = player.play(clip, 1, 1, 1);
+  assert.equal(await take, false);
+  assert.equal(audios[1].paused, true);
+  audios[2].onended?.();
+  assert.equal(await next, true);
+});
+
+test('playUrl lỗi thì kết thúc false, không đọc bằng giọng máy', async () => {
+  const { player, log, audios } = setup(true);
+  const done = player.playUrl('blob:take', 1);
+  audios[0].onerror?.();
+  assert.equal(await done, false);
+  assert.ok(!log.some((entry) => entry.startsWith('speak')));
+});
+
+test('app dùng một phần tử audio cho mọi file: lỗi tới muộn của file trước không đụng tới file sau', async () => {
+  let rejectFirst!: (reason: Error) => void;
+  const plays = [new Promise<void>((_, reject) => { rejectFirst = reject; }), Promise.resolve()];
+  const audio = {
+    volume: 1, playbackRate: 1, onended: null as ((ev: Event) => void) | null, onerror: null as OnErrorEventHandler,
+    play: () => plays.shift()!, pause() {},
+  };
+  const player = createClipPlayer({
+    has: () => true, createAudio: () => audio, cancelSpeech: () => {}, claim: () => {},
+    speak: () => assert.fail('không được chuyển sang giọng máy'),
+  });
+  const first = player.play(clip, 1, 1, 1);
+  const second = player.play(clip, 1, 1, 1);
+  rejectFirst(Object.assign(new Error(), { name: 'AbortError' }));
+  assert.equal(await first, false);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.ok(audio.onended && audio.onerror);
+  audio.onended({} as Event);
+  assert.equal(await second, true);
+});

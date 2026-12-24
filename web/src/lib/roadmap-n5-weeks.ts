@@ -88,7 +88,7 @@ export function lessonWeekDays(week: BundleWeek, src: BundleWeek, texts: string[
       tasks = [
         ...review,
         make(5, 'roleplay', 'speaking', 'Đóng vai lại hai hội thoại khó nhất', mini ? 10 : 20,
-          'Đóng vai lại hai hội thoại khó nhất trong tuần, ghi âm bằng điện thoại và nghe lại một lần.'),
+          'Đóng vai lại hai hội thoại khó nhất trong tuần. Bấm Thu ở lượt của bạn nếu muốn nghe lại cạnh giọng mẫu.'),
         { ...selfcheck, id: selfcheck.id.replace(/^w\d+/, 'w' + ww), minutes: 30 },
         { ...plan, id: plan.id.replace(/^w\d+/, 'w' + ww), minutes: 10 },
       ];
