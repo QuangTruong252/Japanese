@@ -426,6 +426,14 @@
         "translation": {
           "vi": "Cúc áo sơ mi của bạn bị tuột kìa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/come-undone-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái chỉ cho chàng trai thấy cúc áo sơ mi bị tuột."
+        }
       }
     },
     {
@@ -529,6 +537,14 @@
         "translation": {
           "vi": "Tôi đã đánh rơi ví ở ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/drop-to-lose-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai đánh rơi ví khi đi trên sân ga."
+        }
       }
     },
     {
@@ -560,6 +576,14 @@
         "translation": {
           "vi": "Phòng này đang khóa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-locked-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai thử mở một cánh cửa đang khóa."
+        }
       }
     },
     {
@@ -589,6 +613,14 @@
         "kana": "テーブルを きれいに ふいてください。",
         "translation": {
           "vi": "Hãy lau bàn cho sạch."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wipe-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai dùng khăn lau mặt bàn."
         }
       }
     },
@@ -620,6 +652,14 @@
         "kana": "ふるい でんちを あたらしい でんちに とりかえました。",
         "translation": {
           "vi": "Tôi đã thay pin cũ bằng pin mới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/change-to-replace-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai thay pin cho máy ảnh."
         }
       }
     },
@@ -654,6 +694,14 @@
         "kana": "しょくじの あとで、 テーブルを かたづけます。",
         "translation": {
           "vi": "Ăn xong tôi dọn bàn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tidy-up-to-put-away-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người dọn bát đĩa sau bữa ăn."
         }
       }
     },
@@ -852,6 +900,14 @@
         "translation": {
           "vi": "Tôi đã hỏi đường nhân viên nhà ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/station-attendant-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hành khách hỏi đường nhân viên nhà ga mặc đồng phục."
+        }
       }
     },
     {
@@ -870,6 +926,14 @@
         "translation": {
           "vi": "Bốt cảnh sát ở cạnh nhà ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/police-box-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bốt cảnh sát nhỏ bên cạnh nhà ga."
+        }
       }
     },
     {
@@ -886,6 +950,14 @@
         "kana": "けっこんの パーティーで スピーチを しました。",
         "translation": {
           "vi": "Tôi đã phát biểu trong tiệc cưới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/speech-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai cầm micro phát biểu trong tiệc cưới."
         }
       }
     },
@@ -977,6 +1049,14 @@
         "translation": {
           "vi": "Trong lớp có đồ ai bỏ quên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lost-property-thing-left-behind-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai sinh viên phát hiện chiếc túi bị bỏ quên trên bàn học."
+        }
       }
     },
     {
@@ -1066,6 +1146,14 @@
         "translation": {
           "vi": "Tôi đã để hành lý lên giá."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/luggage-rack-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hành khách đặt túi lên giá hành lý phía trên ghế tàu."
+        }
       }
     },
     {
@@ -1137,6 +1225,14 @@
         "translation": {
           "vi": "Tối qua có trận động đất lớn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/earthquake-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người loạng choạng khi mặt đường nứt ra trong trận động đất."
+        }
       }
     },
     {
@@ -1154,6 +1250,14 @@
         "kana": "かべに ちずが あります。",
         "translation": {
           "vi": "Trên tường có tấm bản đồ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wall-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bản đồ được treo trên bức tường ngoài phố."
         }
       }
     },
@@ -1212,6 +1316,14 @@
         "translation": {
           "vi": "Đứa bé chỉ tay lên trời và nói \"máy bay\"."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/point-at-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cậu bé chỉ tay lên chiếc máy bay trên trời."
+        }
       }
     },
     {
@@ -1229,6 +1341,14 @@
         "kana": "えきまえに いい きっさてんが あります。",
         "translation": {
           "vi": "Khu trước ga có quán cà phê hay lắm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/area-in-front-of-station-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Quán cà phê ở khu vực trước nhà ga."
         }
       }
     },
@@ -1260,6 +1380,14 @@
         "kana": "うちの にわの きが たおれました。",
         "translation": {
           "vi": "Cây trong vườn nhà tôi bị đổ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fall-down-to-collapse-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Một cây lớn bị đổ trong vườn."
         }
       }
     },
@@ -1328,6 +1456,14 @@
         "translation": {
           "vi": "Giấy cháy rất nhanh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/burn-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tờ giấy đang cháy trong bếp lửa ngoài trời."
+        }
       }
     },
     {
@@ -1344,6 +1480,14 @@
         "kana": "レポーターが まつりを しょうかいして います。",
         "translation": {
           "vi": "Phóng viên đang giới thiệu lễ hội."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/reporter-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nữ phóng viên cầm micro đưa tin tại lễ hội."
         }
       }
     }

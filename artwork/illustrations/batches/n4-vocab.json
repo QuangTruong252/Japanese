@@ -970,7 +970,7 @@
         "id": "hazureru"
       },
       "alt": {
-        "vi": "Cúc áo sơ mi của bạn bị tuột kìa."
+        "vi": "Cô gái chỉ cho chàng trai thấy cúc áo sơ mi bị tuột."
       }
     },
     {
@@ -987,7 +987,7 @@
         "id": "otosu"
       },
       "alt": {
-        "vi": "Tôi đã đánh rơi ví ở ga."
+        "vi": "Chàng trai đánh rơi ví khi đi trên sân ga."
       }
     },
     {
@@ -1004,7 +1004,7 @@
         "id": "kakaru"
       },
       "alt": {
-        "vi": "Phòng này đang khóa."
+        "vi": "Chàng trai thử mở một cánh cửa đang khóa."
       }
     },
     {
@@ -1021,7 +1021,7 @@
         "id": "fuku-wipe"
       },
       "alt": {
-        "vi": "Hãy lau bàn cho sạch."
+        "vi": "Chàng trai dùng khăn lau mặt bàn."
       }
     },
     {
@@ -1038,7 +1038,7 @@
         "id": "torikaeru"
       },
       "alt": {
-        "vi": "Tôi đã thay pin cũ bằng pin mới."
+        "vi": "Chàng trai thay pin cho máy ảnh."
       }
     },
     {
@@ -1055,7 +1055,7 @@
         "id": "katazukeru"
       },
       "alt": {
-        "vi": "Ăn xong tôi dọn bàn."
+        "vi": "Hai người dọn bát đĩa sau bữa ăn."
       }
     },
     {
@@ -1072,7 +1072,7 @@
         "id": "ekiin"
       },
       "alt": {
-        "vi": "Tôi đã hỏi đường nhân viên nhà ga."
+        "vi": "Hành khách hỏi đường nhân viên nhà ga mặc đồng phục."
       }
     },
     {
@@ -1089,7 +1089,7 @@
         "id": "kouban"
       },
       "alt": {
-        "vi": "Bốt cảnh sát ở cạnh nhà ga."
+        "vi": "Bốt cảnh sát nhỏ bên cạnh nhà ga."
       }
     },
     {
@@ -1106,7 +1106,7 @@
         "id": "supiichi"
       },
       "alt": {
-        "vi": "Tôi đã phát biểu trong tiệc cưới."
+        "vi": "Chàng trai cầm micro phát biểu trong tiệc cưới."
       }
     },
     {
@@ -1123,7 +1123,7 @@
         "id": "wasuremono"
       },
       "alt": {
-        "vi": "Trong lớp có đồ ai bỏ quên."
+        "vi": "Hai sinh viên phát hiện chiếc túi bị bỏ quên trên bàn học."
       }
     },
     {
@@ -1140,7 +1140,7 @@
         "id": "amidana"
       },
       "alt": {
-        "vi": "Tôi đã để hành lý lên giá."
+        "vi": "Hành khách đặt túi lên giá hành lý phía trên ghế tàu."
       }
     },
     {
@@ -1157,7 +1157,7 @@
         "id": "jishin"
       },
       "alt": {
-        "vi": "Tối qua có trận động đất lớn."
+        "vi": "Hai người loạng choạng khi mặt đường nứt ra trong trận động đất."
       }
     },
     {
@@ -1174,7 +1174,7 @@
         "id": "kabe"
       },
       "alt": {
-        "vi": "Trên tường có tấm bản đồ."
+        "vi": "Bản đồ được treo trên bức tường ngoài phố."
       }
     },
     {
@@ -1191,7 +1191,7 @@
         "id": "yubisasu"
       },
       "alt": {
-        "vi": "Đứa bé chỉ tay lên trời và nói \"máy bay\"."
+        "vi": "Cậu bé chỉ tay lên chiếc máy bay trên trời."
       }
     },
     {
@@ -1208,7 +1208,7 @@
         "id": "ekimae"
       },
       "alt": {
-        "vi": "Khu trước ga có quán cà phê hay lắm."
+        "vi": "Quán cà phê ở khu vực trước nhà ga."
       }
     },
     {
@@ -1225,7 +1225,7 @@
         "id": "taoreru"
       },
       "alt": {
-        "vi": "Cây trong vườn nhà tôi bị đổ."
+        "vi": "Một cây lớn bị đổ trong vườn."
       }
     },
     {
@@ -1242,7 +1242,7 @@
         "id": "moeru"
       },
       "alt": {
-        "vi": "Giấy cháy rất nhanh."
+        "vi": "Tờ giấy đang cháy trong bếp lửa ngoài trời."
       }
     },
     {
@@ -1259,7 +1259,7 @@
         "id": "repootaa"
       },
       "alt": {
-        "vi": "Phóng viên đang giới thiệu lễ hội."
+        "vi": "Nữ phóng viên cầm micro đưa tin tại lễ hội."
       }
     },
     {
@@ -1276,7 +1276,7 @@
         "id": "haru"
       },
       "alt": {
-        "vi": "Tôi đã dán ảnh lên tường."
+        "vi": "Chàng trai dán ảnh lên tường."
       }
     },
     {
@@ -1293,7 +1293,7 @@
         "id": "kakeru-hang"
       },
       "alt": {
-        "vi": "Tôi đã treo tranh ở cửa ra vào."
+        "vi": "Chàng trai treo tranh cạnh cửa ra vào."
       }
     },
     {
@@ -1310,7 +1310,7 @@
         "id": "kazaru"
       },
       "alt": {
-        "vi": "Tôi đã bày hoa trên bàn."
+        "vi": "Chàng trai bày bình hoa trên bàn."
       }
     },
     {
@@ -1327,7 +1327,7 @@
         "id": "naraberu"
       },
       "alt": {
-        "vi": "Hãy xếp 10 cái ghế."
+        "vi": "Hai người xếp ghế thành một hàng dài."
       }
     },
     {
@@ -1344,7 +1344,7 @@
         "id": "ueru"
       },
       "alt": {
-        "vi": "Tôi đã trồng một cây anh đào ở vườn."
+        "vi": "Hai người trồng cây non trong vườn."
       }
     },
     {
@@ -1361,7 +1361,7 @@
         "id": "modosu"
       },
       "alt": {
-        "vi": "Dùng xong kéo thì cất lại vào ngăn kéo nhé."
+        "vi": "Chàng trai cất kéo về ngăn bàn."
       }
     },
     {
@@ -1378,7 +1378,7 @@
         "id": "matomeru"
       },
       "alt": {
-        "vi": "Tôi đã tổng hợp ý kiến của mọi người."
+        "vi": "Chàng trai trình bày bản tổng hợp ý kiến của nhóm."
       }
     },
     {
@@ -1395,7 +1395,7 @@
         "id": "shimau"
       },
       "alt": {
-        "vi": "Tôi đã cất quần áo mùa đông vào hộp."
+        "vi": "Chàng trai cất quần áo ấm vào hộp."
       }
     },
     {
@@ -1412,7 +1412,7 @@
         "id": "yoshuusuru"
       },
       "alt": {
-        "vi": "Tôi chuẩn bị bài trước giờ học."
+        "vi": "Sinh viên đọc trước bài học và ghi chép."
       }
     },
     {
@@ -1429,7 +1429,7 @@
         "id": "fukushuusuru"
       },
       "alt": {
-        "vi": "Về nhà tôi ôn lại bài hôm nay."
+        "vi": "Sinh viên ôn bài bên sách vở đã mở trên bàn."
       }
     },
     {
@@ -1446,7 +1446,7 @@
         "id": "kougi"
       },
       "alt": {
-        "vi": "Giờ giảng của thầy Mori rất hay."
+        "vi": "Giảng viên đứng trước bảng giảng bài cho sinh viên."
       }
     },
     {
@@ -1463,7 +1463,7 @@
         "id": "miiteingu"
       },
       "alt": {
-        "vi": "Từ 10 giờ có buổi họp."
+        "vi": "Hai đồng nghiệp đang họp bên bàn làm việc."
       }
     },
     {
@@ -1480,7 +1480,7 @@
         "id": "genkan"
       },
       "alt": {
-        "vi": "Tôi cởi giày ở cửa ra vào."
+        "vi": "Chàng trai cởi giày ở lối vào nhà."
       }
     },
     {
@@ -1497,7 +1497,7 @@
         "id": "rouka"
       },
       "alt": {
-        "vi": "Xin đừng chạy ở hành lang."
+        "vi": "Một sinh viên chạy dọc hành lang."
       }
     },
     {
@@ -1514,7 +1514,7 @@
         "id": "ike"
       },
       "alt": {
-        "vi": "Dưới ao công viên có cá."
+        "vi": "Hai người ngắm cá trong ao ở công viên."
       }
     },
     {
@@ -1531,7 +1531,7 @@
         "id": "yumewo-miru"
       },
       "alt": {
-        "vi": "Đêm qua tôi mơ thấy mình bay trên trời."
+        "vi": "Cô gái nằm mơ thấy mình bay trên mây."
       }
     },
     {
@@ -1548,7 +1548,7 @@
         "id": "ureshii"
       },
       "alt": {
-        "vi": "Nhận được thư của bạn, tôi vui lắm."
+        "vi": "Chàng trai vui mừng khi đọc thư."
       }
     },
     {
@@ -1565,7 +1565,7 @@
         "id": "mega-sameru"
       },
       "alt": {
-        "vi": "Sáng nay tôi tỉnh giấc lúc 5 giờ."
+        "vi": "Chàng trai vươn vai tỉnh giấc bên đồng hồ báo thức."
       }
     },
     {

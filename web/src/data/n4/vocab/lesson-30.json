@@ -30,6 +30,14 @@
         "translation": {
           "vi": "Tôi đã dán ảnh lên tường."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/paste-to-stick-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai dán ảnh lên tường."
+        }
       }
     },
     {
@@ -60,6 +68,14 @@
         "kana": "げんかんに えを かけました。",
         "translation": {
           "vi": "Tôi đã treo tranh ở cửa ra vào."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/hang-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai treo tranh cạnh cửa ra vào."
         }
       }
     },
@@ -92,6 +108,14 @@
         "translation": {
           "vi": "Tôi đã bày hoa trên bàn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/decorate-to-display-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai bày bình hoa trên bàn."
+        }
       }
     },
     {
@@ -122,6 +146,14 @@
         "kana": "いすを じゅう ならべてください。",
         "translation": {
           "vi": "Hãy xếp 10 cái ghế."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/arrange-to-line-up-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người xếp ghế thành một hàng dài."
         }
       }
     },
@@ -154,6 +186,14 @@
         "translation": {
           "vi": "Tôi đã trồng một cây anh đào ở vườn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/plant-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người trồng cây non trong vườn."
+        }
       }
     },
     {
@@ -185,6 +225,14 @@
         "translation": {
           "vi": "Dùng xong kéo thì cất lại vào ngăn kéo nhé."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/put-back-to-return-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai cất kéo về ngăn bàn."
+        }
       }
     },
     {
@@ -215,6 +263,14 @@
         "translation": {
           "vi": "Tôi đã tổng hợp ý kiến của mọi người."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/put-together-to-sum-up-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai trình bày bản tổng hợp ý kiến của nhóm."
+        }
       }
     },
     {
@@ -244,6 +300,14 @@
         "kana": "ふゆの ふくを はこに しまいました。",
         "translation": {
           "vi": "Tôi đã cất quần áo mùa đông vào hộp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/put-away-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai cất quần áo ấm vào hộp."
         }
       }
     },
@@ -307,6 +371,14 @@
         "translation": {
           "vi": "Tôi chuẩn bị bài trước giờ học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/prepare-one-lesson-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sinh viên đọc trước bài học và ghi chép."
+        }
       }
     },
     {
@@ -337,6 +409,14 @@
         "kana": "うちへ かえって、 きょうの じゅぎょうを ふくしゅうします。",
         "translation": {
           "vi": "Về nhà tôi ôn lại bài hôm nay."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/review-one-lesson-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sinh viên ôn bài bên sách vở đã mở trên bàn."
         }
       }
     },
@@ -404,6 +484,14 @@
         "translation": {
           "vi": "Giờ giảng của thầy Mori rất hay."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lecture-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Giảng viên đứng trước bảng giảng bài cho sinh viên."
+        }
       }
     },
     {
@@ -420,6 +508,14 @@
         "kana": "じゅうじから ミーティングが あります。",
         "translation": {
           "vi": "Từ 10 giờ có buổi họp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/meeting-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai đồng nghiệp đang họp bên bàn làm việc."
         }
       }
     },
@@ -680,6 +776,14 @@
         "translation": {
           "vi": "Tôi cởi giày ở cửa ra vào."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/entrance-hall-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai cởi giày ở lối vào nhà."
+        }
       }
     },
     {
@@ -698,6 +802,14 @@
         "translation": {
           "vi": "Xin đừng chạy ở hành lang."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/corridor-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Một sinh viên chạy dọc hành lang."
+        }
       }
     },
     {
@@ -715,6 +827,14 @@
         "kana": "こうえんの いけに さかなが います。",
         "translation": {
           "vi": "Dưới ao công viên có cá."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pond-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người ngắm cá trong ao ở công viên."
         }
       }
     },
@@ -1017,6 +1137,14 @@
         "translation": {
           "vi": "Đêm qua tôi mơ thấy mình bay trên trời."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/have-dream-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái nằm mơ thấy mình bay trên mây."
+        }
       }
     },
     {
@@ -1033,6 +1161,14 @@
         "kana": "ともだちから てがみを もらって、 うれしかったです。",
         "translation": {
           "vi": "Nhận được thư của bạn, tôi vui lắm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/happy-glad-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai vui mừng khi đọc thư."
         }
       }
     },
@@ -1105,6 +1241,14 @@
         "kana": "けさ ごじに めが さめました。",
         "translation": {
           "vi": "Sáng nay tôi tỉnh giấc lúc 5 giờ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wake-up-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai vươn vai tỉnh giấc bên đồng hồ báo thức."
         }
       }
     }
