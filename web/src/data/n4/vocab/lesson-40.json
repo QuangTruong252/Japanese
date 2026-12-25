@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Hãy đếm số ghế."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/count-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hãy đếm số ghế."
+        }
       }
     },
     {
@@ -63,6 +71,14 @@
         "jp": "毎朝[まいあさ] 熱[ねつ]を 測[はか]ります。",
         "kana": "まいあさ ねつを はかります。",
         "translation": {
+          "vi": "Sáng nào tôi cũng đo nhiệt độ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/measure-to-weigh-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Sáng nào tôi cũng đo nhiệt độ."
         }
       }
@@ -127,6 +143,14 @@
         "translation": {
           "vi": "Quần này không vừa cỡ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fit-size-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Quần này không vừa cỡ."
+        }
       }
     },
     {
@@ -156,6 +180,14 @@
         "jp": "八時[はちじ]に ホテルを 出発[しゅっぱつ]します。",
         "kana": "はちじに ホテルを しゅっぱつします。",
         "translation": {
+          "vi": "8 giờ chúng tôi rời khách sạn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/depart-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "8 giờ chúng tôi rời khách sạn."
         }
       }
@@ -189,6 +221,14 @@
         "translation": {
           "vi": "Máy bay đến lúc 3 giờ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/arrive-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Máy bay đến lúc 3 giờ."
+        }
       }
     },
     {
@@ -218,6 +258,14 @@
         "jp": "お酒[さけ]を 飲[の]んで、 酔[よ]って しまいました。",
         "kana": "おさけを のんで、 よって しまいました。",
         "translation": {
+          "vi": "Tôi uống rượu và say mất rồi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/get-drunk-to-feel-car-sea-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi uống rượu và say mất rồi."
         }
       }
@@ -312,6 +360,14 @@
         "translation": {
           "vi": "Tôi hỏi ý kiến thầy rồi chọn trường."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/consult-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi hỏi ý kiến thầy rồi chọn trường."
+        }
       }
     },
     {
@@ -328,6 +384,14 @@
         "jp": "毎朝[まいあさ] 天気予報[てんきよほう]を 見[み]ます。",
         "kana": "まいあさ てんきよほうを みます。",
         "translation": {
+          "vi": "Sáng nào tôi cũng xem dự báo thời tiết."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/weather-forecast-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Sáng nào tôi cũng xem dự báo thời tiết."
         }
       }
@@ -348,6 +412,14 @@
         "translation": {
           "vi": "Tôi đã đặt quán cho tiệc tất niên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/year-end-party-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đã đặt quán cho tiệc tất niên."
+        }
       }
     },
     {
@@ -366,6 +438,14 @@
         "translation": {
           "vi": "Tiệc tân niên vào tuần sau."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/new-year-party-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tiệc tân niên vào tuần sau."
+        }
       }
     },
     {
@@ -382,6 +462,14 @@
         "jp": "二次会[にじかい]は カラオケに 行[い]きました。",
         "kana": "にじかいは カラオケに いきました。",
         "translation": {
+          "vi": "Tăng hai chúng tôi đi karaoke."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/after-party-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tăng hai chúng tôi đi karaoke."
         }
       }

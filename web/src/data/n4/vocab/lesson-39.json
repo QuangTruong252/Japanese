@@ -1048,6 +1048,14 @@
         "translation": {
           "vi": "Tôi mặc kimono trong lễ thành nhân."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/coming-of-age-ceremony-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi mặc kimono trong lễ thành nhân."
+        }
       }
     },
     {
