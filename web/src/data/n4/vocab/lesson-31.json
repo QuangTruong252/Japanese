@@ -65,6 +65,14 @@
         "translation": {
           "vi": "Tôi đã tìm được một việc làm thêm tốt."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/find-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai vui mừng báo với bạn rằng mình đã tìm được việc làm thêm ở quán cà phê."
+        }
       }
     },
     {
@@ -127,6 +135,14 @@
         "translation": {
           "vi": "Tháng 7 tôi sẽ thi tiếng Nhật."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/take-an-examination-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Các thí sinh đang làm bài thi dưới sự giám sát của giám thị."
+        }
       }
     },
     {
@@ -158,6 +174,14 @@
         "translation": {
           "vi": "Tôi đã đăng ký lớp dạy nấu ăn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/apply-for-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai điền phiếu đăng ký lớp nấu ăn tại quầy."
+        }
       }
     },
     {
@@ -188,6 +212,14 @@
         "kana": "つかれましたね。 すこし きゅうけいしましょう。",
         "translation": {
           "vi": "Mệt nhỉ. Mình nghỉ một chút đi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/take-break-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người bạn ngồi nghỉ trên ghế dài dưới bóng cây."
         }
       }
     },
