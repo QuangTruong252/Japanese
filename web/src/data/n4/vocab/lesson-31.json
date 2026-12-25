@@ -397,6 +397,14 @@
         "translation": {
           "vi": "Trụ sở chính của công ty ở Tokyo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/head-office-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trụ sở chính của công ty ở Tokyo."
+        }
       }
     },
     {
@@ -413,6 +421,14 @@
         "jp": "来月[らいげつ] 大阪[おおさか]に 新[あたら]しい 支店[してん]が できます。",
         "kana": "らいげつ おおさかに あたらしい してんが できます。",
         "translation": {
+          "vi": "Tháng sau ở Osaka sẽ có chi nhánh mới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/branch-office-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tháng sau ở Osaka sẽ có chi nhánh mới."
         }
       }
@@ -459,6 +475,14 @@
         "translation": {
           "vi": "Anh tôi nghiên cứu kinh tế ở bậc cao học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/graduate-school-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Anh tôi nghiên cứu kinh tế ở bậc cao học."
+        }
       }
     },
     {
@@ -475,6 +499,14 @@
         "jp": "動物園[どうぶつえん]で パンダを 見[み]ました。",
         "kana": "どうぶつえんで パンダを みました。",
         "translation": {
+          "vi": "Tôi đã xem gấu trúc ở sở thú."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/zoo-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã xem gấu trúc ở sở thú."
         }
       }
