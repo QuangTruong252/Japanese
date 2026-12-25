@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Tôi đưa vé cho nhân viên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/hand-over-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đưa vé cho nhân viên."
+        }
       }
     },
     {
@@ -93,6 +101,14 @@
         "translation": {
           "vi": "Xe buýt vừa mới chạy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/leave-to-depart-bus-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Xe buýt vừa mới chạy."
+        }
       }
     },
     {
@@ -122,6 +138,14 @@
         "jp": "きのう 母[はは]から 荷物[にもつ]が 届[とど]きました。",
         "kana": "きのう ははから にもつが とどきました。",
         "translation": {
+          "vi": "Hôm qua tôi nhận được đồ mẹ gửi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-delivered-to-arrive-parcel-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hôm qua tôi nhận được đồ mẹ gửi."
         }
       }

@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Em bé đang khóc."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cry-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em bé đang khóc."
+        }
       }
     },
     {
@@ -60,6 +68,14 @@
         "jp": "みんな 大[おお]きな 声[こえ]で 笑[わら]いました。",
         "kana": "みんな おおきな こえで わらいました。",
         "translation": {
+          "vi": "Mọi người cười to."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/laugh-to-smile-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Mọi người cười to."
         }
       }
@@ -93,6 +109,14 @@
         "translation": {
           "vi": "Trời đẹp nên áo nhanh khô."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dry-shirt-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trời đẹp nên áo nhanh khô."
+        }
       }
     },
     {
@@ -121,6 +145,14 @@
         "jp": "雨[あめ]で 服[ふく]が ぬれました。",
         "kana": "あめで ふくが ぬれました。",
         "translation": {
+          "vi": "Quần áo bị ướt vì mưa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/get-wet-shirt-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Quần áo bị ướt vì mưa."
         }
       }
@@ -154,6 +186,14 @@
         "translation": {
           "vi": "Ngày tuyết đường trơn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/slip-to-slide-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ngày tuyết đường trơn."
+        }
       }
     },
     {
@@ -183,6 +223,14 @@
         "jp": "いすの 高[たか]さを 調節[ちょうせつ]します。",
         "kana": "いすの たかさを ちょうせつします。",
         "translation": {
+          "vi": "Điều chỉnh chiều cao của ghế."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/adjust-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Điều chỉnh chiều cao của ghế."
         }
       }
@@ -467,6 +515,14 @@
         "translation": {
           "vi": "Tôi đặt phòng đơn một đêm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/single-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đặt phòng đơn một đêm."
+        }
       }
     },
     {
@@ -482,6 +538,14 @@
         "jp": "ツインの 部屋[へや]は ありますか。",
         "kana": "ツインの へやは ありますか。",
         "translation": {
+          "vi": "Có phòng hai giường không ạ?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/twin-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Có phòng hai giường không ạ?"
         }
       }
@@ -500,6 +564,14 @@
         "jp": "洗濯物[せんたくもの]が まだ 乾[かわ]いて いません。",
         "kana": "せんたくものが まだ かわいて いません。",
         "translation": {
+          "vi": "Quần áo giặt vẫn chưa khô."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/washing-laundry-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Quần áo giặt vẫn chưa khô."
         }
       }

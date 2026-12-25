@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Gió đang thổi mạnh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/blow-wind-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Gió đang thổi mạnh."
+        }
       }
     },
     {
@@ -99,6 +107,14 @@
         "translation": {
           "vi": "Mọi người đang tụ tập trước ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gather-people-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mọi người đang tụ tập trước ga."
+        }
       }
     },
     {
@@ -147,6 +163,14 @@
         "translation": {
           "vi": "Bố tôi là người nghiêm khắc."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/strict-severe-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố tôi là người nghiêm khắc."
+        }
       }
     },
     {
@@ -180,6 +204,14 @@
         "jp": "研究室[けんきゅうしつ]で 実験[じっけん]を して います。",
         "kana": "けんきゅうしつで じっけんを して います。",
         "translation": {
+          "vi": "Tôi đang làm thí nghiệm trong phòng nghiên cứu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/experiment-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đang làm thí nghiệm trong phòng nghiên cứu."
         }
       }
@@ -232,6 +264,14 @@
         "jp": "変[へん]な においが しませんか。",
         "kana": "へんな においが しませんか。",
         "translation": {
+          "vi": "Bạn có thấy mùi lạ không?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/smell-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Bạn có thấy mùi lạ không?"
         }
       }
@@ -439,6 +479,14 @@
         "jp": "兄[あに]は 恋人[こいびと]と 婚約[こんやく]しました。",
         "kana": "あには こいびとと こんやくしました。",
         "translation": {
+          "vi": "Anh tôi đã đính hôn với người yêu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/get-engaged-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Anh tôi đã đính hôn với người yêu."
         }
       }

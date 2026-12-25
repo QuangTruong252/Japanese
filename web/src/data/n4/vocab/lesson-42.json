@@ -251,6 +251,14 @@
         "translation": {
           "vi": "Anh tôi nói muốn làm luật sư."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lawyer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Anh tôi nói muốn làm luật sư."
+        }
       }
     },
     {
@@ -269,6 +277,14 @@
         "translation": {
           "vi": "Chopin là nhạc sĩ nổi tiếng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/musician-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chopin là nhạc sĩ nổi tiếng."
+        }
       }
     },
     {
@@ -285,6 +301,14 @@
         "jp": "田舎[いなか]は 自然[しぜん]が 多[おお]いです。",
         "kana": "いなかは しぜんが おおいです。",
         "translation": {
+          "vi": "Ở quê có nhiều thiên nhiên."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/nature-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Ở quê có nhiều thiên nhiên."
         }
       }
@@ -1015,6 +1039,14 @@
         "jp": "コップに お湯[ゆ]を 注[そそ]ぎます。",
         "kana": "コップに おゆを そそぎます。",
         "translation": {
+          "vi": "Rót nước sôi vào cốc."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pour-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Rót nước sôi vào cốc."
         }
       }

@@ -161,6 +161,14 @@
         "translation": {
           "vi": "Dây buộc hành lý bị đứt."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/break-to-snap-string-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Dây buộc hành lý bị đứt."
+        }
       }
     },
     {
@@ -189,6 +197,14 @@
         "jp": "コートの ボタンが とれました。",
         "kana": "コートの ボタンが とれました。",
         "translation": {
+          "vi": "Cúc áo khoác bị đứt mất."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/come-off-button-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Cúc áo khoác bị đứt mất."
         }
       }
@@ -225,6 +241,14 @@
         "translation": {
           "vi": "Hành lý rơi từ trên giá xuống."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fall-luggage-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hành lý rơi từ trên giá xuống."
+        }
       }
     },
     {
@@ -253,6 +277,14 @@
         "jp": "車[くるま]の ガソリンが なくなりました。",
         "kana": "くるまの ガソリンが なくなりました。",
         "translation": {
+          "vi": "Xe hết xăng rồi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/run-out-petrol-to-be-lost-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Xe hết xăng rồi."
         }
       }
@@ -289,6 +321,14 @@
         "jp": "二人[ふたり]は 幸[しあわ]せに 暮[く]らして います。",
         "kana": "ふたりは しあわせに くらして います。",
         "translation": {
+          "vi": "Hai người sống hạnh phúc."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/happy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hai người sống hạnh phúc."
         }
       }
@@ -534,6 +574,14 @@
         "jp": "友達[ともだち]に 謝[あやま]りました。",
         "kana": "ともだちに あやまりました。",
         "translation": {
+          "vi": "Tôi đã xin lỗi bạn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/apologize-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã xin lỗi bạn."
         }
       }

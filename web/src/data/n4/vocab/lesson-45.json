@@ -362,6 +362,14 @@
         "translation": {
           "vi": "Đội chúng tôi đã vô địch."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/win-the-championship-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đội chúng tôi đã vô địch."
+        }
       }
     },
     {
@@ -424,6 +432,14 @@
         "translation": {
           "vi": "Anh tôi là sinh viên đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/university-student-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Anh tôi là sinh viên đại học."
+        }
       }
     },
     {
@@ -473,6 +489,14 @@
         "translation": {
           "vi": "6 giờ sáng chuông báo thức reo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ring-to-sound-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "6 giờ sáng chuông báo thức reo."
+        }
       }
     },
     {
@@ -501,6 +525,14 @@
         "jp": "エアコンの 温度[おんど]を セットしました。",
         "kana": "エアコンの おんどを セットしました。",
         "translation": {
+          "vi": "Tôi đã đặt nhiệt độ điều hòa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/set-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã đặt nhiệt độ điều hòa."
         }
       }

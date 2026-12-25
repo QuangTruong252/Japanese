@@ -34,6 +34,14 @@
         "translation": {
           "vi": "Tôi lấy hành lý từ trên giá xuống."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/take-down-to-unload-to-let-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi lấy hành lý từ trên giá xuống."
+        }
       }
     },
     {
@@ -66,6 +74,14 @@
         "jp": "拾[ひろ]った 財布[さいふ]を 交番[こうばん]に 届[とど]けました。",
         "kana": "ひろった さいふを こうばんに とどけました。",
         "translation": {
+          "vi": "Tôi mang chiếc ví nhặt được đến đồn cảnh sát."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/deliver-to-report-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi mang chiếc ví nhặt được đến đồn cảnh sát."
         }
       }
