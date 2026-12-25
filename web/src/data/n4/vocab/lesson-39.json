@@ -411,6 +411,14 @@
         "translation": {
           "vi": "Tôi gọi nhầm tên nên ngượng quá."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/embarrassed-shy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi gọi nhầm tên nên ngượng quá."
+        }
       }
     },
     {
@@ -447,6 +455,14 @@
         "translation": {
           "vi": "Tàu bị hỏng vì sóng thần."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tsunami-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tàu bị hỏng vì sóng thần."
+        }
       }
     },
     {
@@ -463,6 +479,14 @@
         "jp": "台風[たいふう]で 電車[でんしゃ]が 止[と]まりました。",
         "kana": "たいふうで でんしゃが とまりました。",
         "translation": {
+          "vi": "Tàu điện dừng chạy vì bão."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/typhoon-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tàu điện dừng chạy vì bão."
         }
       }
@@ -483,6 +507,14 @@
         "translation": {
           "vi": "Tôi sợ tiếng sấm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thunder-lightning-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi sợ tiếng sấm."
+        }
       }
     },
     {
@@ -501,6 +533,14 @@
         "translation": {
           "vi": "Đêm qua gần nhà tôi có đám cháy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fire-disaster-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đêm qua gần nhà tôi có đám cháy."
+        }
       }
     },
     {
@@ -516,6 +556,14 @@
         "jp": "日曜日[にちようび] ハイキングに 行[い]きました。",
         "kana": "にちようび ハイキングに いきました。",
         "translation": {
+          "vi": "Chủ nhật tôi đi bộ dã ngoại."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/hiking-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chủ nhật tôi đi bộ dã ngoại."
         }
       }
@@ -536,6 +584,14 @@
         "translation": {
           "vi": "Bố mẹ tôi cưới nhau qua mai mối."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/arranged-meeting-for-marriage-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ tôi cưới nhau qua mai mối."
+        }
       }
     },
     {
@@ -552,6 +608,14 @@
         "jp": "ロボットの 操作[そうさ]は 難[むずか]しいです。",
         "kana": "ロボットの そうさは むずかしいです。",
         "translation": {
+          "vi": "Điều khiển rô-bốt rất khó."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/operation-of-machine-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Điều khiển rô-bốt rất khó."
         }
       }
@@ -605,6 +669,14 @@
         "jp": "フロントに かぎを 返[かえ]しました。",
         "kana": "フロントに かぎを かえしました。",
         "translation": {
+          "vi": "Tôi trả chìa khóa cho quầy lễ tân."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/front-desk-reception-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi trả chìa khóa cho quầy lễ tân."
         }
       }
@@ -818,6 +890,14 @@
         "translation": {
           "vi": "Xe đạp đâm vào cây."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bump-into-to-collide-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Xe đạp đâm vào cây."
+        }
       }
     },
     {
@@ -852,6 +932,14 @@
         "jp": "母[はは]は 着物[きもの]より 洋服[ようふく]が 好[す]きです。",
         "kana": "ははは きものより ようふくが すきです。",
         "translation": {
+          "vi": "Mẹ tôi thích quần áo kiểu Tây hơn kimono."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/western-style-clothes-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Mẹ tôi thích quần áo kiểu Tây hơn kimono."
         }
       }
@@ -914,6 +1002,14 @@
         "jp": "この 靴[くつ]は 足[あし]に 合[あ]いません。",
         "kana": "この くつは あしに あいません。",
         "translation": {
+          "vi": "Đôi giày này không vừa chân tôi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fit-to-suit-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Đôi giày này không vừa chân tôi."
         }
       }
