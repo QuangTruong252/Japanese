@@ -636,6 +636,14 @@
         "translation": {
           "vi": "Cắt tóc giá 4.000 yên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/haircut-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cắt tóc giá 4.000 yên."
+        }
       }
     },
     {

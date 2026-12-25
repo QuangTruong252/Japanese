@@ -153,6 +153,14 @@
         "translation": {
           "vi": "Mùa hè tôi cắm trại trên núi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/camp-camping-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mùa hè tôi cắm trại trên núi."
+        }
       }
     },
     {
