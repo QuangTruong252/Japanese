@@ -650,6 +650,14 @@
         "translation": {
           "vi": "Nhà bên cạnh bị trộm vào."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thief-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhà bên cạnh bị trộm vào."
+        }
       }
     },
     {
@@ -669,6 +677,14 @@
         "jp": "警官[けいかん]に 道[みち]を 聞[き]きました。",
         "kana": "けいかんに みちを ききました。",
         "translation": {
+          "vi": "Tôi hỏi đường chú cảnh sát."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/police-officer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi hỏi đường chú cảnh sát."
         }
       }
@@ -814,6 +830,14 @@
         "translation": {
           "vi": "Người từ khắp thế giới đến chùa Todaiji."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/todaiji-temple-nara-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người từ khắp thế giới đến chùa Todaiji."
+        }
       }
     },
     {
@@ -830,6 +854,14 @@
         "jp": "東大寺[とうだいじ]の 大仏[だいぶつ]は とても 大[おお]きいです。",
         "kana": "とうだいじの だいぶつは とても おおきいです。",
         "translation": {
+          "vi": "Tượng Phật ở chùa Todaiji rất lớn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/great-buddha-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tượng Phật ở chùa Todaiji rất lớn."
         }
       }
@@ -914,6 +946,14 @@
         "jp": "昔[むかし] この お寺[てら]は 地震[じしん]で 焼[や]けました。",
         "kana": "むかし この おてらは じしんで やけました。",
         "translation": {
+          "vi": "Ngày xưa ngôi chùa này cháy vì động đất."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/burn-down-house-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Ngày xưa ngôi chùa này cháy vì động đất."
         }
       }
@@ -1159,6 +1199,14 @@
         "translation": {
           "vi": "Con mèo đang ngủ trên ghế."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sleep-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con mèo đang ngủ trên ghế."
+        }
       }
     },
     {
@@ -1188,6 +1236,14 @@
         "jp": "木[き]に 名前[なまえ]を 彫[ほ]りました。",
         "kana": "きに なまえを ほりました。",
         "translation": {
+          "vi": "Tôi khắc tên lên cây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/carve-to-engrave-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi khắc tên lên cây."
         }
       }
@@ -1355,6 +1411,14 @@
         "jp": "日光[にっこう]東照宮[とうしょうぐう]で 眠[ねむ]り猫[ねこ]を 見[み]ました。",
         "kana": "にっこうとうしょうぐうで ねむりねこを みました。",
         "translation": {
+          "vi": "Tôi đã xem tượng Mèo ngủ ở đền Toshogu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sleeping-cat-carving-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã xem tượng Mèo ngủ ở đền Toshogu."
         }
       }

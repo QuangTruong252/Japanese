@@ -123,6 +123,14 @@
         "translation": {
           "vi": "Tôi giật mình vì tiếng động lớn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-surprised-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi giật mình vì tiếng động lớn."
+        }
       }
     },
     {
@@ -151,6 +159,14 @@
         "jp": "試合[しあい]に 負[ま]けて、 がっかりしました。",
         "kana": "しあいに まけて、 がっかりしました。",
         "translation": {
+          "vi": "Thua trận nên tôi thất vọng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-disappointed-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Thua trận nên tôi thất vọng."
         }
       }
@@ -182,6 +198,14 @@
         "jp": "母[はは]の 声[こえ]を 聞[き]いて、 安心[あんしん]しました。",
         "kana": "ははの こえを きいて、 あんしんしました。",
         "translation": {
+          "vi": "Nghe giọng mẹ tôi thấy yên tâm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-relieved-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Nghe giọng mẹ tôi thấy yên tâm."
         }
       }

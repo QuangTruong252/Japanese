@@ -62,6 +62,14 @@
         "translation": {
           "vi": "Bố tôi đã nhập viện."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-hospitalized-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố tôi đã nhập viện."
+        }
       }
     },
     {
@@ -91,6 +99,14 @@
         "jp": "来週[らいしゅう] 退院[たいいん]できると 言[い]われました。",
         "kana": "らいしゅう たいいんできると いわれました。",
         "translation": {
+          "vi": "Tôi được báo là tuần sau có thể xuất viện."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/leave-hospital-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi được báo là tuần sau có thể xuất viện."
         }
       }
@@ -124,6 +140,14 @@
         "translation": {
           "vi": "Đầu tiên bật nguồn máy tính."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/turn-on-the-power-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đầu tiên bật nguồn máy tính."
+        }
       }
     },
     {
@@ -155,6 +179,14 @@
         "translation": {
           "vi": "Trước khi về hãy tắt nguồn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/turn-off-the-power-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trước khi về hãy tắt nguồn."
+        }
       }
     },
     {
@@ -184,6 +216,14 @@
         "jp": "出[で]かけるとき、 かぎを 掛[か]けます。",
         "kana": "でかけるとき、 かぎを かけます。",
         "translation": {
+          "vi": "Khi ra ngoài tôi khóa cửa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lock-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Khi ra ngoài tôi khóa cửa."
         }
       }
@@ -309,6 +349,14 @@
         "translation": {
           "vi": "Em bé đang ngủ ngon."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/baby-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em bé đang ngủ ngon."
+        }
       }
     },
     {
@@ -325,6 +373,14 @@
         "jp": "妹[いもうと]は 小学校[しょうがっこう]に 通[かよ]って います。",
         "kana": "いもうとは しょうがっこうに かよって います。",
         "translation": {
+          "vi": "Em gái tôi đang học tiểu học."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/elementary-school-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Em gái tôi đang học tiểu học."
         }
       }
@@ -345,6 +401,14 @@
         "translation": {
           "vi": "Tôi học tiếng Anh ở cấp hai."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/junior-high-school-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi học tiếng Anh ở cấp hai."
+        }
       }
     },
     {
@@ -363,6 +427,14 @@
         "translation": {
           "vi": "Buổi sáng tôi đi dạo bờ biển."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/seashore-coast-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Buổi sáng tôi đi dạo bờ biển."
+        }
       }
     },
     {
@@ -379,6 +451,14 @@
         "jp": "父[ちち]は 車[くるま]の 工場[こうじょう]で 働[はたら]いて います。",
         "kana": "ちちは くるまの こうじょうで はたらいて います。",
         "translation": {
+          "vi": "Bố tôi làm ở nhà máy ô tô."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/factory-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Bố tôi làm ở nhà máy ô tô."
         }
       }
@@ -556,6 +636,14 @@
         "translation": {
           "vi": "Vòm Bom Nguyên tử là di sản thế giới."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/atomic-bomb-dome-hiroshima-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vòm Bom Nguyên tử là di sản thế giới."
+        }
       }
     },
     {
@@ -638,6 +726,14 @@
         "jp": "机[つくえ]の 上[うえ]の 書類[しょるい]を 整理[せいり]しました。",
         "kana": "つくえの うえの しょるいを せいりしました。",
         "translation": {
+          "vi": "Tôi đã sắp xếp giấy tờ trên bàn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tidy-up-to-sort-out-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã sắp xếp giấy tờ trên bàn."
         }
       }
@@ -749,6 +845,14 @@
         "translation": {
           "vi": "Hãy đóng dấu vào đây."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/affix-seal-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hãy đóng dấu vào đây."
+        }
       }
     },
     {
@@ -767,6 +871,14 @@
         "translation": {
           "vi": "Hai người kia là chị em sinh đôi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/twins-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người kia là chị em sinh đôi."
+        }
       }
     },
     {
@@ -783,6 +895,14 @@
         "jp": "私[わたし]は 三人[さんにん]姉妹[しまい]です。",
         "kana": "わたしは さんにんしまいです。",
         "translation": {
+          "vi": "Nhà tôi có ba chị em gái."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sisters-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Nhà tôi có ba chị em gái."
         }
       }
@@ -905,6 +1025,14 @@
         "translation": {
           "vi": "Chị tôi đang chăm em bé."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/look-after-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chị tôi đang chăm em bé."
+        }
       }
     },
     {
@@ -969,6 +1097,14 @@
         "jp": "子[こ]どもの とき、 よく 弟[おとうと]と けんかしました。",
         "kana": "こどもの とき、 よく おとうとと けんかしました。",
         "translation": {
+          "vi": "Hồi nhỏ tôi hay đánh nhau với em trai."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/quarrel-to-fight-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hồi nhỏ tôi hay đánh nhau với em trai."
         }
       }
