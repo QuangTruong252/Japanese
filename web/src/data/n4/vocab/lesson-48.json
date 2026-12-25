@@ -380,6 +380,14 @@
         "translation": {
           "vi": "Em gái tôi là học sinh tiểu học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/elementary-school-pupil-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em gái tôi là học sinh tiểu học."
+        }
       }
     },
     {

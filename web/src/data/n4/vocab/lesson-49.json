@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Anh tôi làm ở ngân hàng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/work-for-company-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Anh tôi làm ở ngân hàng."
+        }
       }
     },
     {
@@ -307,6 +315,14 @@
         "translation": {
           "vi": "Ở Hakone tôi ở nhà trọ kiểu Nhật."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/japanese-style-inn-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ở Hakone tôi ở nhà trọ kiểu Nhật."
+        }
       }
     },
     {
@@ -449,6 +465,14 @@
         "jp": "ゆうべ 息子[むすこ]が 熱[ねつ]を 出[だ]しました。",
         "kana": "ゆうべ むすこが ねつを だしました。",
         "translation": {
+          "vi": "Đêm qua con trai tôi bị sốt."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/run-fever-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Đêm qua con trai tôi bị sốt."
         }
       }
@@ -693,6 +717,14 @@
         "translation": {
           "vi": "Giáo sư Yamanaka đã nhận giải Nobel."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-awarded-prize-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Giáo sư Yamanaka đã nhận giải Nobel."
+        }
       }
     },
     {
@@ -709,6 +741,14 @@
         "jp": "大学[だいがく]で 講演会[こうえんかい]が あります。",
         "kana": "だいがくで こうえんかいが あります。",
         "translation": {
+          "vi": "Ở trường đại học có buổi diễn thuyết."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lecture-meeting-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Ở trường đại học có buổi diễn thuyết."
         }
       }

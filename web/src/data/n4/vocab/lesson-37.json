@@ -169,6 +169,14 @@
         "translation": {
           "vi": "Ai đó đã lấy trộm ví của tôi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/steal-to-take-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ai đó đã lấy trộm ví của tôi."
+        }
       }
     },
     {

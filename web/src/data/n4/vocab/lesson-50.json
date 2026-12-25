@@ -300,6 +300,14 @@
         "translation": {
           "vi": "Tôi pha cà phê mời khách."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/make-coffee-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi pha cà phê mời khách."
+        }
       }
     },
     {
@@ -367,6 +375,14 @@
         "jp": "旅行[りょこう]の ガイドを して います。",
         "kana": "りょこうの ガイドを して います。",
         "translation": {
+          "vi": "Tôi làm hướng dẫn viên du lịch."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/guide-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi làm hướng dẫn viên du lịch."
         }
       }
@@ -493,6 +509,14 @@
         "translation": {
           "vi": "Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/edo-tokyo-museum-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo."
+        }
       }
     },
     {
@@ -524,6 +548,14 @@
         "translation": {
           "vi": "Trước khi phát biểu tôi hồi hộp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-nervous-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trước khi phát biểu tôi hồi hộp."
+        }
       }
     },
     {
@@ -540,6 +572,14 @@
         "jp": "優勝[ゆうしょう]の 賞金[しょうきん]は 十万円[じゅうまんえん]です。",
         "kana": "ゆうしょうの しょうきんは じゅうまんえんです。",
         "translation": {
+          "vi": "Tiền thưởng vô địch là 100.000 yên."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/prize-money-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tiền thưởng vô địch là 100.000 yên."
         }
       }
@@ -643,6 +683,14 @@
         "jp": "家族[かぞく]が いつも 応援[おうえん]して くれます。",
         "kana": "かぞくが いつも おうえんして くれます。",
         "translation": {
+          "vi": "Gia đình luôn ủng hộ tôi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/support-to-cheer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Gia đình luôn ủng hộ tôi."
         }
       }
