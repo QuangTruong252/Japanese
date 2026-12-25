@@ -99,6 +99,14 @@
         "translation": {
           "vi": "Sáng nào tôi cũng cho chim ăn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/give-to-younger-person-animal-plant-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sáng nào tôi cũng cho chim ăn."
+        }
       }
     },
     {
@@ -128,6 +136,14 @@
         "jp": "部屋[へや]の 温度[おんど]を 上[あ]げてください。",
         "kana": "へやの おんどを あげてください。",
         "translation": {
+          "vi": "Hãy tăng nhiệt độ phòng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/raise-to-lift-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hãy tăng nhiệt độ phòng."
         }
       }
@@ -161,6 +177,14 @@
         "translation": {
           "vi": "Tôi đã vặn nhỏ tiếng tivi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lower-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đã vặn nhỏ tiếng tivi."
+        }
       }
     },
     {
@@ -190,6 +214,14 @@
         "jp": "お年寄[としよ]りに 親切[しんせつ]に して います。",
         "kana": "おとしよりに しんせつに して います。",
         "translation": {
+          "vi": "Tôi luôn đối xử tử tế với người già."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-kind-to-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi luôn đối xử tử tế với người già."
         }
       }
@@ -269,6 +301,14 @@
         "jp": "友達[ともだち]の お見舞[みま]いに 行[い]きました。",
         "kana": "ともだちの おみまいに いきました。",
         "translation": {
+          "vi": "Tôi đi thăm bạn ốm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/visit-or-gift-to-sick-person-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đi thăm bạn ốm."
         }
       }
@@ -591,6 +631,14 @@
         "translation": {
           "vi": "Con gái tôi đang học mẫu giáo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kindergarten-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con gái tôi đang học mẫu giáo."
+        }
       }
     },
     {
@@ -822,6 +870,14 @@
         "translation": {
           "vi": "Tôi mượn chìa khóa của người quản lý."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/caretaker-janitor-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi mượn chìa khóa của người quản lý."
+        }
       }
     },
     {
@@ -1032,6 +1088,14 @@
         "translation": {
           "vi": "Người đàn ông đã cứu đứa bé."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/save-to-help-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông đã cứu đứa bé."
+        }
       }
     },
     {
@@ -1048,6 +1112,14 @@
         "jp": "お姫様[ひめさま]は 海[うみ]の 中[なか]に 住[す]んで いました。",
         "kana": "おひめさまは うみの なかに すんで いました。",
         "translation": {
+          "vi": "Nàng công chúa sống dưới biển."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/princess-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Nàng công chúa sống dưới biển."
         }
       }
@@ -1115,6 +1187,14 @@
         "jp": "工場[こうじょう]から 煙[けむり]が 出[で]て います。",
         "kana": "こうじょうから けむりが でて います。",
         "translation": {
+          "vi": "Khói bốc ra từ nhà máy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/smoke-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Khói bốc ra từ nhà máy."
         }
       }

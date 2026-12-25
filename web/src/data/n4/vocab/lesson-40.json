@@ -490,6 +490,14 @@
         "translation": {
           "vi": "Con gái tôi có buổi biểu diễn piano."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/recital-presentation-event-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con gái tôi có buổi biểu diễn piano."
+        }
       }
     },
     {
@@ -508,6 +516,14 @@
         "translation": {
           "vi": "Tôi đã thắng ở giải judo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tournament-convention-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đã thắng ở giải judo."
+        }
       }
     },
     {
@@ -523,6 +539,14 @@
         "jp": "来月[らいげつ] マラソンの 大会[たいかい]に 出[で]ます。",
         "kana": "らいげつ マラソンの たいかいに でます。",
         "translation": {
+          "vi": "Tháng sau tôi dự giải ma-ra-tông."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/marathon-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tháng sau tôi dự giải ma-ra-tông."
         }
       }
@@ -613,6 +637,14 @@
         "translation": {
           "vi": "Trên xe có vết xước."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/scratch-wound-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trên xe có vết xước."
+        }
       }
     },
     {
@@ -654,6 +686,14 @@
         "jp": "この 町[まち]には お年寄[としよ]りが たくさん 住[す]んで います。",
         "kana": "この まちには おとしよりが たくさん すんで います。",
         "translation": {
+          "vi": "Thị trấn này có nhiều người già sinh sống."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/elderly-person-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Thị trấn này có nhiều người già sinh sống."
         }
       }
@@ -906,6 +946,14 @@
         "translation": {
           "vi": "Lễ hội Tanabata ở Sendai rất nổi tiếng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tanabata-festival-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lễ hội Tanabata ở Sendai rất nổi tiếng."
+        }
       }
     },
     {
@@ -1085,6 +1133,14 @@
         "translation": {
           "vi": "Tôi chất hàng lên xe tải."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pile-up-to-load-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi chất hàng lên xe tải."
+        }
       }
     },
     {
@@ -1101,6 +1157,14 @@
         "jp": "父[ちち]は タクシーの 運転手[うんてんしゅ]です。",
         "kana": "ちちは タクシーの うんてんしゅです。",
         "translation": {
+          "vi": "Bố tôi là tài xế taxi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/driver-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Bố tôi là tài xế taxi."
         }
       }
@@ -1202,6 +1266,14 @@
         "jp": "犯人[はんにん]は まだ 見[み]つかって いません。",
         "kana": "はんにんは まだ みつかって いません。",
         "translation": {
+          "vi": "Vẫn chưa tìm ra thủ phạm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/criminal-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Vẫn chưa tìm ra thủ phạm."
         }
       }

@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Tôi gói quà bằng giấy đẹp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wrap-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi gói quà bằng giấy đẹp."
+        }
       }
     },
     {
@@ -60,6 +68,14 @@
         "jp": "お茶[ちゃ]を いれる まえに、 お湯[ゆ]を 沸[わ]かします。",
         "kana": "おちゃを いれる まえに、 おゆを わかします。",
         "translation": {
+          "vi": "Trước khi pha trà phải đun nước."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/boil-water-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Trước khi pha trà phải đun nước."
         }
       }
@@ -93,6 +109,14 @@
         "translation": {
           "vi": "Hãy trộn đều trứng và đường."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mix-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hãy trộn đều trứng và đường."
+        }
       }
     },
     {
@@ -122,6 +146,14 @@
         "jp": "旅行[りょこう]に いくら かかるか、 計算[けいさん]しました。",
         "kana": "りょこうに いくら かかるか、 けいさんしました。",
         "translation": {
+          "vi": "Tôi đã tính xem chuyến đi tốn bao nhiêu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/calculate-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã tính xem chuyến đi tốn bao nhiêu."
         }
       }
@@ -156,6 +188,14 @@
         "jp": "人気[にんき]の 店[みせ]の 前[まえ]に 大勢[おおぜい] 並[なら]んで います。",
         "kana": "にんきの みせの まえに おおぜい ならんで います。",
         "translation": {
+          "vi": "Rất đông người xếp hàng trước quán nổi tiếng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/line-up-to-queue-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Rất đông người xếp hàng trước quán nổi tiếng."
         }
       }
