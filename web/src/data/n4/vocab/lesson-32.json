@@ -590,6 +590,14 @@
         "translation": {
           "vi": "Tivi phòng bên cạnh ồn quá."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/noisy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tivi phòng bên cạnh ồn quá."
+        }
       }
     },
     {

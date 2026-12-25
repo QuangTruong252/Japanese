@@ -210,6 +210,14 @@
         "translation": {
           "vi": "Tôi nướng cá ăn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/grill-to-bake-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi nướng cá ăn."
+        }
       }
     },
     {
@@ -242,6 +250,14 @@
         "jp": "パンが 焼[や]けました。",
         "kana": "パンが やけました。",
         "translation": {
+          "vi": "Bánh mì nướng xong rồi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-baked-to-be-grilled-bread-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Bánh mì nướng xong rồi."
         }
       }
@@ -278,6 +294,14 @@
         "jp": "本[ほん]を 宅配便[たくはいびん]で 送[おく]りました。",
         "kana": "ほんを たくはいびんで おくりました。",
         "translation": {
+          "vi": "Tôi gửi sách bằng dịch vụ chuyển phát."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/home-delivery-service-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi gửi sách bằng dịch vụ chuyển phát."
         }
       }
@@ -563,6 +587,14 @@
         "translation": {
           "vi": "Tôi bị ngã trên đường tuyết."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fall-over-to-trip-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi bị ngã trên đường tuyết."
+        }
       }
     },
     {
@@ -604,6 +636,14 @@
         "jp": "ベルが 鳴[な]って、 慌[あわ]てて 玄関[げんかん]へ 行[い]きました。",
         "kana": "ベルが なって、 あわてて げんかんへ いきました。",
         "translation": {
+          "vi": "Chuông reo, tôi vội vàng chạy ra cửa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/in-hurry-in-panic-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chuông reo, tôi vội vàng chạy ra cửa."
         }
       }

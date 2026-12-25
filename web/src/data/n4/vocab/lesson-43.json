@@ -383,6 +383,14 @@
         "translation": {
           "vi": "Món cà ri này dở."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/not-tasty-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Món cà ri này dở."
+        }
       }
     },
     {
@@ -398,6 +406,14 @@
         "jp": "あの 映画[えいが]は つまらなかったです。",
         "kana": "あの えいがは つまらなかったです。",
         "translation": {
+          "vi": "Phim đó chán lắm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/boring-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Phim đó chán lắm."
         }
       }
@@ -525,6 +541,14 @@
         "jp": "週末[しゅうまつ] 海[うみ]へ ドライブに 行[い]きました。",
         "kana": "しゅうまつ うみへ ドライブに いきました。",
         "translation": {
+          "vi": "Cuối tuần tôi lái xe ra biển chơi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/drive-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Cuối tuần tôi lái xe ra biển chơi."
         }
       }
