@@ -115,6 +115,14 @@
         "translation": {
           "vi": "Tôi đã ghi âm lời thầy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/record-sound-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi đã ghi âm lời thầy."
+        }
       }
     },
     {
@@ -133,6 +141,14 @@
         "translation": {
           "vi": "Em trai tôi học tiếng Anh ở lớp học thêm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cram-school-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em trai tôi học tiếng Anh ở lớp học thêm."
+        }
       }
     },
     {
@@ -149,6 +165,14 @@
         "jp": "クラスに 生徒[せいと]が 三十人[さんじゅうにん] います。",
         "kana": "クラスに せいとが さんじゅうにん います。",
         "translation": {
+          "vi": "Lớp có 30 học sinh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pupil-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Lớp có 30 học sinh."
         }
       }
@@ -328,6 +352,14 @@
         "jp": "親[おや]の 意見[いけん]も 大切[たいせつ]です。",
         "kana": "おやの いけんも たいせつです。",
         "translation": {
+          "vi": "Ý kiến của cha mẹ cũng quan trọng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parent-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Ý kiến của cha mẹ cũng quan trọng."
         }
       }
