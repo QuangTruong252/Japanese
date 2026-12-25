@@ -275,6 +275,14 @@
         "translation": {
           "vi": "Ngày mai tôi có bài thuyết trình trên lớp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/presentation-announcement-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sinh viên thuyết trình trước lớp với biểu đồ trên màn chiếu."
+        }
       }
     },
     {
@@ -292,6 +300,14 @@
         "kana": "びじゅつかんで はなの えの てんらんかいを みました。",
         "translation": {
           "vi": "Tôi đã xem triển lãm tranh hoa ở bảo tàng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/exhibition-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người xem triển lãm tranh hoa."
         }
       }
     },
@@ -311,6 +327,14 @@
         "translation": {
           "vi": "Đám cưới chị tôi vào tháng 10."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wedding-ceremony-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô dâu và chú rể đứng dưới cổng hoa trong lễ cưới."
+        }
       }
     },
     {
@@ -328,6 +352,14 @@
         "kana": "くろい ふくを きて、 おそうしきに いきました。",
         "translation": {
           "vi": "Tôi mặc đồ đen đi dự đám tang."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/funeral-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người mặc đồ đen đến viếng đám tang."
         }
       }
     },
