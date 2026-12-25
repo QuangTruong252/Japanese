@@ -527,6 +527,14 @@
         "translation": {
           "vi": "Ngày lạnh mà tắm suối nước nóng thì rất dễ chịu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/hot-spring-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ngày lạnh mà tắm suối nước nóng thì rất dễ chịu."
+        }
       }
     },
     {
@@ -681,6 +689,14 @@
         "translation": {
           "vi": "Tôi xuống tàu Shinkansen ở ga Shin-Kobe."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/shin-kobe-station-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi xuống tàu Shinkansen ở ga Shin-Kobe."
+        }
       }
     },
     {
@@ -730,6 +746,14 @@
         "translation": {
           "vi": "Tháng 2 em trai tôi thi vào đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/entrance-examination-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tháng 2 em trai tôi thi vào đại học."
+        }
       }
     },
     {
@@ -766,6 +790,14 @@
         "translation": {
           "vi": "Bố mẹ tôi sống ở một ngôi làng nhỏ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/village-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ tôi sống ở một ngôi làng nhỏ."
+        }
       }
     },
     {
@@ -797,6 +829,14 @@
         "translation": {
           "vi": "Chị tôi tốt nghiệp đại học năm ngoái."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/graduate-from-university-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chị tôi tốt nghiệp đại học năm ngoái."
+        }
       }
     },
     {
@@ -813,6 +853,14 @@
         "jp": "駅前[えきまえ]に 映画館[えいがかん]が できました。",
         "kana": "えきまえに えいがかんが できました。",
         "translation": {
+          "vi": "Khu trước ga mới có rạp chiếu phim."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cinema-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Khu trước ga mới có rạp chiếu phim."
         }
       }
@@ -849,6 +897,14 @@
         "translation": {
           "vi": "Hãy gấp sách lại và nghe thầy nói."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/close-book-eyes-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hãy gấp sách lại và nghe thầy nói."
+        }
       }
     },
     {
@@ -865,6 +921,14 @@
         "jp": "都会[とかい]の 生活[せいかつ]は 便利[べんり]ですが、 忙[いそが]しいです。",
         "kana": "とかいの せいかつは べんりですが、 いそがしいです。",
         "translation": {
+          "vi": "Cuộc sống ở thành phố tiện nhưng bận rộn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/city-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Cuộc sống ở thành phố tiện nhưng bận rộn."
         }
       }

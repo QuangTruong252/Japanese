@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Sáng nào tôi cũng tập thể dục ở công viên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/take-exercise-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sáng nào tôi cũng tập thể dục ở công viên."
+        }
       }
     },
     {
@@ -93,6 +101,14 @@
         "translation": {
           "vi": "Anh tôi đã trượt kỳ thi đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fail-an-examination-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Anh tôi đã trượt kỳ thi đại học."
+        }
       }
     },
     {
@@ -124,6 +140,14 @@
         "translation": {
           "vi": "Em gái tôi đã đỗ đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pass-an-examination-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em gái tôi đã đỗ đại học."
+        }
       }
     },
     {
@@ -152,6 +176,14 @@
         "jp": "午後[ごご] 雨[あめ]が やみました。",
         "kana": "ごご あめが やみました。",
         "translation": {
+          "vi": "Buổi chiều mưa đã tạnh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/stop-raining-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Buổi chiều mưa đã tạnh."
         }
       }
@@ -185,6 +217,14 @@
         "translation": {
           "vi": "Tôi nghĩ ngày mai trời nắng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/clear-up-to-be-fine-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi nghĩ ngày mai trời nắng."
+        }
       }
     },
     {
@@ -214,6 +254,14 @@
         "jp": "午後[ごご]から 曇[くも]ります。",
         "kana": "ごごから くもります。",
         "translation": {
+          "vi": "Từ chiều trời sẽ nhiều mây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/get-cloudy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Từ chiều trời sẽ nhiều mây."
         }
       }
@@ -250,6 +298,14 @@
         "translation": {
           "vi": "Sốt kéo dài tới 3 ngày rồi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/continue-fever-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sốt kéo dài tới 3 ngày rồi."
+        }
       }
     },
     {
@@ -278,6 +334,14 @@
         "jp": "かぜを ひきましたから、 会社[かいしゃ]を 休[やす]みます。",
         "kana": "かぜを ひきましたから、 かいしゃを やすみます。",
         "translation": {
+          "vi": "Tôi bị cảm nên nghỉ làm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/catch-cold-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi bị cảm nên nghỉ làm."
         }
       }
@@ -311,6 +375,14 @@
         "translation": {
           "vi": "Tôi để sẵn bia vào tủ lạnh cho lạnh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cool-to-chill-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi để sẵn bia vào tủ lạnh cho lạnh."
+        }
       }
     },
     {
@@ -342,6 +414,14 @@
         "translation": {
           "vi": "Buổi sáng đường đông."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/get-crowded-road-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Buổi sáng đường đông."
+        }
       }
     },
     {
@@ -370,6 +450,14 @@
         "jp": "日曜日[にちようび]は 道[みち]が すいて います。",
         "kana": "にちようびは みちが すいて います。",
         "translation": {
+          "vi": "Chủ nhật đường vắng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/get-less-crowded-road-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chủ nhật đường vắng."
         }
       }
@@ -403,6 +491,14 @@
         "translation": {
           "vi": "Ngày mai tôi sẽ thi đấu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/take-part-in-match-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ngày mai tôi sẽ thi đấu."
+        }
       }
     },
     {
@@ -432,6 +528,14 @@
         "jp": "無理[むり]を しないでください。",
         "kana": "むりを しないでください。",
         "translation": {
+          "vi": "Bạn đừng cố quá sức."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/overdo-it-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Bạn đừng cố quá sức."
         }
       }
@@ -503,6 +607,14 @@
         "translation": {
           "vi": "Tôi bị bỏng vì nước nóng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/burn-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi bị bỏng vì nước nóng."
+        }
       }
     },
     {
@@ -518,6 +630,14 @@
         "jp": "サッカーの 試合[しあい]で けがを しました。",
         "kana": "サッカーの しあいで けがを しました。",
         "translation": {
+          "vi": "Tôi bị thương trong trận bóng đá."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/injury-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi bị thương trong trận bóng đá."
         }
       }
@@ -537,6 +657,14 @@
         "translation": {
           "vi": "Tôi bị ho từ hôm qua."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cough-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi bị ho từ hôm qua."
+        }
       }
     },
     {
@@ -552,6 +680,14 @@
         "jp": "クラスに インフルエンザの 人[ひと]が 三人[さんにん] います。",
         "kana": "クラスに インフルエンザの ひとが さんにん います。",
         "translation": {
+          "vi": "Trong lớp có ba bạn bị cúm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/influenza-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Trong lớp có ba bạn bị cúm."
         }
       }
@@ -622,6 +758,14 @@
         "jp": "きょうは 風[かぜ]が 強[つよ]いです。",
         "kana": "きょうは かぜが つよいです。",
         "translation": {
+          "vi": "Hôm nay gió mạnh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wind-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hôm nay gió mạnh."
         }
       }
@@ -714,6 +858,14 @@
         "translation": {
           "vi": "Nước máy ở Nhật uống được."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/water-supply-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nước máy ở Nhật uống được."
+        }
       }
     },
     {
@@ -756,6 +908,14 @@
         "translation": {
           "vi": "Đội chúng tôi đã thắng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/team-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đội chúng tôi đã thắng."
+        }
       }
     },
     {
@@ -790,6 +950,14 @@
         "jp": "夕方[ゆうがた] 雨[あめ]が 降[ふ]りました。",
         "kana": "ゆうがた あめが ふりました。",
         "translation": {
+          "vi": "Chiều tối trời mưa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/early-evening-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chiều tối trời mưa."
         }
       }
@@ -904,6 +1072,14 @@
         "translation": {
           "vi": "Công việc bận nên tôi bị căng thẳng nhiều."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/stress-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Công việc bận nên tôi bị căng thẳng nhiều."
+        }
       }
     },
     {
@@ -937,6 +1113,14 @@
         "jp": "雑誌[ざっし]の 星占[ほしうらな]いを よく 読[よ]みます。",
         "kana": "ざっしの ほしうらないを よく よみます。",
         "translation": {
+          "vi": "Tôi hay đọc mục bói sao trên tạp chí."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/horoscope-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi hay đọc mục bói sao trên tạp chí."
         }
       }
@@ -975,6 +1159,14 @@
         "translation": {
           "vi": "Bố tôi làm việc quá sức."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/working-too-much-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố tôi làm việc quá sức."
+        }
       }
     },
     {
@@ -1004,6 +1196,14 @@
         "jp": "財布[さいふ]を なくして、 困[こま]って います。",
         "kana": "さいふを なくして、 こまって います。",
         "translation": {
+          "vi": "Tôi làm mất ví nên đang khổ sở đây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-in-trouble-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi làm mất ví nên đang khổ sở đây."
         }
       }
@@ -1053,6 +1253,14 @@
         "jp": "宝[たから]くじが 当[あ]たったら、 家[いえ]を 買[か]いたいです。",
         "kana": "たからくじが あたったら、 いえを かいたいです。",
         "translation": {
+          "vi": "Trúng xổ số thì tôi muốn mua nhà."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/win-lottery-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Trúng xổ số thì tôi muốn mua nhà."
         }
       }

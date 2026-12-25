@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Con chim đã bay mất."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/run-away-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con chim đã bay mất."
+        }
       }
     },
     {
@@ -60,6 +68,14 @@
         "jp": "夜[よる] 遅[おそ]く 騒[さわ]がないでください。",
         "kana": "よる おそく さわがないでください。",
         "translation": {
+          "vi": "Khuya rồi xin đừng làm ồn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/make-noise-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Khuya rồi xin đừng làm ồn."
         }
       }
@@ -121,6 +137,14 @@
         "jp": "弟[おとうと]が ボールを 投[な]げました。",
         "kana": "おとうとが ボールを なげました。",
         "translation": {
+          "vi": "Em trai tôi ném bóng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/throw-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Em trai tôi ném bóng."
         }
       }
@@ -219,6 +243,14 @@
         "translation": {
           "vi": "Tôi sẽ dự cuộc họp ngày mai."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/attend-meeting-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi sẽ dự cuộc họp ngày mai."
+        }
       }
     },
     {
@@ -281,6 +313,14 @@
         "translation": {
           "vi": "Khi qua đường hãy chú ý xe cộ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pay-attention-to-cars-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Khi qua đường hãy chú ý xe cộ."
+        }
       }
     },
     {
@@ -310,6 +350,14 @@
         "jp": "田中[たなか]は 今[いま] 席[せき]を 外[はず]して います。",
         "kana": "たなかは いま せきを はずして います。",
         "translation": {
+          "vi": "Tanaka hiện không có ở chỗ ngồi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/leave-one-seat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tanaka hiện không có ở chỗ ngồi."
         }
       }
@@ -376,6 +424,14 @@
         "translation": {
           "vi": "Sáng nay mẹ bạn có gọi điện đấy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/have-phone-call-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sáng nay mẹ bạn có gọi điện đấy."
+        }
       }
     },
     {
@@ -404,6 +460,14 @@
         "jp": "瓶[びん]や 缶[かん]は リサイクルします。",
         "kana": "びんや かんは リサイクルします。",
         "translation": {
+          "vi": "Chai lọ và lon được đem tái chế."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/recycle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chai lọ và lon được đem tái chế."
         }
       }
@@ -460,6 +524,14 @@
         "jp": "財布[さいふ]を 拾[ひろ]ったら、 警察[けいさつ]に 連絡[れんらく]してください。",
         "kana": "さいふを ひろったら、 けいさつに れんらくしてください。",
         "translation": {
+          "vi": "Nhặt được ví thì hãy báo cảnh sát."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/police-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Nhặt được ví thì hãy báo cảnh sát."
         }
       }
@@ -620,6 +692,14 @@
         "translation": {
           "vi": "Phòng này cấm vào."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/no-entry-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Phòng này cấm vào."
+        }
       }
     },
     {
@@ -656,6 +736,14 @@
         "translation": {
           "vi": "Lối vào ở bên phải."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/entrance-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lối vào ở bên phải."
+        }
       }
     },
     {
@@ -674,6 +762,14 @@
         "translation": {
           "vi": "Lối ra ở đằng kia."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/exit-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lối ra ở đằng kia."
+        }
       }
     },
     {
@@ -690,6 +786,14 @@
         "jp": "ホテルの 非常口[ひじょうぐち]は 階段[かいだん]の 隣[となり]です。",
         "kana": "ホテルの ひじょうぐちは かいだんの となりです。",
         "translation": {
+          "vi": "Lối thoát hiểm của khách sạn ở cạnh cầu thang."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/emergency-exit-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Lối thoát hiểm của khách sạn ở cạnh cầu thang."
         }
       }
