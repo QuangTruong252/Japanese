@@ -832,6 +832,14 @@
         "translation": {
           "vi": "Quán này 2.000 yên là uống thoải mái."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/all-you-can-drink-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Quán này 2.000 yên là uống thoải mái."
+        }
       }
     },
     {
@@ -992,6 +1000,14 @@
         "translation": {
           "vi": "Đỗ xe ở đây là sai quy định."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parking-violation-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đỗ xe ở đây là sai quy định."
+        }
       }
     },
     {
@@ -1072,6 +1088,14 @@
         "translation": {
           "vi": "Lúc động đất mọi người đã giúp đỡ nhau."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/help-each-other-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lúc động đất mọi người đã giúp đỡ nhau."
+        }
       }
     },
     {
@@ -1107,6 +1131,14 @@
         "translation": {
           "vi": "Bộ phim đó buồn lắm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sad-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bộ phim đó buồn lắm."
+        }
       }
     },
     {
@@ -1139,6 +1171,14 @@
         "jp": "朝[あさ]の あいさつは 大切[たいせつ]です。",
         "kana": "あさの あいさつは たいせつです。",
         "translation": {
+          "vi": "Chào hỏi buổi sáng rất quan trọng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/greeting-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chào hỏi buổi sáng rất quan trọng."
         }
       }

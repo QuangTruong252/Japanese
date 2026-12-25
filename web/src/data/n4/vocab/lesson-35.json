@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Đến mùa xuân hoa anh đào nở."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bloom-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đến mùa xuân hoa anh đào nở."
+        }
       }
     },
     {
@@ -65,6 +73,14 @@
         "translation": {
           "vi": "Đến mùa thu màu núi thay đổi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/change-color-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đến mùa thu màu núi thay đổi."
+        }
       }
     },
     {
@@ -94,6 +110,14 @@
         "jp": "正[ただ]しい 答[こた]えに 丸[まる]を 付[つ]けてください。",
         "kana": "ただしい こたえに まるを つけてください。",
         "translation": {
+          "vi": "Hãy khoanh tròn đáp án đúng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mark-with-circle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hãy khoanh tròn đáp án đúng."
         }
       }
@@ -160,6 +184,14 @@
         "translation": {
           "vi": "Hãy nhấp vào nút này."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/click-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hãy nhấp vào nút này."
+        }
       }
     },
     {
@@ -189,6 +221,14 @@
         "jp": "ここに 名前[なまえ]を 入力[にゅうりょく]してください。",
         "kana": "ここに なまえを にゅうりょくしてください。",
         "translation": {
+          "vi": "Hãy nhập tên vào đây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/input-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hãy nhập tên vào đây."
         }
       }
@@ -271,6 +311,14 @@
         "translation": {
           "vi": "Một con tàu lớn đã cập cảng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/port-harbour-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Một con tàu lớn đã cập cảng."
+        }
       }
     },
     {
@@ -307,6 +355,14 @@
         "translation": {
           "vi": "Từ sân thượng nhìn thấy biển."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rooftop-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Từ sân thượng nhìn thấy biển."
+        }
       }
     },
     {
@@ -341,6 +397,14 @@
         "jp": "父[ちち]の 趣味[しゅみ]は 山[やま]登[のぼ]りです。",
         "kana": "ちちの しゅみは やまのぼりです。",
         "translation": {
+          "vi": "Sở thích của bố tôi là leo núi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mountain-climbing-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Sở thích của bố tôi là leo núi."
         }
       }
@@ -708,6 +772,14 @@
         "translation": {
           "vi": "Xe buýt đêm rẻ hơn tàu Shinkansen."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/overnight-bus-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Xe buýt đêm rẻ hơn tàu Shinkansen."
+        }
       }
     },
     {
@@ -724,6 +796,14 @@
         "jp": "旅行社[りょこうしゃ]で 切符[きっぷ]を 予約[よやく]しました。",
         "kana": "りょこうしゃで きっぷを よやくしました。",
         "translation": {
+          "vi": "Tôi đặt vé ở công ty du lịch."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/travel-agency-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đặt vé ở công ty du lịch."
         }
       }
@@ -760,6 +840,14 @@
         "jp": "スキー場[じょう]まで バスで 二時間[にじかん]です。",
         "kana": "スキーじょうまで バスで にじかんです。",
         "translation": {
+          "vi": "Đến khu trượt tuyết mất 2 tiếng xe buýt."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ski-resort-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Đến khu trượt tuyết mất 2 tiếng xe buýt."
         }
       }

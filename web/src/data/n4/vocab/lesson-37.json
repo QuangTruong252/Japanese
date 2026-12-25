@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Thầy khen học sinh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/praise-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thầy khen học sinh."
+        }
       }
     },
     {
@@ -59,6 +67,14 @@
         "jp": "母[はは]は 弟[おとうと]を しかりました。",
         "kana": "ははは おとうとを しかりました。",
         "translation": {
+          "vi": "Mẹ mắng em trai tôi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/scold-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Mẹ mắng em trai tôi."
         }
       }
@@ -184,6 +200,14 @@
         "translation": {
           "vi": "Tôi lỡ giẫm phải chân con mèo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/step-on-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi lỡ giẫm phải chân con mèo."
+        }
       }
     },
     {
@@ -218,6 +242,14 @@
         "translation": {
           "vi": "Em trai tôi làm hỏng cái đài."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/break-to-destroy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em trai tôi làm hỏng cái đài."
+        }
       }
     },
     {
@@ -247,6 +279,14 @@
         "jp": "コーヒーで シャツを 汚[よご]しました。",
         "kana": "コーヒーで シャツを よごしました。",
         "translation": {
+          "vi": "Tôi làm bẩn áo vì cà phê."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/make-dirty-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi làm bẩn áo vì cà phê."
         }
       }
@@ -311,6 +351,14 @@
         "translation": {
           "vi": "Nhật Bản xuất khẩu ô tô."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/export-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhật Bản xuất khẩu ô tô."
+        }
       }
     },
     {
@@ -340,6 +388,14 @@
         "jp": "この 会社[かいしゃ]は ワインを 輸入[ゆにゅう]して います。",
         "kana": "この かいしゃは ワインを ゆにゅうして います。",
         "translation": {
+          "vi": "Công ty này nhập khẩu rượu vang."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/import-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Công ty này nhập khẩu rượu vang."
         }
       }

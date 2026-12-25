@@ -70,6 +70,14 @@
         "translation": {
           "vi": "Tôi tự lắp cái giá sách."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/assemble-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tôi tự lắp cái giá sách."
+        }
       }
     },
     {
@@ -99,6 +107,14 @@
         "jp": "紙[かみ]を 半分[はんぶん]に 折[お]ってください。",
         "kana": "かみを はんぶんに おってください。",
         "translation": {
+          "vi": "Hãy gấp đôi tờ giấy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bend-to-fold-to-break-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Hãy gấp đôi tờ giấy."
         }
       }
@@ -132,6 +148,14 @@
         "translation": {
           "vi": "Xuống tàu rồi tôi mới nhận ra là để quên đồ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/notice-something-left-behind-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Xuống tàu rồi tôi mới nhận ra là để quên đồ."
+        }
       }
     },
     {
@@ -160,6 +184,14 @@
         "jp": "刺身[さしみ]は しょうゆを つけて 食[た]べます。",
         "kana": "さしみは しょうゆを つけて たべます。",
         "translation": {
+          "vi": "Sashimi thì chấm xì dầu rồi ăn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dip-in-soy-sauce-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Sashimi thì chấm xì dầu rồi ăn."
         }
       }
@@ -196,6 +228,14 @@
         "translation": {
           "vi": "Chìa khóa đã được tìm thấy trong ngăn kéo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-found-key-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chìa khóa đã được tìm thấy trong ngăn kéo."
+        }
       }
     },
     {
@@ -225,6 +265,14 @@
         "jp": "わからない ことは 先生[せんせい]に 質問[しつもん]します。",
         "kana": "わからない ことは せんせいに しつもんします。",
         "translation": {
+          "vi": "Chỗ nào không hiểu tôi hỏi thầy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ask-question-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Chỗ nào không hiểu tôi hỏi thầy."
         }
       }
@@ -257,6 +305,14 @@
         "translation": {
           "vi": "Mưa to rồi, mình che ô đi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/put-up-an-umbrella-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mưa to rồi, mình che ô đi."
+        }
       }
     },
     {
@@ -272,6 +328,14 @@
         "jp": "月[つき]に 四回[よんかい] スポーツクラブに 通[かよ]って います。",
         "kana": "つきに よんかい スポーツクラブに かよって います。",
         "translation": {
+          "vi": "Mỗi tháng tôi đến phòng tập 4 lần."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sports-club-gym-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Mỗi tháng tôi đến phòng tập 4 lần."
         }
       }
@@ -290,6 +354,14 @@
         "jp": "この 町[まち]には 古[ふる]い お城[しろ]が あります。",
         "kana": "この まちには ふるい おしろが あります。",
         "translation": {
+          "vi": "Thị trấn này có tòa thành cổ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/castle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Thị trấn này có tòa thành cổ."
         }
       }
@@ -693,6 +765,14 @@
         "translation": {
           "vi": "Cô giáo đã pha trà cho chúng tôi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/make-green-tea-tea-ceremony-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô giáo đã pha trà cho chúng tôi."
+        }
       }
     },
     {
@@ -740,6 +820,14 @@
         "jp": "ちゃわんを 左[ひだり]の 手[て]に 載[の]せます。",
         "kana": "ちゃわんを ひだりの てに のせます。",
         "translation": {
+          "vi": "Đặt chén lên tay trái."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/place-on-to-load-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Đặt chén lên tay trái."
         }
       }
@@ -792,6 +880,14 @@
         "jp": "この 薬[くすり]は 苦[にが]いです。",
         "kana": "この くすりは にがいです。",
         "translation": {
+          "vi": "Thuốc này đắng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bitter-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Thuốc này đắng."
         }
       }
@@ -1060,6 +1156,14 @@
         "translation": {
           "vi": "Bắc nồi lên bếp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/put-over-the-heat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bắc nồi lên bếp."
+        }
       }
     },
     {
@@ -1089,6 +1193,14 @@
         "jp": "魚[さかな]を しょうゆで 煮[に]ました。",
         "kana": "さかなを しょうゆで にました。",
         "translation": {
+          "vi": "Tôi đã kho cá với xì dầu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/boil-to-simmer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi đã kho cá với xì dầu."
         }
       }
@@ -1123,6 +1235,14 @@
         "jp": "肉[にく]が 煮[に]えたら、 卵[たまご]を 入[い]れます。",
         "kana": "にくが にえたら、 たまごを いれます。",
         "translation": {
+          "vi": "Khi thịt chín thì cho trứng vào."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/be-cooked-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Khi thịt chín thì cho trứng vào."
         }
       }

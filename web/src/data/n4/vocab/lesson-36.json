@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Chị tôi gặp tai nạn và bị thương."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/meet-with-an-accident-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chị tôi gặp tai nạn và bị thương."
+        }
       }
     },
     {
@@ -47,6 +55,14 @@
         "jp": "この 道[みち]は 事故[じこ]が 多[おお]いです。",
         "kana": "この みちは じこが おおいです。",
         "translation": {
+          "vi": "Con đường này hay xảy ra tai nạn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/accident-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Con đường này hay xảy ra tai nạn."
         }
       }
@@ -78,6 +94,14 @@
         "jp": "車[くるま]を 買[か]いたいですから、 貯金[ちょきん]して います。",
         "kana": "くるまを かいたいですから、 ちょきんして います。",
         "translation": {
+          "vi": "Tôi muốn mua ô tô nên đang để dành tiền."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/save-money-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi muốn mua ô tô nên đang để dành tiền."
         }
       }
@@ -173,6 +197,14 @@
         "translation": {
           "vi": "Mùa hè đồ ăn nhanh thiu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/go-bad-food-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mùa hè đồ ăn nhanh thiu."
+        }
       }
     },
     {
@@ -189,6 +221,14 @@
         "jp": "兄[あに]は 剣道[けんどう]を 習[なら]って います。",
         "kana": "あには けんどうを ならって います。",
         "translation": {
+          "vi": "Anh tôi đang học kiếm đạo."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kendo-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Anh tôi đang học kiếm đạo."
         }
       }
@@ -209,6 +249,14 @@
         "translation": {
           "vi": "Tập judo rất vất vả."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/judo-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tập judo rất vất vả."
+        }
       }
     },
     {
@@ -224,6 +272,14 @@
         "jp": "朝[あさ]の ラッシュの 電車[でんしゃ]は 嫌[いや]です。",
         "kana": "あさの ラッシュの でんしゃは いやです。",
         "translation": {
+          "vi": "Tôi ngán tàu điện giờ cao điểm buổi sáng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rush-hour-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi ngán tàu điện giờ cao điểm buổi sáng."
         }
       }
@@ -528,6 +584,14 @@
         "translation": {
           "vi": "Bơi là môn thể thao tốt cho sức khỏe."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swimming-study-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bơi là môn thể thao tốt cho sức khỏe."
+        }
       }
     },
     {
@@ -729,6 +793,14 @@
         "jp": "車[くるま]で 荷物[にもつ]を 運[はこ]びます。",
         "kana": "くるまで にもつを はこびます。",
         "translation": {
+          "vi": "Tôi chở đồ bằng ô tô."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/carry-to-transport-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
           "vi": "Tôi chở đồ bằng ô tô."
         }
       }
