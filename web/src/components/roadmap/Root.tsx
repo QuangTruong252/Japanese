@@ -146,7 +146,13 @@ function Ready({ plan, catalog, retry, children }: Sources & { retry: () => void
     },
     readDrafts: readRoadmapDrafts,
     applyMove: (_store, change, offered) => applyMove({ change, offered, plan, readDrafts: readRoadmapDrafts }),
-    go: (href, how = 'push') => { (how === 'replace' ? router.replace : router.push)(href); return true; },
+    go: (href, how = 'push') => {
+      // Chỉ đổi query của trang đang mở (chọn ngày trong tuần) thì không hỏi server, để mất mạng không phải tải lại trang.
+      if (how === 'replace' && new URL(href, window.location.href).pathname === window.location.pathname) {
+        window.history.replaceState(null, '', href);
+      } else router[how](href);
+      return true;
+    },
     hrefOf: href => href,
   }), [plan, catalog, today, nowIso, router, retry]);
 

@@ -7,6 +7,7 @@ import {
   serializePracticeDraft,
   deserializePracticeDraft,
   savePracticeDraft,
+  saveNewSession,
   loadPracticeDraft,
   clearPracticeDraft,
   particleHint,
@@ -59,6 +60,25 @@ class MockStorage implements Storage {
     this.store.set(key, value);
   }
 }
+
+test('saveNewSession: phiên mới mở lại được từ nháp; ghi hỏng thì phiên dở cũ còn nguyên', () => {
+  const storage = new MockStorage();
+  const config = { mode: 'lesson' as const, lessons: [1], maxLearnedLesson: 1, selectedTypes: ['cloze' as const], questionCount: 10 };
+  savePracticeDraft({ version: PRACTICE_DRAFT_VERSION, questions: mockQuestions, currentIndex: 1, results: [], elapsedSec: 9, savedAt: 1 }, storage);
+  const old = loadPracticeDraft(storage);
+
+  assert.equal(saveNewSession([], config, storage), false);
+  const setItem = storage.setItem;
+  storage.setItem = () => { throw new DOMException('hết chỗ', 'QuotaExceededError'); };
+  assert.equal(saveNewSession(mockQuestions, config, storage), false);
+  assert.deepEqual(loadPracticeDraft(storage), old);
+
+  storage.setItem = setItem;
+  assert.equal(saveNewSession(mockQuestions, config, storage), true);
+  const saved = loadPracticeDraft(storage)!;
+  assert.deepEqual([saved.questions, saved.config, saved.currentIndex, saved.results], [mockQuestions, config, 0, []]);
+  assert.ok(saved.sessionId);
+});
 
 test('validatePracticeDraft: chấp nhận draft hợp lệ', () => {
   const validDraft: PracticeDraft = {

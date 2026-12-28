@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-// Để cài lên màn hình chính. Service worker (public/sw.js) chỉ cache ảnh, không phục vụ trang offline.
+// Để cài lên màn hình chính. Service worker (public/sw.js) lo phần mở app khi mất mạng.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'MaiPace — Tự học tiếng Nhật',

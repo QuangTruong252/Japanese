@@ -43,6 +43,7 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { useDueQueue } from '@/lib/use-due-queue';
 import { useJapaneseVoice } from '@/lib/use-question-pool';
 import { useActiveDrafts } from '@/lib/active-drafts';
+import { saveNewSession } from '@/lib/practice-draft';
 import { useReviewDraft } from '@/lib/use-review-draft';
 import { cn } from '@/lib/utils';
 import type { QuestionItem, TargetType } from '@/types';
@@ -172,10 +173,13 @@ export default function ReviewTodayPage() {
   }, [canStart, hasActiveDraft, practiceDraft, router, setConfirmNewSessionOpen]);
 
   const handleConfirmNewSession = useCallback(() => {
+    if (!saveNewSession(preview.questions, queue.config)) {
+      setOverwriteWarning('Không lưu được phiên mới, phiên đang dở vẫn còn nguyên. Hãy thử lại.');
+      return;
+    }
     setConfirmNewSessionOpen(false);
-    clearDraft();
-    router.push('/on-tap/phien');
-  }, [clearDraft, router, setConfirmNewSessionOpen]);
+    router.push('/on-tap/phien?resume=1');
+  }, [preview.questions, queue.config, router, setConfirmNewSessionOpen]);
 
   const handleConfirmDiscard = useCallback(() => {
     setConfirmDiscardOpen(false);

@@ -7,7 +7,7 @@ import { selectPracticeQuestions } from './lesson-set-practice.ts';
 import { loadLessons, loadVocabMap } from './lessons.ts';
 import { shuffle } from './practice.ts';
 import {
-  PRACTICE_DRAFT_VERSION, clearNewSessionRequest, loadPracticeDraft, savePracticeDraft,
+  PRACTICE_DRAFT_VERSION, loadPracticeDraft, savePracticeDraft,
 } from './practice-draft.ts';
 import type { PracticeConfig, QuestionItem } from '../types/index.ts';
 import type { Week0Task } from './week0.ts';
@@ -56,12 +56,10 @@ export function startPractice(input: {
     source: input.source, mode: 'lesson', lessons, maxLearnedLesson: Math.max(0, ...lessons),
     selectedTypes: [...new Set(questions.map(q => q.type))], questionCount: questions.length,
   };
-  const ok = savePracticeDraft({
+  return savePracticeDraft({
     version: PRACTICE_DRAFT_VERSION, sessionId: input.sessionId, questions, currentIndex: 0, results: [],
     elapsedSec: 0, savedAt: Date.now(), config,
   });
-  if (ok) clearNewSessionRequest();
-  return ok;
 }
 
 export const resumeHref = () => `${SESSION_HREF}?resume=${Date.now()}`;

@@ -11,22 +11,6 @@ import { normalizeJapaneseInput, toKanaSentence } from './japanese.ts';
 export const PRACTICE_DRAFT_KEY = 'jp:practice-draft';
 export const PRACTICE_DRAFT_VERSION = 1;
 
-// Biến module tự về false khi tải lại trang — phân biệt "vừa bấm Bắt đầu" với "trình duyệt reload".
-let newSessionRequested = false;
-
-export function markNewSessionRequested(): void {
-  newSessionRequested = true;
-}
-
-/** "Học tiếp" phải khôi phục nháp dù trước đó đã bấm "Bắt đầu" trong cùng lần tải trang. */
-export function clearNewSessionRequest(): void {
-  newSessionRequested = false;
-}
-
-export function wasNewSessionRequested(): boolean {
-  return newSessionRequested;
-}
-
 export interface PracticeDraft {
   sessionId?: string;
   version: number;
@@ -241,6 +225,17 @@ export function savePracticeDraft(draft: PracticeDraft, storage?: Storage): bool
   } catch {
     return false;
   }
+}
+
+/**
+ * Ghi phiên mới trước khi mở màn phiên: mất mạng thì chuyển trang là tải lại cả trang, cấu hình trong bộ nhớ sẽ mất.
+ * Ghi đè trong một lần nên ghi hỏng (bộ nhớ đầy) thì phiên dở cũ còn nguyên; đừng xóa nháp cũ trước khi gọi.
+ */
+export function saveNewSession(questions: QuestionItem[], config: PracticeConfig, storage?: Storage): boolean {
+  return savePracticeDraft({
+    version: PRACTICE_DRAFT_VERSION, sessionId: crypto.randomUUID(), questions, currentIndex: 0, results: [], elapsedSec: 0,
+    savedAt: Date.now(), config,
+  }, storage);
 }
 
 export function loadPracticeDraft(storage?: Storage): PracticeDraft | null {

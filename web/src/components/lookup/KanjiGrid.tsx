@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Check, FilterX, Search, X } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
@@ -38,7 +38,6 @@ interface KanjiGridProps {
 }
 
 export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   // Đọc params từ URL
@@ -78,7 +77,8 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
     newLearned: boolean
   ) => {
     const str = filterParams(newQuery, newLesson, newStrokes, newLearned).toString();
-    router.replace(str ? `?${str}` : window.location.pathname, { scroll: false });
+    // router.replace phải hỏi server nên mất mạng thì mỗi phím gõ lại tải lại cả trang.
+    window.history.replaceState(null, '', str ? `?${str}` : window.location.pathname);
   };
 
   const handleQueryChange = (val: string) => {

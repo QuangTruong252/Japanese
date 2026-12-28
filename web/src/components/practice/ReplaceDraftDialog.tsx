@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { getActivePracticeDraftInfo } from '@/lib/active-drafts';
-import { clearNewSessionRequest, loadPracticeDraft } from '@/lib/practice-draft';
+import { loadPracticeDraft } from '@/lib/practice-draft';
 import { formatDraftOverwriteWarning } from '@/lib/review-queue';
 
 export interface PendingReplace {
@@ -37,7 +37,6 @@ export function ReplaceDraftDialog({ pending, onClose }: { pending: PendingRepla
           <Button ref={keepDraftRef} onClick={() => {
             const draft = loadPracticeDraft();
             onClose();
-            clearNewSessionRequest();
             if (draft) router.push(`${draft.config?.mode === 'due' ? '/on-tap/phien' : '/luyen-tap/phien'}?resume=${Date.now()}`);
           }}>Học tiếp</Button>
         </AlertDialogFooter>

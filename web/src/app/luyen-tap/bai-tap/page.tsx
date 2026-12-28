@@ -38,10 +38,9 @@ import { useUIStore } from '@/lib/store';
 import { useJapaneseVoice, useQuestionPool } from '@/lib/use-question-pool';
 import { cn } from '@/lib/utils';
 import {
-  clearNewSessionRequest,
   clearPracticeDraft,
   getPracticeDraftSnapshot,
-  markNewSessionRequested,
+  saveNewSession,
   subscribePracticeDraft,
 } from '@/lib/practice-draft';
 import { describePracticeDraft, getActivePracticeDraftInfo } from '@/lib/active-drafts';
@@ -92,6 +91,7 @@ function PracticeConfigContent() {
   const [lessonTitles, setLessonTitles] = useState<Record<number, string>>({});
   const [confirmNewSessionOpen, setConfirmNewSessionOpen] = useState(false);
   const [confirmDiscardDraftOpen, setConfirmDiscardDraftOpen] = useState(false);
+  const [startError, setStartError] = useState(false);
 
   const initializedRef = useRef(false);
   const userInteractedRef = useRef(false);
@@ -241,7 +241,7 @@ function PracticeConfigContent() {
 
   const sessionPreview = useMemo(() => {
     if (selectedLessons.length === 0 || selectedTypes.length === 0) {
-      return { eligibleCount: 0, excludedAudioCount: 0 };
+      return { questions: [], eligibleCount: 0, excludedAudioCount: 0 };
     }
     return buildSession(questions, config, audioKeys);
   }, [questions, config, audioKeys, selectedLessons.length, selectedTypes.length]);
@@ -397,26 +397,28 @@ function PracticeConfigContent() {
       .join(', ');
   }, [selectedTypes]);
 
+  const startSession = () => {
+    const saved = saveNewSession(sessionPreview.questions, config);
+    setStartError(!saved);
+    if (saved) router.push(`/luyen-tap/phien?resume=${Date.now()}`);
+  };
+
   const handleStartClick = () => {
     if (blockedReason || actualQuestionCount === 0) return;
     if (hasActiveDraft) {
       setConfirmNewSessionOpen(true);
       return;
     }
-    markNewSessionRequested();
-    router.push('/luyen-tap/phien');
+    startSession();
   };
 
   const handleConfirmNewSession = () => {
     setConfirmNewSessionOpen(false);
-    clearPracticeDraft();
-    markNewSessionRequested();
-    router.push('/luyen-tap/phien');
+    startSession();
   };
 
   const handleResumeDraft = () => {
     if (!draftInfo) return;
-    clearNewSessionRequest();
     router.push(draftInfo.resumeHref);
   };
 
@@ -491,6 +493,7 @@ function PracticeConfigContent() {
         {blockedAlertFor(idSuffix)}
       </div>
       {startButtonFor(idSuffix)}
+      {startError && <p role="alert" className="mt-3 text-sm text-destructive">Không lưu được phiên. Hãy thử lại.</p>}
     </div>
   );
 
