@@ -32,6 +32,7 @@ export interface FillDrill extends DataBase {
   kind: 'fill';
   /** 1–4 dòng; chỗ trống ghi `{0}`, `{1}`… */
   lines: Line[];
+  situationVi?: string;
   blanks: { choices: string[]; answer: string; accept?: string[]; cueVi?: string }[];
 }
 

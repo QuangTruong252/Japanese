@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { QuestionItem } from '../types/index.ts';
-import type { Drill } from '../types/drills.ts';
+import type { Drill, FillDrill } from '../types/drills.ts';
 import { drillQuestions, drillToQuestions, isDrill } from './drills.ts';
 import { loadLessons } from './lessons.ts';
 import { filterExercises } from './filter.ts';
@@ -15,6 +15,7 @@ const mai = (jp: string) => ({ speaker: 'mai', jp, vi: 'vi' });
 const singleFill: Drill = {
   ...base, id: 'd01-fill-single', kind: 'fill',
   lines: [mai('はい、{0}です。')],
+  situationVi: 'Mai trả lời câu hỏi vừa nghe.',
   blanks: [
     { choices: ['学生', '先生'], answer: '学生', accept: ['学生[がくせい]'], cueVi: 'sinh viên' },
   ],
@@ -22,6 +23,7 @@ const singleFill: Drill = {
 const fill: Drill = {
   ...base, id: 'd01-fill-01', kind: 'fill',
   lines: [mai('田中[たなか]さん{0} 学生[がくせい]ですか。'), { speaker: 'tanaka', jp: 'はい、{1}です。', vi: 'vi2' }],
+  situationVi: 'Hai người đang nói chuyện ở công ty.',
   blanks: [
     { choices: ['は', 'も', 'の'], answer: 'も', cueVi: 'cũng' },
     { choices: ['学生', '先生'], answer: '学生', accept: ['学生[がくせい]'] },
@@ -84,7 +86,7 @@ test('fill nhiều chỗ trống: gộp thành 1 câu duy nhất có blanks, gi�
   assert.equal(q.blanks[0]!.targetId, 'particle-mo');
   assert.deepEqual([...q.blanks[0]!.choices].sort(), ['の', 'は', 'も']);
   assert.equal(q.blanks[0]!.answer, 'も');
-  assert.equal(q.blanks[0]!.cueVi, 'cũng');
+  assert.equal('cueVi' in q.blanks[0]!, false);
 
   assert.equal(q.blanks[1]!.index, 1);
   assert.equal(q.blanks[1]!.targetId, 'grammar-01-04');
@@ -95,6 +97,16 @@ test('fill nhiều chỗ trống: gộp thành 1 câu duy nhất có blanks, gi�
   assert.deepEqual(q.answer, ['も', '学生']);
   assert.equal(q.explanationJp, '田中[たなか]さんも 学生[がくせい]ですか。\nはい、学生です。');
   assert.match(q.explanationVi!, /^cũng — /);
+  const [first, ...rest] = (fill as FillDrill).blanks;
+  const [two] = drillToQuestions({ ...fill, blanks: [{ ...first!, cueVi: 'lý do A' }, ...rest.map((b) => ({ ...b, cueVi: 'lý do B' }))] } as Drill, lessons[0]!);
+  assert.match(two!.explanationVi!, /^Ô\u00a01: lý do A \/ Ô\u00a02(, \d)*: lý do B — /);
+});
+
+test('situationVi đi tới QuestionItem ở cả dạng một ô và nhiều ô, mục không có thì không có trường', () => {
+  assert.equal(byId('drill-d01-fill-single-0').situationVi, 'Mai trả lời câu hỏi vừa nghe.');
+  assert.equal(byId('drill-d01-fill-01').situationVi, 'Hai người đang nói chuyện ở công ty.');
+  assert.equal('situationVi' in byId('drill-d01-match-01'), false);
+  assert.equal('situationVi' in drillToQuestions({ ...singleFill, situationVi: undefined } as Drill, lessons[0]!)[0]!, false);
 });
 
 test('match: cột phải là câu đáp, mỗi cặp mang targetId ngữ pháp thật của bài', () => {

@@ -671,6 +671,7 @@
           "vi": "Mai là sinh viên à?"
         }
       ],
+      "situationVi": "Hai người vừa chào hỏi nhau xong; đây là câu hỏi đầu tiên của anh Tanaka dành cho Mai.",
       "blanks": [
         {
           "choices": [
@@ -710,6 +711,7 @@
           "vi": "Vâng, tôi là sinh viên. Anh Tanaka cũng là sinh viên ạ?"
         }
       ],
+      "situationVi": "Mai vừa trả lời câu hỏi của anh Tanaka, rồi hỏi lại anh đúng câu đó.",
       "blanks": [
         {
           "choices": [
@@ -794,6 +796,7 @@
           "vi": "Mai là sinh viên của thầy Mori à?"
         }
       ],
+      "situationVi": "Anh Tanaka vừa nghe thầy Mori tự giới thiệu rồi hỏi thầy về Mai; chưa ai nói gì về chuyện học của Mai.",
       "blanks": [
         {
           "choices": [
@@ -884,6 +887,7 @@
           "vi": "Mai là người Trung Quốc à?"
         }
       ],
+      "situationVi": "Bác sĩ mới biết tên Mai, chưa biết gì thêm về cô.",
       "blanks": [
         {
           "choices": [
@@ -1057,6 +1061,7 @@
           "vi": "Thầy Mori, đây là anh Tanaka ạ."
         }
       ],
+      "situationVi": "Mai bắt đầu giới thiệu một người bạn với thầy Mori; trước câu này chưa ai được giới thiệu.",
       "blanks": [
         {
           "choices": [
@@ -1090,6 +1095,7 @@
           "vi": "Mai, cái đó là gì vậy?"
         }
       ],
+      "situationVi": "Món đồ anh Tanaka hỏi đang nằm ở chỗ Mai.",
       "blanks": [
         {
           "choices": [
@@ -1128,6 +1134,7 @@
           "vi": "Cái này ạ? Là từ điển."
         }
       ],
+      "situationVi": "Món đồ vừa được hỏi đang nằm ở chỗ Mai, và chính Mai trả lời.",
       "blanks": [
         {
           "choices": [
@@ -1167,6 +1174,7 @@
           "vi": "Cuốn sách đó cũng là sách tiếng Nhật à?"
         }
       ],
+      "situationVi": "Cuốn sách anh Tanaka hỏi đang nằm ở chỗ Mai.",
       "blanks": [
         {
           "choices": [
@@ -1214,6 +1222,7 @@
           "vi": "Không, không phải. Cuốn sách này là sách tiếng Việt."
         }
       ],
+      "situationVi": "Trước đó hai người chỉ nói về một cuốn từ điển tiếng Nhật; giờ Mai đính chính về cuốn sách anh Tanaka vừa hỏi.",
       "blanks": [
         {
           "choices": [
@@ -1253,6 +1262,7 @@
           "vi": "Cái ô kia là của Mai à?"
         }
       ],
+      "situationVi": "Thầy Mori mới nhìn thấy chiếc ô và hỏi Mai ngay; trước đó chưa ai nhắc tới vật nào khác.",
       "blanks": [
         {
           "choices": [
@@ -1431,6 +1441,7 @@
           "vi": "Cảm ơn bạn nhiều lắm. Đây là cà phê à?"
         }
       ],
+      "situationVi": "Mai vừa đưa tận tay chị Ookawa một món quà; chị Ookawa đang cầm nó.",
       "blanks": [
         {
           "choices": [
@@ -1584,6 +1595,7 @@
           "vi": "Xin lỗi, nhà vệ sinh ở đâu ạ?"
         }
       ],
+      "situationVi": "Đây là câu đầu tiên Mai nói với nhân viên lễ tân.",
       "blanks": [
         {
           "choices": [
@@ -1621,6 +1633,7 @@
           "vi": "Ở đằng kia ạ."
         }
       ],
+      "situationVi": "Nhân viên chỉ tay về một chỗ cách xa chỗ hai người đang đứng.",
       "blanks": [
         {
           "choices": [
@@ -1660,6 +1673,7 @@
           "vi": "Thang máy ở hướng nào ạ?"
         }
       ],
+      "situationVi": "Nhân viên vừa cho biết phòng họp ở tầng ba; Mai chuyển sang hỏi một chỗ khác.",
       "blanks": [
         {
           "choices": [
@@ -1706,6 +1720,7 @@
           "vi": "Hướng đằng kia ạ."
         }
       ],
+      "situationVi": "Nhân viên chỉ về một hướng xa chỗ hai người đang đứng.",
       "blanks": [
         {
           "choices": [
@@ -1744,6 +1759,7 @@
           "vi": "Xin lỗi, cho tôi xem chiếc cà vạt đó."
         }
       ],
+      "situationVi": "Chiếc cà vạt Mai muốn xem đang nằm ở chỗ nhân viên.",
       "blanks": [
         {
           "choices": [
@@ -1782,6 +1798,7 @@
           "vi": "Chiếc cà vạt này ạ? Mời bạn."
         }
       ],
+      "situationVi": "Nhân viên đang cầm chiếc cà vạt trên tay.",
       "blanks": [
         {
           "choices": [
@@ -1820,6 +1837,7 @@
           "vi": "Cái cà vạt này là của nước nào vậy?"
         }
       ],
+      "situationVi": "Nhân viên đáp lại bằng tên một nước.",
       "blanks": [
         {
           "choices": [
@@ -1899,6 +1917,7 @@
           "vi": "Giá bao nhiêu vậy?"
         }
       ],
+      "situationVi": "Nhân viên đáp lại bằng một số tiền: 12.000 yên.",
       "blanks": [
         {
           "choices": [
@@ -1940,6 +1959,7 @@
           "vi": "Chiếc kia là cà vạt Nhật. Giá 3.500 yên."
         }
       ],
+      "situationVi": "Chiếc cà vạt thứ hai nằm xa cả Mai lẫn nhân viên.",
       "blanks": [
         {
           "choices": [
@@ -1987,6 +2007,7 @@
           "vi": "Anh Tanaka, công ty của anh ở đâu?"
         }
       ],
+      "situationVi": "Đây là câu đầu tiên thầy Mori hỏi anh Tanaka về công ty.",
       "blanks": [
         {
           "choices": [
@@ -2024,6 +2045,7 @@
           "vi": "Công ty tôi à? Ở đằng kia."
         }
       ],
+      "situationVi": "Công ty của anh Tanaka ở xa chỗ hai người đang đứng; anh chỉ tay về phía đó.",
       "blanks": [
         {
           "choices": [
@@ -2140,6 +2162,7 @@
           "vi": "Công ty của anh Tanaka là công ty Nhật à?"
         }
       ],
+      "situationVi": "Anh Tanaka vừa cho biết đồng nghiệp là người Ấn Độ; thầy Mori quay sang hỏi lần đầu về công ty của anh.",
       "blanks": [
         {
           "choices": [
@@ -3102,6 +3125,7 @@
           "vi": "Ừ. Ở đằng kia có một bé gái đúng không. Hòm thư ở ngay sau bé đó."
         }
       ],
+      "situationVi": "Bé gái đứng ở chỗ xa cả hai người.",
       "blanks": [
         {
           "choices": [
@@ -3739,7 +3763,7 @@
         {
           "choices": [
             "に",
-            "で",
+            "が",
             "を"
           ],
           "answer": "に",
@@ -5759,7 +5783,7 @@
           "choices": [
             "ね",
             "を",
-            "が"
+            "に"
           ],
           "answer": "ね",
           "cueVi": "Anh Tanaka nói điều mình đã biết rõ và mong người nghe đồng ý: cuối câu dùng ね"
@@ -10969,6 +10993,7 @@
           "vi": "Sau khi xuống tàu thì tôi đi về phía nào ạ?"
         }
       ],
+      "situationVi": "Nhân viên ga vừa dặn Mai xuống ở ga kế tiếp; Mai hỏi tiếp về chuyện sau đó.",
       "blanks": [
         {
           "choices": [
@@ -13922,6 +13947,7 @@
           "vi": "Là người này. Tóc ngắn và trẻ."
         }
       ],
+      "situationVi": "Tấm ảnh đang nằm trong tay Mai.",
       "blanks": [
         {
           "choices": [
@@ -16317,6 +16343,81 @@
         "at": "2026-11-10",
         "verdict": "pass"
       }
+    },
+    {
+      "id": "d07-read-01",
+      "kind": "reading",
+      "lesson": 7,
+      "grammarIds": [
+        "mou-mashita"
+      ],
+      "vocabIds": [],
+      "origin": "reuse",
+      "from": "translation:v-l05-nen",
+      "author": "claude-sonnet-5-5",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "jp": "二千二十年[にせんにじゅうねん]に 日本[にほん]へ 来[き]ました。",
+      "target": "二千二十年",
+      "answer": "にせんにじゅうねん",
+      "distractors": [
+        "にせんじゅうにねん",
+        "にせんにじゅねん"
+      ],
+      "vi": "Tôi đã đến Nhật vào năm 2020."
+    },
+    {
+      "id": "d08-read-01",
+      "kind": "reading",
+      "lesson": 8,
+      "grammarIds": [
+        "dou-desu-ka"
+      ],
+      "vocabIds": [],
+      "origin": "reuse",
+      "from": "translation:v-l08-mou-ippai",
+      "author": "claude-sonnet-5-5",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "jp": "もう 一杯[いっぱい] いかがですか。",
+      "target": "一杯",
+      "answer": "いっぱい",
+      "distractors": [
+        "いちはい",
+        "いっはい"
+      ],
+      "vi": "Bạn có muốn dùng thêm một ly nữa không?"
+    },
+    {
+      "id": "d09-read-01",
+      "kind": "reading",
+      "lesson": 9,
+      "grammarIds": [
+        "ga-objeto"
+      ],
+      "vocabIds": [],
+      "origin": "reuse",
+      "from": "translation:v-l05-hatsuka",
+      "author": "claude-sonnet-5-5",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "jp": "今日[きょう]は 二十日[はつか]です。",
+      "target": "二十日",
+      "answer": "はつか",
+      "distractors": [
+        "にじゅうにち",
+        "にじゅうか"
+      ],
+      "vi": "Hôm nay là ngày 20."
     }
   ]
 }

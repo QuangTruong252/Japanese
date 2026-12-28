@@ -204,6 +204,7 @@ export function QuestionPrompt({
           slotStates={multiBlank?.slotStates}
           onSelectSlot={multiBlank?.onSelectSlot}
         />
+        {question.situationVi && <p className="max-w-prose text-sm text-muted-foreground">{question.situationVi}</p>}
       </div>
     );
   }

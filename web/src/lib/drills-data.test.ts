@@ -87,6 +87,26 @@ test('fill: lựa chọn, chỗ trống và đáp án không mơ hồ', async ()
   }
 });
 
+const NEED_SITUATION = ['d02-fill-01', 'd03-fill-02', 'd03-fill-04', 'd03-fill-05', 'd03-fill-09'];
+
+test('situationVi: không rỗng, không chứa đáp án hay lựa chọn; năm ca cần dữ kiện đều có', () => {
+  for (const id of NEED_SITUATION) assert.ok((DRILLS.find((d) => d.id === id) as FillDrill | undefined)?.situationVi, `${id}: thiếu situationVi`);
+  for (const drill of DRILLS.filter((d): d is FillDrill => d.kind === 'fill')) {
+    if (drill.situationVi === undefined) continue;
+    assert.ok(drill.situationVi.trim(), `${drill.id}: situationVi rỗng`);
+    assert.doesNotMatch(drill.situationVi, /[\u3040-\u30ff\u4e00-\u9fff]/, `${drill.id}: situationVi có chữ Nhật`);
+    for (const blank of drill.blanks) {
+      for (const text of [blank.answer, ...(blank.accept ?? []), ...blank.choices].map(stripFurigana)) {
+        assert.ok(!drill.situationVi.includes(text), `${drill.id}: situationVi chứa lựa chọn "${text}"`);
+      }
+    }
+  }
+});
+
+test('mỗi bài 7, 8, 9 có ít nhất một câu đọc số', () => {
+  for (const n of [7, 8, 9]) assert.ok(DRILLS.some((d) => d.kind === 'reading' && d.lesson === n), `bài ${n}: chưa có câu reading`);
+});
+
 test('fill hai dòng: chỉ dòng chứa chỗ trống đang xét bị đối chiếu', () => {
   const line = (speaker: string, jp: string): Line => ({ speaker, jp, vi: '' });
   const drill = {

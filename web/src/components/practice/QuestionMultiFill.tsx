@@ -159,10 +159,6 @@ export function QuestionMultiFill({
         })}
       </div>
 
-      {currentBlank.cueVi && (
-        <p className="text-sm text-muted-foreground">{currentBlank.cueVi}</p>
-      )}
-
       <div
         className="flex flex-col gap-2 lg:grid lg:grid-cols-2"
         role="group"

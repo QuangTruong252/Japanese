@@ -161,7 +161,6 @@ export interface FillBlankSlot {
   choices: string[];
   answer: string;
   accept?: string[];
-  cueVi?: string;
 }
 
 /** Thông tin thể cần chia cho câu luyện chia động từ/tính từ. */
@@ -184,6 +183,7 @@ export interface QuestionItem {
    * câu có trường này vẽ avatar + tên vai, `prompt` vẫn là chữ thường (các dòng nối bằng xuống dòng) cho chỗ chỉ cần văn bản.
    */
   promptLines?: { speaker: string; jp: string }[];
+  situationVi?: string;
   context?: string;
   options?: string[];
   answer: string | string[];

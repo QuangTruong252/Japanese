@@ -54,6 +54,7 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
       answer: answers.length === 1 ? blank.answer : answers,
       explanationJp: fillWith(line.jp, -1),
       explanationVi: [blank.cueVi, line.vi].filter(Boolean).join(' — '),
+      ...(d.situationVi ? { situationVi: d.situationVi } : {}),
     }];
   }
 
@@ -64,10 +65,11 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
     choices: shuffle(blank.choices, rng),
     answer: blank.answer,
     ...(blank.accept ? { accept: blank.accept } : {}),
-    ...(blank.cueVi ? { cueVi: blank.cueVi } : {}),
   }));
   const promptLines = d.lines.map((l) => ({ speaker: l.speaker, jp: l.jp }));
-  const cues = [...new Set(d.blanks.map((b) => b.cueVi).filter((v): v is string => Boolean(v)))];
+  const slotsByCue = new Map<string, number[]>();
+  d.blanks.forEach((b, i) => { if (b.cueVi) slotsByCue.set(b.cueVi, [...(slotsByCue.get(b.cueVi) ?? []), i + 1]); });
+  const cues = [...slotsByCue].map(([cue, slots]) => (slotsByCue.size > 1 ? `Ô\u00a0${slots.join(', ')}: ${cue}` : cue));
   const lineVis = d.lines.map((l) => l.vi).filter(Boolean);
   const explanationVi = [cues.join(' / '), lineVis.join(' ')].filter(Boolean).join(' — ');
 
@@ -84,6 +86,7 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
     answer: d.blanks.map((b) => b.answer),
     explanationJp: d.lines.map((l) => fillWith(l.jp, -1)).join('\n'),
     explanationVi,
+    ...(d.situationVi ? { situationVi: d.situationVi } : {}),
   }];
 }
 
