@@ -46,5 +46,5 @@ Máy mới: `node scripts/setup.mjs` ở root (test: `node --test scripts/setup.
 
 - Sửa lỗi ở gốc: tìm mọi nơi gọi hàm trước khi sửa, sửa một lần ở chỗ dùng chung.
 - Dùng lại thứ đã có trong repo trước khi viết mới; không thêm dependency khi brief không cho phép.
-- Comment giải thích *vì sao*, tự đủ nghĩa; không trỏ `SPEC-xx` hay đường dẫn trong `docs/`.
+- Không viết comment (luật 6 của `AGENTS.md`). Cần nói *vì sao* thì đặt tên hàm, hằng số hoặc tên test cho rõ, và để test giữ hành vi đó.
 - Không để code chết: component, export, CSS không còn ai dùng thì xóa trong cùng thay đổi.

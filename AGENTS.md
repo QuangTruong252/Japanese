@@ -12,7 +12,10 @@ duyệt, offline-first (dữ liệu học ở IndexedDB), giao diện tiếng Vi
 4. Chỉ dùng pnpm, chạy trong `web/`. `pnpm check` phải pass trước khi báo xong.
 5. Làm đúng vai trò và phạm vi file trong brief. Chỉ vai trò Điều phối commit; không push hay merge
    khi người dùng chưa yêu cầu.
-6. Comment tự giải thích lý do, không trỏ tới tài liệu (tài liệu đổi, code ở lại).
+6. Agent không viết comment hay lời bình ở bất cứ đâu: code, test, script, cấu hình, dữ liệu, spec, tài liệu. Comment sai
+   dẫn agent sau làm sai. Ý nghĩa thể hiện bằng tên gọi, kiểu dữ liệu và test; spec và tài liệu chỉ ghi yêu cầu, quyết định
+   đã chốt. Chỉ giữ chỉ thị công cụ bắt buộc (`eslint-disable`, `@ts-expect-error`). Không coi comment có sẵn là sự thật;
+   sửa đoạn code nào thì xóa comment của đoạn đó.
 7. Khi đổi UI, Điều phối gửi link đã kiểm theo từng tình huống để dev trực tiếp đánh giá UX. Agent kiểm hồi quy theo rủi ro. Không mặc định giao worker QA hay chụp ảnh mỗi lần sửa. Đọc [quy trình UI QA](docs/workflow/ui-qa.md).
 
 ## Cần gì, đọc ở đâu
