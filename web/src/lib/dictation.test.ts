@@ -4,13 +4,15 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import kuromoji from 'kuromoji';
 import type { IpadicFeatures, Tokenizer } from 'kuromoji';
-import audit from '../data/n5/dictation.json' with { type: 'json' };
+import n5 from '../data/n5/dictation.json' with { type: 'json' };
+import n4 from '../data/n4/dictation.json' with { type: 'json' };
 import { DICTATION_SENTENCES, isDictationAnswer, localDay, selectDailyDictation } from './dictation.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 import { containsKanji, parseFurigana, stripFurigana, toKanaSentence } from './japanese.ts';
 import { LAST_LESSON } from './lesson-range.ts';
 import { fingerprint } from './scope-check.test-helpers.ts';
 
+const audit = { vocabulary: { ...n5.vocabulary, ...n4.vocabulary }, sentences: [...n5.sentences, ...n4.sentences] };
 const dicPath = path.join(path.dirname(createRequire(import.meta.url).resolve('kuromoji/package.json')), 'dict');
 const tokenizer = await new Promise<Tokenizer<IpadicFeatures>>((resolve, reject) => {
   kuromoji.builder({ dicPath }).build((error, built) => error ? reject(error) : resolve(built));
@@ -47,7 +49,7 @@ test('tập câu đã duyệt khớp chính xác ví dụ và mẫu ngữ pháp 
 });
 
 test('từ vựng có bằng chứng đúng bản nguồn, dùng lần xuất hiện sớm nhất thay vì bài lặp sau', async () => {
-  const allWords = (await Promise.all(Array.from({ length: 25 }, async (_, i) =>
+  const allWords = (await Promise.all(Array.from({ length: LAST_LESSON }, async (_, i) =>
     (await loadVocab(i + 1)).map((word) => ({ ...word, lesson: i + 1 })),
   ))).flat();
   for (const [key, reference] of Object.entries(audit.vocabulary)) {
@@ -66,6 +68,7 @@ test('từ vựng có bằng chứng đúng bản nguồn, dùng lần xuất hi
 
 test('kiểm lại từng token nội dung theo danh sách từ đã duyệt của câu, cùng thể động từ', () => {
   const vocabulary = audit.vocabulary as Record<string, { word: string; kana: string }>;
+  const homographs: Record<string, string> = { 降りる: '降る' };
   const grammarNouns: Record<string, string[]> = { 'l18-dekimasu-1': ['こと'], 'l23-toki-0': ['とき'] };
   for (const sentence of audit.sentences) {
     const basics = new Set(sentence.vocabulary.flatMap((reference) => {
@@ -77,10 +80,10 @@ test('kiểm lại từng token nội dung theo danh sách từ đã duyệt c�
     const tokens = tokenizer.tokenize(compact(sentence.jp));
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i];
-      if (['助詞', '助動詞', '記号', '接頭詞'].includes(token.pos) || (token.pos === '動詞' && token.pos_detail_1 === '非自立')) continue;
+      if (['助詞', '助動詞', '記号', '接頭詞'].includes(token.pos) || token.pos_detail_2 === '助動詞語幹' || (token.pos === '動詞' && token.pos_detail_1 === '非自立')) continue;
       if (token.basic_form === 'ある' && tokens[i - 1]?.surface_form === 'じゃ') continue;
       const inCompound = sentence.vocabulary.some((reference) => compact(vocabulary[reference].word).includes(token.surface_form));
-      assert.ok(basics.has(token.basic_form) || inCompound, `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã duyệt`);
+      assert.ok(basics.has(token.basic_form) || basics.has(homographs[token.basic_form]) || inCompound, `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã duyệt`);
       if (token.pos !== '動詞') continue;
       const next = tokens[i + 1];
       const minimumFormLesson = next?.basic_form === 'ます' ? 4

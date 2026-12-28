@@ -1,4 +1,734 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "d43-fill-01",
+      "kind": "fill",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-verb"
+      ],
+      "vocabIds": [
+        "nimotsu"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "あ、 マイさん、 その 荷物[にもつ]、 落[お]ち{0}よ。 気[き]を つけて ください。",
+          "vi": "A, Mai ơi, cái túi đó sắp rơi đến nơi rồi đấy. Em cẩn thận nhé."
+        }
+      ],
+      "situationVi": "Gói đồ Mai đang ôm trượt nghiêng hẳn sang một bên, vẫn còn trên tay và chưa rơi xuống đất.",
+      "blanks": [
+        {
+          "choices": [
+            "そうです",
+            "ています",
+            "ました"
+          ],
+          "answer": "そうです",
+          "cueVi": "Chưa rơi nhưng nhìn thì sắp rơi: V bỏ ます + そうです (落ち+そうです). 落ちています là đã nằm đó rồi, 落ちました là đã rơi xong, đều không hợp với túi vẫn còn trên tay."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-fill-02",
+      "kind": "fill",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-verb"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 すみません。 電車[でんしゃ]が 止[と]まって いて、 時間[じかん]に 間[ま]に 合[あ]い{0}。",
+          "vi": "Thưa thầy, em xin lỗi. Tàu đang dừng nên có vẻ em không kịp giờ."
+        },
+        {
+          "speaker": "mori",
+          "jp": "わかりました。 少[すこ]し 遅[おく]れても いいですよ。",
+          "vi": "Thầy biết rồi. Em đến muộn một chút cũng được."
+        }
+      ],
+      "situationVi": "Mai đang ngồi trên tàu đến lớp. Tàu đứng yên giữa đường, chưa biết khi nào chạy lại. Từ chỗ tàu dừng đến trường còn khoảng 20 phút nữa, và 5 phút nữa là vào học.",
+      "blanks": [
+        {
+          "choices": [
+            "そうも ありません",
+            "そうです",
+            "ませんでした"
+          ],
+          "answer": "そうも ありません",
+          "cueVi": "Tàu đứng yên, sắp đến giờ nên đoán là không kịp: V bỏ ます + そうも ありません. 合いそうです là đoán sẽ kịp, ngược với tình huống; 合いませんでした là quá khứ (đã không kịp), sai vì còn 5 phút mới tới giờ học."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-fill-03",
+      "kind": "fill",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [
+        "waa",
+        "keeki"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "わあ、 この ケーキ、 おいし{0}ですね。",
+          "vi": "Ôi, cái bánh này trông ngon quá."
+        }
+      ],
+      "situationVi": "Mai đi cùng chị Ookawa, đang đứng trước tủ kính của một tiệm bánh, nhìn những chiếc bánh vừa bày ra. Mai chưa mua và chưa ăn miếng nào, và chưa từng ăn loại bánh này.",
+      "blanks": [
+        {
+          "choices": [
+            "そう",
+            "い",
+            "かった"
+          ],
+          "answer": "そう",
+          "cueVi": "Mới nhìn bằng mắt, chưa ăn nên nói theo vẻ ngoài: A い bỏ い + そう (おいし+そう). おいしいですね là nói như đã biết vị, おいしかったですね là đã ăn xong rồi."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-fill-04",
+      "kind": "fill",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [],
+      "origin": "reuse",
+      "from": "dialogue:l43-genki-nai#1",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "{0} どう したの？",
+          "vi": "Trông anh không khỏe nhỉ. Sao vậy?"
+        }
+      ],
+      "situationVi": "Mai vừa gặp Tanaka. Anh cúi gằm mặt, nói lí nhí và không cười. Mai đang hỏi thăm ngay lúc đó.",
+      "blanks": [
+        {
+          "choices": [
+            "元気[げんき]が なさそうだね。",
+            "元気[げんき]そうだね。",
+            "元気[げんき]が なかったね。"
+          ],
+          "answer": "元気[げんき]が なさそうだね。",
+          "cueVi": "Nhìn mặt anh ấy lúc này thấy không có sức sống: ない đổi thành なさそう (元気が なさそう). 元気そうだね là trông khỏe, trái với vẻ mặt và câu hỏi thăm sau đó; 元気が なかったね là nói về lúc trước, không phải lúc này."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-fill-05",
+      "kind": "fill",
+      "lesson": 43,
+      "grammarIds": [
+        "te-kimasu"
+      ],
+      "vocabIds": [
+        "nooto"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 ノートを 隣[となり]の 部屋[へや]に 忘[わす]れました。 ちょっと {0}",
+          "vi": "Thưa thầy, em để quên vở ở phòng bên cạnh. Em đi lấy một lát rồi quay lại ạ."
+        },
+        {
+          "speaker": "mori",
+          "jp": "ええ、 どうぞ。 待[ま]って います。",
+          "vi": "Ừ, em đi đi. Thầy chờ."
+        }
+      ],
+      "situationVi": "Mai đang ngồi trao đổi với thầy Mori và nhận ra để quên vở ở phòng bên cạnh. Buổi trao đổi chưa xong.",
+      "blanks": [
+        {
+          "choices": [
+            "取[と]って 来[き]ます。",
+            "取[と]って 行[い]きます。",
+            "取[と]って います。"
+          ],
+          "answer": "取[と]って 来[き]ます。",
+          "cueVi": "Đi lấy rồi quay lại chỗ này: V て + 来ます. 取って 行きます là lấy rồi đi luôn, không hợp với lời thầy chờ; 取って います là đang lấy hoặc đã lấy rồi, không hợp với việc sắp sang phòng bên lấy."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-order-01",
+      "kind": "order",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [
+        "nimotsu"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "speaker": "mai",
+      "jp": "田中[たなか]さんは とても 重[おも]そうな 荷物[にもつ]を 持[も]って います。",
+      "vi": "Anh Tanaka đang xách một túi hành lý trông rất nặng.",
+      "blocks": [
+        "田中さんは",
+        "とても",
+        "重そうな",
+        "荷物を",
+        "持っています。"
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-order-02",
+      "kind": "order",
+      "lesson": 43,
+      "grammarIds": [
+        "te-kimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "speaker": "mori",
+      "jp": "マイさん、 コピーを して 来[き]て ください。",
+      "vi": "Mai ơi, em đi photo rồi mang về giúp thầy nhé.",
+      "blocks": [
+        "マイさん、",
+        "コピーを",
+        "して",
+        "来て",
+        "ください。"
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-check-01",
+      "kind": "fill",
+      "use": "checkpoint",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "この ホテルの 写真[しゃしん]を 見[み]て ください。",
+          "vi": "Em xem ảnh khách sạn này đi."
+        },
+        {
+          "speaker": "mai",
+          "jp": "部屋[へや]が 広[ひろ]くて、 {0}ね。",
+          "vi": "Phòng rộng, trông ổn quá chị nhỉ."
+        }
+      ],
+      "situationVi": "Chị Ookawa đang tìm chỗ đặt phòng cho chuyến đi sắp tới và đưa Mai xem ảnh một khách sạn trên mạng. Khách sạn này mới xây xong. Cả hai người đều chưa từng ở đó.",
+      "blanks": [
+        {
+          "choices": [
+            "よさそうです",
+            "よかったです",
+            "よくなりそうです"
+          ],
+          "answer": "よさそうです",
+          "cueVi": "Cả hai chưa từng ở, chỉ xem ảnh trước khi đặt nên nhận xét theo vẻ ngoài: いい đổi thành よさそう. よかったです là nhận xét về trải nghiệm đã qua; よくなりそうです là sắp tốt lên, không hợp với căn phòng trong ảnh."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d43-check-02",
+      "kind": "fill",
+      "use": "checkpoint",
+      "lesson": 43,
+      "grammarIds": [
+        "te-kimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "飲[の]み物[もの]が 欲[ほ]しいね。",
+          "vi": "Muốn uống gì đó nhỉ."
+        },
+        {
+          "speaker": "mai",
+          "jp": "じゃ、 私[わたし]が 飲[の]み物[もの]を {0}ね。 ここで 待[ま]って いて。",
+          "vi": "Vậy em đi mua đồ uống nhé. Anh đợi ở đây."
+        }
+      ],
+      "situationVi": "Mai và Tanaka đang chờ tàu trong nhà ga và sẽ lên cùng một chuyến. Quầy bán đồ uống ở đầu bên kia sân ga.",
+      "blanks": [
+        {
+          "choices": [
+            "買[か]って 来[く]る",
+            "買[か]って いる",
+            "買[か]いに 来[く]る",
+            "買[か]って 来[き]た"
+          ],
+          "answer": "買[か]って 来[く]る",
+          "cueVi": "Đi mua rồi quay lại chỗ Tanaka đang đợi: V て + 来る. 買って いる là đang mua, nhưng Mai vẫn đứng cạnh Tanaka và chưa đi; 買いに 来る là đến chỗ này để mua, nhưng Mai đang đứng sẵn đây; 買って 来た là đã mua xong rồi, mâu thuẫn với 待って いて."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-fill-01",
+      "kind": "fill",
+      "lesson": 50,
+      "grammarIds": [
+        "o-shimasu"
+      ],
+      "vocabIds": [
+        "nimotsu"
+      ],
+      "origin": "adapted",
+      "from": "example:o-shimasu#0",
+      "author": "gemini-4-neon",
+      "situationVi": "Chị Ookawa đang làm hướng dẫn viên tình nguyện ở bảo tàng, thấy vị khách mang túi nặng nên ngỏ ý xách giúp.",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "重[おも]そうですね。 お荷物[にもつ]を {0}。",
+          "vi": "Trông nặng quá ạ. Để tôi xách hành lý giúp quý khách nhé?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "お持[も]ちしましょうか",
+            "お持[も]ちに なりますか",
+            "ご持[も]ちしましょうか",
+            "お持[も]ち ください"
+          ],
+          "answer": "お持[も]ちしましょうか",
+          "cueVi": "Mình ngỏ ý xách giúp khách nên dùng khiêm nhường ngữ お＋Vます(bỏ ます)＋しましょうか. お持ちになりますか là kính ngữ hỏi việc khách làm, ご持ち sai tiền tố (持つ là động từ thuần Nhật nên dùng お), còn お持ちください là mời khách tự cầm."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-fill-02",
+      "kind": "fill",
+      "lesson": 50,
+      "grammarIds": [
+        "o-shimasu"
+      ],
+      "vocabIds": [
+        "yotei",
+        "watakushi",
+        "setsumei-shimasu"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "situationVi": "Một vị khách đến công ty hỏi về lịch trình hôm nay, và anh Tanaka lịch sự nói rằng mình sẽ giải thích cho khách.",
+      "lines": [
+        {
+          "speaker": "otoko",
+          "jp": "きょうの 予定[よてい]は どう なって いますか。",
+          "vi": "Lịch trình hôm nay thế nào ạ?"
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "私[わたくし]が こちらで {0}。",
+          "vi": "Tôi xin giải thích ở đây ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "ご説明[せつめい]します",
+            "お説明[せつめい]します",
+            "説明[せつめい]されます",
+            "ご説明[せつめい] ください"
+          ],
+          "answer": "ご説明[せつめい]します",
+          "cueVi": "説明 là danh từ gốc Hán của động từ する, khi mình làm cho khách thì dùng ご＋N＋します. お説明 sai tiền tố (phải dùng ご); 説明されます (bài 49) dùng cho người trên chứ không dùng cho 私; ご説明ください lại là mời khách giải thích."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-order-01",
+      "kind": "order",
+      "lesson": 50,
+      "grammarIds": [
+        "o-shimasu"
+      ],
+      "vocabIds": [
+        "yotei"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "speaker": "mai",
+      "jp": "あしたの 予定[よてい]が わかったら、 お知[し]らせします。",
+      "vi": "Khi nào biết lịch trình ngày mai, em sẽ báo ạ.",
+      "blocks": [
+        "あしたの予定が",
+        "わかったら、",
+        "お知らせ",
+        "します。"
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-fill-03",
+      "kind": "fill",
+      "lesson": 50,
+      "grammarIds": [
+        "tokubetsu-kenjou"
+      ],
+      "vocabIds": [
+        "sensei",
+        "ukagau-ask",
+        "toshokan"
+      ],
+      "origin": "adapted",
+      "from": "dialogue:l50-annai#4",
+      "author": "gemini-4-neon",
+      "situationVi": "Mai muốn hỏi thầy Mori xem cuốn sách thầy nhắc tới có ở thư viện trường không.",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 ちょっと {0}が、 この 本[ほん]は 図書館[としょかん]に ありますか。",
+          "vi": "Thưa thầy, cho em hỏi một chút ạ, cuốn sách này có ở thư viện không ạ?"
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "伺[うかが]います",
+            "おっしゃいます",
+            "拝見[はいけん]します",
+            "参[まい]ります"
+          ],
+          "answer": "伺[うかが]います",
+          "cueVi": "Ở bài 39 伺います có nghĩa là đến thăm chỗ người trên; bài 50 mở rộng thêm nghĩa hỏi, nghe (khiêm nhường của 聞きます). Mai đang hỏi thầy nên dùng ちょっと伺いますが. おっしゃいます là kính ngữ bài 49 cho lời người trên nói, 拝見します là xem, còn 参ります là đi/đến."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-fill-04",
+      "kind": "fill",
+      "lesson": 50,
+      "grammarIds": [
+        "tokubetsu-kenjou"
+      ],
+      "vocabIds": [
+        "shiryou"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "situationVi": "Thầy Mori hỏi Mai đã xem tài liệu thầy gửi hôm qua chưa, và Mai lễ phép trả lời rằng mình đã xem rồi.",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "マイさん、 きのう 送[おく]った 資料[しりょう]を 見[み]ましたか。",
+          "vi": "Mai, em đã xem tài liệu thầy gửi hôm qua chưa?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい、 きのうの 夜[よる] {0}。",
+          "vi": "Vâng, tối qua em đã xem rồi ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "拝見[はいけん]しました",
+            "ご覧[らん]に なりました",
+            "お見[み]せしました",
+            "お目[め]に かかりました"
+          ],
+          "answer": "拝見[はいけん]しました",
+          "cueVi": "Mình xem tài liệu của người trên (thầy Mori) nên dùng khiêm nhường ngữ 拝見しました. ご覧に なりました là kính ngữ bài 49, chỉ dùng cho việc của người trên. お見せしました cũng là khiêm nhường nhưng nghĩa là đưa cho người khác xem, ngược với câu thầy hỏi. お目に かかりました nghĩa là gặp người, không dùng với tài liệu."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-fill-05",
+      "kind": "fill",
+      "lesson": 50,
+      "grammarIds": [
+        "teichou-moushimasu"
+      ],
+      "vocabIds": [
+        "hajimemashite",
+        "mousu",
+        "douzo-yoroshiku"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "situationVi": "Trong buổi gặp gỡ đầu tiên với khách hàng mới ở công ty, anh Tanaka trang trọng tự giới thiệu tên mình.",
+      "lines": [
+        {
+          "speaker": "tanaka",
+          "jp": "はじめまして。 田中[たなか]と {0}。 どうぞ よろしく お願[ねが]いします。",
+          "vi": "Rất vui được gặp quý vị. Tôi tên là Tanaka. Rất mong được giúp đỡ ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "申[もう]します",
+            "おっしゃいます",
+            "いたします",
+            "おります"
+          ],
+          "answer": "申[もう]します",
+          "cueVi": "Khi tự giới thiệu tên mình thật trang trọng thì dùng 「Tên＋と 申します」 (dạng trang trọng của 言います). おっしゃいます là kính ngữ bài 49 cho người trên, không dùng để tự nâng mình; いたします (làm) và おります (ở) không đi với と để giới thiệu tên."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-fill-06",
+      "kind": "fill",
+      "lesson": 50,
+      "grammarIds": [
+        "teichou-moushimasu"
+      ],
+      "vocabIds": [
+        "daigaku",
+        "kyouiku",
+        "oru"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "situationVi": "Trong buổi phỏng vấn sau cuộc thi hùng biện, người lễ tân hỏi Mai đang học gì ở đại học và Mai trả lời trang trọng.",
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "大学[だいがく]では 何[なに]を 勉強[べんきょう]されて いますか。",
+          "vi": "Ở đại học bạn đang học ngành gì vậy?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "日本[にほん]と ベトナムの 教育[きょういく]を 勉強[べんきょう]して {0}。",
+          "vi": "Em đang học về giáo dục Nhật Bản và Việt Nam ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "おります",
+            "いらっしゃいます",
+            "いたします",
+            "伺[うかが]います"
+          ],
+          "answer": "おります",
+          "cueVi": "Muốn nói trang trọng về việc mình đang làm, đổi 〜て います thành 〜て おります. いらっしゃいます là kính ngữ bài 49 dành cho người trên; いたします thay cho します chứ không thay cho います sau 〜て; 伺います nghĩa là đến thăm hoặc hỏi/nghe nên sai nghĩa."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-order-02",
+      "kind": "order",
+      "lesson": 50,
+      "grammarIds": [
+        "teichou-moushimasu"
+      ],
+      "vocabIds": [
+        "sono",
+        "oru"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "speaker": "tanaka",
+      "jp": "その ことは よく 存[ぞん]じて おります。",
+      "vi": "Chuyện đó tôi biết rất rõ ạ.",
+      "blocks": [
+        "その",
+        "ことは",
+        "よく存じて",
+        "おります。"
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-check-01",
+      "kind": "fill",
+      "use": "checkpoint",
+      "lesson": 50,
+      "grammarIds": [
+        "teichou-moushimasu"
+      ],
+      "vocabIds": [
+        "shuumatsu",
+        "haha",
+        "kuukou",
+        "mairu"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "situationVi": "Trưởng phòng hỏi kế hoạch cuối tuần của anh Tanaka. Anh Tanaka trả lời lễ phép rằng mình sẽ ra sân bay đón mẹ.",
+      "lines": [
+        {
+          "speaker": "kachou",
+          "jp": "田中[たなか]君[くん]、 週末[しゅうまつ]は どこかへ 出[で]かけますか。",
+          "vi": "Cuối tuần cậu có đi đâu không, Tanaka?"
+        },
+        {
+          "speaker": "tanaka",
+          "jp": "はい、 母[はは]を 迎[むか]えに 空港[くうこう]へ {0}。",
+          "vi": "Vâng, em sẽ ra sân bay đón mẹ ạ."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "参[まい]ります",
+            "伺[うかが]います",
+            "いらっしゃいます",
+            "おります"
+          ],
+          "answer": "参[まい]ります",
+          "cueVi": "Đi sân bay đón mẹ không phải đến chỗ người trên nên không dùng 伺います; muốn nói lịch sự trang trọng với trưởng phòng thì dùng 参ります (dùng được cho mọi nơi đến). いらっしゃいます là kính ngữ bài 49 cho người trên, còn おります nghĩa là ở lại nên không đi với へ."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d50-check-02",
+      "kind": "fill",
+      "use": "checkpoint",
+      "lesson": 50,
+      "grammarIds": [
+        "tokubetsu-kenjou"
+      ],
+      "vocabIds": [
+        "kouenkai"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "situationVi": "Sau buổi diễn thuyết của giáo sư Yamanaka, người lễ tân hỏi cảm nhận của Mai và Mai nói em đã được nghe một bài nói chuyện rất hay.",
+      "lines": [
+        {
+          "speaker": "uketsuke",
+          "jp": "山中[やまなか]先生[せんせい]の 講演会[こうえんかい]は いかがでしたか。",
+          "vi": "Buổi diễn thuyết của giáo sư Yamanaka thế nào ạ?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "すばらしかったです。 とても いい お話[はなし]を {0}。",
+          "vi": "Tuyệt vời lắm ạ. Em đã được nghe một bài nói chuyện rất hay."
+        }
+      ],
+      "blanks": [
+        {
+          "choices": [
+            "伺[うかが]いました",
+            "おっしゃいました",
+            "拝見[はいけん]しました",
+            "参[まい]りました"
+          ],
+          "answer": "伺[うかが]いました",
+          "cueVi": "Nghe lời giảng hay câu chuyện của người trên (giáo sư) dùng 伺いました (nghĩa hỏi/nghe của 伺う ở bài 50, khác với nghĩa đến thăm ở bài 39). おっしゃいました là kính ngữ bài 49 cho việc giáo sư nói, 拝見しました là xem, còn 参りました là đi/đến."
+        }
+      ],
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    }
+  ]
 }

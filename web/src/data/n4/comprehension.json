@@ -1,4 +1,855 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "c43-01",
+      "mode": "text",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-verb"
+      ],
+      "vocabIds": [
+        "gasorin",
+        "imanimo"
+      ],
+      "origin": "reuse",
+      "from": "dialogue:l43-doraibu#1-2",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l43-doraibu",
+        "from": 1,
+        "to": 2
+      },
+      "questionVi": "Ngoài chuyện trời sắp mưa, anh Tanaka còn nói thứ gì sắp hết?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "飲[の]み物[もの]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "ガソリン"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "時間[じかん]"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c43-02",
+      "mode": "text",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-verb",
+        "te-kimasu"
+      ],
+      "vocabIds": [],
+      "origin": "reuse",
+      "from": "dialogue:l43-nimotsu#3-4",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l43-nimotsu",
+        "from": 3,
+        "to": 4
+      },
+      "questionVi": "Vì sao Mai đi lấy cái hộp?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "りんごが おいしそうだから"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "りんごを 送[おく]るから"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "袋[ふくろ]が 破[やぶ]れそうだから"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c43-03",
+      "mode": "text",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [],
+      "origin": "reuse",
+      "from": "dialogue:l43-genki-nai#3-4",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l43-genki-nai",
+        "from": 3,
+        "to": 4
+      },
+      "questionVi": "Vì sao anh Tanaka chưa xin lỗi trưởng phòng?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "課長[かちょう]が 忙[いそが]しそうだったから"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "理由[りゆう]が わからないから"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "課長[かちょう]が 休[やす]みだったから"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c43-04",
+      "mode": "text",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [
+        "karui"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "ookawa",
+            "jp": "マイさん、 その 荷物[にもつ]、 重[おも]そうですね。 持[も]ちましょうか。",
+            "vi": "Mai ơi, túi đó trông nặng nhỉ. Để chị xách giúp nhé?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "ありがとう ございます。 でも 軽[かる]いんです。 大丈夫[だいじょうぶ]ですよ。",
+            "vi": "Em cảm ơn chị. Nhưng nó nhẹ ạ. Không sao đâu chị."
+          }
+        ]
+      },
+      "questionVi": "Thật ra cái túi của Mai thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "重[おも]いです。"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "大[おお]きいです。"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "軽[かる]いです。"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c43-05",
+      "mode": "text",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "この 店[みせ]、 席[せき]が なさそうだね。",
+            "vi": "Quán này trông có vẻ hết chỗ nhỉ."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "ほんとうだ。 じゃ、 あっちの 店[みせ]へ 行[い]こう。",
+            "vi": "Đúng thật. Vậy mình sang quán bên kia đi."
+          }
+        ]
+      },
+      "questionVi": "Hai người quyết định làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "ここで 待[ま]つ"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "あっちの 店[みせ]に 行[い]く"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "うちで 食[た]べる"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c43-06",
+      "mode": "number",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-adj"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "ookawa",
+            "jp": "この いす、 丈夫[じょうぶ]そうですね。",
+            "vi": "Cái ghế này trông chắc chắn nhỉ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ええ。 でも 高[たか]そうですね。",
+            "vi": "Vâng. Nhưng trông có vẻ đắt ạ."
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "いいえ、 四千円[よんせんえん]ですよ。",
+            "vi": "Không đâu, bốn nghìn yên thôi ạ."
+          }
+        ]
+      },
+      "questionVi": "Cái ghế đó giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 4000,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c43-07",
+      "mode": "text",
+      "lesson": 43,
+      "grammarIds": [
+        "te-kimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "あれ、 切符[きっぷ]が 足[た]りないよ。",
+            "vi": "Ơ, vé thiếu rồi."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 私[わたし]が 買[か]って 来[く]るね。 ここで 待[ま]って いて。",
+            "vi": "Vậy để em đi mua rồi quay lại. Anh đợi ở đây nhé."
+          }
+        ]
+      },
+      "questionVi": "Ai sẽ đi mua vé?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "二人[ふたり]で 買[か]いに 行[い]く"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "田中[たなか]さんが 買[か]いに 行[い]く"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "マイさんが 買[か]いに 行[い]く"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c43-08",
+      "mode": "text",
+      "lesson": 43,
+      "grammarIds": [
+        "sou-desu-verb"
+      ],
+      "vocabIds": [
+        "imanimo"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "マイさん、 空[そら]が 暗[くら]いですね。 今[いま]にも 雨[あめ]が 降[ふ]りそうですよ。",
+            "vi": "Mai này, trời tối nhỉ. Sắp mưa đến nơi rồi đấy."
+          },
+          {
+            "speaker": "mai",
+            "jp": "あ、 傘[かさ]を 持[も]って いません。",
+            "vi": "A, em không mang ô."
+          },
+          {
+            "speaker": "mori",
+            "jp": "では、 この 傘[かさ]を 貸[か]しますよ。",
+            "vi": "Vậy thầy cho em mượn cái ô này nhé."
+          }
+        ]
+      },
+      "questionVi": "Thầy Mori làm gì cho Mai?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "傘[かさ]を 貸[か]す"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "傘[かさ]を 買[か]って 来[く]る"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "駅[えき]まで 送[おく]る"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-01",
+      "mode": "text",
+      "lesson": 50,
+      "grammarIds": [
+        "teichou-moushimasu"
+      ],
+      "vocabIds": [
+        "shoukin",
+        "oru",
+        "itasu",
+        "kokorokara"
+      ],
+      "origin": "reuse",
+      "from": "dialogue:l50-supiichi#5-6",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l50-supiichi",
+        "from": 5,
+        "to": 6
+      },
+      "questionVi": "Mai định dùng tiền thưởng để làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "両親[りょうしん]を 日本[にほん]へ 呼[よ]ぶ"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "友達[ともだち]と 旅行[りょこう]に 行[い]く"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "国[くに]へ 帰[かえ]る"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "先生[せんせい]に プレゼントを 買[か]う"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-02",
+      "mode": "text",
+      "lesson": 50,
+      "grammarIds": [
+        "tokubetsu-kenjou",
+        "o-shimasu"
+      ],
+      "vocabIds": [
+        "saraishuu",
+        "omeni-kakaru"
+      ],
+      "origin": "reuse",
+      "from": "dialogue:l50-orei#3-5",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l50-orei",
+        "from": 3,
+        "to": 5
+      },
+      "questionVi": "Thứ Sáu tuần sau nữa, Mai sẽ mang gì đến nhà thầy Mori?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "ベトナムの お茶[ちゃ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "ベトナムの コーヒー"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "お礼[れい]の 手紙[てがみ]"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "日本[にほん]の お菓子[かし]"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-03",
+      "mode": "text",
+      "lesson": 50,
+      "grammarIds": [
+        "o-shimasu",
+        "tokubetsu-kenjou"
+      ],
+      "vocabIds": [
+        "mairu",
+        "ukagau-ask",
+        "koro"
+      ],
+      "origin": "reuse",
+      "from": "dialogue:l50-annai#3-5",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "dialogue",
+        "dialogueId": "l50-annai",
+        "from": 3,
+        "to": 5
+      },
+      "questionVi": "Chị Ookawa sẽ dùng gì để giải thích chi tiết về bức tranh?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "地図[ちず]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "写真[しゃしん]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "紙[かみ]"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "本[ほん]"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-04",
+      "mode": "number",
+      "lesson": 50,
+      "grammarIds": [
+        "tokubetsu-kenjou",
+        "o-shimasu"
+      ],
+      "vocabIds": [
+        "ukagau-ask",
+        "bijutsukan",
+        "chiketto",
+        "itasu"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "otoko",
+            "jp": "ちょっと 伺[うかが]いますが、 美術館[びじゅつかん]の チケットは いくらですか。",
+            "vi": "Cho tôi hỏi một chút, vé vào bảo tàng mỹ thuật bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "大人[おとな]は 六百円[ろっぴゃくえん]です。 学生[がくせい]は 三百円[さんびゃくえん]です。",
+            "vi": "Người lớn là 600 yên ạ. Học sinh sinh viên là 300 yên ạ."
+          },
+          {
+            "speaker": "otoko",
+            "jp": "学生[がくせい]です。 一枚[いちまい] お願[ねが]いします。",
+            "vi": "Tôi là sinh viên. Cho tôi một vé ạ."
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "かしこまりました。 すぐ ご用意[ようい]いたします。",
+            "vi": "Vâng ạ. Tôi xin chuẩn bị ngay ạ."
+          }
+        ]
+      },
+      "questionVi": "Người đàn ông phải trả bao nhiêu yên cho vé vào bảo tàng mỹ thuật?",
+      "answerNumber": {
+        "value": 300,
+        "unit": "円"
+      },
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-05",
+      "mode": "text",
+      "lesson": 50,
+      "grammarIds": [
+        "o-shimasu",
+        "teichou-moushimasu"
+      ],
+      "vocabIds": [
+        "kaigi",
+        "shiryou",
+        "meeru",
+        "okurimasu"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "kachou",
+            "jp": "田中[たなか]君[くん]、 あしたの 会議[かいぎ]の 資料[しりょう]は できましたか。",
+            "vi": "Tanaka, tài liệu cuộc họp ngày mai xong chưa cậu?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "はい、 もう 用意[ようい]いたしました。 今[いま]から メールで お送[おく]りします。",
+            "vi": "Vâng, em đã chuẩn bị xong rồi ạ. Bây giờ em sẽ gửi qua email ạ."
+          },
+          {
+            "speaker": "kachou",
+            "jp": "ありがとう。 じゃあ、 午後[ごご] 会議室[かいぎしつ]で 読[よ]みます。",
+            "vi": "Cảm ơn cậu. Vậy buổi chiều tôi sẽ đọc ở phòng họp."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka sẽ làm gì tiếp theo?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "会議室[かいぎしつ]で 資料[しりょう]を 読[よ]む"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "これから 資料[しりょう]を 用意[ようい]する"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "会議室[かいぎしつ]へ 資料[しりょう]を 持[も]って 行[い]く"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "メールで 資料[しりょう]を 送[おく]る"
+        }
+      ],
+      "answerId": "d",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-06",
+      "mode": "text",
+      "lesson": 50,
+      "grammarIds": [
+        "tokubetsu-kenjou"
+      ],
+      "vocabIds": [
+        "ukagau-ask",
+        "irassharu-verb",
+        "jugyou"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません、 ちょっと 伺[うかが]いますが、 森[もり]先生[せんせい]は いらっしゃいますか。",
+            "vi": "Xin lỗi, cho em hỏi một chút ạ, thầy Mori có ở đây không ạ?"
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "すみません、 今[いま] 授業[じゅぎょう]中[ちゅう]です。 四時[よじ]に 研究室[けんきゅうしつ]へ 戻[もど]られます。",
+            "vi": "Xin lỗi, giờ thầy đang có tiết dạy ạ. 4 giờ thầy sẽ quay về phòng nghiên cứu."
+          },
+          {
+            "speaker": "mai",
+            "jp": "わかりました。 では、 四時[よじ]半[はん]に また 伺[うかが]います。",
+            "vi": "Em hiểu rồi ạ. Vậy 4 rưỡi em sẽ lại đến ạ."
+          }
+        ]
+      },
+      "questionVi": "Mai hẹn mấy giờ sẽ quay lại gặp thầy Mori?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "三時[さんじ]半[はん]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "四時[よじ]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "四時[よじ]半[はん]"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "五時[ごじ]"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-07",
+      "mode": "text",
+      "lesson": 50,
+      "grammarIds": [
+        "teichou-moushimasu"
+      ],
+      "vocabIds": [
+        "mousu",
+        "kaisha",
+        "oru"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "uketsuke",
+            "jp": "こんにちは。 きょうは どちらから 来[こ]られましたか。",
+            "vi": "Xin chào. Hôm nay anh đến từ đâu ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "大阪[おおさか]から 参[まい]りました 田中[たなか]と 申[もう]します。 コンピューターの 会社[かいしゃ]で 働[はたら]いて おります。",
+            "vi": "Tôi tên là Tanaka, đến từ Osaka ạ. Tôi đang làm việc ở công ty máy tính."
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "遠[とお]い ところを ありがとう ございます。 こちらへ どうぞ。",
+            "vi": "Cảm ơn anh đã từ xa đến. Xin mời đi lối này."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka đến từ đâu và đang làm việc ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "大阪[おおさか]から 来[き]て、 コンピューターの 会社[かいしゃ]で 働[はたら]いて いる"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "東京[とうきょう]から 来[き]て、 コンピューターの 会社[かいしゃ]で 働[はたら]いて いる"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "大阪[おおさか]から 来[き]て、 銀行[ぎんこう]で 働[はたら]いて いる"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "東京[とうきょう]から 来[き]て、 大学[だいがく]で 働[はたら]いて いる"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c50-08",
+      "mode": "text",
+      "lesson": 50,
+      "grammarIds": [
+        "tokubetsu-kenjou",
+        "o-shimasu"
+      ],
+      "vocabIds": [
+        "jisho",
+        "shashin"
+      ],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "先生[せんせい]、 先週[せんしゅう] お借[か]りした 辞書[じしょ]を お返[かえ]しします。",
+            "vi": "Thưa thầy, em xin trả cuốn từ điển tuần trước em mượn ạ."
+          },
+          {
+            "speaker": "mori",
+            "jp": "ありがとう。 どうぞ コーヒーを 召[め]し上[あ]がって ください。 今[いま] いれましたよ。",
+            "vi": "Cảm ơn em. Mời em dùng cà phê nhé. Thầy vừa pha đấy."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ありがとう ございます。 いただきます。 先生[せんせい]が 撮[と]られた 山[やま]の 写真[しゃしん]を 拝見[はいけん]したいんですが。",
+            "vi": "Em cảm ơn thầy. Em xin phép dùng ạ. Em muốn được xem những bức ảnh núi thầy chụp ạ."
+          },
+          {
+            "speaker": "mori",
+            "jp": "いいですよ。 今[いま] 見[み]せますね。",
+            "vi": "Được chứ. Để thầy cho em xem ngay."
+          }
+        ]
+      },
+      "questionVi": "Mai muốn được thầy Mori cho xem thứ gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "大[おお]きい 辞書[じしょ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "山[やま]の 写真[しゃしん]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "お礼[れい]の 手紙[てがみ]"
+        },
+        {
+          "id": "d",
+          "kind": "text",
+          "jp": "江戸時代[えどじだい]の 絵[え]"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    }
+  ]
 }

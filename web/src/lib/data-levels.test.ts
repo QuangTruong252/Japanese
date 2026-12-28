@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPREHENSION_ITEMS } from './comprehension-data.ts';
 import { DICTATION_SENTENCES } from './dictation.ts';
-import { DRILLS } from './drills-data.ts';
+import { DRILL_LEVELS, DRILLS } from './drills-data.ts';
 import { READING_PASSAGES } from './reading-data.ts';
 import { TRANSLATION_SENTENCES, type TranslationSentence } from './translation-data.ts';
 import type { DictationSentence } from './dictation.ts';
@@ -31,9 +31,10 @@ test('id của năm kho duy nhất xuyên cấp', () => {
   assertUnique('reading', READING_PASSAGES.map((d) => d.id));
 });
 
-test('số phần suy từ dữ liệu: bài 1–3 là 7, 4–25 là 8, 26–50 là 4 khi kho N4 còn trống', () => {
+test('số phần suy từ dữ liệu: bài 1–3 là 7, 4–25 và bài N4 đã có đề luyện là 8, bài N4 còn lại là 4', () => {
+  const released = new Set(DRILL_LEVELS.n4.map((drill) => drill.lesson));
   for (let lesson = 1; lesson <= LAST_LESSON; lesson++) {
-    const expected = lesson <= 3 ? 7 : lesson <= LAST_N5_LESSON ? 8 : 4;
+    const expected = lesson <= 3 ? 7 : lesson <= LAST_N5_LESSON || released.has(lesson) ? 8 : 4;
     assert.equal(expectedLessonPartCount(lesson), expected, `bài ${lesson}`);
   }
 });

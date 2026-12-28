@@ -1,4 +1,4112 @@
 {
   "version": 1,
-  "passages": []
+  "passages": [
+    {
+      "id": "reading-p-chair-choice",
+      "kind": "passage",
+      "titleVi": "Chọn mua ghế cùng chị Ookawa",
+      "sentences": [
+        {
+          "id": "p-chair-choice-1",
+          "jp": "日曜日[にちようび]、 大川[おおかわ]さんと いすを 買[か]いに 行[い]きました。",
+          "vi": "Chủ nhật, mình đi mua ghế với chị Ookawa."
+        },
+        {
+          "id": "p-chair-choice-2",
+          "jp": "店[みせ]に 白[しろ]い いすと 黒[くろ]い いすが ありました。",
+          "vi": "Trong tiệm có một cái ghế trắng và một cái ghế đen."
+        },
+        {
+          "id": "p-chair-choice-3",
+          "jp": "白[しろ]い いすは 新[あたら]しくて、 丈夫[じょうぶ]そうでした。",
+          "vi": "Cái ghế trắng còn mới, trông có vẻ chắc chắn."
+        },
+        {
+          "id": "p-chair-choice-4",
+          "jp": "黒[くろ]い いすは 古[ふる]くて、 あまり 丈夫[じょうぶ]じゃ なさそうでした。",
+          "vi": "Cái ghế đen cũ, trông không chắc chắn lắm."
+        },
+        {
+          "id": "p-chair-choice-5",
+          "jp": "でも 座[すわ]って みたら、 白[しろ]い いすから 変[へん]な 音[おと]が 聞[き]こえて、 今[いま]にも 壊[こわ]れそうでした。",
+          "vi": "Nhưng khi ngồi thử thì thấy có tiếng lạ phát ra từ cái ghế trắng, trông sắp hỏng đến nơi."
+        },
+        {
+          "id": "p-chair-choice-6",
+          "jp": "黒[くろ]い いすは とても 丈夫[じょうぶ]で、 楽[らく]でした。",
+          "vi": "Cái ghế đen thì rất chắc chắn và thoải mái."
+        },
+        {
+          "id": "p-chair-choice-7",
+          "jp": "白[しろ]い いすは 高[たか]くて、 黒[くろ]い いすは 安[やす]かったです。",
+          "vi": "Ghế trắng thì đắt, còn ghế đen thì rẻ."
+        },
+        {
+          "id": "p-chair-choice-8",
+          "jp": "それで、 黒[くろ]い いすを 買[か]って 帰[かえ]りました。",
+          "vi": "Vì vậy mình đã mua cái ghế đen mang về."
+        }
+      ],
+      "vocabUsed": [
+        {
+          "id": "4:nichiyoubi",
+          "ref": "4:nichiyoubi",
+          "lesson": 4,
+          "glossaryId": "gw-4-nichiyoubi"
+        },
+        {
+          "id": "2:isu",
+          "ref": "2:isu",
+          "lesson": 2,
+          "glossaryId": "gw-2-isu"
+        },
+        {
+          "id": "6:kaimasu",
+          "ref": "6:kaimasu",
+          "lesson": 6,
+          "glossaryId": "gw-6-kaimasu"
+        },
+        {
+          "id": "5:ikimasu",
+          "ref": "5:ikimasu",
+          "lesson": 5,
+          "glossaryId": "gw-5-ikimasu"
+        },
+        {
+          "id": "6:mise",
+          "ref": "6:mise",
+          "lesson": 6,
+          "glossaryId": "gw-6-mise"
+        },
+        {
+          "id": "8:shiroi",
+          "ref": "8:shiroi",
+          "lesson": 8,
+          "glossaryId": "gw-8-shiroi"
+        },
+        {
+          "id": "8:kuroi",
+          "ref": "8:kuroi",
+          "lesson": 8,
+          "glossaryId": "gw-8-kuroi"
+        },
+        {
+          "id": "10:arimasu",
+          "ref": "10:arimasu",
+          "lesson": 10,
+          "glossaryId": "gw-10-arimasu"
+        },
+        {
+          "id": "8:atarashii",
+          "ref": "8:atarashii",
+          "lesson": 8,
+          "glossaryId": "gw-8-atarashii"
+        },
+        {
+          "id": "42:joubu",
+          "ref": "42:joubu",
+          "lesson": 42,
+          "glossaryId": "gw-42-joubu"
+        },
+        {
+          "id": "8:furui",
+          "ref": "8:furui",
+          "lesson": 8,
+          "glossaryId": "gw-8-furui"
+        },
+        {
+          "id": "8:amari",
+          "ref": "8:amari",
+          "lesson": 8,
+          "glossaryId": "gw-8-amari"
+        },
+        {
+          "id": "19:demo",
+          "ref": "19:demo",
+          "lesson": 19,
+          "glossaryId": "gw-19-demo"
+        },
+        {
+          "id": "14:suwarimasu",
+          "ref": "14:suwarimasu",
+          "lesson": 14,
+          "glossaryId": "gw-14-suwarimasu"
+        },
+        {
+          "id": "43:hen",
+          "ref": "43:hen",
+          "lesson": 43,
+          "glossaryId": "gw-43-hen"
+        },
+        {
+          "id": "23:oto",
+          "ref": "23:oto",
+          "lesson": 23,
+          "glossaryId": "gw-23-oto"
+        },
+        {
+          "id": "27:kikoeru",
+          "ref": "27:kikoeru",
+          "lesson": 27,
+          "glossaryId": "gw-27-kikoeru"
+        },
+        {
+          "id": "43:imanimo",
+          "ref": "43:imanimo",
+          "lesson": 43,
+          "glossaryId": "gw-43-imanimo"
+        },
+        {
+          "id": "29:kowareru",
+          "ref": "29:kowareru",
+          "lesson": 29,
+          "glossaryId": "gw-29-kowareru"
+        },
+        {
+          "id": "8:totemo",
+          "ref": "8:totemo",
+          "lesson": 8,
+          "glossaryId": "gw-8-totemo"
+        },
+        {
+          "id": "43:raku",
+          "ref": "43:raku",
+          "lesson": 43,
+          "glossaryId": "gw-43-raku"
+        },
+        {
+          "id": "8:takai",
+          "ref": "8:takai",
+          "lesson": 8,
+          "glossaryId": "gw-8-takai"
+        },
+        {
+          "id": "8:yasui",
+          "ref": "8:yasui",
+          "lesson": 8,
+          "glossaryId": "gw-8-yasui"
+        },
+        {
+          "id": "28:sorede",
+          "ref": "28:sorede",
+          "lesson": 28,
+          "glossaryId": "gw-28-sorede"
+        },
+        {
+          "id": "5:kaerimasu",
+          "ref": "5:kaerimasu",
+          "lesson": 5,
+          "glossaryId": "gw-5-kaerimasu"
+        }
+      ],
+      "grammarUsed": [
+        {
+          "id": "43:sou-desu-adj",
+          "glossaryId": "gg-43-sou-desu-adj"
+        },
+        {
+          "id": "43:sou-desu-verb",
+          "glossaryId": "gg-43-sou-desu-verb"
+        },
+        {
+          "id": "13:ni-ikimasu",
+          "glossaryId": "gg-13-ni-ikimasu"
+        },
+        {
+          "id": "14:forma-te",
+          "glossaryId": "gg-14-forma-te"
+        },
+        {
+          "id": "40:te-mimasu",
+          "glossaryId": "gg-40-te-mimasu"
+        },
+        {
+          "id": "25:tara-temporal",
+          "glossaryId": "gg-25-tara-temporal"
+        },
+        {
+          "id": "16:te-encadenar",
+          "glossaryId": "gg-16-te-encadenar"
+        },
+        {
+          "id": "12:pasado-adjetivo-i",
+          "glossaryId": "gg-12-pasado-adjetivo-i"
+        },
+        {
+          "id": "4:verbos-masu",
+          "glossaryId": "gg-4-verbos-masu"
+        },
+        {
+          "id": "4:to",
+          "glossaryId": "gg-4-to"
+        },
+        {
+          "id": "5:to-persona",
+          "glossaryId": "gg-5-to-persona"
+        },
+        {
+          "id": "6:o-transitivo",
+          "glossaryId": "gg-6-o-transitivo"
+        },
+        {
+          "id": "10:arimasu-imasu",
+          "glossaryId": "gg-10-arimasu-imasu"
+        },
+        {
+          "id": "12:pasado-nominal",
+          "glossaryId": "gg-12-pasado-nominal"
+        },
+        {
+          "id": "8:totemo-amari",
+          "glossaryId": "gg-8-totemo-amari"
+        }
+      ],
+      "coverage": {
+        "version": 2,
+        "vocab": {
+          "totalTypes": 25,
+          "byLesson": {
+            "2": 1,
+            "4": 1,
+            "5": 2,
+            "6": 2,
+            "8": 8,
+            "10": 1,
+            "14": 1,
+            "19": 1,
+            "23": 1,
+            "27": 1,
+            "28": 1,
+            "29": 1,
+            "42": 1,
+            "43": 3
+          },
+          "unknownTypes": 0
+        },
+        "grammar": {
+          "totalTypes": 15,
+          "byLesson": {
+            "4": 2,
+            "5": 1,
+            "6": 1,
+            "8": 1,
+            "10": 1,
+            "12": 2,
+            "13": 1,
+            "14": 1,
+            "16": 1,
+            "25": 1,
+            "40": 1,
+            "43": 2
+          },
+          "unknownTypes": 0
+        }
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "promptVi": "Lúc mới nhìn ở trong tiệm, cái ghế đen trông thế nào?",
+          "options": [
+            {
+              "id": "q1-a",
+              "textVi": "Trông chắc chắn"
+            },
+            {
+              "id": "q1-b",
+              "textVi": "Trông không chắc chắn"
+            },
+            {
+              "id": "q1-c",
+              "textVi": "Trông sắp hỏng"
+            }
+          ],
+          "correctOptionId": "q1-b",
+          "explanationVi": "Câu 4: 黒い いすは 古くて、 あまり 丈夫じゃ なさそうでした — ghế đen cũ nên lúc mới nhìn trông không chắc chắn lắm. \"Trông chắc chắn\" là ghế trắng lúc mới nhìn (câu 3), \"sắp hỏng\" là ghế trắng sau khi ngồi thử (câu 5).",
+          "evidenceSentenceIds": [
+            "p-chair-choice-4"
+          ]
+        },
+        {
+          "id": "q2",
+          "promptVi": "Sau khi ngồi thử, người viết thấy cái ghế trắng thế nào?",
+          "options": [
+            {
+              "id": "q2-a",
+              "textVi": "Chắc chắn"
+            },
+            {
+              "id": "q2-b",
+              "textVi": "Thoải mái"
+            },
+            {
+              "id": "q2-c",
+              "textVi": "Sắp hỏng"
+            }
+          ],
+          "correctOptionId": "q2-c",
+          "explanationVi": "Câu 5: 座って みたら、 白い いすから 変な 音が 聞こえて、 今にも 壊れそうでした — ngồi thử thì thấy ghế trắng phát ra tiếng lạ và sắp hỏng. \"Chắc chắn\" và \"thoải mái\" là nhận xét về ghế đen sau khi ngồi thử (câu 6).",
+          "evidenceSentenceIds": [
+            "p-chair-choice-5"
+          ]
+        },
+        {
+          "id": "q3",
+          "promptVi": "Cái ghế người viết mua có đặc điểm nào?",
+          "options": [
+            {
+              "id": "q3-a",
+              "textVi": "Giá rẻ"
+            },
+            {
+              "id": "q3-b",
+              "textVi": "Còn mới"
+            },
+            {
+              "id": "q3-c",
+              "textVi": "Giá cao"
+            }
+          ],
+          "correctOptionId": "q3-a",
+          "explanationVi": "Câu 8: Người viết mua ghế đen; câu 7: 黒い いすは 安かったです — ghế đen rẻ. \"Còn mới\" (câu 3) và \"giá cao\" (câu 7) đều là của ghế trắng.",
+          "evidenceSentenceIds": [
+            "p-chair-choice-7",
+            "p-chair-choice-8"
+          ]
+        }
+      ],
+      "source": {
+        "kind": "original",
+        "materialIds": [
+          "4:nichiyoubi",
+          "2:isu",
+          "6:kaimasu",
+          "5:ikimasu",
+          "6:mise",
+          "8:shiroi",
+          "8:kuroi",
+          "10:arimasu",
+          "8:atarashii",
+          "42:joubu",
+          "8:furui",
+          "8:amari",
+          "19:demo",
+          "14:suwarimasu",
+          "43:hen",
+          "23:oto",
+          "27:kikoeru",
+          "43:imanimo",
+          "29:kowareru",
+          "8:totemo",
+          "43:raku",
+          "8:takai",
+          "8:yasui",
+          "28:sorede",
+          "5:kaerimasu",
+          "43:sou-desu-adj",
+          "43:sou-desu-verb",
+          "13:ni-ikimasu",
+          "14:forma-te",
+          "40:te-mimasu",
+          "25:tara-temporal",
+          "16:te-encadenar",
+          "12:pasado-adjetivo-i",
+          "4:verbos-masu",
+          "4:to",
+          "5:to-persona",
+          "6:o-transitivo",
+          "10:arimasu-imasu",
+          "12:pasado-nominal",
+          "8:totemo-amari"
+        ]
+      },
+      "glossary": [
+        {
+          "id": "gw-4-nichiyoubi",
+          "kind": "word",
+          "labelJp": "日曜日[にちようび]",
+          "reading": "にちようび",
+          "meaningsVi": [
+            "chủ nhật"
+          ],
+          "exampleJp": "日曜日[にちようび]は 休[やす]みです。",
+          "exampleVi": "Chủ nhật là ngày nghỉ.",
+          "vocabRef": {
+            "lesson": 4,
+            "wordId": "nichiyoubi"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/sunday-sun-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Tờ lịch vẽ hình mặt trời rực rỡ biểu thị Chủ nhật."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 0,
+              "end": 3,
+              "text": "日曜日"
+            }
+          ]
+        },
+        {
+          "id": "gw-2-isu",
+          "kind": "word",
+          "labelJp": "いす",
+          "reading": "いす",
+          "meaningsVi": [
+            "ghế"
+          ],
+          "exampleJp": "この いすは 私[わたし]のです。",
+          "exampleVi": "Cái ghế này là của tôi.",
+          "vocabRef": {
+            "lesson": 2,
+            "wordId": "isu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/chair-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một chiếc ghế gỗ màu xanh sage có tựa lưng và bốn chân."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 11,
+              "end": 13,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 6,
+              "end": 8,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 13,
+              "end": 15,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-3",
+              "start": 3,
+              "end": 5,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 3,
+              "end": 5,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 15,
+              "end": 17,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 3,
+              "end": 5,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 3,
+              "end": 5,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 15,
+              "end": 17,
+              "text": "いす"
+            },
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 8,
+              "end": 10,
+              "text": "いす"
+            }
+          ]
+        },
+        {
+          "id": "gw-6-kaimasu",
+          "kind": "word",
+          "labelJp": "買[か]う",
+          "reading": "かう",
+          "meaningsVi": [
+            "mua"
+          ],
+          "exampleJp": "スーパーで 時計[とけい]を 買[か]いました。",
+          "exampleVi": "Tôi đã mua đồng hồ ở siêu thị.",
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "kaimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/buying-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái trả tiền mua đồ ở quầy."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 15,
+              "end": 17,
+              "text": "買い"
+            },
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 12,
+              "end": 15,
+              "text": "買って"
+            }
+          ]
+        },
+        {
+          "id": "gw-5-ikimasu",
+          "kind": "word",
+          "labelJp": "行[い]く",
+          "reading": "いく",
+          "meaningsVi": [
+            "đi"
+          ],
+          "exampleJp": "明日[あした] 学校[がっこう]へ 行[い]きます。",
+          "exampleVi": "Ngày mai tôi đi đến trường.",
+          "vocabRef": {
+            "lesson": 5,
+            "wordId": "ikimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/walking-to-station-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai đi bộ về phía nhà ga ở phía xa."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 19,
+              "end": 24,
+              "text": "行きました"
+            }
+          ]
+        },
+        {
+          "id": "gw-6-mise",
+          "kind": "word",
+          "labelJp": "店[みせ]",
+          "reading": "みせ",
+          "meaningsVi": [
+            "cửa hàng, tiệm"
+          ],
+          "exampleJp": "あの 店[みせ]で 買[か]いました。",
+          "exampleVi": "Tôi đã mua ở cửa hàng kia.",
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "mise"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/shop-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cửa tiệm nhỏ có rèm noren trước cửa."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 0,
+              "end": 1,
+              "text": "店"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-shiroi",
+          "kind": "word",
+          "labelJp": "白[しろ]い",
+          "reading": "しろい",
+          "meaningsVi": [
+            "trắng"
+          ],
+          "exampleJp": "白[しろ]い シャツを 買[か]いました。",
+          "exampleVi": "Tôi đã mua áo sơ mi trắng.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "shiroi"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/white-shirt-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một chiếc áo sơ mi trắng."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 3,
+              "end": 5,
+              "text": "白い"
+            },
+            {
+              "sentenceId": "p-chair-choice-3",
+              "start": 0,
+              "end": 2,
+              "text": "白い"
+            },
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 12,
+              "end": 14,
+              "text": "白い"
+            },
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 0,
+              "end": 2,
+              "text": "白い"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-kuroi",
+          "kind": "word",
+          "labelJp": "黒[くろ]い",
+          "reading": "くろい",
+          "meaningsVi": [
+            "đen"
+          ],
+          "exampleJp": "黒[くろ]い 靴[くつ]ですね。",
+          "exampleVi": "Đôi giày màu đen nhỉ.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "kuroi"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/black-shoes-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một đôi giày màu đen."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 10,
+              "end": 12,
+              "text": "黒い"
+            },
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 0,
+              "end": 2,
+              "text": "黒い"
+            },
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 0,
+              "end": 2,
+              "text": "黒い"
+            },
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 12,
+              "end": 14,
+              "text": "黒い"
+            },
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 5,
+              "end": 7,
+              "text": "黒い"
+            }
+          ]
+        },
+        {
+          "id": "gw-10-arimasu",
+          "kind": "word",
+          "labelJp": "ある",
+          "reading": "ある",
+          "meaningsVi": [
+            "ở, có (dành cho đồ vật vô tri)"
+          ],
+          "exampleJp": "机[つくえ]の 上[うえ]に 本[ほん]が あります。",
+          "exampleVi": "Trên bàn có cuốn sách.",
+          "vocabRef": {
+            "lesson": 10,
+            "wordId": "arimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/items-on-desk-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cuốn sổ và chiếc cốc đặt ngay ngắn trên mặt bàn gỗ, biểu thị đồ vật có ở trên bàn."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 17,
+              "end": 22,
+              "text": "ありました"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-atarashii",
+          "kind": "word",
+          "labelJp": "新[あたら]しい",
+          "reading": "あたらしい",
+          "meaningsVi": [
+            "mới"
+          ],
+          "exampleJp": "新[あたら]しい パソコンを 買[か]いました。",
+          "exampleVi": "Tôi đã mua máy tính mới.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "atarashii"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/new-laptop-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một máy tính mới đang được mở khỏi hộp trống."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-3",
+              "start": 7,
+              "end": 11,
+              "text": "新しくて"
+            }
+          ]
+        },
+        {
+          "id": "gw-42-joubu",
+          "kind": "word",
+          "labelJp": "丈夫[じょうぶ][な]",
+          "reading": "じょうぶ",
+          "meaningsVi": [
+            "bền, chắc; khỏe mạnh"
+          ],
+          "exampleJp": "この かばんは 軽[かる]くて、 丈夫[じょうぶ]です。",
+          "exampleVi": "Cái cặp này nhẹ mà bền.",
+          "vocabRef": {
+            "lesson": 42,
+            "wordId": "joubu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-3",
+              "start": 13,
+              "end": 15,
+              "text": "丈夫"
+            },
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 16,
+              "end": 18,
+              "text": "丈夫"
+            },
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 11,
+              "end": 13,
+              "text": "丈夫"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-furui",
+          "kind": "word",
+          "labelJp": "古[ふる]い",
+          "reading": "ふるい",
+          "meaningsVi": [
+            "cũ"
+          ],
+          "exampleJp": "この 時計[とけい]は 古[ふる]いです。",
+          "exampleVi": "Cái đồng hồ này cũ.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "furui"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/old-clock-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một chiếc đồng hồ gỗ cũ với lớp sơn đã mòn."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 7,
+              "end": 10,
+              "text": "古くて"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-amari",
+          "kind": "word",
+          "labelJp": "あまり",
+          "reading": "あまり",
+          "meaningsVi": [
+            "không... lắm (đi với phủ định)"
+          ],
+          "exampleJp": "この カメラは あまり よくないです。",
+          "exampleVi": "Cái máy ảnh này không tốt lắm.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "amari"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/not-very-good-camera-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Người cầm chiếc máy ảnh với nét mặt hơi thất vọng, xua tay: không tốt lắm."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 12,
+              "end": 15,
+              "text": "あまり"
+            }
+          ]
+        },
+        {
+          "id": "gw-19-demo",
+          "kind": "word",
+          "labelJp": "でも",
+          "reading": "でも",
+          "meaningsVi": [
+            "nhưng mà"
+          ],
+          "exampleJp": "この カメラは 小[ちい]さいです。でも、高[たか]いです。",
+          "exampleVi": "Cái máy ảnh này nhỏ. Nhưng mà đắt.",
+          "vocabRef": {
+            "lesson": 19,
+            "wordId": "demo"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/contrast-small-camera-price-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chiếc máy ảnh nhỏ xíu nhưng bên cạnh là biểu tượng giá tiền đắt đỏ đối lập."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 0,
+              "end": 2,
+              "text": "でも"
+            }
+          ]
+        },
+        {
+          "id": "gw-14-suwarimasu",
+          "kind": "word",
+          "labelJp": "座[すわ]る",
+          "reading": "すわる",
+          "meaningsVi": [
+            "ngồi [xuống ghế]"
+          ],
+          "exampleJp": "いすに 座[すわ]ってください。",
+          "exampleVi": "Xin hãy ngồi xuống ghế.",
+          "vocabRef": {
+            "lesson": 14,
+            "wordId": "suwarimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/sitting-down-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Người đang ngồi xuống ghế."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 3,
+              "end": 6,
+              "text": "座って"
+            }
+          ]
+        },
+        {
+          "id": "gw-43-hen",
+          "kind": "word",
+          "labelJp": "変[へん][な]",
+          "reading": "へん",
+          "meaningsVi": [
+            "kỳ lạ"
+          ],
+          "exampleJp": "台所[だいどころ]から 変[へん]な 音[おと]が します。",
+          "exampleVi": "Trong bếp có tiếng động lạ.",
+          "vocabRef": {
+            "lesson": 43,
+            "wordId": "hen"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 20,
+              "end": 21,
+              "text": "変"
+            }
+          ]
+        },
+        {
+          "id": "gw-23-oto",
+          "kind": "word",
+          "labelJp": "音[おと]",
+          "reading": "おと",
+          "meaningsVi": [
+            "âm thanh, tiếng động"
+          ],
+          "exampleJp": "隣[となり]の 部屋[へや]の 音[おと]が うるさいです。",
+          "exampleVi": "Âm thanh từ phòng bên cạnh thật ồn ào.",
+          "vocabRef": {
+            "lesson": 23,
+            "wordId": "oto"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/sound-waves-speaker-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chiếc loa để bàn phát ra các đường sóng âm thanh."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 23,
+              "end": 24,
+              "text": "音"
+            }
+          ]
+        },
+        {
+          "id": "gw-27-kikoeru",
+          "kind": "word",
+          "labelJp": "聞[き]こえる[音[おと]が〜]",
+          "reading": "きこえる",
+          "meaningsVi": [
+            "nghe thấy [âm thanh]"
+          ],
+          "exampleJp": "隣[となり]の 部屋[へや]から テレビの 音[おと]が 聞[き]こえます。",
+          "exampleVi": "Nghe thấy tiếng tivi từ phòng bên cạnh.",
+          "vocabRef": {
+            "lesson": 27,
+            "wordId": "kikoeru"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/be-audible-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Nghe thấy tiếng tivi từ phòng bên cạnh."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 26,
+              "end": 30,
+              "text": "聞こえて"
+            }
+          ]
+        },
+        {
+          "id": "gw-43-imanimo",
+          "kind": "word",
+          "labelJp": "今[いま]にも",
+          "reading": "いまにも",
+          "meaningsVi": [
+            "(sắp) đến nơi rồi"
+          ],
+          "exampleJp": "今[いま]にも 雨[あめ]が 降[ふ]りそうです。",
+          "exampleVi": "Trời sắp mưa đến nơi rồi.",
+          "vocabRef": {
+            "lesson": 43,
+            "wordId": "imanimo"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 32,
+              "end": 35,
+              "text": "今にも"
+            }
+          ]
+        },
+        {
+          "id": "gw-29-kowareru",
+          "kind": "word",
+          "labelJp": "壊[こわ]れる[いすが〜]",
+          "reading": "こわれる",
+          "meaningsVi": [
+            "hỏng, gãy [ghế]"
+          ],
+          "exampleJp": "その いすは 壊[こわ]れて いますから、 座[すわ]らないでください。",
+          "exampleVi": "Cái ghế đó hỏng rồi nên đừng ngồi.",
+          "vocabRef": {
+            "lesson": 29,
+            "wordId": "kowareru"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/break-to-be-broken-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cái ghế đó hỏng rồi nên đừng ngồi."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 36,
+              "end": 38,
+              "text": "壊れ"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-totemo",
+          "kind": "word",
+          "labelJp": "とても",
+          "reading": "とても",
+          "meaningsVi": [
+            "rất"
+          ],
+          "exampleJp": "この ケーキは とても おいしいです。",
+          "exampleVi": "Cái bánh kem này rất ngon.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "totemo"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/very-delicious-expression-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai nếm miếng bánh kem, mắt sáng ngời ôm má khen rất ngon."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 7,
+              "end": 10,
+              "text": "とても"
+            }
+          ]
+        },
+        {
+          "id": "gw-43-raku",
+          "kind": "word",
+          "labelJp": "楽[らく][な]",
+          "reading": "らく",
+          "meaningsVi": [
+            "nhàn, thoải mái"
+          ],
+          "exampleJp": "この いすは 楽[らく]です。",
+          "exampleVi": "Cái ghế này ngồi thoải mái.",
+          "vocabRef": {
+            "lesson": 43,
+            "wordId": "raku"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 16,
+              "end": 17,
+              "text": "楽"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-takai",
+          "kind": "word",
+          "labelJp": "高[たか]い",
+          "reading": "たかい",
+          "meaningsVi": [
+            "đắt, cao"
+          ],
+          "exampleJp": "この 本[ほん]は 高[たか]いです。",
+          "exampleVi": "Cuốn sách này đắt.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "takai"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/tall-tower-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Tòa tháp rất cao bên cạnh ngôi nhà nhỏ."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 7,
+              "end": 10,
+              "text": "高くて"
+            }
+          ]
+        },
+        {
+          "id": "gw-8-yasui",
+          "kind": "word",
+          "labelJp": "安[やす]い",
+          "reading": "やすい",
+          "meaningsVi": [
+            "rẻ"
+          ],
+          "exampleJp": "その かばんは 安[やす]いです。",
+          "exampleVi": "Cái cặp đó thì rẻ.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "yasui"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/cheap-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Sạp trái cây có thẻ giảm giá."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 19,
+              "end": 23,
+              "text": "安かった"
+            }
+          ]
+        },
+        {
+          "id": "gw-28-sorede",
+          "kind": "word",
+          "labelJp": "それで",
+          "reading": "それで",
+          "meaningsVi": [
+            "vì thế, cho nên"
+          ],
+          "exampleJp": "きのう 熱[ねつ]が ありました。 それで、 会社[かいしゃ]を 休[やす]みました。",
+          "exampleVi": "Hôm qua tôi bị sốt. Vì thế tôi đã nghỉ làm.",
+          "vocabRef": {
+            "lesson": 28,
+            "wordId": "sorede"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 0,
+              "end": 3,
+              "text": "それで"
+            }
+          ]
+        },
+        {
+          "id": "gw-5-kaerimasu",
+          "kind": "word",
+          "labelJp": "帰[かえ]る",
+          "reading": "かえる",
+          "meaningsVi": [
+            "về, trở về"
+          ],
+          "exampleJp": "今日[きょう] うちへ 帰[かえ]ります。",
+          "exampleVi": "Hôm nay tôi về nhà.",
+          "vocabRef": {
+            "lesson": 5,
+            "wordId": "kaerimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/going-home-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái về đến nhà, bước qua cửa vào buổi tối."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 16,
+              "end": 21,
+              "text": "帰りました"
+            }
+          ]
+        },
+        {
+          "id": "gg-43-sou-desu-adj",
+          "kind": "grammar",
+          "labelJp": "A そうです",
+          "meaningsVi": [
+            "A そうです — Trông có vẻ"
+          ],
+          "exampleJp": "わあ、 おいしそうですね。",
+          "exampleVi": "Ôi, trông ngon quá.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-3",
+              "start": 13,
+              "end": 20,
+              "text": "丈夫そうでした"
+            },
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 21,
+              "end": 28,
+              "text": "なさそうでした"
+            }
+          ]
+        },
+        {
+          "id": "gg-43-sou-desu-verb",
+          "kind": "grammar",
+          "labelJp": "V そうです",
+          "meaningsVi": [
+            "V そうです — Sắp … đến nơi, có vẻ sẽ"
+          ],
+          "exampleJp": "今[いま]にも 木[き]が 倒[たお]れそうです。",
+          "exampleVi": "Cái cây sắp đổ đến nơi rồi.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 36,
+              "end": 43,
+              "text": "壊れそうでした"
+            }
+          ]
+        },
+        {
+          "id": "gg-13-ni-ikimasu",
+          "kind": "grammar",
+          "labelJp": "địa điểm へ V (thể ます)／N に 行[い]きます／来[き]ます／帰[かえ]ります",
+          "meaningsVi": [
+            "địa điểm へ V (thể ます)／N に 行きます／来ます／帰ります — Mục đích di chuyển"
+          ],
+          "exampleJp": "神戸[こうべ]へインド 料理[りょうり]を 食[た]べに 行[い]きます。",
+          "exampleVi": "Tôi đi Kobe để ăn món ăn Ấn Độ.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 15,
+              "end": 24,
+              "text": "買いに 行きました"
+            }
+          ]
+        },
+        {
+          "id": "gg-14-forma-te",
+          "kind": "grammar",
+          "labelJp": "書[か]きます→書[か]いて ／ 飲[の]みます→飲[の]んで ／ 食[た]べます→食[た]べて ／ します→して",
+          "meaningsVi": [
+            "Cách chia thể て (Te) của động từ"
+          ],
+          "exampleJp": "ちょっと 待[ま]って。",
+          "exampleVi": "Đợi một chút.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 3,
+              "end": 6,
+              "text": "座って"
+            }
+          ]
+        },
+        {
+          "id": "gg-40-te-mimasu",
+          "kind": "grammar",
+          "labelJp": "V て みます",
+          "meaningsVi": [
+            "V て みます — Thử làm xem sao"
+          ],
+          "exampleJp": "新[あたら]しい 炊飯器[すいはんき]を 使[つか]って みました。",
+          "exampleVi": "Tôi đã dùng thử nồi cơm điện mới.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 3,
+              "end": 10,
+              "text": "座って みたら"
+            }
+          ]
+        },
+        {
+          "id": "gg-25-tara-temporal",
+          "kind": "grammar",
+          "labelJp": "V1 たら、V2",
+          "meaningsVi": [
+            "V たら、〜 — «Làm V xong thì thấy…» (ở đây: ngồi thử rồi thì thấy)"
+          ],
+          "exampleJp": "国[くに]へ 帰[かえ]ったら、 父[ちち]の 会社[かいしゃ]で 働[はたら]きます。",
+          "exampleVi": "Về nước rồi, tôi sẽ làm việc ở công ty của bố.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 7,
+              "end": 10,
+              "text": "みたら"
+            }
+          ]
+        },
+        {
+          "id": "gg-16-te-encadenar",
+          "kind": "grammar",
+          "labelJp": "V1 て、V2 て、… ／ A-い → 〜くて ／ A-な[な] → 〜で",
+          "meaningsVi": [
+            "V て、V て… ／ A-くて ／ A-で — Nối nhiều việc, nhiều tính chất"
+          ],
+          "exampleJp": "日曜日[にちようび]は 買[か]い物[もの]して、 映画[えいが]を 見[み]ました。",
+          "exampleVi": "Chủ nhật tôi đi mua sắm rồi xem phim.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-3",
+              "start": 7,
+              "end": 11,
+              "text": "新しくて"
+            },
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 7,
+              "end": 10,
+              "text": "古くて"
+            },
+            {
+              "sentenceId": "p-chair-choice-5",
+              "start": 26,
+              "end": 30,
+              "text": "聞こえて"
+            },
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 11,
+              "end": 14,
+              "text": "丈夫で"
+            },
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 7,
+              "end": 10,
+              "text": "高くて"
+            },
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 12,
+              "end": 21,
+              "text": "買って 帰りました"
+            }
+          ]
+        },
+        {
+          "id": "gg-12-pasado-adjetivo-i",
+          "kind": "grammar",
+          "labelJp": "A-い → 〜かったです ／ 〜くなかったです",
+          "meaningsVi": [
+            "A-い → 〜かったです ／ 〜くなかったです — Nói chuyện đã qua với tính từ đuôi い"
+          ],
+          "exampleJp": "旅行[りょこう]は 楽[たの]しかったです。",
+          "exampleVi": "Chuyến du lịch rất vui.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-7",
+              "start": 19,
+              "end": 23,
+              "text": "安かった"
+            }
+          ]
+        },
+        {
+          "id": "gg-4-verbos-masu",
+          "kind": "grammar",
+          "labelJp": "V ます ／ V ません ／ V ました ／ V ませんでした",
+          "meaningsVi": [
+            "Vます／Vません／Vました／Vませんでした — Động từ lịch sự"
+          ],
+          "exampleJp": "毎日[まいにち] 勉強[べんきょう]します。",
+          "exampleVi": "Hằng ngày tôi học bài.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 19,
+              "end": 24,
+              "text": "行きました"
+            },
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 17,
+              "end": 22,
+              "text": "ありました"
+            },
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 16,
+              "end": 21,
+              "text": "帰りました"
+            }
+          ]
+        },
+        {
+          "id": "gg-4-to",
+          "kind": "grammar",
+          "labelJp": "N1 と N2",
+          "meaningsVi": [
+            "N1 と N2 — Nối hai danh từ: «và»"
+          ],
+          "exampleJp": "休[やす]みは 土曜日[どようび]と 日曜日[にちようび]です。",
+          "exampleVi": "Ngày nghỉ là thứ Bảy và Chủ nhật.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 3,
+              "end": 9,
+              "text": "白い いすと"
+            }
+          ]
+        },
+        {
+          "id": "gg-5-to-persona",
+          "kind": "grammar",
+          "labelJp": "người と V",
+          "meaningsVi": [
+            "Người と V — Làm cùng ai"
+          ],
+          "exampleJp": "家族[かぞく]と 日本[にほん]へ 来[き]ました。",
+          "exampleVi": "Tôi đã đến Nhật Bản cùng với gia đình.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 5,
+              "end": 10,
+              "text": "大川さんと"
+            }
+          ]
+        },
+        {
+          "id": "gg-6-o-transitivo",
+          "kind": "grammar",
+          "labelJp": "N を V",
+          "meaningsVi": [
+            "N を V — Ăn gì, uống gì, xem gì…"
+          ],
+          "exampleJp": "パンを 食[た]べます。",
+          "exampleVi": "Tôi ăn bánh mì.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 11,
+              "end": 14,
+              "text": "いすを"
+            },
+            {
+              "sentenceId": "p-chair-choice-8",
+              "start": 8,
+              "end": 11,
+              "text": "いすを"
+            }
+          ]
+        },
+        {
+          "id": "gg-10-arimasu-imasu",
+          "kind": "grammar",
+          "labelJp": "N が あります (đồ vật) ／ N が います (người/động vật)",
+          "meaningsVi": [
+            "N が あります ／ います — Có đồ vật, có người"
+          ],
+          "exampleJp": "机[つくえ]の 上[うえ]に 写真[しゃしん]があります。",
+          "exampleVi": "Trên bàn có một bức ảnh.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-2",
+              "start": 13,
+              "end": 22,
+              "text": "いすが ありました"
+            }
+          ]
+        },
+        {
+          "id": "gg-12-pasado-nominal",
+          "kind": "grammar",
+          "labelJp": "N／A-な でした ／ じゃありませんでした",
+          "meaningsVi": [
+            "N ／ A-な でした — Nói chuyện đã qua với danh từ, tính từ đuôi な"
+          ],
+          "exampleJp": "きのうは 雨[あめ]でした。",
+          "exampleVi": "Hôm qua trời mưa.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 16,
+              "end": 20,
+              "text": "楽でした"
+            }
+          ]
+        },
+        {
+          "id": "gg-8-totemo-amari",
+          "kind": "grammar",
+          "labelJp": "とても A ／ あまり A (phủ định)",
+          "meaningsVi": [
+            "とても ／ あまり — «Rất …» và «không … lắm»"
+          ],
+          "exampleJp": "この 町[まち]はとてもにぎやかです。",
+          "exampleVi": "Thị trấn này rất nhộn nhịp.",
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-4",
+              "start": 12,
+              "end": 18,
+              "text": "あまり 丈夫"
+            },
+            {
+              "sentenceId": "p-chair-choice-6",
+              "start": 7,
+              "end": 13,
+              "text": "とても 丈夫"
+            }
+          ]
+        },
+        {
+          "id": "gn-大川",
+          "kind": "name",
+          "labelJp": "大川[おおかわ]",
+          "meaningsVi": [
+            "Ookawa — tên người"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-chair-choice-1",
+              "start": 5,
+              "end": 7,
+              "text": "大川"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "method": "ai-multilayer",
+        "layers": [
+          {
+            "layer": 1,
+            "status": "passed",
+            "note": "scripts/build-reading.mjs check --level n4 không còn lỗi"
+          },
+          {
+            "layer": 2,
+            "status": "passed",
+            "note": "đạt ở lượt duyệt lại sau khi sửa"
+          },
+          {
+            "layer": 3,
+            "status": "passed",
+            "note": "đã sửa nhãn và nghĩa ngữ cảnh của たら theo lượt duyệt lại"
+          },
+          {
+            "layer": 4,
+            "status": "passed",
+            "note": "có bài: khớp khóa 3/3; đoán mù một model đúng 1/3"
+          },
+          {
+            "layer": 5,
+            "status": "passed",
+            "note": "đạt ở lượt duyệt lại sau khi sửa"
+          }
+        ],
+        "models": [
+          "claude-sonnet-5-5 (soạn)",
+          "gemini-4-neon (duyệt lớp 2, 3, 5)",
+          "gpt-6.1-sol (duyệt lại lớp 2–5 sau khi sửa)",
+          "claude-opus-5-6 (điều phối, sửa theo review)",
+          "scripts/build-reading.mjs check (lớp 1)"
+        ],
+        "date": "2026-12-28",
+        "nativeReviewed": false
+      }
+    },
+    {
+      "id": "reading-p-thank-you-letter",
+      "kind": "passage",
+      "titleVi": "Thư cảm ơn thầy Mori của Mai",
+      "source": {
+        "kind": "original",
+        "materialIds": [
+          "50:o-shimasu",
+          "50:tokubetsu-kenjou",
+          "50:teichou-moushimasu"
+        ]
+      },
+      "sentences": [
+        {
+          "id": "p-thank-you-letter-1",
+          "jp": "森[もり]先生[せんせい]、 お元気[げんき]で いらっしゃいますか。",
+          "vi": "Thưa thầy Mori, thầy có khỏe không ạ?",
+          "group": 1
+        },
+        {
+          "id": "p-thank-you-letter-2",
+          "jp": "いつも 応援[おうえん]して くださって、 心[こころ]から 感謝[かんしゃ]いたします。",
+          "vi": "Em xin chân thành cảm ơn thầy đã luôn ủng hộ em ạ.",
+          "group": 1
+        },
+        {
+          "id": "p-thank-you-letter-3",
+          "jp": "おかげさまで、 スピーチで 優勝[ゆうしょう]する ことが できて、 夢[ゆめ]が かないました。",
+          "vi": "Nhờ có thầy, em đã đoạt giải nhất cuộc thi hùng biện và ước mơ của em đã thành hiện thực ạ.",
+          "group": 1
+        },
+        {
+          "id": "p-thank-you-letter-4",
+          "jp": "両親[りょうしん]は ベトナムに おりますが、 電話[でんわ]で 話[はな]したら、 とても うれしそうでした。",
+          "vi": "Bố mẹ em ở Việt Nam, lúc em gọi điện kể thì nghe bố mẹ rất vui ạ.",
+          "group": 2
+        },
+        {
+          "id": "p-thank-you-letter-5",
+          "jp": "先週[せんしゅう]、 大川[おおかわ]さんと 江戸東京博物館[えどとうきょうはくぶつかん]へ 参[まい]りました。",
+          "vi": "Tuần trước em đã cùng chị Ookawa đến Bảo tàng Edo-Tokyo ạ.",
+          "group": 2
+        },
+        {
+          "id": "p-thank-you-letter-6",
+          "jp": "両親[りょうしん]の お土産[みやげ]に、 絵[え]はがきを 買[か]いました。",
+          "vi": "Em đã mua bưu thiếp có hình vẽ làm quà cho bố mẹ ạ.",
+          "group": 2
+        },
+        {
+          "id": "p-thank-you-letter-7",
+          "jp": "きのうは 先生[せんせい]の 新[あたら]しい 本[ほん]を 拝見[はいけん]しました。",
+          "vi": "Hôm qua em đã đọc cuốn sách mới của thầy ạ.",
+          "group": 3
+        },
+        {
+          "id": "p-thank-you-letter-8",
+          "jp": "再来週[さらいしゅう]の 金曜日[きんようび]に お礼[れい]に 伺[うかが]いたいと 思[おも]って おります。",
+          "vi": "Thứ Sáu tuần sau nữa em muốn đến thăm để cảm ơn thầy ạ.",
+          "group": 3
+        },
+        {
+          "id": "p-thank-you-letter-9",
+          "jp": "ベトナムの コーヒーを お持[も]ちします。",
+          "vi": "Em xin mang cà phê Việt Nam đến biếu thầy ạ.",
+          "group": 3
+        },
+        {
+          "id": "p-thank-you-letter-10",
+          "jp": "また 先生[せんせい]に お目[め]に かかる 日[ひ]を 楽[たの]しみに して おります。",
+          "vi": "Em rất mong chờ ngày lại được gặp thầy ạ.",
+          "group": 3
+        }
+      ],
+      "vocabUsed": [
+        {
+          "id": "1:sensei",
+          "ref": "1:sensei",
+          "lesson": 1,
+          "glossaryId": "w:1:sensei"
+        },
+        {
+          "id": "50:ogenkide-irasshaimasuka",
+          "ref": "50:ogenkide-irasshaimasuka",
+          "lesson": 50,
+          "glossaryId": "w:50:ogenkide-irasshaimasuka"
+        },
+        {
+          "id": "6:itsumo",
+          "ref": "6:itsumo",
+          "lesson": 6,
+          "glossaryId": "w:6:itsumo"
+        },
+        {
+          "id": "50:ouensuru",
+          "ref": "50:ouensuru",
+          "lesson": 50,
+          "glossaryId": "w:50:ouensuru"
+        },
+        {
+          "id": "41:kudasaru-give",
+          "ref": "41:kudasaru-give",
+          "lesson": 41,
+          "glossaryId": "w:41:kudasaru-give"
+        },
+        {
+          "id": "50:kokorokara",
+          "ref": "50:kokorokara",
+          "lesson": 50,
+          "glossaryId": "w:50:kokorokara"
+        },
+        {
+          "id": "50:kanshasuru",
+          "ref": "50:kanshasuru",
+          "lesson": 50,
+          "glossaryId": "w:50:kanshasuru"
+        },
+        {
+          "id": "19:okagesamade",
+          "ref": "19:okagesamade",
+          "lesson": 19,
+          "glossaryId": "w:19:okagesamade"
+        },
+        {
+          "id": "29:supiichi",
+          "ref": "29:supiichi",
+          "lesson": 29,
+          "glossaryId": "w:29:supiichi"
+        },
+        {
+          "id": "45:yuushousuru",
+          "ref": "45:yuushousuru",
+          "lesson": 45,
+          "glossaryId": "w:45:yuushousuru"
+        },
+        {
+          "id": "18:dekimasu",
+          "ref": "18:dekimasu",
+          "lesson": 18,
+          "glossaryId": "w:18:dekimasu"
+        },
+        {
+          "id": "21:yume",
+          "ref": "21:yume",
+          "lesson": 21,
+          "glossaryId": "w:21:yume"
+        },
+        {
+          "id": "50:kanau",
+          "ref": "50:kanau",
+          "lesson": 50,
+          "glossaryId": "w:50:kanau"
+        },
+        {
+          "id": "11:ryoushin",
+          "ref": "11:ryoushin",
+          "lesson": 11,
+          "glossaryId": "w:11:ryoushin"
+        },
+        {
+          "id": "25:betonamu",
+          "ref": "25:betonamu",
+          "lesson": 25,
+          "glossaryId": "w:25:betonamu"
+        },
+        {
+          "id": "50:oru",
+          "ref": "50:oru",
+          "lesson": 50,
+          "glossaryId": "w:50:oru"
+        },
+        {
+          "id": "3:denwa",
+          "ref": "3:denwa",
+          "lesson": 3,
+          "glossaryId": "w:3:denwa"
+        },
+        {
+          "id": "14:hanashimasu",
+          "ref": "14:hanashimasu",
+          "lesson": 14,
+          "glossaryId": "w:14:hanashimasu"
+        },
+        {
+          "id": "8:totemo",
+          "ref": "8:totemo",
+          "lesson": 8,
+          "glossaryId": "w:8:totemo"
+        },
+        {
+          "id": "30:ureshii",
+          "ref": "30:ureshii",
+          "lesson": 30,
+          "glossaryId": "w:30:ureshii"
+        },
+        {
+          "id": "5:senshuu",
+          "ref": "5:senshuu",
+          "lesson": 5,
+          "glossaryId": "w:5:senshuu"
+        },
+        {
+          "id": "50:edotoukyouhakubutsukan",
+          "ref": "50:edotoukyouhakubutsukan",
+          "lesson": 50,
+          "glossaryId": "w:50:edotoukyouhakubutsukan"
+        },
+        {
+          "id": "50:mairu",
+          "ref": "50:mairu",
+          "lesson": 50,
+          "glossaryId": "w:50:mairu"
+        },
+        {
+          "id": "2:omiyage",
+          "ref": "2:omiyage",
+          "lesson": 2,
+          "glossaryId": "w:2:omiyage"
+        },
+        {
+          "id": "41:ehagaki",
+          "ref": "41:ehagaki",
+          "lesson": 41,
+          "glossaryId": "w:41:ehagaki"
+        },
+        {
+          "id": "6:kaimasu",
+          "ref": "6:kaimasu",
+          "lesson": 6,
+          "glossaryId": "w:6:kaimasu"
+        },
+        {
+          "id": "4:kinou",
+          "ref": "4:kinou",
+          "lesson": 4,
+          "glossaryId": "w:4:kinou"
+        },
+        {
+          "id": "8:atarashii",
+          "ref": "8:atarashii",
+          "lesson": 8,
+          "glossaryId": "w:8:atarashii"
+        },
+        {
+          "id": "2:hon",
+          "ref": "2:hon",
+          "lesson": 2,
+          "glossaryId": "w:2:hon"
+        },
+        {
+          "id": "50:haikensuru",
+          "ref": "50:haikensuru",
+          "lesson": 50,
+          "glossaryId": "w:50:haikensuru"
+        },
+        {
+          "id": "50:saraishuu",
+          "ref": "50:saraishuu",
+          "lesson": 50,
+          "glossaryId": "w:50:saraishuu"
+        },
+        {
+          "id": "4:kinyoubi",
+          "ref": "4:kinyoubi",
+          "lesson": 4,
+          "glossaryId": "w:4:kinyoubi"
+        },
+        {
+          "id": "50:orei",
+          "ref": "50:orei",
+          "lesson": 50,
+          "glossaryId": "w:50:orei"
+        },
+        {
+          "id": "39:ukagau",
+          "ref": "39:ukagau",
+          "lesson": 39,
+          "glossaryId": "w:39:ukagau"
+        },
+        {
+          "id": "21:omoimasu",
+          "ref": "21:omoimasu",
+          "lesson": 21,
+          "glossaryId": "w:21:omoimasu"
+        },
+        {
+          "id": "2:koohii",
+          "ref": "2:koohii",
+          "lesson": 2,
+          "glossaryId": "w:2:koohii"
+        },
+        {
+          "id": "14:mochimasu",
+          "ref": "14:mochimasu",
+          "lesson": 14,
+          "glossaryId": "w:14:mochimasu"
+        },
+        {
+          "id": "14:mata",
+          "ref": "14:mata",
+          "lesson": 14,
+          "glossaryId": "w:14:mata"
+        },
+        {
+          "id": "50:omeni-kakaru",
+          "ref": "50:omeni-kakaru",
+          "lesson": 50,
+          "glossaryId": "w:50:omeni-kakaru"
+        },
+        {
+          "id": "19:hi",
+          "ref": "19:hi",
+          "lesson": 19,
+          "glossaryId": "w:19:hi"
+        },
+        {
+          "id": "42:tanoshimi",
+          "ref": "42:tanoshimi",
+          "lesson": 42,
+          "glossaryId": "w:42:tanoshimi"
+        },
+        {
+          "id": "6:shimasu",
+          "ref": "6:shimasu",
+          "lesson": 6,
+          "glossaryId": "w:6:shimasu"
+        }
+      ],
+      "grammarUsed": [
+        {
+          "id": "1:no",
+          "glossaryId": "g:1:no"
+        },
+        {
+          "id": "4:verbos-masu",
+          "glossaryId": "g:4:verbos-masu"
+        },
+        {
+          "id": "4:ni-tiempo",
+          "glossaryId": "g:4:ni-tiempo"
+        },
+        {
+          "id": "5:to-persona",
+          "glossaryId": "g:5:to-persona"
+        },
+        {
+          "id": "6:o-transitivo",
+          "glossaryId": "g:6:o-transitivo"
+        },
+        {
+          "id": "7:de-instrumento",
+          "glossaryId": "g:7:de-instrumento"
+        },
+        {
+          "id": "8:ga-pero",
+          "glossaryId": "g:8:ga-pero"
+        },
+        {
+          "id": "8:totemo-amari",
+          "glossaryId": "g:8:totemo-amari"
+        },
+        {
+          "id": "13:tai-desu",
+          "glossaryId": "g:13:tai-desu"
+        },
+        {
+          "id": "14:forma-te",
+          "glossaryId": "g:14:forma-te"
+        },
+        {
+          "id": "18:dekimasu",
+          "glossaryId": "g:18:dekimasu"
+        },
+        {
+          "id": "21:to-omoimasu",
+          "glossaryId": "g:21:to-omoimasu"
+        },
+        {
+          "id": "22:oracion-modificadora",
+          "glossaryId": "g:22:oracion-modificadora"
+        },
+        {
+          "id": "25:tara-temporal",
+          "glossaryId": "g:25:tara-temporal"
+        },
+        {
+          "id": "41:te-itadaku",
+          "glossaryId": "g:41:te-itadaku"
+        },
+        {
+          "id": "43:sou-desu-adj",
+          "glossaryId": "g:43:sou-desu-adj"
+        },
+        {
+          "id": "49:tokubetsu-sonkei",
+          "glossaryId": "g:49:tokubetsu-sonkei"
+        },
+        {
+          "id": "50:o-shimasu",
+          "glossaryId": "g:50:o-shimasu"
+        },
+        {
+          "id": "50:tokubetsu-kenjou",
+          "glossaryId": "g:50:tokubetsu-kenjou"
+        },
+        {
+          "id": "50:teichou-moushimasu",
+          "glossaryId": "g:50:teichou-moushimasu"
+        }
+      ],
+      "coverage": {
+        "version": 2,
+        "vocab": {
+          "totalTypes": 42,
+          "byLesson": {
+            "1": 1,
+            "2": 3,
+            "3": 1,
+            "4": 2,
+            "5": 1,
+            "6": 3,
+            "8": 2,
+            "11": 1,
+            "14": 3,
+            "18": 1,
+            "19": 2,
+            "21": 2,
+            "25": 1,
+            "29": 1,
+            "30": 1,
+            "39": 1,
+            "41": 2,
+            "42": 1,
+            "45": 1,
+            "50": 12
+          },
+          "unknownTypes": 0
+        },
+        "grammar": {
+          "totalTypes": 20,
+          "byLesson": {
+            "1": 1,
+            "4": 2,
+            "5": 1,
+            "6": 1,
+            "7": 1,
+            "8": 2,
+            "13": 1,
+            "14": 1,
+            "18": 1,
+            "21": 1,
+            "22": 1,
+            "25": 1,
+            "41": 1,
+            "43": 1,
+            "49": 1,
+            "50": 3
+          },
+          "unknownTypes": 0
+        }
+      },
+      "questions": [
+        {
+          "id": "p-thank-you-letter-q1",
+          "promptVi": "Hôm qua Mai đã làm gì?",
+          "options": [
+            {
+              "id": "p-thank-you-letter-q1-a",
+              "textVi": "Đi Bảo tàng Edo-Tokyo"
+            },
+            {
+              "id": "p-thank-you-letter-q1-b",
+              "textVi": "Đến thăm thầy Mori để cảm ơn"
+            },
+            {
+              "id": "p-thank-you-letter-q1-c",
+              "textVi": "Đọc cuốn sách mới của thầy Mori"
+            }
+          ],
+          "correctOptionId": "p-thank-you-letter-q1-c",
+          "explanationVi": "Câu 7: きのうは 先生の 新しい 本を 拝見しました — hôm qua Mai đọc cuốn sách mới của thầy. Đi bảo tàng là tuần trước (câu 5); đến thăm thầy là dự định vào thứ Sáu tuần sau nữa (câu 8).",
+          "evidenceSentenceIds": [
+            "p-thank-you-letter-7"
+          ]
+        },
+        {
+          "id": "p-thank-you-letter-q2",
+          "promptVi": "Ai là người đã đi Bảo tàng Edo-Tokyo cùng Mai?",
+          "options": [
+            {
+              "id": "p-thank-you-letter-q2-a",
+              "textVi": "Chị Ookawa"
+            },
+            {
+              "id": "p-thank-you-letter-q2-b",
+              "textVi": "Thầy giáo Mori"
+            },
+            {
+              "id": "p-thank-you-letter-q2-c",
+              "textVi": "Bố mẹ của Mai"
+            }
+          ],
+          "correctOptionId": "p-thank-you-letter-q2-a",
+          "explanationVi": "Câu 5 ghi 先週、 大川さんと 江戸東京博物館へ 参りました (Tuần trước em đã cùng chị Ookawa đến Bảo tàng Edo-Tokyo). Thầy Mori là người nhận thư và đã ủng hộ Mai (câu 1, 2, 7), còn bố mẹ Mai đang ở Việt Nam và được Mai mua quà cho (câu 4, 6).",
+          "evidenceSentenceIds": [
+            "p-thank-you-letter-5"
+          ]
+        },
+        {
+          "id": "p-thank-you-letter-q3",
+          "promptVi": "Khi đến thăm thầy Mori, Mai định mang theo món gì?",
+          "options": [
+            {
+              "id": "p-thank-you-letter-q3-a",
+              "textVi": "Bưu thiếp có hình vẽ"
+            },
+            {
+              "id": "p-thank-you-letter-q3-b",
+              "textVi": "Cà phê Việt Nam"
+            },
+            {
+              "id": "p-thank-you-letter-q3-c",
+              "textVi": "Cuốn sách mới của thầy"
+            }
+          ],
+          "correctOptionId": "p-thank-you-letter-q3-b",
+          "explanationVi": "Câu 9 ghi ベトナムの コーヒーを お持ちします (Em xin mang cà phê Việt Nam đến biếu thầy ạ). Bưu thiếp có hình vẽ là quà Mai mua cho bố mẹ (câu 6), còn cuốn sách mới của thầy là thứ Mai đã đọc hôm qua (câu 7).",
+          "evidenceSentenceIds": [
+            "p-thank-you-letter-9"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "id": "w:1:sensei",
+          "kind": "word",
+          "labelJp": "先生[せんせい]",
+          "reading": "せんせい",
+          "meaningsVi": [
+            "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
+          ],
+          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
+          "exampleVi": "Tôi không phải là giáo viên.",
+          "vocabRef": {
+            "lesson": 1,
+            "wordId": "sensei"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/teacher-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô giáo đứng bên bảng đen cầm sách giảng bài."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-1",
+              "start": 1,
+              "end": 3,
+              "text": "先生"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 5,
+              "end": 7,
+              "text": "先生"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 3,
+              "end": 5,
+              "text": "先生"
+            }
+          ]
+        },
+        {
+          "id": "w:50:ogenkide-irasshaimasuka",
+          "kind": "word",
+          "labelJp": "お元気[げんき]で いらっしゃいますか。",
+          "reading": "おげんきで いらっしゃいますか。",
+          "meaningsVi": [
+            "Thầy/cô/anh/chị có khỏe không ạ?"
+          ],
+          "exampleJp": "先生[せんせい]、 お元気[げんき]で いらっしゃいますか。",
+          "exampleVi": "Thầy có khỏe không ạ?",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "ogenkide-irasshaimasuka"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-1",
+              "start": 5,
+              "end": 19,
+              "text": "お元気で いらっしゃいますか"
+            }
+          ]
+        },
+        {
+          "id": "w:6:itsumo",
+          "kind": "word",
+          "labelJp": "いつも",
+          "reading": "いつも",
+          "meaningsVi": [
+            "luôn luôn, lúc nào cũng"
+          ],
+          "exampleJp": "いつも パンを 食[た]べます。",
+          "exampleVi": "Tôi luôn ăn bánh mì.",
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "itsumo"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/frequency-always-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Hàng bảy ô ngày trong tuần với cả bảy ô đều được đóng dấu đỏ tròn, biểu thị luôn luôn."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 0,
+              "end": 3,
+              "text": "いつも"
+            }
+          ]
+        },
+        {
+          "id": "w:50:ouensuru",
+          "kind": "word",
+          "labelJp": "応援[おうえん]する",
+          "reading": "おうえんする",
+          "meaningsVi": [
+            "cổ vũ, ủng hộ"
+          ],
+          "exampleJp": "家族[かぞく]が いつも 応援[おうえん]して くれます。",
+          "exampleVi": "Gia đình luôn ủng hộ tôi.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "ouensuru"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/support-to-cheer-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Gia đình luôn ủng hộ tôi."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 4,
+              "end": 8,
+              "text": "応援して"
+            }
+          ]
+        },
+        {
+          "id": "w:41:kudasaru-give",
+          "kind": "word",
+          "labelJp": "くださる",
+          "reading": "くださる",
+          "meaningsVi": [
+            "cho, tặng (tôi) (người trên cho)"
+          ],
+          "exampleJp": "部長[ぶちょう]が お土産[みやげ]を くださいました。",
+          "exampleVi": "Trưởng ban đã cho tôi quà.",
+          "vocabRef": {
+            "lesson": 41,
+            "wordId": "kudasaru-give"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 9,
+              "end": 14,
+              "text": "くださって"
+            }
+          ]
+        },
+        {
+          "id": "w:50:kokorokara",
+          "kind": "word",
+          "labelJp": "心[こころ]から",
+          "reading": "こころから",
+          "meaningsVi": [
+            "từ tận đáy lòng"
+          ],
+          "exampleJp": "心[こころ]から お礼[れい]を 言[い]います。",
+          "exampleVi": "Tôi xin cảm ơn từ tận đáy lòng.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "kokorokara"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 16,
+              "end": 19,
+              "text": "心から"
+            }
+          ]
+        },
+        {
+          "id": "w:50:kanshasuru",
+          "kind": "word",
+          "labelJp": "感謝[かんしゃ]する",
+          "reading": "かんしゃする",
+          "meaningsVi": [
+            "biết ơn, cảm tạ"
+          ],
+          "exampleJp": "親[おや]に 感謝[かんしゃ]して います。",
+          "exampleVi": "Tôi biết ơn cha mẹ.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "kanshasuru"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 20,
+              "end": 27,
+              "text": "感謝いたします"
+            }
+          ]
+        },
+        {
+          "id": "w:19:okagesamade",
+          "kind": "word",
+          "labelJp": "おかげさまで",
+          "reading": "おかげさまで",
+          "meaningsVi": [
+            "nhờ có (ai đó) giúp đỡ nên mới được như vậy; cũng dùng để đáp \"nhờ ơn trời tôi vẫn khỏe\""
+          ],
+          "exampleJp": "「おかげさまで、元気[げんき]です。」",
+          "exampleVi": "\"Nhờ ơn trời, tôi vẫn khỏe.\"",
+          "vocabRef": {
+            "lesson": 19,
+            "wordId": "okagesamade"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/grateful-wellbeing-gesture-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái mỉm cười chắp tay cảm tạ vì nhờ ơn trời vẫn khỏe mạnh."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 0,
+              "end": 6,
+              "text": "おかげさまで"
+            }
+          ]
+        },
+        {
+          "id": "w:29:supiichi",
+          "kind": "word",
+          "labelJp": "スピーチ",
+          "reading": "スピーチ",
+          "meaningsVi": [
+            "bài phát biểu"
+          ],
+          "exampleJp": "結婚[けっこん]の パーティーで スピーチを しました。",
+          "exampleVi": "Tôi đã phát biểu trong tiệc cưới.",
+          "vocabRef": {
+            "lesson": 29,
+            "wordId": "supiichi"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/speech-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai cầm micro phát biểu trong tiệc cưới."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 8,
+              "end": 12,
+              "text": "スピーチ"
+            }
+          ]
+        },
+        {
+          "id": "w:45:yuushousuru",
+          "kind": "word",
+          "labelJp": "優勝[ゆうしょう]する",
+          "reading": "ゆうしょうする",
+          "meaningsVi": [
+            "vô địch"
+          ],
+          "exampleJp": "わたしたちの チームが 優勝[ゆうしょう]しました。",
+          "exampleVi": "Đội chúng tôi đã vô địch.",
+          "vocabRef": {
+            "lesson": 45,
+            "wordId": "yuushousuru"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/win-the-championship-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Đội chúng tôi đã vô địch."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 14,
+              "end": 18,
+              "text": "優勝する"
+            }
+          ]
+        },
+        {
+          "id": "w:18:dekimasu",
+          "kind": "word",
+          "labelJp": "できる",
+          "reading": "できる",
+          "meaningsVi": [
+            "có thể, biết làm"
+          ],
+          "exampleJp": "私[わたし]は 車[くるま]の 運転[うんてん]が できます。",
+          "exampleVi": "Tôi có thể lái xe ô tô.",
+          "vocabRef": {
+            "lesson": 18,
+            "wordId": "dekimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/can-do-thumbs-up-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai tự tin giơ ngón tay cái thể hiện mình có thể làm được."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 23,
+              "end": 26,
+              "text": "できて"
+            }
+          ]
+        },
+        {
+          "id": "w:21:yume",
+          "kind": "word",
+          "labelJp": "夢[ゆめ]",
+          "reading": "ゆめ",
+          "meaningsVi": [
+            "giấc mơ, ước mơ"
+          ],
+          "exampleJp": "私[わたし]の 夢[ゆめ]は 先生[せんせい]に なる ことです。",
+          "exampleVi": "Ước mơ của tôi là trở thành giáo viên.",
+          "vocabRef": {
+            "lesson": 21,
+            "wordId": "yume"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/dream-bubble-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai ngủ say với đám mây giấc mơ bay bổng phía trên."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 28,
+              "end": 29,
+              "text": "夢"
+            }
+          ]
+        },
+        {
+          "id": "w:50:kanau",
+          "kind": "word",
+          "labelJp": "かなう[夢[ゆめ]が〜]",
+          "reading": "かなう",
+          "meaningsVi": [
+            "thành hiện thực [ước mơ]"
+          ],
+          "exampleJp": "やっと 夢[ゆめ]が かないました。",
+          "exampleVi": "Cuối cùng ước mơ của tôi cũng thành hiện thực.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "kanau"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 31,
+              "end": 37,
+              "text": "かないました"
+            }
+          ]
+        },
+        {
+          "id": "w:11:ryoushin",
+          "kind": "word",
+          "labelJp": "両親[りょうしん]",
+          "reading": "りょうしん",
+          "meaningsVi": [
+            "bố mẹ, phụ huynh"
+          ],
+          "exampleJp": "両親[りょうしん]は 日本[にほん]に います。",
+          "exampleVi": "Bố mẹ tôi ở Nhật Bản.",
+          "vocabRef": {
+            "lesson": 11,
+            "wordId": "ryoushin"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/parents-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Bố và mẹ đứng cạnh nhau."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 0,
+              "end": 2,
+              "text": "両親"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-6",
+              "start": 0,
+              "end": 2,
+              "text": "両親"
+            }
+          ]
+        },
+        {
+          "id": "w:25:betonamu",
+          "kind": "word",
+          "labelJp": "ベトナム",
+          "reading": "ベトナム",
+          "meaningsVi": [
+            "nước Việt Nam"
+          ],
+          "exampleJp": "ベトナムに 帰[かえ]っても、日本語[にほんご]を 勉強[べんきょう]します。",
+          "exampleVi": "Dù về Việt Nam, tôi vẫn sẽ học tiếng Nhật.",
+          "vocabRef": {
+            "lesson": 25,
+            "wordId": "betonamu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/one-pillar-pagoda-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chùa Một Cột trên đài sen, công trình biểu tượng của Việt Nam."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 4,
+              "end": 8,
+              "text": "ベトナム"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-9",
+              "start": 0,
+              "end": 4,
+              "text": "ベトナム"
+            }
+          ]
+        },
+        {
+          "id": "w:50:oru",
+          "kind": "word",
+          "labelJp": "おる",
+          "reading": "おる",
+          "meaningsVi": [
+            "ở, có mặt (khiêm nhường)"
+          ],
+          "exampleJp": "両親[りょうしん]は ベトナムに おります。",
+          "exampleVi": "Bố mẹ tôi ở Việt Nam.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "oru"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 10,
+              "end": 14,
+              "text": "おります"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 24,
+              "end": 28,
+              "text": "おります"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 26,
+              "end": 30,
+              "text": "おります"
+            }
+          ]
+        },
+        {
+          "id": "w:3:denwa",
+          "kind": "word",
+          "labelJp": "電話[でんわ]",
+          "reading": "でんわ",
+          "meaningsVi": [
+            "điện thoại, cuộc gọi"
+          ],
+          "exampleJp": "電話[でんわ]は あそこです。",
+          "exampleVi": "Điện thoại ở đằng kia.",
+          "vocabRef": {
+            "lesson": 3,
+            "wordId": "denwa"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/telephone-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một chiếc điện thoại bàn."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 17,
+              "end": 19,
+              "text": "電話"
+            }
+          ]
+        },
+        {
+          "id": "w:14:hanashimasu",
+          "kind": "word",
+          "labelJp": "話[はな]す",
+          "reading": "はなす",
+          "meaningsVi": [
+            "nói chuyện"
+          ],
+          "exampleJp": "英語[えいご]で 話[はな]してください。",
+          "exampleVi": "Xin hãy nói bằng tiếng Anh.",
+          "vocabRef": {
+            "lesson": 14,
+            "wordId": "hanashimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/talking-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Hai người đang trò chuyện."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 21,
+              "end": 25,
+              "text": "話したら"
+            }
+          ]
+        },
+        {
+          "id": "w:8:totemo",
+          "kind": "word",
+          "labelJp": "とても",
+          "reading": "とても",
+          "meaningsVi": [
+            "rất"
+          ],
+          "exampleJp": "この ケーキは とても おいしいです。",
+          "exampleVi": "Cái bánh kem này rất ngon.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "totemo"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/very-delicious-expression-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai nếm miếng bánh kem, mắt sáng ngời ôm má khen rất ngon."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 27,
+              "end": 30,
+              "text": "とても"
+            }
+          ]
+        },
+        {
+          "id": "w:30:ureshii",
+          "kind": "word",
+          "labelJp": "うれしい",
+          "reading": "うれしい",
+          "meaningsVi": [
+            "vui, mừng"
+          ],
+          "exampleJp": "友達[ともだち]から 手紙[てがみ]を もらって、 うれしかったです。",
+          "exampleVi": "Nhận được thư của bạn, tôi vui lắm.",
+          "vocabRef": {
+            "lesson": 30,
+            "wordId": "ureshii"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/happy-glad-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai vui mừng khi đọc thư."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 31,
+              "end": 34,
+              "text": "うれし"
+            }
+          ]
+        },
+        {
+          "id": "w:5:senshuu",
+          "kind": "word",
+          "labelJp": "先週[せんしゅう]",
+          "reading": "せんしゅう",
+          "meaningsVi": [
+            "tuần trước"
+          ],
+          "exampleJp": "先週[せんしゅう] 日本[にほん]へ 来[き]ました。",
+          "exampleVi": "Tôi đã đến Nhật tuần trước.",
+          "vocabRef": {
+            "lesson": 5,
+            "wordId": "senshuu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/timeline-week-last-week-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Hàng ba tờ lịch tuần với tờ bên trái được tô đỏ gạch chỉ tuần trước."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-5",
+              "start": 0,
+              "end": 2,
+              "text": "先週"
+            }
+          ]
+        },
+        {
+          "id": "w:50:edotoukyouhakubutsukan",
+          "kind": "word",
+          "labelJp": "江戸東京博物館[えどとうきょうはくぶつかん]",
+          "reading": "えどとうきょうはくぶつかん",
+          "meaningsVi": [
+            "Bảo tàng Edo-Tokyo"
+          ],
+          "exampleJp": "江戸東京博物館[えどとうきょうはくぶつかん]を ご案内[あんない]します。",
+          "exampleVi": "Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "edotoukyouhakubutsukan"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/edo-tokyo-museum-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-5",
+              "start": 10,
+              "end": 17,
+              "text": "江戸東京博物館"
+            }
+          ]
+        },
+        {
+          "id": "w:50:mairu",
+          "kind": "word",
+          "labelJp": "参[まい]る",
+          "reading": "まいる",
+          "meaningsVi": [
+            "đi, đến (khiêm nhường)"
+          ],
+          "exampleJp": "私[わたし]は ベトナムから 参[まい]りました。",
+          "exampleVi": "Tôi đến từ Việt Nam.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "mairu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-5",
+              "start": 19,
+              "end": 24,
+              "text": "参りました"
+            }
+          ]
+        },
+        {
+          "id": "w:2:omiyage",
+          "kind": "word",
+          "labelJp": "[お]土産[みやげ]",
+          "reading": "おみやげ",
+          "meaningsVi": [
+            "quà lưu niệm, quà đặc sản"
+          ],
+          "exampleJp": "これは お土産[みやげ]です。",
+          "exampleVi": "Đây là quà lưu niệm.",
+          "vocabRef": {
+            "lesson": 2,
+            "wordId": "omiyage"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/souvenir-box-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Hộp quà gói vải đỏ cạnh túi giấy."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-6",
+              "start": 4,
+              "end": 7,
+              "text": "お土産"
+            }
+          ]
+        },
+        {
+          "id": "w:41:ehagaki",
+          "kind": "word",
+          "labelJp": "絵[え]はがき",
+          "reading": "えはがき",
+          "meaningsVi": [
+            "bưu thiếp có hình"
+          ],
+          "exampleJp": "友達[ともだち]に 絵[え]はがきを 送[おく]りました。",
+          "exampleVi": "Tôi gửi bưu thiếp có hình cho bạn.",
+          "vocabRef": {
+            "lesson": 41,
+            "wordId": "ehagaki"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/picture-postcard-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "bưu thiếp có hình"
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-6",
+              "start": 10,
+              "end": 14,
+              "text": "絵はがき"
+            }
+          ]
+        },
+        {
+          "id": "w:6:kaimasu",
+          "kind": "word",
+          "labelJp": "買[か]う",
+          "reading": "かう",
+          "meaningsVi": [
+            "mua"
+          ],
+          "exampleJp": "スーパーで 時計[とけい]を 買[か]いました。",
+          "exampleVi": "Tôi đã mua đồng hồ ở siêu thị.",
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "kaimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/buying-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái trả tiền mua đồ ở quầy."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-6",
+              "start": 16,
+              "end": 21,
+              "text": "買いました"
+            }
+          ]
+        },
+        {
+          "id": "w:4:kinou",
+          "kind": "word",
+          "labelJp": "きのう",
+          "reading": "きのう",
+          "meaningsVi": [
+            "hôm qua"
+          ],
+          "exampleJp": "きのう 勉強[べんきょう]しました。",
+          "exampleVi": "Hôm qua tôi đã học bài.",
+          "vocabRef": {
+            "lesson": 4,
+            "wordId": "kinou"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/timeline-day-yesterday-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Hàng năm tờ lịch ngày với tờ thứ hai từ trái sang được tô đỏ gạch chỉ ngày hôm qua."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 0,
+              "end": 3,
+              "text": "きのう"
+            }
+          ]
+        },
+        {
+          "id": "w:8:atarashii",
+          "kind": "word",
+          "labelJp": "新[あたら]しい",
+          "reading": "あたらしい",
+          "meaningsVi": [
+            "mới"
+          ],
+          "exampleJp": "新[あたら]しい パソコンを 買[か]いました。",
+          "exampleVi": "Tôi đã mua máy tính mới.",
+          "vocabRef": {
+            "lesson": 8,
+            "wordId": "atarashii"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/new-laptop-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một máy tính mới đang được mở khỏi hộp trống."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 9,
+              "end": 12,
+              "text": "新しい"
+            }
+          ]
+        },
+        {
+          "id": "w:2:hon",
+          "kind": "word",
+          "labelJp": "本[ほん]",
+          "reading": "ほん",
+          "meaningsVi": [
+            "sách"
+          ],
+          "exampleJp": "これは 本[ほん]です。",
+          "exampleVi": "Đây là sách.",
+          "vocabRef": {
+            "lesson": 2,
+            "wordId": "hon"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/book-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một quyển sách bìa cứng đỏ gạch với gáy đóng và các trang giấy màu ngà."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 13,
+              "end": 14,
+              "text": "本"
+            }
+          ]
+        },
+        {
+          "id": "w:50:haikensuru",
+          "kind": "word",
+          "labelJp": "拝見[はいけん]する",
+          "reading": "はいけんする",
+          "meaningsVi": [
+            "xem (khiêm nhường)"
+          ],
+          "exampleJp": "先生[せんせい]の 絵[え]を 拝見[はいけん]しました。",
+          "exampleVi": "Tôi đã được xem tranh của thầy.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "haikensuru"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 16,
+              "end": 22,
+              "text": "拝見しました"
+            }
+          ]
+        },
+        {
+          "id": "w:50:saraishuu",
+          "kind": "word",
+          "labelJp": "再来週[さらいしゅう]",
+          "reading": "さらいしゅう",
+          "meaningsVi": [
+            "tuần sau nữa"
+          ],
+          "exampleJp": "再来週[さらいしゅう] 引[ひ]っ越[こ]します。",
+          "exampleVi": "Tuần sau nữa tôi chuyển nhà.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "saraishuu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 0,
+              "end": 3,
+              "text": "再来週"
+            }
+          ]
+        },
+        {
+          "id": "w:4:kinyoubi",
+          "kind": "word",
+          "labelJp": "金曜日[きんようび]",
+          "reading": "きんようび",
+          "meaningsVi": [
+            "thứ sáu"
+          ],
+          "exampleJp": "金曜日[きんようび]の 晩[ばん]です。",
+          "exampleVi": "Là buổi tối thứ sáu.",
+          "vocabRef": {
+            "lesson": 4,
+            "wordId": "kinyoubi"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/friday-gold-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Tờ lịch vẽ hình đồng xu vàng lấp lánh biểu thị thứ Sáu."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 5,
+              "end": 8,
+              "text": "金曜日"
+            }
+          ]
+        },
+        {
+          "id": "w:50:orei",
+          "kind": "word",
+          "labelJp": "[お]礼[れい]",
+          "reading": "[お]れい",
+          "meaningsVi": [
+            "lời cảm ơn, quà cảm ơn"
+          ],
+          "exampleJp": "お礼[れい]の 手紙[てがみ]を 書[か]きました。",
+          "exampleVi": "Tôi đã viết thư cảm ơn.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "orei"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 10,
+              "end": 12,
+              "text": "お礼"
+            }
+          ]
+        },
+        {
+          "id": "w:39:ukagau",
+          "kind": "word",
+          "labelJp": "伺[うかが]う",
+          "reading": "うかがう",
+          "meaningsVi": [
+            "đến thăm (khiêm nhường)"
+          ],
+          "exampleJp": "あした 先生[せんせい]の うちへ 伺[うかが]います。",
+          "exampleVi": "Ngày mai tôi sẽ đến thăm nhà thầy.",
+          "vocabRef": {
+            "lesson": 39,
+            "wordId": "ukagau"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 14,
+              "end": 18,
+              "text": "伺いたい"
+            }
+          ]
+        },
+        {
+          "id": "w:21:omoimasu",
+          "kind": "word",
+          "labelJp": "思[おも]う",
+          "reading": "おもう",
+          "meaningsVi": [
+            "nghĩ, cho rằng"
+          ],
+          "exampleJp": "明日[あした]は 雨[あめ]が 降[ふ]ると 思[おも]います。",
+          "exampleVi": "Tôi nghĩ ngày mai trời sẽ mưa.",
+          "vocabRef": {
+            "lesson": 21,
+            "wordId": "omoimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/thinking-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái chống tay lên cằm, đang suy nghĩ."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 20,
+              "end": 23,
+              "text": "思って"
+            }
+          ]
+        },
+        {
+          "id": "w:2:koohii",
+          "kind": "word",
+          "labelJp": "コーヒー",
+          "reading": "コーヒー",
+          "meaningsVi": [
+            "cà phê"
+          ],
+          "exampleJp": "それは コーヒーですか。",
+          "exampleVi": "Đó là cà phê phải không?",
+          "vocabRef": {
+            "lesson": 2,
+            "wordId": "koohii"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/coffee-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một tách cà phê trong cốc sứ màu ngà có quai."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-9",
+              "start": 6,
+              "end": 10,
+              "text": "コーヒー"
+            }
+          ]
+        },
+        {
+          "id": "w:14:mochimasu",
+          "kind": "word",
+          "labelJp": "持[も]つ",
+          "reading": "もつ",
+          "meaningsVi": [
+            "cầm, mang"
+          ],
+          "exampleJp": "荷物[にもつ]を 持[も]ちましょうか。",
+          "exampleVi": "Tôi mang hành lý giúp bạn nhé?",
+          "vocabRef": {
+            "lesson": 14,
+            "wordId": "mochimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/carrying-bags-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Người xách hai túi đồ nặng."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-9",
+              "start": 13,
+              "end": 15,
+              "text": "持ち"
+            }
+          ]
+        },
+        {
+          "id": "w:14:mata",
+          "kind": "word",
+          "labelJp": "また",
+          "reading": "また",
+          "meaningsVi": [
+            "lại, sau này"
+          ],
+          "exampleJp": "また 来[き]ます。",
+          "exampleVi": "Tôi sẽ lại đến.",
+          "vocabRef": {
+            "lesson": 14,
+            "wordId": "mata"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/see-you-again-farewell-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Hai bạn sinh viên quay lại vẫy tay mỉm cười chào nhau sau giờ học."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 0,
+              "end": 2,
+              "text": "また"
+            }
+          ]
+        },
+        {
+          "id": "w:50:omeni-kakaru",
+          "kind": "word",
+          "labelJp": "お目[め]に かかる",
+          "reading": "おめにかかる",
+          "meaningsVi": [
+            "gặp (khiêm nhường)"
+          ],
+          "exampleJp": "社長[しゃちょう]の 奥様[おくさま]に お目[め]に かかりました。",
+          "exampleVi": "Tôi đã được gặp phu nhân giám đốc.",
+          "vocabRef": {
+            "lesson": 50,
+            "wordId": "omeni-kakaru"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 7,
+              "end": 14,
+              "text": "お目に かかる"
+            }
+          ]
+        },
+        {
+          "id": "w:19:hi",
+          "kind": "word",
+          "labelJp": "日[ひ]",
+          "reading": "ひ",
+          "meaningsVi": [
+            "ngày, mặt trời"
+          ],
+          "exampleJp": "休[やす]みの 日[ひ]は うちに います。",
+          "exampleVi": "Vào ngày nghỉ tôi ở nhà.",
+          "vocabRef": {
+            "lesson": 19,
+            "wordId": "hi"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/sun-daylight-window-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Ánh mặt trời buổi sớm chiếu rọi qua khung cửa sổ vào một ngày bình yên."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 15,
+              "end": 16,
+              "text": "日"
+            }
+          ]
+        },
+        {
+          "id": "w:42:tanoshimi",
+          "kind": "word",
+          "labelJp": "楽[たの]しみ",
+          "reading": "たのしみ",
+          "meaningsVi": [
+            "niềm vui, điều mong chờ"
+          ],
+          "exampleJp": "毎週[まいしゅう]の サッカーが 楽[たの]しみです。",
+          "exampleVi": "Tôi luôn mong buổi đá bóng hàng tuần.",
+          "vocabRef": {
+            "lesson": 42,
+            "wordId": "tanoshimi"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 18,
+              "end": 21,
+              "text": "楽しみ"
+            }
+          ]
+        },
+        {
+          "id": "w:6:shimasu",
+          "kind": "word",
+          "labelJp": "する",
+          "reading": "する",
+          "meaningsVi": [
+            "する: 〜に する = lấy làm, coi là; 楽しみに する = mong chờ"
+          ],
+          "exampleJp": "テニスを しますか。",
+          "exampleVi": "Bạn có chơi tennis không?",
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "shimasu"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/playing-tennis-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai vung vợt đánh bóng tennis trên sân."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 23,
+              "end": 25,
+              "text": "して"
+            }
+          ]
+        },
+        {
+          "id": "g:1:no",
+          "kind": "grammar",
+          "labelJp": "N1 の N2",
+          "meaningsVi": [
+            "N1 の N2 — Người của công ty, trường học"
+          ],
+          "exampleJp": "ミラーさんはIMCの 社員[しゃいん]です。",
+          "exampleVi": "Anh Miller là nhân viên của công ty IMC.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/company-badge-employee-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Một người đàn ông phương Tây mặc vest đứng trước cửa tòa nhà công ty, tự hào cầm thẻ nhân viên đeo trên cổ."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-6",
+              "start": 0,
+              "end": 7,
+              "text": "両親の お土産"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 5,
+              "end": 14,
+              "text": "先生の 新しい 本"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 0,
+              "end": 8,
+              "text": "再来週の 金曜日"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-9",
+              "start": 0,
+              "end": 10,
+              "text": "ベトナムの コーヒー"
+            }
+          ]
+        },
+        {
+          "id": "g:4:verbos-masu",
+          "kind": "grammar",
+          "labelJp": "V ます ／ V ません ／ V ました ／ V ませんでした",
+          "meaningsVi": [
+            "Vます／Vません／Vました／Vませんでした — Động từ lịch sự"
+          ],
+          "exampleJp": "毎日[まいにち] 勉強[べんきょう]します。",
+          "exampleVi": "Hằng ngày tôi học bài.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/study-every-day-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Một sinh viên chăm chú học bài ở bàn cạnh cửa sổ, sách vở chất đống và cây đèn nhỏ, trên tường có tờ lịch."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-1",
+              "start": 10,
+              "end": 19,
+              "text": "いらっしゃいますか"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 31,
+              "end": 37,
+              "text": "かないました"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-6",
+              "start": 16,
+              "end": 21,
+              "text": "買いました"
+            }
+          ]
+        },
+        {
+          "id": "g:4:ni-tiempo",
+          "kind": "grammar",
+          "labelJp": "thời gian に V",
+          "meaningsVi": [
+            "Thời gian に V — Làm lúc nào"
+          ],
+          "exampleJp": "毎朝[まいあさ]6 時[じ]に 起[お]きます。",
+          "exampleVi": "Mỗi sáng tôi dậy lúc 6 giờ.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/wake-up-at-six-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Buổi sáng sớm trong phòng ngủ, một chàng trai ngồi dậy vươn vai ngáp, đồng hồ báo thức bên giường chỉ sáu giờ."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 5,
+              "end": 9,
+              "text": "金曜日に"
+            }
+          ]
+        },
+        {
+          "id": "g:5:to-persona",
+          "kind": "grammar",
+          "labelJp": "người と V",
+          "meaningsVi": [
+            "Người と V — Làm cùng ai"
+          ],
+          "exampleJp": "家族[かぞく]と 日本[にほん]へ 来[き]ました。",
+          "exampleVi": "Tôi đã đến Nhật Bản cùng với gia đình.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/came-to-japan-with-family-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Gia đình bốn người kéo vali, nắm tay nhau bước ra sảnh sân bay, ngoài cửa kính có máy bay."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-5",
+              "start": 4,
+              "end": 9,
+              "text": "大川さんと"
+            }
+          ]
+        },
+        {
+          "id": "g:6:o-transitivo",
+          "kind": "grammar",
+          "labelJp": "N を V",
+          "meaningsVi": [
+            "N を V — Ăn gì, uống gì, xem gì…"
+          ],
+          "exampleJp": "パンを 食[た]べます。",
+          "exampleVi": "Tôi ăn bánh mì.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/eating-bread-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Một cô gái ngồi ăn sáng bên cửa sổ, đang cắn miếng bánh mì phết mứt, bên cạnh có tách cà phê."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-6",
+              "start": 10,
+              "end": 21,
+              "text": "絵はがきを 買いました"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 13,
+              "end": 22,
+              "text": "本を 拝見しました"
+            }
+          ]
+        },
+        {
+          "id": "g:7:de-instrumento",
+          "kind": "grammar",
+          "labelJp": "công cụ で V",
+          "meaningsVi": [
+            "N で V — Làm bằng cái gì, bằng tiếng gì"
+          ],
+          "exampleJp": "はしで 食[た]べます。",
+          "exampleVi": "Tôi ăn bằng đũa.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/eating-with-chopsticks-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Một người ngồi bên bàn dùng đũa gắp mì từ bát sứ lên, bên cạnh có đĩa dưa muối và tách trà."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 17,
+              "end": 20,
+              "text": "電話で"
+            }
+          ]
+        },
+        {
+          "id": "g:8:ga-pero",
+          "kind": "grammar",
+          "labelJp": "S1 が、S2",
+          "meaningsVi": [
+            "S1 が、S2 — «… nhưng …»"
+          ],
+          "exampleJp": "日本[にほん]の 食[た]べ物[もの]はおいしいですが、 高[たか]いです。",
+          "exampleVi": "Đồ ăn Nhật Bản ngon nhưng đắt.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/delicious-but-expensive-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Ở nhà hàng, thực khách vui vẻ nếm món ăn ngon nhưng tay kia cầm hóa đơn và hơi nhíu mày lo lắng."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 10,
+              "end": 16,
+              "text": "おりますが、"
+            }
+          ]
+        },
+        {
+          "id": "g:8:totemo-amari",
+          "kind": "grammar",
+          "labelJp": "とても A ／ あまり A (phủ định)",
+          "meaningsVi": [
+            "とても ／ あまり — «Rất …» và «không … lắm»"
+          ],
+          "exampleJp": "この 町[まち]はとてもにぎやかです。",
+          "exampleVi": "Thị trấn này rất nhộn nhịp.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/lively-town-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Con phố nhỏ nhộn nhịp buổi chiều, đông người đi lại, tiệm quán, xe đạp, bé chạy chơi, dây cờ treo trên cao."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 27,
+              "end": 39,
+              "text": "とても うれしそうでした"
+            }
+          ]
+        },
+        {
+          "id": "g:13:tai-desu",
+          "kind": "grammar",
+          "labelJp": "V (thể ます) たいです",
+          "meaningsVi": [
+            "V (thể ます) たいです — Mong muốn làm việc gì"
+          ],
+          "exampleJp": "てんぷらを 食[た]べたいです。",
+          "exampleVi": "Tôi muốn ăn tempura.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/tempura-craving-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Một cô gái đứng trước quầy tiệm tempura, nhìn khay tempura vàng giòn với vẻ thèm thuồng."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 14,
+              "end": 18,
+              "text": "伺いたい"
+            }
+          ]
+        },
+        {
+          "id": "g:14:forma-te",
+          "kind": "grammar",
+          "labelJp": "書[か]きます→書[か]いて ／ 飲[の]みます→飲[の]んで ／ 食[た]べます→食[た]べて ／ します→して",
+          "meaningsVi": [
+            "Cách chia thể て (Te) của động từ"
+          ],
+          "exampleJp": "ちょっと 待[ま]って。",
+          "exampleVi": "Đợi một chút.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/wait-a-moment-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Cô gái giơ một tay xin bạn chờ một chút trong khi người bạn chạy tới."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 4,
+              "end": 8,
+              "text": "応援して"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 23,
+              "end": 26,
+              "text": "できて"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 20,
+              "end": 23,
+              "text": "思って"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 23,
+              "end": 25,
+              "text": "して"
+            }
+          ]
+        },
+        {
+          "id": "g:18:dekimasu",
+          "kind": "grammar",
+          "labelJp": "N が できます ／ V (thể từ điển) こと が できます",
+          "meaningsVi": [
+            "N が できます ／ V ことが できます — «Có thể …», «biết …»"
+          ],
+          "exampleJp": "ミラーさんは 日本語[にほんご]を 話[はな]すことができますか。…はい、できます。",
+          "exampleVi": "Anh Miller có nói được tiếng Nhật không? — Có, anh ấy nói được.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/speaking-japanese-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chàng trai phương Tây nói chuyện tự tin với cô gái Nhật ở quán cà phê."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-3",
+              "start": 14,
+              "end": 26,
+              "text": "優勝する ことが できて"
+            }
+          ]
+        },
+        {
+          "id": "g:21:to-omoimasu",
+          "kind": "grammar",
+          "labelJp": "S (thể thông thường) と 思[おも]います",
+          "meaningsVi": [
+            "と 思[おも]います — «Tôi nghĩ là …»"
+          ],
+          "exampleJp": "日本[にほん]は 物価[ぶっか]が 高[たか]いと 思[おも]います。",
+          "exampleVi": "Tôi nghĩ vật giá ở Nhật cao.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/prices-high-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Du khách nước ngoài trong siêu thị cầm quả dưa với vẻ ngạc nhiên, nghĩ rằng vật giá ở đây cao."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 14,
+              "end": 28,
+              "text": "伺いたいと 思って おります"
+            }
+          ]
+        },
+        {
+          "id": "g:22:oracion-modificadora",
+          "kind": "grammar",
+          "labelJp": "S (thể thông thường) + N",
+          "meaningsVi": [
+            "Câu + N — «N mà …», tả danh từ bằng cả câu"
+          ],
+          "exampleJp": "これは 母[はは]が 作[つく]ったケーキです。",
+          "exampleVi": "Đây là bánh kem mẹ tôi làm.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/cake-mother-made-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Cô gái cầm chiếc bánh kem dâu do mẹ làm, mẹ đứng phía sau trong bếp."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 3,
+              "end": 16,
+              "text": "先生に お目に かかる 日"
+            }
+          ]
+        },
+        {
+          "id": "g:25:tara-temporal",
+          "kind": "grammar",
+          "labelJp": "V1 たら、V2",
+          "meaningsVi": [
+            "V たら、〜 — Khi làm V thì…; ở đây: khi kể chuyện qua điện thoại thì thấy bố mẹ rất vui"
+          ],
+          "exampleJp": "国[くに]へ 帰[かえ]ったら、 父[ちち]の 会社[かいしゃ]で 働[はたら]きます。",
+          "exampleVi": "Về nước rồi, tôi sẽ làm việc ở công ty của bố.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/return-home-family-company-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Chàng trai vừa trở về nước ở sân bay, bên cạnh là công ty gia đình của bố nơi anh sẽ đi làm."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 21,
+              "end": 25,
+              "text": "話したら"
+            }
+          ]
+        },
+        {
+          "id": "g:41:te-itadaku",
+          "kind": "grammar",
+          "labelJp": "V て いただきます ／ くださいます ／ やります",
+          "meaningsVi": [
+            "V て いただきます ／ くださいます ／ やります — Được làm cho, làm cho"
+          ],
+          "exampleJp": "私[わたし]は 先生[せんせい]に 作文[さくぶん]を 直[なお]して いただきました。",
+          "exampleVi": "Tôi được thầy sửa bài văn cho.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/teacher-correcting-students-composition-with-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Tôi được thầy sửa bài văn cho."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 4,
+              "end": 14,
+              "text": "応援して くださって"
+            }
+          ]
+        },
+        {
+          "id": "g:43:sou-desu-adj",
+          "kind": "grammar",
+          "labelJp": "A そうです",
+          "meaningsVi": [
+            "A そうです — Trông có vẻ"
+          ],
+          "exampleJp": "わあ、 おいしそうですね。",
+          "exampleVi": "Ôi, trông ngon quá.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/delighted-diner-leaning-admire-appetizing-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Ôi, trông ngon quá."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 31,
+              "end": 39,
+              "text": "うれしそうでした"
+            }
+          ]
+        },
+        {
+          "id": "g:49:tokubetsu-sonkei",
+          "kind": "grammar",
+          "labelJp": "いらっしゃいます ／ 召[め]し上[あ]がります …",
+          "meaningsVi": [
+            "いらっしゃいます、 召[め]し上[あ]がります… — Động từ kính ngữ đặc biệt"
+          ],
+          "exampleJp": "先生[せんせい]は 何時[なんじ]まで 研究室[けんきゅうしつ]に いらっしゃいますか。",
+          "exampleVi": "Thầy ở phòng nghiên cứu đến mấy giờ ạ?",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/visitor-asking-older-professor-about-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Thầy ở phòng nghiên cứu đến mấy giờ ạ?"
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-1",
+              "start": 10,
+              "end": 19,
+              "text": "いらっしゃいますか"
+            }
+          ]
+        },
+        {
+          "id": "g:50:o-shimasu",
+          "kind": "grammar",
+          "labelJp": "お V します ／ ご N します",
+          "meaningsVi": [
+            "お V します ／ ご N します — Để tôi làm cho ạ"
+          ],
+          "exampleJp": "重[おも]そうですね。 お持[も]ちしましょうか。",
+          "exampleVi": "Trông nặng quá ạ. Để tôi xách cho nhé?",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/young-woman-offering-carry-heavy-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Trông nặng quá ạ. Để tôi xách cho nhé?"
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-9",
+              "start": 12,
+              "end": 18,
+              "text": "お持ちします"
+            }
+          ]
+        },
+        {
+          "id": "g:50:tokubetsu-kenjou",
+          "kind": "grammar",
+          "labelJp": "伺[うかが]います ／ 拝見[はいけん]します …",
+          "meaningsVi": [
+            "伺[うかが]います、 拝見[はいけん]します… — Động từ khiêm nhường đặc biệt"
+          ],
+          "exampleJp": "先生[せんせい]、 あした 三時[さんじ]に 伺[うかが]います。",
+          "exampleVi": "Thưa thầy, 3 giờ chiều mai em sẽ đến ạ.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/young-professional-arranging-formal-visit-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Thưa thầy, 3 giờ chiều mai em sẽ đến ạ."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-7",
+              "start": 16,
+              "end": 22,
+              "text": "拝見しました"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 14,
+              "end": 18,
+              "text": "伺いたい"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 7,
+              "end": 14,
+              "text": "お目に かかる"
+            }
+          ]
+        },
+        {
+          "id": "g:50:teichou-moushimasu",
+          "kind": "grammar",
+          "labelJp": "申[もう]します ／ 参[まい]ります ／ おります …",
+          "meaningsVi": [
+            "申[もう]します、 参[まい]ります、 おります、 いたします — Nói về mình thật trang trọng"
+          ],
+          "exampleJp": "はじめまして。 マイと 申[もう]します。",
+          "exampleVi": "Rất vui được gặp quý vị. Tôi tên là Mai.",
+          "illustration": {
+            "src": "/assets/illustrations/grammar/introducing-herself-with-polite-acquaintances-v1.webp",
+            "width": 800,
+            "height": 600,
+            "alt": {
+              "vi": "Rất vui được gặp quý vị. Tôi tên là Mai."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-2",
+              "start": 20,
+              "end": 27,
+              "text": "感謝いたします"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-4",
+              "start": 10,
+              "end": 14,
+              "text": "おります"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-5",
+              "start": 19,
+              "end": 24,
+              "text": "参りました"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-8",
+              "start": 20,
+              "end": 28,
+              "text": "思って おります"
+            },
+            {
+              "sentenceId": "p-thank-you-letter-10",
+              "start": 23,
+              "end": 30,
+              "text": "して おります"
+            }
+          ]
+        },
+        {
+          "id": "n:森",
+          "kind": "name",
+          "labelJp": "森[もり]",
+          "reading": "もり",
+          "meaningsVi": [
+            "Mori — tên người (thầy giáo của Mai)"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-1",
+              "start": 0,
+              "end": 1,
+              "text": "森"
+            }
+          ]
+        },
+        {
+          "id": "n:大川",
+          "kind": "name",
+          "labelJp": "大川[おおかわ]",
+          "reading": "おおかわ",
+          "meaningsVi": [
+            "Ookawa — tên người (hàng xóm của Mai)"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-thank-you-letter-5",
+              "start": 4,
+              "end": 6,
+              "text": "大川"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "method": "ai-multilayer",
+        "layers": [
+          {
+            "layer": 1,
+            "status": "passed",
+            "note": "scripts/build-reading.mjs check --level n4 không còn lỗi"
+          },
+          {
+            "layer": 2,
+            "status": "passed",
+            "note": "đạt ở lượt duyệt lại sau khi sửa"
+          },
+          {
+            "layer": 3,
+            "status": "passed",
+            "note": "đã sửa nhãn và nghĩa ngữ cảnh của たら theo lượt duyệt lại"
+          },
+          {
+            "layer": 4,
+            "status": "passed",
+            "note": "có bài: khớp khóa 3/3; đoán mù một model đúng 2/3; câu 1 bị thay sau lượt đo vì đoán được theo thì, câu mới chưa đo mù"
+          },
+          {
+            "layer": 5,
+            "status": "passed",
+            "note": "đạt ở lượt duyệt lại sau khi sửa"
+          }
+        ],
+        "models": [
+          "gemini-4-neon (soạn)",
+          "claude-sonnet-5-5 (duyệt lớp 2, 3, 5)",
+          "gpt-6.1-sol (duyệt lại lớp 2–5 sau khi sửa)",
+          "claude-opus-5-6 (điều phối, sửa theo review)",
+          "scripts/build-reading.mjs check (lớp 1)"
+        ],
+        "date": "2026-12-28",
+        "nativeReviewed": false
+      }
+    }
+  ]
 }

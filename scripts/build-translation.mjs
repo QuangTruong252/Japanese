@@ -11,7 +11,7 @@ const args = process.argv.slice(2);
 const argValue = (name) => { const at = args.indexOf(name); return at < 0 ? undefined : args[at + 1]; };
 const level = argValue('--level') ?? 'n5';
 if (!['n5', 'n4'].includes(level)) throw new Error(`--level phải là n5 hoặc n4: ${level}`);
-const LAST = level === 'n4' ? 50 : LAST_N5;
+const LAST = 50;
 const dataDir = (lesson) => path.join(web, 'src/data', lesson <= LAST_N5 ? 'n5' : 'n4');
 const webRequire = createRequire(path.join(web, 'package.json'));
 const kuromoji = webRequire('kuromoji');
@@ -39,6 +39,8 @@ export const PROPER_NAMES = ['マイ', 'マイク', 'ミラー', 'サントス',
   'テレサ', 'グプタ', 'カリナ', '東京', '山田', '木村', '田中', '京都', '甲子園', '富士山', '奈良', '千葉', '大阪', '神戸', '梅田', '大学前', '北海道'];
 export const GRAMMAR_NOUNS = { の: 2, こと: 18, とき: 23 };
 export const NAI_LESSON = 17;
+export const SOU_LESSONS = { 接尾: 43, 特殊: 47 };
+const isSouStem = (token) => token.pos === '名詞' && token.pos_detail_2 === '助動詞語幹';
 
 export const lessons = Array.from({ length: LAST }, (_, i) => readLesson('lessons', i + 1));
 export const vocabByLesson = Array.from({ length: LAST }, (_, i) => readLesson('vocab', i + 1).words);
@@ -122,16 +124,18 @@ function matchVi(meaning, vi) {
 
 const MAX_PHRASE_TOKENS = 8;
 
-function findVocab(tokens, i, j, readingOf) {
+function findVocab(tokens, i, j, readingOf, limitMax) {
+  const lookup = (map, key) => (map.get(key) ?? []).filter((entry) => entry.lesson <= limitMax);
+  const orUndefined = (entries) => entries.length ? entries : undefined;
   const surface = tokens.slice(i, j + 1).map((token) => token.surface_form).join('');
   const base = tokens.slice(i, j).map((token) => token.surface_form).join('') + tokens[j].basic_form;
   const plainRun = tokens.slice(i, j + 1).every((token) => !conjugating(token) && !SKIPPED_POS.includes(token.pos));
   const reading = readingOf(i, j);
   const sameReading = (entry) => plainRun && !KANJI.test(reading) && !/[A-Za-z0-9]/u.test(reading) ? wordForms(entry.word.kana).some((form) => reading.includes(hira(form)) || hira(form).includes(reading)) : true;
-  const hit = [...new Set([...(formMap.get(surface) ?? []), ...(formMap.get(base) ?? [])])].filter(sameReading).sort((a, b) => a.lesson - b.lesson);
+  const hit = [...new Set([...lookup(formMap, surface), ...lookup(formMap, base)])].filter(sameReading).sort((a, b) => a.lesson - b.lesson);
   if (hit.length) return hit;
   if (!plainRun) return undefined;
-  return readingMap.get(reading) ?? (/^[おご]/u.test(reading) ? readingMap.get(reading.slice(1)) : undefined);
+  return orUndefined(lookup(readingMap, reading)) ?? (/^[おご]/u.test(reading) ? orUndefined(lookup(readingMap, reading.slice(1))) : undefined);
 }
 
 /** @returns {{ reject: string } | { minimumLesson: number, keywords: object[], names: string[] }} */
@@ -155,16 +159,19 @@ export function analyze(jp, vi, sourceLesson) {
     if (!lexical(token) || (token.pos === '名詞' && token.pos_detail_1 === '数')) return false;
     if (token.basic_form === 'ある' && tokens[i - 1]?.surface_form === 'じゃ') return false;
     if (token.pos === '名詞' && GRAMMAR_NOUNS[token.surface_form]) { floors[i] = GRAMMAR_NOUNS[token.surface_form]; return false; }
+    if (isSouStem(token)) { floors[i] = SOU_LESSONS[token.pos_detail_1] ?? 0; return false; }
     if (token.basic_form === 'ない' && token.pos === '形容詞') { floors[i] = NAI_LESSON; return false; }
     if (PROPER_NAMES.includes(token.surface_form)) { names.push(token.surface_form); return false; }
     return true;
   });
 
+  const limitMax = sourceLesson <= LAST_N5 ? LAST_N5 : LAST;
   const segments = [];
   for (let i = 0; i < tokens.length; i++) {
     for (let j = i; j < Math.min(tokens.length, i + MAX_PHRASE_TOKENS); j++) {
+      if (isSouStem(tokens[j])) break;
       if (i === j && !needs[i]) continue;
-      const entries = findVocab(tokens, i, j, readingOf);
+      const entries = findVocab(tokens, i, j, readingOf, limitMax);
       if (entries) segments.push({ from: i, to: j, entries, lesson: entries[0].lesson });
     }
   }
@@ -173,7 +180,6 @@ export function analyze(jp, vi, sourceLesson) {
     for (const segment of segments) if (segment.lesson <= limit) for (let k = segment.from; k <= segment.to; k++) covered[k] = true;
     return covered;
   };
-  const limitMax = sourceLesson <= LAST_N5 ? LAST_N5 : LAST;
   const vocabLesson = Array.from({ length: limitMax }, (_, k) => k + 1).find((limit) => {
     const covered = covers(limit);
     return tokens.every((_, k) => !needs[k] || covered[k]);
@@ -228,7 +234,10 @@ export function analyze(jp, vi, sourceLesson) {
   return { minimumLesson, keywords: kept.map((index) => keywords[index]), names };
 }
 
-export function buildTranslation() {
+const releasedN4 = () => new Set(JSON.parse(readFileSync(path.join(web, 'src/data/n4/drills.json'), 'utf8')).items.map((drill) => drill.lesson));
+
+export function buildTranslation(level = 'n5', released = releasedN4()) {
+  const inLevel = (lesson) => (level === 'n4' ? released.has(lesson) : lesson <= LAST_N5);
   const rejected = [];
   const sentences = [];
   const grammarKeys = new Set();
@@ -246,7 +255,7 @@ export function buildTranslation() {
         const result = analyze(example.jp, example.translation.vi, lesson.number);
         if (result.reject) { rejected.push({ id, jp: example.jp, reason: result.reject }); return; }
         seenKeys.set(key, id);
-        sentences.push({
+        if (inLevel(lesson.number)) sentences.push({
           id,
           source: { kind: 'grammar', lesson: lesson.number, grammarId: point.id, exampleIndex },
           jp: example.jp,
@@ -270,7 +279,7 @@ export function buildTranslation() {
       const result = analyze(jp, translation.vi, i + 1);
       if (result.reject) { rejected.push({ id, jp, reason: result.reject }); continue; }
       seenKeys.set(key, id);
-      sentences.push({
+      if (inLevel(i + 1)) sentences.push({
         id,
         source: { kind: 'vocab', lesson: i + 1, wordId: word.id },
         jp,
@@ -283,7 +292,6 @@ export function buildTranslation() {
     }
   });
 
-  if (level === 'n4') sentences.splice(0, sentences.length, ...sentences.filter((sentence) => sentence.source.lesson > LAST_N5));
   const names = sentences.filter((sentence) => sentence.names.length).map((sentence) => ({ id: sentence.id, jp: sentence.jp, names: sentence.names }));
   const properNames = [...new Set(names.flatMap((item) => item.names))].sort();
   for (const sentence of sentences) delete sentence.names;
@@ -292,7 +300,7 @@ export function buildTranslation() {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { output, log } = buildTranslation();
+  const { output, log } = buildTranslation(level);
   const lines = output.sentences.map((sentence) => `    ${JSON.stringify(sentence)}`).join(',\n');
   writeFileSync(argValue('--out') ?? path.join(web, 'src/data', level, 'translation.json'), `{\n  "version": ${JSON.stringify(output.version)},\n  "properNames": ${JSON.stringify(output.properNames)},\n  "sentences": [\n${lines}\n  ]\n}\n`);
   const logDir = argValue('--log-dir') ?? path.join(root, '.work/20261027-translation-reflex');

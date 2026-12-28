@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import source from '../data/n5/reading.json' with { type: 'json' };
+import n5 from '../data/n5/reading.json' with { type: 'json' };
+import n4 from '../data/n4/reading.json' with { type: 'json' };
 import type { ReadingPassage } from '../types/reading.ts';
 import { READING_PASSAGES, computeReadingCoverage, readingPassage, validateReadingCatalog, validateReadingPassage } from './reading-data.ts';
 import { allVocabIds, makeDialogueFixture } from './reading.test-helpers.ts';
@@ -15,8 +16,8 @@ const errorsOf = (mutate: (p: ReadingPassage) => void) => {
 };
 
 test('kho reading.json thật hợp lệ và nạp đúng', () => {
-  assert.deepEqual(validateReadingCatalog(source, { vocabIds }), []);
-  assert.equal(READING_PASSAGES.length, source.passages.length);
+  for (const catalog of [n5, n4]) assert.deepEqual(validateReadingCatalog(catalog, { vocabIds }), []);
+  assert.equal(READING_PASSAGES.length, n5.passages.length + n4.passages.length);
   assert.equal(readingPassage('khong-co'), undefined);
 });
 

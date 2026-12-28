@@ -63,7 +63,7 @@ Chạy ở root repo sau khi đổi dữ liệu tương ứng:
 |---|---|
 | `node scripts/generate-kanji-index.mjs` | Thêm hoặc xóa file trong `kanji/` ở `n5/` hoặc `n4/` (sinh lại `data/kanji-index.ts`). |
 | `node scripts/build-part-index.mjs` | Đổi nội dung năm kho (câu, mục, bài đọc, mốc mở). Sinh lại `data/part-index.json`. |
-| `node scripts/build-translation.mjs [--level n5\|n4] [--out <file>] [--log-dir <thư mục>]` | Sinh kho Dịch phản xạ. `n4` đọc bài 1–50, chỉ giữ câu từ bài nguồn 26–50, ghi `data/n4/translation.json`; thêm tên riêng, danh từ chức năng và mốc thể chia của N4 vào script khi bài cần. Chạy `n5` phải cho file y hệt bản đã commit. |
+| `node scripts/build-translation.mjs [--level n5\|n4] [--out <file>] [--log-dir <thư mục>]` | Sinh kho Dịch phản xạ. `n4` đọc bài 1–50, chỉ giữ câu từ bài nguồn 26–50 đã có đề trong `data/n4/drills.json`, ghi `data/n4/translation.json`; thêm tên riêng, danh từ chức năng và mốc thể chia của N4 vào script khi bài cần. Chạy `n5` phải cho file y hệt bản đã commit. |
 | `node scripts/build-reading.mjs check\|release <draft...> [--level n5\|n4] [--out <file>]` | Kiểm và phát hành Luyện đọc; `--level n4` kiểm theo bài 1–50 và ghi `data/n4/reading.json`. |
 | `node scripts/enrich-vocab-verbs.mjs` | Đổi `verbs/verbs.json` hoặc động từ trong `vocab/` (điền thể động từ vào từ vựng). |
 | `node scripts/build-strokes.mjs <thư-mục-kanji-của-kanjivg>` | Đổi danh sách kana, thêm/xóa kanji hoặc cập nhật KanjiVG. Thư mục chỉ cần SVG của chữ mới (tên file là mã Unicode 5 chữ số hex); chữ khác giữ nét cũ. Test parser: `node --test scripts/build-strokes.test.mjs`. |

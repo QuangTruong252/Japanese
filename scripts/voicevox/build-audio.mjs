@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ENCODE_ARGS, fingerprint, upToDate } from './export-cache.mjs';
-import { passageItems } from './passage-items.mjs';
+import { passageItems, passageLesson } from './passage-items.mjs';
 import { cacheHit, kanaSpeechText, readingMatches, recheckReading, speechText } from './reading-check.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -106,7 +106,10 @@ function collectItems({ source, lessons }) {
       .filter((s) => !lessons || lessons(s.lesson))
       .map((s) => ({ id: s.id, jp: s.jp, voice: NARRATOR }));
   }
-  if (source in PASSAGE_VOICES) return passageItems(readLevels('reading.json', 'passages'), PASSAGE_VOICES[source]);
+  if (source in PASSAGE_VOICES) {
+    const passages = readLevels('reading.json', 'passages').filter((p) => !lessons || lessons(passageLesson(p)));
+    return passageItems(passages, PASSAGE_VOICES[source]);
+  }
   const characters = readJson(path.join(data, 'characters.json'));
   const items = [];
   const addLines = (id, lines) =>

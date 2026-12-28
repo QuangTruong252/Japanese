@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DRILLS } from './drills-data.ts';
+import { LAST_N5_LESSON } from './lesson-range.ts';
 import { drillToQuestions, isKanjiReading } from './drills.ts';
 import {
   checkDrill, checkFill, checkMatch, checkOrder, checkReadingDrill, checkSituation, knownSentences, lessonOf, readingOf, realSentencesFrom,
@@ -85,10 +86,16 @@ test('mỗi mục một câu; fill nhiều chỗ trống gộp thành 1 câu man
   assert.equal(drillToQuestions(fill, lesson1)[0]?.blanks?.length, 2);
 });
 
-test('số lượng: bài nào có câu kiểu sách thì đủ ≥ 12 câu sau khi bung chỗ trống', { skip: DRILLS.length === 0 && 'drills.json chưa có nội dung' }, async () => {
+test('số lượng: bài N5 có đề luyện đủ ≥ 12 câu, bài N4 đủ ≥ 7 câu luyện và đúng 2 câu chốt', { skip: DRILLS.length === 0 && 'drills.json chưa có nội dung' }, async () => {
   const present = [...new Set(DRILLS.map((d) => d.lesson))];
   const counts = questionCount(DRILLS, await Promise.all(present.map(lessonOf)));
-  for (const lesson of present) assert.ok((counts[lesson] ?? 0) >= 12, `bài ${lesson}: chỉ có ${counts[lesson] ?? 0} câu`);
+  for (const lesson of present) {
+    const checkpoints = DRILLS.filter((d) => d.lesson === lesson && d.use === 'checkpoint').length;
+    const practice = (counts[lesson] ?? 0) - checkpoints;
+    const n4 = lesson > LAST_N5_LESSON;
+    assert.ok(practice >= (n4 ? 7 : 12), `bài ${lesson}: chỉ có ${practice} câu`);
+    assert.equal(checkpoints, n4 ? 2 : 0, `bài ${lesson}: số câu chốt`);
+  }
 });
 
 test('mọi drill reading đều được nhận diện là câu chọn cách đọc kanji, drill khác thì không', () => {

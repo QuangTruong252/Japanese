@@ -1,10 +1,11 @@
+import { LAST_LESSON } from './lesson-range.ts';
 import type { ReadingAnchor, ReadingPassage } from '../types/reading.ts';
 import { computeReadingCoverage } from './reading-data.ts';
 import { formatOptionalBrackets, stripFurigana } from './japanese.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 
 export async function allVocabIds(): Promise<Set<string>> {
-  const lists = await Promise.all(Array.from({ length: 25 }, (_, i) => loadVocab(i + 1)));
+  const lists = await Promise.all(Array.from({ length: LAST_LESSON }, (_, i) => loadVocab(i + 1)));
   return new Set(lists.flatMap((words, i) => words.map((word) => `${i + 1}:${word.id}`)));
 }
 
