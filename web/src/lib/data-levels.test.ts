@@ -115,7 +115,7 @@ test('cách đọc của 来 khớp đuôi động từ trong mọi dữ liệu 
   for (const file of fs.readdirSync(dataRoot, { recursive: true, encoding: 'utf8' })) {
     if (file.endsWith('.json')) assert.deepEqual(wrongKuruReadings(fs.readFileSync(path.join(dataRoot, file), 'utf8')), [], file);
   }
-  assert.equal(wrongKuruReadings('来[こ]ませんでした 来[き]ない 来[く]て').length, 3);
+  for (const wrong of ['来[こ]ませんでした', '来[き]ない', '来[く]て']) assert.equal(wrongKuruReadings(wrong).length, 1, wrong);
   assert.deepEqual(wrongKuruReadings('来[こ]ない 来[こ]られる 来[き]ます 来[き]た 来[く]る 来[く]れば'), []);
 });
 
