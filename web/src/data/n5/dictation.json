@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23-v3",
+  "version": "2026-12-28-v4",
   "vocabulary": {
     "1:watashi": {
       "lesson": 1,
@@ -487,7 +487,8 @@
         "masuKana": "あります",
         "te": "あって",
         "teKana": "あって",
-        "naiKana": "",
+        "nai": "ない",
+        "naiKana": "ない",
         "ta": "あった",
         "taKana": "あった"
       }
@@ -3038,6 +3039,20 @@
       "word": "どうぞ",
       "kana": "どうぞ",
       "verbForms": null
+    },
+    "4:maiasa": {
+      "lesson": 4,
+      "id": "maiasa",
+      "word": "毎朝[まいあさ]",
+      "kana": "まいあさ",
+      "verbForms": null
+    },
+    "20:boku": {
+      "lesson": 20,
+      "id": "boku",
+      "word": "僕[ぼく]",
+      "kana": "ぼく",
+      "verbForms": null
     }
   },
   "sentences": [
@@ -5479,6 +5494,20 @@
         "20:kotoba",
         "25:imi",
         "9:wakarimasu"
+      ]
+    },
+    {
+      "id": "l20-v-boku",
+      "lesson": 20,
+      "minimumLesson": 20,
+      "vocabId": "boku",
+      "jp": "僕[ぼく]は 毎朝[まいあさ] パンを 食[た]べる。",
+      "vi": "Mình ăn bánh mì mỗi sáng.",
+      "vocabulary": [
+        "20:boku",
+        "4:maiasa",
+        "6:pan",
+        "6:tabemasu"
       ]
     },
     {

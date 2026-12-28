@@ -105,3 +105,20 @@ test('phiên tự do (không lessonSet, có scope) đi qua xuất/nhập sao lư
   assert.ok(orphan.ok);
   assert.deepEqual(orphan.data.comprehensionSessions?.map((x) => x.id), ['done']);
 });
+
+test('export → parse → replace/merge giữ nguyên optionOrder', async () => {
+  const ordered = session('ordered', { optionOrder: { 'c02-01': ['b', 'a'], 'c02-02': ['c', 'a', 'b'] } });
+  await db.comprehensionSessions.put(ordered);
+  const exported = await createExportData();
+  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.data.comprehensionSessions?.[0]?.optionOrder, ordered.optionOrder);
+
+  await db.comprehensionSessions.clear();
+  await executeImport(parsed.data, 'replace');
+  assert.deepEqual((await db.comprehensionSessions.get('ordered'))?.optionOrder, ordered.optionOrder);
+
+  const progressed = { ...ordered, answers: [...ordered.answers, { choice: 'a', correct: true }], index: 3, completedAt: '2026-11-01T10:10:00.000Z' };
+  await executeImport(parsedOf({ comprehensionSessions: [progressed] }), 'merge');
+  assert.deepEqual((await db.comprehensionSessions.get('ordered'))?.optionOrder, ordered.optionOrder);
+});

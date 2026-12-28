@@ -155,7 +155,7 @@ for (let i = 1; i <= 25; i++) {
           const taEnding = v.ta.slice(masuStemKana.length - 1);
           dictWord = stem + dictEnding + context;
           teWord = stem + teEnding + context;
-          naiWord = naiEnding ? stem + naiEnding + context : undefined;
+          naiWord = v.nai === 'ない' ? 'ない' + context : naiEnding ? stem + naiEnding + context : undefined;
           taWord = stem + taEnding + context;
         } else if (baseWord.endsWith('ます')) {
           const stem = baseWord.slice(0, -2);

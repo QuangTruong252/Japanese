@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { ComprehensionItem } from '../types/drills.ts';
-import { isComprehensionCorrect, normalizeNumberAnswer } from './comprehension.ts';
+import { isComprehensionCorrect, normalizeNumberAnswer, orderedComprehensionOptions } from './comprehension.ts';
 import {
   applyComprehensionAction, availableComprehensionIds, comprehensionBackHref, comprehensionTally, createFreeComprehensionSession, parseComprehensionConfig, isComprehensionSessionOutdated, createLessonComprehensionSession, mergeComprehensionSessions, validateComprehensionSession,
 } from './comprehension-session.ts';
@@ -212,4 +212,98 @@ test('cấu hình đã lưu: đọc đúng, bỏ qua giá trị lạ', () => {
   assert.deepEqual(parseComprehensionConfig('{"scope":7,"count":"all"}'), { scope: 7, count: 'all' });
   assert.deepEqual(parseComprehensionConfig('{"scope":1,"count":5}'), { scope: 1, count: 5 });
   for (const bad of [null, '', '{', '{"scope":0,"count":5}', `{"scope":${LAST_LESSON + 1},"count":5}`, '{"scope":3,"count":7}', '{"count":5}']) assert.equal(parseComprehensionConfig(bad), null);
+});
+
+const seeded = (seed: number) => {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+};
+
+const picture = (id: string, lesson: number, count: number, answerId: string): ComprehensionItem => ({
+  ...base, id, lesson, mode: 'picture', source: { kind: 'dialogue', dialogueId: 'x', from: 1, to: 2 }, questionVi: 'q',
+  options: Array.from({ length: count }, (_, i) => ({
+    id: `p${i + 1}`,
+    kind: 'picture' as const,
+    image: { src: `/img/${i + 1}.webp`, width: 100, height: 100, alt: { vi: `hình ${i + 1}` } },
+  })),
+  answerId,
+});
+
+const textN = (id: string, lesson: number, count: number, answerId: string): ComprehensionItem => ({
+  ...base, id, lesson, mode: 'text', source: { kind: 'dialogue', dialogueId: 'x', from: 1, to: 2 }, questionVi: 'q',
+  options: Array.from({ length: count }, (_, i) => ({ id: `o${i + 1}`, kind: 'text' as const, jp: `選択肢${i + 1}` })),
+  answerId,
+});
+
+test('optionOrder: hoán vị đủ cho chữ/tranh, không có cho nhập số; nhiều hạt giống phân bố đáp án mọi vị trí nhóm 2/3/4 lựa chọn', () => {
+  const richCatalog: ComprehensionItem[] = [
+    textN('t2', 1, 2, 'o2'),
+    textN('t3', 1, 3, 'o2'),
+    picture('p4', 1, 4, 'p2'),
+    number('n1', 1),
+  ];
+  const lessonSession = createLessonComprehensionSession(1, new Date(), seeded(42), richCatalog);
+  const freeSession = createFreeComprehensionSession(1, 'all', new Date(), seeded(99), richCatalog);
+  for (const s of [lessonSession, freeSession]) {
+    assert.ok(s.optionOrder);
+    assert.equal(s.optionOrder.n1, undefined, 'mục nhập số không có optionOrder');
+    assert.deepEqual([...s.optionOrder.t2!].sort(), ['o1', 'o2']);
+    assert.deepEqual([...s.optionOrder.t3!].sort(), ['o1', 'o2', 'o3']);
+    assert.deepEqual([...s.optionOrder.p4!].sort(), ['p1', 'p2', 'p3', 'p4']);
+    assert.deepEqual(validateComprehensionSession(s, richCatalog), s);
+  }
+
+  const seen = { t2: new Set<number>(), t3: new Set<number>(), p4: new Set<number>() };
+  for (let seed = 1; seed <= 80; seed++) {
+    const s = createLessonComprehensionSession(1, new Date(), seeded(seed), richCatalog);
+    seen.t2.add(s.optionOrder!.t2!.indexOf('o2'));
+    seen.t3.add(s.optionOrder!.t3!.indexOf('o2'));
+    seen.p4.add(s.optionOrder!.p4!.indexOf('p2'));
+  }
+  assert.deepEqual([...seen.t2].sort(), [0, 1]);
+  assert.deepEqual([...seen.t3].sort(), [0, 1, 2]);
+  assert.deepEqual([...seen.p4].sort(), [0, 1, 2, 3]);
+
+  const item3 = richCatalog[1]!;
+  const reversed = ['o3', 'o2', 'o1'];
+  assert.deepEqual(orderedComprehensionOptions(item3, reversed).map((o) => o.id), reversed);
+  const custom = { ...lessonSession, items: ['t3'], optionOrder: { t3: reversed } };
+  const rightAns = applyComprehensionAction(custom, 0, { type: 'answer', choice: 'o2' }, richCatalog);
+  const wrongAns = applyComprehensionAction(custom, 0, { type: 'answer', choice: 'o3' }, richCatalog);
+  assert.equal(rightAns.answers[0]!.correct, true);
+  assert.equal(wrongAns.answers[0]!.correct, false);
+});
+
+test('optionOrder: phiên cũ không có trường giữ thứ tự gốc; trường hỏng bị bỏ nhưng không bỏ phiên; gộp giữ trường', () => {
+  const session = createLessonComprehensionSession(1, new Date(), seeded(7), catalog);
+  const legacy = { ...session };
+  delete legacy.optionOrder;
+  assert.deepEqual(validateComprehensionSession(legacy, catalog), legacy);
+  assert.deepEqual(orderedComprehensionOptions(catalog[0]!, undefined).map((o) => o.id), ['a', 'b']);
+
+  const corruptedCases: unknown[] = [
+    null,
+    [],
+    'bad',
+    { 'c01-01': ['a'], 'c01-03': ['a', 'b'] },
+    { 'c01-01': ['a', 'a'], 'c01-03': ['a', 'b'] },
+    { 'c01-01': ['a', 'z'], 'c01-03': ['a', 'b'] },
+    { 'c01-01': ['a', 'b'] },
+    { 'c01-01': ['a', 'b'], 'c01-03': ['a', 'b'], 'c01-02': ['12000'] },
+  ];
+  for (const bad of corruptedCases) {
+    const validated = validateComprehensionSession({ ...session, optionOrder: bad }, catalog);
+    assert.ok(validated, 'trường optionOrder hỏng không được làm mất phiên');
+    assert.equal(validated.optionOrder, undefined);
+    assert.deepEqual(validated.items, session.items);
+  }
+
+  const one = applyComprehensionAction(session, 0, { type: 'answer', choice: right(session.items[0]!) }, catalog);
+  assert.deepEqual(mergeComprehensionSessions([session], [one])[0]!.optionOrder, session.optionOrder);
+  const oneWithoutOrder = { ...one };
+  delete oneWithoutOrder.optionOrder;
+  assert.deepEqual(mergeComprehensionSessions([session], [oneWithoutOrder])[0]!.optionOrder, session.optionOrder);
 });

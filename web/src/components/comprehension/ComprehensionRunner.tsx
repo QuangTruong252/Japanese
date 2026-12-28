@@ -158,7 +158,7 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
 
           {item.mode === 'number'
             ? <NumberAnswer item={item} chosen={answer?.choice} onChoose={choose} />
-            : <OptionChoices item={item} chosen={answer?.choice} onChoose={choose} />}
+            : <OptionChoices item={item} optionOrder={session.optionOrder?.[item.id]} chosen={answer?.choice} onChoose={choose} />}
 
           {answer && (
             <div className="flex flex-col gap-4">

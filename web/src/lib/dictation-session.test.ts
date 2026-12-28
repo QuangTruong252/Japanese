@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { answerDictation, advanceDictation, createDictationSession, mergeDictationSessions, validateDictationSession } from './dictation-session.ts';
+import { answerDictation, advanceDictation, createDictationSession, createLessonDictationSession, mergeDictationSessions, validateDictationSession } from './dictation-session.ts';
+import { DICTATION_SENTENCES } from './dictation.ts';
+import { parseAndValidateImport } from './backup.ts';
 import { canSubmitJapanese } from './jp-input.ts';
 import { LAST_LESSON } from './lesson-range.ts';
 
@@ -66,4 +68,52 @@ test('IME confirmation Enter cannot submit; ordinary Enter can', () => {
   assert.equal(canSubmitJapanese({ ...enter, isComposing: true }, false), false);
   assert.equal(canSubmitJapanese({ ...enter, keyCode: 229 }, false), false);
   assert.equal(canSubmitJapanese({ ...enter, key: ' ' }, false), false);
+});
+
+test('bài 20 không có câu vượt mốc và scope đúng 20; l20-v-kotoba sang bài 25; phiên cũ và sao lưu vẫn đọc được', () => {
+  const l20 = createLessonDictationSession(20);
+  assert.equal(l20.scope, 20);
+  assert.ok(l20.sentences.every((s) => s.minimumLesson === 20));
+  assert.ok(l20.sentences.some((s) => s.id === 'l20-v-boku'));
+  assert.ok(!l20.sentences.some((s) => s.id === 'l20-v-kotoba'));
+  assert.deepEqual(validateDictationSession(l20), l20);
+
+  const l25 = createLessonDictationSession(25);
+  assert.equal(l25.scope, 25);
+  assert.ok(l25.sentences.every((s) => s.minimumLesson === 25));
+  assert.ok(l25.sentences.some((s) => s.id === 'l20-v-kotoba'));
+  assert.deepEqual(validateDictationSession(l25), l25);
+
+  const kotoba = DICTATION_SENTENCES.find((s) => s.id === 'l20-v-kotoba')!;
+  const legacyInProgress = {
+    ...l20,
+    id: 'bai-tap:20:legacy-in-progress',
+    scope: 25,
+    dataVersion: '2026-12-23-v3',
+    sentences: [kotoba, l20.sentences[0]!],
+    answers: [{ value: kotoba.kana, correct: true }],
+    index: 1,
+  };
+  const legacyDone = {
+    ...legacyInProgress,
+    id: 'bai-tap:20:legacy-done',
+    answers: [
+      { value: kotoba.kana, correct: true },
+      { value: l20.sentences[0]!.kana, correct: true },
+    ],
+    index: 2,
+    completedAt: '2026-12-24T10:00:00.000Z',
+  };
+  assert.deepEqual(validateDictationSession(legacyInProgress), legacyInProgress);
+  assert.deepEqual(validateDictationSession(legacyDone), legacyDone);
+  assert.equal(validateDictationSession({ ...legacyInProgress, dataVersion: l20.dataVersion }), null);
+
+  const imported = parseAndValidateImport(JSON.stringify({
+    app: 'minna-n5',
+    schemaVersion: 1,
+    dictationSessions: [legacyInProgress, legacyDone],
+  }));
+  assert.ok(imported.ok);
+  assert.deepEqual(imported.data.dictationSessions?.map((s) => s.id), ['bai-tap:20:legacy-in-progress', 'bai-tap:20:legacy-done']);
+  assert.equal(mergeDictationSessions([], imported.data.dictationSessions ?? []).length, 2);
 });

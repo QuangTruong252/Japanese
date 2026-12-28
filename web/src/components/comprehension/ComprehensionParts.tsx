@@ -10,7 +10,7 @@ import { ProfileAvatar } from '@/components/dialogue/CharacterSheet';
 import { AnswerOption } from '@/components/practice/AnswerOption';
 import { Button } from '@/components/ui/button';
 import { clipEvents, listenAvailable, playClip, stopClip } from '@/lib/audio-clip';
-import { normalizeNumberAnswer } from '@/lib/comprehension';
+import { normalizeNumberAnswer, orderedComprehensionOptions } from '@/lib/comprehension';
 import { choiceState, comprehensionLines, correctAnswerLabel, pictureLabel, type ChoiceState, type ComprehensionLine } from '@/lib/comprehension-view';
 import { playLines } from '@/lib/dialogue-player';
 import { loadLesson } from '@/lib/lessons';
@@ -132,8 +132,8 @@ function useOptionKeys(count: number, enabled: boolean, pick: (index: number) =>
 }
 
 /** Lựa chọn chữ (một cột) hoặc tranh (lưới 2 cột, chạm cả ô). `chosen` có giá trị nghĩa là đã chấm. */
-export function OptionChoices({ item, chosen, onChoose }: { item: ComprehensionItem; chosen?: string; onChoose: (id: string) => void }) {
-  const options = item.options ?? [];
+export function OptionChoices({ item, optionOrder, chosen, onChoose }: { item: ComprehensionItem; optionOrder?: readonly string[]; chosen?: string; onChoose: (id: string) => void }) {
+  const options = orderedComprehensionOptions(item, optionOrder);
   useOptionKeys(options.length, chosen === undefined, (i) => onChoose(options[i]!.id));
 
   if (item.mode === 'picture') {

@@ -32,14 +32,13 @@ export function createDictationSession(day: string, scope: number, now = new Dat
   };
 }
 
-/** Mọi câu nghe chép có `lesson === N`; `scope` lấy mốc cao nhất của chúng để các câu luôn nằm trong phạm vi. */
 export function createLessonDictationSession(lesson: number, now = new Date()): DictationSession {
   const sentences = dictationForLesson(lesson);
   if (!sentences.length) throw new Error('Bài này chưa có câu nghe chép.');
   const stamp = now.toISOString();
   return {
     id: `bai-tap:${lesson}:${crypto.randomUUID()}`, lessonSet: { lesson, part: 'dictation' },
-    day: localDay(now), scope: Math.max(...sentences.map((q) => q.minimumLesson)), dataVersion: DICTATION_DATA_VERSION,
+    day: localDay(now), scope: lesson, dataVersion: DICTATION_DATA_VERSION,
     sentences, answers: [], index: 0, input: '', startedAt: stamp, updatedAt: stamp,
   };
 }
@@ -78,7 +77,10 @@ export function validateDictationSession(raw: unknown): DictationSession | null 
   if (new Set(s.sentences.map((q) => q?.id)).size !== s.sentences.length) return null;
   if (localDay(new Date(`${s.day}T12:00:00`)) !== s.day) return null;
   for (const q of s.sentences) {
-    if (!q || typeof q.id !== 'string' || !q.id || !Number.isInteger(q.lesson) || q.lesson < 1 || (set && q.lesson !== set.lesson) ||
+    const matchesSet = !set || (s.dataVersion === DICTATION_DATA_VERSION
+      ? q.minimumLesson === set.lesson
+      : q.minimumLesson === set.lesson || q.lesson === set.lesson);
+    if (!q || typeof q.id !== 'string' || !q.id || !Number.isInteger(q.lesson) || q.lesson < 1 || !matchesSet ||
         !Number.isInteger(q.minimumLesson) || q.minimumLesson < q.lesson || q.minimumLesson > s.scope ||
         !['jp', 'kana', 'vi'].every((key) => typeof q[key as keyof DictationSentence] === 'string' && q[key as keyof DictationSentence])) return null;
     if (q.kana !== toKanaSentence(q.jp) || containsKanji(q.kana) || /[\[\]0-9０-９A-Za-z]/u.test(q.kana)) return null;

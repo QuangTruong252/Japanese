@@ -53,6 +53,7 @@
       "masu": "あります",
       "te": "あって",
       "dictionary": "ある",
+      "nai": "ない",
       "ta": "あった",
       "meaning": {
         "en": "to have, there is",
@@ -67,6 +68,7 @@
       "masu": "あります",
       "te": "あって",
       "dictionary": "ある",
+      "nai": "ない",
       "ta": "あった",
       "meaning": {
         "en": "to be, there is (inanimate things)",
@@ -81,6 +83,7 @@
       "masu": "あります",
       "te": "あって",
       "dictionary": "ある",
+      "nai": "ない",
       "ta": "あった",
       "meaning": {
         "en": "to be held [a festival]",

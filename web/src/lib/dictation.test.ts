@@ -112,7 +112,7 @@ test('chọn ổn định theo ngày/phạm vi, đủ đa dạng bài và không
   }
   assert.notDeepEqual(selectDailyDictation('2026-10-27', 10), selectDailyDictation('2026-10-28', 10));
   assert.notDeepEqual(selectDailyDictation('2026-10-27', 10), selectDailyDictation('2026-10-27', 25));
-  assert.deepEqual([1, 5, 10, 25].map((scope) => DICTATION_SENTENCES.filter((sentence) => sentence.minimumLesson <= scope).length), [9, 48, 96, 217]);
+  assert.deepEqual([1, 5, 10, 25].map((scope) => DICTATION_SENTENCES.filter((sentence) => sentence.minimumLesson <= scope).length), [9, 48, 96, 218]);
 });
 
 test('mốc biên, dữ liệu chưa duyệt và thiếu cách đọc không lọt vào bộ câu', () => {
