@@ -79,7 +79,7 @@ export function WeakPointsContent() {
     return [...new Set(points.map((point) => point.item.lesson || lessonFromTargetId(point.item.targetId)))].filter((n) => n > 0 && n <= maxLesson);
   }, [points, maxLesson]);
   const hasHistory = !!data && data.history.length > 0;
-  const mixUpLib = useMixUpLib(hasHistory, attempt);
+  const mixUpLib = useMixUpLib(hasHistory, attempt, maxLesson);
   const pairs = useMemo(() => mixUpLib && mixUpLib !== 'failed' ? mixUpLib.summarizeMixUps(data?.history ?? []) : [], [mixUpLib, data]);
   const pair = pairs.find((entry) => entry.id === pairId);
   const poolLessons = useMemo(() => pair?.canPractice ? Array.from({ length: maxLesson }, (_, i) => i + 1) : lessons, [pair?.canPractice, maxLesson, lessons]);

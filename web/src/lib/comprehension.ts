@@ -1,10 +1,9 @@
 import type { ComprehensionItem, ComprehensionOption } from '../types/drills.ts';
-import { COMPREHENSION_ITEMS } from './comprehension-data.ts';
+import { itemById } from './catalogs.ts';
 
 export type ComprehensionCatalog = readonly ComprehensionItem[];
 
-export const comprehensionItem = (id: string, catalog: ComprehensionCatalog = COMPREHENSION_ITEMS): ComprehensionItem | undefined =>
-  catalog.find((item) => item.id === id);
+export const comprehensionItem = (id: string, catalog: ComprehensionCatalog): ComprehensionItem | undefined => itemById(catalog, id);
 
 export const normalizeNumberAnswer = (value: string): string => value.normalize('NFKC').replace(/[,\s]/g, '');
 

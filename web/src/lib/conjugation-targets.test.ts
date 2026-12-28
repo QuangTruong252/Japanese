@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import type { AnswerResult, PracticeConfig, QuestionItem, VocabWord } from '../types/index.ts';
 import { conjugationQuestions } from './conjugation.ts';
@@ -74,7 +75,7 @@ test('mục tiêu chia thể có nhãn và câu tìm lại được khi chỉ t�
   const targets = [...new Set(all.map((q) => q.targetId))];
   for (const target of targets) {
     const lesson = Number(target.slice(8, 10));
-    const pool = generateQuestions(await loadLessons([lesson]), new Map([[lesson, vocabByLesson.get(lesson)!]]));
+    const pool = generateQuestions(await loadLessons([lesson]), new Map([[lesson, vocabByLesson.get(lesson)!]]), ALL.drills.items);
     assert.ok(collectTargetIds(pool).includes(target), `${target} không có trong bể bài ${lesson}`);
     const label = buildTargetLabels(pool).get(target);
     assert.ok(label?.jp && label.vi !== 'Trợ từ', `${target} không có nhãn đúng: ${JSON.stringify(label)}`);

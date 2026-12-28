@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import type { QuestionItem } from '../types/index.ts';
 import {
@@ -16,7 +17,7 @@ import { generateQuestions } from './questions.ts';
 import { LAST_LESSON } from './lesson-range.ts';
 
 const lessons = await loadLessons([...AVAILABLE_LESSONS]);
-const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]));
+const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]), ALL.drills.items);
 
 const isVocabGroup = (q: QuestionItem): boolean =>
   !isDrill(q) && q.type === 'mc';

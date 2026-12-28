@@ -7,8 +7,7 @@ import kuromoji from 'kuromoji';
 import type { IpadicFeatures, Tokenizer } from 'kuromoji';
 import { containsKanji, parseFurigana, stripFurigana, toKanaSentence } from './japanese.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
-import { DICTATION_SENTENCES } from './dictation.ts';
-import { TRANSLATION_SENTENCES } from './translation-data.ts';
+import { ALL } from './catalogs-all.ts';
 import charactersData from '../data/n5/characters.json' with { type: 'json' };
 import type { Lesson, VocabWord } from '../types/index.ts';
 import type { ComprehensionItem, DataBase, Drill, FillDrill, Line, MatchDrill, OrderDrill, ReadingDrill } from '../types/drills.ts';
@@ -50,6 +49,7 @@ export const ALLOWED: { token: string; from: number; reason: string }[] = [
   { token: 'つもり', from: 31, reason: 'mẫu ngữ pháp bài 31: 〜つもりです; từ vựng không liệt kê thành phần này.' },
   { token: 'しれる', from: 32, reason: 'mẫu ngữ pháp bài 32: 〜かもしれません; kuromoji tách ra động từ しれる.' },
   { token: 'とおり', from: 34, reason: 'mẫu ngữ pháp bài 34: 〜とおりに; từ vựng không liệt kê thành phần này.' },
+  { token: 'どおり', from: 34, reason: 'mẫu ngữ pháp bài 34: danh từ + どおりに; từ vựng không liệt kê thành phần này.' },
   { token: 'よう', from: 36, reason: 'mẫu ngữ pháp bài 36 và 47: 〜ように, 〜ようです; từ vựng không liệt kê thành phần này.' },
   { token: 'さ', from: 40, reason: 'mẫu ngữ pháp bài 40: 広さ, 大切さ; kuromoji tách さ khỏi tính từ な.' },
   { token: 'みたい', from: 40, reason: 'mẫu ngữ pháp bài 40: 〜て みたいです; kuromoji nhầm với みたい nghĩa là "giống như".' },
@@ -275,12 +275,12 @@ export async function sourceSentences(from: string): Promise<string[]> {
     assert.fail(`from "${from}": không có điểm ngữ pháp ${m[1]}`);
   }
   if (kind === 'translation') {
-    const found = TRANSLATION_SENTENCES.find((s) => s.id === ref);
+    const found = ALL.translation.items.find((s) => s.id === ref);
     assert.ok(found, `from "${from}": không có câu dịch`);
     return [found.jp];
   }
   if (kind === 'dictation') {
-    const found = DICTATION_SENTENCES.find((s) => s.id === ref);
+    const found = ALL.dictation.items.find((s) => s.id === ref);
     assert.ok(found, `from "${from}": không có câu nghe chép`);
     return [found.jp];
   }
@@ -406,7 +406,7 @@ export const realSentencesFrom = (drill: FillDrill, i: number, choice: string, k
   fillLines(drill, i, choice, true).filter((text) => known.has(compact(text)));
 
 export async function knownSentences(
-  extra: readonly { jp: string }[] = [...TRANSLATION_SENTENCES, ...DICTATION_SENTENCES],
+  extra: readonly { jp: string }[] = [...ALL.translation.items, ...ALL.dictation.items],
 ): Promise<Set<string>> {
   const known = new Set<string>(extra.map((s) => compact(s.jp)));
   for (let n = 1; n <= LAST_LESSON; n++) {

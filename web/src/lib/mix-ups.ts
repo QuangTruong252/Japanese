@@ -1,7 +1,6 @@
-import type { FillDrill } from '../types/drills.ts';
+import type { Drill, FillDrill } from '../types/drills.ts';
 import type { Lesson, QuestionItem } from '../types/index.ts';
 import { checkConjugationGroup } from './conjugation.ts';
-import { DRILLS } from './drills-data.ts';
 import { filterExercises } from './filter.ts';
 import { normalizeJapaneseInput, stripFurigana } from './japanese.ts';
 import { answerText, shuffle } from './practice.ts';
@@ -22,9 +21,16 @@ const VERB_PAIR = 'nhom-1-2';
 const ADJECTIVE_PAIR = 'tinh-tu-i-na';
 const PARTICLES = Object.keys(PARTICLE_ROMAJI);
 const PARTICLE_BY_TARGET = new Map(PARTICLES.map((p) => [`particle-${PARTICLE_ROMAJI[p]}`, p]));
-const FILL_DRILLS = new Map(
-  DRILLS.filter((d): d is FillDrill => d.kind === 'fill').map((d) => [`drill-${d.id}${d.blanks.length === 1 ? '-0' : ''}`, d]),
-);
+const fillDrillIndexes = new WeakMap<readonly Drill[], ReadonlyMap<string, FillDrill>>();
+
+function fillDrillsOf(drills: readonly Drill[]): ReadonlyMap<string, FillDrill> {
+  let index = fillDrillIndexes.get(drills);
+  if (!index) {
+    index = new Map(drills.filter((d): d is FillDrill => d.kind === 'fill').map((d) => [`drill-${d.id}${d.blanks.length === 1 ? '-0' : ''}`, d]));
+    fillDrillIndexes.set(drills, index);
+  }
+  return index;
+}
 
 type Side = 0 | 1;
 
@@ -66,20 +72,20 @@ function describePair(pairId: string): Pick<MixUp, 'kind' | 'labels' | 'canPract
   return { kind: 'particle', labels: [a, b], canPractice };
 }
 
-function wrongParticles(attempt: Attempt, answer: string): string[] {
+function wrongParticles(attempt: Attempt, answer: string, drills: readonly Drill[]): string[] {
   if (attempt.questionId.startsWith('cloze-')) {
     const [before, after, ...rest] = attempt.prompt.split(BLANK);
     if (after === undefined || rest.length > 0 || attempt.answer !== answer) return [];
     return particleChoices(answer, before!, after).wrong;
   }
-  const drill = FILL_DRILLS.get(attempt.questionId);
+  const drill = fillDrillsOf(drills).get(attempt.questionId);
   if (!drill || plain(drill.lines.map((l) => l.jp.replace(/\{\d+\}/g, BLANK)).join('')) !== plain(attempt.prompt)) return [];
   const [blank, ...others] = drill.blanks.filter((b) => b.answer === answer);
   if (!blank || others.length > 0) return [];
   return blank.choices.filter((c) => PARTICLES.includes(c) && c !== answer && !blank.accept?.includes(c));
 }
 
-function evidenceOf(attempt: Attempt): Evidence[] {
+function evidenceOf(attempt: Attempt, drills: readonly Drill[]): Evidence[] {
   if (attempt.questionId.startsWith('conj-')) {
     const given = attempt.userAnswer ?? (attempt.isCorrect ? attempt.answer : '');
     const check = checkConjugationGroup(attempt.questionId, attempt.answer, given);
@@ -90,18 +96,18 @@ function evidenceOf(attempt: Attempt): Evidence[] {
   if (!answer) return [];
   const given = attempt.userAnswer === undefined && attempt.isCorrect ? answer : normalizeJapaneseInput(attempt.userAnswer ?? '');
   if (attempt.isCorrect !== (given === answer)) return [];
-  return wrongParticles(attempt, answer)
+  return wrongParticles(attempt, answer, drills)
     .filter((p) => attempt.isCorrect || p === given)
     .map((p) => ({ ...particlePair(answer, p), wrong: !attempt.isCorrect }));
 }
 
-export function summarizeMixUps(history: AnswerHistoryEntry[]): MixUp[] {
+export function summarizeMixUps(history: AnswerHistoryEntry[], drills: readonly Drill[]): MixUp[] {
   const attempts = new Map<string, (Evidence & { entry: AnswerHistoryEntry })[]>();
   const entries = history
     .flatMap((raw) => validateAnswerHistoryEntry(raw) ?? [])
     .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt) || a.sessionId.localeCompare(b.sessionId) || a.position - b.position);
   for (const entry of entries) {
-    for (const evidence of evidenceOf(entry)) {
+    for (const evidence of evidenceOf(entry, drills)) {
       const list = attempts.get(evidence.pairId) ?? [];
       list.push({ ...evidence, entry });
       attempts.set(evidence.pairId, list);
@@ -132,6 +138,7 @@ export function selectMixUpQuestions(
   pairId: string,
   history: AnswerHistoryEntry[],
   maxLesson: number,
+  drills: readonly Drill[],
 ): QuestionItem[] {
   const pair = describePair(pairId);
   if (!pair?.canPractice) return [];
@@ -154,7 +161,7 @@ export function selectMixUpQuestions(
     const evidence = evidenceOf({
       questionId: question.id, targetId: question.targetId, prompt: question.prompt,
       answer: answerText(question.answer), isCorrect: true,
-    }).find((e) => e.pairId === pairId);
+    }, drills).find((e) => e.pairId === pairId);
     if (evidence) sides[evidence.side]!.set(sentenceKey(question), question);
   }
   if (sides.some((side) => side.size < MIN_QUESTIONS_PER_SIDE)) return [];
@@ -197,8 +204,8 @@ export function findPairNote(lessons: Lesson[], pairId: string): PairNote | null
   return null;
 }
 
-export function mistakeSource(lessons: Lesson[], entry: AnswerHistoryEntry): { lesson: number; grammarId?: string } {
-  const id = /^cloze-\d+-(.+)-\d+-\d+$/.exec(entry.questionId)?.[1] ?? FILL_DRILLS.get(entry.questionId)?.grammarIds[0];
+export function mistakeSource(lessons: Lesson[], entry: AnswerHistoryEntry, drills: readonly Drill[]): { lesson: number; grammarId?: string } {
+  const id = /^cloze-\d+-(.+)-\d+-\d+$/.exec(entry.questionId)?.[1] ?? fillDrillsOf(drills).get(entry.questionId)?.grammarIds[0];
   const known = lessons.find((l) => l.number === entry.lesson)?.grammar.some((g) => g.id === id);
   return { lesson: entry.lesson, ...(known ? { grammarId: id } : {}) };
 }

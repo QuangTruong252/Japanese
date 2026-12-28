@@ -1,4 +1,6 @@
+import { loadComprehension, loadDictation, loadTranslation, type ComprehensionData, type DictationData, type TranslationData } from './catalogs.ts';
 import { db } from './db.ts';
+import { isLessonNumber } from './lesson-range.ts';
 import { mergeBookmarks, validateBookmarkItem } from './bookmarks.ts';
 import { validateAnswerHistoryEntry, type AnswerHistoryEntry } from './weak-points.ts';
 import { writeLastBackup } from './backup-status.ts';
@@ -199,8 +201,58 @@ export function validatePracticeSession(raw: unknown): PracticeSession | null {
   };
 }
 
+export interface BackupCatalogs {
+  dictation?: DictationData;
+  translation?: TranslationData;
+  comprehension?: ComprehensionData;
+}
+
+export interface BackupCatalogLoaders {
+  dictation: (scope: number) => Promise<DictationData>;
+  translation: (scope: number) => Promise<TranslationData>;
+  comprehension: (scope: number) => Promise<ComprehensionData>;
+}
+
+const REAL_LOADERS: BackupCatalogLoaders = { dictation: loadDictation, translation: loadTranslation, comprehension: loadComprehension };
+
+export async function loadBackupCatalogs(jsonText: string, loaders: BackupCatalogLoaders = REAL_LOADERS): Promise<BackupCatalogs> {
+  let parsed: Record<string, unknown> | null = null;
+  try {
+    const value: unknown = JSON.parse(jsonText);
+    parsed = value && typeof value === 'object' ? (value as Record<string, unknown>) : null;
+  } catch {
+    parsed = null;
+  }
+  const scopeOf = (key: string): number | null => {
+    const sessions = Array.isArray(parsed?.[key]) ? (parsed[key] as { scope?: unknown; lessonSet?: { lesson?: unknown } }[]) : [];
+    if (sessions.length === 0) return null;
+    const scopes = sessions.flatMap((s) => [s?.lessonSet?.lesson, s?.scope]).filter(isLessonNumber);
+    return Math.max(1, ...scopes);
+  };
+  const load = async <C>(key: string, loader: (scope: number) => Promise<C>): Promise<C | undefined> => {
+    const scope = scopeOf(key);
+    return scope === null ? undefined : loader(scope);
+  };
+  const [dictation, translation, comprehension] = await Promise.all([
+    load('dictationSessions', loaders.dictation),
+    load('translationSessions', loaders.translation),
+    load('comprehensionSessions', loaders.comprehension),
+  ]);
+  return {
+    ...(dictation ? { dictation } : {}),
+    ...(translation ? { translation } : {}),
+    ...(comprehension ? { comprehension } : {}),
+  };
+}
+
+const loaded = <C>(catalog: C | undefined): C => {
+  if (!catalog) throw new Error('Thiếu kho để kiểm tra phiên trong bản sao lưu.');
+  return catalog;
+};
+
 export function parseAndValidateImport(
   jsonText: string,
+  catalogs: BackupCatalogs,
   fileName = 'import.json',
 ): ParseImportResult {
   let parsed: unknown;
@@ -283,15 +335,15 @@ export function parseAndValidateImport(
   const keepWritingCards = hasWritingCards && (rawWritingCards.length === 0 || validWritingCards.length > 0);
 
   const rawDictation = Array.isArray(obj.dictationSessions) ? obj.dictationSessions : [];
-  const dictation = rawDictation.map(validateDictationSession).filter((s): s is DictationSession => s !== null);
+  const dictation = rawDictation.map((s) => validateDictationSession(s, loaded(catalogs.dictation))).filter((s): s is DictationSession => s !== null);
   const keepDictation = Array.isArray(obj.dictationSessions) && (rawDictation.length === 0 || dictation.length > 0);
 
   const rawTranslation = Array.isArray(obj.translationSessions) ? obj.translationSessions : [];
-  const translation = rawTranslation.map(validateTranslationSession).filter((s): s is TranslationSession => s !== null);
+  const translation = rawTranslation.map((s) => validateTranslationSession(s, loaded(catalogs.translation).items)).filter((s): s is TranslationSession => s !== null);
   const keepTranslation = Array.isArray(obj.translationSessions) && (rawTranslation.length === 0 || translation.length > 0);
 
   const rawComprehension = Array.isArray(obj.comprehensionSessions) ? obj.comprehensionSessions : [];
-  const comprehension = rawComprehension.map((s) => validateComprehensionSession(s)).filter((s): s is ComprehensionSession => s !== null);
+  const comprehension = rawComprehension.map((s) => validateComprehensionSession(s, loaded(catalogs.comprehension))).filter((s): s is ComprehensionSession => s !== null);
   const keepComprehension = Array.isArray(obj.comprehensionSessions) && (rawComprehension.length === 0 || comprehension.length > 0);
 
   const rawReading = Array.isArray(obj.readingSessions) ? obj.readingSessions : [];

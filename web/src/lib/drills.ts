@@ -1,6 +1,5 @@
 import type { FillBlankSlot, Lesson, MatchingPair, QuestionItem } from '../types/index.ts';
 import type { Drill, FillDrill, MatchDrill, OrderDrill, ReadingDrill } from '../types/drills.ts';
-import { DRILLS } from './drills-data.ts';
 import { parseFurigana } from './japanese.ts';
 import { shuffle } from './practice.ts';
 import { BLANK } from './prompt-lines.ts';
@@ -163,7 +162,7 @@ export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number
   return drill.use ? questions.map((q) => ({ ...q, use: drill.use })) : questions;
 }
 
-export function drillQuestions(lessons: Lesson[], drills: Drill[] = DRILLS): QuestionItem[] {
+export function drillQuestions(lessons: Lesson[], drills: readonly Drill[]): QuestionItem[] {
   const byNumber = new Map(lessons.map((l) => [l.number, l]));
   return drills.flatMap((d) => {
     const lesson = byNumber.get(d.lesson);

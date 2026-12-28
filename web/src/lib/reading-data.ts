@@ -1,18 +1,6 @@
-import n5 from '../data/n5/reading.json' with { type: 'json' };
-import n4 from '../data/n4/reading.json' with { type: 'json' };
 import type { ReadingCoverageBucket, ReadingPassage } from '../types/reading.ts';
 import { formatOptionalBrackets, parseFurigana, stripFurigana } from './japanese.ts';
 import { isLessonNumber } from './lesson-range.ts';
-
-export const READING_LEVELS = { n5: n5.passages as unknown as ReadingPassage[], n4: n4.passages as unknown as ReadingPassage[] };
-
-export const READING_DATA_VERSION: number = n4.passages.length ? n5.version + n4.version : n5.version;
-
-export const READING_PASSAGES: ReadingPassage[] = [...READING_LEVELS.n5, ...READING_LEVELS.n4];
-
-const PASSAGE_BY_ID = new Map(READING_PASSAGES.map((passage) => [passage.id, passage]));
-
-export const readingPassage = (id: string): ReadingPassage | undefined => PASSAGE_BY_ID.get(id);
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';

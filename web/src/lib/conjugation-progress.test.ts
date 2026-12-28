@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { BACKUP_CATALOGS } from './catalogs-all.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { AnswerResult, PracticeConfig, QuestionItem, VocabWord } from '../types/index.ts';
@@ -57,7 +58,7 @@ test('nhập sao lưu trước đợt 1 rồi học tiếp: mục grammar-04-01 
   await executeWipeAllData();
   assert.equal(await db.reviewItems.count(), 0);
 
-  const parsed = parseAndValidateImport(backup);
+  const parsed = parseAndValidateImport(backup, BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   await executeImport(parsed.data, 'replace');
   const before = (await db.reviewItems.get('grammar-04-01'))!;

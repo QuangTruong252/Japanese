@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import { answerText } from './practice.ts';
@@ -9,7 +10,7 @@ import type { AnswerHistoryEntry } from './weak-points.ts';
 import type { QuestionItem } from '../types/index.ts';
 
 const lessons = await loadLessons([...AVAILABLE_LESSONS]);
-const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]));
+const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]), ALL.drills.items);
 const cloze = pool.filter((q) => q.id.startsWith('cloze-'));
 
 let position = 0;
@@ -47,7 +48,7 @@ test('mọi ô chọn sai của mọi câu điền trợ từ đều ra đúng c
     for (let start = 0; start < entries.length; start += 20) {
       const chunk = entries.slice(Math.max(0, Math.min(start, entries.length - 20))).slice(0, 20);
       if (chunk.length < 3 || new Set(chunk.map(sentenceKey)).size < 2) continue;
-      const pairs = summarizeMixUps(chunk);
+      const pairs = summarizeMixUps(chunk, ALL.drills.items);
       assert.equal(pairs.length, 1, key);
       assert.deepEqual([...pairs[0]!.labels].sort(), [answer, choice].sort());
       assert.deepEqual(pairs[0]!.labels, [...pairs[0]!.labels].sort((a, b) => order.indexOf(a) - order.indexOf(b)));
@@ -62,25 +63,25 @@ test('mọi ô chọn sai của mọi câu điền trợ từ đều ra đúng c
 test('trợ từ cũng đúng mà lịch sử cũ chấm sai thì không bị đếm', () => {
   const old = cloze.flatMap((q) => q.acceptedVariants!.filter((p) => p !== q.answer).map((p) => wrong(q, p)));
   assert.ok(old.length > 50);
-  assert.deepEqual(summarizeMixUps(old), []);
+  assert.deepEqual(summarizeMixUps(old, ALL.drills.items), []);
 });
 
 test('gõ romaji được tính; わ, "Chưa biết" và lượt thiếu câu trả lời thì không', () => {
   const de = clozeWith('で', 'に', 3);
-  const typed = summarizeMixUps(de.map((q) => wrong(q, 'ni')));
+  const typed = summarizeMixUps(de.map((q) => wrong(q, 'ni')), ALL.drills.items);
   assert.deepEqual(typed.map((p) => p.id), ['ni-de']);
   const mo = clozeWith('も', 'は', 3);
-  for (const answer of ['wa', '', undefined]) assert.deepEqual(summarizeMixUps(mo.map((q) => entry(q, answer, false))), []);
-  assert.deepEqual(summarizeMixUps(mo.map((q) => wrong(q, 'ha'))).map((p) => p.id), ['wa-mo']);
+  for (const answer of ['wa', '', undefined]) assert.deepEqual(summarizeMixUps(mo.map((q) => entry(q, answer, false)), ALL.drills.items), []);
+  assert.deepEqual(summarizeMixUps(mo.map((q) => wrong(q, 'ha')), ALL.drills.items).map((p) => p.id), ['wa-mo']);
 });
 
 test('câu kiểu sách: ô trợ từ đứng một mình thì tính, hai ô cùng trợ từ hoặc đề đã đổi thì bỏ', () => {
   const drills = pool.filter((q) => q.id.startsWith('drill-') && (q.targetId.startsWith('particle-') || q.blanks));
   const particle = (text: string) => PARTICLE_ROMAJI[text] !== undefined;
   const single = drills.filter((q) => !q.blanks && q.targetId === 'particle-ni' && q.options!.includes('で') && !q.answer.includes('で'));
-  const singles = summarizeMixUps(single.slice(0, 5).map((q) => wrong(q, 'で')));
+  const singles = summarizeMixUps(single.slice(0, 5).map((q) => wrong(q, 'で')), ALL.drills.items);
   assert.deepEqual(singles.map((p) => [p.id, p.mistakes.length]), [['ni-de', 5]]);
-  assert.deepEqual(summarizeMixUps(single.slice(0, 5).map((q) => entry(q, 'で', false, 1, { prompt: `${q.prompt}。` }))), []);
+  assert.deepEqual(summarizeMixUps(single.slice(0, 5).map((q) => entry(q, 'で', false, 1, { prompt: `${q.prompt}。` })), ALL.drills.items), []);
 
   const multi = drills.filter((q) => q.blanks);
   let alone = 0;
@@ -96,13 +97,13 @@ test('câu kiểu sách: ô trợ từ đứng một mình thì tính, hai ô c�
       }
       const others = clozeWith(blank.answer, choice, 2);
       if (others.length < 2) continue;
-      assert.equal(summarizeMixUps([row, ...others.map((o) => wrong(o, choice))])[0]?.mistakes.length, 3, `${q.id} ${blank.answer} ${choice}`);
+      assert.equal(summarizeMixUps([row, ...others.map((o) => wrong(o, choice))], ALL.drills.items)[0]?.mistakes.length, 3, `${q.id} ${blank.answer} ${choice}`);
       alone++;
     }
   }
   assert.ok(alone > 20, `chỉ ${alone} ô`);
   assert.ok(shared.length > 0);
-  assert.deepEqual(summarizeMixUps(shared), []);
+  assert.deepEqual(summarizeMixUps(shared, ALL.drills.items), []);
 });
 
 test('chia sai nhóm động từ: chỉ kết luận khi đúng là dạng của nhóm kia', () => {
@@ -135,25 +136,25 @@ test('chia nhầm loại tính từ い và な', () => {
 
 test('ngưỡng: 3 lần ở ít nhất 2 câu trong 20 lượt liên quan liên tiếp', () => {
   const [a, b, c] = clozeWith('に', 'で', 3) as [QuestionItem, QuestionItem, QuestionItem];
-  assert.deepEqual(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で')]), []);
-  assert.deepEqual(summarizeMixUps([wrong(a, 'で'), wrong(a, 'で'), wrong(a, 'で')]), []);
+  assert.deepEqual(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で')], ALL.drills.items), []);
+  assert.deepEqual(summarizeMixUps([wrong(a, 'で'), wrong(a, 'で'), wrong(a, 'で')], ALL.drills.items), []);
   const three = [wrong(a, 'で'), wrong(a, 'で'), wrong(b, 'で')];
-  const [pair] = summarizeMixUps(three);
+  const [pair] = summarizeMixUps(three, ALL.drills.items);
   assert.equal(pair!.id, 'ni-de');
   assert.equal(pair!.improved, false);
   assert.deepEqual(pair!.mistakes.map((m) => m.entry.id), three.map((e) => e.id).reverse());
   const later = (n: number) => Array.from({ length: n }, () => right(c));
-  assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...later(17), wrong(a, 'で')]).length, 1);
-  assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...later(18), wrong(a, 'で')]).length, 0);
+  assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...later(17), wrong(a, 'で')], ALL.drills.items).length, 1);
+  assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...later(18), wrong(a, 'で')], ALL.drills.items).length, 0);
   const unrelated = clozeWith('も', 'は', 1)[0]!;
   const others = Array.from({ length: 30 }, () => right(unrelated));
-  assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...others, wrong(a, 'で')]).length, 1);
+  assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...others, wrong(a, 'で')], ALL.drills.items).length, 1);
 });
 
 test('khá lên: bên từng sai phải đúng trên 2 ngày, không gợi ý; nhầm lại thì quay về', () => {
   const [ni1, ni2] = clozeWith('に', 'で', 2) as [QuestionItem, QuestionItem];
   const [de1, de2] = clozeWith('で', 'に', 2) as [QuestionItem, QuestionItem];
-  const improved = (...rest: AnswerHistoryEntry[]) => summarizeMixUps([wrong(ni1, 'で'), wrong(ni2, 'で'), wrong(ni1, 'で'), ...rest])[0]!.improved;
+  const improved = (...rest: AnswerHistoryEntry[]) => summarizeMixUps([wrong(ni1, 'で'), wrong(ni2, 'で'), wrong(ni1, 'で'), ...rest], ALL.drills.items)[0]!.improved;
   assert.equal(improved(right(ni1, 2), right(ni2, 2)), false);
   assert.equal(improved(right(de1, 2), right(de2, 3)), false);
   assert.equal(improved(right(ni1, 2), right(ni2, 3, { usedHint: true })), false);
@@ -169,7 +170,7 @@ test('luyện đúng hết không làm cặp biến mất: hai ngày thì đã c
   const session = (day: number) => [...ni, ...de].map((q) => right(q, day));
   for (const count of [3, 5, 8]) {
     const mistakes = Array.from({ length: count }, (_, i) => i % 2 ? wrong(de[i % 5]!, 'に') : wrong(ni[i % 5]!, 'で'));
-    const state = (...rest: AnswerHistoryEntry[]) => summarizeMixUps([...mistakes, ...rest]).map((p) => [p.id, p.improved, p.mistakes.length]);
+    const state = (...rest: AnswerHistoryEntry[]) => summarizeMixUps([...mistakes, ...rest], ALL.drills.items).map((p) => [p.id, p.improved, p.mistakes.length]);
     assert.deepEqual(state(...session(2)), [['ni-de', false, count]]);
     assert.deepEqual(state(...session(2), ...session(2), ...session(2)), [['ni-de', false, count]]);
     assert.deepEqual(state(...session(2), ...session(3)), [['ni-de', true, count]]);
@@ -186,7 +187,7 @@ test('canPractice nói đúng kho: cặp có nút luyện thì học hết bài 
     for (const other of particles) {
       const [mine, theirs] = [clozeWith(answer, other, 3), clozeWith(other, answer, 3)];
       if (answer === other || mine.length < 3) continue;
-      const [pair] = summarizeMixUps(mine.map((q) => wrong(q, other)));
+      const [pair] = summarizeMixUps(mine.map((q) => wrong(q, other)), ALL.drills.items);
       assert.equal(pair!.canPractice, theirs.length >= 3, pair!.id);
       checked++;
     }
@@ -198,30 +199,30 @@ test('dữ liệu thiếu trường hoặc hỏng bị bỏ qua, không ném l�
   const [a, b] = clozeWith('に', 'で', 2) as [QuestionItem, QuestionItem];
   const good = [wrong(a, 'で'), wrong(b, 'で'), wrong(b, 'で')];
   const broken = [null, {}, { ...good[0], prompt: undefined }, { ...good[0], occurredAt: 'hôm qua' }, { ...good[0], userAnswer: 3 }] as unknown as AnswerHistoryEntry[];
-  assert.equal(summarizeMixUps([...broken, ...good])[0]!.mistakes.length, 3);
-  assert.deepEqual(summarizeMixUps(broken), []);
-  assert.equal(selectMixUpQuestions(pool, 'ni-de', [...broken, ...good], 14).length, 10);
+  assert.equal(summarizeMixUps([...broken, ...good], ALL.drills.items)[0]!.mistakes.length, 3);
+  assert.deepEqual(summarizeMixUps(broken, ALL.drills.items), []);
+  assert.equal(selectMixUpQuestions(pool, 'ni-de', [...broken, ...good], 14, ALL.drills.items).length, 10);
 });
 
 test('phiên luyện: 5 câu mỗi bên, không trùng câu, đủ ô chọn, trong bài đã học, câu lâu chưa gặp trước', () => {
   const inScope = (q: QuestionItem, max: number) => Math.max(q.lesson, ...q.auxiliaryLessons) <= max;
   for (const max of [14, 25, 50]) {
-    const picked = selectMixUpQuestions(pool, 'ni-de', [], max);
+    const picked = selectMixUpQuestions(pool, 'ni-de', [], max, ALL.drills.items);
     assert.deepEqual(['に', 'で'].map((p) => picked.filter((q) => q.answer === p).length), [5, 5]);
     assert.equal(new Set(picked.map(sentenceKey)).size, 10);
     assert.ok(picked.every((q) => inScope(q, max) && q.particleBank!.length === 6 && q.particleBank!.includes('に') && q.particleBank!.includes('で')));
-    const verbs = selectMixUpQuestions(pool, 'nhom-1-2', [], max);
+    const verbs = selectMixUpQuestions(pool, 'nhom-1-2', [], max, ALL.drills.items);
     assert.deepEqual(['Nhóm 1', 'Nhóm 2'].map((g) => verbs.filter((q) => q.conjugationMeta!.groupLabel === g).length), [5, 5]);
     assert.ok(verbs.every((q) => inScope(q, max)));
     assert.equal(new Set(verbs.map(sentenceKey)).size, 10);
   }
-  assert.equal(selectMixUpQuestions(pool, 'tinh-tu-i-na', [], 8).filter((q) => q.conjugationMeta!.groupLabel === 'Tính từ い').length >= 3, true);
+  assert.equal(selectMixUpQuestions(pool, 'tinh-tu-i-na', [], 8, ALL.drills.items).filter((q) => q.conjugationMeta!.groupLabel === 'Tính từ い').length >= 3, true);
 
-  const first = selectMixUpQuestions(pool, 'ni-de', [], 25);
-  const second = selectMixUpQuestions(pool, 'ni-de', first.map((q) => right(q)), 25);
+  const first = selectMixUpQuestions(pool, 'ni-de', [], 25, ALL.drills.items);
+  const second = selectMixUpQuestions(pool, 'ni-de', first.map((q) => right(q)), 25, ALL.drills.items);
   assert.deepEqual(second.filter((q) => first.some((f) => sentenceKey(f) === sentenceKey(q))), []);
 
-  for (const id of ['wa-ga', 'wa-ni', 'ni-e', 'to-ya', 'xyz', 'ni', 'ni-de-ga', '']) assert.deepEqual(selectMixUpQuestions(pool, id, [], 50), [], id);
+  for (const id of ['wa-ga', 'wa-ni', 'ni-e', 'to-ya', 'xyz', 'ni', 'ni-de-ga', '']) assert.deepEqual(selectMixUpQuestions(pool, id, [], 50, ALL.drills.items), [], id);
 });
 
 test('giải thích: chỉ lấy cặp câu khác đúng một trợ từ, trong các bài đã học', () => {
@@ -246,9 +247,9 @@ test('giải thích: chỉ lấy cặp câu khác đúng một trợ từ, trong
 
 test('nguồn của lần nhầm: tới đúng mẫu câu, mẫu không còn thì chỉ tới bài', () => {
   const q = clozeWith('に', 'で', 1)[0]!;
-  const source = mistakeSource(lessons, wrong(q, 'で'));
+  const source = mistakeSource(lessons, wrong(q, 'で'), ALL.drills.items);
   assert.equal(source.lesson, q.lesson);
   assert.ok(lessons[q.lesson - 1]!.grammar.some((g) => g.id === source.grammarId));
-  assert.deepEqual(mistakeSource(lessons, entry(q, 'で', false, 1, { questionId: 'cloze-04-khong-con-0-0' })), { lesson: q.lesson });
-  assert.deepEqual(mistakeSource([], wrong(q, 'で')), { lesson: q.lesson });
+  assert.deepEqual(mistakeSource(lessons, entry(q, 'で', false, 1, { questionId: 'cloze-04-khong-con-0-0' }), ALL.drills.items), { lesson: q.lesson });
+  assert.deepEqual(mistakeSource([], wrong(q, 'で'), ALL.drills.items), { lesson: q.lesson });
 });

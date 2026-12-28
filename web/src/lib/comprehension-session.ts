@@ -1,7 +1,7 @@
 import type { ComprehensionItem } from '../types/drills.ts';
 import type { LessonSetRef } from '../types/index.ts';
 import { comprehensionItem, isComprehensionChoice, isComprehensionCorrect, type ComprehensionCatalog } from './comprehension.ts';
-import { COMPREHENSION_DATA_VERSION, COMPREHENSION_ITEMS } from './comprehension-data.ts';
+import type { ComprehensionData } from './catalogs.ts';
 import { comprehensionIdsForLesson, lessonSetHref, parseLessonSet } from './lesson-set.ts';
 import { shuffle } from './practice.ts';
 import { isLessonNumber } from './lesson-range.ts';
@@ -45,7 +45,7 @@ function newId(): string {
   return typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `co-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
-function buildOptionOrder(items: readonly string[], random: () => number, catalog?: ComprehensionCatalog): Record<string, string[]> | undefined {
+function buildOptionOrder(items: readonly string[], random: () => number, catalog: ComprehensionCatalog): Record<string, string[]> | undefined {
   const order: Record<string, string[]> = {};
   for (const id of items) {
     const item = comprehensionItem(id, catalog);
@@ -55,15 +55,15 @@ function buildOptionOrder(items: readonly string[], random: () => number, catalo
   return Object.keys(order).length ? order : undefined;
 }
 
-export function createLessonComprehensionSession(lesson: number, now = new Date(), random: () => number = Math.random, catalog?: ComprehensionCatalog): ComprehensionSession {
-  const items = shuffle(comprehensionIdsForLesson(lesson, catalog), random);
+export function createLessonComprehensionSession(lesson: number, data: ComprehensionData, now = new Date(), random: () => number = Math.random): ComprehensionSession {
+  const items = shuffle(comprehensionIdsForLesson(lesson, data.items), random);
   if (!items.length) throw new Error('Chưa có mục nghe hiểu cho bài này.');
-  const optionOrder = buildOptionOrder(items, random, catalog);
+  const optionOrder = buildOptionOrder(items, random, data.items);
   const stamp = now.toISOString();
   return {
     id: newId(),
     lessonSet: { lesson, part: 'comprehension' },
-    dataVersion: String(COMPREHENSION_DATA_VERSION),
+    dataVersion: String(data.versionFor(lesson)),
     items,
     ...(optionOrder ? { optionOrder } : {}),
     answers: [],
@@ -73,19 +73,19 @@ export function createLessonComprehensionSession(lesson: number, now = new Date(
   };
 }
 
-export const availableComprehensionIds = (scope: number, catalog: ComprehensionCatalog = COMPREHENSION_ITEMS): string[] =>
+export const availableComprehensionIds = (scope: number, catalog: ComprehensionCatalog): string[] =>
   isLessonNumber(scope) ? catalog.filter((item) => item.lesson <= scope).map((item) => item.id) : [];
 
-export function createFreeComprehensionSession(scope: number, count: number | 'all', now = new Date(), random: () => number = Math.random, catalog?: ComprehensionCatalog): ComprehensionSession {
-  const pool = shuffle(availableComprehensionIds(scope, catalog), random);
+export function createFreeComprehensionSession(scope: number, count: number | 'all', data: ComprehensionData, now = new Date(), random: () => number = Math.random): ComprehensionSession {
+  const pool = shuffle(availableComprehensionIds(scope, data.items), random);
   if (!pool.length) throw new Error('Chưa có mục nghe hiểu trong phạm vi này.');
   const items = count === 'all' ? pool : pool.slice(0, count);
-  const optionOrder = buildOptionOrder(items, random, catalog);
+  const optionOrder = buildOptionOrder(items, random, data.items);
   const stamp = now.toISOString();
   return {
     id: newId(),
     scope,
-    dataVersion: String(COMPREHENSION_DATA_VERSION),
+    dataVersion: String(data.versionFor(scope)),
     items,
     ...(optionOrder ? { optionOrder } : {}),
     answers: [],
@@ -105,14 +105,19 @@ export function parseComprehensionConfig(raw: string | null): ComprehensionConfi
   }
 }
 
-export const isComprehensionSessionOutdated = (session: ComprehensionSession): boolean => session.dataVersion !== String(COMPREHENSION_DATA_VERSION);
+export const comprehensionSessionScope = (session: ComprehensionSession): number => session.lessonSet?.lesson ?? session.scope!;
 
-export const findResumableComprehension = (sessions: readonly ComprehensionSession[]): ComprehensionSession | undefined =>
-  sessions.find((s) => !s.completedAt && !isComprehensionSessionOutdated(s));
+export function isComprehensionSessionOutdated(session: ComprehensionSession, data: ComprehensionData): boolean {
+  const scope = comprehensionSessionScope(session);
+  return !isLessonNumber(scope) || session.dataVersion !== String(data.versionFor(scope));
+}
 
-export function applyComprehensionAction(session: ComprehensionSession, index: number, action: ComprehensionAction, catalog?: ComprehensionCatalog): ComprehensionSession {
-  if (session.completedAt || session.index !== index || isComprehensionSessionOutdated(session)) return session;
-  const item = comprehensionItem(session.items[index] ?? '', catalog);
+export const findResumableComprehension = (sessions: readonly ComprehensionSession[], data: ComprehensionData): ComprehensionSession | undefined =>
+  sessions.find((s) => !s.completedAt && !isComprehensionSessionOutdated(s, data));
+
+export function applyComprehensionAction(session: ComprehensionSession, index: number, action: ComprehensionAction, data: ComprehensionData): ComprehensionSession {
+  if (session.completedAt || session.index !== index || isComprehensionSessionOutdated(session, data)) return session;
+  const item = comprehensionItem(session.items[index] ?? '', data.items);
   if (!item) return session;
   const now = new Date().toISOString();
   const answered = session.answers.length > index;
@@ -167,7 +172,7 @@ function isValidOptionOrder(raw: unknown, itemIds: readonly string[], resolvedIt
   return true;
 }
 
-export function validateComprehensionSession(raw: unknown, catalog?: ComprehensionCatalog): ComprehensionSession | null {
+export function validateComprehensionSession(raw: unknown, data: ComprehensionData): ComprehensionSession | null {
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as ComprehensionSession;
   const timestamp = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
@@ -183,8 +188,8 @@ export function validateComprehensionSession(raw: unknown, catalog?: Comprehensi
   const answersShaped = s.answers.every((a) => a && typeof a.choice === 'string' && typeof a.correct === 'boolean');
   if (!answersShaped || s.items.some((id) => typeof id !== 'string' || !id)) return null;
   let resolvedItems: ComprehensionItem[] | undefined;
-  if (!isComprehensionSessionOutdated(s)) {
-    const items = s.items.map((id) => comprehensionItem(id, catalog));
+  if (!isComprehensionSessionOutdated(s, data)) {
+    const items = s.items.map((id) => comprehensionItem(id, data.items));
     if (items.some((item) => !item || !inSet(item.lesson))) return null;
     resolvedItems = items as ComprehensionItem[];
     const answersOk = s.answers.every((a, i) => isComprehensionChoice(resolvedItems![i]!, a.choice) && a.correct === isComprehensionCorrect(resolvedItems![i]!, a.choice));

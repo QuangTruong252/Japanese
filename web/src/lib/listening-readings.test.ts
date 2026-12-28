@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import readings from '../data/n5/listening-readings.json' with { type: 'json' };
@@ -13,7 +14,7 @@ import type { QuestionItem } from '../types/index.ts';
 
 const lessons = await loadLessons([...AVAILABLE_LESSONS]);
 const vocabByLesson = await loadVocabMap([...AVAILABLE_LESSONS]);
-const questions = generateQuestions(lessons, vocabByLesson);
+const questions = generateQuestions(lessons, vocabByLesson, ALL.drills.items);
 const listening = questions.filter((q) => q.type === 'listening');
 const byId = new Map(listening.map((q) => [q.id, q]));
 const NOT_SPOKEN = /[\[\]→／（）0-9０-９A-Za-zＡ-Ｚａ-ｚ]/;

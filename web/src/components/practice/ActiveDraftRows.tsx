@@ -1,10 +1,11 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Clock } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ListRow, TornCard } from '@/components/PaperKit';
-import { buttonVariants } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { describePracticeDraft, useActiveDrafts } from '@/lib/active-drafts';
 import { db } from '@/lib/db';
 
@@ -22,8 +23,19 @@ function FeaturedDraft({ href, title, detail }: { href: string; title: string; d
   );
 }
 
+function DraftError({ message, retry }: { message: string; retry: () => void }) {
+  return (
+    <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-destructive">
+      <p>{message}</p>
+      <Button variant="outline" onClick={retry}>Thử lại</Button>
+    </div>
+  );
+}
+
 export function ActiveDraftRows({ includeVocab = false, featured = false }: { includeVocab?: boolean; featured?: boolean }) {
   const { practiceDraft, vocabDraft } = useActiveDrafts();
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => setAttempt((n) => n + 1);
   const dictation = useLiveQuery(
     async () => {
       try {
@@ -33,7 +45,7 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
         return { draft: undefined, error: true };
       }
     },
-    [],
+    [attempt],
   );
 
   const comprehension = useLiveQuery(
@@ -42,13 +54,16 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
         const sessions = await db.comprehensionSessions.orderBy('updatedAt').reverse().filter((s) => !s.lessonSet).toArray();
         const open = sessions.filter((s) => !s.completedAt);
         if (open.length === 0) return { draft: undefined, error: false };
-        const { findResumableComprehension } = await import('@/lib/comprehension-session');
-        return { draft: findResumableComprehension(open), error: false };
+        const [{ findResumableComprehension, comprehensionSessionScope }, { loadComprehension }, { isLessonNumber }] = await Promise.all([
+          import('@/lib/comprehension-session'), import('@/lib/catalogs'), import('@/lib/lesson-range'),
+        ]);
+        const data = await loadComprehension(Math.max(1, ...open.map(comprehensionSessionScope).filter(isLessonNumber)));
+        return { draft: findResumableComprehension(open, data), error: false };
       } catch {
         return { draft: undefined, error: true };
       }
     },
-    [],
+    [attempt],
   );
 
   const scopeLabel = dictation?.draft && (dictation.draft.lessonSet ? `Bài tập bài ${dictation.draft.lessonSet.lesson}` : `Bài 1–${dictation.draft.scope}`);
@@ -69,7 +84,7 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
           detail={describePracticeDraft(practiceDraft)}
         />
       ))}
-      {dictation?.error && <p role="alert" className="text-sm text-destructive">Không đọc được nháp nghe. Hãy tải lại trang.</p>}
+      {dictation?.error && <DraftError message="Không đọc được nháp nghe." retry={retry} />}
       {dictation?.draft && (featured && !practiceDraft ? (
         <FeaturedDraft
           href={`/nghe-moi-ngay/phien?id=${encodeURIComponent(dictation.draft.id)}`}
@@ -84,7 +99,7 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
           detail={`${scopeLabel} · Câu ${dictation.draft.index + 1}/${dictation.draft.sentences.length}`}
         />
       ))}
-      {comprehension?.error && <p role="alert" className="text-sm text-destructive">Không đọc được nháp nghe hiểu. Hãy tải lại trang.</p>}
+      {comprehension?.error && <DraftError message="Không đọc được nháp nghe hiểu." retry={retry} />}
       {comprehension?.draft && (featured && !practiceDraft && !dictation?.draft ? (
         <FeaturedDraft
           href={`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(comprehension.draft.id)}`}

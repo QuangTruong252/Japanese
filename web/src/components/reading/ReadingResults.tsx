@@ -6,11 +6,11 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, Circle, X } from 'lucide-react';
 import { Accent } from '@/components/PaperKit';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { itemById, type ReadingData } from '@/lib/catalogs';
 import { lessonSetHref, readingsForLesson } from '@/lib/lesson-set';
 import { DEFAULT_READING_FILTER } from '@/lib/reading';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
 import { isReadingSessionOutdated, readingResults, readingScore } from '@/lib/reading-session';
-import { readingPassage } from '@/lib/reading-data';
 import { openReadingSession, restartReading } from '@/lib/reading-store';
 import { cn } from '@/lib/utils';
 import type { ReadingSession } from '@/types/reading';
@@ -21,7 +21,7 @@ import { scrollBehavior } from './scroll';
 
 const LIST_HREF = '/luyen-tap/doc-hieu';
 
-export function ReadingResults({ session }: { session: ReadingSession }) {
+export function ReadingResults({ session, data }: { session: ReadingSession; data: ReadingData }) {
   const router = useRouter();
   const { passage } = session;
   const [display, setDisplay] = useState<ReadingDisplay>(DEFAULT_READING_DISPLAY);
@@ -30,11 +30,11 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
   const [error, setError] = useState('');
   const score = readingScore(session);
   const results = readingResults(session);
-  const outdated = isReadingSessionOutdated(session);
-  const canRestart = !!readingPassage(passage.id);
+  const outdated = isReadingSessionOutdated(session, data);
+  const canRestart = !!itemById(data.items, passage.id);
   const nextPassage = (() => {
     if (session.lessonSet?.part !== 'reading') return undefined;
-    const list = readingsForLesson(session.lessonSet.lesson);
+    const list = readingsForLesson(session.lessonSet.lesson, data.items);
     const idx = list.findIndex((p) => p.id === passage.id);
     return idx >= 0 ? list[idx + 1] : undefined;
   })();
@@ -59,7 +59,7 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
     setBusy(true);
     setError('');
     try {
-      const next = await restartReading(session.id);
+      const next = await restartReading(session.id, data);
       if (next) router.push(`${LIST_HREF}/phien?id=${encodeURIComponent(next.id)}`);
       else { setError('Bài này không còn trong kho nên không làm lại được.'); setBusy(false); }
     } catch { setError('Không lưu được phiên mới. Hãy kiểm tra dung lượng và thử lại.'); setBusy(false); }
@@ -73,6 +73,7 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
       const next = await openReadingSession(
         nextPassage,
         { lesson: session.lessonSet.lesson, ...DEFAULT_READING_FILTER },
+        data,
         { lesson: session.lessonSet.lesson, part: 'reading' },
       );
       router.push(`${LIST_HREF}/phien?id=${encodeURIComponent(next.id)}`);

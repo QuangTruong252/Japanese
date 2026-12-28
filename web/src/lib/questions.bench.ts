@@ -1,3 +1,4 @@
+import { ALL } from './catalogs-all.ts';
 import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import { clearQuestionsCache, generateQuestions } from './questions.ts';
 
@@ -11,7 +12,7 @@ const vocab = await loadVocabMap(LESSONS);
 const run = () => {
   clearQuestionsCache();
   const start = performance.now();
-  const count = generateQuestions(lessons, vocab).length;
+  const count = generateQuestions(lessons, vocab, ALL.drills.items).length;
   return { ms: performance.now() - start, count };
 };
 run();

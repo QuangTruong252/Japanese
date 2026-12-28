@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -6,7 +7,7 @@ import kuromoji from 'kuromoji';
 import type { IpadicFeatures, Tokenizer } from 'kuromoji';
 import n5 from '../data/n5/dictation.json' with { type: 'json' };
 import n4 from '../data/n4/dictation.json' with { type: 'json' };
-import { DICTATION_SENTENCES, isDictationAnswer, localDay, selectDailyDictation } from './dictation.ts';
+import { isDictationAnswer, localDay, selectDailyDictation } from './dictation.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 import { containsKanji, parseFurigana, stripFurigana, toKanaSentence } from './japanese.ts';
 import { LAST_LESSON } from './lesson-range.ts';
@@ -41,7 +42,7 @@ test('tập câu đã duyệt khớp chính xác ví dụ và mẫu ngữ pháp 
     assert.ok(!containsKanji(toKanaSentence(sentence.jp)), `${sentence.id}: thiếu cách đọc`);
     assert.doesNotMatch(toKanaSentence(sentence.jp), /[\[\]0-9０-９A-Za-z]/u, `${sentence.id}: notation hoặc số chưa kiểm đọc`);
   }
-  assert.equal(DICTATION_SENTENCES.length, audit.sentences.length);
+  assert.equal(ALL.dictation.items.length, audit.sentences.length);
   assert.equal(new Set(audit.sentences.map((sentence) => compact(sentence.jp))).size, audit.sentences.length);
   for (let lesson = 1; lesson <= 25; lesson++) {
     assert.ok(audit.sentences.filter((sentence) => sentence.lesson === lesson).length >= 5, `bài ${lesson} thiếu câu`);
@@ -113,35 +114,35 @@ test('kiểm lại từng token nội dung theo danh sách từ đã duyệt c�
 
 test('chọn ổn định theo ngày/phạm vi, đủ đa dạng bài và không lặp khi bể nhỏ', () => {
   for (const scope of [1, 5, 10, 25]) {
-    const first = selectDailyDictation('2026-10-27', scope);
-    assert.deepEqual(first, selectDailyDictation('2026-10-27', scope));
+    const first = selectDailyDictation('2026-10-27', scope, ALL.dictation);
+    assert.deepEqual(first, selectDailyDictation('2026-10-27', scope, ALL.dictation));
     assert.equal(first.length, 5);
     assert.equal(new Set(first.map((sentence) => sentence.id)).size, first.length);
     assert.ok(first.every((sentence) => sentence.minimumLesson <= scope));
     if (scope >= 5) assert.equal(new Set(first.map((sentence) => sentence.lesson)).size, 5);
   }
-  assert.notDeepEqual(selectDailyDictation('2026-10-27', 10), selectDailyDictation('2026-10-28', 10));
-  assert.notDeepEqual(selectDailyDictation('2026-10-27', 10), selectDailyDictation('2026-10-27', 25));
-  assert.deepEqual([1, 5, 10, 25].map((scope) => DICTATION_SENTENCES.filter((sentence) => sentence.minimumLesson <= scope).length), [9, 48, 96, 218]);
+  assert.notDeepEqual(selectDailyDictation('2026-10-27', 10, ALL.dictation), selectDailyDictation('2026-10-28', 10, ALL.dictation));
+  assert.notDeepEqual(selectDailyDictation('2026-10-27', 10, ALL.dictation), selectDailyDictation('2026-10-27', 25, ALL.dictation));
+  assert.deepEqual([1, 5, 10, 25].map((scope) => ALL.dictation.items.filter((sentence) => sentence.minimumLesson <= scope).length), [9, 48, 96, 218]);
 });
 
 test('mốc biên, dữ liệu chưa duyệt và thiếu cách đọc không lọt vào bộ câu', () => {
-  const pool = new Set(DICTATION_SENTENCES.map((sentence) => sentence.id));
+  const pool = new Set(ALL.dictation.items.map((sentence) => sentence.id));
   assert.ok(!pool.has('l01-wa-desu-0'));
   assert.ok(!pool.has('l05-doko-mo-0'));
   assert.ok(!pool.has('l10-wa-ni-arimasu-0'));
   for (let scope = 1; scope <= 25; scope++) {
-    const selected = selectDailyDictation('2026-10-27', scope);
+    const selected = selectDailyDictation('2026-10-27', scope, ALL.dictation);
     assert.ok(selected.every((sentence) => sentence.lesson <= scope && sentence.minimumLesson <= scope));
   }
-  for (const scope of [0, LAST_LESSON + 1, 1.5, NaN, Infinity]) assert.deepEqual(selectDailyDictation('2026-10-27', scope), []);
-  for (const day of ['', '2026-02-30', '27/10/2026']) assert.deepEqual(selectDailyDictation(day, 10), []);
+  for (const scope of [0, LAST_LESSON + 1, 1.5, NaN, Infinity]) assert.deepEqual(selectDailyDictation('2026-10-27', scope, ALL.dictation), []);
+  for (const day of ['', '2026-02-30', '27/10/2026']) assert.deepEqual(selectDailyDictation(day, 10, ALL.dictation), []);
   assert.equal(localDay(new Date(2026, 9, 27, 0, 1)), '2026-10-27');
   assert.equal(localDay(new Date(2026, 9, 26, 23, 59)), '2026-10-26');
 });
 
 test('chấm kana và chữ Nhật; bỏ dấu cách/dấu câu nhưng không bỏ lỗi trợ từ', () => {
-  const sentence = DICTATION_SENTENCES.find((item) => item.id === 'l06-o-transitivo-0')!;
+  const sentence = ALL.dictation.items.find((item) => item.id === 'l06-o-transitivo-0')!;
   assert.equal(isDictationAnswer(sentence.kana, sentence), true);
   assert.equal(isDictationAnswer(stripFurigana(sentence.jp), sentence), true);
   assert.equal(isDictationAnswer(sentence.kana.replace(/[\s。]/gu, ''), sentence), true);
@@ -151,7 +152,7 @@ test('chấm kana và chữ Nhật; bỏ dấu cách/dấu câu nhưng không b�
 });
 
 test('IME được trộn kanji/kana giữa các cụm có cách đọc đã duyệt', () => {
-  const sentence = DICTATION_SENTENCES.find((item) => item.id === 'l01-wa-desu-1')!;
+  const sentence = ALL.dictation.items.find((item) => item.id === 'l01-wa-desu-1')!;
   const segments = parseFurigana(sentence.jp);
   assert.equal(segments.filter((segment) => segment.ruby).length, 2);
   const first = segments.findIndex((segment) => segment.ruby);

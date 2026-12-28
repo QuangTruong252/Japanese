@@ -20,6 +20,7 @@ import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import { WEEK0_HREF } from '@/lib/week0-storage';
 import { CHECKPOINT_PART, lessonSetHref } from '@/lib/lesson-set-core';
 import { practiceConfig, selectPracticeQuestions, type PracticePart } from '@/lib/lesson-set-practice';
+import { loadDrills } from '@/lib/catalogs';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
 import { containsJapanese } from '@/lib/japanese';
 import { answerText, scoreUnit, userAnswerFor } from '@/lib/practice';
@@ -141,8 +142,8 @@ export function SessionResult({
     setMoreError('');
     try {
       const targetLesson = config.lessonSet.lesson;
-      const [lessonData, vocabMap, { generateQuestions }] = await Promise.all([loadLessons([targetLesson]), loadVocabMap([targetLesson]), import('@/lib/questions')]);
-      const pool = generateQuestions(lessonData, vocabMap);
+      const [lessonData, vocabMap, drills, { generateQuestions }] = await Promise.all([loadLessons([targetLesson]), loadVocabMap([targetLesson]), loadDrills(targetLesson), import('@/lib/questions')]);
+      const pool = generateQuestions(lessonData, vocabMap, drills.items);
       const { partPoolSizes } = await import('@/lib/lesson-set');
       let nextQuestions: QuestionItem[];
       let nextConfig: PracticeConfig;

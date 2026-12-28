@@ -1,6 +1,7 @@
 import type { Lesson, VocabWord, QuestionItem, MatchingPair } from '../types/index.ts';
 import { containsKanji, stripFurigana, toKanaSentence } from './japanese.ts';
 import { pickDistractors, type DistractorCandidate } from './distractors.ts';
+import type { Drill } from '../types/drills.ts';
 import { drillQuestions } from './drills.ts';
 import { cleanDisplayWord, conjugationQuestions } from './conjugation.ts';
 import { BLANK } from './prompt-lines.ts';
@@ -144,7 +145,8 @@ export const clearQuestionsCache = (): void => {
 
 export const generateQuestions = (
   lessons: Lesson[],
-  vocabByLesson: Map<number, VocabWord[]>
+  vocabByLesson: Map<number, VocabWord[]>,
+  drills: readonly Drill[],
 ): QuestionItem[] => {
   const cacheKey = getQuestionsCacheKey(lessons, vocabByLesson);
   const cached = questionsCache.get(cacheKey);
@@ -375,7 +377,7 @@ export const generateQuestions = (
     });
   }
 
-  questions.push(...drillQuestions(lessons));
+  questions.push(...drillQuestions(lessons, drills));
 
   questions.push(...conjugationQuestions(lessons, vocabByLesson));
 

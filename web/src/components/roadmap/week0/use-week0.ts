@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { loadDrills } from '@/lib/catalogs';
 import { db } from '@/lib/db';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
 import type { Day } from '@/lib/roadmap-contract';
@@ -55,10 +56,10 @@ export function useWeek0Data(): { data: Week0Data | null; failed: boolean; retry
   const [slot, setSlot] = useState<{ attempt: number; data: Week0Data | null; failed: boolean } | null>(null);
   useEffect(() => {
     let live = true;
-    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS), hasJapaneseVoice(), import('@/lib/questions')])
-      .then(([vocab, lessons, hasVoice, { PARTICLE_ROMAJI, generateQuestions }]) => {
+    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS), hasJapaneseVoice(), loadDrills(Math.max(...WEEK0_LESSONS)), import('@/lib/questions')])
+      .then(([vocab, lessons, hasVoice, drills, { PARTICLE_ROMAJI, generateQuestions }]) => {
         if (!live) return;
-        const counts = availableTestCounts({ pool: generateQuestions(lessons, vocab), hasVoice });
+        const counts = availableTestCounts({ pool: generateQuestions(lessons, vocab, drills.items), hasVoice });
         const particles = Object.fromEntries(Object.entries(PARTICLE_ROMAJI).map(([jp, ro]) => [ro, jp]));
         setSlot({ attempt, data: { vocab, lessons, hasVoice, counts, particles }, failed: false });
       })

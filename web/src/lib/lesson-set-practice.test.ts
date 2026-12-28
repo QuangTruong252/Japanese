@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import type { Lesson, QuestionItem } from '../types/index.ts';
 import type { Drill } from '../types/drills.ts';
@@ -63,7 +64,7 @@ test('Mẫu câu: mẫu chỉ có một câu drill không bị câu nhiều ô c
 
 test('Mẫu câu trên dữ liệu thật: mỗi lượt phủ mọi mẫu có câu của bài', async () => {
   const numbers = Array.from({ length: LAST_LESSON }, (_, i) => i + 1);
-  const pool = generateQuestions(await loadLessons(numbers), await loadVocabMap(numbers));
+  const pool = generateQuestions(await loadLessons(numbers), await loadVocabMap(numbers), ALL.drills.items);
   for (const n of numbers) {
     const mine = pool.filter((q) => q.lesson === n);
     const prefix = `grammar-${String(n).padStart(2, '0')}-`;

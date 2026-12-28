@@ -9,6 +9,7 @@ import { Accent, BackLink, BookSpread, PageTitle, PartRow, TornCard } from '@/co
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitleBar } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import { loadComprehension, loadDictation, loadReading, loadTranslation } from '@/lib/catalogs';
 import { checkpointConfig, isCheckpointPassed, selectCheckpointQuestions } from '@/lib/checkpoint';
 import { createLessonComprehensionSession, findResumableComprehension } from '@/lib/comprehension-session';
 import { startComprehension } from '@/lib/comprehension-store';
@@ -21,6 +22,7 @@ import { readingScore } from '@/lib/reading-session';
 import { openReadingSession } from '@/lib/reading-store';
 import { createLessonTranslationSession } from '@/lib/translation-session';
 import { startTranslation } from '@/lib/translation-store';
+import { useCatalog } from '@/lib/use-catalog';
 import type { LessonSetPart, PracticeLessonSetPart } from '@/types';
 import type { ReadingPassage, ReadingSession } from '@/types/reading';
 import { useLessonSet } from './useLessonSet';
@@ -43,13 +45,9 @@ const countText = (
   part: PracticeLessonSetPart,
   count: number,
   poolSize: number,
-  lessonReadings: readonly ReadingPassage[],
-  doneReadingCount: number,
+  readingDetail: string,
 ) => {
-  if (part === 'reading') {
-    if (lessonReadings.length === 1) return lessonReadings[0]!.titleVi;
-    return doneReadingCount > 0 ? `${doneReadingCount}/${lessonReadings.length} bài đọc` : `${lessonReadings.length} bài đọc`;
-  }
+  if (part === 'reading') return readingDetail;
   return poolSize > count ? `${count} câu mỗi lượt · có ${poolSize} câu` : `${count} câu`;
 };
 
@@ -84,12 +82,14 @@ function ScoreMark({
 export function LessonSetHub({ lesson }: { lesson: number }) {
   const router = useRouter();
   const set = useLessonSet(lesson);
+  const reading = useCatalog(loadReading, lesson);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [loadFailed, setLoadFailed] = useState<LessonSetPart | null>(null);
   const [pendingReplace, setPendingReplace] = useState<PendingReplace | null>(null);
   const [readingPickerOpen, setReadingPickerOpen] = useState(false);
 
-  const lessonReadings = useMemo(() => readingsForLesson(lesson), [lesson]);
+  const lessonReadings = useMemo(() => (reading.data ? readingsForLesson(lesson, reading.data.items) : []), [lesson, reading.data]);
   const readingStatusByPassage = useMemo(() => {
     const map = new Map<string, { inProgress: boolean; latestDone?: ReadingSession }>();
     for (const s of set.records?.reading ?? []) {
@@ -115,7 +115,7 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
     setBusy(true);
     setError('');
     try {
-      const session = await openReadingSession(passage, { lesson, ...DEFAULT_READING_FILTER }, { lesson, part: 'reading' });
+      const session = await openReadingSession(passage, { lesson, ...DEFAULT_READING_FILTER }, reading.data!, { lesson, part: 'reading' });
       setReadingPickerOpen(false);
       router.push(`/luyen-tap/doc-hieu/phien?id=${encodeURIComponent(session.id)}`);
     } catch {
@@ -148,10 +148,31 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
     router.push(`/luyen-tap/phien?resume=${Date.now()}`);
   }
 
+  const readingDetail = !reading.data
+    ? (reading.error ? 'Chưa tải được bài đọc' : 'Đang tải bài đọc…')
+    : lessonReadings.length === 1
+      ? lessonReadings[0]!.titleVi
+      : doneReadingCount > 0 ? `${doneReadingCount}/${lessonReadings.length} bài đọc` : `${lessonReadings.length} bài đọc`;
+
   async function start(part: LessonSetPart) {
     if (busy || !set.ready) return;
+    if (part === 'reading' && !reading.data) {
+      if (reading.error) reading.retry();
+      return;
+    }
     setBusy(true);
     setError('');
+    setLoadFailed(null);
+    const loadData = async <C,>(load: (scope: number) => Promise<C>): Promise<C | null> => {
+      try {
+        return await load(lesson);
+      } catch {
+        setError('Không tải được dữ liệu câu hỏi. Hãy kiểm tra kết nối rồi thử lại.');
+        setLoadFailed(part);
+        setBusy(false);
+        return null;
+      }
+    };
     try {
       const records = set.records!;
       if (part === 'vocab' || part === 'particles' || part === 'conjugation' || part === 'grammar' || part === 'checkpoint') {
@@ -160,14 +181,21 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
         return;
       }
       if (part === 'dictation') {
-        const session = records.dictation.find((s) => s.lessonSet?.part === part && !s.completedAt) ?? await startDictation(createLessonDictationSession(lesson));
+        const existing = records.dictation.find((s) => s.lessonSet?.part === part && !s.completedAt);
+        const data = existing ? null : await loadData(loadDictation);
+        if (!existing && !data) return;
+        const session = existing ?? await startDictation(createLessonDictationSession(lesson, data!));
         router.push(`/nghe-moi-ngay/phien?id=${encodeURIComponent(session.id)}`);
       } else if (part === 'translation') {
-        const session = records.translation.find((s) => s.lessonSet?.part === part && !s.completedAt)
-          ?? await startTranslation(createLessonTranslationSession(lesson, new Date(), Math.random, loadSeenLessonIds(lesson, 'translation')));
+        const existing = records.translation.find((s) => s.lessonSet?.part === part && !s.completedAt);
+        const data = existing ? null : await loadData(loadTranslation);
+        if (!existing && !data) return;
+        const session = existing ?? await startTranslation(createLessonTranslationSession(lesson, data!, new Date(), Math.random, loadSeenLessonIds(lesson, 'translation')));
         router.push(`/luyen-tap/dich-cau/phien?id=${encodeURIComponent(session.id)}`);
       } else if (part === 'comprehension') {
-        const session = findResumableComprehension(records.comprehension) ?? await startComprehension(createLessonComprehensionSession(lesson));
+        const data = await loadData(loadComprehension);
+        if (!data) return;
+        const session = findResumableComprehension(records.comprehension, data) ?? await startComprehension(createLessonComprehensionSession(lesson, data));
         router.push(`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(session.id)}`);
       } else {
         if (lessonReadings.length > 1) {
@@ -177,7 +205,7 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
         }
         const passage = lessonReadings[0];
         if (!passage) throw new Error('reading');
-        const session = await openReadingSession(passage, { lesson, ...DEFAULT_READING_FILTER }, { lesson, part });
+        const session = await openReadingSession(passage, { lesson, ...DEFAULT_READING_FILTER }, reading.data!, { lesson, part });
         router.push(`/luyen-tap/doc-hieu/phien?id=${encodeURIComponent(session.id)}`);
       }
     } catch {
@@ -245,7 +273,7 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
                         <div>
                           <h2 className="font-serif text-2xl font-semibold text-foreground">{TITLES[focus]}</h2>
                           <p className="mt-1 text-sm text-muted-foreground">
-                            {next || !focusScore ? countText(focus, counts[focus], poolSizes?.[focus] ?? counts[focus], lessonReadings, doneReadingCount) : `Điểm thấp nhất · ${focusScore.correct}/${focusScore.total}`}
+                            {next || !focusScore ? countText(focus, counts[focus], poolSizes?.[focus] ?? counts[focus], readingDetail) : `Điểm thấp nhất · ${focusScore.correct}/${focusScore.total}`}
                           </p>
                         </div>
                         <Button size="quiz" className="w-full font-semibold" disabled={busy} onClick={() => void start(focus)}>
@@ -257,7 +285,18 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
                   )}
                 </TornCard>
               )}
-              {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}
+              {error && (
+                <div role="alert" className="flex flex-col items-start gap-3 text-sm text-destructive">
+                  <p>✕ {error}</p>
+                  {loadFailed && <Button variant="outline" disabled={busy} onClick={() => void start(loadFailed)}>Thử lại</Button>}
+                </div>
+              )}
+              {reading.error && parts.includes('reading') && (
+                <div role="alert" className="flex flex-col items-start gap-3 text-sm text-destructive">
+                  <p>✕ Không tải được bài đọc. Các phần khác vẫn dùng được. Hãy kiểm tra kết nối rồi thử lại.</p>
+                  <Button variant="outline" onClick={reading.retry}>Thử lại</Button>
+                </div>
+              )}
             </div>
           }
           right={
@@ -280,7 +319,7 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
                         )
                       }
                       title={TITLES[part]}
-                      detail={countText(part, counts[part], poolSize, lessonReadings, doneReadingCount)}
+                      detail={countText(part, counts[part], poolSize, readingDetail)}
                       trailing={<ScoreMark score={scores[part]} attempts={attempts[part]} isRoundBased={isRoundBased} />}
                     />
                   </li>

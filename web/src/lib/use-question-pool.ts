@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { loadDrills } from './catalogs.ts';
 import { loadLessons, loadVocabMap } from './lessons.ts';
 import { hasJapaneseVoice } from './tts.ts';
 import type { QuestionItem } from '../types/index.ts';
@@ -35,10 +36,10 @@ export function useQuestionPool(lessons: number[]): {
         alive = false;
       };
     }
-    Promise.all([loadLessons(nums), loadVocabMap(nums), import('./questions.ts')])
-      .then(([lessonData, vocabMap, { generateQuestions }]) => {
+    Promise.all([loadLessons(nums), loadVocabMap(nums), loadDrills(Math.max(...nums)), import('./questions.ts')])
+      .then(([lessonData, vocabMap, drills, { generateQuestions }]) => {
         if (!alive) return;
-        setPool({ key, attempt, questions: generateQuestions(lessonData, vocabMap), failed: false });
+        setPool({ key, attempt, questions: generateQuestions(lessonData, vocabMap, drills.items), failed: false });
       })
       .catch(() => {
         if (alive) setPool({ key, attempt, questions: [], failed: true });

@@ -1,5 +1,6 @@
 import { isCheckpointOnly, isKanjiReading } from './drill-kind.ts';
 import { selectPracticeQuestions } from './lesson-set-practice.ts';
+import { loadDrills } from './catalogs.ts';
 import { loadLessons, loadVocabMap } from './lessons.ts';
 import { shuffle } from './practice.ts';
 import {
@@ -12,8 +13,8 @@ export const SESSION_HREF = '/luyen-tap/phien';
 const PRACTICE_SIZE = 10;
 
 export async function loadPool(lessons: number[]): Promise<QuestionItem[]> {
-  const [data, vocab, { generateQuestions }] = await Promise.all([loadLessons(lessons), loadVocabMap(lessons), import('./questions.ts')]);
-  return generateQuestions(data, vocab);
+  const [data, vocab, drills, { generateQuestions }] = await Promise.all([loadLessons(lessons), loadVocabMap(lessons), loadDrills(Math.max(...lessons)), import('./questions.ts')]);
+  return generateQuestions(data, vocab, drills.items);
 }
 
 export function taskQuestions(task: Week0Task, pool: readonly QuestionItem[]): QuestionItem[] {

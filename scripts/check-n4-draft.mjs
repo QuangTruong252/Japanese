@@ -12,9 +12,11 @@ if (!dir) {
 const lib = path.resolve(import.meta.dirname, '../web/src/lib');
 const load = (file) => import(pathToFileURL(path.join(lib, file)).href);
 const h = await load('scope-check.test-helpers.ts');
-const { DRILLS } = await load('drills-data.ts');
-const { COMPREHENSION_ITEMS } = await load('comprehension-data.ts');
-const { DICTATION_SENTENCES } = await load('dictation.ts');
+const { ALL } = await load('catalogs-all.ts');
+const DRILLS = ALL.drills.items;
+const COMPREHENSION_ITEMS = ALL.comprehension.items;
+const DICTATION_SENTENCES = ALL.dictation.items;
+const TRANSLATION_SENTENCES = ALL.translation.items;
 const publicDir = path.resolve(lib, '../../public');
 
 const errors = [];
@@ -51,7 +53,7 @@ duplicates(drills.map((d) => d.id), DRILLS.map((d) => d.id), 'drills');
 duplicates(comprehension.map((c) => c.id), COMPREHENSION_ITEMS.map((c) => c.id), 'comprehension');
 duplicates(dictation.map((s) => s.id), DICTATION_SENTENCES.map((s) => s.id), 'dictation');
 
-const known = await h.knownSentences([...DICTATION_SENTENCES, ...dictation, ...(await load('translation-data.ts')).TRANSLATION_SENTENCES]);
+const known = await h.knownSentences([...DICTATION_SENTENCES, ...dictation, ...TRANSLATION_SENTENCES]);
 
 for (const drill of drills) {
   report(drill.id, await h.checkDrill(drill, known, false));

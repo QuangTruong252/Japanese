@@ -1,4 +1,5 @@
 import type { ReadingPassage, ReadingSession } from '../types/reading.ts';
+import type { ReadingData } from './catalogs.ts';
 import { db } from './db.ts';
 import type { ReadingScope } from './reading.ts';
 import type { LessonSetRef } from '../types/index.ts';
@@ -31,21 +32,21 @@ export async function findLatestUnfinishedSession(): Promise<ReadingSession | un
   return (await listReadingSessions()).find((s) => !s.completedAt);
 }
 
-export async function openReadingSession(passage: ReadingPassage, scope: ReadingScope, lessonSet?: LessonSetRef): Promise<ReadingSession> {
+export async function openReadingSession(passage: ReadingPassage, scope: ReadingScope, data: ReadingData, lessonSet?: LessonSetRef): Promise<ReadingSession> {
   return db.transaction('rw', db.readingSessions, async () => {
     const sameOrigin = (await db.readingSessions.toArray()).filter((s) => s.lessonSet?.lesson === lessonSet?.lesson && s.lessonSet?.part === lessonSet?.part);
     const resumable = pickResumableSession(sameOrigin, passage.id);
     if (resumable) return resumable;
-    const session = createReadingSession(passage, scope, new Date(), lessonSet);
+    const session = createReadingSession(passage, scope, data, new Date(), lessonSet);
     await db.readingSessions.add(session);
     return session;
   });
 }
 
-export async function restartReading(sessionId: string): Promise<ReadingSession | null> {
+export async function restartReading(sessionId: string, data: ReadingData): Promise<ReadingSession | null> {
   return db.transaction('rw', db.readingSessions, async () => {
     const previous = await db.readingSessions.get(sessionId);
-    const next = previous && validateReadingSession(previous) && restartReadingSession(previous);
+    const next = previous && validateReadingSession(previous) && restartReadingSession(previous, data);
     if (next) await db.readingSessions.add(next);
     return next ?? null;
   });

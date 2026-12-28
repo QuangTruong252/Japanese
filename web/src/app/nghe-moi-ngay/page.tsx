@@ -4,14 +4,17 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, CalendarDays, Headphones } from 'lucide-react';
+import { CatalogError } from '@/components/CatalogGate';
 import { PageTitle, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { loadDictation } from '@/lib/catalogs';
 import { db } from '@/lib/db';
 import { localDay, selectDailyDictation } from '@/lib/dictation';
 import { createDictationSession, DICTATION_SCOPE_KEY } from '@/lib/dictation-session';
 import { startDictation } from '@/lib/dictation-store';
 import { loadSettings } from '@/lib/settings';
+import { useCatalog } from '@/lib/use-catalog';
 import { AVAILABLE_LESSONS, isLessonNumber } from '@/lib/lesson-range';
 
 export default function DictationPage() {
@@ -44,15 +47,16 @@ export default function DictationPage() {
   const current = saved?.scope === scope ? saved : undefined;
   const draft = current?.sessions.find((s) => !s.completedAt);
   const today = current?.sessions.find((s) => s.day === day);
-  const count = scope && day ? selectDailyDictation(day, scope).length : 0;
+  const catalog = useCatalog(loadDictation, scope || 1);
+  const count = scope && day && catalog.data ? selectDailyDictation(day, scope, catalog.data).length : 0;
 
   async function begin() {
-    if (!scope || busy || !current || current.error) return;
+    if (!scope || busy || !current || current.error || !catalog.data) return;
     setBusy(true);
     setError('');
     try {
       window.localStorage.setItem(DICTATION_SCOPE_KEY, String(scope));
-      const session = draft ?? await startDictation(createDictationSession(localDay(), scope));
+      const session = draft ?? await startDictation(createDictationSession(localDay(), scope, catalog.data));
       router.push(`/nghe-moi-ngay/phien?id=${encodeURIComponent(session.id)}`);
     } catch { setError('Không lưu được bài nghe. Hãy kiểm tra dung lượng và thử lại.'); setBusy(false); }
   }
@@ -66,7 +70,7 @@ export default function DictationPage() {
             <p className="font-serif text-sm font-semibold text-primary">/ Hôm nay /</p>
             <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
               <span className="flex items-center gap-2"><CalendarDays className="size-5" aria-hidden="true" />{new Date(`${day}T12:00:00`).toLocaleDateString('vi-VN', { day: 'numeric', month: 'long' })}</span>
-              {scope > 0 && <span className="flex items-center gap-2"><Headphones className="size-5" aria-hidden="true" />{draft?.sentences.length ?? today?.sentences.length ?? count} câu</span>}
+              {scope > 0 && (draft || today || catalog.data) && <span className="flex items-center gap-2"><Headphones className="size-5" aria-hidden="true" />{draft?.sentences.length ?? today?.sentences.length ?? count} câu</span>}
             </div>
             <div className="flex flex-col gap-2">
               <label htmlFor="dictation-scope" className="font-medium">Đã học đến</label>
@@ -83,6 +87,7 @@ export default function DictationPage() {
             {scope > 0 && <p className="flex items-center justify-between gap-4 text-sm"><span className="text-muted-foreground">Phạm vi</span><span>Bài 1–{scope}</span></p>}
             {draft && <p className="text-sm text-muted-foreground">Phiên dở · {draft.day.split('-').reverse().join('/')} · Câu {draft.index + 1}/{draft.sentences.length}</p>}
             {(error || current?.error) && <p role="alert" className="text-sm text-destructive">✕ {error || current?.error}</p>}
+            {catalog.error && <CatalogError retry={catalog.retry} />}
             <Button size="quiz" disabled={!scope || !count || busy || !current || !!current.error} onClick={() => void begin()}>
               {busy ? 'Đang mở…' : draft ? 'Tiếp tục' : today?.completedAt ? 'Xem kết quả' : 'Bắt đầu'}<ArrowRight aria-hidden="true" />
             </Button>

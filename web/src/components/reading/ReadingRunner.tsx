@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ALargeSmall, ArrowRight, ChevronDown, ChevronLeft, ChevronUp, X } from 'lucide-react';
+import { CatalogGate } from '@/components/CatalogGate';
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { stopClip } from '@/lib/audio-clip';
+import { loadReading } from '@/lib/catalogs';
 import { readingClipSource } from '@/lib/reading-clip';
 import { DEFAULT_READING_DISPLAY, loadReadingDisplay, saveReadingDisplay, type ReadingDisplay } from '@/lib/reading-display';
 import { lessonSetHref } from '@/lib/lesson-set-core';
@@ -42,7 +44,9 @@ export function ReadingRunner({ id }: { id: string }) {
           <p role="alert">{problem}</p>
           <Link href={READING_LIST_HREF} className={buttonVariants({ size: 'quiz' })}>Về Luyện đọc</Link>
         </div>
-      ) : result.session!.completedAt ? <ReadingResults session={result.session!} /> : <ReadingSessionView key={id} session={result.session!} />}
+      ) : result.session!.completedAt ? (
+        <CatalogGate load={loadReading} scope={result.session!.scope}>{(data) => <ReadingResults session={result.session!} data={data} />}</CatalogGate>
+      ) : <ReadingSessionView key={id} session={result.session!} />}
     </SessionShell>
   );
 }

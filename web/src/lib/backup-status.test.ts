@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { BACKUP_CATALOGS } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import {
@@ -53,7 +54,7 @@ const withResult = (sessionId: string): Week0State => ({
   manual: { l: '2027-01-05' },
 });
 const parsed = (value: object) => {
-  const result = parseAndValidateImport(JSON.stringify(value));
+  const result = parseAndValidateImport(JSON.stringify(value), BACKUP_CATALOGS);
   assert.ok(result.ok);
   return result.data;
 };

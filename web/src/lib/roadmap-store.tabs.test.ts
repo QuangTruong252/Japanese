@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { BACKUP_CATALOGS } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { register } from 'node:module';
@@ -67,7 +68,7 @@ test('wipe and restore in one tab reset the other tab', async () => {
   const parsed = a.backup.parseAndValidateImport(JSON.stringify({
     schemaVersion: 1, app: 'minna-n5', exportedAt: '2027-01-04T00:00:00.000Z', reviewItems: [], practiceSessions: [],
     roadmap: { version: 1, histories: [JSON.parse(JSON.stringify(f.history))] },
-  }));
+  }), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   await a.backup.executeImport(parsed.data, 'replace');
   await settle();

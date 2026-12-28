@@ -10,11 +10,11 @@ const failure = (code: Failure['code'], detail: string): Failure => ({ ok: false
 
 export async function loadAskable(lessons: number[]): Promise<Set<string>> {
   if (!lessons.length) return new Set();
-  const [{ loadLessons, loadVocabMap }, { generateQuestions }, { collectTargetIds }] = await Promise.all([
-    import('./lessons.ts'), import('./questions.ts'), import('./review-queue.ts'),
+  const [{ loadLessons, loadVocabMap }, { generateQuestions }, { collectTargetIds }, { loadDrills }] = await Promise.all([
+    import('./lessons.ts'), import('./questions.ts'), import('./review-queue.ts'), import('./catalogs.ts'),
   ]);
-  const [data, vocab] = await Promise.all([loadLessons(lessons), loadVocabMap(lessons)]);
-  return new Set(collectTargetIds(generateQuestions(data, vocab)));
+  const [data, vocab, drills] = await Promise.all([loadLessons(lessons), loadVocabMap(lessons), loadDrills(Math.max(...lessons))]);
+  return new Set(collectTargetIds(generateQuestions(data, vocab, drills.items)));
 }
 
 export type ReadOptions = {

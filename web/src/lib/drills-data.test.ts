@@ -1,6 +1,6 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
-import { DRILLS } from './drills-data.ts';
 import { LAST_N5_LESSON } from './lesson-range.ts';
 import { drillToQuestions, isKanjiReading } from './drills.ts';
 import {
@@ -10,27 +10,27 @@ import type { Lesson } from '../types/index.ts';
 import type { Drill, FillDrill, Line } from '../types/drills.ts';
 
 test('id duy nhất; id, bài, nhân vật, câu tiếng Nhật và nguồn gốc của mọi mục hợp lệ', async () => {
-  assert.equal(new Set(DRILLS.map((d) => d.id)).size, DRILLS.length, 'id trùng');
+  assert.equal(new Set(ALL.drills.items.map((d) => d.id)).size, ALL.drills.items.length, 'id trùng');
   const known = await knownSentences();
-  for (const drill of DRILLS) {
+  for (const drill of ALL.drills.items) {
     assert.deepEqual(await checkDrill(drill, known), []);
   }
 });
 
 test('fill: lựa chọn, chỗ trống và đáp án không mơ hồ', async () => {
   const known = await knownSentences();
-  for (const drill of DRILLS.filter((d): d is FillDrill => d.kind === 'fill')) checkFill(drill, known);
+  for (const drill of ALL.drills.items.filter((d): d is FillDrill => d.kind === 'fill')) checkFill(drill, known);
 });
 
 const NEED_SITUATION = ['d02-fill-01', 'd03-fill-02', 'd03-fill-04', 'd03-fill-05', 'd03-fill-09'];
 
 test('situationVi: không rỗng, không chứa đáp án hay lựa chọn; năm ca cần dữ kiện đều có', () => {
-  for (const id of NEED_SITUATION) assert.ok((DRILLS.find((d) => d.id === id) as FillDrill | undefined)?.situationVi, `${id}: thiếu situationVi`);
-  for (const drill of DRILLS.filter((d): d is FillDrill => d.kind === 'fill')) checkSituation(drill);
+  for (const id of NEED_SITUATION) assert.ok((ALL.drills.items.find((d) => d.id === id) as FillDrill | undefined)?.situationVi, `${id}: thiếu situationVi`);
+  for (const drill of ALL.drills.items.filter((d): d is FillDrill => d.kind === 'fill')) checkSituation(drill);
 });
 
 test('mỗi bài 7, 8, 9 có ít nhất một câu đọc số', () => {
-  for (const n of [7, 8, 9]) assert.ok(DRILLS.some((d) => d.kind === 'reading' && d.lesson === n), `bài ${n}: chưa có câu reading`);
+  for (const n of [7, 8, 9]) assert.ok(ALL.drills.items.some((d) => d.kind === 'reading' && d.lesson === n), `bài ${n}: chưa có câu reading`);
 });
 
 test('fill hai dòng: chỉ dòng chứa chỗ trống đang xét bị đối chiếu', () => {
@@ -48,15 +48,15 @@ test('fill hai dòng: chỉ dòng chứa chỗ trống đang xét bị đối ch
 });
 
 test('match: 3–5 cặp, hai vế không trùng', () => {
-  for (const drill of DRILLS) if (drill.kind === 'match') checkMatch(drill);
+  for (const drill of ALL.drills.items) if (drill.kind === 'match') checkMatch(drill);
 });
 
 test('order: nối khối lại đúng câu, 3–6 khối không trùng', () => {
-  for (const drill of DRILLS) if (drill.kind === 'order') checkOrder(drill);
+  for (const drill of ALL.drills.items) if (drill.kind === 'order') checkOrder(drill);
 });
 
 test('reading: target nằm trong câu, answer đúng cách đọc furigana, đáp án sai khác nhau', () => {
-  for (const drill of DRILLS) if (drill.kind === 'reading') checkReadingDrill(drill);
+  for (const drill of ALL.drills.items) if (drill.kind === 'reading') checkReadingDrill(drill);
 });
 
 test('readingOf: chỉ nhận target nằm trọn trong cụm furigana', () => {
@@ -65,7 +65,7 @@ test('readingOf: chỉ nhận target nằm trọn trong cụm furigana', () => {
   assert.equal(readingOf('十九歳[じゅうきゅうさい]です。', '九歳'), null);
 });
 
-const questionCount = (drills: Drill[], lessons: Lesson[]): Record<number, number> => {
+const questionCount = (drills: readonly Drill[], lessons: Lesson[]): Record<number, number> => {
   const counts: Record<number, number> = {};
   for (const d of drills) {
     const lesson = lessons.find((l) => l.number === d.lesson)!;
@@ -86,11 +86,11 @@ test('mỗi mục một câu; fill nhiều chỗ trống gộp thành 1 câu man
   assert.equal(drillToQuestions(fill, lesson1)[0]?.blanks?.length, 2);
 });
 
-test('số lượng: bài N5 có đề luyện đủ ≥ 12 câu, bài N4 đủ ≥ 7 câu luyện và đúng 2 câu chốt', { skip: DRILLS.length === 0 && 'drills.json chưa có nội dung' }, async () => {
-  const present = [...new Set(DRILLS.map((d) => d.lesson))];
-  const counts = questionCount(DRILLS, await Promise.all(present.map(lessonOf)));
+test('số lượng: bài N5 có đề luyện đủ ≥ 12 câu, bài N4 đủ ≥ 7 câu luyện và đúng 2 câu chốt', { skip: ALL.drills.items.length === 0 && 'drills.json chưa có nội dung' }, async () => {
+  const present = [...new Set(ALL.drills.items.map((d) => d.lesson))];
+  const counts = questionCount(ALL.drills.items, await Promise.all(present.map(lessonOf)));
   for (const lesson of present) {
-    const checkpoints = DRILLS.filter((d) => d.lesson === lesson && d.use === 'checkpoint').length;
+    const checkpoints = ALL.drills.items.filter((d) => d.lesson === lesson && d.use === 'checkpoint').length;
     const practice = (counts[lesson] ?? 0) - checkpoints;
     const n4 = lesson > LAST_N5_LESSON;
     assert.ok(practice >= (n4 ? 7 : 12), `bài ${lesson}: chỉ có ${practice} câu`);
@@ -100,7 +100,7 @@ test('số lượng: bài N5 có đề luyện đủ ≥ 12 câu, bài N4 đủ 
 
 test('mọi drill reading đều được nhận diện là câu chọn cách đọc kanji, drill khác thì không', () => {
   const lessonStub = (d: Drill) => ({ number: d.lesson, grammar: d.grammarIds.map((id) => ({ id })) }) as unknown as Lesson;
-  for (const d of DRILLS) {
+  for (const d of ALL.drills.items) {
     for (const q of drillToQuestions(d, lessonStub(d))) assert.equal(isKanjiReading(q), d.kind === 'reading', q.id);
   }
 });

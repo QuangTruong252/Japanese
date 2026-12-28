@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { ALL, BACKUP_CATALOGS } from './catalogs-all.ts';
 import { test, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { db } from './db.ts';
@@ -28,7 +29,7 @@ test('store: lưu thật, trả lời qua updateComprehension giữ lần đầu
   const started = await startComprehension({ ...inProgress, answers: [], index: 0 });
   assert.deepEqual(await startComprehension({ ...started, updatedAt: 'x' }), started);
   assert.equal(await db.comprehensionSessions.count(), 1);
-  await updateComprehension(started.id, 0, { type: 'answer', choice: 'a' });
+  await updateComprehension(started.id, 0, { type: 'answer', choice: 'a' }, ALL.comprehension);
   assert.deepEqual((await db.comprehensionSessions.get(started.id))!.answers, []);
 });
 
@@ -37,7 +38,7 @@ test('export → parse → replace giữ nguyên items, answers, index, lessonSe
   await db.reviewItems.clear();
   const exported = await createExportData();
   assert.equal(exported.comprehensionSessions.length, 2);
-  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.equal(parsed.data.comprehensionSessions?.length, 2);
 
@@ -89,7 +90,7 @@ test('phiên tự do (không lessonSet, có scope) đi qua xuất/nhập sao lư
   const free = session('free', { lessonSet: undefined, scope: 3 });
   await db.comprehensionSessions.bulkPut([free, finished]);
   const exported = await createExportData();
-  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.equal(parsed.data.comprehensionSessions?.length, 2);
   await executeImport(parsed.data, 'replace');
@@ -98,7 +99,7 @@ test('phiên tự do (không lessonSet, có scope) đi qua xuất/nhập sao lư
   assert.equal(copy.scope, 3);
   assert.deepEqual(copy.items, free.items);
 
-  const orphan = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, comprehensionSessions: [{ ...free, scope: undefined }, finished] }));
+  const orphan = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, comprehensionSessions: [{ ...free, scope: undefined }, finished] }), BACKUP_CATALOGS);
   assert.ok(orphan.ok);
   assert.deepEqual(orphan.data.comprehensionSessions?.map((x) => x.id), ['done']);
 });
@@ -107,7 +108,7 @@ test('export → parse → replace/merge giữ nguyên optionOrder', async () =>
   const ordered = session('ordered', { optionOrder: { 'c02-01': ['b', 'a'], 'c02-02': ['c', 'a', 'b'] } });
   await db.comprehensionSessions.put(ordered);
   const exported = await createExportData();
-  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.deepEqual(parsed.data.comprehensionSessions?.[0]?.optionOrder, ordered.optionOrder);
 

@@ -1,14 +1,13 @@
 import { test } from 'node:test';
+import { ALL, LEVELS } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import n5 from '../data/n5/translation.json' with { type: 'json' };
 import n4 from '../data/n4/translation.json' with { type: 'json' };
-import { TRANSLATION_LEVELS, TRANSLATION_SENTENCES } from './translation-data.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 import { LAST_LESSON, LAST_N5_LESSON } from './lesson-range.ts';
-import { DRILL_LEVELS } from './drills-data.ts';
 import { tokenizer } from './scope-check.test-helpers.ts';
 import { containsKanji, stripFurigana, toKanaSentence } from './japanese.ts';
 
@@ -25,9 +24,9 @@ const haystackUpTo = (limit: number) => vocab.slice(0, limit).flat()
   .join('|');
 
 test('id duy nhất, câu/nghĩa nguyên văn nguồn, snapshot đổi thì buộc duyệt lại', () => {
-  assert.equal(new Set(TRANSLATION_SENTENCES.map((sentence) => sentence.id)).size, TRANSLATION_SENTENCES.length);
-  assert.equal(TRANSLATION_SENTENCES.length, n5.sentences.length + n4.sentences.length);
-  for (const sentence of TRANSLATION_SENTENCES) {
+  assert.equal(new Set(ALL.translation.items.map((sentence) => sentence.id)).size, ALL.translation.items.length);
+  assert.equal(ALL.translation.items.length, n5.sentences.length + n4.sentences.length);
+  for (const sentence of ALL.translation.items) {
     if (sentence.source.kind === 'grammar') {
       const { lesson, grammarId, exampleIndex } = sentence.source;
       assert.equal(sentence.id, `g-l${String(lesson).padStart(2, '0')}-${grammarId}-${exampleIndex}`);
@@ -52,18 +51,18 @@ test('id duy nhất, câu/nghĩa nguyên văn nguồn, snapshot đổi thì bu�
 });
 
 test('không trùng câu sau chuẩn hóa; ví dụ từ vựng không lặp ví dụ ngữ pháp nào', () => {
-  const keys = TRANSLATION_SENTENCES.map((sentence) => compact(sentence.jp));
+  const keys = ALL.translation.items.map((sentence) => compact(sentence.jp));
   assert.equal(new Set(keys).size, keys.length);
   const grammarKeys = new Set(lessons.flatMap((lesson) => lesson.grammar.flatMap((point) => point.examples.map((example) => compact(example.jp)))));
-  for (const sentence of TRANSLATION_SENTENCES) {
+  for (const sentence of ALL.translation.items) {
     if (sentence.source.kind === 'vocab') assert.ok(!grammarKeys.has(compact(sentence.jp)), `${sentence.id}: trùng ví dụ ngữ pháp`);
   }
-  assert.equal(TRANSLATION_LEVELS.n5.filter((sentence) => sentence.source.kind === 'grammar').length, 379);
-  assert.equal(TRANSLATION_LEVELS.n5.filter((sentence) => sentence.source.kind === 'vocab').length, 887);
+  assert.equal(LEVELS.translation.n5.items.filter((sentence) => sentence.source.kind === 'grammar').length, 379);
+  assert.equal(LEVELS.translation.n5.items.filter((sentence) => sentence.source.kind === 'vocab').length, 887);
 });
 
 test('từ khóa nằm trong câu, nghĩa Việt là chuỗi con nguyên văn, ref trỏ đúng từ đã học tới mốc', () => {
-  for (const sentence of TRANSLATION_SENTENCES) {
+  for (const sentence of ALL.translation.items) {
     assert.ok(sentence.keywords.length <= 4, sentence.id);
     let cursor = 0;
     for (const keyword of sentence.keywords) {
@@ -80,14 +79,14 @@ test('từ khóa nằm trong câu, nghĩa Việt là chuỗi con nguyên văn, r
 });
 
 test('thán từ あれ không bị gắn với động từ ある', () => {
-  const sentence = TRANSLATION_SENTENCES.find((item) => item.id === 'v-l14-are-sorpresa')!;
+  const sentence = ALL.translation.items.find((item) => item.id === 'v-l14-are-sorpresa')!;
   assert.ok(sentence.keywords.every((keyword) => keyword.ref !== '10:arimasu'));
 });
 
 test('kiểm lại từng token nội dung bằng kuromoji: thuộc từ đã học tới mốc, cùng thể động từ', () => {
   const grammarNouns: Record<string, number> = { の: 2, こと: 18, とき: 23 };
   const names = new Set<string>([...n5.properNames, ...n4.properNames]);
-  for (const sentence of TRANSLATION_SENTENCES) {
+  for (const sentence of ALL.translation.items) {
     const haystack = haystackUpTo(sentence.minimumLesson);
     const tokens = tokenizer.tokenize(compact(sentence.jp));
     tokens.forEach((token, i) => {
@@ -127,16 +126,16 @@ test('dữ liệu đã commit khớp bản sinh lại từ nguồn (đổi vocab
 });
 
 test('kho N4 chỉ có câu của bài đã có đề luyện, không câu nào mở trước bài 26', () => {
-  const released = new Set(DRILL_LEVELS.n4.map((drill) => drill.lesson));
-  for (const sentence of TRANSLATION_LEVELS.n4) {
+  const released = new Set(LEVELS.drills.n4.items.map((drill) => drill.lesson));
+  for (const sentence of LEVELS.translation.n4.items) {
     assert.ok(released.has(sentence.source.lesson), sentence.id);
     assert.ok(sentence.minimumLesson > LAST_N5_LESSON, sentence.id);
   }
 });
 
 test('số câu theo mốc bài', () => {
-  const counts = [1, 5, 10, 15, 25].map((scope) => TRANSLATION_SENTENCES.filter((sentence) => sentence.minimumLesson <= scope).length);
+  const counts = [1, 5, 10, 15, 25].map((scope) => ALL.translation.items.filter((sentence) => sentence.minimumLesson <= scope).length);
   console.log('translation: số câu theo mốc 1/5/10/15/25 =', counts.join(' / '));
   assert.deepEqual(counts, [39, 288, 593, 859, 1266]);
-  assert.ok(TRANSLATION_LEVELS.n5.every((sentence) => sentence.minimumLesson >= 1 && sentence.minimumLesson <= LAST_N5_LESSON));
+  assert.ok(LEVELS.translation.n5.items.every((sentence) => sentence.minimumLesson >= 1 && sentence.minimumLesson <= LAST_N5_LESSON));
 });

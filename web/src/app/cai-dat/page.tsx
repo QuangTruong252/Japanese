@@ -46,6 +46,7 @@ import { Input } from '@/components/ui/input';
 import {
   executeImport,
   wipeAllLocalData,
+  loadBackupCatalogs,
   parseAndValidateImport,
   saveBackup,
   type ParsedImportData,
@@ -148,7 +149,17 @@ export default function SettingsPage() {
 
     try {
       const text = await file.text();
-      const result = parseAndValidateImport(text, file.name);
+      let catalogs: Awaited<ReturnType<typeof loadBackupCatalogs>>;
+      try {
+        catalogs = await loadBackupCatalogs(text);
+      } catch {
+        setNotification({
+          type: 'error',
+          message: 'Không tải được dữ liệu để kiểm tra bản sao lưu. Hãy kiểm tra kết nối rồi chọn lại file.',
+        });
+        return;
+      }
+      const result = parseAndValidateImport(text, catalogs, file.name);
 
       if (!result.ok) {
         setNotification({

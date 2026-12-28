@@ -152,6 +152,9 @@ export function saveReadingScope(scope: ReadingScope): boolean {
   }
 }
 
+export const effectiveReadingScope = (scope: ReadingScope | null, passage: Pick<ReadingPassage, 'source' | 'coverage'>): ReadingScope =>
+  scope ?? { lesson: readingPassageLesson(passage) ?? 1, ...DEFAULT_READING_FILTER };
+
 export function resolveReadingScope(stored: ReadingScope | null, learnedThroughLesson: number): ReadingScope | null {
   if (stored) return stored;
   return isLessonNumber(learnedThroughLesson) ? { lesson: learnedThroughLesson, ...DEFAULT_READING_FILTER } : null;

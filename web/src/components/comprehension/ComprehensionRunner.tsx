@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, Check, Headphones, X } from 'lucide-react';
 import { Accent, TornCard } from '@/components/PaperKit';
+import { CatalogGate } from '@/components/CatalogGate';
 import { ComprehensionResults } from '@/components/comprehension/ComprehensionResults';
 import { CorrectAnswerText, ListenControls, NumberAnswer, OptionChoices, TranscriptCard, useComprehensionLines } from '@/components/comprehension/ComprehensionParts';
 import { SessionShell } from '@/components/practice/SessionFrame';
@@ -13,7 +14,8 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { comprehensionItem, isComprehensionCorrect } from '@/lib/comprehension';
-import { comprehensionBackHref, createFreeComprehensionSession, createLessonComprehensionSession, isComprehensionSessionOutdated, type ComprehensionSession } from '@/lib/comprehension-session';
+import { loadComprehension, type ComprehensionData } from '@/lib/catalogs';
+import { comprehensionBackHref, comprehensionSessionScope, createFreeComprehensionSession, createLessonComprehensionSession, isComprehensionSessionOutdated, type ComprehensionSession } from '@/lib/comprehension-session';
 import { startComprehension, updateComprehension } from '@/lib/comprehension-store';
 import { comprehensionInstruction } from '@/lib/comprehension-view';
 import { db } from '@/lib/db';
@@ -33,14 +35,18 @@ export function ComprehensionRunner({ id }: { id: string }) {
           <p role="alert">{result.error || 'Không tìm thấy phiên nghe hiểu'}</p>
           <Link href="/hoc" className={buttonVariants({ size: 'quiz' })}>Về danh sách bài</Link>
         </div>
-      ) : result.session.completedAt ? <ComprehensionResults session={result.session} />
-        : isComprehensionSessionOutdated(result.session) ? <RenewSession key={id} session={result.session} />
-        : <SessionView key={id} session={result.session} />}
+      ) : (
+        <CatalogGate load={loadComprehension} scope={comprehensionSessionScope(result.session)}>
+          {(data) => result.session!.completedAt ? <ComprehensionResults session={result.session!} data={data} />
+            : isComprehensionSessionOutdated(result.session!, data) ? <RenewSession key={id} session={result.session!} data={data} />
+            : <SessionView key={id} session={result.session!} data={data} />}
+        </CatalogGate>
+      )}
     </SessionShell>
   );
 }
 
-function RenewSession({ session }: { session: ComprehensionSession }) {
+function RenewSession({ session, data }: { session: ComprehensionSession; data: ComprehensionData }) {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
   const started = useRef(false);
@@ -49,10 +55,10 @@ function RenewSession({ session }: { session: ComprehensionSession }) {
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    startComprehension(lesson ? createLessonComprehensionSession(lesson) : createFreeComprehensionSession(session.scope!, session.items.length))
+    startComprehension(lesson ? createLessonComprehensionSession(lesson, data) : createFreeComprehensionSession(session.scope!, session.items.length, data))
       .then((next) => router.replace(`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(next.id)}`))
       .catch(() => setFailed(true));
-  }, [lesson, session, router]);
+  }, [lesson, session, data, router]);
   return failed ? (
     <div className="my-auto flex flex-col gap-6 text-center">
       <p role="alert">Bài nghe này đã được cập nhật nhưng chưa mở được phiên mới. Hãy thử lại từ {lesson ? `Bài tập bài ${lesson}` : 'trang Nghe hiểu'}.</p>
@@ -61,7 +67,7 @@ function RenewSession({ session }: { session: ComprehensionSession }) {
   ) : <Skeleton className="mt-16 h-80 w-full rounded-xl" />;
 }
 
-function SessionView({ session }: { session: ComprehensionSession }) {
+function SessionView({ session, data }: { session: ComprehensionSession; data: ComprehensionData }) {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -73,14 +79,14 @@ function SessionView({ session }: { session: ComprehensionSession }) {
     if (busy) return;
     setBusy(true);
     try {
-      await updateComprehension(session.id, session.index, action);
+      await updateComprehension(session.id, session.index, action, data);
       setFailed(false);
     } catch {
       setFailed(true);
     } finally {
       setBusy(false);
     }
-  }, [busy, session.id, session.index]);
+  }, [busy, session.id, session.index, data]);
 
   return (
     <>
@@ -98,7 +104,7 @@ function SessionView({ session }: { session: ComprehensionSession }) {
         <StepProgress step={session.index + 1} done={session.answers.length} total={total} label="Tiến độ bài nghe" className="flex-1" />
         <span className="shrink-0 text-sm font-semibold tabular-nums text-muted-foreground">{session.index + 1}/{total}</span>
       </div>
-      <Question key={`${session.id}:${session.index}`} session={session} busy={busy} run={run} />
+      <Question key={`${session.id}:${session.index}`} session={session} data={data} busy={busy} run={run} />
       {failed && (
         <p role="alert" className="flex shrink-0 items-center gap-2 pb-3 text-sm text-destructive">
           <X className="size-4 shrink-0" aria-hidden="true" />Chưa lưu được. Giữ trang này mở và thử lại.
@@ -110,8 +116,8 @@ function SessionView({ session }: { session: ComprehensionSession }) {
 
 type Run = (action: { type: 'answer'; choice: string } | { type: 'next' }) => Promise<void>;
 
-function Question({ session, busy, run }: { session: ComprehensionSession; busy: boolean; run: Run }) {
-  const item = comprehensionItem(session.items[session.index]!);
+function Question({ session, data, busy, run }: { session: ComprehensionSession; data: ComprehensionData; busy: boolean; run: Run }) {
+  const item = comprehensionItem(session.items[session.index]!, data.items);
   return item
     ? <QuestionBody session={session} item={item} busy={busy} run={run} />
     : <p role="alert" className="my-auto text-center">Không tìm thấy mục nghe hiểu này.</p>;

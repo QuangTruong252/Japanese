@@ -1,5 +1,6 @@
 import { isTranslationMatch, selectTranslationItems, translationSentence, type TranslationCount, type TranslationDirection, type TranslationMode } from './translation.ts';
-import { TRANSLATION_DATA_VERSION } from './translation-data.ts';
+import type { TranslationData } from './catalogs.ts';
+import type { TranslationSentence } from './translation-data.ts';
 import { parseLessonSet, TRANSLATION_PART_QUESTIONS, translationIdsForLesson } from './lesson-set.ts';
 import { shuffle } from './practice.ts';
 import type { LessonSetRef } from '../types/index.ts';
@@ -52,23 +53,24 @@ function newId(): string {
   return typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `tr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
-function startSession(scope: number, mode: TranslationMode, items: TranslationItem[], now: Date): TranslationSession {
+function startSession(scope: number, mode: TranslationMode, items: TranslationItem[], data: TranslationData, now: Date): TranslationSession {
   if (!items.length) throw new Error('Chưa có câu cho phạm vi này.');
   const stamp = now.toISOString();
-  return { id: newId(), mode, scope, dataVersion: TRANSLATION_DATA_VERSION, items, answers: [], index: 0, input: '', elapsedSec: 0, startedAt: stamp, updatedAt: stamp };
+  return { id: newId(), mode, scope, dataVersion: data.versionFor(scope), items, answers: [], index: 0, input: '', elapsedSec: 0, startedAt: stamp, updatedAt: stamp };
 }
 
-export function createTranslationSession(scope: number, mode: TranslationMode, count: TranslationCount, now = new Date(), random?: () => number): TranslationSession {
-  return startSession(scope, mode, selectTranslationItems(scope, mode, count, random), now);
+export function createTranslationSession(scope: number, mode: TranslationMode, count: TranslationCount, data: TranslationData, now = new Date(), random?: () => number): TranslationSession {
+  return startSession(scope, mode, selectTranslationItems(scope, mode, count, data.items, random), data, now);
 }
 
 export function createLessonTranslationSession(
   lesson: number,
+  data: TranslationData,
   now = new Date(),
   random: () => number = Math.random,
   excludeIds?: ReadonlySet<string>,
 ): TranslationSession {
-  const all = translationIdsForLesson(lesson);
+  const all = translationIdsForLesson(lesson, data.items);
   let ordered: string[];
   if (!excludeIds || excludeIds.size === 0) {
     ordered = shuffle(all, random);
@@ -80,19 +82,19 @@ export function createLessonTranslationSession(
   const ids = ordered.slice(0, TRANSLATION_PART_QUESTIONS);
   const directions = shuffle(ids.map((_, i): TranslationDirection => (i % 2 ? 'vi-jp' : 'jp-vi')), random);
   const items = ids.map((id, i) => ({ id, direction: directions[i]! }));
-  return { ...startSession(lesson, 'mixed', items, now), lessonSet: { lesson, part: 'translation' } };
+  return { ...startSession(lesson, 'mixed', items, data, now), lessonSet: { lesson, part: 'translation' } };
 }
 
-export function createRetrySession(session: TranslationSession, now = new Date()): TranslationSession {
+export function createRetrySession(session: TranslationSession, data: TranslationData, now = new Date()): TranslationSession {
   const items = session.items.filter((_, i) => session.answers[i]?.status === 'graded' && !session.answers[i]!.correct).map(({ id, direction }) => ({ id, direction }));
-  return startSession(session.scope, session.mode, items, now);
+  return startSession(session.scope, session.mode, items, data, now);
 }
 
-export function applyTranslationAction(session: TranslationSession, index: number, action: TranslationAction, elapsedSec = 0): TranslationSession {
+export function applyTranslationAction(session: TranslationSession, index: number, action: TranslationAction, sentences: readonly TranslationSentence[], elapsedSec = 0): TranslationSession {
   if (session.completedAt || session.index !== index) return session;
   const item = session.items[index];
   const answer = session.answers[index];
-  const sentence = item && translationSentence(item.id);
+  const sentence = item && translationSentence(item.id, sentences);
   if (!item || !sentence) return session;
   const now = new Date().toISOString();
   const base = { ...session, elapsedSec: Math.max(session.elapsedSec, Math.floor(elapsedSec)), updatedAt: now };
@@ -153,17 +155,17 @@ export function translationTally(session: TranslationSession) {
   };
 }
 
-function validAnswer(a: unknown, item: TranslationItem): a is TranslationAnswer {
+function validAnswer(a: unknown, item: TranslationItem, sentences: readonly TranslationSentence[]): a is TranslationAnswer {
   if (!a || typeof a !== 'object') return false;
   const { value, status, correct, source } = a as TranslationAnswer;
   if (typeof value !== 'string' || typeof correct !== 'boolean') return false;
-  if (status === 'reviewing') return source === undefined && !correct && value.trim() !== '' && !isTranslationMatch(value, translationSentence(item.id)!, item.direction);
+  if (status === 'reviewing') return source === undefined && !correct && value.trim() !== '' && !isTranslationMatch(value, translationSentence(item.id, sentences)!, item.direction);
   if (status !== 'graded' || (source !== 'automatic' && source !== 'self')) return false;
   if (value.trim() === '') return source === 'self' && !correct;
-  return isTranslationMatch(value, translationSentence(item.id)!, item.direction) ? source === 'automatic' && correct : source === 'self';
+  return isTranslationMatch(value, translationSentence(item.id, sentences)!, item.direction) ? source === 'automatic' && correct : source === 'self';
 }
 
-export function validateTranslationSession(raw: unknown): TranslationSession | null {
+export function validateTranslationSession(raw: unknown, sentences: readonly TranslationSentence[]): TranslationSession | null {
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as TranslationSession;
   const timestamp = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
@@ -179,11 +181,11 @@ export function validateTranslationSession(raw: unknown): TranslationSession | n
     if (!item || typeof item.id !== 'string' || !DIRECTIONS.includes(item.direction) ||
         (item.hintUsed !== undefined && typeof item.hintUsed !== 'boolean') ||
         (s.mode !== 'mixed' && item.direction !== s.mode)) return null;
-    const sentence = translationSentence(item.id);
+    const sentence = translationSentence(item.id, sentences);
     if (!sentence || sentence.minimumLesson > s.scope || (set && sentence.minimumLesson !== set.lesson)) return null;
   }
   if (new Set(s.items.map((item) => item.id)).size !== s.items.length) return null;
-  if (!s.answers.every((a, i) => validAnswer(a, s.items[i]!))) return null;
+  if (!s.answers.every((a, i) => validAnswer(a, s.items[i]!, sentences))) return null;
   if (s.completedAt) return s.index === s.items.length && s.answers.length === s.items.length && s.answers.every((a) => a.status === 'graded') ? s : null;
   if (s.index >= s.items.length || (s.answers.length !== s.index && s.answers.length !== s.index + 1)) return null;
   return s.answers.every((a, i) => a.status === 'graded' || i === s.index) ? s : null;

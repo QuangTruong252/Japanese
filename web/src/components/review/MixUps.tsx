@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Link from 'next/link';
 import { Check, ChevronRight, X } from 'lucide-react';
+import { loadDrills } from '@/lib/catalogs';
 import { loadLessons } from '@/lib/lessons';
 import { emphasisSegments, splitMixedText } from '@/lib/grammar';
 import { localDayKey } from '@/lib/stats';
@@ -12,8 +13,15 @@ import { SectionHeader } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { MixUp, PairNote } from '@/lib/mix-ups';
+import type { AnswerHistoryEntry } from '@/lib/weak-points';
+import type { Lesson, QuestionItem } from '@/types';
 
-type MixUpLib = typeof import('@/lib/mix-ups');
+type MixUpModule = typeof import('@/lib/mix-ups');
+type MixUpLib = Omit<MixUpModule, 'summarizeMixUps' | 'selectMixUpQuestions' | 'mistakeSource'> & {
+  summarizeMixUps: (history: AnswerHistoryEntry[]) => MixUp[];
+  selectMixUpQuestions: (pool: QuestionItem[], pairId: string, history: AnswerHistoryEntry[], maxLesson: number) => QuestionItem[];
+  mistakeSource: (lessons: Lesson[], entry: AnswerHistoryEntry) => { lesson: number; grammarId?: string };
+};
 
 const VISIBLE_PAIRS = 3;
 const VISIBLE_SENTENCES = 3;
@@ -25,17 +33,25 @@ export function dayLabel(date: Date, now: Date): string {
   return localDayKey(date) === localDayKey(yesterday) ? 'hôm qua' : date.toLocaleDateString('vi-VN');
 }
 
-export function useMixUpLib(enabled: boolean, attempt: number): MixUpLib | 'failed' | null {
+export function useMixUpLib(enabled: boolean, attempt: number, maxLesson: number): MixUpLib | 'failed' | null {
   const [lib, setLib] = useState<MixUpLib | 'failed' | null>(null);
   useEffect(() => {
     if (!enabled) return;
     let active = true;
-    import('@/lib/mix-ups').then(
-      (loaded) => { if (active) setLib(loaded); },
+    Promise.all([import('@/lib/mix-ups'), loadDrills(maxLesson)]).then(
+      ([loaded, drills]) => {
+        if (!active) return;
+        setLib({
+          ...loaded,
+          summarizeMixUps: (history) => loaded.summarizeMixUps(history, drills.items),
+          selectMixUpQuestions: (pool, pairId, history, max) => loaded.selectMixUpQuestions(pool, pairId, history, max, drills.items),
+          mistakeSource: (lessons, entry) => loaded.mistakeSource(lessons, entry, drills.items),
+        });
+      },
       () => { if (active) setLib('failed'); },
     );
     return () => { active = false; };
-  }, [enabled, attempt]);
+  }, [enabled, attempt, maxLesson]);
   return lib;
 }
 

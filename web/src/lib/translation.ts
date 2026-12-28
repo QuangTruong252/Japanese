@@ -1,6 +1,7 @@
 import { isDictationAnswer, type DictationSentence } from './dictation.ts';
 import { containsKanji, normalizeJapaneseInput, stripFurigana, toKanaSentence } from './japanese.ts';
-import { TRANSLATION_SENTENCES, type TranslationSentence } from './translation-data.ts';
+import { itemById } from './catalogs.ts';
+import type { TranslationSentence } from './translation-data.ts';
 import { isLessonNumber } from './lesson-range.ts';
 
 export type TranslationDirection = 'jp-vi' | 'vi-jp';
@@ -9,13 +10,11 @@ export type TranslationCount = number | 'all';
 
 export const TRANSLATION_COUNTS = [5, 10, 20] as const;
 
-const SENTENCE_BY_ID = new Map(TRANSLATION_SENTENCES.map((sentence) => [sentence.id, sentence]));
+export const translationSentence = (id: string, sentences: readonly TranslationSentence[]): TranslationSentence | undefined => itemById(sentences, id);
 
-export const translationSentence = (id: string): TranslationSentence | undefined => SENTENCE_BY_ID.get(id);
-
-export function availableTranslationSentences(scope: number): TranslationSentence[] {
+export function availableTranslationSentences(scope: number, sentences: readonly TranslationSentence[]): TranslationSentence[] {
   if (!isLessonNumber(scope)) return [];
-  return TRANSLATION_SENTENCES.filter((sentence) => sentence.minimumLesson <= scope);
+  return sentences.filter((sentence) => sentence.minimumLesson <= scope);
 }
 
 function shuffle<T>(items: readonly T[], random: () => number): T[] {
@@ -31,9 +30,10 @@ export function selectTranslationItems(
   scope: number,
   mode: TranslationMode,
   count: TranslationCount,
+  sentences: readonly TranslationSentence[],
   random: () => number = Math.random,
 ): { id: string; direction: TranslationDirection }[] {
-  const pool = shuffle(availableTranslationSentences(scope), random);
+  const pool = shuffle(availableTranslationSentences(scope, sentences), random);
   const size = count === 'all' ? pool.length : Math.max(0, Math.min(Math.floor(count), pool.length));
   const picked = pool.slice(0, size);
   const directions: TranslationDirection[] = mode === 'mixed'

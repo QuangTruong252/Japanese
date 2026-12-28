@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import type { PracticeConfig, QuestionItem, ReviewItem } from '../types/index.ts';
 import { filterExercises } from './filter.ts';
@@ -8,7 +9,7 @@ import { buildSession } from './practice.ts';
 import { dueItemsWithQuestions, lessonFromTargetId, resolveNextBatchPlan } from './review-queue.ts';
 
 const lessons = await loadLessons([...AVAILABLE_LESSONS]);
-const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]));
+const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]), ALL.drills.items);
 
 const dueConfig = (maxLearnedLesson: number): PracticeConfig => ({
   mode: 'due', lessons: [], maxLearnedLesson, selectedTypes: ['mc', 'matching', 'cloze', 'reorder', 'listening'], questionCount: 5, kanjiReading: false,
