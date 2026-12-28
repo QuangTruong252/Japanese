@@ -126,7 +126,7 @@
         },
         "usage": [
           {
-            "text": "Thứ mình thích đi với が, không dùng を. 好[す]き là tính từ, không chia thành 好[す]きます.",
+            "text": "Ở bài này, thứ mình thích đi với が. 好[す]き là tính từ, không chia thành 好[す]きます.",
             "compare": {
               "right": "野菜[やさい]が 好[す]きです。",
               "wrong": "野菜[やさい]が 好[す]きます。"
@@ -363,6 +363,7 @@
         "formulas": [
           "*よく* + V",
           "*だいたい* ／ *たくさん* ／ *少[すこ]し* + V (khẳng định)",
+          "*少[すこ]し* + tính từ",
           "*あまり* ／ *全然[ぜんぜん]* + V (phủ định)"
         ],
         "table": {
