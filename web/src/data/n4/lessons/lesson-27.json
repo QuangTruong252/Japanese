@@ -228,10 +228,10 @@
             }
           },
           {
-            "text": "Nhóm 2 khi nói nhanh hay bị bỏ ら. Khi viết và đi thi thì phải giữ ら.",
-            "compare": {
-              "right": "朝[あさ] 早[はや]く 起[お]きられます。",
-              "wrong": "朝[あさ] 早[はや]く 起[お]きれます。"
+            "text": "Nhóm 2 khi nói chuyện nhiều người bỏ ら, như 起[お]きれます. Khi viết và đi thi thì giữ ら.",
+            "example": {
+              "jp": "朝[あさ] 早[はや]く 起[お]きられます。",
+              "vi": "Tôi dậy sớm được."
             }
           }
         ]
@@ -539,7 +539,7 @@
       ],
       "explanation": {
         "en": "しか with a negative verb means \"only\" and suggests that the speaker feels the amount is small. だけ simply states the limit.",
-        "vi": "Chỉ có chừng đó thôi, và mình thấy như vậy là ít."
+        "vi": "Chỉ có chừng đó, hoặc chỉ một thứ, một nơi; ngoài ra thì không."
       },
       "examples": [
         {
@@ -609,8 +609,8 @@
         ],
         "table": {
           "headers": [
-            "だけ: chỉ nói số lượng",
-            "しか: thấy ít"
+            "だけ: chỉ",
+            "しか: ngoài ra không"
           ],
           "groups": [
             {

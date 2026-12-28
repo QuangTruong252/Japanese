@@ -667,7 +667,7 @@
           {
             "speaker": "tanaka",
             "jp": "わかりました。 あ、 少[すこ]し 遅[おく]れると 伝[つた]えて いただけませんか。",
-            "vi": "Tôi hiểu rồi. À, nhờ anh chị nhắn giúp là tôi sẽ đến muộn một chút được không?"
+            "vi": "Tôi hiểu rồi. À, phiền chị nhắn giúp là tôi sẽ đến muộn một chút được không ạ?"
           },
           {
             "speaker": "uketsuke",
@@ -735,9 +735,9 @@
           }
         ]
       },
-      "questionVi": "Sinh viên dùng gói uống thoải mái ở quán này hết bao nhiêu yên?",
+      "questionVi": "Tờ giấy ở lối vào ghi giá uống thoải mái là bao nhiêu yên?",
       "answerNumber": {
-        "value": 2500,
+        "value": 3000,
         "unit": "円"
       },
       "review": {
@@ -838,7 +838,7 @@
           {
             "speaker": "mai",
             "jp": "ほんとう？ 水曜日[すいようび]から ずっと 急[いそ]いで いたから、 よかった！",
-            "vi": "Thật á? Từ thứ Tư tới giờ mình cứ vội mãi, may quá!"
+            "vi": "Thật á? Từ thứ Tư tới giờ mình cứ cuống cả lên, may quá!"
           }
         ]
       },
@@ -1024,7 +1024,7 @@
           }
         ]
       },
-      "questionVi": "Thật ra cái túi của Mai thế nào?",
+      "questionVi": "Lúc đầu, chị Ookawa nghĩ túi của Mai thế nào?",
       "options": [
         {
           "id": "a",
@@ -1042,7 +1042,7 @@
           "jp": "軽[かる]いです。"
         }
       ],
-      "answerId": "c",
+      "answerId": "a",
       "review": {
         "by": "gemini-4-neon",
         "at": "2026-12-28",
@@ -1074,22 +1074,22 @@
           }
         ]
       },
-      "questionVi": "Hai người quyết định làm gì?",
+      "questionVi": "Vì sao hai người sang quán khác?",
       "options": [
         {
           "id": "a",
           "kind": "text",
-          "jp": "ここで 待[ま]つ"
+          "jp": "高[たか]そうだから"
         },
         {
           "id": "b",
           "kind": "text",
-          "jp": "あっちの 店[みせ]に 行[い]く"
+          "jp": "席[せき]が なさそうだから"
         },
         {
           "id": "c",
           "kind": "text",
-          "jp": "うちで 食[た]べる"
+          "jp": "古[ふる]そうだから"
         }
       ],
       "answerId": "b",
@@ -1222,25 +1222,25 @@
           }
         ]
       },
-      "questionVi": "Thầy Mori làm gì cho Mai?",
+      "questionVi": "Vì sao thầy Mori cho Mai mượn ô?",
       "options": [
         {
           "id": "a",
           "kind": "text",
-          "jp": "傘[かさ]を 貸[か]す"
+          "jp": "風[かぜ]が 強[つよ]く なりそうだから"
         },
         {
           "id": "b",
           "kind": "text",
-          "jp": "傘[かさ]を 買[か]って 来[く]る"
+          "jp": "雪[ゆき]が 降[ふ]りそうだから"
         },
         {
           "id": "c",
           "kind": "text",
-          "jp": "駅[えき]まで 送[おく]る"
+          "jp": "雨[あめ]が 降[ふ]りそうだから"
         }
       ],
-      "answerId": "a",
+      "answerId": "c",
       "review": {
         "by": "gemini-4-neon",
         "at": "2026-12-28",

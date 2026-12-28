@@ -6618,15 +6618,15 @@
         },
         {
           "id": "p-thank-you-letter-q2",
-          "promptVi": "Ai là người đã đi Bảo tàng Edo-Tokyo cùng Mai?",
+          "promptVi": "Tuần trước, ai đã đến Bảo tàng Edo-Tokyo?",
           "options": [
             {
               "id": "p-thank-you-letter-q2-a",
-              "textVi": "Chị Ookawa"
+              "textVi": "Mai và chị Ookawa"
             },
             {
               "id": "p-thank-you-letter-q2-b",
-              "textVi": "Thầy giáo Mori"
+              "textVi": "Thầy Mori"
             },
             {
               "id": "p-thank-you-letter-q2-c",
@@ -6634,7 +6634,7 @@
             }
           ],
           "correctOptionId": "p-thank-you-letter-q2-a",
-          "explanationVi": "Câu 5 ghi 先週、 大川さんと 江戸東京博物館へ 参りました (Tuần trước em đã cùng chị Ookawa đến Bảo tàng Edo-Tokyo). Thầy Mori là người nhận thư và đã ủng hộ Mai (câu 1, 2, 7), còn bố mẹ Mai đang ở Việt Nam và được Mai mua quà cho (câu 4, 6).",
+          "explanationVi": "Câu 5: 大川さんと 江戸東京博物館へ 参りました — 参りました nói về việc của chính người viết, nên người đi là Mai và chị Ookawa. Thầy Mori là người nhận thư, còn bố mẹ Mai đang ở Việt Nam (câu 4).",
           "evidenceSentenceIds": [
             "p-thank-you-letter-5"
           ]

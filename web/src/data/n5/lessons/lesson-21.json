@@ -140,6 +140,13 @@
           },
           {
             "text": "Đoán thì hay thêm たぶん (có lẽ) hoặc きっと (chắc chắn)."
+          },
+          {
+            "text": "と 思[おも]います là ý của mình. Kể người khác đang nghĩ gì thì dùng と 思[おも]って います.",
+            "example": {
+              "jp": "田中[たなか]さんは 日本[にほん]の 交通[こうつう]は 便利[べんり]だと 思[おも]って います。",
+              "vi": "Anh Tanaka nghĩ giao thông ở Nhật tiện."
+            }
           }
         ]
       },

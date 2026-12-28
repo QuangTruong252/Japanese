@@ -27,7 +27,7 @@
       ],
       "explanation": {
         "en": "Humbly expresses something the speaker does for the listener or for a person of higher status.",
-        "vi": "Mình làm việc gì cho người nghe, người trên, và nói khiêm nhường."
+        "vi": "Nói lịch sự về việc mình làm cho khách, thầy cô, cấp trên, như mang đồ hay giải thích cho họ."
       },
       "examples": [
         {
@@ -163,7 +163,7 @@
       "slots": [],
       "explanation": {
         "en": "Special humble verbs for actions that directly concern a person of higher status.",
-        "vi": "Những từ riêng để nói khiêm nhường khi việc mình làm có dính tới người trên."
+        "vi": "Những từ riêng để nói lịch sự về việc mình làm: đến thăm thầy, xem sách của thầy, gặp giám đốc."
       },
       "examples": [
         {
@@ -205,7 +205,7 @@
       ],
       "guide": {
         "formulas": [
-          "Tôi *は* + động từ khiêm nhường"
+          "Tôi (người phía mình) *は* + động từ khiêm nhường"
         ],
         "usage": [
           {
@@ -328,7 +328,8 @@
       "guide": {
         "formulas": [
           "Tôi *は* tên + *と* *申[もう]します*",
-          "Tôi *は* nơi chốn + *から* *参[まい]りました* / *に* *おります*"
+          "Tôi *は* nơi chốn + *から* *参[まい]りました*",
+          "Tôi *は* nơi chốn + *に* *おります*"
         ],
         "usage": [
           {

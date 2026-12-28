@@ -707,10 +707,10 @@
             }
           },
           {
-            "text": "Không dùng cho việc bắt buộc. \"Nhất định phải làm\" thì dùng なければなりません.",
-            "compare": {
-              "right": "薬[くすり]を 飲[の]まなければ なりません。",
-              "wrong": "ぜひ 薬[くすり]を 飲[の]まなければ なりません。"
+            "text": "Nói việc bắt buộc thì chỉ cần なければなりません, không cần thêm ぜひ.",
+            "example": {
+              "jp": "薬[くすり]を 飲[の]まなければ なりません。",
+              "vi": "Tôi phải uống thuốc."
             }
           },
           {

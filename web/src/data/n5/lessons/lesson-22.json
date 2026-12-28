@@ -84,7 +84,8 @@
       ],
       "guide": {
         "formulas": [
-          "Câu ở thể thông thường + N"
+          "Câu ở thể thông thường + N",
+          "Tính từ đuôi な + *な* + N ／ Danh từ + *の* + N"
         ],
         "table": {
           "headers": [
@@ -109,6 +110,14 @@
                 [
                   "Người tóc dài",
                   "*髪[かみ]が* *長[なが]い* 人[ひと]"
+                ],
+                [
+                  "Người nấu ăn giỏi",
+                  "*料理[りょうり]が* *上手[じょうず]な* 人[ひと]"
+                ],
+                [
+                  "Người bị ốm",
+                  "*病気[びょうき]の* 人[ひと]"
                 ]
               ]
             }
@@ -123,10 +132,17 @@
             }
           },
           {
-            "text": "Không thêm の hay từ nào có nghĩa \"mà\" vào giữa.",
+            "text": "Sau động từ và tính từ đuôi い thì gắn thẳng danh từ, không thêm の hay từ nào có nghĩa \"mà\".",
             "compare": {
               "right": "きのう 買[か]った 本[ほん]です。",
               "wrong": "きのう 買[か]ったの 本[ほん]です。"
+            }
+          },
+          {
+            "text": "Trước danh từ không dùng だ: tính từ đuôi な đổi thành な, danh từ đổi thành の.",
+            "compare": {
+              "right": "料理[りょうり]が 上手[じょうず]な 人[ひと]です。",
+              "wrong": "料理[りょうり]が 上手[じょうず]だ 人[ひと]です。"
             }
           },
           {

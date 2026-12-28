@@ -26,7 +26,7 @@
           "vi": "Dạ, không sao đâu ạ. Em thích món cay."
         }
       ],
-      "situationVi": "Chị Ookawa đang nấu một món rất cay để đãi Mai, muốn hỏi xem Mai có khả năng ăn được đồ cay không trước khi mang ra.",
+      "situationVi": "Chị Ookawa nấu một món rất cay để đãi Mai. Trước khi dọn ra, chị hỏi Mai ăn cay có sao không.",
       "blanks": [
         {
           "choices": [
@@ -107,7 +107,7 @@
             "聞[き]こえません"
           ],
           "answer": "聞[き]こえます",
-          "cueVi": "Tiếng đàn tự lọt vào tai ngay lúc đang ngồi nói chuyện nên dùng 聞こえます. 聞けます là thể khả năng của 聞く (có phương tiện hoặc dịp để chủ động nghe, như nghe nhạc qua máy); 聞きます đi với を và mang nghĩa chủ động nghe; 聞こえません là không nghe thấy, trái với tiếng đàn đang vang lên."
+          "cueVi": "Tiếng đàn tự lọt vào tai nên dùng 聞こえます. 聞けます là có thể nghe, còn ở đây tiếng đàn đang tự đến tai. 聞きます là chủ động nghe và đi với を. 聞こえません là không nghe thấy, trái với việc Mai đang nghe thấy."
         }
       ],
       "review": {
@@ -452,7 +452,7 @@
           "vi": "Không chị ạ, chỉ mua được ở cửa hàng trước ga thôi."
         }
       ],
-      "situationVi": "Chị Ookawa hỏi trà Việt Nam có bán ở siêu thị không. Mai giải thích loại trà đó không có ở nơi nào khác, duy nhất cửa hàng trước ga mới bán để mua.",
+      "situationVi": "Chị Ookawa hỏi loại trà Việt Nam đó có bán ở siêu thị không. Mai cho biết ngoài cửa hàng trước ga thì không nơi nào bán.",
       "blanks": [
         {
           "choices": [
@@ -506,10 +506,10 @@
             "見[み]られます",
             "見[み]えます",
             "見[み]ます",
-            "見[み]ました"
+            "聞[き]こえます"
           ],
           "answer": "見[み]られます",
-          "cueVi": "Xem trận đấu qua tivi là có thiết bị để xem nên dùng thể khả năng 見られます. 見えます là cảnh vật tự lọt vào mắt, như núi hiện ra ngoài cửa sổ; trận đấu ở xa không tự hiện ra. 見ます và 見ました đi với を, đặt が trước chúng thì sai."
+          "cueVi": "Xem trận đấu qua tivi là có thiết bị để xem nên dùng thể khả năng 見られます. 見えます là cảnh vật tự lọt vào mắt, như núi hiện ra ngoài cửa sổ; trận đấu ở xa không tự hiện ra. 聞こえます là nghe thấy tiếng, không phải xem. 見ます đi với を và không hỏi có xem được không."
         }
       ],
       "review": {
@@ -802,7 +802,7 @@
         {
           "speaker": "tanaka",
           "jp": "すみません。 じゃ、 課長[かちょう]に 少[すこ]し 遅[おく]れる{0}。",
-          "vi": "Xin lỗi. Vậy anh chị nhắn giúp trưởng phòng là tôi sẽ đến muộn một chút được không?"
+          "vi": "Xin lỗi. Vậy phiền chị nhắn giúp trưởng phòng là tôi sẽ đến muộn một chút được không ạ?"
         }
       ],
       "situationVi": "Anh Tanaka gọi điện về công ty báo với trưởng phòng là mình sẽ đến muộn nhưng trưởng phòng không ở bàn. Anh Tanaka lịch sự nhờ nhân viên lễ tân chuyển lời giúp.",
@@ -1056,7 +1056,7 @@
             "元気[げんき]が なかったね。"
           ],
           "answer": "元気[げんき]が なさそうだね。",
-          "cueVi": "Nhìn mặt anh ấy lúc này thấy không có sức sống: ない đổi thành なさそう (元気が なさそう). 元気そうだね là trông khỏe, trái với vẻ mặt và câu hỏi thăm sau đó; 元気が なかったね là nói về lúc trước, không phải lúc này."
+          "cueVi": "Nhìn vẻ mặt và cách nói lúc này thấy anh không vui, không khỏe: ない đổi thành なさそう (元気が なさそう). 元気そうだね là trông khỏe, trái với vẻ mặt và câu hỏi thăm sau đó; 元気が なかったね là nói về lúc trước, không phải lúc này."
         }
       ],
       "review": {
@@ -1124,8 +1124,7 @@
       "vi": "Anh Tanaka đang xách một túi hành lý trông rất nặng.",
       "blocks": [
         "田中さんは",
-        "とても",
-        "重そうな",
+        "とても重そうな",
         "荷物を",
         "持っています。"
       ],
@@ -1384,10 +1383,10 @@
             "伺[うかが]います",
             "おっしゃいます",
             "拝見[はいけん]します",
-            "参[まい]ります"
+            "お聞[き]きに なります"
           ],
           "answer": "伺[うかが]います",
-          "cueVi": "Ở bài 39 伺います có nghĩa là đến thăm chỗ người trên; bài 50 mở rộng thêm nghĩa hỏi, nghe (khiêm nhường của 聞きます). Mai đang hỏi thầy nên dùng ちょっと伺いますが. おっしゃいます là kính ngữ bài 49 cho lời người trên nói, 拝見します là xem, còn 参ります là đi/đến."
+          "cueVi": "Ở bài 39 伺います có nghĩa là đến thăm chỗ người trên; bài 50 mở rộng thêm nghĩa hỏi, nghe (khiêm nhường của 聞きます). Mai đang hỏi thầy nên dùng ちょっと伺いますが. おっしゃいます là kính ngữ bài 49 cho lời người trên nói, 拝見します là xem, còn お聞きに なります là kính ngữ cho việc thầy nghe hoặc hỏi, không dùng cho việc của Mai."
         }
       ],
       "review": {
@@ -1503,7 +1502,7 @@
         {
           "speaker": "mai",
           "jp": "日本[にほん]と ベトナムの 教育[きょういく]を 勉強[べんきょう]して {0}。",
-          "vi": "Em đang học về giáo dục Nhật Bản và Việt Nam ạ."
+          "vi": "Tôi đang học về giáo dục Nhật Bản và Việt Nam ạ."
         }
       ],
       "blanks": [
@@ -1631,10 +1630,10 @@
             "伺[うかが]いました",
             "おっしゃいました",
             "拝見[はいけん]しました",
-            "参[まい]りました"
+            "お聞[き]きに なりました"
           ],
           "answer": "伺[うかが]いました",
-          "cueVi": "Nghe lời giảng hay câu chuyện của người trên (giáo sư) dùng 伺いました (nghĩa hỏi/nghe của 伺う ở bài 50, khác với nghĩa đến thăm ở bài 39). おっしゃいました là kính ngữ bài 49 cho việc giáo sư nói, 拝見しました là xem, còn 参りました là đi/đến."
+          "cueVi": "Nghe lời giảng hay câu chuyện của người trên (giáo sư) dùng 伺いました (nghĩa hỏi/nghe của 伺う ở bài 50, khác với nghĩa đến thăm ở bài 39). おっしゃいました là kính ngữ bài 49 cho việc giáo sư nói, 拝見しました là xem, còn お聞きに なりました là kính ngữ cho việc người trên nghe, không dùng cho việc của Mai."
         }
       ],
       "review": {
