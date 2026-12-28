@@ -66,6 +66,13 @@ test('từ vựng có bằng chứng đúng bản nguồn, dùng lần xuất hi
   assert.ok(!repeated.vocabulary.includes('10:arimasu'));
 });
 
+const POTENTIAL_ENDING: Record<string, string> = { う: 'え', く: 'け', ぐ: 'げ', す: 'せ', つ: 'て', ぬ: 'ね', ぶ: 'べ', む: 'め', る: 'れ' };
+const POTENTIAL_LESSON = 27;
+const godanPotential = (basicForm: string) => {
+  const ending = POTENTIAL_ENDING[basicForm.at(-1)!];
+  return ending ? `${basicForm.slice(0, -1)}${ending}る` : null;
+};
+
 test('kiểm lại từng token nội dung theo danh sách từ đã duyệt của câu, cùng thể động từ', () => {
   const vocabulary = audit.vocabulary as Record<string, { word: string; kana: string }>;
   const homographs: Record<string, string> = { 降りる: '降る' };
@@ -77,13 +84,15 @@ test('kiểm lại từng token nội dung theo danh sách từ đã duyệt c�
       return lexicalTokens(compact(word.word).replace(/\[[^\]]*\]/gu, '')).map((token) => token.basic_form);
     }));
     for (const noun of grammarNouns[sentence.id] ?? []) basics.add(noun);
+    const potentials = new Set([...basics].map(godanPotential).filter((form) => form !== null));
     const tokens = tokenizer.tokenize(compact(sentence.jp));
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i];
       if (['助詞', '助動詞', '記号', '接頭詞'].includes(token.pos) || token.pos_detail_2 === '助動詞語幹' || (token.pos === '動詞' && token.pos_detail_1 === '非自立')) continue;
       if (token.basic_form === 'ある' && tokens[i - 1]?.surface_form === 'じゃ') continue;
       const inCompound = sentence.vocabulary.some((reference) => compact(vocabulary[reference].word).includes(token.surface_form));
-      assert.ok(basics.has(token.basic_form) || basics.has(homographs[token.basic_form]) || inCompound, `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã duyệt`);
+      const isPotential = token.pos === '動詞' && !basics.has(token.basic_form) && sentence.minimumLesson >= POTENTIAL_LESSON && potentials.has(token.basic_form);
+      assert.ok(basics.has(token.basic_form) || basics.has(homographs[token.basic_form]) || inCompound || isPotential, `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã duyệt`);
       if (token.pos !== '動詞') continue;
       const next = tokens[i + 1];
       const minimumFormLesson = next?.basic_form === 'ます' ? 4

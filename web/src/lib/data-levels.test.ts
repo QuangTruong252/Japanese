@@ -61,10 +61,10 @@ const passage = (id: string, lesson: number) =>
   ({ id, source: { kind: 'minna-dialogue', lesson }, coverage: { vocab: { byLesson: {} }, grammar: { byLesson: {} } } }) as unknown as ReadingPassage;
 
 const fakeN4: LessonSetCatalog = {
-  dictation: [...DICTATION_SENTENCES, sentence('n4-d-1', 26, 26), sentence('n4-d-old', 12, 26)],
-  comprehension: [...COMPREHENSION_ITEMS, comprehension('n4-c-1', 26)],
-  translation: [...TRANSLATION_SENTENCES, translation('n4-t-1', 26)],
-  reading: [...READING_PASSAGES, passage('n4-r-1', 26)],
+  dictation: [...DICTATION_SENTENCES.filter((s) => s.lesson <= LAST_N5_LESSON), sentence('n4-d-1', 26, 26), sentence('n4-d-old', 12, 26)],
+  comprehension: [...COMPREHENSION_ITEMS.filter((i) => i.lesson <= LAST_N5_LESSON), comprehension('n4-c-1', 26)],
+  translation: [...TRANSLATION_SENTENCES.filter((s) => s.minimumLesson <= LAST_N5_LESSON), translation('n4-t-1', 26)],
+  reading: [...Array.from({ length: LAST_N5_LESSON }, (_, i) => readingsForLesson(i + 1)).flat(), passage('n4-r-1', 26)],
 };
 
 test('bài N4 có đủ năm kho thì hiện đủ phần', () => {

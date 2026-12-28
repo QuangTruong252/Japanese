@@ -1,5 +1,5 @@
 {
-  "version": "n4-43-50",
+  "version": "n4-27-33-43-50",
   "vocabulary": {
     "43:imanimo": {
       "lesson": 43,
@@ -466,9 +466,709 @@
         "ta": "卒業[そつぎょう]した[大学[だいがく]を〜]",
         "taKana": "そつぎょうした"
       }
+    },
+    "2:nihongo": {
+      "lesson": 2,
+      "id": "nihongo",
+      "word": "日本語[にほんご]",
+      "kana": "にほんご",
+      "verbForms": null
+    },
+    "2:shinbun": {
+      "lesson": 2,
+      "id": "shinbun",
+      "word": "新聞[しんぶん]",
+      "kana": "しんぶん",
+      "verbForms": null
+    },
+    "7:mada": {
+      "lesson": 7,
+      "id": "mada",
+      "word": "まだ",
+      "kana": "まだ",
+      "verbForms": null
+    },
+    "6:yomimasu": {
+      "lesson": 6,
+      "id": "yomimasu",
+      "word": "読[よ]む",
+      "kana": "よむ",
+      "verbForms": {
+        "dictionary": "読[よ]む",
+        "dictionaryKana": "よむ",
+        "masu": "読[よ]みます",
+        "masuKana": "よみます",
+        "te": "読[よ]んで",
+        "teKana": "よんで",
+        "nai": "読[よ]まない",
+        "naiKana": "よまない",
+        "ta": "読[よ]んだ",
+        "taKana": "よんだ"
+      }
+    },
+    "10:soto": {
+      "lesson": 10,
+      "id": "soto",
+      "word": "外[そと]",
+      "kana": "そと",
+      "verbForms": null
+    },
+    "27:kodomotachi": {
+      "lesson": 27,
+      "id": "kodomotachi",
+      "word": "子[こ]どもたち",
+      "kana": "こどもたち",
+      "verbForms": null
+    },
+    "27:koe": {
+      "lesson": 27,
+      "id": "koe",
+      "word": "声[こえ]",
+      "kana": "こえ",
+      "verbForms": null
+    },
+    "27:kikoeru": {
+      "lesson": 27,
+      "id": "kikoeru",
+      "word": "聞[き]こえる[音[おと]が〜]",
+      "kana": "きこえる",
+      "verbForms": {
+        "dictionary": "聞[き]こえる[音[おと]が〜]",
+        "dictionaryKana": "きこえる",
+        "masu": "聞[き]こえます[音[おと]が〜]",
+        "masuKana": "きこえます",
+        "te": "聞[き]こえて[音[おと]が〜]",
+        "teKana": "きこえて",
+        "nai": "聞[き]こえない[音[おと]が〜]",
+        "naiKana": "きこえない",
+        "ta": "聞[き]こえた[音[おと]が〜]",
+        "taKana": "きこえた"
+      }
+    },
+    "8:machi": {
+      "lesson": 8,
+      "id": "machi",
+      "word": "町[まち]",
+      "kana": "まち",
+      "verbForms": null
+    },
+    "5:itsu": {
+      "lesson": 5,
+      "id": "itsu",
+      "word": "いつ",
+      "kana": "いつ",
+      "verbForms": null
+    },
+    "4:toshokan": {
+      "lesson": 4,
+      "id": "toshokan",
+      "word": "図書館[としょかん]",
+      "kana": "としょかん",
+      "verbForms": null
+    },
+    "27:dekiru-new": {
+      "lesson": 27,
+      "id": "dekiru-new",
+      "word": "できる[道[みち]が〜]",
+      "kana": "できる",
+      "verbForms": {
+        "dictionary": "できる[道[みち]が〜]",
+        "dictionaryKana": "できる",
+        "masu": "できます[道[みち]が〜]",
+        "masuKana": "できます",
+        "te": "できて[道[みち]が〜]",
+        "teKana": "できて",
+        "nai": "できない[道[みち]が〜]",
+        "naiKana": "できない",
+        "ta": "できた[道[みち]が〜]",
+        "taKana": "できた"
+      }
+    },
+    "5:raishuu": {
+      "lesson": 5,
+      "id": "raishuu",
+      "word": "来週[らいしゅう]",
+      "kana": "らいしゅう",
+      "verbForms": null
+    },
+    "4:nichiyoubi": {
+      "lesson": 4,
+      "id": "nichiyoubi",
+      "word": "日曜日[にちようび]",
+      "kana": "にちようび",
+      "verbForms": null
+    },
+    "27:shika": {
+      "lesson": 27,
+      "id": "shika",
+      "word": "〜しか",
+      "kana": "しか",
+      "verbForms": null
+    },
+    "4:yasumimasu": {
+      "lesson": 4,
+      "id": "yasumimasu",
+      "word": "休[やす]む",
+      "kana": "やすむ",
+      "verbForms": {
+        "dictionary": "休[やす]む",
+        "dictionaryKana": "やすむ",
+        "masu": "休[やす]みます",
+        "masuKana": "やすみます",
+        "te": "休[やす]んで",
+        "teKana": "やすんで",
+        "nai": "休[やす]まない",
+        "naiKana": "やすまない",
+        "ta": "休[やす]んだ",
+        "taKana": "やすんだ"
+      }
+    },
+    "4:kesa": {
+      "lesson": 4,
+      "id": "kesa",
+      "word": "けさ",
+      "kana": "けさ",
+      "verbForms": null
+    },
+    "6:gyuunyuu": {
+      "lesson": 6,
+      "id": "gyuunyuu",
+      "word": "牛乳[ぎゅうにゅう]（ミルク）",
+      "kana": "ぎゅうにゅう（ミルク）",
+      "verbForms": null
+    },
+    "6:nomimasu": {
+      "lesson": 6,
+      "id": "nomimasu",
+      "word": "飲[の]む",
+      "kana": "のむ",
+      "verbForms": {
+        "dictionary": "飲[の]む",
+        "dictionaryKana": "のむ",
+        "masu": "飲[の]みます",
+        "masuKana": "のみます",
+        "te": "飲[の]んで",
+        "teKana": "のんで",
+        "nai": "飲[の]まない",
+        "naiKana": "のまない",
+        "ta": "飲[の]んだ",
+        "taKana": "のんだ"
+      }
+    },
+    "12:tenki": {
+      "lesson": 12,
+      "id": "tenki",
+      "word": "天気[てんき]",
+      "kana": "てんき",
+      "verbForms": null
+    },
+    "8:ii": {
+      "lesson": 8,
+      "id": "ii",
+      "word": "いい（よい）",
+      "kana": "いい",
+      "verbForms": null
+    },
+    "19:hi": {
+      "lesson": 19,
+      "id": "hi",
+      "word": "日[ひ]",
+      "kana": "ひ",
+      "verbForms": null
+    },
+    "8:yama": {
+      "lesson": 8,
+      "id": "yama",
+      "word": "山[やま]",
+      "kana": "やま",
+      "verbForms": null
+    },
+    "27:hakkiri": {
+      "lesson": 27,
+      "id": "hakkiri",
+      "word": "はっきり",
+      "kana": "はっきり",
+      "verbForms": null
+    },
+    "27:mieru": {
+      "lesson": 27,
+      "id": "mieru",
+      "word": "見[み]える[山[やま]が〜]",
+      "kana": "みえる",
+      "verbForms": {
+        "dictionary": "見[み]える[山[やま]が〜]",
+        "dictionaryKana": "みえる",
+        "masu": "見[み]えます[山[やま]が〜]",
+        "masuKana": "みえます",
+        "te": "見[み]えて[山[やま]が〜]",
+        "teKana": "みえて",
+        "nai": "見[み]えない[山[やま]が〜]",
+        "naiKana": "みえない",
+        "ta": "見[み]えた[山[やま]が〜]",
+        "taKana": "みえた"
+      }
+    },
+    "10:tonari": {
+      "lesson": 10,
+      "id": "tonari",
+      "word": "隣[となり]",
+      "kana": "となり",
+      "verbForms": null
+    },
+    "2:terebi": {
+      "lesson": 2,
+      "id": "terebi",
+      "word": "テレビ",
+      "kana": "テレビ",
+      "verbForms": null
+    },
+    "23:oto": {
+      "lesson": 23,
+      "id": "oto",
+      "word": "音[おと]",
+      "kana": "おと",
+      "verbForms": null
+    },
+    "5:eki": {
+      "lesson": 5,
+      "id": "eki",
+      "word": "駅[えき]",
+      "kana": "えき",
+      "verbForms": null
+    },
+    "10:mae": {
+      "lesson": 10,
+      "id": "mae",
+      "word": "前[まえ]",
+      "kana": "まえ",
+      "verbForms": null
+    },
+    "8:atarashii": {
+      "lesson": 8,
+      "id": "atarashii",
+      "word": "新[あたら]しい",
+      "kana": "あたらしい",
+      "verbForms": null
+    },
+    "5:suupaa": {
+      "lesson": 5,
+      "id": "suupaa",
+      "word": "スーパー",
+      "kana": "スーパー",
+      "verbForms": null
+    },
+    "12:hoteru": {
+      "lesson": 12,
+      "id": "hoteru",
+      "word": "ホテル",
+      "kana": "ホテル",
+      "verbForms": null
+    },
+    "33:hijouguchi": {
+      "lesson": 33,
+      "id": "hijouguchi",
+      "word": "非常口[ひじょうぐち]",
+      "kana": "ひじょうぐち",
+      "verbForms": null
+    },
+    "3:kaidan": {
+      "lesson": 3,
+      "id": "kaidan",
+      "word": "階段[かいだん]",
+      "kana": "かいだん",
+      "verbForms": null
+    },
+    "2:kore": {
+      "lesson": 2,
+      "id": "kore",
+      "word": "これ",
+      "kana": "これ",
+      "verbForms": null
+    },
+    "33:douiu": {
+      "lesson": 33,
+      "id": "douiu",
+      "word": "どういう 〜",
+      "kana": "どういう ",
+      "verbForms": null
+    },
+    "25:imi": {
+      "lesson": 25,
+      "id": "imi",
+      "word": "意味[いみ]",
+      "kana": "いみ",
+      "verbForms": null
+    },
+    "5:gakkou": {
+      "lesson": 5,
+      "id": "gakkou",
+      "word": "学校[がっこう]",
+      "kana": "がっこう",
+      "verbForms": null
+    },
+    "33:kisoku": {
+      "lesson": 33,
+      "id": "kisoku",
+      "word": "規則[きそく]",
+      "kana": "きそく",
+      "verbForms": null
+    },
+    "33:mamoru": {
+      "lesson": 33,
+      "id": "mamoru",
+      "word": "守[まも]る",
+      "kana": "まもる",
+      "verbForms": {
+        "dictionary": "守[まも]る",
+        "dictionaryKana": "まもる",
+        "masu": "守[まも]ります",
+        "masuKana": "まもります",
+        "te": "守[まも]って",
+        "teKana": "まもって",
+        "nai": "守[まも]らない",
+        "naiKana": "まもらない",
+        "ta": "守[まも]った",
+        "taKana": "まもった"
+      }
+    },
+    "6:repooto": {
+      "lesson": 6,
+      "id": "repooto",
+      "word": "レポート",
+      "kana": "レポート",
+      "verbForms": null
+    },
+    "33:shimekiri": {
+      "lesson": 33,
+      "id": "shimekiri",
+      "word": "締[し]め切[き]り",
+      "kana": "しめきり",
+      "verbForms": null
+    },
+    "4:kinyoubi": {
+      "lesson": 4,
+      "id": "kinyoubi",
+      "word": "金曜日[きんようび]",
+      "kana": "きんようび",
+      "verbForms": null
+    },
+    "4:ashita": {
+      "lesson": 4,
+      "id": "ashita",
+      "word": "あした",
+      "kana": "あした",
+      "verbForms": null
+    },
+    "4:kaigi": {
+      "lesson": 4,
+      "id": "kaigi",
+      "word": "会議[かいぎ]",
+      "kana": "かいぎ",
+      "verbForms": null
+    },
+    "33:shussekisuru": {
+      "lesson": 33,
+      "id": "shussekisuru",
+      "word": "出席[しゅっせき]する[会議[かいぎ]に〜]",
+      "kana": "しゅっせきする",
+      "verbForms": {
+        "dictionary": "出席[しゅっせき]する[会議[かいぎ]に〜]",
+        "dictionaryKana": "しゅっせきする",
+        "masu": "出席[しゅっせき]します[会議[かいぎ]に〜]",
+        "masuKana": "しゅっせきします",
+        "te": "出席[しゅっせき]して[会議[かいぎ]に〜]",
+        "teKana": "しゅっせきして",
+        "nai": "出席[しゅっせき]しない[会議[かいぎ]に〜]",
+        "naiKana": "しゅっせきしない",
+        "ta": "出席[しゅっせき]した[会議[かいぎ]に〜]",
+        "taKana": "しゅっせきした"
+      }
+    },
+    "33:tachiirikinshi": {
+      "lesson": 33,
+      "id": "tachiirikinshi",
+      "word": "立入禁止[たちいりきんし]",
+      "kana": "たちいりきんし",
+      "verbForms": null
+    },
+    "3:kaigishitsu": {
+      "lesson": 3,
+      "id": "kaigishitsu",
+      "word": "会議室[かいぎしつ]",
+      "kana": "かいぎしつ",
+      "verbForms": null
+    },
+    "4:ima": {
+      "lesson": 4,
+      "id": "ima",
+      "word": "今[いま]",
+      "kana": "いま",
+      "verbForms": null
+    },
+    "33:shiyouchuu": {
+      "lesson": 33,
+      "id": "shiyouchuu",
+      "word": "使用中[しようちゅう]",
+      "kana": "しようちゅう",
+      "verbForms": null
+    },
+    "29:jishin": {
+      "lesson": 29,
+      "id": "jishin",
+      "word": "地震[じしん]",
+      "kana": "じしん",
+      "verbForms": null
+    },
+    "33:okiru-happen": {
+      "lesson": 33,
+      "id": "okiru-happen",
+      "word": "起[お]きる[地震[じしん]が〜]",
+      "kana": "おきる",
+      "verbForms": {
+        "dictionary": "起[お]きる[地震[じしん]が〜]",
+        "dictionaryKana": "おきる",
+        "masu": "起[お]きます[地震[じしん]が〜]",
+        "masuKana": "おきます",
+        "te": "起[お]きて[地震[じしん]が〜]",
+        "teKana": "おきて",
+        "nai": "起[お]きない[地震[じしん]が〜]",
+        "naiKana": "おきない",
+        "ta": "起[お]きた[地震[じしん]が〜]",
+        "taKana": "おきた"
+      }
     }
   },
   "sentences": [
+    {
+      "id": "l27-v-shinbun",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "grammarId": "kanoukei",
+      "exampleIndex": 0,
+      "jp": "日本語[にほんご]の 新聞[しんぶん]がまだ 読[よ]めません。",
+      "vi": "Tôi vẫn chưa đọc được báo tiếng Nhật.",
+      "grammarSnapshot": "da1262c42e2b410829549d741e7108d065b39aec1c83298823a31394e48a72fc",
+      "vocabulary": [
+        "2:nihongo",
+        "2:shinbun",
+        "7:mada",
+        "6:yomimasu"
+      ]
+    },
+    {
+      "id": "l27-v-koe",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "grammarId": "mieru-kikoeru",
+      "exampleIndex": 1,
+      "jp": "外[そと]から 子[こ]どもたちの 声[こえ]が 聞[き]こえました。",
+      "vi": "Tôi nghe thấy tiếng bọn trẻ từ ngoài vọng vào.",
+      "grammarSnapshot": "9d9cbcd209a1254bffad9ebd333d8ee1dd392e90c086201fa9fed8dd139dc90d",
+      "vocabulary": [
+        "10:soto",
+        "27:kodomotachi",
+        "27:koe",
+        "27:kikoeru"
+      ]
+    },
+    {
+      "id": "l27-v-toshokan",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "grammarId": "dekimasu-new",
+      "exampleIndex": 2,
+      "jp": "この 町[まち]に いつ 図書館[としょかん]ができますか。",
+      "vi": "Bao giờ thì khu này có thư viện?",
+      "grammarSnapshot": "26c66f8a2d87204fbecf4b595e976e8d15cd12cf5b4d0cfe5350e92c193c57bb",
+      "vocabulary": [
+        "2:kono",
+        "8:machi",
+        "5:itsu",
+        "4:toshokan",
+        "27:dekiru-new"
+      ]
+    },
+    {
+      "id": "l27-v-nichiyoubi",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "grammarId": "shika",
+      "exampleIndex": 2,
+      "jp": "来週[らいしゅう]は 日曜日[にちようび]しか 休[やす]めません。",
+      "vi": "Tuần sau tôi chỉ nghỉ được Chủ nhật.",
+      "grammarSnapshot": "04668ff1ee79bd501aac2b51047284107e52d458a99202f5a422ad9add8e341f",
+      "vocabulary": [
+        "5:raishuu",
+        "4:nichiyoubi",
+        "27:shika",
+        "4:yasumimasu"
+      ]
+    },
+    {
+      "id": "l27-v-shika",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "vocabId": "shika",
+      "jp": "けさ 牛乳[ぎゅうにゅう]しか 飲[の]みませんでした。",
+      "vi": "Sáng nay tôi chỉ uống sữa.",
+      "vocabulary": [
+        "4:kesa",
+        "6:gyuunyuu",
+        "27:shika",
+        "6:nomimasu"
+      ]
+    },
+    {
+      "id": "l27-v-hakkiri",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "vocabId": "hakkiri",
+      "jp": "天気[てんき]が いい 日[ひ]は 山[やま]が はっきり 見[み]えます。",
+      "vi": "Hôm nào trời đẹp thì nhìn thấy núi rất rõ.",
+      "vocabulary": [
+        "12:tenki",
+        "8:ii",
+        "19:hi",
+        "8:yama",
+        "27:hakkiri",
+        "27:mieru"
+      ]
+    },
+    {
+      "id": "l27-v-kikoeru",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "vocabId": "kikoeru",
+      "jp": "隣[となり]の 部屋[へや]から テレビの 音[おと]が 聞[き]こえます。",
+      "vi": "Nghe thấy tiếng tivi từ phòng bên cạnh.",
+      "vocabulary": [
+        "10:tonari",
+        "3:heya",
+        "2:terebi",
+        "23:oto",
+        "27:kikoeru"
+      ]
+    },
+    {
+      "id": "l27-v-dekiru",
+      "lesson": 27,
+      "minimumLesson": 27,
+      "vocabId": "dekiru-new",
+      "jp": "駅[えき]の 前[まえ]に 新[あたら]しい スーパーが できました。",
+      "vi": "Trước ga mới có một siêu thị mới.",
+      "vocabulary": [
+        "5:eki",
+        "10:mae",
+        "8:atarashii",
+        "5:suupaa",
+        "27:dekiru-new"
+      ]
+    },
+    {
+      "id": "l33-v-hijouguchi",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "hijouguchi",
+      "jp": "ホテルの 非常口[ひじょうぐち]は 階段[かいだん]の 隣[となり]です。",
+      "vi": "Lối thoát hiểm của khách sạn ở cạnh cầu thang.",
+      "vocabulary": [
+        "12:hoteru",
+        "33:hijouguchi",
+        "3:kaidan",
+        "10:tonari"
+      ]
+    },
+    {
+      "id": "l33-v-douiu",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "douiu",
+      "jp": "これは どういう 意味[いみ]ですか。",
+      "vi": "Cái này nghĩa là gì?",
+      "vocabulary": [
+        "2:kore",
+        "33:douiu",
+        "25:imi"
+      ]
+    },
+    {
+      "id": "l33-v-kisoku",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "kisoku",
+      "jp": "学校[がっこう]の 規則[きそく]を 守[まも]ります。",
+      "vi": "Tôi tuân theo nội quy trường.",
+      "vocabulary": [
+        "5:gakkou",
+        "33:kisoku",
+        "33:mamoru"
+      ]
+    },
+    {
+      "id": "l33-v-shimekiri",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "shimekiri",
+      "jp": "レポートの 締[し]め切[き]りは 金曜日[きんようび]です。",
+      "vi": "Hạn nộp báo cáo là thứ Sáu.",
+      "vocabulary": [
+        "6:repooto",
+        "33:shimekiri",
+        "4:kinyoubi"
+      ]
+    },
+    {
+      "id": "l33-v-shussekisuru",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "shussekisuru",
+      "jp": "あしたの 会議[かいぎ]に 出席[しゅっせき]します。",
+      "vi": "Tôi sẽ dự cuộc họp ngày mai.",
+      "vocabulary": [
+        "4:ashita",
+        "4:kaigi",
+        "33:shussekisuru"
+      ]
+    },
+    {
+      "id": "l33-v-tachiirikinshi",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "tachiirikinshi",
+      "jp": "この 部屋[へや]は 立入禁止[たちいりきんし]です。",
+      "vi": "Phòng này cấm vào.",
+      "vocabulary": [
+        "2:kono",
+        "3:heya",
+        "33:tachiirikinshi"
+      ]
+    },
+    {
+      "id": "l33-v-shiyouchuu",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "shiyouchuu",
+      "jp": "会議室[かいぎしつ]は 今[いま] 使用中[しようちゅう]です。",
+      "vi": "Phòng họp đang có người dùng.",
+      "vocabulary": [
+        "3:kaigishitsu",
+        "4:ima",
+        "33:shiyouchuu"
+      ]
+    },
+    {
+      "id": "l33-v-okiru-happen",
+      "lesson": 33,
+      "minimumLesson": 33,
+      "vocabId": "okiru-happen",
+      "jp": "けさ 地震[じしん]が 起[お]きました。",
+      "vi": "Sáng nay đã xảy ra động đất.",
+      "vocabulary": [
+        "4:kesa",
+        "29:jishin",
+        "33:okiru-happen"
+      ]
+    },
     {
       "id": "l43-v-imanimo",
       "lesson": 43,
