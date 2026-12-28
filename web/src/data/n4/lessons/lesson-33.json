@@ -100,7 +100,7 @@
             }
           },
           {
-            "text": "Bạn bè thân, chủ yếu là nam, hay thêm よ cho đỡ gắt.",
+            "text": "Ngoài những lúc đó, chủ yếu nam giới dùng với bạn thân hoặc người dưới, hay thêm よ cho đỡ gắt.",
             "example": {
               "jp": "あしたは 早[はや]く 来[こ]いよ。",
               "vi": "Mai đến sớm nhé."
@@ -264,10 +264,10 @@
             }
           },
           {
-            "text": "Phần được đọc, được ghi đứng ngay trước と, không thêm を.",
-            "compare": {
-              "right": "「出口[でぐち]」と 書[か]いて あります。",
-              "wrong": "「出口[でぐち]」を 書[か]いて あります。"
+            "text": "Đọc lại chữ trên biển, trên giấy thì phần chữ đó đi với と.",
+            "example": {
+              "jp": "あそこに 「出口[でぐち]」と 書[か]いて あります。",
+              "vi": "Đằng kia có ghi \"lối ra\"."
             }
           },
           {
@@ -332,7 +332,7 @@
       },
       "examples": [
         {
-          "jp": "「非常口[ひじょうぐち]」は危[あぶ]ない とき、 ここから 逃[に]げろという 意味[いみ]です。",
+          "jp": "「非常口[ひじょうぐち]」は 危[あぶ]ない とき、 外[そと]へ 逃[に]げる 出口[でぐち]という 意味[いみ]です。",
           "marks": [
             {
               "text": "「非常口[ひじょうぐち]」",
@@ -342,7 +342,7 @@
               "text": "は"
             },
             {
-              "text": "危[あぶ]ない とき、 ここから 逃[に]げろ",
+              "text": "危[あぶ]ない とき、 外[そと]へ 逃[に]げる 出口[でぐち]",
               "slot": "Y"
             },
             {
@@ -350,8 +350,8 @@
             }
           ],
           "translation": {
-            "en": "\"Emergency exit\" means \"escape from here when in danger\".",
-            "vi": "\"非常口\" nghĩa là lúc nguy hiểm thì thoát ra từ đây."
+            "en": "\"Emergency exit\" means an exit for escaping outside in danger.",
+            "vi": "\"非常口\" nghĩa là lối ra để thoát ra ngoài khi nguy hiểm."
           }
         },
         {
@@ -467,7 +467,7 @@
       "id": "to-itte-imashita",
       "title": {
         "en": "〜と 言って いました — he/she said (passing on)",
-        "vi": "〜と 言[い]って いました — Nhắn lại lời người khác"
+        "vi": "〜と 言[い]って いました — Kể lại lời người khác"
       },
       "pattern": {
         "en": "N は 〜と 言[い]って いました",
@@ -478,7 +478,7 @@
       ],
       "explanation": {
         "en": "Passes on what a third person said. To ask someone to pass on a message, use 〜と 伝えて いただけませんか.",
-        "vi": "Kể lại lời người thứ ba nhắn cho người nghe. Muốn nhờ nhắn hộ thì dùng 〜と 伝[つた]えて いただけませんか."
+        "vi": "Kể lại cho người nghe điều một người khác đã nói. Nhờ nhắn hộ thì dùng 〜と 伝[つた]えて いただけませんか."
       },
       "examples": [
         {
@@ -559,7 +559,7 @@
             }
           },
           {
-            "text": "Chỉ kể ai đã nói gì, không phải nhắn hộ, thì dùng と 言[い]いました (bài 21).",
+            "text": "Chỉ nêu việc ai đó đã nói câu gì thì dùng と 言[い]いました (bài 21).",
             "example": {
               "jp": "先生[せんせい]は 「座[すわ]って ください」と 言[い]いました。",
               "vi": "Thầy nói \"Mời em ngồi\"."
@@ -576,7 +576,7 @@
         "table": {
           "headers": [
             "Lời gốc",
-            "Nhắn lại"
+            "Kể lại"
           ],
           "groups": [
             {

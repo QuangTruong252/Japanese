@@ -634,7 +634,7 @@
             "と 書[か]いて ください"
           ],
           "answer": "と 書[か]いて あります",
-          "cueVi": "Báo lại dòng chữ có ghi sẵn trên giấy hay biển báo dùng 「…」と 書[か]いて あります. Không dùng を trước 書いて あります; と 読[よ]みます là nói cách đọc một chữ, không phải kể nội dung giấy nhắn; と 書いて ください là nhờ ai đó viết, trong khi tờ giấy đã có sẵn trên bàn."
+          "cueVi": "Báo lại dòng chữ có ghi sẵn trên giấy hay biển báo dùng 「…」と 書[か]いて あります. Đọc lại chữ trên giấy thì phần chữ đó đi với と, không đi với を; と 読[よ]みます là nói cách đọc một chữ, không phải kể nội dung giấy nhắn; と 書いて ください là nhờ ai đó viết, trong khi tờ giấy đã có sẵn trên bàn."
         }
       ],
       "review": {

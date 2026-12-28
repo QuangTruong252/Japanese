@@ -129,8 +129,8 @@
                   "荷物[にもつ]が 落[お]ち*そうです*。"
                 ],
                 [
-                  "ボタンが 外[はず]れて います。",
-                  "ボタンが とれ*そうです*。"
+                  "ひもが とても 古[ふる]いです。",
+                  "ひもが 切[き]れ*そうです*。"
                 ]
               ]
             }
@@ -221,10 +221,17 @@
         ],
         "usage": [
           {
-            "text": "Không dùng cho điều nhìn là biết ngay như màu sắc, đẹp xấu.",
+            "text": "Không dùng cho điều mắt đã thấy rõ, như màu sắc hay bông hoa trước mặt đẹp hay không.",
             "compare": {
               "right": "この ばらは きれいです。",
               "wrong": "この ばらは きれいそうです。"
+            }
+          },
+          {
+            "text": "Trông có vẻ không…: A い thành くなさそう, A な thành じゃ なさそう.",
+            "example": {
+              "jp": "この いすは あまり 丈夫[じょうぶ]じゃ なさそうです。",
+              "vi": "Cái ghế này trông không chắc lắm."
             }
           },
           {
@@ -375,16 +382,16 @@
             }
           },
           {
-            "text": "Chỗ làm việc đó đi với で, chỗ đi tới đi với へ.",
-            "compare": {
-              "right": "コンビニで 飲[の]み物[もの]を 買[か]って 来[き]ます。",
-              "wrong": "コンビニへ 飲[の]み物[もの]を 買[か]って 来[き]ます。"
+            "text": "Chỗ làm việc đó đi với で.",
+            "example": {
+              "jp": "コンビニで 飲[の]み物[もの]を 買[か]って 来[き]ます。",
+              "vi": "Tôi ra cửa hàng tiện lợi mua đồ uống rồi về."
             }
           }
         ],
         "table": {
           "headers": [
-            "Đi (không nói về)",
+            "Đi (không nói chuyện quay lại)",
             "Đi rồi quay lại"
           ],
           "groups": [

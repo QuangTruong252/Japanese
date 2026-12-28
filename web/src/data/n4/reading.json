@@ -3289,8 +3289,8 @@
           "meaningsVi": [
             "X は Y という 意味[いみ]です — X nghĩa là Y"
           ],
-          "exampleJp": "「非常口[ひじょうぐち]」は危[あぶ]ない とき、 ここから 逃[に]げろという 意味[いみ]です。",
-          "exampleVi": "\"非常口\" nghĩa là lúc nguy hiểm thì thoát ra từ đây.",
+          "exampleJp": "「非常口[ひじょうぐち]」は 危[あぶ]ない とき、 外[そと]へ 逃[に]げる 出口[でぐち]という 意味[いみ]です。",
+          "exampleVi": "\"非常口\" nghĩa là lối ra để thoát ra ngoài khi nguy hiểm.",
           "anchors": [
             {
               "sentenceId": "p-library-signs-3",
@@ -3305,7 +3305,7 @@
           "kind": "grammar",
           "labelJp": "N は 〜と 言[い]って いました",
           "meaningsVi": [
-            "〜と 言[い]って いました — Nhắn lại lời người khác"
+            "〜と 言[い]って いました — Kể lại lời người khác"
           ],
           "exampleJp": "課長[かちょう]は 三時[さんじ]に 戻[もど]ると 言[い]って いました。",
           "exampleVi": "Trưởng phòng nói 3 giờ sẽ quay lại.",
