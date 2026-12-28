@@ -425,7 +425,10 @@ export async function knownSentences(
   return known;
 }
 
+const CHOICE_POSITION = /(?:câu|phương án|lựa chọn) (?:đầu|cuối|thứ (?:nhất|hai|ba|tư))(?! (?:tiên|tuần|tháng))|hai (?:câu|phương án) (?:kia|còn lại)/iu;
+
 export function checkFill(drill: FillDrill, known: Set<string>): void {
+  for (const { cueVi } of drill.blanks) assert.doesNotMatch(cueVi ?? '', CHOICE_POSITION, `${drill.id}: cueVi chỉ phương án theo vị trí, trong khi màn học xáo thứ tự`);
   const used = new Set([...drill.lines.map((l) => l.jp).join('').matchAll(/\{(\d+)\}/gu)].map((m) => Number(m[1])));
   assert.equal(used.size, drill.blanks.length, `${drill.id}: số {n} khác số blanks`);
   assert.ok(drill.lines.length >= 1 && drill.lines.length <= 4, `${drill.id}: cần 1–4 dòng`);
