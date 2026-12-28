@@ -28,7 +28,7 @@ import { lessonSetHref } from '@/lib/lesson-set-core';
 import { WEEK0_HREF } from '@/lib/week0-storage';
 import { savePracticeSession } from '@/lib/practice-write';
 import { createOnce } from '@/lib/once';
-import { summarizeIncorrect, summarizeSession } from '@/lib/practice';
+import { answeredQuestionIds, summarizeIncorrect, summarizeSession, targetLesson } from '@/lib/practice';
 import { describeNextReviews } from '@/lib/review-queue';
 import {
   clearPracticeDraft,
@@ -169,7 +169,7 @@ export function PracticeRunner({
           map.set(b.targetId, q.lesson);
         }
       }
-      map.set(q.targetId, q.lesson);
+      map.set(q.targetId, targetLesson(q));
     }
     return map;
   }, [questions]);
@@ -207,6 +207,32 @@ export function PracticeRunner({
   const handleAnswer = useCallback(
     (results: AnswerResult[]) => {
       if (answered || isPaused || exitDialogOpen) return;
+      if (results.length === 0) {
+        if (currentIndex + 1 < questions.length) {
+          const next = currentIndex + 1;
+          setCurrentIndex(next);
+          setLastResult(null);
+          startQuestionTimer();
+          savePracticeDraft({
+            version: PRACTICE_DRAFT_VERSION,
+            sessionId,
+            questions,
+            currentIndex: next,
+            results: allResults,
+            elapsedSec: sessionDuration,
+            savedAt: Date.now(),
+            config,
+          });
+        } else if (allResults.length > 0) {
+          pauseQuestionTimer();
+          setIsFinished(true);
+          void saveResults(allResults);
+        } else {
+          clearPracticeDraft();
+          router.replace(exitHref);
+        }
+        return;
+      }
       pauseQuestionTimer();
       const elapsedMs = getQuestionElapsedMs();
       const currentQ = questions[currentIndex];
@@ -265,7 +291,7 @@ export function PracticeRunner({
         });
       }
     },
-    [answered, isPaused, exitDialogOpen, pauseQuestionTimer, getQuestionElapsedMs, allResults, questions, currentIndex, sessionDuration, config, sessionId, isCheckpoint, startQuestionTimer, saveResults],
+    [answered, isPaused, exitDialogOpen, pauseQuestionTimer, getQuestionElapsedMs, allResults, questions, currentIndex, sessionDuration, config, sessionId, isCheckpoint, startQuestionTimer, saveResults, router, exitHref],
   );
 
   // Sang câu tiếp theo hoặc kết thúc
@@ -466,7 +492,7 @@ export function PracticeRunner({
         nextReviewLine={nextReviewLine}
         userAnswers={userAnswers}
         matchingMistakes={matchingMistakes}
-        completedQuestionIds={questions.map((q) => q.id)}
+        completedQuestionIds={answeredQuestionIds(questions, allResults)}
       />
     );
   }

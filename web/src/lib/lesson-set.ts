@@ -26,7 +26,8 @@ export * from './lesson-set-practice.ts';
 export const comprehensionIdsForLesson = (lesson: number, catalog: ComprehensionCatalog = COMPREHENSION_ITEMS): string[] =>
   catalog.filter((item) => item.lesson === lesson).map((item) => item.id);
 
-export const dictationForLesson = (lesson: number): DictationSentence[] => DICTATION_SENTENCES.filter((s) => s.lesson === lesson);
+export const dictationForLesson = (lesson: number): DictationSentence[] =>
+  DICTATION_SENTENCES.filter((s) => s.minimumLesson === lesson);
 
 /** Toàn bộ bài đọc gắn với bài N (hội thoại Minna đứng đầu, sau đó là đoạn văn biên soạn theo id). */
 export const readingsForLesson = (lesson: number, passages: readonly ReadingPassage[] = READING_PASSAGES): ReadingPassage[] =>

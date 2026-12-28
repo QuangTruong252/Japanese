@@ -32,7 +32,7 @@ import {
 import { RoadmapReturn } from '@/components/roadmap/bridge/RoadmapGate';
 import { createOnce } from '@/lib/once';
 import { db } from '@/lib/db';
-import { summarizeIncorrect, summarizeSession } from '@/lib/practice';
+import { answeredQuestionIds, summarizeIncorrect, summarizeSession, targetLesson } from '@/lib/practice';
 import {
   clearPracticeDraft,
   PRACTICE_DRAFT_VERSION,
@@ -198,7 +198,7 @@ export function ReviewRunner({
   const lessonByTargetId = useMemo(() => {
     const map = new Map<string, number>();
     for (const q of questions) {
-      map.set(q.targetId, q.lesson);
+      map.set(q.targetId, targetLesson(q));
       // Câu ghép cặp chấm từng cặp: mỗi cặp cũng cần bài của nó khi tạo lịch ôn mới.
       for (const pair of q.pairs ?? []) if (!map.has(pair.targetId)) map.set(pair.targetId, q.lesson);
     }
@@ -296,6 +296,25 @@ export function ReviewRunner({
   const handleAnswer = useCallback(
     (results: AnswerResult[]) => {
       if (answered || isPaused || exitDialogOpen) return;
+      if (results.length === 0) {
+        if (currentIndex + 1 < questions.length) {
+          const next = currentIndex + 1;
+          persistDraft(next, allResults);
+          setCurrentIndex(next);
+          setLastResult(null);
+          startQuestionTimer();
+        } else if (allResults.length > 0) {
+          pauseQuestionTimer();
+          if (roadmap) persistDraft(currentIndex, allResults, true);
+          setIsFinished(true);
+          void saveResults(allResults);
+        } else {
+          if (roadmap) roadmap.bridge.discardDraft(roadmap.admission.enrollment.id, roadmap.admission.launch.resumeKey);
+          else clearPracticeDraft();
+          router.replace(homeHref);
+        }
+        return;
+      }
       pauseQuestionTimer();
 
       const elapsedMs = getQuestionElapsedMs();
@@ -327,6 +346,10 @@ export function ReviewRunner({
       questions,
       persistDraft,
       roadmap,
+      startQuestionTimer,
+      saveResults,
+      router,
+      homeHref,
     ],
   );
 
@@ -452,7 +475,7 @@ export function ReviewRunner({
         userAnswers={userAnswers}
         matchingMistakes={matchingMistakes}
         config={config}
-        completedQuestionIds={questions.map((q) => q.id)}
+        completedQuestionIds={answeredQuestionIds(questions, allResults)}
         hasMoreDue={!isPlanLoading && hasMore}
         onContinueReview={onStartNextBatch}
         isPlanLoading={isPlanLoading}

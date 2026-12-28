@@ -4,6 +4,9 @@ import { getSettingsSnapshot } from './settings.ts';
 
 export const isConjugation = (q: { id: string }): boolean => q.id.startsWith('conj-');
 
+const isDueFallbackDrill = (q: QuestionItem): boolean =>
+  isDrill(q) && q.type !== 'matching' && !isKanjiReading(q) && !q.blanks;
+
 export interface FilterResult {
   eligibleQuestions: QuestionItem[];
   excludedAudioCount: number;
@@ -24,7 +27,7 @@ export const filterExercises = (
   // 2. Rà soát kiến thức phụ trợ: Mọi bài phụ trợ trong câu phải <= maxLearnedLesson
   pool = pool.filter((q) => q.auxiliaryLessons.every((l) => l <= config.maxLearnedLesson));
 
-  // 2b. Câu bài tập kiểu sách chỉ dành cho phần "Mẫu câu & hội thoại" và "Điền trợ từ" của Bài tập bài N
+  const dueDrills = config.mode === 'due' && dueTargetIds ? pool.filter(isDueFallbackDrill) : [];
   if (config.lessonSet?.part !== 'grammar' && config.lessonSet?.part !== 'particles') {
     pool = pool.filter((q) => !isDrill(q));
   }
@@ -46,7 +49,6 @@ export const filterExercises = (
     pool = pool.filter((q) => q.type !== 'matching');
   }
 
-  // 4. Tiền kiểm tra Audio (Pre-flight Check)
   let excludedAudioCount = 0;
   const eligibleQuestions: QuestionItem[] = [];
 
@@ -61,6 +63,11 @@ export const filterExercises = (
     } else {
       eligibleQuestions.push(q);
     }
+  }
+
+  const askedTargets = new Set(eligibleQuestions.map((q) => q.targetId));
+  for (const q of dueDrills) {
+    if (!askedTargets.has(q.targetId) && config.selectedTypes.includes(q.type)) eligibleQuestions.push(q);
   }
 
   return { eligibleQuestions, excludedAudioCount };

@@ -63,7 +63,7 @@ function ReviewSessionContent() {
 
     if (admission) {
       const owed = new Set(admission.launch.targetIds);
-      const saved = validatePracticeDraft(admission.draft?.payload);
+      const saved = validatePracticeDraft(admission.draft?.payload, { retargetConjugation: false });
       const config = { ...queue.config, questionCount: owed.size };
       // Nháp cùng việc và cùng resumeKey vẫn dùng được khi mã phiên đổi (đối soát tăng phiên bản); chỉ cần mọi câu còn thuộc tập nợ.
       if (saved && saved.questions.every((q) => questionTargets(q).every((id) => owed.has(id)))) {

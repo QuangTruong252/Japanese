@@ -2,6 +2,7 @@ import type { ConjugationMeta, Lesson, QuestionItem, VocabWord } from '../types/
 import verbsN5 from '../data/n5/verbs/verbs.json' with { type: 'json' };
 import verbsN4 from '../data/n4/verbs/verbs.json' with { type: 'json' };
 import { shuffle } from './practice.ts';
+import { conjTargetId, type AdjFormId, type FormKind, type VerbFormId } from './conjugation-targets.ts';
 
 interface RawVerb {
   id: string;
@@ -16,36 +17,6 @@ interface RawVerb {
   lesson: number;
 }
 
-type VerbFormId =
-  | 'masen'
-  | 'mashita'
-  | 'masendeshita'
-  | 'tai'
-  | 'takunai'
-  | 'te'
-  | 'nai'
-  | 'dictionary'
-  | 'ta'
-  | 'nakatta'
-  | 'potential'
-  | 'nagara'
-  | 'volitional'
-  | 'imperative'
-  | 'prohibitive'
-  | 'ba'
-  | 'passive'
-  | 'causative'
-  | 'sonkei'
-  | 'kenjou';
-
-type AdjFormId =
-  | 'adj-neg'
-  | 'adj-past'
-  | 'adj-past-neg'
-  | 'adj-plain-neg'
-  | 'adj-plain-past'
-  | 'adj-plain-past-neg';
-
 interface ConjugationSpec {
   itemKey: string;
   formId: string;
@@ -55,6 +26,7 @@ interface ConjugationSpec {
   groupLabel: string;
   meaningVi: string;
   sourceLesson: number;
+  kind: FormKind;
   answer: string;
   distractors: string[];
 }
@@ -621,6 +593,7 @@ function makeVerbSpec(v: RawVerb, form: VerbFormId): ConjugationSpec {
     groupLabel: VERB_GROUP_LABEL[v.group],
     meaningVi: v.meaning.vi,
     sourceLesson: v.lesson,
+    kind: 'verb',
     answer,
     distractors: verbDistractors(v, form, answer),
   };
@@ -638,6 +611,7 @@ function makeAdjSpec(w: VocabWord, sourceLesson: number, form: AdjFormId): Conju
     groupLabel: isI ? 'Tính từ い' : 'Tính từ な',
     meaningVi: w.meaning.vi,
     sourceLesson,
+    kind: isI ? 'adj-i' : 'adj-na',
     answer,
     distractors,
   };
@@ -799,8 +773,8 @@ function buildQuestion(
     id: `conj-l${pad2(lessonNumber)}-${spec.itemKey}-${spec.formId}-${mode}`,
     type: mode,
     lesson: lessonNumber,
-    auxiliaryLessons: [spec.sourceLesson],
-    targetId: `grammar-${pad2(lessonNumber)}-01`,
+    auxiliaryLessons: [...new Set([spec.sourceLesson, lessonNumber])].sort((a, b) => a - b),
+    targetId: conjTargetId(spec.formId, spec.kind, lessonNumber),
     prompt: spec.baseDisplay,
     context: spec.groupLabel.startsWith('Tính từ') ? 'Chia tính từ sang thể sau' : 'Chia động từ sang thể sau',
     answer: spec.answer,

@@ -18,14 +18,28 @@ import { normalizeJapaneseInput } from './japanese.ts';
 
 const TARGET_TYPES: readonly TargetType[] = ['vocab', 'grammar', 'kanji', 'particle', 'listening'];
 
-/**
- * targetId dạng `vocab-01-03`, `grammar-05-02`, `particle-wo`. QuestionItem không mang
- * targetType nên suy từ tiền tố. Không khớp thì về 'vocab' — giữa phiên làm bài, ném lỗi
- * tệ hơn nhiều so với xếp nhầm nhóm.
- */
 export function targetTypeFromId(targetId: string): TargetType {
   const prefix = targetId.split('-')[0] as TargetType;
+  if (isUntrackedTarget(targetId)) return 'grammar';
   return TARGET_TYPES.includes(prefix) ? prefix : 'vocab';
+}
+
+export const isUntrackedTarget = (targetId: string): boolean => targetId.startsWith('conj-');
+
+export function targetLesson(question: QuestionItem): number {
+  const m = question.id.startsWith('conj-') ? /^grammar-(\d{2})-\d{2}$/.exec(question.targetId) : null;
+  return m ? Number(m[1]) : question.lesson;
+}
+
+export function lessonFromTargetId(targetId: string): number {
+  const match = /^[a-z]+-(\d{2})-\d{2}$/.exec(targetId);
+  return match ? Number(match[1]) : 0;
+}
+
+export function answeredQuestionIds(questions: QuestionItem[], results: AnswerResult[]): string[] {
+  if (results.some((r) => !r.questionId)) return questions.map((q) => q.id);
+  const answered = new Set(results.map((r) => r.questionId));
+  return questions.filter((q) => answered.has(q.id)).map((q) => q.id);
 }
 
 /** Fisher-Yates. `rng` là tham số để test tất định được. */
@@ -146,6 +160,7 @@ export function applyResults(
   const draft = new Map<string, ReviewItem>(existing.map((item) => [item.targetId, item]));
 
   for (const result of results) {
+    if (isUntrackedTarget(result.targetId)) continue;
     const previous = draft.get(result.targetId);
     const rating = rateAnswer(
       result.isCorrect,
@@ -158,7 +173,7 @@ export function applyResults(
     draft.set(result.targetId, {
       targetId: result.targetId,
       targetType: previous?.targetType ?? result.targetType,
-      lesson: previous?.lesson ?? lessonByTargetId.get(result.targetId) ?? 0,
+      lesson: previous?.lesson ?? lessonByTargetId.get(result.targetId) ?? lessonFromTargetId(result.targetId),
       correctCount: (previous?.correctCount ?? 0) + (result.isCorrect ? 1 : 0),
       incorrectCount: (previous?.incorrectCount ?? 0) + (result.isCorrect ? 0 : 1),
       lastFailedAt: result.isCorrect ? previous?.lastFailedAt : iso,

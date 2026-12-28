@@ -3,6 +3,9 @@ import type {
   PracticeConfig,
   QuestionItem,
 } from '../types/index.ts';
+import { targetTypeFromId } from './practice.ts';
+import { resolveListening } from './listening-readings.ts';
+import { conjTargetIdForSaved } from './conjugation-targets.ts';
 import { normalizeJapaneseInput, toKanaSentence } from './japanese.ts';
 
 export const PRACTICE_DRAFT_KEY = 'jp:practice-draft';
@@ -49,11 +52,31 @@ export function shouldSaveDraftOnAnswer(
   return currentIndex + 1 < totalQuestions;
 }
 
+function regroupConjugation(questions: QuestionItem[], results: AnswerResult[]): { questions: QuestionItem[]; results: AnswerResult[] } {
+  const unlabelled = new Set(results.filter((r) => !r.questionId).map((r) => r.targetId));
+  const retargeted = new Map<string, string>();
+  const fixed = questions.map((q) => {
+    if (unlabelled.has(q.targetId)) return q;
+    const targetId = conjTargetIdForSaved(q);
+    if (!targetId || targetId === q.targetId) return q;
+    retargeted.set(q.id, targetId);
+    return { ...q, targetId };
+  });
+  if (retargeted.size === 0) return { questions, results };
+  return {
+    questions: fixed,
+    results: results.map((r) => {
+      const targetId = r.questionId ? retargeted.get(r.questionId) : undefined;
+      return targetId ? { ...r, targetId, targetType: targetTypeFromId(targetId) } : r;
+    }),
+  };
+}
+
 /**
  * Kiểm tra tính hợp lệ của bản nháp phiên luyện tập.
  * Trả về PracticeDraft đã chuẩn hóa nếu hợp lệ, null nếu hỏng hoặc khác version.
  */
-export function validatePracticeDraft(data: unknown): PracticeDraft | null {
+export function validatePracticeDraft(data: unknown, options: { retargetConjugation?: boolean } = {}): PracticeDraft | null {
   if (!data || typeof data !== 'object') {
     return null;
   }
@@ -114,12 +137,17 @@ export function validatePracticeDraft(data: unknown): PracticeDraft | null {
       ? (obj.config as PracticeConfig)
       : undefined;
 
+  const reviewed = (obj.questions as QuestionItem[]).map((q) => (q.type === 'listening' ? resolveListening(q) ?? q : q));
+  const { questions, results } = options.retargetConjugation === false
+    ? { questions: reviewed, results: obj.results as AnswerResult[] }
+    : regroupConjugation(reviewed, obj.results as AnswerResult[]);
+
   return {
     version: PRACTICE_DRAFT_VERSION,
     ...(typeof obj.sessionId === 'string' && obj.sessionId.length > 0 ? { sessionId: obj.sessionId } : {}),
-    questions: obj.questions as QuestionItem[],
+    questions,
     currentIndex: Math.floor(obj.currentIndex),
-    results: obj.results as AnswerResult[],
+    results,
     elapsedSec,
     savedAt,
     ...(config ? { config } : {}),

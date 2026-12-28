@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
 import { summarizeDue } from '@/lib/due-count';
-import { collectTargetIds, planReviewBatch, withDeclaredLessons } from '@/lib/review-queue';
+import { collectTargetIds, dueItemsWithQuestions, planReviewBatch, withDeclaredLessons } from '@/lib/review-queue';
 import { DEFAULT_SETTINGS, loadSettings } from '@/lib/settings';
 import { startOfLocalDay } from '@/lib/stats';
 import { useDueClock } from '@/lib/use-due-clock';
@@ -77,8 +77,6 @@ export function useDueQueue(): DueQueue {
       dailyNewLimit,
       reviewBatchSize,
       allDueItems,
-      // Cùng hàm đếm với huy hiệu nav và biểu đồ 7 ngày.
-      totalDueCount: summarizeDue(all.map((item) => item.dueAt), now).dueNow,
       pendingSyncCount,
       existingTargetIds: new Set(all.map((item) => item.targetId)),
       newLoadedToday: all.filter((item) => item.createdAt >= startTodayIso).length,
@@ -97,16 +95,25 @@ export function useDueQueue(): DueQueue {
   const learnedLessons = useMemo(() => snapshot?.learnedLessons ?? [], [snapshot]);
   const { questions, loading: poolLoading, error, retry } = useQuestionPool(learnedLessons);
 
+  const maxLearnedLesson = learnedLessons.length > 0 ? Math.max(...learnedLessons) : 0;
+
+  const askableDueItems = useMemo(
+    () => dueItemsWithQuestions(snapshot?.allDueItems ?? [], questions, {
+      mode: 'due', lessons: learnedLessons, maxLearnedLesson, selectedTypes: ALL_EXERCISE_TYPES, questionCount: 0,
+    }),
+    [snapshot, questions, learnedLessons, maxLearnedLesson],
+  );
+
   const plan = useMemo(() => {
     if (!snapshot) return { batchDue: [] as ReviewItem[], newTargetIds: [] as string[], remainingDue: 0 };
     return planReviewBatch(
-      snapshot.allDueItems,
+      askableDueItems,
       collectTargetIds(questions),
       snapshot.existingTargetIds,
       Math.max(0, snapshot.dailyNewLimit - snapshot.newLoadedToday),
       snapshot.reviewBatchSize,
     );
-  }, [snapshot, questions]);
+  }, [snapshot, askableDueItems, questions]);
   const { batchDue: dueItems, newTargetIds, remainingDue } = plan;
 
   const sessionTargetIds = useMemo(
@@ -118,15 +125,11 @@ export function useDueQueue(): DueQueue {
     () => ({
       mode: 'due',
       lessons: learnedLessons,
-      // Nếu chỉ lấy "số bài lớn nhất trong các mục đang đến hạn" thì câu
-      // của các mục MỚI thuộc bài cao hơn sẽ bị bước 2 của filterExercises loại sạch
-      // (auxiliaryLessons > maxLearnedLesson). Dùng bài lớn nhất ĐÃ vào lịch ôn — mọi mục
-      // trong phiên đều thuộc các bài người học đã gặp.
-      maxLearnedLesson: learnedLessons.length > 0 ? Math.max(...learnedLessons) : 0,
+      maxLearnedLesson,
       selectedTypes: ALL_EXERCISE_TYPES,
       questionCount: sessionTargetIds.size,
     }),
-    [learnedLessons, sessionTargetIds],
+    [learnedLessons, maxLearnedLesson, sessionTargetIds],
   );
 
   return {
@@ -147,7 +150,7 @@ export function useDueQueue(): DueQueue {
     learnedLessons,
     questions,
     config,
-    totalDueCount: snapshot?.totalDueCount ?? 0,
+    totalDueCount: askableDueItems.length,
     pendingSyncCount: snapshot?.pendingSyncCount ?? 0,
   };
 }

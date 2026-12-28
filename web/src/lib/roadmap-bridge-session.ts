@@ -71,7 +71,7 @@ export function buildRoadmapSession(
  * giữ câu trả lời của các mục còn lại và đưa vị trí về đúng câu tương ứng.
  */
 export function trimDraftPayload(payload: unknown, owed: ReadonlySet<string>): PracticeDraft | null {
-  const draft = validatePracticeDraft(payload);
+  const draft = validatePracticeDraft(payload, { retargetConjugation: false });
   if (!draft) return null;
   const kept: number[] = [];
   const questions: QuestionItem[] = [];
