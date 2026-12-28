@@ -3,6 +3,7 @@ import { mergeBookmarks, validateBookmarkItem } from './bookmarks.ts';
 import { validateAnswerHistoryEntry, type AnswerHistoryEntry } from './weak-points.ts';
 import { loadSettings, type AppSettings } from './settings.ts';
 import { clearAccountLink, getOwnerUserId, signOut } from './sync.ts';
+import { isUntrackedTarget } from './practice.ts';
 import type { BookmarkItem, PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
 import { mergeTranslationSessions, TRANSLATION_CONFIG_KEY, validateTranslationSession, type TranslationSession } from './translation-session.ts';
 import { mergeComprehensionSessions, validateComprehensionSession, type ComprehensionSession } from './comprehension-session.ts';
@@ -100,7 +101,7 @@ export function validateReviewItem(raw: unknown): ReviewItem | null {
   if (!raw || typeof raw !== 'object') return null;
   const item = raw as Record<string, unknown>;
 
-  if (typeof item.targetId !== 'string' || item.targetId.trim().length === 0) return null;
+  if (typeof item.targetId !== 'string' || item.targetId.trim().length === 0 || isUntrackedTarget(item.targetId)) return null;
   if (!VALID_TARGET_TYPES.has(item.targetType as TargetType)) return null;
   if (typeof item.lesson !== 'number' || item.lesson < 0) return null;
   if (typeof item.incorrectCount !== 'number' || item.incorrectCount < 0) return null;

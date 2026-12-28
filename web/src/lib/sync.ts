@@ -1,3 +1,4 @@
+import { isUntrackedTarget } from './practice.ts';
 import { db } from './db.ts';
 import { syncLessonSetResults } from './lesson-set-sync.ts';
 import { isSupabaseConfigured } from './supabase/config.ts';
@@ -217,7 +218,7 @@ async function pullRemoteChanges(
     }
 
     // Convert snake_case sang ReviewItem
-    const incomingReviews: ReviewItem[] = (rows as unknown as SupabaseReviewRow[]).map((r) => ({
+    const incomingReviews: ReviewItem[] = (rows as unknown as SupabaseReviewRow[]).filter((r) => !isUntrackedTarget(r.target_id)).map((r) => ({
       targetId: r.target_id,
       targetType: r.target_type as TargetType,
       lesson: r.lesson,

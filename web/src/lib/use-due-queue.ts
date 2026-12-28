@@ -7,6 +7,7 @@ import { summarizeDue } from '@/lib/due-count';
 import { collectTargetIds, dueItemsWithQuestions, planReviewBatch, withDeclaredLessons } from '@/lib/review-queue';
 import { DEFAULT_SETTINGS, loadSettings } from '@/lib/settings';
 import { startOfLocalDay } from '@/lib/stats';
+import { isCountableDue } from '@/lib/unaskable-targets';
 import { useDueClock } from '@/lib/use-due-clock';
 import { useQuestionPool } from '@/lib/use-question-pool';
 import type { ExerciseType, PracticeConfig, QuestionItem, ReviewItem } from '@/types';
@@ -77,11 +78,12 @@ export function useDueQueue(): DueQueue {
       dailyNewLimit,
       reviewBatchSize,
       allDueItems,
+      totalDueCount: allDueItems.filter((item) => isCountableDue(item.targetId)).length,
       pendingSyncCount,
       existingTargetIds: new Set(all.map((item) => item.targetId)),
       newLoadedToday: all.filter((item) => item.createdAt >= startTodayIso).length,
       dueTomorrowCount: summarizeDue(
-        all.map((item) => item.dueAt),
+        all.filter((item) => isCountableDue(item.targetId)).map((item) => item.dueAt),
         now,
       ).tomorrow,
       hasAnyReviewItem: all.length > 0,
@@ -150,7 +152,7 @@ export function useDueQueue(): DueQueue {
     learnedLessons,
     questions,
     config,
-    totalDueCount: askableDueItems.length,
+    totalDueCount: snapshot?.totalDueCount ?? 0,
     pendingSyncCount: snapshot?.pendingSyncCount ?? 0,
   };
 }
