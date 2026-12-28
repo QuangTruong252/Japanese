@@ -3,9 +3,7 @@ import type { ReadingSession } from '../types/reading.ts';
 import type { DictationSession } from './dictation-session.ts';
 import type { ComprehensionSession } from './comprehension-session.ts';
 import type { TranslationSession } from './translation-session.ts';
-import { isLessonNumber, LAST_N5_LESSON } from './lesson-range.ts';
-
-// Phần thuần của lesson-set: không import dữ liệu nội dung, để lớp đồng bộ trong layout không kéo cả kho bài vào mọi route.
+import { isLessonNumber } from './lesson-range.ts';
 
 export interface LessonSetPartInfo {
   part: PracticeLessonSetPart;
@@ -119,15 +117,6 @@ export function partScoresSince(
   }
   return out;
 }
-
-/** Phần cần kho câu soạn riêng (nghe chép, nghe hiểu, dịch, đọc); bài N4 chưa có kho này. */
-const N5_ONLY_PARTS: readonly PracticeLessonSetPart[] = ['dictation', 'comprehension', 'translation', 'reading'];
-
-/** Bài 1–3 chưa có động từ nên không có phần Chia thể; bài N4 chỉ có các phần tự sinh từ dữ liệu bài. */
-export const expectedLessonPartCount = (lesson: number): number =>
-  LESSON_SET_PARTS.filter(({ part }) =>
-    lesson > LAST_N5_LESSON ? !N5_ONLY_PARTS.includes(part) : lesson >= 4 || part !== 'conjugation',
-  ).length;
 
 export const lessonSetHref = (lesson: number): string => `/hoc/${lesson}/bai-tap`;
 

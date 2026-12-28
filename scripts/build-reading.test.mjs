@@ -320,3 +320,11 @@ test('reading.json đã commit: coverage của mọi bài khớp bản tính l�
   const stale = passages.filter((p) => JSON.stringify(p.coverage) !== JSON.stringify(computeCoverage(p))).map((p) => p.id);
   assert.deepEqual(stale, [], `coverage lệch bản tính lại ở: ${stale.join(', ')} (chạy lại release cho bài đó)`);
 });
+
+test('nguồn theo cấp: n5 chỉ bài 1–25, n4 thêm bài 26–50', () => {
+  assert.equal(loadSource('n5').last, 25);
+  assert.equal(loadSource('n5').lessons.length, 25);
+  assert.equal(loadSource('n4').last, 50);
+  assert.equal(loadSource('n4').lessons.length, 50);
+  assert.equal(loadSource('n4').lessons[25].number, 26);
+});

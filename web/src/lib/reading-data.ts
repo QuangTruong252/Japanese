@@ -1,12 +1,14 @@
-import source from '../data/n5/reading.json' with { type: 'json' };
+import n5 from '../data/n5/reading.json' with { type: 'json' };
+import n4 from '../data/n4/reading.json' with { type: 'json' };
 import type { ReadingCoverageBucket, ReadingPassage } from '../types/reading.ts';
 import { formatOptionalBrackets, parseFurigana, stripFurigana } from './japanese.ts';
 import { isLessonNumber } from './lesson-range.ts';
 
-export const READING_DATA_VERSION: number = source.version;
+export const READING_LEVELS = { n5: n5.passages as unknown as ReadingPassage[], n4: n4.passages as unknown as ReadingPassage[] };
 
-// Chỉ tập bài đã duyệt được đóng gói; coverage và glossary đã tính sẵn khi build dữ liệu, không dò chuỗi lúc chạy.
-export const READING_PASSAGES: ReadingPassage[] = source.passages as unknown as ReadingPassage[];
+export const READING_DATA_VERSION: number = n4.passages.length ? n5.version + n4.version : n5.version;
+
+export const READING_PASSAGES: ReadingPassage[] = [...READING_LEVELS.n5, ...READING_LEVELS.n4];
 
 const PASSAGE_BY_ID = new Map(READING_PASSAGES.map((passage) => [passage.id, passage]));
 

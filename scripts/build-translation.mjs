@@ -1,7 +1,3 @@
-// Sinh web/src/data/n5/translation.json từ ví dụ ngữ pháp (đợt 1) và ví dụ từ vựng (đợt 2).
-// Chạy tay ở root repo: node scripts/build-translation.mjs. Không sửa/dịch câu nào: chỉ lọc, gắn mốc bài và từ khóa.
-// Nhật ký lọc ghi ra .work/20261027-translation-reflex/build-log.json để rà thủ công.
-// translation-data.test.ts import buildTranslation() để biết dữ liệu đã commit còn khớp bản sinh lại hay không.
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const web = path.join(root, 'web');
-const data = path.join(web, 'src/data/n5');
+const LAST_N5 = 25;
+const args = process.argv.slice(2);
+const argValue = (name) => { const at = args.indexOf(name); return at < 0 ? undefined : args[at + 1]; };
+const level = argValue('--level') ?? 'n5';
+if (!['n5', 'n4'].includes(level)) throw new Error(`--level phải là n5 hoặc n4: ${level}`);
+const LAST = level === 'n4' ? 50 : LAST_N5;
+const dataDir = (lesson) => path.join(web, 'src/data', lesson <= LAST_N5 ? 'n5' : 'n4');
 const webRequire = createRequire(path.join(web, 'package.json'));
 const kuromoji = webRequire('kuromoji');
 const dicPath = path.join(path.dirname(webRequire.resolve('kuromoji/package.json')), 'dict');
@@ -26,7 +28,7 @@ const strip = (text) => text.replace(KANJI_RUN_WITH_READING, '$1');
 const kanaOf = (text) => text.replace(KANJI_RUN_WITH_READING, '$2');
 const compact = (text) => strip(text).replace(/[\s　]/gu, '');
 const hira = (text) => text.replace(/[ァ-ヶ]/gu, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
-const readJson = (file) => JSON.parse(readFileSync(path.join(data, file), 'utf8'));
+const readLesson = (kind, number) => JSON.parse(readFileSync(path.join(dataDir(number), kind, `lesson-${String(number).padStart(2, '0')}.json`), 'utf8'));
 const fingerprint = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const SKIPPED_POS = ['助詞', '助動詞', '記号', '接頭詞'];
 const lexical = (token) => !SKIPPED_POS.includes(token.pos) && !(token.pos === '動詞' && token.pos_detail_1 === '非自立');
@@ -42,8 +44,8 @@ export const GRAMMAR_NOUNS = { の: 2, こと: 18, とき: 23 };
 // ない (tính từ) là phủ định của ある, cùng thể ない của động từ (bài 17).
 export const NAI_LESSON = 17;
 
-export const lessons = Array.from({ length: 25 }, (_, i) => readJson(`lessons/lesson-${String(i + 1).padStart(2, '0')}.json`));
-export const vocabByLesson = Array.from({ length: 25 }, (_, i) => readJson(`vocab/lesson-${String(i + 1).padStart(2, '0')}.json`).words);
+export const lessons = Array.from({ length: LAST }, (_, i) => readLesson('lessons', i + 1));
+export const vocabByLesson = Array.from({ length: LAST }, (_, i) => readLesson('vocab', i + 1).words);
 
 // Từ vựng chép nhiều ký pháp: ghi chú tùy chọn [〜を], ngoặc （…）, hai cách viết "A／B" hoặc "A・B", chỗ trống 〜.
 // Mỗi cách viết đầy đủ là một "dạng" để khớp với câu.
@@ -189,12 +191,13 @@ export function analyze(jp, vi, sourceLesson) {
     for (const segment of segments) if (segment.lesson <= limit) for (let k = segment.from; k <= segment.to; k++) covered[k] = true;
     return covered;
   };
-  const vocabLesson = Array.from({ length: 25 }, (_, k) => k + 1).find((limit) => {
+  const limitMax = sourceLesson <= LAST_N5 ? LAST_N5 : LAST;
+  const vocabLesson = Array.from({ length: limitMax }, (_, k) => k + 1).find((limit) => {
     const covered = covers(limit);
     return tokens.every((_, k) => !needs[k] || covered[k]);
   });
   if (vocabLesson === undefined) {
-    const covered = covers(25);
+    const covered = covers(limitMax);
     const missing = tokens.findIndex((_, k) => needs[k] && !covered[k]);
     return { reject: `từ ngoài vocab: ${tokens[missing].surface_form} (${tokens[missing].basic_form})` };
   }
@@ -281,7 +284,6 @@ export function buildTranslation() {
       });
     }
   }
-  const grammarCount = sentences.length;
   vocabByLesson.forEach((words, i) => {
     for (const word of words) {
       if (!word.example) continue;
@@ -306,18 +308,21 @@ export function buildTranslation() {
     }
   });
 
+  if (level === 'n4') sentences.splice(0, sentences.length, ...sentences.filter((sentence) => sentence.source.lesson > LAST_N5));
   const names = sentences.filter((sentence) => sentence.names.length).map((sentence) => ({ id: sentence.id, jp: sentence.jp, names: sentence.names }));
   const properNames = [...new Set(names.flatMap((item) => item.names))].sort();
   for (const sentence of sentences) delete sentence.names;
-  return { output: { version: '2026-10-27-v1', properNames, sentences }, log: { grammarCount, total: sentences.length, dupes, names, rejected } };
+  const version = level === 'n4' ? `n4-${fingerprint(sentences).slice(0, 8)}` : '2026-10-27-v1';
+  return { output: { version, properNames, sentences }, log: { grammarCount: sentences.filter((sentence) => sentence.source.kind === 'grammar').length, total: sentences.length, dupes, names, rejected } };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { output, log } = buildTranslation();
   // Mỗi câu một dòng: diff gọn, file nhỏ hơn nhiều so với thụt dòng đầy đủ.
   const lines = output.sentences.map((sentence) => `    ${JSON.stringify(sentence)}`).join(',\n');
-  writeFileSync(path.join(data, 'translation.json'), `{\n  "version": ${JSON.stringify(output.version)},\n  "properNames": ${JSON.stringify(output.properNames)},\n  "sentences": [\n${lines}\n  ]\n}\n`);
-  mkdirSync(path.join(root, '.work/20261027-translation-reflex'), { recursive: true });
-  writeFileSync(path.join(root, '.work/20261027-translation-reflex/build-log.json'), `${JSON.stringify(log, null, 2)}\n`);
+  writeFileSync(argValue('--out') ?? path.join(web, 'src/data', level, 'translation.json'), `{\n  "version": ${JSON.stringify(output.version)},\n  "properNames": ${JSON.stringify(output.properNames)},\n  "sentences": [\n${lines}\n  ]\n}\n`);
+  const logDir = argValue('--log-dir') ?? path.join(root, '.work/20261027-translation-reflex');
+  mkdirSync(logDir, { recursive: true });
+  writeFileSync(path.join(logDir, 'build-log.json'), `${JSON.stringify(log, null, 2)}\n`);
   console.log({ grammarCount: log.grammarCount, vocabCount: log.total - log.grammarCount, dupes: log.dupes, rejected: log.rejected.length, names: log.names.length });
 }

@@ -1,9 +1,3 @@
-// Tạo audio VOICEVOX cho câu thoại và câu nghe, kèm kiểm cách đọc so với furigana.
-//   node scripts/voicevox/build-audio.mjs <dialogues|dictation|reading|reading-male|listening> [--lessons 1-3] [--out <thư mục>]
-//     reading (giọng nữ) và reading-male (giọng nam) chỉ lấy bài đọc kind 'passage' (không có số bài nên --lessons không lọc được).
-//   node scripts/voicevox/build-audio.mjs export [--from <thư mục audio>] [--to web/public/assets/audio] [--merge]
-//     đổi WAV (trừ câu needs-review) sang mp3 cho app và ghi web/src/data/n5/audio-index.json; không cần engine.
-// Cần engine đang chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -14,6 +8,8 @@ import { cacheHit, kanaSpeechText, readingMatches, recheckReading, speechText } 
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const data = path.join(root, 'web/src/data/n5');
+const LEVELS = ['n5', 'n4'];
+const readLevels = (file, field) => LEVELS.flatMap((level) => readJson(path.join(root, 'web/src/data', level, file))[field]);
 const API = 'http://127.0.0.1:50021';
 
 // Đoạn văn có hai bản, người học chọn: nữ là giọng Mai, nam là giọng thầy Mori (cùng giọng trong characters.json).
@@ -110,11 +106,11 @@ async function loadStyles() {
 
 function collectItems({ source, lessons }) {
   if (source === 'dictation') {
-    return readJson(path.join(data, 'dictation.json'))
-      .sentences.filter((s) => !lessons || lessons(s.lesson))
+    return readLevels('dictation.json', 'sentences')
+      .filter((s) => !lessons || lessons(s.lesson))
       .map((s) => ({ id: s.id, jp: s.jp, voice: NARRATOR }));
   }
-  if (source in PASSAGE_VOICES) return passageItems(readJson(path.join(data, 'reading.json')).passages, PASSAGE_VOICES[source]);
+  if (source in PASSAGE_VOICES) return passageItems(readLevels('reading.json', 'passages'), PASSAGE_VOICES[source]);
   const characters = readJson(path.join(data, 'characters.json'));
   const items = [];
   // Mỗi dòng thoại một clip theo giọng nhân vật, id `<idNguồn>-<số dòng>`.
@@ -125,7 +121,7 @@ function collectItems({ source, lessons }) {
       items.push({ id: `${id}-${i + 1}`, jp: line.jp, voice });
     });
   if (source === 'listening') {
-    for (const item of readJson(path.join(data, 'comprehension.json')).items) {
+    for (const item of readLevels('comprehension.json', 'items')) {
       if (item.source.kind === 'lines' && (!lessons || lessons(item.lesson))) addLines(item.id, item.source.lines);
     }
     return items;

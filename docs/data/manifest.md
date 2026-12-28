@@ -10,6 +10,8 @@ Bộ dữ liệu tiếng Việt N5 (`web/src/data/n5/`) được chuyển đổi
 - **Ngôn ngữ hỗ trợ:** Song ngữ `vi / en` (Thay thế hoàn toàn tiếng Tây Ban Nha `es`, bảo toàn 100% tiếng Anh `en`, ID, tiếng Nhật, Furigana và liên kết)
 - **Ví dụ từ vựng bổ sung 24/09/2026:** 991/991 từ ở 25 file `vocab/lesson-NN.json` có một câu ví dụ, cách đọc kana và nghĩa Việt. Câu do app tự biên soạn (bài 7 trước, 24 bài còn lại do agent Gemini soạn và coordinator rà), giới hạn từ vựng/ngữ pháp trong bài 1..N, đã duyệt đọc toàn bộ; chưa đối chiếu bản in (không bắt buộc), không nằm trong 187 câu ví dụ ngữ pháp từ Noken.
 
+- **Kho N4:** `web/src/data/n4/{drills,dictation,comprehension,translation,reading}.json` đang rỗng (0 mục), cùng schema với `n5/`; số liệu dưới đây là của N5.
+
 ---
 
 ## 2. Thống kê số lượng thực thể

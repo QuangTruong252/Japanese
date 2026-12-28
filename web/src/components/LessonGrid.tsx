@@ -13,13 +13,13 @@ import { ArrowRight, Check, Play, Search, X } from 'lucide-react';
 import {
   CHECKPOINT_PART,
   LESSON_SET_PARTS,
-  expectedLessonPartCount,
   latestResults,
   partScore,
   partScores,
   type LessonSetRecords,
   type PartScore,
 } from '@/lib/lesson-set-core';
+import { expectedLessonPartCount } from '@/lib/lesson-parts';
 import {
   getLessonCompletionState,
   isCheckpointPassed,

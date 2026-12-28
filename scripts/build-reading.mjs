@@ -1,7 +1,3 @@
-// Kiểm và phát hành bài Luyện đọc (docs/data/reading.md).
-//   node scripts/build-reading.mjs check <draft.json...>    lớp 1: schema, anchor, coverage, tín hiệu ngữ pháp, thống kê đáp án
-//   node scripts/build-reading.mjs release <draft.json...>  ghép bài đủ 5 lớp duyệt vào web/src/data/n5/reading.json (--out <file> để ghi nơi khác); bỏ trường chỉ dùng cho biên tập
-// Tokenizer chỉ đề xuất; danh sách vocabUsed/grammarUsed và glossary do người soạn khai báo và duyệt.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -9,8 +5,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const web = path.join(root, 'web');
+const LAST_N5 = 25;
+const LEVEL_LAST = { n5: LAST_N5, n4: 50 };
 const data = path.join(web, 'src/data/n5');
-export const DEFAULT_OUT = path.join(data, 'reading.json');
+const dataDir = (lesson) => path.join(web, 'src/data', lesson <= LAST_N5 ? 'n5' : 'n4');
+export const defaultOut = (level = 'n5') => path.join(web, 'src/data', level, 'reading.json');
+export const DEFAULT_OUT = defaultOut();
 
 const KANJI_CHARS = '一-鿿㐀-䶿々〆〇ヶ';
 const KANJI_RUN_WITH_READING = new RegExp(`([${KANJI_CHARS}]+)\\[([^\\]]+)\\]`, 'gu');
@@ -33,6 +33,7 @@ export function rubyRanges(jp) {
 }
 
 const readJson = (file) => JSON.parse(readFileSync(path.join(data, file), 'utf8'));
+const readLesson = (kind, number) => JSON.parse(readFileSync(path.join(dataDir(number), kind, `lesson-${String(number).padStart(2, '0')}.json`), 'utf8'));
 const pad = (n) => String(n).padStart(2, '0');
 
 // ---------- coverage ----------
@@ -78,11 +79,12 @@ export function wordForms(text) {
   }).map((form) => form.replace(/[〜～…、。？！\s　]/gu, '')).filter(Boolean);
 }
 
-let sourceCache;
-export function loadSource() {
-  if (sourceCache) return sourceCache;
-  const lessons = Array.from({ length: 25 }, (_, i) => readJson(`lessons/lesson-${pad(i + 1)}.json`));
-  const vocab = Array.from({ length: 25 }, (_, i) => readJson(`vocab/lesson-${pad(i + 1)}.json`).words);
+const sourceCache = new Map();
+export function loadSource(level = 'n5') {
+  if (sourceCache.has(level)) return sourceCache.get(level);
+  const last = LEVEL_LAST[level];
+  const lessons = Array.from({ length: last }, (_, i) => readLesson('lessons', i + 1));
+  const vocab = Array.from({ length: last }, (_, i) => readLesson('vocab', i + 1).words);
   const grammar = new Map(lessons.flatMap((l) => l.grammar.map((g) => [`${l.number}:${g.id}`, g])));
   const words = new Map(vocab.flatMap((list, i) => list.map((w, index) => [`${i + 1}:${w.id}`, { ...w, lesson: i + 1, index }])));
   // Dạng viết/đọc -> các từ vựng (bài thấp nhất đứng đầu); chỉ để đề xuất, kết quả thật do người soạn khai báo.
@@ -110,10 +112,14 @@ export function loadSource() {
     }
   }
   phrases.sort((a, b) => b.key.length - a.key.length);
-  const properNames = new Set(readJson('translation.json').properNames);
+  const properNames = new Set([
+    ...readJson('translation.json').properNames,
+    ...(level === 'n4' ? JSON.parse(readFileSync(path.join(web, 'src/data/n4/translation.json'), 'utf8')).properNames : []),
+  ]);
   const characters = readJson('characters.json');
-  sourceCache = { lessons, vocab, grammar, words, lexicon, readings, phrases, properNames, characters };
-  return sourceCache;
+  const loaded = { last, lessons, vocab, grammar, words, lexicon, readings, phrases, properNames, characters };
+  sourceCache.set(level, loaded);
+  return loaded;
 }
 
 let tokenizerCache;
@@ -404,7 +410,6 @@ export function grammarSignals(tokenizer, text) {
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
-const validLesson = (n) => Number.isInteger(n) && n >= 1 && n <= 25;
 
 /**
  * Kiểm một draft (không đụng file). Trả về {errors, warnings, stats, signals}; không ném lỗi với dữ liệu sai.
@@ -553,7 +558,7 @@ export function checkDraft(draft, { tokenizer, source }) {
       const w = source.words.get(item.id);
       if (!w) err(`vocabUsed ${item.id}: không có trong vocab (định dạng <bài>:<wordId>)`);
       if (item.ref !== item.id) err(`vocabUsed ${item.id}: ref phải bằng id`);
-      if (!validLesson(item.lesson) || item.lesson !== lessonOf(item.id)) err(`vocabUsed ${item.id}: lesson không khớp ID`);
+      if (!(Number.isInteger(item.lesson) && item.lesson >= 1 && item.lesson <= source.last) || item.lesson !== lessonOf(item.id)) err(`vocabUsed ${item.id}: lesson không khớp ID`);
       const g = refGlossary(item, 'word');
       if (g && w) {
         if (!sameJson(g.vocabRef, { lesson: w.lesson, wordId: w.id })) err(`${g.id}: vocabRef phải là {lesson ${w.lesson}, wordId ${w.id}}`);
@@ -715,14 +720,21 @@ function statsReport(results) {
 
 export async function run(argv, out = console.log) {
   const [command, ...rest] = argv;
-  const outIndex = rest.indexOf('--out');
-  const outFile = outIndex >= 0 ? path.resolve(rest[outIndex + 1]) : DEFAULT_OUT;
-  const files = rest.filter((_, i) => outIndex < 0 || (i !== outIndex && i !== outIndex + 1));
-  if (!['check', 'release'].includes(command) || files.length === 0) {
-    out('Cách dùng: node scripts/build-reading.mjs check|release <draft.json...> [--out <file>]');
+  const flagAt = (name) => rest.indexOf(name);
+  const flagValue = (name) => (flagAt(name) >= 0 ? rest[flagAt(name) + 1] : undefined);
+  const level = flagValue('--level') ?? 'n5';
+  if (!(level in LEVEL_LAST)) {
+    out(`--level phải là n5 hoặc n4: ${level}`);
     return 2;
   }
-  const ctx = { tokenizer: await getTokenizer(), source: loadSource() };
+  const outFile = flagValue('--out') ? path.resolve(flagValue('--out')) : defaultOut(level);
+  const flagIndexes = new Set(['--out', '--level'].flatMap((name) => (flagAt(name) >= 0 ? [flagAt(name), flagAt(name) + 1] : [])));
+  const files = rest.filter((_, i) => !flagIndexes.has(i));
+  if (!['check', 'release'].includes(command) || files.length === 0) {
+    out('Cách dùng: node scripts/build-reading.mjs check|release <draft.json...> [--level n5|n4] [--out <file>]');
+    return 2;
+  }
+  const ctx = { tokenizer: await getTokenizer(), source: loadSource(level) };
   const drafts = files.map(readDraft);
   const results = drafts.map((d) => checkDraft(d, ctx));
   const ids = drafts.map((d) => d.id);
