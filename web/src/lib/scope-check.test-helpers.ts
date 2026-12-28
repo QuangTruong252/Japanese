@@ -101,7 +101,11 @@ export function wordParts(word: VocabWord): string[] {
 
 const POTENTIAL_TAIL: Record<string, string> = { う: 'え', く: 'け', ぐ: 'げ', す: 'せ', つ: 'て', ぬ: 'ね', ぶ: 'べ', む: 'め', る: 'れ' };
 
+const NEED_FROM_LESSON = 20;
+const BRING_FROM_LESSON = 17;
+
 export interface Scope {
+  lesson: number;
   parts: string[];
   basics: Set<string>;
   phrases: string[];
@@ -131,7 +135,7 @@ export function buildScope(words: VocabWord[], extra: string[] = [], lesson = 0)
     if (word.verbForms) stripFurigana(word.word).replace(/\[.*$/u, '').split(/ |(?<=を)/u).forEach((part) => basics.add(part.replace(/[をがに]$/u, '')));
   }
   const phrases = words.filter((w) => w.type === 'expression').flatMap(wordParts);
-  return { parts: [...parts], basics, phrases };
+  return { lesson, parts: [...parts], basics, phrases };
 }
 
 export async function wordsUpTo(lesson: number): Promise<VocabWord[]> {
@@ -177,8 +181,12 @@ export function outOfScope(text: string, scope: Scope): string[] {
   const covered = Array<boolean>(text.length).fill(false);
   for (const [s, e] of spans(text, scope.parts)) covered.fill(true, s, e);
   const placed = place(text);
+  const taughtLater = (from: number) => scope.lesson > 0 && scope.lesson < from;
   return placed
     .filter(({ token, start, end }, i) => {
+      const isNeed = token.surface_form === 'いり' || (token.surface_form === 'はいり' && placed[i - 1]?.token.pos === '名詞');
+      if (token.pos === '動詞' && isNeed && taughtLater(NEED_FROM_LESSON)) return true;
+      if (/^[来行]/u.test(token.surface_form) && text.slice(0, start).endsWith('持って') && taughtLater(BRING_FROM_LESSON)) return true;
       if (FREE_POS.has(token.pos) || token.pos_detail_1 === '数') return false;
       if (/^[一二三四五六七八九十]+月$/u.test(token.surface_form)) return false;
       if (token.pos === '動詞' && token.pos_detail_1 === '接尾' && /^ら?れる$|^さ?せる$/u.test(token.basic_form)) return false;

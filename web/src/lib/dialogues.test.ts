@@ -56,6 +56,15 @@ test('phạm vi từ: từ ghép bị tách và từ đã chia vẫn khớp từ
   assert.deepEqual(outOfScope('本があります。', buildScope(await wordsUpTo(5))), ['あり']);
 });
 
+test('từ học ở bài sau nhưng trùng dạng với từ đã học vẫn bị phát hiện', async () => {
+  const at = async (text: string, lesson: number) => outOfScope(text, buildScope(await wordsUpTo(lesson), [], lesson));
+  assert.deepEqual(await at('雑誌はいりません。', 14), ['はいり']);
+  assert.deepEqual(await at('お金がいります。', 14), ['いり']);
+  assert.deepEqual(await at('お金がいります。', 20), []);
+  assert.deepEqual(await at('ここへ持って来ましょうか。', 14), ['来']);
+  assert.deepEqual(await at('ここへ持って来ましょうか。', 17), []);
+});
+
 test('thể động từ đọc từ token, cụm học thuộc không tính', async () => {
   const forms = (text: string, phrases: string[] = []) => verbForms(text, phrases).map((f) => f.form);
   assert.deepEqual(forms('毎朝六時に起きます。'), ['masu']);
