@@ -112,7 +112,7 @@
             }
           },
           {
-            "text": "Không bao giờ dùng để nói về việc của chính mình hay người nhà mình.",
+            "text": "Không dùng cho việc của chính mình. Khi nói với người ngoài thì cũng không dùng cho người nhà mình.",
             "compare": {
               "right": "私[わたし]は 毎朝[まいあさ] 歩[ある]きます。",
               "wrong": "私[わたし]は 毎朝[まいあさ] 歩[ある]かれます。"
@@ -595,7 +595,7 @@
       "guide": {
         "formulas": [
           "*お* + V thể ます (bỏ ます) + *ください*",
-          "*ご* + danh từ của động từ する + *ください* (riêng 電話[でんわ]: *お*電話[でんわ] *ください*)"
+          "*ご* + danh từ của động từ する + *ください* (một số từ như 電話[でんわ], 返事[へんじ]: *お*電話[でんわ] *ください*)"
         ],
         "usage": [
           {

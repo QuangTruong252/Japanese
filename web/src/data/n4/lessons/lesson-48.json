@@ -15,7 +15,7 @@
       "id": "shieki-o",
       "title": {
         "en": "N を V (さ)せます — make / let someone do (intransitive)",
-        "vi": "N を V (さ)せます — Bắt ai, cho ai làm (không có を khác)"
+        "vi": "N を V (さ)せます — Bắt ai, cho ai làm (đi, về, nghỉ…)"
       },
       "pattern": {
         "en": "N を V (さ)せます",
@@ -351,7 +351,7 @@
       ],
       "guide": {
         "formulas": [
-          "Người trên *は* + người làm *に* + món đồ *を* + V sai khiến"
+          "Người trên *は* + người làm *に* + N *を* + V sai khiến"
         ],
         "usage": [
           {

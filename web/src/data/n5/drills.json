@@ -1934,7 +1934,7 @@
             "どちら"
           ],
           "answer": "いくら",
-          "cueVi": "Nhân viên trả lời một số tiền (一万二千円)"
+          "cueVi": "Nhân viên trả lời một số tiền (一万二千円[いちまんにせんえん])"
         }
       ]
     },
@@ -2221,7 +2221,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "好きです (thích): đối tượng của sở thích đi với が, không dùng を"
+          "cueVi": "好[す]きです (thích): đối tượng của sở thích đi với が, không dùng を"
         }
       ]
     },
@@ -2255,7 +2255,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "聞きます (nghe) là động từ thường nên đối tượng đi với を; が chỉ đi với 好き, わかります, あります…"
+          "cueVi": "聞[き]きます (nghe) là động từ thường nên đối tượng đi với を; が chỉ đi với 好[す]き, わかります, あります…"
         },
         {
           "choices": [
@@ -2263,7 +2263,7 @@
             "ぜんぜん"
           ],
           "answer": "よく",
-          "cueVi": "Mai vừa nói \"はい、好きです\" nên câu khẳng định; ぜんぜん chỉ đi với dạng phủ định"
+          "cueVi": "Mai vừa nói \"はい、好[す]きです\" nên câu khẳng định; ぜんぜん chỉ đi với dạng phủ định"
         }
       ],
       "review": {
@@ -2303,7 +2303,7 @@
             "へ"
           ],
           "answer": "が",
-          "cueVi": "好きです: đối tượng đi với が"
+          "cueVi": "好[す]きです: đối tượng đi với が"
         },
         {
           "choices": [
@@ -2462,7 +2462,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "貸してください (cho mượn) là động từ thường: đối tượng đi với を"
+          "cueVi": "貸[か]してください (cho mượn) là động từ thường: đối tượng đi với を"
         }
       ]
     },
@@ -2620,7 +2620,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "好きですか: đối tượng đi với が"
+          "cueVi": "好[す]きですか: đối tượng đi với が"
         }
       ]
     },
@@ -2654,7 +2654,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "好きですか: đối tượng đi với が"
+          "cueVi": "好[す]きですか: đối tượng đi với が"
         }
       ]
     },
@@ -3542,7 +3542,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "Gọi món + lượng từ: N を 〜つ お願いします"
+          "cueVi": "Gọi món + lượng từ: N を 〜つ お願[ねが]いします"
         }
       ]
     },
@@ -3775,7 +3775,7 @@
             "を"
           ],
           "answer": "に",
-          "cueVi": "Tần suất trong một khoảng thời gian: 〜に 〜回"
+          "cueVi": "Tần suất trong một khoảng thời gian: 〜に 〜回[かい]"
         },
         {
           "choices": [
@@ -3784,7 +3784,7 @@
             "と"
           ],
           "answer": "へ",
-          "cueVi": "Đích đến của 行きます: へ"
+          "cueVi": "Đích đến của 行[い]きます: へ"
         }
       ]
     },
@@ -4879,7 +4879,7 @@
             "が"
           ],
           "answer": "へ",
-          "cueVi": "Đích đến của 行きたい: へ"
+          "cueVi": "Đích đến của 行[い]きたい: へ"
         },
         {
           "choices": [
@@ -4888,7 +4888,7 @@
             "たく"
           ],
           "answer": "たい",
-          "cueVi": "Muốn đi: 行きます bỏ ます + たいです"
+          "cueVi": "Muốn đi: 行[い]きます bỏ ます + たいです"
         },
         {
           "choices": [
@@ -4897,7 +4897,7 @@
             "たく"
           ],
           "answer": "たい",
-          "cueVi": "Muốn bơi: 泳ぎます bỏ ます + たいです"
+          "cueVi": "Muốn bơi: 泳[およ]ぎます bỏ ます + たいです"
         }
       ]
     },
@@ -4929,7 +4929,7 @@
             "が"
           ],
           "answer": "へ",
-          "cueVi": "Đích đến của 行きましょう: へ"
+          "cueVi": "Đích đến của 行[い]きましょう: へ"
         },
         {
           "choices": [
@@ -4938,7 +4938,7 @@
             "で"
           ],
           "answer": "に",
-          "cueVi": "Mục đích của việc đi: N + に + 行きます"
+          "cueVi": "Mục đích của việc đi: N + に + 行[い]きます"
         }
       ]
     },
@@ -4979,7 +4979,7 @@
             "たく"
           ],
           "answer": "たい",
-          "cueVi": "Muốn ăn: 食べます bỏ ます + たいです"
+          "cueVi": "Muốn ăn: 食[た]べます bỏ ます + たいです"
         }
       ],
       "review": {
@@ -5018,7 +5018,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "のどが 渇きます: \"khát nước\" đi với が"
+          "cueVi": "のどが 渇[かわ]きます: \"khát nước\" đi với が"
         },
         {
           "choices": [
@@ -5027,7 +5027,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "欲しいです (muốn có): đối tượng đi với が"
+          "cueVi": "欲[ほ]しいです (muốn có): đối tượng đi với が"
         }
       ]
     },
@@ -5060,7 +5060,7 @@
             "と"
           ],
           "answer": "を",
-          "cueVi": "Chọn món: N を お願いします"
+          "cueVi": "Chọn món: N を お願[ねが]いします"
         },
         {
           "choices": [
@@ -6405,7 +6405,7 @@
             "へ"
           ],
           "answer": "で",
-          "cueVi": "Đi bằng phương tiện nào thì dùng で sau phương tiện (câu hỏi trước hỏi 電車で)"
+          "cueVi": "Đi bằng phương tiện nào thì dùng で sau phương tiện (câu hỏi trước hỏi 電車[でんしゃ]で)"
         }
       ]
     },
@@ -6519,7 +6519,7 @@
             "なん"
           ],
           "answer": "いつ",
-          "cueVi": "Câu trả lời là một ngày (来月の八日) nên câu hỏi dùng いつ"
+          "cueVi": "Câu trả lời là một ngày (来月[らいげつ]の八日[ようか]) nên câu hỏi dùng いつ"
         }
       ]
     },
@@ -7104,7 +7104,7 @@
             "で"
           ],
           "answer": "を",
-          "cueVi": "Thứ được ăn là tân ngữ trực tiếp của 食べる, đi với を"
+          "cueVi": "Thứ được ăn là tân ngữ trực tiếp của 食[た]べる, đi với を"
         }
       ]
     },
@@ -7143,7 +7143,7 @@
             "ませんでした"
           ],
           "answer": "ません",
-          "cueVi": "Tanaka rủ rê về việc sắp tới (Mai trả lời ええ、いいですね và hỏi どこで食べますか): ～ませんか, không dùng quá khứ"
+          "cueVi": "Tanaka rủ rê về việc sắp tới (Mai trả lời ええ、いいですね và hỏi どこで食[た]べますか): ～ませんか, không dùng quá khứ"
         }
       ],
       "review": {
@@ -7216,7 +7216,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "Hỏi \"ăn gì\": 何を, tân ngữ của 食べます"
+          "cueVi": "Hỏi \"ăn gì\": 何[なに]を, tân ngữ của 食[た]べます"
         }
       ]
     },
@@ -7265,7 +7265,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "Cả hai món là tân ngữ của 食べます: を"
+          "cueVi": "Cả hai món là tân ngữ của 食[た]べます: を"
         }
       ]
     },
@@ -7303,7 +7303,7 @@
             "へ"
           ],
           "answer": "を",
-          "cueVi": "Hỏi \"làm gì\": 何を しますか"
+          "cueVi": "Hỏi \"làm gì\": 何[なに]を しますか"
         }
       ]
     },
@@ -7343,7 +7343,7 @@
             "へ"
           ],
           "answer": "を",
-          "cueVi": "お花見 là việc mình làm: お花見を します"
+          "cueVi": "お花見[はなみ] là việc mình làm: お花見[はなみ]を します"
         },
         {
           "choices": [
@@ -7352,7 +7352,7 @@
             "と"
           ],
           "answer": "で",
-          "cueVi": "Nơi diễn ra việc ngắm hoa là khu vườn: 庭で"
+          "cueVi": "Nơi diễn ra việc ngắm hoa là khu vườn: 庭[にわ]で"
         }
       ]
     },
@@ -7476,7 +7476,7 @@
             "へ"
           ],
           "answer": "で",
-          "cueVi": "Nơi diễn ra việc gặp nhau là khu vườn: 庭で"
+          "cueVi": "Nơi diễn ra việc gặp nhau là khu vườn: 庭[にわ]で"
         }
       ]
     },
@@ -7543,7 +7543,7 @@
             "と"
           ],
           "answer": "で",
-          "cueVi": "Nơi diễn ra việc gặp nhau là trường đại học: 大学で"
+          "cueVi": "Nơi diễn ra việc gặp nhau là trường đại học: 大学[だいがく]で"
         }
       ]
     },
@@ -7910,7 +7910,7 @@
             "で"
           ],
           "answer": "に",
-          "cueVi": "Người đưa cho mình đi với に: 母に もらいました"
+          "cueVi": "Người đưa cho mình đi với に: 母[はは]に もらいました"
         }
       ]
     },
@@ -7949,7 +7949,7 @@
             "で"
           ],
           "answer": "に",
-          "cueVi": "Người đưa cho mình đi với に: 会社の人に もらいました"
+          "cueVi": "Người đưa cho mình đi với に: 会社[かいしゃ]の人[ひと]に もらいました"
         }
       ]
     },
@@ -8116,7 +8116,7 @@
             "いつも"
           ],
           "answer": "もう",
-          "cueVi": "Hỏi đã ăn xong chưa (câu trả lời はい、… 食べました): ～ましたか đi với もう"
+          "cueVi": "Hỏi đã ăn xong chưa (câu trả lời はい、… 食[た]べました): ～ましたか đi với もう"
         }
       ],
       "review": {
@@ -8607,7 +8607,7 @@
             "いつ"
           ],
           "answer": "どんな",
-          "cueVi": "Hỏi tính chất của một danh từ (所): どんな + danh từ"
+          "cueVi": "Hỏi tính chất của một danh từ (所[ところ]): どんな + danh từ"
         }
       ]
     },
@@ -8689,7 +8689,7 @@
             "が"
           ],
           "answer": "な",
-          "cueVi": "Tính từ đuôi な đứng trước danh từ thì thêm な: 静かな町"
+          "cueVi": "Tính từ đuôi な đứng trước danh từ thì thêm な: 静[しず]かな町[まち]"
         }
       ]
     },
@@ -8733,7 +8733,7 @@
             "を"
           ],
           "answer": "じゃ",
-          "cueVi": "Phủ định của tính từ đuôi な: 有名じゃ ありません"
+          "cueVi": "Phủ định của tính từ đuôi な: 有名[ゆうめい]じゃ ありません"
         }
       ]
     },
@@ -8893,7 +8893,7 @@
             "いくら"
           ],
           "answer": "どんな",
-          "cueVi": "Hỏi loại của danh từ お茶: どんな + danh từ"
+          "cueVi": "Hỏi loại của danh từ お茶[ちゃ]: どんな + danh từ"
         }
       ]
     },
@@ -9211,7 +9211,7 @@
             "ます"
           ],
           "answer": "ない",
-          "cueVi": "Bạn thân rủ nhau bằng thể thông thường: 食べない？ nghĩa là \"đi ăn nhé?\""
+          "cueVi": "Bạn thân rủ nhau bằng thể thông thường: 食[た]べない？ nghĩa là \"đi ăn nhé?\""
         },
         {
           "choices": [
@@ -9298,7 +9298,7 @@
             "で"
           ],
           "answer": "に",
-          "cueVi": "Đi để ăn: bỏ ます của động từ rồi thêm に, sau đó 行く"
+          "cueVi": "Đi để ăn: bỏ ます của động từ rồi thêm に, sau đó 行[い]く"
         },
         {
           "choices": [
@@ -9459,7 +9459,7 @@
             "なかった"
           ],
           "answer": "ない",
-          "cueVi": "じゃ… là rủ nhau đi ngay bây giờ: 行かない？ (đi nhé?)"
+          "cueVi": "じゃ… là rủ nhau đi ngay bây giờ: 行[い]かない？ (đi nhé?)"
         }
       ],
       "review": {
@@ -9857,7 +9857,7 @@
             "どこ"
           ],
           "answer": "どう",
-          "cueVi": "Hỏi ý kiến: どう 思いますか là \"em nghĩ thế nào?\""
+          "cueVi": "Hỏi ý kiến: どう 思[おも]いますか là \"em nghĩ thế nào?\""
         }
       ],
       "review": {
@@ -9894,7 +9894,7 @@
             "に"
           ],
           "answer": "と",
-          "cueVi": "Nêu ý nghĩ của mình: 〜と 思います"
+          "cueVi": "Nêu ý nghĩ của mình: 〜と 思[おも]います"
         }
       ],
       "review": {
@@ -9929,7 +9929,7 @@
             "で"
           ],
           "answer": "で",
-          "cueVi": "Nơi diễn ra hành động dùng tiếng Nhật: 会社で"
+          "cueVi": "Nơi diễn ra hành động dùng tiếng Nhật: 会社[かいしゃ]で"
         },
         {
           "choices": [
@@ -9938,7 +9938,7 @@
             "を"
           ],
           "answer": "と",
-          "cueVi": "Trích lại lời người khác: 〜と 言っていました"
+          "cueVi": "Trích lại lời người khác: 〜と 言[い]っていました"
         }
       ],
       "review": {
@@ -10021,7 +10021,7 @@
             "に"
           ],
           "answer": "で",
-          "cueVi": "Gặp nhau là hành động diễn ra tại chỗ hẹn: 前で 会う"
+          "cueVi": "Gặp nhau là hành động diễn ra tại chỗ hẹn: 前[まえ]で 会[あ]う"
         }
       ],
       "review": {
@@ -10058,7 +10058,7 @@
             "ません"
           ],
           "answer": "ない",
-          "cueVi": "帰らないと…… là cách nói rút gọn của \"phải về rồi\" (〜ないと いけない)"
+          "cueVi": "帰[かえ]らないと…… là cách nói rút gọn của \"phải về rồi\" (〜ないと いけない)"
         }
       ],
       "review": {
@@ -10095,7 +10095,7 @@
             "でも"
           ],
           "answer": "でも",
-          "cueVi": "Gợi ý nhẹ nhàng \"uống chút gì đó, chẳng hạn cà phê\": 〜でも 飲みませんか"
+          "cueVi": "Gợi ý nhẹ nhàng \"uống chút gì đó, chẳng hạn cà phê\": 〜でも 飲[の]みませんか"
         }
       ],
       "review": {
@@ -10132,7 +10132,7 @@
             "が"
           ],
           "answer": "と",
-          "cueVi": "Nêu cảm nhận của mình: 〜と 思います"
+          "cueVi": "Nêu cảm nhận của mình: 〜と 思[おも]います"
         }
       ],
       "review": {
@@ -10367,7 +10367,7 @@
             "を"
           ],
           "answer": "を",
-          "cueVi": "着る (mặc) đi với を: セーターを 着ている"
+          "cueVi": "着[き]る (mặc) đi với を: セーターを 着[き]ている"
         }
       ],
       "review": {
@@ -10405,7 +10405,7 @@
             "を"
           ],
           "answer": "が",
-          "cueVi": "Hỏi ai là người làm bánh: người làm là chủ ngữ của 作った"
+          "cueVi": "Hỏi ai là người làm bánh: người làm là chủ ngữ của 作[つく]った"
         }
       ],
       "review": {
@@ -10447,7 +10447,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "Mẹ là người làm bánh, tức chủ ngữ của 作った"
+          "cueVi": "Mẹ là người làm bánh, tức chủ ngữ của 作[つく]った"
         },
         {
           "choices": [
@@ -10491,7 +10491,7 @@
             "を"
           ],
           "answer": "に",
-          "cueVi": "近い (gần) đi với に: 大学に 近い"
+          "cueVi": "近[ちか]い (gần) đi với に: 大学[だいがく]に 近[ちか]い"
         },
         {
           "choices": [
@@ -10500,7 +10500,7 @@
             "に"
           ],
           "answer": "と",
-          "cueVi": "Trích lời bạn: 〜と 言っています"
+          "cueVi": "Trích lời bạn: 〜と 言[い]っています"
         }
       ],
       "review": {
@@ -10537,7 +10537,7 @@
             "が"
           ],
           "answer": "が",
-          "cueVi": "Trong mệnh đề bổ nghĩa cho 部屋, chủ ngữ \"bếp\" đi với が"
+          "cueVi": "Trong mệnh đề bổ nghĩa cho 部屋[へや], chủ ngữ \"bếp\" đi với が"
         }
       ],
       "review": {
@@ -10572,7 +10572,7 @@
             "た"
           ],
           "answer": "る",
-          "cueVi": "Thời gian để xem phòng: động từ thể từ điển đứng trước 時間"
+          "cueVi": "Thời gian để xem phòng: động từ thể từ điển đứng trước 時間[じかん]"
         }
       ],
       "review": {
@@ -10607,7 +10607,7 @@
             "で"
           ],
           "answer": "に",
-          "cueVi": "Đi để xem: 見に 行く"
+          "cueVi": "Đi để xem: 見[み]に 行[い]く"
         }
       ],
       "review": {
@@ -10861,7 +10861,7 @@
             "と"
           ],
           "answer": "と",
-          "cueVi": "〜と = \"hễ… thì\": 押すと、 コピーが できます"
+          "cueVi": "〜と = \"hễ… thì\": 押[お]すと、 コピーが できます"
         },
         {
           "choices": [
@@ -11023,7 +11023,7 @@
             "を"
           ],
           "answer": "を",
-          "cueVi": "降りる (xuống tàu) đi với を: 電車を 降りる"
+          "cueVi": "降[お]りる (xuống tàu) đi với を: 電車[でんしゃ]を 降[お]りる"
         },
         {
           "choices": [
@@ -11032,7 +11032,7 @@
             "る"
           ],
           "answer": "た",
-          "cueVi": "Hỏi việc sau khi đã xuống tàu: 降りたとき; 降りるとき là lúc sắp xuống"
+          "cueVi": "Hỏi việc sau khi đã xuống tàu: 降[お]りたとき; 降[お]りるとき là lúc sắp xuống"
         }
       ],
       "review": {
@@ -11067,7 +11067,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "渡る (đi qua) đi với を: 橋を 渡る"
+          "cueVi": "渡[わた]る (đi qua) đi với を: 橋[はし]を 渡[わた]る"
         }
       ],
       "review": {
@@ -11366,7 +11366,7 @@
             "した"
           ],
           "answer": "もらった",
-          "cueVi": "Mai là người được bạn sửa giúp máy tính của mình; người làm giúp đi với に: 友達に 〜て もらう"
+          "cueVi": "Mai là người được bạn sửa giúp máy tính của mình; người làm giúp đi với に: 友達[ともだち]に 〜て もらう"
         }
       ],
       "review": {
@@ -11405,7 +11405,7 @@
             "で"
           ],
           "answer": "で",
-          "cueVi": "Tự mình làm hết: 自分で します"
+          "cueVi": "Tự mình làm hết: 自分[じぶん]で します"
         }
       ],
       "review": {
@@ -11441,7 +11441,7 @@
             "もらった"
           ],
           "answer": "くれた",
-          "cueVi": "Chị Ookawa (大川さんが) làm giúp Mai, Mai là người nhận: 〜て くれる; もらう cần người làm đi với に"
+          "cueVi": "Chị Ookawa (大川[おおかわ]さんが) làm giúp Mai, Mai là người nhận: 〜て くれる; もらう cần người làm đi với に"
         }
       ],
       "review": {
@@ -11476,7 +11476,7 @@
             "した"
           ],
           "answer": "もらった",
-          "cueVi": "Mai nhờ bạn mua đồ uống cho bữa tiệc của mình: 友達に 〜て もらう (người làm giúp đi với に; くれる cần が)"
+          "cueVi": "Mai nhờ bạn mua đồ uống cho bữa tiệc của mình: 友達[ともだち]に 〜て もらう (người làm giúp đi với に; くれる cần が)"
         },
         {
           "choices": [
@@ -11485,7 +11485,7 @@
             "を"
           ],
           "answer": "を",
-          "cueVi": "掃除する (dọn dẹp) đi với を: 部屋を 掃除する"
+          "cueVi": "掃除[そうじ]する (dọn dẹp) đi với を: 部屋[へや]を 掃除[そうじ]する"
         }
       ],
       "review": {
@@ -11520,7 +11520,7 @@
             "を"
           ],
           "answer": "が",
-          "cueVi": "Chủ ngữ của 多い (nhiều) là 荷物: chị Ookawa có nhiều đồ"
+          "cueVi": "Chủ ngữ của 多[おお]い (nhiều) là 荷物[にもつ]: chị Ookawa có nhiều đồ"
         },
         {
           "choices": [
@@ -11529,7 +11529,7 @@
             "した"
           ],
           "answer": "あげた",
-          "cueVi": "Mai (私は) là người mang đồ giúp chị Ookawa, tức làm cho người khác: 〜て あげる"
+          "cueVi": "Mai (私[わたし]は) là người mang đồ giúp chị Ookawa, tức làm cho người khác: 〜て あげる"
         }
       ],
       "author": "claude-sonnet-5-5",
@@ -11760,7 +11760,7 @@
             "を"
           ],
           "answer": "に",
-          "cueVi": "着く (đến) đi với に: 駅に 着く"
+          "cueVi": "着[つ]く (đến) đi với に: 駅[えき]に 着[つ]く"
         },
         {
           "choices": [
@@ -11807,7 +11807,7 @@
             "が"
           ],
           "answer": "が",
-          "cueVi": "降る (mưa rơi) đi với が: 雨が 降る"
+          "cueVi": "降[ふ]る (mưa rơi) đi với が: 雨[あめ]が 降[ふ]る"
         }
       ],
       "review": {
@@ -11842,7 +11842,7 @@
             "だけ"
           ],
           "answer": "でも",
-          "cueVi": "Dù mưa vẫn đi: 雨でも = \"dù là mưa cũng…\""
+          "cueVi": "Dù mưa vẫn đi: 雨[あめ]でも = \"dù là mưa cũng…\""
         }
       ],
       "review": {
@@ -11879,7 +11879,7 @@
             "で"
           ],
           "answer": "に",
-          "cueVi": "Đi để xem phim: 見に 行く"
+          "cueVi": "Đi để xem phim: 見[み]に 行[い]く"
         }
       ],
       "review": {
@@ -11914,7 +11914,7 @@
             "ても"
           ],
           "answer": "ても",
-          "cueVi": "雨が 降っても 大丈夫 = \"dù mưa cũng không sao\""
+          "cueVi": "雨[あめ]が 降[ふ]っても 大丈夫[だいじょうぶ] = \"dù mưa cũng không sao\""
         }
       ],
       "review": {
@@ -11953,7 +11953,7 @@
             "を"
           ],
           "answer": "が",
-          "cueVi": "わかる (hiểu) đi với が: 意味が わかる"
+          "cueVi": "わかる (hiểu) đi với が: 意味[いみ]が わかる"
         },
         {
           "choices": [
@@ -12000,7 +12000,7 @@
             "ても"
           ],
           "answer": "ても",
-          "cueVi": "調べても わからなかったら = \"tra rồi mà vẫn không hiểu thì\""
+          "cueVi": "調[しら]べても わからなかったら = \"tra rồi mà vẫn không hiểu thì\""
         },
         {
           "choices": [
@@ -12009,7 +12009,7 @@
             "を"
           ],
           "answer": "に",
-          "cueVi": "Người để hỏi đi với に: 先生に 聞く"
+          "cueVi": "Người để hỏi đi với に: 先生[せんせい]に 聞[き]く"
         }
       ],
       "review": {
@@ -12083,7 +12083,7 @@
             "に"
           ],
           "answer": "に",
-          "cueVi": "着く (đến) đi với に: 大阪に 着く"
+          "cueVi": "着[つ]く (đến) đi với に: 大阪[おおさか]に 着[つ]く"
         }
       ],
       "review": {
@@ -12118,7 +12118,7 @@
             "たら"
           ],
           "answer": "ても",
-          "cueVi": "Dù bận cũng…: 忙しくても"
+          "cueVi": "Dù bận cũng…: 忙[いそが]しくても"
         }
       ],
       "review": {
@@ -12483,7 +12483,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "Hiện tượng thời tiết đang diễn ra bên ngoài (mưa rơi): 雨が 降っています"
+          "cueVi": "Hiện tượng thời tiết đang diễn ra bên ngoài (mưa rơi): 雨[あめ]が 降[ふ]っています"
         }
       ]
     },
@@ -12584,7 +12584,7 @@
             "ません"
           ],
           "answer": "ましょうか",
-          "cueVi": "Thầy Mori đề nghị giúp (để thầy viết nhé?) và Mai đáp はい、お願いします"
+          "cueVi": "Thầy Mori đề nghị giúp (để thầy viết nhé?) và Mai đáp はい、お願[ねが]いします"
         }
       ]
     },
@@ -12614,7 +12614,7 @@
             "んで"
           ],
           "answer": "って",
-          "cueVi": "曲がります → 曲がって: động từ nhóm I tận cùng り đổi sang って"
+          "cueVi": "曲[ま]がります → 曲[ま]がって: động từ nhóm I tận cùng り đổi sang って"
         }
       ]
     },
@@ -12644,7 +12644,7 @@
             "んで"
           ],
           "answer": "って",
-          "cueVi": "待ちます → 待って: nhóm I tận cùng ち đổi sang って"
+          "cueVi": "待[ま]ちます → 待[ま]って: nhóm I tận cùng ち đổi sang って"
         }
       ]
     },
@@ -12674,7 +12674,7 @@
             "った"
           ],
           "answer": "て",
-          "cueVi": "止めます → 止めて: nhóm II bỏ ます thêm て"
+          "cueVi": "止[と]めます → 止[と]めて: nhóm II bỏ ます thêm て"
         }
       ]
     },
@@ -12704,7 +12704,7 @@
             "いて"
           ],
           "answer": "して",
-          "cueVi": "話します → 話して: nhóm I tận cùng し đổi sang して"
+          "cueVi": "話[はな]します → 話[はな]して: nhóm I tận cùng し đổi sang して"
         }
       ]
     },
@@ -13113,7 +13113,7 @@
             "が"
           ],
           "answer": "に",
-          "cueVi": "Hỏi nơi đang sống: どこに 住んでいますか"
+          "cueVi": "Hỏi nơi đang sống: どこに 住[す]んでいますか"
         }
       ]
     },
@@ -13143,7 +13143,7 @@
             "いて"
           ],
           "answer": "んで",
-          "cueVi": "住みます → 住んで: nhóm I tận cùng み đổi sang んで"
+          "cueVi": "住[す]みます → 住[す]んで: nhóm I tận cùng み đổi sang んで"
         }
       ]
     },
@@ -13175,7 +13175,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "Biết cái gì: tân ngữ của 知っています dùng を"
+          "cueVi": "Biết cái gì: tân ngữ của 知[し]っています dùng を"
         }
       ]
     },
@@ -13277,7 +13277,7 @@
             "に"
           ],
           "answer": "を",
-          "cueVi": "Làm ra cái gì (tân ngữ của 作っています): を"
+          "cueVi": "Làm ra cái gì (tân ngữ của 作[つく]っています): を"
         }
       ]
     },
@@ -13595,7 +13595,7 @@
             "また"
           ],
           "answer": "まず",
-          "cueVi": "Đây là bước đầu tiên (các bước sau là 次に)"
+          "cueVi": "Đây là bước đầu tiên (các bước sau là 次[つぎ]に)"
         }
       ]
     },
@@ -13625,7 +13625,7 @@
             "いて"
           ],
           "answer": "して",
-          "cueVi": "押します → 押して: nhóm I tận cùng し đổi sang して; nối hai thao tác V1 て、V2"
+          "cueVi": "押[お]します → 押[お]して: nhóm I tận cùng し đổi sang して; nối hai thao tác V1 て、V2"
         }
       ]
     },
@@ -13698,7 +13698,7 @@
             "から"
           ],
           "answer": "て",
-          "cueVi": "Nối hai hành động liên tiếp: 起きて、ジョギングを します"
+          "cueVi": "Nối hai hành động liên tiếp: 起[お]きて、ジョギングを します"
         }
       ]
     },
@@ -13766,7 +13766,7 @@
             "が"
           ],
           "answer": "を",
-          "cueVi": "Rời khỏi ký túc xá: 寮を 出る (を chỉ điểm xuất phát)"
+          "cueVi": "Rời khỏi ký túc xá: 寮[りょう]を 出[で]る (を chỉ điểm xuất phát)"
         }
       ]
     },
@@ -13796,7 +13796,7 @@
             "が"
           ],
           "answer": "に",
-          "cueVi": "Lên tàu: 電車に 乗る (còn xuống tàu mới dùng を)"
+          "cueVi": "Lên tàu: 電車[でんしゃ]に 乗[の]る (còn xuống tàu mới dùng を)"
         }
       ]
     },
@@ -13828,7 +13828,7 @@
             "に"
           ],
           "answer": "で",
-          "cueVi": "Tính từ đuôi な nối câu bằng で (上手な → 上手で); đuôi い mới đổi sang くて"
+          "cueVi": "Tính từ đuôi な nối câu bằng で (上手[じょうず]な → 上手[じょうず]で); đuôi い mới đổi sang くて"
         }
       ]
     },
@@ -13861,7 +13861,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "Miêu tả đặc điểm cơ thể: 髪が 長い"
+          "cueVi": "Miêu tả đặc điểm cơ thể: 髪[かみ]が 長[なが]い"
         },
         {
           "choices": [
@@ -13870,7 +13870,7 @@
             "に"
           ],
           "answer": "くて",
-          "cueVi": "Tính từ đuôi い nối câu: 長い → 長くて"
+          "cueVi": "Tính từ đuôi い nối câu: 長[なが]い → 長[なが]くて"
         }
       ]
     },
@@ -13903,7 +13903,7 @@
             "に"
           ],
           "answer": "が",
-          "cueVi": "Miêu tả đặc điểm: 目が 大きい"
+          "cueVi": "Miêu tả đặc điểm: 目[め]が 大[おお]きい"
         }
       ]
     },
@@ -13940,7 +13940,7 @@
             "どこ"
           ],
           "answer": "どの",
-          "cueVi": "Phía sau là danh từ (人), nên dùng どの + N; どれ đứng một mình"
+          "cueVi": "Phía sau là danh từ (人[ひと]), nên dùng どの + N; どれ đứng một mình"
         }
       ]
     },
@@ -14302,7 +14302,7 @@
             "る"
           ],
           "answer": "ら",
-          "cueVi": "入ります → 入らない: nhóm I đổi âm cuối hàng い sang hàng あ (り → ら)"
+          "cueVi": "入[はい]ります → 入[はい]らない: nhóm I đổi âm cuối hàng い sang hàng あ (り → ら)"
         }
       ]
     },
@@ -14332,7 +14332,7 @@
             "む"
           ],
           "answer": "ま",
-          "cueVi": "飲みます → 飲まない: nhóm I đổi み → ま"
+          "cueVi": "飲[の]みます → 飲[の]まない: nhóm I đổi み → ま"
         }
       ]
     },
@@ -15065,7 +15065,7 @@
             "に"
           ],
           "answer": "は",
-          "cueVi": "Hỏi về sở thích: 趣味は 何ですか"
+          "cueVi": "Hỏi về sở thích: 趣味[しゅみ]は 何[なん]ですか"
         }
       ]
     },
@@ -15130,7 +15130,7 @@
             "が"
           ],
           "answer": "に",
-          "cueVi": "Cưỡi ngựa: 馬に 乗る (lên, cưỡi dùng に)"
+          "cueVi": "Cưỡi ngựa: 馬[うま]に 乗[の]る (lên, cưỡi dùng に)"
         }
       ]
     },
@@ -15262,7 +15262,7 @@
             "して"
           ],
           "answer": "する",
-          "cueVi": "Trước ことが できます là động từ thể từ điển: 予約する"
+          "cueVi": "Trước ことが できます là động từ thể từ điển: 予約[よやく]する"
         }
       ]
     },
@@ -15295,7 +15295,7 @@
             "った"
           ],
           "answer": "う",
-          "cueVi": "使います → 使う: dạng từ điển của nhóm I tận cùng い-ます"
+          "cueVi": "使[つか]います → 使[つか]う: dạng từ điển của nhóm I tận cùng い-ます"
         }
       ]
     },
@@ -15327,7 +15327,7 @@
             "が"
           ],
           "answer": "で",
-          "cueVi": "Phương tiện thanh toán: 現金で 払う"
+          "cueVi": "Phương tiện thanh toán: 現金[げんきん]で 払[はら]う"
         }
       ]
     },
@@ -15389,7 +15389,7 @@
             "は"
           ],
           "answer": "の",
-          "cueVi": "Trước một danh từ: N の まえに (朝ごはんの まえに)"
+          "cueVi": "Trước một danh từ: N の まえに (朝[あさ]ごはんの まえに)"
         }
       ]
     },
@@ -15747,7 +15747,7 @@
             "ない"
           ],
           "answer": "った",
-          "cueVi": "Hỏi về kinh nghiệm: V た ことが ありますか (登ります → 登った)"
+          "cueVi": "Hỏi về kinh nghiệm: V た ことが ありますか (登[のぼ]ります → 登[のぼ]った)"
         }
       ]
     },
@@ -15784,7 +15784,7 @@
             "が"
           ],
           "answer": "も",
-          "cueVi": "Chưa từng một lần nào: 一度も + dạng phủ định"
+          "cueVi": "Chưa từng một lần nào: 一度[いちど]も + dạng phủ định"
         }
       ]
     },
@@ -15878,7 +15878,7 @@
             "いた"
           ],
           "answer": "んだ",
-          "cueVi": "飲みます → 飲んだ: nhóm I tận cùng み đổi sang んだ"
+          "cueVi": "飲[の]みます → 飲[の]んだ: nhóm I tận cùng み đổi sang んだ"
         }
       ]
     },
@@ -15945,7 +15945,7 @@
             "で"
           ],
           "answer": "く",
-          "cueVi": "Tính từ đuôi い: bỏ い thêm く + なります (強い → 強く なる)"
+          "cueVi": "Tính từ đuôi い: bỏ い thêm く + なります (強[つよ]い → 強[つよ]く なる)"
         }
       ]
     },
@@ -15978,7 +15978,7 @@
             "を"
           ],
           "answer": "に",
-          "cueVi": "Tính từ đuôi な: thêm に + なります (上手 → 上手に なる)"
+          "cueVi": "Tính từ đuôi な: thêm に + なります (上手[じょうず] → 上手[じょうず]に なる)"
         }
       ]
     },
@@ -16072,7 +16072,7 @@
             "が"
           ],
           "answer": "で",
-          "cueVi": "Dùng thứ gì để cạn ly: お茶で 乾杯する (で chỉ phương tiện)"
+          "cueVi": "Dùng thứ gì để cạn ly: お茶[ちゃ]で 乾杯[かんぱい]する (で chỉ phương tiện)"
         }
       ]
     },
@@ -16481,7 +16481,7 @@
             "きれいの 花[はな]を"
           ],
           "answer": "きれいな 花[はな]を",
-          "cueVi": "きれい là tính từ đuôi な dù âm cuối nghe như い, nên trước danh từ phải có な: きれいな 花. きれい 花 bỏ mất な như cách nối của tính từ い. きれいの 花 chen の vào, mà の không nối tính từ với danh từ."
+          "cueVi": "きれい là tính từ đuôi な dù âm cuối nghe như い, nên trước danh từ phải có な: きれいな 花[はな]. きれい 花[はな] bỏ mất な như cách nối của tính từ い. きれいの 花[はな] chen の vào, mà の không nối tính từ với danh từ."
         }
       ],
       "review": {
@@ -16521,7 +16521,7 @@
             "古[ふる]いの 町[まち]"
           ],
           "answer": "古[ふる]い 町[まち]",
-          "cueVi": "古い là tính từ đuôi い: đứng ngay trước danh từ, không thêm gì ở giữa. 古いな thêm な của tính từ đuôi な, 古いの thêm の, cả hai đều thừa."
+          "cueVi": "古[ふる]い là tính từ đuôi い: đứng ngay trước danh từ, không thêm gì ở giữa. 古[ふる]いな thêm な của tính từ đuôi な, 古[ふる]いの thêm の, cả hai đều thừa."
         },
         {
           "choices": [
@@ -16530,7 +16530,7 @@
             "有名[ゆうめい]の 町[まち]"
           ],
           "answer": "有名[ゆうめい]な 町[まち]",
-          "cueVi": "有名 là tính từ đuôi な. Đừng nhầm vì viết bằng hiragana là ゆうめい, có chữ い ở cuối. Trước danh từ phải có な: 有名な 町. 有名 町 thiếu な; 有名の 町 dùng の thay cho な."
+          "cueVi": "有名[ゆうめい] là tính từ đuôi な. Đừng nhầm vì viết bằng hiragana là ゆうめい, có chữ い ở cuối. Trước danh từ phải có な: 有名[ゆうめい]な 町[まち]. 有名[ゆうめい] 町[まち] thiếu な; 有名[ゆうめい]の 町[まち] dùng の thay cho な."
         }
       ],
       "review": {
@@ -16650,7 +16650,7 @@
             "かばん 新[あたら]しいを"
           ],
           "answer": "新[あたら]しい かばんを",
-          "cueVi": "Tính từ đứng trước danh từ, tính từ い giữ nguyên: 新しい かばんを. 新しいの かばんを chen の thừa. かばん 新しいを đặt tính từ sau danh từ như tiếng Việt, còn tiếng Nhật đặt trước."
+          "cueVi": "Tính từ đứng trước danh từ, tính từ い giữ nguyên: 新[あたら]しい かばんを. 新[あたら]しいの かばんを chen の thừa. かばん 新[あたら]しいを đặt tính từ sau danh từ như tiếng Việt, còn tiếng Nhật đặt trước."
         }
       ],
       "review": {
@@ -16690,7 +16690,7 @@
             "あまり 静[しず]かくないです。"
           ],
           "answer": "あまり 静[しず]かじゃ ありません。",
-          "cueVi": "あまり đi với phủ định, và 静か là tính từ đuôi な nên phủ định là 静かじゃ ありません. あまり 静かです để あまり với câu khẳng định, nói ngược với tình huống. 静かくないです ghép くない của tính từ い vào tính từ な."
+          "cueVi": "あまり đi với phủ định, và 静[しず]か là tính từ đuôi な nên phủ định là 静[しず]かじゃ ありません. あまり 静[しず]かです để あまり với câu khẳng định, nói ngược với tình huống. 静[しず]かくないです ghép くない của tính từ い vào tính từ な."
         }
       ],
       "review": {
@@ -16812,7 +16812,7 @@
             "有名[ゆうめい]な 店[みせ]ですが、 あまり おいしいです。"
           ],
           "answer": "有名[ゆうめい]な 店[みせ]ですが、 あまり おいしくないです。",
-          "cueVi": "有名 là tính từ đuôi な nên trước 店 phải có な: 有名な 店. 有名 店 thiếu な. あまり đi với phủ định: あまり おいしくないです. あまり おいしいです để あまり với câu khẳng định."
+          "cueVi": "有名[ゆうめい] là tính từ đuôi な nên trước 店[みせ] phải có な: 有名[ゆうめい]な 店[みせ]. 有名[ゆうめい] 店[みせ] thiếu な. あまり đi với phủ định: あまり おいしくないです. あまり おいしいです để あまり với câu khẳng định."
         }
       ],
       "review": {
@@ -16882,7 +16882,7 @@
             "料理[りょうり]で 上手[じょうず]です"
           ],
           "answer": "料理[りょうり]が 上手[じょうず]です",
-          "cueVi": "Giỏi cái gì thì cái đó đi với が: 料理が 上手. 上手 là tính từ, không đi với を. で chỉ nơi làm hoặc đồ dùng, không dùng để nói giỏi việc gì."
+          "cueVi": "Giỏi cái gì thì cái đó đi với が: 料理[りょうり]が 上手[じょうず]. 上手[じょうず] là tính từ, không đi với を. で chỉ nơi làm hoặc đồ dùng, không dùng để nói giỏi việc gì."
         }
       ],
       "review": {
@@ -16922,7 +16922,7 @@
             "どんなの 飲[の]み物[もの]が 好[す]きですか。"
           ],
           "answer": "どんな 飲[の]み物[もの]が 好[す]きですか。",
-          "cueVi": "どんな đứng ngay trước 飲み物 (đồ uống) để hỏi loại nào. Thứ mình thích đi với が: 飲み物が 好きですか. 飲み物を 好きですか dùng nhầm を. どんなの 飲み物 thừa の."
+          "cueVi": "どんな đứng ngay trước 飲[の]み物[もの] (đồ uống) để hỏi loại nào. Thứ mình thích đi với が: 飲[の]み物[もの]が 好[す]きですか. 飲[の]み物[もの]を 好[す]きですか dùng nhầm を. どんなの 飲[の]み物[もの] thừa の."
         }
       ],
       "review": {
@@ -17002,7 +17002,7 @@
             "あまり わかります"
           ],
           "answer": "だいたい わかります",
-          "cueVi": "だいたい là phần lớn, hợp với việc đọc được gần hết, chỉ còn vài chữ nhầm. 少し là một ít, ít hơn nhiều so với mức thật. あまり phải đi với phủ định, không đi với わかります."
+          "cueVi": "だいたい là phần lớn, hợp với việc đọc được gần hết, chỉ còn vài chữ nhầm. 少[すこ]し là một ít, ít hơn nhiều so với mức thật. あまり phải đi với phủ định, không đi với わかります."
         }
       ],
       "review": {
@@ -17042,7 +17042,7 @@
             "あまり わかります"
           ],
           "answer": "あまり わかりません",
-          "cueVi": "あまり わかりません là không hiểu lắm, khớp việc Mai vẫn hiểu được vài câu ngắn. 全然 わかりません là hoàn toàn không hiểu, sai với tình huống. あまり わかります để あまり với câu khẳng định, mà あまり phải đi với phủ định."
+          "cueVi": "あまり わかりません là không hiểu lắm, khớp việc Mai vẫn hiểu được vài câu ngắn. 全然[ぜんぜん] わかりません là hoàn toàn không hiểu, sai với tình huống. あまり わかります để あまり với câu khẳng định, mà あまり phải đi với phủ định."
         }
       ],
       "review": {
@@ -17111,7 +17111,7 @@
             "あした 試験[しけん]が ありませんから、 カラオケは ちょっと……。"
           ],
           "answer": "あした 試験[しけん]が ありますから、 カラオケは ちょっと……。",
-          "cueVi": "試験が あります: thứ \"có\" đi với が, rồi から đứng ở cuối vế lý do. 試験を ありますから dùng sai trợ từ với あります. から あした 試験が あります đặt から ở đầu như chữ \"vì\" tiếng Việt, sai vị trí. 試験が ありませんから nói không có kỳ thi, trái với tình huống."
+          "cueVi": "試験[しけん]が あります: thứ \"có\" đi với が, rồi から đứng ở cuối vế lý do. 試験[しけん]を ありますから dùng sai trợ từ với あります. から あした 試験[しけん]が あります đặt から ở đầu như chữ \"vì\" tiếng Việt, sai vị trí. 試験[しけん]が ありませんから nói không có kỳ thi, trái với tình huống."
         }
       ],
       "review": {
@@ -17178,7 +17178,7 @@
             "誰[だれ]が いますか。"
           ],
           "answer": "何[なに]が いますか。",
-          "cueVi": "Hỏi có con vật nào thì dùng 何が います: con vật đi với います. 何が ありますか hỏi đồ vật, cây cối. 誰が いますか hỏi người."
+          "cueVi": "Hỏi có con vật nào thì dùng 何[なに]が います: con vật đi với います. 何[なに]が ありますか hỏi đồ vật, cây cối. 誰[だれ]が いますか hỏi người."
         }
       ],
       "review": {
@@ -17219,7 +17219,7 @@
             "ベッドや 机[つくえ]などを"
           ],
           "answer": "ベッドや 机[つくえ]などが",
-          "cueVi": "ベッドや 机など kể giường, bàn làm ví dụ, ngầm hiểu là còn thứ khác. Đồ có trong phòng thì đi với が trước あります. に đứng sau nơi chốn (部屋に), không đứng sau đồ vật. を không đi với あります."
+          "cueVi": "ベッドや 机[つくえ]など kể giường, bàn làm ví dụ, ngầm hiểu là còn thứ khác. Đồ có trong phòng thì đi với が trước あります. に đứng sau nơi chốn (部屋[へや]に), không đứng sau đồ vật. を không đi với あります."
         }
       ],
       "review": {
@@ -17259,7 +17259,7 @@
             "コンビニの 上[うえ]に ありますよ。"
           ],
           "answer": "パン屋[や]と コンビニの 間[あいだ]に ありますよ。",
-          "cueVi": "Quán nằm giữa hai cửa hàng nên dùng 間: AとBの 間に. Ba cửa hàng nằm ngang nhau nên quán không ở 後ろ (phía sau) tiệm bánh mì. Cả ba đều ở tầng trệt nên quán không ở 上 (phía trên) cửa hàng tiện lợi."
+          "cueVi": "Quán nằm giữa hai cửa hàng nên dùng 間[あいだ]: AとBの 間[あいだ]に. Ba cửa hàng nằm ngang nhau nên quán không ở 後[うし]ろ (phía sau) tiệm bánh mì. Cả ba đều ở tầng trệt nên quán không ở 上[うえ] (phía trên) cửa hàng tiện lợi."
         }
       ],
       "review": {
@@ -17299,7 +17299,7 @@
             "ホッチキスを ですか。 あの 箱[はこ]の 中[なか]です。"
           ],
           "answer": "ホッチキスですか。 あの 箱[はこ]の 中[なか]です。",
-          "cueVi": "ホッチキスですか nhắc lại thứ Mai vừa hỏi cho chắc, rồi thầy nói chỗ để. ホッチキスは 何ですか hỏi \"cái dập ghim là gì\", trong khi thầy biết rõ đó là gì. ホッチキスを ですか thừa を: Mai hỏi ホッチキスは どこですか, không có を."
+          "cueVi": "ホッチキスですか nhắc lại thứ Mai vừa hỏi cho chắc, rồi thầy nói chỗ để. ホッチキスは 何[なん]ですか hỏi \"cái dập ghim là gì\", trong khi thầy biết rõ đó là gì. ホッチキスを ですか thừa を: Mai hỏi ホッチキスは どこですか, không có を."
         }
       ],
       "review": {
@@ -17396,7 +17396,7 @@
             "かぎは 棚[たな]の 中[なか]の 箱[はこ]の 上[うえ]に あります。"
           ],
           "answer": "かぎは 棚[たな]の 上[うえ]の 箱[はこ]の 中[なか]に あります。",
-          "cueVi": "Chìa khóa trong hộp, hộp trên kệ: 棚の 上の 箱の 中に. います dùng cho người và con vật, chìa khóa là đồ vật nên dùng あります. Nói đồ vật ở đâu thì dùng に, không dùng で. 棚の 中の 箱の 上 là hộp nằm trong kệ, chìa khóa nằm trên nắp hộp: không đúng chỗ Mai đã cất."
+          "cueVi": "Chìa khóa trong hộp, hộp trên kệ: 棚[たな]の 上[うえ]の 箱[はこ]の 中[なか]に. います dùng cho người và con vật, chìa khóa là đồ vật nên dùng あります. Nói đồ vật ở đâu thì dùng に, không dùng で. 棚[たな]の 中[なか]の 箱[はこ]の 上[うえ] là hộp nằm trong kệ, chìa khóa nằm trên nắp hộp: không đúng chỗ Mai đã cất."
         }
       ],
       "review": {
@@ -17466,7 +17466,7 @@
             "四人[よにん] あります"
           ],
           "answer": "四人[よにん] います",
-          "cueVi": "Bốn người là 四人（よにん） và đi với います. よっつ đếm đồ vật, không đếm người. あります dùng cho đồ vật, không dùng cho người."
+          "cueVi": "Bốn người là 四人[よにん]（よにん） và đi với います. よっつ đếm đồ vật, không đếm người. あります dùng cho đồ vật, không dùng cho người."
         }
       ],
       "review": {
@@ -17506,7 +17506,7 @@
             "りんごが ふたつ"
           ],
           "answer": "りんごを ふたつ",
-          "cueVi": "Thứ được mua đi với を: りんごを. Số lượng đứng ngay sau đó, không thêm trợ từ: りんごを ふたつ 買いました. ふたつを thừa を. りんごが sai trợ từ: 買います đi với を."
+          "cueVi": "Thứ được mua đi với を: りんごを. Số lượng đứng ngay sau đó, không thêm trợ từ: りんごを ふたつ 買[か]いました. ふたつを thừa を. りんごが sai trợ từ: 買[か]います đi với を."
         }
       ],
       "review": {
@@ -17546,7 +17546,7 @@
             "一週間[いっしゅうかん]を 一回[いっかい]"
           ],
           "answer": "一週間[いっしゅうかん]に 一回[いっかい]",
-          "cueVi": "Khoảng thời gian + に + số lần: 一週間に 一回 là một tuần một lần. 一週間 一回に đặt に sai chỗ, sau số lần. 一週間を 一回 dùng nhầm を thay cho に."
+          "cueVi": "Khoảng thời gian + に + số lần: 一週間[いっしゅうかん]に 一回[いっかい] là một tuần một lần. 一週間[いっしゅうかん] 一回[いっかい]に đặt に sai chỗ, sau số lần. 一週間[いっしゅうかん]を 一回[いっかい] dùng nhầm を thay cho に."
         }
       ],
       "review": {
@@ -17613,7 +17613,7 @@
             "月曜日[げつようび]と 木曜日[もくようび]だけです。 三時[さんじ]ぐらい 勉強[べんきょう]します。"
           ],
           "answer": "月曜日[げつようび]と 木曜日[もくようび]だけです。 三時間[さんじかん]ぐらい 勉強[べんきょう]します。",
-          "cueVi": "だけ là \"chỉ\": chỉ thứ Hai và thứ Năm. ぐらい là \"khoảng\": khoảng ba tiếng. Câu đổi chỗ hai từ này nói \"chỉ ba tiếng\", trong khi Mai chỉ ước chừng. 三時 là 3 giờ trên đồng hồ, còn ba tiếng là 三時間."
+          "cueVi": "だけ là \"chỉ\": chỉ thứ Hai và thứ Năm. ぐらい là \"khoảng\": khoảng ba tiếng. Câu đổi chỗ hai từ này nói \"chỉ ba tiếng\", trong khi Mai chỉ ước chừng. 三時[さんじ] là 3 giờ trên đồng hồ, còn ba tiếng là 三時間[さんじかん]."
         }
       ],
       "use": "checkpoint",
@@ -17654,7 +17654,7 @@
             "パソコンが 二人[ふたり]と 紙[かみ]が 四枚[よんまい] あります。"
           ],
           "answer": "パソコンが 二台[にだい]と 紙[かみ]が 四枚[よんまい] あります。",
-          "cueVi": "Máy móc đếm bằng 台: パソコンが 二台. Vật mỏng, phẳng như giấy đếm bằng 枚: 紙が 四枚. 二枚・四台 dùng nhầm từ đếm của thứ này cho thứ kia. 二人 chỉ đếm người."
+          "cueVi": "Máy móc đếm bằng 台[だい]: パソコンが 二台[にだい]. Vật mỏng, phẳng như giấy đếm bằng 枚[まい]: 紙[かみ]が 四枚[よんまい]. 二枚[にまい]・四台[よんだい] dùng nhầm từ đếm của thứ này cho thứ kia. 二人[ふたり] chỉ đếm người."
         }
       ],
       "use": "checkpoint",
@@ -17695,7 +17695,7 @@
             "簡単[かんたん]かったです"
           ],
           "answer": "簡単[かんたん]でした",
-          "cueVi": "Kể lại chuyện hôm qua thì dùng 簡単でした. 簡単です là nói bây giờ, không khớp với câu hỏi どうでしたか. 簡単かったです chia sai: 簡単 là tính từ đuôi な, không phải đuôi い."
+          "cueVi": "Kể lại chuyện hôm qua thì dùng 簡単[かんたん]でした. 簡単[かんたん]です là nói bây giờ, không khớp với câu hỏi どうでしたか. 簡単[かんたん]かったです chia sai: 簡単[かんたん] là tính từ đuôi な, không phải đuôi い."
         }
       ],
       "review": {
@@ -17775,7 +17775,7 @@
             "黒[くろ]い かばんの ほうが 軽[かる]いです。"
           ],
           "answer": "赤[あか]い かばんの ほうが 軽[かる]いです。",
-          "cueVi": "Cái nào nhẹ hơn thì cái đó đứng trước の ほうが: 赤い かばんの ほうが 軽いです. 黒い かばんの ほうが và 赤い かばんより 黒い かばんが đều nói cặp đen nhẹ hơn."
+          "cueVi": "Cái nào nhẹ hơn thì cái đó đứng trước の ほうが: 赤[あか]い かばんの ほうが 軽[かる]いです. 黒[くろ]い かばんの ほうが và 赤[あか]い かばんより 黒[くろ]い かばんが đều nói cặp đen nhẹ hơn."
         }
       ],
       "review": {
@@ -17815,7 +17815,7 @@
             "いちばん 紅茶[こうちゃ]の 好[す]きです。"
           ],
           "answer": "紅茶[こうちゃ]が いちばん 好[す]きです。",
-          "cueVi": "Thứ thích nhất đi với が, rồi いちばん + tính từ: 紅茶が いちばん 好きです. 紅茶を dùng nhầm を. いちばん 紅茶の dùng の thay cho が và đặt いちばん xa 好き."
+          "cueVi": "Thứ thích nhất đi với が, rồi いちばん + tính từ: 紅茶[こうちゃ]が いちばん 好[す]きです. 紅茶[こうちゃ]を dùng nhầm を. いちばん 紅茶[こうちゃ]の dùng の thay cho が và đặt いちばん xa 好[す]き."
         }
       ],
       "review": {
@@ -17881,7 +17881,7 @@
             "電車[でんしゃ]は バスから ずっと 速[はや]いです。"
           ],
           "answer": "電車[でんしゃ]は バスより ずっと 速[はや]いです。",
-          "cueVi": "Thứ làm mốc so đứng trước より (バスより), chênh nhiều thêm ずっと. バスは 電車より đảo ngược thành xe buýt nhanh hơn; バスから dùng sai trợ từ: から nêu điểm xuất phát, không nêu thứ để so sánh."
+          "cueVi": "Thứ làm mốc so đứng trước より (バスより), chênh nhiều thêm ずっと. バスは 電車[でんしゃ]より đảo ngược thành xe buýt nhanh hơn; バスから dùng sai trợ từ: から nêu điểm xuất phát, không nêu thứ để so sánh."
         }
       ],
       "review": {
@@ -17921,7 +17921,7 @@
             "楽[たの]しくなかったですが、 天気[てんき]は よかったです。"
           ],
           "answer": "楽[たの]しかったですが、 天気[てんき]は よくなかったです。",
-          "cueVi": "楽しい đổi quá khứ thành 楽しかった, phủ định quá khứ của いい là よくなかった. 楽しいでした ghép sai でした vào tính từ đuôi い; 楽しくなかった・よかった đảo ngược cả hai nhận xét."
+          "cueVi": "楽[たの]しい đổi quá khứ thành 楽[たの]しかった, phủ định quá khứ của いい là よくなかった. 楽[たの]しいでした ghép sai でした vào tính từ đuôi い; 楽[たの]しくなかった・よかった đảo ngược cả hai nhận xét."
         }
       ],
       "use": "checkpoint",
@@ -17962,7 +17962,7 @@
             "きれいな 傘[かさ]のを ください。"
           ],
           "answer": "きれいなのを ください。",
-          "cueVi": "Tính từ đuôi な (きれい) giữ な trước の thay cho danh từ: きれいなの. きれいの bỏ mất な; きれいな 傘の đã giữ danh từ 傘 nên không thêm の."
+          "cueVi": "Tính từ đuôi な (きれい) giữ な trước の thay cho danh từ: きれいなの. きれいの bỏ mất な; きれいな 傘[かさ]の đã giữ danh từ 傘[かさ] nên không thêm の."
         }
       ],
       "use": "checkpoint",
@@ -18003,7 +18003,7 @@
             "新[あたら]しい かばんが 欲[ほ]しくないです"
           ],
           "answer": "新[あたら]しい かばんが 欲[ほ]しいです",
-          "cueVi": "Món đồ muốn có đi với trợ từ が trước 欲しいです. かばんを 欲しいです dùng sai を; 欲しくないです lại nói không muốn có."
+          "cueVi": "Món đồ muốn có đi với trợ từ が trước 欲[ほ]しいです. かばんを 欲[ほ]しいです dùng sai を; 欲[ほ]しくないです lại nói không muốn có."
         }
       ],
       "review": {
@@ -18043,7 +18043,7 @@
             "読[よ]みたいじゃ ありません"
           ],
           "answer": "読[よ]みたくないです",
-          "cueVi": "Không muốn làm dùng 読みたくないです. 読みたいです là muốn đọc; 読みたいじゃありません chia phủ định sai vì たい chia như tính từ đuôi い."
+          "cueVi": "Không muốn làm dùng 読[よ]みたくないです. 読[よ]みたいです là muốn đọc; 読[よ]みたいじゃありません chia phủ định sai vì たい chia như tính từ đuôi い."
         }
       ],
       "review": {
@@ -18109,7 +18109,7 @@
             "何[なに]が 飲[の]みませんか。"
           ],
           "answer": "何[なに]か 飲[の]みませんか。",
-          "cueVi": "何か là \"gì đó\", dùng khi rủ mà chưa chọn món cụ thể. どこか là \"đâu đó\", chỉ nơi chốn, không phải thứ để uống. 何が không hợp: thứ mình uống không đi với が trước 飲みませんか."
+          "cueVi": "何[なに]か là \"gì đó\", dùng khi rủ mà chưa chọn món cụ thể. どこか là \"đâu đó\", chỉ nơi chốn, không phải thứ để uống. 何[なに]が không hợp: thứ mình uống không đi với が trước 飲[の]みませんか."
         }
       ],
       "review": {
@@ -18149,7 +18149,7 @@
             "お 家族[かぞく]は 元気[げんき]です"
           ],
           "answer": "家族[かぞく]は 元気[げんき]です",
-          "cueVi": "Nói về gia đình mình thì bỏ ご và お: 家族は 元気です. ご家族は お元気ですか là hỏi lịch sự về nhà người khác. お家族 không ai nói: 家族 chỉ đi với ご."
+          "cueVi": "Nói về gia đình mình thì bỏ ご và お: 家族[かぞく]は 元気[げんき]です. ご家族[かぞく]は お元気[げんき]ですか là hỏi lịch sự về nhà người khác. お家族[かぞく] không ai nói: 家族[かぞく] chỉ đi với ご."
         }
       ],
       "review": {
@@ -18189,7 +18189,7 @@
             "時計[とけい]が 欲[ほ]しいです。 パソコンは 欲[ほ]しくないです。"
           ],
           "answer": "時計[とけい]は 欲[ほ]しくないです。 パソコンが 欲[ほ]しいです。",
-          "cueVi": "Phủ định của 欲しい là 欲しくない, món muốn có đi với が: パソコンが 欲しいです. 欲しいじゃ ありません chia sai như tính từ đuôi な và パソコンを dùng sai を; 時計が 欲しい・パソコンは 欲しくない đảo ngược hai món."
+          "cueVi": "Phủ định của 欲[ほ]しい là 欲[ほ]しくない, món muốn có đi với が: パソコンが 欲[ほ]しいです. 欲[ほ]しいじゃ ありません chia sai như tính từ đuôi な và パソコンを dùng sai を; 時計[とけい]が 欲[ほ]しい・パソコンは 欲[ほ]しくない đảo ngược hai món."
         }
       ],
       "use": "checkpoint",
@@ -18231,7 +18231,7 @@
             "図書館[としょかん]で 日本語[にほんご]の 勉強[べんきょう]に 行[い]きたいです。"
           ],
           "answer": "図書館[としょかん]へ 日本語[にほんご]の 勉強[べんきょう]に 行[い]きたいです。",
-          "cueVi": "Bỏ します trong 日本語を 勉強します thì đổi を thành の rồi thêm に: 日本語の 勉強に; nơi đến dùng へ. 日本語を 勉強に giữ sai を; 図書館で dùng sai で cho điểm đến của 行きます."
+          "cueVi": "Bỏ します trong 日本語[にほんご]を 勉強[べんきょう]します thì đổi を thành の rồi thêm に: 日本語[にほんご]の 勉強[べんきょう]に; nơi đến dùng へ. 日本語[にほんご]を 勉強[べんきょう]に giữ sai を; 図書館[としょかん]で dùng sai で cho điểm đến của 行[い]きます."
         }
       ],
       "use": "checkpoint",
@@ -18272,7 +18272,7 @@
             "帰[かえ]りて"
           ],
           "answer": "帰[かえ]って",
-          "cueVi": "帰ります thuộc nhóm 1 nên âm り trước ます đổi thành って: 帰って. 帰て và 帰りて chia nhầm như nhóm 2 hoặc giữ nguyên り."
+          "cueVi": "帰[かえ]ります thuộc nhóm 1 nên âm り trước ます đổi thành って: 帰[かえ]って. 帰[かえ]て và 帰[かえ]りて chia nhầm như nhóm 2 hoặc giữ nguyên り."
         }
       ],
       "review": {
@@ -18312,7 +18312,7 @@
             "見[み]て"
           ],
           "answer": "見[み]て",
-          "cueVi": "見ます thuộc nhóm 2: chỉ bỏ ます rồi thêm て, thành 見て. 見んで và 見って chia theo kiểu của một số động từ nhóm 1."
+          "cueVi": "見[み]ます thuộc nhóm 2: chỉ bỏ ます rồi thêm て, thành 見[み]て. 見[み]んで và 見[み]って chia theo kiểu của một số động từ nhóm 1."
         }
       ],
       "review": {
@@ -18378,7 +18378,7 @@
             "見[み]せています"
           ],
           "answer": "見[み]せてください",
-          "cueVi": "見せてください nhờ nhân viên cho xem. 見せましょうか là người nói đề nghị cho người kia xem; 見せています là kể việc đang cho xem."
+          "cueVi": "見[み]せてください nhờ nhân viên cho xem. 見[み]せましょうか là người nói đề nghị cho người kia xem; 見[み]せています là kể việc đang cho xem."
         }
       ],
       "review": {
@@ -18458,7 +18458,7 @@
             "手伝[てつだ]ってください。"
           ],
           "answer": "手伝[てつだ]いましょうか。",
-          "cueVi": "手伝いましょうか là đề nghị giúp. 手伝ってください nhờ người kia giúp; 手伝っています nói mình đang giúp, không phải đề nghị."
+          "cueVi": "手伝[てつだ]いましょうか là đề nghị giúp. 手伝[てつだ]ってください nhờ người kia giúp; 手伝[てつだ]っています nói mình đang giúp, không phải đề nghị."
         }
       ],
       "review": {
@@ -18498,7 +18498,7 @@
             "バスを 来[き]ましたよ。"
           ],
           "answer": "バスが 来[き]ましたよ。",
-          "cueVi": "Báo sự việc vừa nhìn thấy trước mắt dùng が: バスが 来ましたよ. バスで 来ました nghĩa là mình đã đi đến bằng xe buýt; 来ます không đi với を."
+          "cueVi": "Báo sự việc vừa nhìn thấy trước mắt dùng が: バスが 来[き]ましたよ. バスで 来[き]ました nghĩa là mình đã đi đến bằng xe buýt; 来[き]ます không đi với を."
         }
       ],
       "review": {
@@ -18565,7 +18565,7 @@
             "すぐ 起[お]いてください。"
           ],
           "answer": "すぐ 起[お]きてください。",
-          "cueVi": "起きます trông giống nhóm 1 nhưng thuộc nhóm 2: chỉ bỏ ます rồi thêm て, thành 起きて. 起いて là chia theo nhóm 1. 起きましょうか là \"mình dậy nhé\", không phải bảo người kia dậy."
+          "cueVi": "起[お]きます trông giống nhóm 1 nhưng thuộc nhóm 2: chỉ bỏ ます rồi thêm て, thành 起[お]きて. 起[お]いて là chia theo nhóm 1. 起[お]きましょうか là \"mình dậy nhé\", không phải bảo người kia dậy."
         }
       ],
       "use": "checkpoint",
@@ -18606,7 +18606,7 @@
             "エアコンを 消[け]しましょうか。"
           ],
           "answer": "エアコンを つけましょうか。",
-          "cueVi": "つけましょうか là chủ động đề nghị bật điều hòa. つけてください lại nhờ khách bật giúp; 消しましょうか là đề nghị tắt đi, trái với lúc trời đang nóng."
+          "cueVi": "つけましょうか là chủ động đề nghị bật điều hòa. つけてください lại nhờ khách bật giúp; 消[け]しましょうか là đề nghị tắt đi, trái với lúc trời đang nóng."
         }
       ],
       "use": "checkpoint",

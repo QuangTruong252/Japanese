@@ -264,7 +264,7 @@
           ]
         },
         {
-          "jp": "私[わたし]は 息子[むすこ]に おもちゃを 直[なお]して やりました。",
+          "jp": "私[わたし]は 息子[むすこ]の おもちゃを 直[なお]して やりました。",
           "marks": [
             {
               "text": "おもちゃを 直[なお]して",
@@ -284,9 +284,8 @@
               "noun": "私[わたし]"
             },
             {
-              "role": "ni-receiver",
-              "noun": "息子[むすこ]",
-              "predicate": "直[なお]して やりました"
+              "role": "no-noun",
+              "noun": "息子[むすこ]"
             }
           ]
         }
@@ -327,7 +326,7 @@
             }
           },
           {
-            "text": "て やります nghe kiểu bề trên. Chỉ nên dùng khi nói về con cháu trong nhà hay thú nuôi.",
+            "text": "て やります nghe kiểu bề trên. Chỉ nên dùng khi nói về em nhỏ, con cháu trong nhà hay thú nuôi.",
             "example": {
               "jp": "娘[むすめ]に 絵本[えほん]を 読[よ]んで やりました。",
               "vi": "Tôi đọc sách tranh cho con gái."

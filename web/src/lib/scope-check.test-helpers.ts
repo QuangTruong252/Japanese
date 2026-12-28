@@ -427,7 +427,13 @@ export async function knownSentences(
 
 const CHOICE_POSITION = /(?:câu|phương án|lựa chọn) (?:đầu|cuối|thứ (?:nhất|hai|ba|tư))(?! (?:tiên|tuần|tháng))|hai (?:câu|phương án) (?:kia|còn lại)/iu;
 
+function checkReadingsShown(id: string, text: string | undefined): void {
+  const bare = (text ?? '').match(/[\u4e00-\u9fff々]+(?![\u4e00-\u9fff々]|\[)/gu)?.filter((kanji) => kanji !== '何') ?? [];
+  assert.deepEqual(bare, [], `${id}: lời giải thích có chữ Hán chưa ghi cách đọc`);
+}
+
 export function checkFill(drill: FillDrill, known: Set<string>): void {
+  for (const { cueVi } of drill.blanks) checkReadingsShown(drill.id, cueVi);
   for (const { cueVi } of drill.blanks) assert.doesNotMatch(cueVi ?? '', CHOICE_POSITION, `${drill.id}: cueVi chỉ phương án theo vị trí, trong khi màn học xáo thứ tự`);
   const used = new Set([...drill.lines.map((l) => l.jp).join('').matchAll(/\{(\d+)\}/gu)].map((m) => Number(m[1])));
   assert.equal(used.size, drill.blanks.length, `${drill.id}: số {n} khác số blanks`);
@@ -550,7 +556,8 @@ export async function comprehensionLines(item: ComprehensionItem): Promise<{ spe
 export function checkComprehensionOptions(item: ComprehensionItem, publicDir: string): void {
   assert.ok(item.questionVi.trim(), `${item.id}: thiếu questionVi`);
   assert.ok(item.explanationVi?.trim(), `${item.id}: thiếu explanationVi`);
-  assert.ok(item.explanationVi!.length <= 200, `${item.id}: explanationVi quá dài`);
+  assert.ok(item.explanationVi!.replace(/\[[^\]]*\]/gu, '').length <= 200, `${item.id}: explanationVi quá dài`);
+  checkReadingsShown(item.id, item.explanationVi);
   if (item.mode === 'number') {
     assert.equal(item.options, undefined, `${item.id}: number không có options`);
     assert.equal(item.answerId, undefined, `${item.id}: number không có answerId`);

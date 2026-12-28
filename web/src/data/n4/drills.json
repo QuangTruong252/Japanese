@@ -32,7 +32,7 @@
             "熱[ねつ]が ありませんでしたんです。"
           ],
           "answer": "熱[ねつ]が あったんです。",
-          "cueVi": "Giải thích lý do của chuyện đã qua: V thể thường quá khứ + んです (あった+んです). 熱が あります là đang sốt ngay lúc này, trái với tình huống đã hết sốt; ありませんでしたんです sai vì んです phải đi với thể thường (なかった), và nghĩa cũng thành \"không sốt\"."
+          "cueVi": "Giải thích lý do của chuyện đã qua: V thể thường quá khứ + んです (あった+んです). 熱[ねつ]が あります là đang sốt ngay lúc này, trái với tình huống đã hết sốt; ありませんでしたんです sai vì んです phải đi với thể thường (なかった), và nghĩa cũng thành \"không sốt\"."
         }
       ],
       "review": {
@@ -72,7 +72,7 @@
             "試験[しけん]だんです。"
           ],
           "answer": "試験[しけん]なんです。",
-          "cueVi": "Danh từ + なんです (試験+な+んです). Bỏ な (試験んです) hoặc thêm だ (試験だんです) đều sai: trước んです, danh từ và tính từ な phải đi với な."
+          "cueVi": "Danh từ + なんです (試験[しけん]+な+んです). Bỏ な (試験[しけん]んです) hoặc thêm だ (試験[しけん]だんです) đều sai: trước んです, danh từ và tính từ な phải đi với な."
         }
       ],
       "review": {
@@ -147,7 +147,7 @@
             "来[き]ましたんですか。"
           ],
           "answer": "来[き]たんですか。",
-          "cueVi": "Hỏi lý do của việc đã xảy ra: V thể thường quá khứ + んですか (来た+んですか). 来るんですか là hỏi lý do của chuyến đi sắp tới, nhưng Mai đã ở Nhật rồi; 来ましたんですか sai vì んですか phải đi với thể thường."
+          "cueVi": "Hỏi lý do của việc đã xảy ra: V thể thường quá khứ + んですか (来[き]た+んですか). 来[く]るんですか là hỏi lý do của chuyến đi sắp tới, nhưng Mai đã ở Nhật rồi; 来[き]ましたんですか sai vì んですか phải đi với thể thường."
         }
       ],
       "review": {
@@ -182,7 +182,7 @@
             "んですか"
           ],
           "answer": "んですが",
-          "cueVi": "Kể hoàn cảnh trước rồi mới xin phép: V thể thường + んですが、〜 (行く+んですが). 行くですが thiếu ん nên sai; 行くんですか biến vế đầu thành câu hỏi trong khi Mai đang kể về mình chứ không hỏi thầy."
+          "cueVi": "Kể hoàn cảnh trước rồi mới xin phép: V thể thường + んですが、〜 (行[い]く+んですが). 行[い]くですが thiếu ん nên sai; 行[い]くんですか biến vế đầu thành câu hỏi trong khi Mai đang kể về mình chứ không hỏi thầy."
         }
       ],
       "review": {
@@ -244,7 +244,7 @@
             "見[み]て いただきませんか。"
           ],
           "answer": "見[み]て いただけませんか。",
-          "cueVi": "Nhờ thầy xem giúp: 見て いただけませんか. 見て あげましょうか là đề nghị mình xem giúp người khác. 見て いただきませんか không dùng để nhờ chính người nghe (chữ け, không phải き)."
+          "cueVi": "Nhờ thầy xem giúp: 見[み]て いただけませんか. 見[み]て あげましょうか là đề nghị mình xem giúp người khác. 見[み]て いただきませんか không dùng để nhờ chính người nghe (chữ け, không phải き)."
         }
       ],
       "review": {
@@ -310,7 +310,7 @@
             "置[お]いて いますか。"
           ],
           "answer": "置[お]いたら いいですか。",
-          "cueVi": "Hỏi xin lời khuyên: từ để hỏi + V たら いいですか (どこに 置いたら いいですか). 置きたいですか là hỏi chị Ookawa muốn để xe ở đâu; 置いて いますか là hỏi chị đang để xe ở đâu, cả hai đều không hỏi Mai nên để ở đâu."
+          "cueVi": "Hỏi xin lời khuyên: từ để hỏi + V たら いいですか (どこに 置[お]いたら いいですか). 置[お]きたいですか là hỏi chị Ookawa muốn để xe ở đâu; 置[お]いて いますか là hỏi chị đang để xe ở đâu, cả hai đều không hỏi Mai nên để ở đâu."
         }
       ],
       "review": {
@@ -417,7 +417,7 @@
             "野球[やきゅう]で あまり わからないんです。"
           ],
           "answer": "野球[やきゅう]は あまり わからないんです。",
-          "cueVi": "Nhắc lại bóng chày để nói riêng về nó: 野球は あまり わからないんです. に và で đều không đi với thứ mình không hiểu."
+          "cueVi": "Nhắc lại bóng chày để nói riêng về nó: 野球[やきゅう]は あまり わからないんです. に và で đều không đi với thứ mình không hiểu."
         }
       ],
       "review": {
@@ -458,7 +458,7 @@
             "すしを 好[す]きです。 でも、 牛[ぎゅう]どんを あまり 好[す]きじゃ ないんです。"
           ],
           "answer": "すしが 好[す]きです。 でも、 牛[ぎゅう]どんは あまり 好[す]きじゃ ないんです。",
-          "cueVi": "すしが 好きです trả lời mình thích món nào. Cơm bò thì ngược lại, không thích, nên nói riêng bằng は: 牛どんは. も là \"cũng\", không hợp khi hai món trái nhau. Bản còn lại sai vì trong câu này món mình thích không đi với を."
+          "cueVi": "すしが 好[す]きです trả lời mình thích món nào. Cơm bò thì ngược lại, không thích, nên nói riêng bằng は: 牛[ぎゅう]どんは. も là \"cũng\", không hợp khi hai món trái nhau. Bản còn lại sai vì trong câu này món mình thích không đi với を."
         }
       ],
       "review": {
@@ -499,7 +499,7 @@
             "どこへ 行[い]きたいですか。"
           ],
           "answer": "どこへ 行[い]ったら いいですか。",
-          "cueVi": "Hỏi mình nên đi đâu để tìm ô: どこへ 行ったら いいですか. どこへ 行っても いいですか hỏi có được đi bất cứ đâu không. どこへ 行きたいですか hỏi nhân viên muốn đi đâu."
+          "cueVi": "Hỏi mình nên đi đâu để tìm ô: どこへ 行[い]ったら いいですか. どこへ 行[い]っても いいですか hỏi có được đi bất cứ đâu không. どこへ 行[い]きたいですか hỏi nhân viên muốn đi đâu."
         }
       ],
       "review": {
@@ -543,7 +543,7 @@
             "食[た]べて います"
           ],
           "answer": "食[た]べられます",
-          "cueVi": "食べる là động từ nhóm 2: bỏ る, thêm られる thành 食べられます, đi với が. 食べます và 食べました đi với を, đặt が trước chúng thì sai; 食べて います cũng không đi với が và không hỏi khả năng."
+          "cueVi": "食[た]べる là động từ nhóm 2: bỏ る, thêm られる thành 食[た]べられます, đi với が. 食[た]べます và 食[た]べました đi với を, đặt が trước chúng thì sai; 食[た]べて います cũng không đi với が và không hỏi khả năng."
         }
       ],
       "review": {
@@ -614,7 +614,7 @@
             "聞[き]こえません"
           ],
           "answer": "聞[き]こえます",
-          "cueVi": "Tiếng đàn tự lọt vào tai nên dùng 聞こえます. 聞けます là có thể nghe, còn ở đây tiếng đàn đang tự đến tai. 聞きます là chủ động nghe và đi với を. 聞こえません là không nghe thấy, trái với việc Mai đang nghe thấy."
+          "cueVi": "Tiếng đàn tự lọt vào tai nên dùng 聞[き]こえます. 聞[き]けます là có thể nghe, còn ở đây tiếng đàn đang tự đến tai. 聞[き]きます là chủ động nghe và đi với を. 聞[き]こえません là không nghe thấy, trái với việc Mai đang nghe thấy."
         }
       ],
       "review": {
@@ -661,7 +661,7 @@
             "見[み]ませんでした"
           ],
           "answer": "見[み]えません",
-          "cueVi": "Đứng xa nên chữ không hiện rõ trong tầm mắt dùng 見えません (đi với はっきり). 見られません (thể khả năng phủ định của 見る) dùng khi không có dịp, vé hay điều kiện để xem; 見ません là chủ động không xem; 見ませんでした là quá khứ (đã không xem)."
+          "cueVi": "Đứng xa nên chữ không hiện rõ trong tầm mắt dùng 見[み]えません (đi với はっきり). 見[み]られません (thể khả năng phủ định của 見[み]る) dùng khi không có dịp, vé hay điều kiện để xem; 見[み]ません là chủ động không xem; 見[み]ませんでした là quá khứ (đã không xem)."
         }
       ],
       "review": {
@@ -707,7 +707,7 @@
             "できませんでした"
           ],
           "answer": "できました",
-          "cueVi": "Nói một nơi mới mở hoặc xây xong rồi dùng N が できました. できます là tương lai (sắp có), trái với việc đã mở cửa tuần trước; 建てました là tha động từ (ai đó xây nhà, đi với を chứ không đi với 喫茶店が); できませんでした là phủ định quá khứ (đã không mở/không xong)."
+          "cueVi": "Nói một nơi mới mở hoặc xây xong rồi dùng N が できました. できます là tương lai (sắp có), trái với việc đã mở cửa tuần trước; 建[た]てました là tha động từ (ai đó xây nhà, đi với を chứ không đi với 喫茶店[きっさてん]が); できませんでした là phủ định quá khứ (đã không mở/không xong)."
         }
       ],
       "review": {
@@ -754,7 +754,7 @@
             "できません"
           ],
           "answer": "できます",
-          "cueVi": "Món ăn sắp làm xong dùng ごはんが できます (đi với もうすぐ). できました là đã xong rồi, trái với việc bảo chị chờ một chút; 作ります đi với を (ごはんを 作ります) chứ không đi với が; できません là không làm được/không xong, trái với もうすぐ."
+          "cueVi": "Món ăn sắp làm xong dùng ごはんが できます (đi với もうすぐ). できました là đã xong rồi, trái với việc bảo chị chờ một chút; 作[つく]ります đi với を (ごはんを 作[つく]ります) chứ không đi với が; できません là không làm được/không xong, trái với もうすぐ."
         }
       ],
       "review": {
@@ -798,7 +798,7 @@
             "しか 寝[ね]ません"
           ],
           "answer": "しか 寝[ね]ませんでした",
-          "cueVi": "しか phải đi với động từ phủ định để diễn đạt \"chỉ có (và thấy ít)\", chuyện hôm qua nên dùng quá khứ phủ định しか 寝ませんでした. しか 寝ました sai vì しか không đi với khẳng định; だけ 寝ませんでした đổi nghĩa thành \"chỉ có 3 tiếng là không ngủ\" (còn lại ngủ hết); しか 寝ません sai thì với きのう."
+          "cueVi": "しか phải đi với động từ phủ định để diễn đạt \"chỉ có (và thấy ít)\", chuyện hôm qua nên dùng quá khứ phủ định しか 寝[ね]ませんでした. しか 寝[ね]ました sai vì しか không đi với khẳng định; だけ 寝[ね]ませんでした đổi nghĩa thành \"chỉ có 3 tiếng là không ngủ\" (còn lại ngủ hết); しか 寝[ね]ません sai thì với きのう."
         }
       ],
       "review": {
@@ -845,7 +845,7 @@
             "読[よ]まなかったんだ"
           ],
           "answer": "読[よ]めないんだ",
-          "cueVi": "Phía sau しか bắt buộc phải là thể phủ định: thể khả năng phủ định của 読む là 読めない (thêm んだ khi nói thân mật với Tanaka). 読めるんだ và 読むんだ đều là khẳng định nên không đi được với しか; 読まなかったんだ là quá khứ thường (đã không đọc), không nói về khả năng hiện tại."
+          "cueVi": "Phía sau しか bắt buộc phải là thể phủ định: thể khả năng phủ định của 読[よ]む là 読[よ]めない (thêm んだ khi nói thân mật với Tanaka). 読[よ]めるんだ và 読[よ]むんだ đều là khẳng định nên không đi được với しか; 読[よ]まなかったんだ là quá khứ thường (đã không đọc), không nói về khả năng hiện tại."
         }
       ],
       "review": {
@@ -890,7 +890,7 @@
             "野菜[やさい]は 食[た]べるよ"
           ],
           "answer": "野菜[やさい]は 食[た]べないよ",
-          "cueVi": "Đặt hai thứ đối lập nhau dùng は cho cả hai vế; trợ từ を đổi hẳn thành は nên viết 野菜は 食べないよ. 野菜をは sai vì không ghép を với は; 野菜も 食べないよ (cũng không ăn rau) mâu thuẫn với vế trước là anh có ăn cá; 野菜は 食べるよ ngược với việc anh không ăn rau."
+          "cueVi": "Đặt hai thứ đối lập nhau dùng は cho cả hai vế; trợ từ を đổi hẳn thành は nên viết 野菜[やさい]は 食[た]べないよ. 野菜[やさい]をは sai vì không ghép を với は; 野菜[やさい]も 食[た]べないよ (cũng không ăn rau) mâu thuẫn với vế trước là anh có ăn cá; 野菜[やさい]は 食[た]べるよ ngược với việc anh không ăn rau."
         }
       ],
       "review": {
@@ -969,7 +969,7 @@
             "店[みせ]でだけ 買[か]えません"
           ],
           "answer": "店[みせ]でしか 買[か]えません",
-          "cueVi": "で chỉ nơi mua giữ lại trước しか, rồi động từ ở phủ định: 店でしか 買えません. 店でしか 買えます sai vì sau しか không dùng khẳng định. 店で 買えません nói tiệm trước ga cũng không mua được, trái với lời Mai. 店でだけ 買えません nghĩa là chỉ tiệm đó là không mua được."
+          "cueVi": "で chỉ nơi mua giữ lại trước しか, rồi động từ ở phủ định: 店[みせ]でしか 買[か]えません. 店[みせ]でしか 買[か]えます sai vì sau しか không dùng khẳng định. 店[みせ]で 買[か]えません nói tiệm trước ga cũng không mua được, trái với lời Mai. 店[みせ]でだけ 買[か]えません nghĩa là chỉ tiệm đó là không mua được."
         }
       ],
       "review": {
@@ -1016,7 +1016,7 @@
             "聞[き]こえます"
           ],
           "answer": "見[み]られます",
-          "cueVi": "Xem trận đấu qua tivi là có thiết bị để xem nên dùng thể khả năng 見られます. 見えます là cảnh vật tự lọt vào mắt, như núi hiện ra ngoài cửa sổ; trận đấu ở xa không tự hiện ra. 聞こえます là nghe thấy tiếng, không phải xem. 見ます đi với を và không hỏi có xem được không."
+          "cueVi": "Xem trận đấu qua tivi là có thiết bị để xem nên dùng thể khả năng 見[み]られます. 見[み]えます là cảnh vật tự lọt vào mắt, như núi hiện ra ngoài cửa sổ; trận đấu ở xa không tự hiện ra. 聞[き]こえます là nghe thấy tiếng, không phải xem. 見[み]ます đi với を và không hỏi có xem được không."
         }
       ],
       "review": {
@@ -1059,7 +1059,7 @@
             "使[つか]える"
           ],
           "answer": "使[つか]うな",
-          "cueVi": "Giải thích biển báo cấm dùng thì dùng thể cấm đoán (V thể từ điển + な): 使うな. 使え là thể mệnh lệnh (hãy dùng), ngược nghĩa với biển cấm và câu rủ đi thang bộ; 使った là quá khứ (đã dùng); 使える là thể khả năng (dùng được), cũng trái với biển 使用禁止."
+          "cueVi": "Giải thích biển báo cấm dùng thì dùng thể cấm đoán (V thể từ điển + な): 使[つか]うな. 使[つか]え là thể mệnh lệnh (hãy dùng), ngược nghĩa với biển cấm và câu rủ đi thang bộ; 使[つか]った là quá khứ (đã dùng); 使[つか]える là thể khả năng (dùng được), cũng trái với biển 使用禁止[しようきんし]."
         }
       ],
       "review": {
@@ -1097,7 +1097,7 @@
             "止[と]まれる"
           ],
           "answer": "止[と]まれ",
-          "cueVi": "Tình huống nguy hiểm khẩn cấp giữa bạn thân nên dùng thể mệnh lệnh thật ngắn: 止まる (nhóm 1) đổi thành 止まれ. 止まるな là thể cấm đoán (đừng dừng), ngược hẳn nghĩa; 止まった là quá khứ (đã dừng); 止まれる là thể khả năng (dừng được), không phải lời ra lệnh."
+          "cueVi": "Tình huống nguy hiểm khẩn cấp giữa bạn thân nên dùng thể mệnh lệnh thật ngắn: 止[と]まる (nhóm 1) đổi thành 止[と]まれ. 止[と]まるな là thể cấm đoán (đừng dừng), ngược hẳn nghĩa; 止[と]まった là quá khứ (đã dừng); 止[と]まれる là thể khả năng (dừng được), không phải lời ra lệnh."
         }
       ],
       "review": {
@@ -1141,7 +1141,7 @@
             "と 書[か]いて ください"
           ],
           "answer": "と 書[か]いて あります",
-          "cueVi": "Báo lại dòng chữ có ghi sẵn trên giấy hay biển báo dùng 「…」と 書[か]いて あります. Đọc lại chữ trên giấy thì phần chữ đó đi với と, không đi với を; と 読[よ]みます là nói cách đọc một chữ, không phải kể nội dung giấy nhắn; と 書いて ください là nhờ ai đó viết, trong khi tờ giấy đã có sẵn trên bàn."
+          "cueVi": "Báo lại dòng chữ có ghi sẵn trên giấy hay biển báo dùng 「…」と 書[か]いて あります. Đọc lại chữ trên giấy thì phần chữ đó đi với と, không đi với を; と 読[よ]みます là nói cách đọc một chữ, không phải kể nội dung giấy nhắn; と 書[か]いて ください là nhờ ai đó viết, trong khi tờ giấy đã có sẵn trên bàn."
         }
       ],
       "review": {
@@ -1214,7 +1214,7 @@
             "何[なん]と 言[い]って いました"
           ],
           "answer": "どういう 意味[いみ]です",
-          "cueVi": "Hỏi nghĩa của một từ hay biển báo dùng 〜は どういう 意味ですか. 何と 読みますか là hỏi cách đọc (Mai đã biết đọc rồi); 何と 書いて ありますか là hỏi trên biển ghi chữ gì; 何と 言って いましたか là hỏi ai đó đã nhắn lại lời gì."
+          "cueVi": "Hỏi nghĩa của một từ hay biển báo dùng 〜は どういう 意味[いみ]ですか. 何[なん]と 読[よ]みますか là hỏi cách đọc (Mai đã biết đọc rồi); 何[なん]と 書[か]いて ありますか là hỏi trên biển ghi chữ gì; 何[なん]と 言[い]って いましたか là hỏi ai đó đã nhắn lại lời gì."
         }
       ],
       "review": {
@@ -1279,7 +1279,7 @@
             "始[はじ]まると 伝[つた]えて いただけませんか"
           ],
           "answer": "始[はじ]まると 言[い]って いました",
-          "cueVi": "Chuyển lại lời người thứ ba đã dặn dùng thể thông thường + と 言って いました. 書いて ありました dùng cho chữ viết trên giấy/biển báo (thầy không viết giấy); という 意味でした dùng giải thích nghĩa từ; 伝えて いただけませんか là nhờ người nghe nhắn hộ, ngược vai trong tình huống."
+          "cueVi": "Chuyển lại lời người thứ ba đã dặn dùng thể thông thường + と 言[い]って いました. 書[か]いて ありました dùng cho chữ viết trên giấy/biển báo (thầy không viết giấy); という 意味[いみ]でした dùng giải thích nghĩa từ; 伝[つた]えて いただけませんか là nhờ người nghe nhắn hộ, ngược vai trong tình huống."
         }
       ],
       "review": {
@@ -1322,7 +1322,7 @@
             "という 意味[いみ]です"
           ],
           "answer": "と 伝[つた]えて いただけませんか",
-          "cueVi": "Nhờ người nghe nhắn lại lời của mình cho người thứ ba dùng thể thông thường + と 伝えて いただけませんか. と 言って いました là kể lại lời người khác nói; と 書いて あります là có ghi trên giấy/biển; という 意味です là giải thích nghĩa của từ."
+          "cueVi": "Nhờ người nghe nhắn lại lời của mình cho người thứ ba dùng thể thông thường + と 伝[つた]えて いただけませんか. と 言[い]って いました là kể lại lời người khác nói; と 書[か]いて あります là có ghi trên giấy/biển; という 意味[いみ]です là giải thích nghĩa của từ."
         }
       ],
       "review": {
@@ -1367,7 +1367,7 @@
             "注意[ちゅうい]した"
           ],
           "answer": "注意[ちゅうい]しろ",
-          "cueVi": "Giải thích biển cảnh báo dùng thể mệnh lệnh; động từ nhóm 3 する đổi bất quy tắc thành しろ (注意しろ). 注意するな là thể cấm đoán (đừng chú ý), ngược hẳn với biển cảnh báo; 注意すろ chia sai (nhầm theo quy tắc nhóm 2 bỏ る thêm ろ); 注意した là quá khứ (đã chú ý), không dùng cho biển báo."
+          "cueVi": "Giải thích biển cảnh báo dùng thể mệnh lệnh; động từ nhóm 3 する đổi bất quy tắc thành しろ (注意[ちゅうい]しろ). 注意[ちゅうい]するな là thể cấm đoán (đừng chú ý), ngược hẳn với biển cảnh báo; 注意[ちゅうい]すろ chia sai (nhầm theo quy tắc nhóm 2 bỏ る thêm ろ); 注意[ちゅうい]した là quá khứ (đã chú ý), không dùng cho biển báo."
         }
       ],
       "review": {
@@ -1412,7 +1412,7 @@
             "行[い]きたいと 言[い]って いました"
           ],
           "answer": "行[い]けないと 言[い]って いました",
-          "cueVi": "Chuyển lời của người khác thường đổi câu gốc lịch sự sang thể thông thường rồi thêm と 言って いました: 行けません → 行けないと 言って いました. 行ける là khẳng định (đi được), ngược với lời anh Tanaka; 行かなかった là quá khứ (đã không đi), sai thì với cuối tuần này; 行きたい là muốn đi, anh Tanaka không nói câu đó."
+          "cueVi": "Chuyển lời của người khác thường đổi câu gốc lịch sự sang thể thông thường rồi thêm と 言[い]って いました: 行[い]けません → 行[い]けないと 言[い]って いました. 行[い]ける là khẳng định (đi được), ngược với lời anh Tanaka; 行[い]かなかった là quá khứ (đã không đi), sai thì với cuối tuần này; 行[い]きたい là muốn đi, anh Tanaka không nói câu đó."
         }
       ],
       "review": {
@@ -1449,7 +1449,7 @@
             "ました"
           ],
           "answer": "そうです",
-          "cueVi": "Chưa rơi nhưng nhìn thì sắp rơi: V bỏ ます + そうです (落ち+そうです). 落ちています là đã nằm đó rồi, 落ちました là đã rơi xong, đều không hợp với túi vẫn còn trên tay."
+          "cueVi": "Chưa rơi nhưng nhìn thì sắp rơi: V bỏ ます + そうです (落[お]ち+そうです). 落[お]ちています là đã nằm đó rồi, 落[お]ちました là đã rơi xong, đều không hợp với túi vẫn còn trên tay."
         }
       ],
       "review": {
@@ -1489,7 +1489,7 @@
             "ませんでした"
           ],
           "answer": "そうも ありません",
-          "cueVi": "Tàu đứng yên, sắp đến giờ nên đoán là không kịp: V bỏ ます + そうも ありません. 合いそうです là đoán sẽ kịp, ngược với tình huống; 合いませんでした là quá khứ (đã không kịp), sai vì còn 5 phút mới tới giờ học."
+          "cueVi": "Tàu đứng yên, sắp đến giờ nên đoán là không kịp: V bỏ ます + そうも ありません. 合[あ]いそうです là đoán sẽ kịp, ngược với tình huống; 合[あ]いませんでした là quá khứ (đã không kịp), sai vì còn 5 phút mới tới giờ học."
         }
       ],
       "review": {
@@ -1563,7 +1563,7 @@
             "元気[げんき]が なかったね。"
           ],
           "answer": "元気[げんき]が なさそうだね。",
-          "cueVi": "Nhìn vẻ mặt và cách nói lúc này thấy anh không vui, không khỏe: ない đổi thành なさそう (元気が なさそう). 元気そうだね là trông khỏe, trái với vẻ mặt và câu hỏi thăm sau đó; 元気が なかったね là nói về lúc trước, không phải lúc này."
+          "cueVi": "Nhìn vẻ mặt và cách nói lúc này thấy anh không vui, không khỏe: ない đổi thành なさそう (元気[げんき]が なさそう). 元気[げんき]そうだね là trông khỏe, trái với vẻ mặt và câu hỏi thăm sau đó; 元気[げんき]が なかったね là nói về lúc trước, không phải lúc này."
         }
       ],
       "review": {
@@ -1605,7 +1605,7 @@
             "取[と]って います。"
           ],
           "answer": "取[と]って 来[き]ます。",
-          "cueVi": "Đi lấy rồi quay lại chỗ này: V て + 来ます. 取って 行きます là lấy rồi đi luôn, không hợp với lời thầy chờ; 取って います là đang lấy hoặc đã lấy rồi, không hợp với việc sắp sang phòng bên lấy."
+          "cueVi": "Đi lấy rồi quay lại chỗ này: V て + 来[き]ます. 取[と]って 行[い]きます là lấy rồi đi luôn, không hợp với lời thầy chờ; 取[と]って います là đang lấy hoặc đã lấy rồi, không hợp với việc sắp sang phòng bên lấy."
         }
       ],
       "review": {
@@ -1740,7 +1740,7 @@
             "買[か]って 来[き]た"
           ],
           "answer": "買[か]って 来[く]る",
-          "cueVi": "Đi mua rồi quay lại chỗ Tanaka đang đợi: V て + 来る. 買って いる là đang mua, nhưng Mai vẫn đứng cạnh Tanaka và chưa đi; 買いに 来る là đến chỗ này để mua, nhưng Mai đang đứng sẵn đây; 買って 来た là đã mua xong rồi, mâu thuẫn với 待って いて."
+          "cueVi": "Đi mua rồi quay lại chỗ Tanaka đang đợi: V て + 来[く]る. 買[か]って いる là đang mua, nhưng Mai vẫn đứng cạnh Tanaka và chưa đi; 買[か]いに 来[く]る là đến chỗ này để mua, nhưng Mai đang đứng sẵn đây; 買[か]って 来[き]た là đã mua xong rồi, mâu thuẫn với 待[ま]って いて."
         }
       ],
       "review": {
@@ -1775,7 +1775,7 @@
             "たくて"
           ],
           "answer": "すぎて",
-          "cueVi": "Học nhiều hơn mức vừa phải nên giờ đau đầu: V bỏ ます + すぎて (勉強し+すぎて). 勉強しそうで là có vẻ sắp học, mà Mai đã học xong từ tối qua; 勉強したくて là muốn học, không giải thích được vì sao đau đầu."
+          "cueVi": "Học nhiều hơn mức vừa phải nên giờ đau đầu: V bỏ ます + すぎて (勉強[べんきょう]し+すぎて). 勉強[べんきょう]しそうで là có vẻ sắp học, mà Mai đã học xong từ tối qua; 勉強[べんきょう]したくて là muốn học, không giải thích được vì sao đau đầu."
         }
       ],
       "review": {
@@ -1840,7 +1840,7 @@
             "すぎ"
           ],
           "answer": "にくい",
-          "cueVi": "Đường tối, bước đi khó: V bỏ ます + にくい (歩き+にくい). 歩きやすい là dễ đi, trái với đường tối; 歩きすぎ là đi quá nhiều, không nói về độ khó khi đi."
+          "cueVi": "Đường tối, bước đi khó: V bỏ ます + にくい (歩[ある]き+にくい). 歩[ある]きやすい là dễ đi, trái với đường tối; 歩[ある]きすぎ là đi quá nhiều, không nói về độ khó khi đi."
         }
       ],
       "review": {
@@ -1882,7 +1882,7 @@
             "すぎ"
           ],
           "answer": "やすい",
-          "cueVi": "Áo mỏng nên dễ khô: V bỏ ます + やすい (乾き+やすい). 乾きにくい là khó khô, trái với việc áo mới phơi từ sáng đã khô; 乾きすぎ là khô quá mức, không hợp ý khen \"dễ khô\"."
+          "cueVi": "Áo mỏng nên dễ khô: V bỏ ます + やすい (乾[かわ]き+やすい). 乾[かわ]きにくい là khó khô, trái với việc áo mới phơi từ sáng đã khô; 乾[かわ]きすぎ là khô quá mức, không hợp ý khen \"dễ khô\"."
         }
       ],
       "review": {
@@ -1924,7 +1924,7 @@
             "しました"
           ],
           "answer": "しましょう",
-          "cueVi": "Chủ động làm cho vị đậm lên, việc chưa làm: 味を 濃く + しましょう. なりましょう là dạng của なる (tự biến đổi), không đi với を và không diễn đạt việc tự tay đổi vị món ăn; しました là đã làm xong, trong khi chị chưa cho gì vào món ăn."
+          "cueVi": "Chủ động làm cho vị đậm lên, việc chưa làm: 味[あじ]を 濃[こ]く + しましょう. なりましょう là dạng của なる (tự biến đổi), không đi với を và không diễn đạt việc tự tay đổi vị món ăn; しました là đã làm xong, trong khi chị chưa cho gì vào món ăn."
         }
       ],
       "review": {
@@ -2031,7 +2031,7 @@
             "を しましょう"
           ],
           "answer": "に しましょう",
-          "cueVi": "Chốt một ngày trong hai ngày: N + に しましょう (金曜日に しましょう). 金曜日に なりましょう không nói về việc chọn, vì người ta không \"trở thành\" thứ Sáu; 金曜日を しましょう không có nghĩa \"chọn ngày thứ Sáu\"."
+          "cueVi": "Chốt một ngày trong hai ngày: N + に しましょう (金曜日[きんようび]に しましょう). 金曜日[きんようび]に なりましょう không nói về việc chọn, vì người ta không \"trở thành\" thứ Sáu; 金曜日[きんようび]を しましょう không có nghĩa \"chọn ngày thứ Sáu\"."
         }
       ],
       "review": {
@@ -2072,7 +2072,7 @@
             "静[しず]かな 部屋[へや]を します"
           ],
           "answer": "静[しず]かな 部屋[へや]に します",
-          "cueVi": "Chọn một trong hai phòng: N + に します (静かな 部屋に します). 静かな 部屋に なります là phòng tự \"trở thành\" phòng yên tĩnh; 静かな 部屋を します không có nghĩa chọn phòng."
+          "cueVi": "Chọn một trong hai phòng: N + に します (静[しず]かな 部屋[へや]に します). 静[しず]かな 部屋[へや]に なります là phòng tự \"trở thành\" phòng yên tĩnh; 静[しず]かな 部屋[へや]を します không có nghĩa chọn phòng."
         }
       ],
       "review": {
@@ -2114,7 +2114,7 @@
             "短[みじか]く しません"
           ],
           "answer": "短[みじか]く します",
-          "cueVi": "Mai tự tay sửa cho ngắn lại: 短く + します. 短く なりました là đã tự ngắn đi rồi, trong khi Mai chưa sửa gì; 短く しすぎます là sẽ cắt quá tay, trái với もう 少し; 短く しません là không làm, trái với việc Mai đồng ý."
+          "cueVi": "Mai tự tay sửa cho ngắn lại: 短[みじか]く + します. 短[みじか]く なりました là đã tự ngắn đi rồi, trong khi Mai chưa sửa gì; 短[みじか]く しすぎます là sẽ cắt quá tay, trái với もう 少[すこ]し; 短[みじか]く しません là không làm, trái với việc Mai đồng ý."
         }
       ],
       "review": {
@@ -2153,7 +2153,7 @@
             "お持[も]ち ください"
           ],
           "answer": "お持[も]ちしましょうか",
-          "cueVi": "Mình ngỏ ý xách giúp khách nên dùng khiêm nhường ngữ お＋Vます(bỏ ます)＋しましょうか. お持ちになりますか là kính ngữ hỏi việc khách làm, ご持ち sai tiền tố (持つ là động từ thuần Nhật nên dùng お), còn お持ちください là mời khách tự cầm."
+          "cueVi": "Mình ngỏ ý xách giúp khách nên dùng khiêm nhường ngữ お＋Vます(bỏ ます)＋しましょうか. お持[も]ちになりますか là kính ngữ hỏi việc khách làm, ご持[も]ち sai tiền tố (持[も]つ là động từ thuần Nhật nên dùng お), còn お持[も]ちください là mời khách tự cầm."
         }
       ],
       "review": {
@@ -2198,7 +2198,7 @@
             "ご説明[せつめい] ください"
           ],
           "answer": "ご説明[せつめい]します",
-          "cueVi": "説明 là danh từ gốc Hán của động từ する, khi mình làm cho khách thì dùng ご＋N＋します. お説明 sai tiền tố (phải dùng ご); 説明されます (bài 49) dùng cho người trên chứ không dùng cho 私; ご説明ください lại là mời khách giải thích."
+          "cueVi": "説明[せつめい] là danh từ gốc Hán của động từ する, khi mình làm cho khách thì dùng ご＋N＋します. お説明[せつめい] sai tiền tố (phải dùng ご); 説明[せつめい]されます (bài 49) dùng cho người trên chứ không dùng cho 私[わたくし]; ご説明[せつめい]ください lại là mời khách giải thích."
         }
       ],
       "review": {
@@ -2266,7 +2266,7 @@
             "お聞[き]きに なります"
           ],
           "answer": "伺[うかが]います",
-          "cueVi": "Ở bài 39 伺います có nghĩa là đến thăm chỗ người trên; bài 50 mở rộng thêm nghĩa hỏi, nghe (khiêm nhường của 聞きます). Mai đang hỏi thầy nên dùng ちょっと伺いますが. おっしゃいます là kính ngữ bài 49 cho lời người trên nói, 拝見します là xem, còn お聞きに なります là kính ngữ cho việc thầy nghe hoặc hỏi, không dùng cho việc của Mai."
+          "cueVi": "Ở bài 39 伺[うかが]います có nghĩa là đến thăm chỗ người trên; bài 50 mở rộng thêm nghĩa hỏi, nghe (khiêm nhường của 聞[き]きます). Mai đang hỏi thầy nên dùng ちょっと伺[うかが]いますが. おっしゃいます là kính ngữ bài 49 cho lời người trên nói, 拝見[はいけん]します là xem, còn お聞[き]きに なります là kính ngữ cho việc thầy nghe hoặc hỏi, không dùng cho việc của Mai."
         }
       ],
       "review": {
@@ -2309,7 +2309,7 @@
             "お目[め]に かかりました"
           ],
           "answer": "拝見[はいけん]しました",
-          "cueVi": "Mình xem tài liệu của người trên (thầy Mori) nên dùng khiêm nhường ngữ 拝見しました. ご覧に なりました là kính ngữ bài 49, chỉ dùng cho việc của người trên. お見せしました cũng là khiêm nhường nhưng nghĩa là đưa cho người khác xem, ngược với câu thầy hỏi. お目に かかりました nghĩa là gặp người, không dùng với tài liệu."
+          "cueVi": "Mình xem tài liệu của người trên (thầy Mori) nên dùng khiêm nhường ngữ 拝見[はいけん]しました. ご覧[らん]に なりました là kính ngữ bài 49, chỉ dùng cho việc của người trên. お見[み]せしました cũng là khiêm nhường nhưng nghĩa là đưa cho người khác xem, ngược với câu thầy hỏi. お目[め]に かかりました nghĩa là gặp người, không dùng với tài liệu."
         }
       ],
       "review": {
@@ -2349,7 +2349,7 @@
             "おります"
           ],
           "answer": "申[もう]します",
-          "cueVi": "Khi tự giới thiệu tên mình thật trang trọng thì dùng 「Tên＋と 申します」 (dạng trang trọng của 言います). おっしゃいます là kính ngữ bài 49 cho người trên, không dùng để tự nâng mình; いたします (làm) và おります (ở) không đi với と để giới thiệu tên."
+          "cueVi": "Khi tự giới thiệu tên mình thật trang trọng thì dùng 「Tên＋と 申[もう]します」 (dạng trang trọng của 言[い]います). おっしゃいます là kính ngữ bài 49 cho người trên, không dùng để tự nâng mình; いたします (làm) và おります (ở) không đi với と để giới thiệu tên."
         }
       ],
       "review": {
@@ -2394,7 +2394,7 @@
             "伺[うかが]います"
           ],
           "answer": "おります",
-          "cueVi": "Muốn nói trang trọng về việc mình đang làm, đổi 〜て います thành 〜て おります. いらっしゃいます là kính ngữ bài 49 dành cho người trên; いたします thay cho します chứ không thay cho います sau 〜て; 伺います nghĩa là đến thăm hoặc hỏi/nghe nên sai nghĩa."
+          "cueVi": "Muốn nói trang trọng về việc mình đang làm, đổi 〜て います thành 〜て おります. いらっしゃいます là kính ngữ bài 49 dành cho người trên; いたします thay cho します chứ không thay cho います sau 〜て; 伺[うかが]います nghĩa là đến thăm hoặc hỏi/nghe nên sai nghĩa."
         }
       ],
       "review": {
@@ -2469,7 +2469,7 @@
             "おります"
           ],
           "answer": "参[まい]ります",
-          "cueVi": "Đi sân bay đón mẹ không phải đến chỗ người trên nên không dùng 伺います; muốn nói lịch sự trang trọng với trưởng phòng thì dùng 参ります (dùng được cho mọi nơi đến). いらっしゃいます là kính ngữ bài 49 cho người trên, còn おります nghĩa là ở lại nên không đi với へ."
+          "cueVi": "Đi sân bay đón mẹ không phải đến chỗ người trên nên không dùng 伺[うかが]います; muốn nói lịch sự trang trọng với trưởng phòng thì dùng 参[まい]ります (dùng được cho mọi nơi đến). いらっしゃいます là kính ngữ bài 49 cho người trên, còn おります nghĩa là ở lại nên không đi với へ."
         }
       ],
       "review": {
@@ -2513,7 +2513,7 @@
             "お聞[き]きに なりました"
           ],
           "answer": "伺[うかが]いました",
-          "cueVi": "Nghe lời giảng hay câu chuyện của người trên (giáo sư) dùng 伺いました (nghĩa hỏi/nghe của 伺う ở bài 50, khác với nghĩa đến thăm ở bài 39). おっしゃいました là kính ngữ bài 49 cho việc giáo sư nói, 拝見しました là xem, còn お聞きに なりました là kính ngữ cho việc người trên nghe, không dùng cho việc của Mai."
+          "cueVi": "Nghe lời giảng hay câu chuyện của người trên (giáo sư) dùng 伺[うかが]いました (nghĩa hỏi/nghe của 伺[うかが]う ở bài 50, khác với nghĩa đến thăm ở bài 39). おっしゃいました là kính ngữ bài 49 cho việc giáo sư nói, 拝見[はいけん]しました là xem, còn お聞[き]きに なりました là kính ngữ cho việc người trên nghe, không dùng cho việc của Mai."
         }
       ],
       "review": {

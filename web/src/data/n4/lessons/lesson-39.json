@@ -434,11 +434,11 @@
       "guide": {
         "formulas": [
           "V, A い thể thông thường + *ので*",
-          "A な, N + *な* + *ので*"
+          "A な, N thể thông thường (đổi だ thành な) + *ので*"
         ],
         "usage": [
           {
-            "text": "Danh từ và tính từ な phải thêm な.",
+            "text": "Danh từ và tính từ な: đổi だ thành な rồi thêm ので. だった và じゃない thì giữ nguyên.",
             "compare": {
               "right": "日曜日[にちようび]なので、 銀行[ぎんこう]は 休[やす]みです。",
               "wrong": "日曜日[にちようび]だので、 銀行[ぎんこう]は 休[やす]みです。"
