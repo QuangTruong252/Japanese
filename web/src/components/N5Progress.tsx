@@ -3,12 +3,6 @@ import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { n5Progress } from '@/lib/n5-progress';
 
-/**
- * Dải tiến độ bài học: mỗi bài một ô bo tròn đánh số, tô `primary` từ dưới lên theo tỉ lệ từ đã vào lịch ôn.
- * "Bài xong" = mọi từ của bài đã vào lịch ôn, hoặc bài ≤ `learnedThroughLesson` (người học khai báo).
- * Bài xong tô đầy kèm dấu check; `activeLesson` có viền đỏ. Mỗi ô là link `/hoc/N`.
- * Chỉ hiện từ `md` (mobile chưa có dải này); lưới xuống hàng để mỗi ô đủ vùng chạm 44 px.
- */
 export function N5Progress({
   learnedByLesson,
   vocabCountByLesson,

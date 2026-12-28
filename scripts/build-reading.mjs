@@ -17,10 +17,8 @@ const KANJI_RUN_WITH_READING = new RegExp(`([${KANJI_CHARS}]+)\\[([^\\]]+)\\]`, 
 const NOT_AFTER_KANJI_BRACKET = new RegExp(`(?<![${KANJI_CHARS}])\\[([^\\]]+)\\]`, 'gu');
 const KANJI = new RegExp(`[${KANJI_CHARS}]`, 'u');
 const hira = (text) => text.replace(/[ァ-ヶ]/gu, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
-// Cùng kết quả với stripFurigana + formatOptionalBrackets của lib/japanese.ts (anchor tính trên văn bản này).
 export const displayText = (jp) => jp.replace(KANJI_RUN_WITH_READING, '$1').replace(NOT_AFTER_KANJI_BRACKET, '($1)');
 
-/** Các khoảng [start, end) của chữ Hán mang furigana trong displayText(jp): anchor không được cắt vào giữa. */
 export function rubyRanges(jp) {
   const ranges = [];
   let removed = 0;
@@ -36,7 +34,6 @@ const readJson = (file) => JSON.parse(readFileSync(path.join(data, file), 'utf8'
 const readLesson = (kind, number) => JSON.parse(readFileSync(path.join(dataDir(number), kind, `lesson-${String(number).padStart(2, '0')}.json`), 'utf8'));
 const pad = (n) => String(n).padStart(2, '0');
 
-// ---------- coverage ----------
 
 const lessonOf = (id) => {
   const head = String(id).split(':')[0];
@@ -55,7 +52,6 @@ const bucket = (items) => {
   return { totalTypes: types.size, byLesson, unknownTypes };
 };
 
-/** Tính lại coverage từ danh sách đã duyệt; vocabUsed có `lesson`, grammarUsed lấy bài từ tiền tố ID (`external:*` = chưa ánh xạ). */
 export const computeCoverage = (passage) => ({
   version: 2,
   vocab: bucket(passage.vocabUsed ?? []),
@@ -64,9 +60,7 @@ export const computeCoverage = (passage) => ({
 
 const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-// ---------- dữ liệu nguồn ----------
 
-/** Cách viết của từ vựng: [お]ふろ = おふろ/ふろ, "A／B", "A・B", （…）; [〜を] chỉ là ghi chú. */
 export function wordForms(text) {
   const optionals = [...text.replace(KANJI_RUN_WITH_READING, '$1').matchAll(/\[([^\]]*)\]/gu)].map((m) => m[1]);
   const plains = optionals.reduce(
@@ -87,7 +81,6 @@ export function loadSource(level = 'n5') {
   const vocab = Array.from({ length: last }, (_, i) => readLesson('vocab', i + 1).words);
   const grammar = new Map(lessons.flatMap((l) => l.grammar.map((g) => [`${l.number}:${g.id}`, g])));
   const words = new Map(vocab.flatMap((list, i) => list.map((w, index) => [`${i + 1}:${w.id}`, { ...w, lesson: i + 1, index }])));
-  // Dạng viết/đọc -> các từ vựng (bài thấp nhất đứng đầu); chỉ để đề xuất, kết quả thật do người soạn khai báo.
   const lexicon = new Map();
   const readings = new Map();
   const phrases = [];
@@ -103,7 +96,6 @@ export function loadSource(level = 'n5') {
         lexicon.set(key, list);
       }
     }
-    // Cụm cố định (expression) và trạng từ gắn に/で (いっしょに, 次に) neo trọn cụm; mẫu có 〜 chỉ là khung nên không dùng.
     const bare = w.word.replace(KANJI_RUN_WITH_READING, '$1').replace(/\[[^\]]*\]/gu, '');
     if ((w.type === 'expression' || w.type === 'adverb') && !bare.includes('〜')) {
       for (const key of new Set(forms)) {
@@ -134,21 +126,17 @@ export async function getTokenizer() {
   return tokenizerCache;
 }
 
-// ---------- phân tích câu ----------
 
 const BARRIER = new Set(['助詞', '助動詞', '記号']);
-// kuromoji đoán nhầm gốc động từ (行った → 行う): sinh thêm ứng viên từ phần thân.
 const ENDINGS = { っ: 'うつるく', ん: 'ぬぶむ', い: 'くぐ', し: 'す', き: 'く', ぎ: 'ぐ', み: 'む', び: 'ぶ', り: 'る', ち: 'つ', に: 'ぬ', じ: 'ぶ' };
 const verbCandidates = (t) => (t.pos === '動詞' ? [...(ENDINGS[t.surface_form.slice(-1)] ?? '')].map((e) => t.surface_form.slice(0, -1) + e).concat(t.surface_form + 'る') : []);
 const isNumber = (t) => /^[0-9０-９]+$/u.test(t.surface_form) || t.pos_detail_1 === '数';
-// Tiền tố, hậu tố đứng riêng, động từ/tính từ phụ (ている, てください, ない): thuộc mẫu ngữ pháp, không cần glossary từ.
 const isFunctional = (t) => isNumber(t) || t.pos === '接頭詞' || t.pos_detail_1 === '接尾'
   || ((t.pos === '動詞' || t.pos === '形容詞') && t.pos_detail_1 === '非自立');
 const COPULA = new Set(['です', 'だ']);
 const TE_ENDINGS = new Set(['て', 'で', 'ても', 'でも', 'たり', 'だり']);
 const COMPACT_SKIP = /[\s　、。？！「」・]/u;
 
-/** Từ vựng đề xuất cho một token: nhiều từ cùng dạng viết thì chọn từ có cách đọc trùng cách đọc của token (人 → ひと, không phải じん). */
 function pickWord(lexicon, readings, keys, reading) {
   for (const key of keys.filter(Boolean)) {
     const list = lexicon.get(key);
@@ -157,14 +145,6 @@ function pickWord(lexicon, readings, keys, reading) {
   return null;
 }
 
-/**
- * Tách displayText của một câu thành các đơn vị từ {start, end, surface, kind, match} (UTF-16, nửa mở); anchor phải phủ trọn đơn vị.
- * - `phrase`: cụm cố định của vocab (お願いします, お探しですか, いっしょに…); `word`: danh từ/tính từ/động từ trọn thân + đuôi
- *   (行きました, 待っていて, 確認して); `number`: số + lượng từ (三人, 七時ごろ, 一万二千円); `name`: tên riêng (names + properNames).
- * - `match` là từ vựng đề xuất (null nếu không thấy). `inherent` = từ chức năng (こと, の, ほう, ありません sau じゃ) nằm trong
- *   một mẫu ngữ pháp đã khai báo (`covered` = các khoảng [start, end) của anchor ngữ pháp): không đếm như từ vựng mới.
- * - `ruby` = rubyRanges(jp): đơn vị chạm vào một cụm ruby được nới để phủ trọn cụm đó.
- */
 export function contentUnits(tokenizer, text, { lexicon, readings, phrases, properNames }, extraNames = [], { ruby = [], covered = [] } = {}) {
   let pos = 0;
   const tokens = tokenizer.tokenize(text).map((t) => {
@@ -192,7 +172,6 @@ export function contentUnits(tokenizer, text, { lexicon, readings, phrases, prop
     }
   }
 
-  // Mở rộng hết phần biến cách: trợ động từ (ます, た, ない…), て/たり + động từ phụ (ている, てください).
   const chainEnd = (from) => {
     let j = from;
     for (;;) {
@@ -234,7 +213,6 @@ export function contentUnits(tokenizer, text, { lexicon, readings, phrases, prop
       add({ start: t.start, end: tokens[j].end, kind: 'word', match: word(), basic: t.basic_form, rank: 2 });
       i = j;
     } else {
-      // Ghép tối đa 3 token liền nhau để khớp từ ghép (会社員, 郵便局) trước khi xét từng token.
       let match = null;
       let width = 1;
       for (let n = Math.min(3, tokens.length - i); n >= 1 && !match; n--) {
@@ -252,14 +230,12 @@ export function contentUnits(tokenizer, text, { lexicon, readings, phrases, prop
     }
   }
 
-  // Chọn đơn vị dài nhất, hòa thì tên > cụm > từ; token nằm trong đơn vị đã chọn bị bỏ.
   const chosen = [];
   for (const c of [...cands].sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.rank - b.rank || a.start - b.start)) {
     if (!chosen.some((u) => c.start < u.end && c.end > u.start)) chosen.push(c);
   }
   chosen.sort((a, b) => a.start - b.start);
 
-  // Đơn vị chạm vào cụm ruby thì phủ trọn cụm ruby; đơn vị chồng nhau sau khi nới được gộp.
   const units = [];
   for (const u of chosen) {
     for (const [rs, re] of ruby) {
@@ -275,12 +251,7 @@ export function contentUnits(tokenizer, text, { lexicon, readings, phrases, prop
   }));
 }
 
-// ---------- tín hiệu ngữ pháp ----------
 
-/**
- * Mẫu (ID `<bài>:<id>` trong lessons) mà một tín hiệu có thể là dấu hiệu của; khai báo một trong số đó là đủ.
- * Chỉ để liệt kê "có tín hiệu nhưng chưa khai báo"; điều kiện lỗi vẫn là "cùng bài" ở checkDraft.
- */
 export const SIGNAL_IDS = {
   masu: ['4:verbos-masu'], mashou: ['6:mashou'], 'masen-ka': ['6:masen-ka'], tai: ['13:tai-desu'], 'nai-form': ['17:forma-nai'],
   'nai-to': ['21:nai-to'], 'ta-form': ['19:forma-ta'], 'ta-koto-ga-aru': ['19:ta-koto-ga-arimasu'], tari: ['19:tari-tari'],
@@ -302,10 +273,8 @@ export const SIGNAL_IDS = {
   demonstrative: ['2:kore-sore-are', '2:kono-sono-ano', '3:ko-so-a-do', '16:dore-dono'], 'place-demonstrative': ['3:koko-soko-asoko', '3:ko-so-a-do', '3:wa-lugar-desu', '3:doko-dochira'],
   clock: ['4:ima-nanji'], 'no-genitive': ['1:no', '2:no-posesion', '3:no-origen', '2:no-sustituto', '12:no-sustituto-12'], mo: ['1:mo', '5:doko-mo'],
 };
-/** Tín hiệu từ vựng/trợ từ phổ biến: không bao giờ gây lỗi (không có điều kiện "cùng bài"), chỉ vào danh sách "chưa khai báo". */
 const ADVISORY = new Set(['kara-made', 'ni-time', 'to-noun', 'e-iku', 'o-object', 'de-particle', 'ga-but', 'totemo-amari', 'dou-desu-ka', 'donna', 'ga-object', 'doushite', 'ni-lugar', 'ya-nado', 'position', 'quantifier', 'kai-count', 'hoshii', 'dokoka-nanika', 'ichiban', 'dochira-ga', 'ageru-morau-kureru', 'mou', 'dekimasu', 'shumi', 'nakanaka', 'zehi', 'demo-nomimasen-ka', 'moshi', 'mashou-ka', 'sentence-ne', 'sentence-yo', 'sou-desu', 'demonstrative', 'place-demonstrative', 'clock', 'no-genitive', 'mo', 'te-encadenar']);
 
-/** Trả về [{rule, lesson, ids, advisory}] cho các hình thái động từ/tính từ và cấu trúc đặc trưng từng bài; chỉ là dấu hiệu cần đối chiếu. */
 export function grammarSignals(tokenizer, text) {
   const T = tokenizer.tokenize(text).filter((t) => !/^\s*$/u.test(t.surface_form));
   const hits = [];
@@ -315,7 +284,6 @@ export function grammarSignals(tokenizer, text) {
   const verb = (t) => t.pos === '動詞';
   for (let i = 0; i < T.length; i++) {
     const t = T[i], p = at(i - 1), n = at(i + 1), n2 = at(i + 2), sf = t.surface_form;
-    // じゃありません/ではありません là dạng cố định của bài 1, không tính thể ます.
     if (t.basic_form === 'ます' && !(p.basic_form === 'ある' && /^(じゃ|は|で)$/u.test(at(i - 2).surface_form))) hit('masu', 4);
     if (sf === 'まし' && n.surface_form === 'ょ') hit('mashou', 6);
     if (t.basic_form === 'ます' && sf === 'ませ' && n.surface_form === 'ん' && n2.surface_form === 'か') hit('masen-ka', 6);
@@ -357,7 +325,6 @@ export function grammarSignals(tokenizer, text) {
     if (sf === 'に' && p.pos === '動詞' && p.conjugated_form === '連用形' && ['行く', '来る', '帰る'].includes(n.basic_form)) hit('ni-iku', 13);
     if (['だけ', 'ぐらい', 'くらい'].includes(sf) && t.pos === '助詞') hit('gurai-dake', 11);
     if (sf === 'まで' && n.surface_form === 'に') hit('made-ni', 17);
-    // Tín hiệu từ vựng/trợ từ (advisory): nhắc người soạn khai báo mẫu đi kèm, không phải kết luận.
     const aux = (x) => x.pos === '動詞' && x.pos_detail_1 === '非自立';
     const ahead = (fn, span = 3) => [1, 2, 3].slice(0, span).some((k) => fn(at(i + k)));
     const isTime = p.pos_detail_1 === '副詞可能' || (p.pos_detail_1 === '接尾' && /^(時|分|曜日|月|年|半)$/u.test(p.surface_form)) || (isNumber(p) && n.pos === '動詞');
@@ -406,15 +373,10 @@ export function grammarSignals(tokenizer, text) {
   return [...new Map(hits.map((h) => [h.rule, { ...h, ids: SIGNAL_IDS[h.rule] ?? [], advisory: ADVISORY.has(h.rule) }])).values()];
 }
 
-// ---------- kiểm một draft ----------
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
-/**
- * Kiểm một draft (không đụng file). Trả về {errors, warnings, stats, signals}; không ném lỗi với dữ liệu sai.
- * `ctx` = { tokenizer, source } (lấy bằng getTokenizer()/loadSource()).
- */
 export function checkDraft(draft, { tokenizer, source }) {
   const errors = [];
   const warnings = [];
@@ -428,7 +390,6 @@ export function checkDraft(draft, { tokenizer, source }) {
   if (kind !== 'dialogue' && kind !== 'passage') err(`kind phải là dialogue hoặc passage (hiện: ${kind})`);
   if (!isText(draft.titleVi)) err('thiếu titleVi');
 
-  // sentences
   const sentences = Array.isArray(draft.sentences) ? draft.sentences : [];
   if (sentences.length < 4 || sentences.length > 10) err(`cần 4–10 sentences (hiện: ${sentences.length})`);
   const sentenceById = new Map();
@@ -450,7 +411,6 @@ export function checkDraft(draft, { tokenizer, source }) {
     if (kind === 'passage' && s.speaker !== undefined) err(`${s.id}: passage cấm speaker`);
   });
 
-  // source
   const src = draft.source;
   if (!isObj(src)) err('thiếu source');
   else if (src.kind === 'minna-dialogue') {
@@ -472,7 +432,6 @@ export function checkDraft(draft, { tokenizer, source }) {
     }
   } else if (!['external', 'original'].includes(src.kind)) err(`source.kind không hợp lệ: ${src.kind}`);
 
-  // questions
   const questions = Array.isArray(draft.questions) ? draft.questions : [];
   if (questions.length !== 3) err(`cần đúng 3 câu hỏi (hiện: ${questions.length})`);
   const qIds = new Set();
@@ -489,7 +448,6 @@ export function checkDraft(draft, { tokenizer, source }) {
     if (correct < 0) err(`${at}: correctOptionId không thuộc options`);
     const ev = q?.evidenceSentenceIds;
     if (!Array.isArray(ev) || ev.length === 0 || ev.some((id) => !sentenceById.has(id))) err(`${at}: evidenceSentenceIds rỗng hoặc trỏ ngoài bài`);
-    // Luật "mọi lựa chọn có trong bài": chỉ cảnh báo để bài cũ chưa có optionEvidence vẫn chạy.
     const optEv = q?.optionEvidence;
     const evProblems = [];
     if (!isObj(optEv)) evProblems.push('thiếu optionEvidence');
@@ -514,10 +472,9 @@ export function checkDraft(draft, { tokenizer, source }) {
     }
   });
 
-  // glossary + anchors
   const glossary = Array.isArray(draft.glossary) ? draft.glossary : [];
   const glossaryById = new Map();
-  const anchored = new Map(); // sentenceId -> [[start, end]]
+  const anchored = new Map();
   for (const g of glossary) {
     if (!isText(g?.id) || glossaryById.has(g.id)) { err(`glossary: id thiếu hoặc trùng (${g?.id})`); continue; }
     glossaryById.set(g.id, g);
@@ -538,7 +495,6 @@ export function checkDraft(draft, { tokenizer, source }) {
     }
   }
 
-  // vocabUsed / grammarUsed
   const vocabUsed = Array.isArray(draft.vocabUsed) ? draft.vocabUsed : [];
   const grammarUsed = Array.isArray(draft.grammarUsed) ? draft.grammarUsed : [];
   const seen = new Set();
@@ -581,12 +537,10 @@ export function checkDraft(draft, { tokenizer, source }) {
   }
   for (const g of glossary) if (g.kind !== 'name' && !usedGlossary.has(g.id)) warnings.push(`glossary ${g.id} không có trong vocabUsed/grammarUsed`);
 
-  // coverage tính lại
   const coverage = computeCoverage({ vocabUsed, grammarUsed });
   if (coverage.vocab.totalTypes === 0) err('bài không có từ nội dung (totalTypes = 0)');
   if (!sameJson(draft.coverage, coverage)) err(`coverage không khớp bản tính lại: ${JSON.stringify(coverage)}`);
 
-  // mọi đơn vị từ có anchor trọn đơn vị; tên riêng cần glossary kind name
   const names = roles.flatMap((r) => (r?.name ? [displayText(r.name)] : [])).concat(Array.isArray(draft.properNames) ? draft.properNames : []);
   const missing = [];
   const unitsOf = new Map();
@@ -603,7 +557,6 @@ export function checkDraft(draft, { tokenizer, source }) {
         missing.push(`${s.id} [${u.start},${u.end}) "${u.surface}"${u.match ? ` → đề xuất ${u.match.lesson}:${u.match.id}` : ' → chưa có trong vocab'}`);
       }
     }
-    // Anchor từ/tên phải là hợp của các đơn vị từ: không neo riêng thân động từ hay gắn する vào cụm お願いします.
     for (const [a, b, kind] of spans) {
       if (kind === 'grammar') continue;
       const cut = units.find((u) => (a > u.start && a < u.end) || (b > u.start && b < u.end));
@@ -611,12 +564,10 @@ export function checkDraft(draft, { tokenizer, source }) {
     }
   }
   if (missing.length) err(`từ nội dung chưa có anchor:\n    ${missing.join('\n    ')}`);
-  // Glossary kind name chỉ neo tên riêng đã biết (properNames của draft, tên vai, danh sách nguồn).
   const knownNames = new Set([...names, ...source.properNames]);
   for (const g of glossary) {
     if (g.kind === 'name') for (const a of g.anchors ?? []) if (!knownNames.has(a.text)) err(`${g.id}: "${a.text}" không phải tên riêng đã khai báo (thêm vào properNames của draft)`);
   }
-  // Từ chức năng đã nằm trong mẫu ngữ pháp khai báo thì không khai thêm như từ vựng (không đếm là từ mới).
   for (const g of glossary) {
     if (g.kind !== 'word') continue;
     for (const a of g.anchors ?? []) {
@@ -625,7 +576,6 @@ export function checkDraft(draft, { tokenizer, source }) {
     }
   }
 
-  // tín hiệu ngữ pháp
   const declared = new Set(grammarUsed.map((g) => g.id));
   const declaredLessons = new Set(grammarUsed.map((g) => lessonOf(g.id)));
   const decisions = new Map((draft.review?.signalDecisions ?? []).map((d) => [d.rule, d]));
@@ -642,16 +592,13 @@ export function checkDraft(draft, { tokenizer, source }) {
     }
   }
   for (const sig of byRule.values()) {
-    // Cùng bài với một mẫu đã khai báo = tạm coi là khai báo; khác thì cần quyết định biên tập.
     sig.resolved = decisions.has(sig.rule) ? 'decision' : declaredLessons.has(sig.lesson) ? 'lesson-declared' : null;
-    // Chưa khai báo đúng mẫu nào trong `ids` (và chưa có quyết định biên tập) = người soạn cần đối chiếu; chỉ cảnh báo.
     sig.undeclared = !decisions.has(sig.rule) && sig.ids.length > 0 && !sig.ids.some((id) => declared.has(id));
     signals.push(sig);
     if (sig.undeclared) warnings.push(`mẫu có tín hiệu "${sig.rule}" nhưng chưa khai báo (${sig.ids.join(' | ')}) ở ${sig.sentences.join(', ')}`);
     if (!sig.resolved && !sig.advisory) err(`tín hiệu ngữ pháp "${sig.rule}" (bài ${sig.lesson}, ${sig.sentences.join(', ')}) chưa khai báo hoặc có ngoại lệ`);
   }
 
-  // review
   const layers = draft.review?.layers;
   if (draft.review?.method !== 'ai-multilayer') err('review.method phải là ai-multilayer');
   if (!Array.isArray(layers) || !layers.some((l) => l?.layer === 1 && l.status === 'passed')) warnings.push('chưa ghi lớp 1 trong review.layers');
@@ -669,7 +616,6 @@ export function checkDraft(draft, { tokenizer, source }) {
   return { errors, warnings, stats, signals, coverage };
 }
 
-/** Một bài đủ 5 lớp duyệt, mỗi lớp {layer: 1..5, status: 'passed' | 'not-applicable'}; not-applicable cần note. */
 export function reviewComplete(draft) {
   const layers = draft.review?.layers;
   if (!Array.isArray(layers)) return false;
@@ -679,9 +625,7 @@ export function reviewComplete(draft) {
   });
 }
 
-// ---------- phát hành ----------
 
-/** Bản phát hành chỉ có trường của app: bỏ đầu vào script (properNames), hồ sơ biên tập (signalDecisions, needsReview, optionEvidence) và thông tin thừa của lớp duyệt. */
 export function releaseForm(draft) {
   const { properNames, review, glossary, ...rest } = draft;
   void properNames;
@@ -701,7 +645,6 @@ export function mergePassages(existing, drafts) {
   return [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
-// ---------- CLI ----------
 
 const readDraft = (file) => JSON.parse(readFileSync(file, 'utf8'));
 

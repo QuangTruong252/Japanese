@@ -7,13 +7,7 @@ import { cn } from '@/lib/utils';
 import { SpotlightSurface } from '@/components/PaperMotion';
 import { DECOR } from '@/lib/illustrations';
 
-/** Bộ thành phần giấy v3 "Sách sống", dùng chung cho mọi màn. */
 
-/**
- * Điểm nhấn trang trí (cành hoa, cánh hoa, băng washi). Định vị tuyệt đối nên cha cần `relative`; vị trí và cỡ truyền
- * qua `className` (ví dụ `-right-6 -top-8 w-32`). Mặc định chỉ hiện từ `lg` vì màn hẹp không có chỗ trống để đặt;
- * thêm `md:block` khi tablet đủ chỗ. Không đặt trên dữ liệu (lưới, bảng, biểu đồ, chữ).
- */
 export function Accent({ kind, className }: { kind: keyof typeof DECOR; className?: string }) {
   return (
     <span
@@ -28,7 +22,6 @@ export function Accent({ kind, className }: { kind: keyof typeof DECOR; classNam
   );
 }
 
-/** Tranh có mép trên và dưới xé giấy. Ảnh lỗi thì chỉ còn nội dung con, chữ vẫn đọc được. */
 export function SoftScene({
   asset,
   sizes,
@@ -40,7 +33,6 @@ export function SoftScene({
   asset: IllustrationAsset;
   sizes: string;
   eager?: boolean;
-  /** Chiều cao tranh theo màn, ví dụ `h-48 sm:h-64`. */
   imageClassName?: string;
   className?: string;
   children?: ReactNode;
@@ -58,19 +50,16 @@ export function SoftScene({
   );
 }
 
-/** Nền mây giấy sau khối chữ đặt trên tranh (tăng tương phản, không thành hộp). */
 export function PaperCloud({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn('paper-cloud', className)}>{children}</div>;
 }
 
-/** Thẻ giấy washi mép xé, chứa đúng một hành động chính của màn. */
 export function TornCard({
   className,
   fill,
   children,
 }: {
   className?: string;
-  /** Cao hết ô cha (dùng trong lưới để bằng chiều cao ô bên cạnh). */
   fill?: boolean;
   children: ReactNode;
 }) {
@@ -83,12 +72,6 @@ export function TornCard({
 
 type BackTarget = { href: string; label: string; onClick?: MouseEventHandler<HTMLAnchorElement> };
 
-/**
- * Nút quay lại của trang con, dính đầu vùng cuộn để quay về được ở bất cứ đâu trên trang dài.
- * Phải là con trực tiếp của khối bao cả trang (sticky chỉ dính trong khối cha) và khối đó có
- * padding ngang `px-4 sm:px-6 lg:px-8` để nền tràn kín mép. Cao đúng 44 px (`h-11`): thanh dính
- * khác trên cùng trang đặt `top-11` để nằm ngay dưới.
- */
 export function BackLink({ href, label, onClick }: BackTarget) {
   return (
     <div className="sticky top-0 z-20 -mx-4 mb-1 flex h-11 items-center bg-paper px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
@@ -104,7 +87,6 @@ export function BackLink({ href, label, onClick }: BackTarget) {
   );
 }
 
-/** Đầu màn không có tranh: nút quay lại nhỏ (trang con), tiêu đề serif, một dòng số liệu. */
 export function PageTitle({ title, meta, back }: { title: ReactNode; meta?: ReactNode; back?: BackTarget }) {
   return (
     <>
@@ -117,7 +99,6 @@ export function PageTitle({ title, meta, back }: { title: ReactNode; meta?: Reac
   );
 }
 
-/** Viên thuốc bật–tắt để lọc hoặc chọn; trạng thái chọn nằm ở `aria-pressed`. */
 export function Chip({
   pressed,
   onClick,
@@ -156,7 +137,6 @@ export function Chip({
   );
 }
 
-/** Tiêu đề mục + nút viên thuốc tùy chọn. Xuống dòng khi tiêu đề dài. */
 export function SectionHeader({
   id,
   title,
@@ -186,10 +166,6 @@ export function SectionHeader({
   );
 }
 
-/**
- * Dòng giấy: cả dòng là link; icon và chevron căn giữa theo cả khối chữ, kể cả khi chữ xuống dòng.
- * Không có `href` thì là nút (việc phải chạy trước khi điều hướng, ví dụ ghi nháp).
- */
 export function ListRow({
   href,
   onClick,
@@ -237,10 +213,6 @@ export function ListRow({
   );
 }
 
-/**
- * Lưới Bento cho màn tổng quan: dưới `md` là khối thường (giữ nhịp mobile), `md` hai cột, `lg` mười hai cột.
- * Con trực tiếp nên là `Tile`; cỡ ô chọn bằng `span`/`full` của `Tile`.
- */
 export function BentoGrid({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <div className={cn('max-md:space-y-8 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-12 lg:gap-5', className)}>
@@ -249,7 +221,6 @@ export function BentoGrid({ className, children }: { className?: string; childre
   );
 }
 
-// Chuỗi class tĩnh để Tailwind quét thấy.
 const TILE_SPAN = {
   4: 'lg:col-span-4',
   5: 'lg:col-span-5',
@@ -259,11 +230,6 @@ const TILE_SPAN = {
   12: 'lg:col-span-12',
 } as const;
 
-/**
- * Ô giấy của `BentoGrid`. `span` là số cột (trên 12) từ `lg`; `full` chiếm cả hai cột ở `md`.
- * Có padding mặc định `p-5 lg:p-6`; `bleed` bỏ padding khi nội dung cần tràn mép (tranh).
- * `interactive` thêm vệt sáng theo con trỏ (chỉ chuột). Không lồng Tile trong Tile.
- */
 export function Tile({
   span,
   full,
@@ -300,12 +266,6 @@ export function Tile({
   return <Tag className={cls}>{children}</Tag>;
 }
 
-/**
- * Hai trang sách cho màn nội dung. Dưới `lg` xếp dọc (không viền, không dính); từ `lg` hai cột với gáy sách
- * ở rãnh giữa. `leftWidth`: `narrow` ≈ 1/3 : 2/3, `wide` ≈ 3/5 : 2/5.
- * `sticky` giữ một cột đứng yên khi cuộn trong `#app-scroll-container`; nếu trang có `BackLink` dính (44 px)
- * truyền `stickyTop="4.25rem"` để cột nằm dưới nó (mặc định `1.5rem`).
- */
 export function BookSpread({
   left,
   right,
@@ -328,7 +288,6 @@ export function BookSpread({
     <div
       className={cn(
         'max-lg:space-y-8 lg:grid',
-        // Cột giữa 2.5rem là gáy sách; trang hẹp có bề rộng tối thiểu để thẻ hành động không bị bóp ở 1024 px.
         narrow
           ? 'lg:grid-cols-[minmax(16.5rem,1fr)_2.5rem_minmax(0,2fr)]'
           : 'lg:grid-cols-[minmax(0,3fr)_2.5rem_minmax(18rem,2fr)]',
@@ -336,8 +295,6 @@ export function BookSpread({
       )}
       style={stickyTop ? ({ '--sticky-top': stickyTop } as CSSProperties) : undefined}
     >
-      {/* Gáy sách: đường mảnh + bóng mờ, kéo hết chiều cao hàng. Đứng đầu vì dưới lg nó ẩn: nếu là con cuối,
-          space-y sẽ cộng lề dưới thừa cho cột phải. */}
       <span
         aria-hidden="true"
         className={cn(
@@ -352,10 +309,6 @@ export function BookSpread({
   );
 }
 
-/**
- * Ruy-băng đỏ đánh dấu mục đang chọn trong mục lục. Cha phải `relative`; mặc định bám mép trái, đổi `top`
- * bằng `className` nếu cần.
- */
 export function Ribbon({ className }: { className?: string }) {
   return (
     <span
@@ -368,10 +321,6 @@ export function Ribbon({ className }: { className?: string }) {
   );
 }
 
-/**
- * Thẻ "vé" cho hành động chính: như `TornCard` nhưng có đường đục lỗ ngang gần mép trên, hai khuyết tròn ở
- * hai mép và nhãn serif đỏ phía trên đường. Mỗi màn vẫn chỉ một TornCard hoặc Ticket.
- */
 export function Ticket({ label, className, children }: { label?: string; className?: string; children: ReactNode }) {
   return (
     <div className="torn-card-shadow">
@@ -389,7 +338,6 @@ export function Ticket({ label, className, children }: { label?: string; classNa
   );
 }
 
-/** Phím tắt. Mặc định chỉ hiện khi có chuột (máy cảm ứng không có bàn phím để bấm); `always` để luôn hiện. */
 export function Kbd({ always, className, children }: { always?: boolean; className?: string; children: ReactNode }) {
   return (
     <kbd
@@ -404,7 +352,6 @@ export function Kbd({ always, className, children }: { always?: boolean; classNa
   );
 }
 
-/** Hàng phần bài: icon thành phần, tiêu đề + số liệu cùng hàng, ảnh nhỏ thật. Có `onClick` thay `href` khi bấm là chạy việc (mở phiên) chứ không đổi trang. */
 export function PartRow({
   href,
   onClick,
@@ -420,7 +367,6 @@ export function PartRow({
   title: string;
   detail?: string;
   image?: IllustrationAsset;
-  /** Trạng thái bên phải, ví dụ điểm lần gần nhất. */
   trailing?: ReactNode;
 }) {
   const rowClass =

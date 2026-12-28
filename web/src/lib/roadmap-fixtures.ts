@@ -21,7 +21,6 @@ export type RoadmapFixture = {
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
-// Original zero-based indices, independent of selection or batch order.
 const wordId = (lesson: number, index: number) => 'vocab-' + pad(lesson) + '-' + pad(index + 1);
 
 function templateFor(day: string): DayTemplate {
@@ -93,7 +92,6 @@ export function createFixture(id: FixtureId): RoadmapFixture {
     dueAt: (id === 'late' ? '2027-01-0' + (5 + i % 4) : today) + 'T00:00:00Z',
     askable: id !== 'late' || i !== 0,
   }));
-  // Every fourth row is from Jan 5. Row zero is unaskable.
   const batch = id === 'late'
     ? Array.from({ length: 20 }, (_, i) => due[4 * (i + 1)].targetId)
     : due.slice(0, 20).map(x => x.targetId);

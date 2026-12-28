@@ -72,8 +72,8 @@ describe('selectDue', () => {
     const ids = selectDue({
       now: '2027-01-08T00:00:00Z', reviewBatchSize: 10, reviewMinutes: 10,
       due: [
-        row('past', '2027-01-08T06:59:00+07:00'), // 23:59Z the day before: due
-        row('future', '2027-01-08T07:01:00+07:00'), // 00:01Z: not yet
+        row('past', '2027-01-08T06:59:00+07:00'),
+        row('future', '2027-01-08T07:01:00+07:00'),
         row('later', '2027-01-09T00:00:00Z'), row('bad', 'nope'),
       ],
     });
@@ -322,7 +322,6 @@ describe('review regressions', () => {
 
   it('real catalog: releasing a later lesson keeps work issued before it openable', async () => {
     const full = await loadCatalog();
-    // Revision the app reported when lessons 1-25 were the whole catalog.
     const before = 'c2-0e928f7fd3b11a';
     assert.ok(full.priorRevisions?.includes(before));
     const { work } = find('normal', 'vocab');
@@ -333,7 +332,6 @@ describe('review regressions', () => {
     const full = await loadCatalog();
     const { work } = find('normal', 'vocab');
     const issued = { ...work, catalogRevision: full.revision };
-    // In-memory swap of the first two words; the N5 data files are untouched.
     const swapped = (fail: boolean) => loadCatalog(undefined, async n => {
       if (fail && n === 5) throw new Error('offline');
       const data = await lessonSource(n);
@@ -382,7 +380,6 @@ describe('review regressions', () => {
     }
     const twice = matchDraft(work, [draft(), draft()]);
     assert.ok(!twice.ok && twice.code === 'invalid');
-    // Launch keeps the stored work's targets, never a draft's.
     const r = resolveLaunch(work, find('resume', 'vocab').catalog);
     assert.ok(r.ok && r.value.targetIds.join() === work.targetIds.slice(7).join());
   });

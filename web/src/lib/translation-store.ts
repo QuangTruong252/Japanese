@@ -10,7 +10,6 @@ export async function startTranslation(session: TranslationSession): Promise<Tra
   });
 }
 
-/** Đọc bản mới nhất rồi mới áp dụng, nên hai tab không ghi đè lần trả lời đầu của nhau. */
 export async function updateTranslation(id: string, index: number, action: TranslationAction, elapsedSec: number): Promise<void> {
   await db.transaction('rw', db.translationSessions, async () => {
     const current = await db.translationSessions.get(id);

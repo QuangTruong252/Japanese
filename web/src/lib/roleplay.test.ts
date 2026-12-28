@@ -6,7 +6,6 @@ import { loadLesson } from './lessons.ts';
 
 const { dialogues = [] } = await loadLesson(1);
 const source = dialogues[0]!;
-// Dùng nguyên câu và tên trong dữ liệu bài học, chỉ sắp thứ tự người nói để kiểm đường đi.
 const dialogue: Dialogue = {
   ...source,
   roles: [...source.roles, { ...source.roles[0]!, id: 'third' }],

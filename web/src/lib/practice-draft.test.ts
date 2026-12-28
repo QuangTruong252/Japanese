@@ -117,12 +117,10 @@ test('validatePracticeDraft: chấp nhận draft hợp lệ', () => {
 });
 
 test('validatePracticeDraft: từ chối draft không hợp lệ hoặc khác version', () => {
-  // Không phải object
   assert.equal(validatePracticeDraft(null), null);
   assert.equal(validatePracticeDraft('invalid string'), null);
   assert.equal(validatePracticeDraft(123), null);
 
-  // Khác version
   assert.equal(
     validatePracticeDraft({
       version: 99,
@@ -135,7 +133,6 @@ test('validatePracticeDraft: từ chối draft không hợp lệ hoặc khác ve
     null,
   );
 
-  // Danh sách câu hỏi rỗng
   assert.equal(
     validatePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
@@ -148,7 +145,6 @@ test('validatePracticeDraft: từ chối draft không hợp lệ hoặc khác ve
     null,
   );
 
-  // Câu hỏi thiếu thuộc tính bắt buộc
   assert.equal(
     validatePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
@@ -161,12 +157,11 @@ test('validatePracticeDraft: từ chối draft không hợp lệ hoặc khác ve
     null,
   );
 
-  // currentIndex vượt quá giới hạn
   assert.equal(
     validatePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
       questions: mockQuestions,
-      currentIndex: 2, // Chỉ có 2 câu, index hợp lệ là 0 hoặc 1
+      currentIndex: 2,
       results: [],
       elapsedSec: 0,
       savedAt: 1,
@@ -201,7 +196,6 @@ test('serialize và deserialize: hoạt động ổn định và chống crash k
   const deserialized = deserializePracticeDraft(serialized);
   assert.deepEqual(deserialized, draft);
 
-  // Chuỗi JSON hỏng không làm crash
   assert.equal(deserializePracticeDraft('{ bad json'), null);
   assert.equal(deserializePracticeDraft(''), null);
 });
@@ -218,71 +212,57 @@ test('savePracticeDraft, loadPracticeDraft, clearPracticeDraft với storage', (
     savedAt: 1700000000000,
   };
 
-  // Lưu draft
   const saved = savePracticeDraft(draft, storage);
   assert.equal(saved, true);
   assert.ok(storage.getItem(PRACTICE_DRAFT_KEY) !== null);
 
-  // Đọc lại draft
   const loaded = loadPracticeDraft(storage);
   assert.deepEqual(loaded, draft);
 
-  // Thử lưu draft hỏng -> trả về false, không ghi đè dữ liệu cũ
   const invalidDraft = { ...draft, version: 999 };
   const saveFailed = savePracticeDraft(invalidDraft, storage);
   assert.equal(saveFailed, false);
   assert.deepEqual(loadPracticeDraft(storage), draft);
 
-  // Xóa draft
   clearPracticeDraft(storage);
   assert.equal(loadPracticeDraft(storage), null);
   assert.equal(storage.getItem(PRACTICE_DRAFT_KEY), null);
 });
 
 test('particleHint: phát hiện gợi ý trợ từ đúng các cặp và loại bỏ các ca không liên quan', () => {
-  // Ca có gợi ý: わ thay cho は
   const hintWaHa = particleHint('わたしわ', 'わたしは');
   assert.ok(hintWaHa !== null);
   assert.match(hintWaHa, /Trợ từ は đọc là 'wa' nhưng viết は/);
 
-  // Ca có gợi ý khi expected có furigana notation
   const hintFurigana = particleHint('わたしわ', '私[わたし]は');
   assert.ok(hintFurigana !== null);
   assert.match(hintFurigana, /Trợ từ は đọc là 'wa' nhưng viết は/);
 
-  // Ca có gợi ý khi gõ romaji (wanakana chuyển 'watashiwa' thành 'わたしわ')
   const hintRomaji = particleHint('watashiwa', 'わたしは');
   assert.ok(hintRomaji !== null);
   assert.match(hintRomaji, /Trợ từ は đọc là 'wa' nhưng viết は/);
 
-  // Ca có gợi ý: え thay cho へ
   const hintEHe = particleHint('とうきょうえ', 'とうきょうへ');
   assert.ok(hintEHe !== null);
   assert.match(hintEHe, /Trợ từ へ đọc là 'e' nhưng viết へ/);
 
-  // Ca có gợi ý: お thay cho を
   const hintOWo = particleHint('ほんお', 'ほんを');
   assert.ok(hintOWo !== null);
   assert.match(hintOWo, /Trợ từ を đọc là 'o' nhưng viết を/);
 
-  // Ca có cả hai trợ từ cùng lúc
   const hintBoth = particleHint('わたしわ ほんお', 'わたしは ほんを');
   assert.ok(hintBoth !== null);
   assert.match(hintBoth, /Trợ từ は/);
   assert.match(hintBoth, /Trợ từ を/);
 
-  // Ca KHÔNG có gợi ý: sai từ khác hẳn
   assert.equal(particleHint('がくせい', 'せんせい'), null);
 
-  // Ca KHÔNG có gợi ý: khớp nhau hoàn toàn
   assert.equal(particleHint('わたしは', 'わたしは'), null);
   assert.equal(particleHint('watashiha', 'わたしは'), null);
 
-  // Ca KHÔNG có gợi ý: rỗng
   assert.equal(particleHint('', 'わたしは'), null);
   assert.equal(particleHint('   ', 'わたしは'), null);
 
-  // Ca KHÔNG có gợi ý: sai độ dài hoặc thêm từ thừa
   assert.equal(particleHint('わたし', 'わたしは'), null);
   assert.equal(particleHint('わたしはです', 'わたしは'), null);
 });
@@ -290,7 +270,6 @@ test('particleHint: phát hiện gợi ý trợ từ đúng các cặp và loạ
 test('Kịch bản acceptance: 15 câu -> làm 2 câu -> lưu nháp -> khôi phục ở câu 3/15 -> hoàn thành xóa nháp -> tạo nháp làm lại câu sai', () => {
   const storage = new MockStorage();
 
-  // Tạo 15 câu hỏi mẫu
   const fifteenQuestions: QuestionItem[] = Array.from({ length: 15 }, (_, i) => ({
     id: `q-${i + 1}`,
     type: 'cloze',
@@ -301,7 +280,6 @@ test('Kịch bản acceptance: 15 câu -> làm 2 câu -> lưu nháp -> khôi ph�
     answer: 'は',
   }));
 
-  // Người dùng bắt đầu phiên 15 câu, trả lời 2 câu (câu 1 đúng, câu 2 sai)
   const resultsAfterTwo = [
     {
       targetId: 't-1',
@@ -321,11 +299,10 @@ test('Kịch bản acceptance: 15 câu -> làm 2 câu -> lưu nháp -> khôi ph�
     },
   ];
 
-  // Người dùng chọn "Lưu và học tiếp sau"
   const draftToSave: PracticeDraft = {
     version: PRACTICE_DRAFT_VERSION,
     questions: fifteenQuestions,
-    currentIndex: 2, // Tiếp tục ở câu thứ 3 (index 2: 3/15)
+    currentIndex: 2,
     results: resultsAfterTwo,
     elapsedSec: 25,
     savedAt: 1700000000000,
@@ -340,7 +317,6 @@ test('Kịch bản acceptance: 15 câu -> làm 2 câu -> lưu nháp -> khôi ph�
 
   savePracticeDraft(draftToSave, storage);
 
-  // Khôi phục phiên từ nháp
   const resumed = loadPracticeDraft(storage);
   assert.ok(resumed !== null);
   assert.equal(resumed.currentIndex, 2);
@@ -350,11 +326,9 @@ test('Kịch bản acceptance: 15 câu -> làm 2 câu -> lưu nháp -> khôi ph�
   assert.equal(resumed.results[0]?.isCorrect, true);
   assert.equal(resumed.results[1]?.isCorrect, false);
 
-  // Khi hoàn thành phiên -> xóa nháp
   clearPracticeDraft(storage);
   assert.equal(loadPracticeDraft(storage), null);
 
-  // Màn kết quả: người dùng bấm "Làm lại câu sai"
   const wrongQuestions = fifteenQuestions.filter((q) => q.targetId === 't-2');
   assert.equal(wrongQuestions.length, 1);
 
@@ -376,14 +350,11 @@ test('Kịch bản acceptance: 15 câu -> làm 2 câu -> lưu nháp -> khôi ph�
 });
 
 test('shouldSaveDraftOnAnswer: chỉ lưu nháp khi chưa phải câu cuối cùng', () => {
-  // 15 câu: câu 1 đến câu 14 (index 0 đến 13) được lưu nháp
   assert.equal(shouldSaveDraftOnAnswer(0, 15), true);
   assert.equal(shouldSaveDraftOnAnswer(13, 15), true);
 
-  // Câu 15 (index 14): không lưu nháp vì là câu cuối cùng
   assert.equal(shouldSaveDraftOnAnswer(14, 15), false);
 
-  // Trường hợp phiên 1 câu duy nhất: câu 1 (index 0) là câu cuối -> không lưu nháp
   assert.equal(shouldSaveDraftOnAnswer(0, 1), false);
 });
 
@@ -393,11 +364,9 @@ test('Scenario (c): trả lời câu cuối -> không lưu nháp -> phiên kết
   const totalQuestions = 5;
   const lastQuestionIndex = 4;
 
-  // Khi trả lời câu cuối
   const shouldSave = shouldSaveDraftOnAnswer(lastQuestionIndex, totalQuestions);
   assert.equal(shouldSave, false);
 
-  // Nếu trước đó có nháp ở câu 4, khi câu 5 được trả lời xong và kết thúc phiên -> xóa nháp
   clearPracticeDraft(storage);
   assert.equal(loadPracticeDraft(storage), null);
 });
@@ -425,7 +394,6 @@ test('draftMatchesMode: nháp ôn (due) không khôi phục được ở route l
   assert.equal(draftMatchesMode(due, 'due'), true);
   assert.equal(draftMatchesMode(lesson, 'lesson'), true);
   assert.equal(draftMatchesMode(lesson, 'due'), false);
-  // Nháp cũ không có config là nháp luyện
   assert.equal(draftMatchesMode(base, 'lesson'), true);
   assert.equal(draftMatchesMode(null, 'lesson'), false);
 });

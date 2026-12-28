@@ -7,8 +7,6 @@ import type { ReadingPassage } from '../types/reading.ts';
 import { READING_PASSAGES } from './reading-data.ts';
 import type { ReadingAction } from './reading-session.ts';
 
-// IndexedDB thật (fake-indexeddb) và hai "tab": mỗi tab nạp riêng một bản reading-store/reading-review/db.ts (hậu tố ?tab=N lan theo import tương đối),
-// nên có hai kết nối Dexie độc lập cùng một database, giống hai tab trình duyệt. `@/` là alias của app mà node không phân giải.
 const srcRoot = new URL('../', import.meta.url).href;
 register(`data:text/javascript,${encodeURIComponent(`
 export const resolve = async (spec, ctx, next) => {
@@ -50,7 +48,6 @@ test('hai tab mở cùng bài cùng lúc: kết nối nào cũng chỉ thấy ph
   const stored = await a.db.readingSessions.toArray();
   assert.ok(stored.length >= 1 && stored.length <= 2);
   for (const s of opened) assert.ok(stored.some((x) => x.id === s.id), 'phiên trả về phải đã nằm trong DB');
-  // Nếu hai phiên cùng được tạo thì "tiếp tục" vẫn chọn một bản xác định, bản kia được giữ.
   const resumed = await a.store.findResumableSession(passage.id);
   assert.equal(resumed?.id, (await b.store.findResumableSession(passage.id))?.id);
 });
@@ -89,7 +86,6 @@ test('hai tab chọn đáp án khác nhau từ cùng revision: một bên applie
   assert.equal(stored.revision, 1);
   const winner = results.findIndex((r) => r.status === 'applied');
   assert.equal(stored.selectedOptionId, winner === 0 ? x : y);
-  // Tab thua nạp lại `session` từ kết quả stale và phát lại được từ revision mới.
   const loser = results[1 - winner] as { session: typeof stored };
   assert.deepEqual(loser.session, stored);
 });
@@ -179,12 +175,10 @@ test('phiên của Bài tập bài N và phiên thường cùng bài: danh sách
   const plain = await a.store.openReadingSession(passage, scope);
   const set = { lesson: 10, part: 'reading' as const };
   await a.db.readingSessions.put({ ...plain, id: 'hub-set', lessonSet: set, updatedAt: new Date(Date.parse(plain.updatedAt) + 60_000).toISOString() });
-  // Phiên bài tập mới hơn nhưng không được nhặt vào danh sách thường.
   assert.deepEqual((await a.store.listReadingSessions()).map((x) => x.id), [plain.id]);
   assert.equal((await a.store.findLatestUnfinishedSession())?.id, plain.id);
   assert.equal((await a.store.findResumableSession(passage.id))?.id, plain.id);
   assert.equal((await a.store.openReadingSession(passage, scope)).id, plain.id);
-  // Mở từ hub thì nối đúng phiên của hub.
   assert.equal((await a.store.openReadingSession(passage, scope, set)).id, 'hub-set');
   assert.equal(await a.db.readingSessions.count(), 2);
 });

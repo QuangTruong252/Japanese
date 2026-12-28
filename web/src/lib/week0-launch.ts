@@ -1,7 +1,3 @@
-/**
- * Mở các phiên của Tuần 0 bằng phiên luyện sẵn có (`/luyen-tap/phien`), nên chấm, lưu nháp và ghi lịch ôn đi qua
- * đúng một luồng chuẩn. Nháp luyện chỉ có một chỗ: có phiên dở khác thì báo để người học quyết định, không đè ngầm.
- */
 import { isKanjiReading } from './drill-kind.ts';
 import { selectPracticeQuestions } from './lesson-set-practice.ts';
 import { loadLessons, loadVocabMap } from './lessons.ts';
@@ -16,12 +12,10 @@ export const SESSION_HREF = '/luyen-tap/phien';
 const PRACTICE_SIZE = 10;
 
 export async function loadPool(lessons: number[]): Promise<QuestionItem[]> {
-  // questions.ts kéo kho drills/verbs; nạp động để màn Hôm nay không gánh khi chưa bấm luyện.
   const [data, vocab, { generateQuestions }] = await Promise.all([loadLessons(lessons), loadVocabMap(lessons), import('./questions.ts')]);
   return generateQuestions(data, vocab);
 }
 
-/** Câu của một việc luyện. Ngữ pháp ưu tiên câu chạm đúng mẫu đã sai, rồi bù bằng câu Mẫu câu của bài. */
 export function taskQuestions(task: Week0Task, pool: readonly QuestionItem[]): QuestionItem[] {
   if (task.kind === 'recheck') {
     const byId = new Map(pool.map(q => [q.id, q]));
@@ -38,7 +32,6 @@ export function taskQuestions(task: Week0Task, pool: readonly QuestionItem[]): Q
   return out;
 }
 
-/** Nháp phiên luyện đang dở không thuộc phiên này (mở tiếp phiên của chính mình thì không tính). */
 export function foreignDraft(sessionId?: string): boolean {
   const draft = loadPracticeDraft();
   return !!draft && draft.questions.length > 0 && draft.sessionId !== sessionId;
@@ -46,7 +39,6 @@ export function foreignDraft(sessionId?: string): boolean {
 
 export const ownDraft = (sessionId: string): boolean => loadPracticeDraft()?.sessionId === sessionId;
 
-/** Ghi nháp phiên mới; trả false khi không ghi được (bộ nhớ đầy). */
 export function startPractice(input: {
   sessionId: string; questions: QuestionItem[]; source: NonNullable<PracticeConfig['source']>;
 }): boolean {

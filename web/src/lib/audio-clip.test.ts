@@ -173,14 +173,14 @@ test('TTS dự phòng bị speak() khác thay thế thì promise kết thúc dù
   const player = createClipPlayer({
     has: () => true,
     createAudio: () => ({ volume: 0, playbackRate: 1, onended: null, onerror: null, play: () => Promise.reject(new Error('x')), pause() {} }),
-    speak: () => ({ onend: null, onerror: null }), // utterance không bao giờ phát sự kiện
+    speak: () => ({ onend: null, onerror: null }),
     cancelSpeech: () => {},
     claim: (stop) => { claimed = stop; },
   });
   const done = player.play(clip, 1, 1, 1);
   await new Promise((r) => setTimeout(r, 0));
   assert.ok(claimed);
-  (claimed as () => void)(); // speak() khác gọi hàm dừng đã đăng ký
+  (claimed as () => void)();
   assert.equal(await done, false);
 });
 

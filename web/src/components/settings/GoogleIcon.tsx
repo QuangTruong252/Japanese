@@ -1,4 +1,3 @@
-/** Logo Google giữ đúng màu thương hiệu (không thuộc token giao diện). */
 export function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...props}>

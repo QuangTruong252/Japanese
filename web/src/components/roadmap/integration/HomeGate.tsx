@@ -19,7 +19,6 @@ export function greetingFor(now: Date): string {
   return hour < 12 ? 'Chào buổi sáng' : hour < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
 }
 
-/** Nằm trong RoadmapScreen để link Lộ trình đi qua `hrefOf` (bản thử giữ scenario, kể cả mở tab mới). */
 function HomeHeader() {
   const { hrefOf, preview, now } = useRoadmapEnv();
   return (
@@ -39,8 +38,6 @@ type HomeProps = { legacy: ReactNode; freeStudy: ReactNode; frame: TodayBlockPro
 function Gate({ legacy, freeStudy, frame }: HomeProps) {
   const params = useSearchParams();
   const preview = previewAllowed() && params.has('scenario');
-  // Bản thử không đọc dữ liệu thật và không dựng phần học tự do (đọc bài đang học, nháp thật, link ngoài phạm vi).
-  // Chỉ đếm hàng đăng ký, không nạp lịch hay học liệu: người chưa tham gia không trả thêm gì.
   const enrolled = useLiveQuery(() => (preview ? Promise.resolve(1) : db.roadmapEnrollments.count()), [preview], undefined);
   if (!preview) {
     if (enrolled === undefined) return <HomeSkeleton />;
@@ -57,7 +54,6 @@ function HomeSkeleton() {
   return <main className="mx-auto w-full max-w-5xl px-4 pb-12 pt-3 sm:px-6 lg:px-8"><BlockSkeleton /></main>;
 }
 
-/** Trang chủ: luồng cũ khi chưa đăng ký Lộ trình, việc kế tiếp của lộ trình khi đã đăng ký hoặc đang xem thử. */
 export function HomeGate(props: HomeProps) {
   return <Suspense fallback={<HomeSkeleton />}><Gate {...props} /></Suspense>;
 }

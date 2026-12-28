@@ -54,7 +54,6 @@ test('opening starts the work but never marks anything done', async () => {
   assert.deepEqual(a.work.completedIds, []);
   assert.deepEqual(await evidenceOf(kanji.id), []);
   assert.equal(await studyWrites(), 0);
-  // Opening twice (reload) keeps one session and still marks nothing.
   const again = value(await bridge.open(kanji.id, { lesson: 13, path: KANJI_PATH }));
   assert.equal(again.launch.resumeKey, a.launch.resumeKey);
   const enrolled = value(await store.getEnrollment())!;
@@ -125,7 +124,6 @@ test('a started work can still be finished on a later day', async () => {
 test('confirming records one manual evidence for every remaining target and no FSRS', async () => {
   const { bridge, kanji } = await setup();
   const a = value(await bridge.open(kanji.id, { lesson: 13, path: KANJI_PATH }));
-  // Double submit while the first is in flight writes once.
   const [x, y] = await Promise.all([bridge.confirm(a), bridge.confirm(a)]);
   const done = value(x);
   assert.deepEqual(value(y).evidenceId, done.evidenceId);
@@ -136,10 +134,8 @@ test('confirming records one manual evidence for every remaining target and no F
   assert.equal(events[0].source, 'manual');
   assert.deepEqual(events[0].targetIds, KANJI);
   assert.equal(await studyWrites(), 0);
-  // A later click on the same stale admission cannot add a second one.
   assert.equal((await bridge.confirm(a, done.work)).ok, false);
   assert.equal((await evidenceOf(kanji.id)).length, 1);
-  // Reopening the finished work says it is done instead of offering another confirmation.
   assert.equal(failure(await bridge.open(kanji.id, { lesson: 13, path: KANJI_PATH })), 'conflict:done');
 });
 
@@ -154,7 +150,6 @@ test('undo reverses the confirmation and the learner can confirm again', async (
   assert.notEqual(again.evidenceId, first.evidenceId);
   assert.equal(again.work.status, 'done');
   assert.deepEqual((await evidenceOf(kanji.id)).map(e => e.source), ['manual', 'undo', 'manual']);
-  // Repeating an undo that already happened is a replay, and an outdated version is a conflict.
   assert.equal((await bridge.undo(a, first.work, first)).ok, true);
   assert.equal((await evidenceOf(kanji.id)).length, 3);
   assert.equal(failure(await bridge.undo(a, undone, again)), 'conflict:');
@@ -194,7 +189,7 @@ test('the learner sees which Kanji were assigned', () => {
 
 test('crossing midnight while the catalog loads still opens the day\'s pending linked work late, and an active one finishes late', async () => {
   const { f, store, kanji } = await setup();
-  let now = new Date('2027-01-04T16:59:59.999Z'); // 23:59:59 in Asia/Bangkok
+  let now = new Date('2027-01-04T16:59:59.999Z');
   const slow = createLinkedBridge({
     store, now: () => now, catalog: async () => { now = new Date('2027-01-04T17:00:00.001Z'); return f.inputs.catalog; },
   });

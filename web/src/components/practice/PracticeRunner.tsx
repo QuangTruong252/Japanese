@@ -78,26 +78,21 @@ export function PracticeRunner({
     activeSlot: number;
     selected: Record<number, string>;
   }>({ questionId: undefined, activeSlot: 0, selected: {} });
-  // Focus mặc định của dialog thoát nằm ở nút đầu tiên ("Bỏ phiên"); Esc rồi Space sẽ xóa phiên. Đặt focus vào nút an toàn.
   const keepGoingRef = useRef<HTMLButtonElement>(null);
   const saveOnceRef = useRef(createOnce<void>());
 
-  // Đo thời gian làm bài của từng câu không tính lúc tạm dừng (startedAtRef)
   const questionActiveMsRef = useRef<number>(0);
   const lastResumeTimeRef = useRef<number | null>(null);
 
   const currentQuestion = questions[currentIndex];
-  // Phiên ôn và phiên luyện dùng chung toàn bộ khung này; chỉ khác nhãn và đường thoát.
   const isDue = config.mode === 'due';
   const isWeek0Test = config.source === 'tuan-0-test';
-  // Bài kiểm tra Tuần 0 đo trình độ nên cũng không hiện đáp án giữa chừng, như kiểm tra chốt bài.
   const isCheckpoint = config.lessonSet?.part === 'checkpoint' || isWeek0Test;
   const exitHref = config.lessonSet
     ? lessonSetHref(config.lessonSet.lesson)
     : config.source === 'weak-points' ? '/on-tap/diem-yeu'
     : config.source === 'tuan-0' || isWeek0Test ? WEEK0_HREF
     : isDue ? '/on-tap' : '/luyen-tap';
-  // Nút thoát điều hướng về trang trước: prefetch để thoát được cả khi đang mất mạng.
   useEffect(() => {
     router.prefetch(exitHref);
   }, [router, exitHref]);
@@ -126,13 +121,11 @@ export function PracticeRunner({
     return Math.max(1, Math.round(total));
   }, []);
 
-  // Ghi nhận mốc thời gian bắt đầu câu đầu tiên (chỉ chạy khi mount)
   useEffect(() => {
     startQuestionTimer();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Đồng hồ tổng phiên: tự dừng khi đã trả lời, đang tạm dừng hoặc dialog thoát đang mở
   useEffect(() => {
     if (isFinished || isPaused || answered || exitDialogOpen) return;
     const timer = setInterval(() => {
@@ -141,7 +134,6 @@ export function PracticeRunner({
     return () => clearInterval(timer);
   }, [isFinished, isPaused, answered, exitDialogOpen]);
 
-  // Nút tạm dừng/tiếp tục bấm giờ
   const togglePause = useCallback(() => {
     if (answered || isFinished) return;
     setIsPaused((prev) => {
@@ -155,7 +147,6 @@ export function PracticeRunner({
     });
   }, [answered, isFinished, pauseQuestionTimer, resumeQuestionTimer]);
 
-  // Ánh xạ targetId -> bài học (cho cả câu thường lẫn từng cặp của dạng matching)
   const lessonByTargetId = useMemo(() => {
     const map = new Map<string, number>();
     for (const q of questions) {
@@ -174,11 +165,9 @@ export function PracticeRunner({
     return map;
   }, [questions]);
 
-  // Ghi kết quả Dexie một transaction duy nhất
   const saveResults = useCallback(
     async (finalResults: AnswerResult[]) => {
       setSaveError(null);
-      // Bấm "Thử lại" hai lần liền không được ghi hai phiên (FSRS áp hai lần)
       try {
         await saveOnceRef.current(async () => {
           const { session, reviewItems } = await savePracticeSession({
@@ -191,9 +180,7 @@ export function PracticeRunner({
           });
           setSavedSession(session);
           setNextReviewLine(describeNextReviews(reviewItems.map((item) => item.dueAt), new Date()));
-          // Kết thúc phiên thành công thì không còn gì để khôi phục: xóa nháp.
           clearPracticeDraft();
-          // Kết quả bài kiểm tra Tuần 0 được chấm theo từng nhóm ở màn Tuần 0, không phải điểm tổng của phiên.
           if (isWeek0Test) router.replace(WEEK0_HREF);
         });
       } catch (err) {
@@ -203,7 +190,6 @@ export function PracticeRunner({
     [config, lessonByTargetId, sessionDuration, questions, sessionId, isWeek0Test, router],
   );
 
-  // Ghi nhận đáp án: PracticeRunner giữ đồng hồ và ghi đè elapsedMs khi results.length === 1
   const handleAnswer = useCallback(
     (results: AnswerResult[]) => {
       if (answered || isPaused || exitDialogOpen) return;
@@ -249,7 +235,6 @@ export function PracticeRunner({
       const nextResults = [...allResults, ...measured];
       setAllResults(nextResults);
 
-      // Kiểm tra chốt bài chấm ở cuối phiên, không hiện đáp án giữa chừng.
       if (isCheckpoint) {
         if (currentIndex + 1 < questions.length) {
           const next = currentIndex + 1;
@@ -277,7 +262,6 @@ export function PracticeRunner({
       setLastResult(representativeResult(measured) ?? null);
       setAnswered(true);
 
-      // Cập nhật nháp sau mỗi câu trả lời (chỉ lưu khi chưa phải câu cuối)
       if (currentIndex + 1 < questions.length) {
         savePracticeDraft({
           version: PRACTICE_DRAFT_VERSION,
@@ -294,7 +278,6 @@ export function PracticeRunner({
     [answered, isPaused, exitDialogOpen, pauseQuestionTimer, getQuestionElapsedMs, allResults, questions, currentIndex, sessionDuration, config, sessionId, isCheckpoint, startQuestionTimer, saveResults, router, exitHref],
   );
 
-  // Sang câu tiếp theo hoặc kết thúc
   const handleNext = useCallback(() => {
     if (isFinished) return;
     if (currentIndex + 1 < questions.length) {
@@ -305,7 +288,6 @@ export function PracticeRunner({
       setIsPaused(false);
       startQuestionTimer();
 
-      // Cập nhật nháp cho câu hỏi tiếp theo
       savePracticeDraft({
         version: PRACTICE_DRAFT_VERSION,
           sessionId,
@@ -322,7 +304,6 @@ export function PracticeRunner({
     }
   }, [isFinished, currentIndex, questions, startQuestionTimer, allResults, sessionDuration, config, saveResults, sessionId]);
 
-  // Phím tắt: Escape mở dialog thoát, Space sang câu tiếp khi đã trả lời
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -357,16 +338,13 @@ export function PracticeRunner({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [answered, exitDialogOpen, handleNext, isFinished, isPaused, pauseQuestionTimer]);
 
-  // Câu sai và câu trả lời theo từng câu (một từ có thể nằm ở nhiều câu)
   const { incorrectQuestions, userAnswers, matchingMistakes } = useMemo(
     () => summarizeIncorrect(questions, allResults),
     [questions, allResults],
   );
 
-  // Thoát: Lưu và học tiếp sau (nút chính)
   const handleSaveAndExit = () => {
     setExitDialogOpen(false);
-    // Nếu đã trả lời và đang ở câu cuối -> kết thúc phiên như bấm Tiếp (lưu Dexie, hiện kết quả), không lưu nháp
     if (answered && currentIndex + 1 >= questions.length) {
       handleNext();
       return;
@@ -386,14 +364,12 @@ export function PracticeRunner({
     router.push(exitHref);
   };
 
-  // Thoát: Bỏ phiên (xóa nháp)
   const handleDiscardAndExit = () => {
     clearPracticeDraft();
     setExitDialogOpen(false);
     router.push(exitHref);
   };
 
-  // Hủy thoát: Tiếp tục làm
   const handleCancelExit = () => {
     setExitDialogOpen(false);
     if (!answered && !isPaused) {
@@ -477,7 +453,6 @@ export function PracticeRunner({
     };
   }, [isMultiBlank, currentQuestion?.blanks, multiSelected, isCheckpoint, answered, activeSlot, handleSelectSlot]);
 
-  // Nếu phiên đã hoàn tất: hiển thị màn hình kết quả
   if (isFinished) {
     const displaySession: PracticeSession = savedSession ?? summarizeSession(config, allResults, sessionDuration);
 
@@ -575,7 +550,6 @@ export function PracticeRunner({
 
   return (
     <SessionShell>
-      {/* Thông báo tiếp cận cho Screen Reader */}
       <div role="status" className="sr-only">
         {`Câu ${currentIndex + 1} trên ${questions.length}`}
       </div>
@@ -604,7 +578,6 @@ export function PracticeRunner({
             : currentQuestion.type === 'cloze' && currentQuestion.particleBank?.length
               ? [{ keys: `1–${Math.min(9, currentQuestion.particleBank.length)}`, label: 'Chọn trợ từ' }]
               : []),
-          // Chế độ kiểm tra tự sang câu ngay sau khi trả lời nên không có bước bấm Enter để tiếp.
           ...(isCheckpoint ? [] : [{ keys: 'Enter', label: 'Tiếp' }]),
         ]}
       />
@@ -614,9 +587,7 @@ export function PracticeRunner({
           <PauseLayer title="Phiên đang tạm dừng" resumeLabel="Tiếp tục làm bài" onResume={togglePause} />
         )}
 
-        {/* Chỉ vùng câu hỏi cuộn khi tràn; khối phản hồi luôn nằm dưới cùng */}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden py-2 scroll-fade">
-          {/* Tạm dừng: câu vẫn mounted để giữ chữ đang gõ; inert chặn focus và chạm xuyên lớp phủ */}
           <div
             key={currentQuestion.id}
             inert={isPaused}
@@ -641,7 +612,6 @@ export function PracticeRunner({
         )}
       </div>
 
-      {/* Hộp thoại xác nhận thoát với 3 lựa chọn */}
       <AlertDialog open={exitDialogOpen} onOpenChange={setExitDialogOpen}>
         <AlertDialogContent size="lg" initialFocus={keepGoingRef}>
           <AlertDialogHeader>
@@ -652,7 +622,6 @@ export function PracticeRunner({
               Bạn có thể lưu lại tiến độ để học tiếp sau, hoặc bỏ phiên để xóa dữ liệu làm dở.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          {/* Bỏ phiên tách khỏi cặp chính: cuối cột trên mobile, sát trái trên desktop */}
           <AlertDialogFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button
               type="button"

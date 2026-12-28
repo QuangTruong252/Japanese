@@ -8,16 +8,10 @@ import {
   setStatus, stateFrom, type ChecklistAssessment, type ChecklistState,
 } from '@/lib/roadmap-progress-checklist';
 
-/** Lưu nháp tự động sau khi ngừng sửa; một yêu cầu bay một lúc, lỗi giữ nguyên nháp. */
 const SAVE_DELAY_MS = 500;
 
-/**
- * Nháp gắn với lần tham gia + tuần của chính nó: đổi tuần không làm timer hay kết quả cũ chạm sang
- * tuần mới, và nháp tuần cũ vẫn được giữ và lưu riêng bằng đúng khóa của nó.
- */
 type Edit = {
   key: string; enrollmentId: string; week: number; state: ChecklistState; base: number;
-  /** Đã nhận conflict, chờ bản mới từ nguồn trước khi được gửi lại. */
   stale: boolean;
 };
 
@@ -34,7 +28,6 @@ export function useChecklistDraft(
   const [failed, setFailed] = useState<Edit | null>(null);
   const [tick, setTick] = useState(0);
   const flight = useRef(false);
-  // Giữ nguyên cả request (gồm updatedAt) để thử lại cùng nội dung được store nhận là cùng yêu cầu.
   const lastRequest = useRef<RememberedRequest | null>(null);
 
   const serverOf = useCallback((k: string, enrollment: string, w: number): ChecklistAssessment | null => {
@@ -110,7 +103,7 @@ export function useChecklistDraft(
     setSaving(false);
     setTick(t => t + 1);
     return ok;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- blocked/serverOf đọc từ cùng render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onSave, onReload, serverOf]);
 
   useEffect(() => {
@@ -120,7 +113,7 @@ export function useChecklistDraft(
     if (!next) return;
     const timer = setTimeout(() => { void save(next); }, SAVE_DELAY_MS);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- blocked đọc từ cùng render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [edits, key, locked, failed, tick, save]);
 
   const error = problem?.key === key ? problem.failure : null;
@@ -137,14 +130,12 @@ export function useChecklistDraft(
     confirm: () => update(confirmReinforce),
     retry: () => { if (edit) void save(edit); },
     reload: () => onReload?.(),
-    /** Ghi đè bản mới hơn sau khi người học xác nhận. */
     overwrite: () => {
       if (!server) return;
       setProblem(null);
       setFailed(null);
       setEdits(all => (all[key] ? { ...all, [key]: { ...all[key], base: server.version, stale: false } } : all));
     },
-    /** Lưu mọi nháp đang chờ trước khi đóng; false nếu còn nháp chưa lưu được. */
     flush: async (): Promise<boolean> => {
       if (flight.current) return false;
       for (const e of Object.values(edits)) if (!(await save(e))) return false;

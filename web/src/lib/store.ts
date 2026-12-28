@@ -3,7 +3,6 @@ import type { ExerciseType } from '@/types';
 import { DEFAULT_SETTINGS } from '@/lib/settings';
 
 export interface UIState {
-  // Practice session state
   selectedLessons: number[];
   selectedTypes: ExerciseType[];
   questionCount: number;
@@ -11,7 +10,6 @@ export interface UIState {
   setSelectedTypes: (types: ExerciseType[]) => void;
   setQuestionCount: (count: number) => void;
 
-  // Audio player state
   isPlaying: boolean;
   playbackRate: number;
   loopA: number | null;
@@ -23,14 +21,12 @@ export interface UIState {
   setLoopB: (time: number | null) => void;
   setShowTranscript: (show: boolean) => void;
 
-  // Trạng thái hộp thoại tìm kiếm
   isSearchOpen: boolean;
   openSearch: () => void;
   closeSearch: () => void;
 }
 
 export const useUIStore = create<UIState>((set) => ({
-  // Practice defaults
   selectedLessons: [...DEFAULT_SETTINGS.practicePreset.lessons],
   selectedTypes: [...DEFAULT_SETTINGS.practicePreset.types],
   questionCount: DEFAULT_SETTINGS.practicePreset.questionCount,
@@ -38,7 +34,6 @@ export const useUIStore = create<UIState>((set) => ({
   setSelectedTypes: (selectedTypes) => set({ selectedTypes }),
   setQuestionCount: (questionCount) => set({ questionCount }),
 
-  // Audio Player defaults
   isPlaying: false,
   playbackRate: 1.0,
   loopA: null,
@@ -50,7 +45,6 @@ export const useUIStore = create<UIState>((set) => ({
   setLoopB: (loopB) => set({ loopB }),
   setShowTranscript: (showTranscript) => set({ showTranscript }),
 
-  // Search dialog defaults
   isSearchOpen: false,
   openSearch: () => set({ isSearchOpen: true }),
   closeSearch: () => set({ isSearchOpen: false }),

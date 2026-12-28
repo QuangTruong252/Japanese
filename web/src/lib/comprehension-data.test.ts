@@ -17,10 +17,8 @@ const PUBLIC_DIR = path.resolve(import.meta.dirname, '../../public');
 const DIGITS = '〇一二三四五六七八九';
 const UNITS: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };
 
-/** Số kanji dưới 1 億 (一万二千, 二十, 三百五十) → số; NaN khi không phải số kanji. */
 function kanjiToNumber(text: string): number {
   if (!/^[〇一二三四五六七八九十百千万]+$/u.test(text)) return NaN;
-  // Dưới 1 万: 〇–九 ghép chữ số liền nhau, 十/百/千 nhân với chữ số đứng trước (mặc định 1).
   const section = (s: string) => {
     let sum = 0;
     let digit = 0;
@@ -37,13 +35,11 @@ function kanjiToNumber(text: string): number {
   return (high === null ? 0 : (high === '' ? 1 : section(high)) * 10000) + section(low);
 }
 
-/** Mọi (số, hậu tố) đọc được trong các câu thoại. */
 function numbersIn(jps: string[]): { value: number; unit: string }[] {
   return jps.flatMap((jp) => [...stripFurigana(jp).matchAll(/([〇一二三四五六七八九十百千万]+)(歳|円)/gu)]
     .map((m) => ({ value: kanjiToNumber(m[1]!), unit: m[2]! })));
 }
 
-/** Câu thoại (jp) mà mục phát; `dialogue` lấy từ hội thoại có sẵn. */
 async function linesOf(item: ComprehensionItem): Promise<{ speaker: string; jp: string }[]> {
   const { source } = item;
   if (source.kind === 'lines') return source.lines;
@@ -62,7 +58,6 @@ test('id duy nhất; id, bài, nhân vật, câu tiếng Nhật và nguồn gố
     const lines = await linesOf(item);
     for (const line of lines) checkSpeaker(line.speaker, item.id);
     const optionTexts = (item.options ?? []).flatMap((o) => (o.kind === 'text' ? [o.jp] : []));
-    // Câu của hội thoại có sẵn đã do dialogues.test kiểm; ở đây chỉ kiểm câu soạn riêng và lựa chọn chữ.
     const own = item.source.kind === 'lines' ? [...lines.map((l) => l.jp), ...optionTexts] : optionTexts;
     await checkItem(item, 'c', own, { matchSource: false, vocabIn: [...lines.map((l) => l.jp), ...optionTexts] });
   }
@@ -117,8 +112,6 @@ test('clip: dialogue dùng clip hội thoại có sẵn', async () => {
   }
 });
 
-// Clip `listening` chỉ có sau task audio (nguồn mới trong build-audio và audio-index); đến lúc đó test bỏ qua
-// khi chưa có mục `lines` nào, và đỏ nếu có mục `lines` mà thiếu clip.
 const linesItems = COMPREHENSION_ITEMS.filter((i) => i.source.kind === 'lines');
 test('clip: lines có clip listening cho từng dòng', { skip: linesItems.length === 0 && 'chưa có mục lời thoại soạn riêng' }, () => {
   for (const item of linesItems) {
@@ -127,7 +120,6 @@ test('clip: lines có clip listening cho từng dòng', { skip: linesItems.lengt
   }
 });
 
-// Nội dung soạn dần theo bài: chỉ xét các bài đã có mục.
 test('số lượng: bài nào có nghe hiểu thì có 6–8 mục', { skip: COMPREHENSION_ITEMS.length === 0 && 'comprehension.json chưa có nội dung' }, () => {
   for (const lesson of new Set(COMPREHENSION_ITEMS.map((i) => i.lesson))) {
     const count = COMPREHENSION_ITEMS.filter((i) => i.lesson === lesson).length;
@@ -147,7 +139,6 @@ test('picture: labelJp là từ vựng của chính tranh (trong phạm vi bài)
       if (option.kind !== 'picture' || option.labelJp === undefined) continue;
       const own = [...vocab.keys()].filter((l) => l <= item.lesson).flatMap((l) => wordsBySrc.get(`${l}:${option.image.src}`) ?? []);
       const ok = own.includes(option.labelJp) || nameBySrc.get(option.image.src) === option.labelJp
-        // トイレ（お 手洗い）: từ vựng ghi kèm cách nói lịch sự trong ngoặc, nhãn chỉ lấy dạng chính.
         || own.some((w) => w.startsWith(`${option.labelJp}（`));
       assert.ok(ok, `${item.id}: labelJp "${option.labelJp}" của tranh ${option.id} không khớp từ vựng của tranh`);
     }

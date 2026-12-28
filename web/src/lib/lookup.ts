@@ -10,7 +10,6 @@ import verbsN5 from '../data/n5/verbs/verbs.json' with { type: 'json' };
 import verbsN4 from '../data/n4/verbs/verbs.json' with { type: 'json' };
 import { stripFurigana } from './japanese.ts';
 
-// 10 Bảng tham chiếu
 import adjectivesDoc from '../data/n5/reference/adjectives.json' with { type: 'json' };
 import calendarDoc from '../data/n5/reference/calendar.json' with { type: 'json' };
 import countersDoc from '../data/n5/reference/counters.json' with { type: 'json' };
@@ -22,7 +21,6 @@ import particlesDoc from '../data/n5/reference/particles.json' with { type: 'jso
 import questionWordsDoc from '../data/n5/reference/question-words.json' with { type: 'json' };
 import timeDoc from '../data/n5/reference/time.json' with { type: 'json' };
 
-// Từ vựng Minna no Nihongo
 import vocab01 from '../data/n5/vocab/lesson-01.json' with { type: 'json' };
 import vocab02 from '../data/n5/vocab/lesson-02.json' with { type: 'json' };
 import vocab03 from '../data/n5/vocab/lesson-03.json' with { type: 'json' };
@@ -113,61 +111,35 @@ function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-/**
- * Lấy toàn bộ chữ Kanji có dữ liệu.
- */
 export function getAllKanji(): KanjiData[] {
   return ALL_KANJI;
 }
 
-/**
- * Lấy chi tiết một chữ Kanji theo ký tự chữ Hán (vd: '人').
- */
 export function getKanjiByChar(char: string): KanjiData | undefined {
   return KANJI_MAP.get(char);
 }
 
-/**
- * Chữ N4 chỉ được dạy từ bài giới thiệu nó, dù đã xuất hiện trong từ của bài trước. Nhờ vậy thêm chữ mới
- * không đổi danh sách chữ của các bài đã phát hành (lộ trình so khớp nội dung bài theo danh sách này).
- */
 export function isKanjiTaughtIn(kanji: KanjiData, lesson: number): boolean {
   return kanji.level !== 'n4' || lesson >= (kanji.lesson ?? LAST_N5_LESSON + 1);
 }
 
-/**
- * Lấy toàn bộ động từ, mỗi từ 5 thể.
- */
 export function getAllVerbs(): VerbItem[] {
   return ALL_VERBS;
 }
 
-/**
- * Lấy danh sách 10 bảng tham chiếu theo thứ tự chuẩn.
- */
 export function getAllReferenceDocs(): ReferenceDocument[] {
   return ALL_REFERENCE_DOCS;
 }
 
-/**
- * Lấy bảng tham chiếu theo slug (vd: 'demonstratives').
- */
 export function getReferenceDocBySlug(slug: string): ReferenceDocument | undefined {
   return REFERENCE_MAP.get(slug);
 }
 
-/**
- * Ví dụ Kanji đã có nghĩa tiếng Việt thật chưa (trùng tiếng Anh = chưa dịch).
- * Nếu vi trùng hệt en (không phân biệt hoa thường), mục đó chưa dịch thật.
- */
 export function isExampleVerified(example: KanjiExample): boolean {
   if (!example.meaning?.vi || !example.meaning?.en) return false;
   return example.meaning.vi.trim().toLowerCase() !== example.meaning.en.trim().toLowerCase();
 }
 
-/**
- * Dựng chỉ mục tra ngược: từ ký tự Kanji (vd '人') sang danh sách từ vựng chứa chữ đó.
- */
 export function buildKanjiVocabIndex(
   vocabByLesson: Array<{
     lesson: number;
@@ -212,10 +184,6 @@ export function buildKanjiVocabIndex(
 
 let cachedKanjiVocabIndex: Map<string, VocabRef[]> | null = null;
 
-/**
- * Lấy chỉ mục tra ngược Kanji ↔ Từ vựng trên toàn bộ bài học.
- * Được cache singleton tại runtime.
- */
 export function getKanjiVocabIndex(): Map<string, VocabRef[]> {
   if (!cachedKanjiVocabIndex) {
     cachedKanjiVocabIndex = buildKanjiVocabIndex(ALL_VOCAB_LESSONS);
@@ -223,9 +191,6 @@ export function getKanjiVocabIndex(): Map<string, VocabRef[]> {
   return cachedKanjiVocabIndex;
 }
 
-/**
- * Lấy số bài học của Kanji: nếu có trong dữ liệu thì dùng, nếu không thì suy từ bài sớm nhất trong từ vựng.
- */
 export function getKanjiLesson(kanji: KanjiData): number | undefined {
   if (kanji.lesson !== undefined) return kanji.lesson;
   const words = getKanjiVocabIndex().get(kanji.character);
@@ -235,9 +200,6 @@ export function getKanjiLesson(kanji: KanjiData): number | undefined {
   return undefined;
 }
 
-/**
- * Lọc danh sách Động từ theo nhóm, bài học và từ khóa tìm kiếm q.
- */
 export function filterVerbs(
   list: VerbItem[],
   filters: {
@@ -280,7 +242,6 @@ export function filterVerbs(
   });
 }
 
-/** Danh sách từ vựng thô của một bài từ bộ JSON đã nạp sẵn. */
 export function getLessonVocabWords(lesson: number): { word: string }[] {
   const entry = ALL_VOCAB_LESSONS.find((v) => v.lesson === lesson);
   return entry?.words ?? [];

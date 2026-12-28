@@ -12,7 +12,6 @@ import { cn } from '@/lib/utils';
 
 type Explained = { kind: 'grammar'; text: string } | { kind: 'vocab'; word: string; meaning: string };
 
-/** Giải thích lấy nguyên văn từ dữ liệu bài: điểm ngữ pháp của câu ví dụ, hoặc nghĩa của từ nguồn. */
 function useExplanation(sentence: TranslationSentence): Explained | null {
   const [loaded, setLoaded] = useState<{ id: string; data: Explained | null } | null>(null);
   useEffect(() => {
@@ -44,7 +43,6 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 const box = 'rounded-xl border border-border bg-card px-4 py-3 text-lg';
 
-/** Đối chiếu bài làm với đáp án mẫu; câu tự động đúng chỉ hiện dòng trạng thái. */
 export function TranslationReview({ sentence, direction, answer }: {
   sentence: TranslationSentence;
   direction: TranslationDirection;
@@ -60,7 +58,6 @@ export function TranslationReview({ sentence, direction, answer }: {
     ? { icon: <Info aria-hidden="true" />, text: 'Chưa khớp mẫu', tone: 'text-foreground' }
     : automatic ? { icon: <Check aria-hidden="true" />, text: 'Khớp mẫu', tone: 'text-success' }
     : answer.correct ? { icon: <Check aria-hidden="true" />, text: 'Đúng ý', tone: 'text-success' }
-    // Cần ôn là việc để làm tiếp, không phải lỗi: dùng giọng trung tính và icon của Ôn tập.
     : { icon: <RotateCcw aria-hidden="true" />, text: answer.value ? 'Đã thêm vào Câu cần ôn' : 'Bỏ qua · đã thêm vào Câu cần ôn', tone: 'text-muted-foreground' };
   const written = <p className={cn(box, direction === 'vi-jp' && 'jp')}>{answer.value}</p>;
 

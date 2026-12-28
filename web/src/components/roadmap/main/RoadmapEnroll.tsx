@@ -16,24 +16,16 @@ import { ErrorNotice, TopBar } from './shared';
 
 export type EnrollProps = {
   plan: Plan;
-  /** Hôm nay theo múi giờ của lịch; quyết định có lựa chọn vào giữa kỳ hay không. */
   today: Day;
   draft: SettingsDraft;
   busy: boolean;
   error: Failure | null;
-  /** Mở trang cấu hình ở chế độ nháp (chưa đăng ký). */
   onEditSettings: () => void;
-  /**
-   * Cha tạo enrollmentId và requestId một lần, giữ nguyên khi thử lại. Chỉ ghi DB ở đây, không trước đó.
-   * `join.mode === 'current'`: draft.start là ngày bắt đầu gốc của lịch; cha lưu joinedOn và learnedThroughLesson.
-   */
   onConfirm: (draft: SettingsDraft, join: EnrollJoin) => void;
   backHref?: string;
-  /** Dòng thêm dưới bảng cấu hình (kiểm tra bài 1–14). */
   extra?: ReactNode;
 };
 
-/** Màn xác nhận đăng ký: xem thử theo đúng ngày sẽ lưu, chưa ghi gì cho đến khi bấm xác nhận. */
 export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings, onConfirm, backHref = ROUTES.map, extra }: EnrollProps) {
   const [preview, setPreview] = useState(false);
   const [midMode, setMidMode] = useState<'fresh' | 'current'>('fresh');
@@ -145,7 +137,6 @@ export function RoadmapEnroll({ plan, today, draft, busy, error, onEditSettings,
         </section>
 
         {error && <ErrorNotice error={error} />}
-        {/* Sticky sát trên AppNav (cùng bù padding đáy của vùng cuộn như thanh của Luyện viết), để nút không nằm dưới nav. */}
         <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)-37px)] z-10 -mx-4 flex flex-wrap gap-2 bg-paper px-4 py-2 sm:-mx-6 sm:bottom-[calc(env(safe-area-inset-bottom,0px)-53px)] sm:px-6 md:bottom-0">
           <Link href={backHref} className={cn(buttonVariants({ variant: 'outline', size: 'quiz' }), 'flex-1')}>Hủy</Link>
           <button

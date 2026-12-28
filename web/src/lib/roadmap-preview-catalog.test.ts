@@ -69,7 +69,7 @@ test('scopeAnchor puts the isolated URL on the link itself and disables the rest
   const ok = make('/lo-trinh');
   scopeAnchor(ok, 'normal');
   assert.equal(ok.attrs.get('href'), '/lo-trinh?scenario=normal');
-  scopeAnchor(ok, 'normal'); // idempotent: no mutation loop
+  scopeAnchor(ok, 'normal');
   assert.equal(ok.attrs.get('href'), '/lo-trinh?scenario=normal');
   for (const href of ['/hoc/bai-13', '/on-tap', 'https://evil.com', '/lo-trinh/khong-ton-tai']) {
     const a = make(href);

@@ -12,7 +12,6 @@ export function LegacyPracticeRedirect({ children }: { children: ReactNode }) {
   for (const key of searchParams.keys()) params[key] = searchParams.getAll(key);
   const target = legacyPracticeConfigHref(params);
 
-  // Hub giữ bản tĩnh để được tải sẵn khi online; chỉ link cấu hình cũ mới cần đổi địa chỉ phía client.
   useEffect(() => {
     if (target) router.replace(target);
   }, [router, target]);

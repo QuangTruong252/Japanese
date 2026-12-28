@@ -44,7 +44,6 @@ const config = (over: Partial<PracticeConfig> = {}): PracticeConfig => ({
   ...over,
 });
 
-// rng tất định: luôn trả 0 -> shuffle giữ nguyên thứ tự đảo ngược xác định được
 const zeroRng = () => 0;
 
 test('targetTypeFromId đọc tiền tố của targetId', () => {
@@ -52,7 +51,6 @@ test('targetTypeFromId đọc tiền tố của targetId', () => {
   assert.equal(targetTypeFromId('grammar-05-02'), 'grammar');
   assert.equal(targetTypeFromId('particle-wo'), 'particle');
   assert.equal(targetTypeFromId('kanji-042'), 'kanji');
-  // Không khớp tiền tố nào thì về 'vocab' thay vì ném lỗi giữa phiên làm bài
   assert.equal(targetTypeFromId('gì-đó-lạ'), 'vocab');
 });
 
@@ -78,7 +76,6 @@ test('buildSession cắt đúng questionCount và báo số câu bị loại vì
 });
 
 test('buildSession: người dùng mới chọn bài 1 vẫn ra câu hỏi (ca hồi quy)', () => {
-  // maxLearnedLesson phải bằng max(lessons) = 1, không phải 0.
   const all = [q({ auxiliaryLessons: [1] })];
   const r = buildSession(all, config({ lessons: [1], maxLearnedLesson: 1 }), new Set(['tts']));
   assert.equal(r.questions.length, 1);
@@ -229,8 +226,6 @@ test('summarizeSession tính đúng tỷ lệ theo tổng câu', () => {
 });
 
 test('summarizeSession đếm theo mục tiêu đã chấm, không theo số câu hiện ra', () => {
-  // Ca hồi quy: một lượt ghép cặp là MỘT câu nhưng chấm 5 mục tiêu. Lấy số câu thì bản ghi
-  // tự mâu thuẫn (correctCount > totalQuestions) và tính sai tỷ lệ đúng.
   const now = new Date('2026-09-17T10:00:00Z');
   const pairResults: AnswerResult[] = ['a', 'b', 'c', 'd', 'e'].map((id, i) => ({
     targetId: id,
@@ -275,7 +270,6 @@ test('buildSession ở mode due chỉ lấy một câu cho mỗi mục tiêu', (
 
   assert.equal(result.questions.length, 2);
   assert.equal(new Set(result.questions.map((q) => q.targetId)).size, 2);
-  // eligibleCount vẫn là số câu hợp lệ TRƯỚC khi khử trùng lặp
   assert.equal(result.eligibleCount, 4);
 });
 
@@ -312,10 +306,8 @@ test('summarizeIncorrect: cùng một từ ở hai câu không gán nhầm câu 
     res('mean', 'vocab-01-01', true, 'tôi'),
     res('m', 'vocab-01-02', true),
   ]);
-  // Đúng: chỉ câu đọc sai, câu trả lời là của chính câu đó
   assert.deepEqual(out.incorrectQuestions.map((x) => x.id), ['read']);
   assert.equal(userAnswerFor(out.userAnswers, reading), 'あなた');
-  // Sai trước đây: câu nghĩa trả lời đúng không được liệt kê, câu ghép đúng không bị kéo theo
   assert.equal(userAnswerFor(out.userAnswers, meaning), 'tôi');
 });
 

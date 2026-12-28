@@ -90,27 +90,22 @@ test('kiểm tra các ngoại lệ chia thể N5 cốt lõi', () => {
         q.answer === expectedAnswer,
     );
 
-  // 行きます → いって (L14) / いった (L19)
   assert.ok(findExact(14, 'いきます', 'いって'), 'thiếu 行きます → いって ở bài 14');
   assert.ok(findExact(19, 'いきます', 'いった'), 'thiếu 行きます → いった ở bài 19');
 
-  // 来ます → きて / こない / くる / きた
   assert.ok(findExact(14, 'きます', 'きて'), 'thiếu 来ます → きて ở bài 14');
   assert.ok(findExact(17, 'きます', 'こない'), 'thiếu 来ます → こない ở bài 17');
   assert.ok(findExact(18, 'きます', 'くる'), 'thiếu 来ます → くる ở bài 18');
   assert.ok(findExact(19, 'きます', 'きた'), 'thiếu 来ます → きた ở bài 19');
 
-  // します → して / しない / する / した
   assert.ok(findExact(14, 'します', 'して'), 'thiếu します → して ở bài 14');
   assert.ok(findExact(17, 'します', 'しない'), 'thiếu します → しない ở bài 17');
   assert.ok(findExact(18, 'します', 'する'), 'thiếu します → する ở bài 18');
   assert.ok(findExact(19, 'します', 'した'), 'thiếu します → した ở bài 19');
 
-  // あります → ない (L17) và なかった (L21)
   assert.ok(findExact(17, 'あります', 'ない'), 'thiếu あります → ない ở bài 17');
   assert.ok(findExact(21, 'あります', 'なかった'), 'thiếu あります → なかった ở bài 21');
 
-  // いい → よくないです (L8) / よかったです (L12) / よくなかったです (L12)
   assert.ok(findExact(8, 'いい', 'よくないです'), 'thiếu いい → よくないです ở bài 8');
   assert.ok(findExact(12, 'いい', 'よかったです'), 'thiếu いい → よかったです ở bài 12');
   assert.ok(findExact(12, 'いい', 'よくなかったです'), 'thiếu いい → よくなかったです ở bài 12');
@@ -182,7 +177,6 @@ test('không rò rỉ thể trước bài học trong lộ trình Minna N5 và n
 });
 
 test('distractor phản ánh lỗi chia nhầm nhóm/đuôi thực tế', () => {
-  // 泳ぎます → およいで (bài 13 trong verbs.json → kiểm tra khi bài 14–16 có hoặc kiểm trên およいで/たべて/よくないです)
   const iiNegMc = allQuestions.find(
     (q) => q.lesson === 8 && q.type === 'mc' && q.conjugationMeta?.baseReading === 'いい' && q.answer === 'よくないです',
   );
@@ -190,7 +184,6 @@ test('distractor phản ánh lỗi chia nhầm nhóm/đuôi thực tế', () => 
     assert.ok(iiNegMc.options?.includes('いくないです'), 'いい → よくないです nên có distractor いくないです');
   }
 
-  // Nhóm 2 bài 14: つけます / 教えます / 閉めます → distractor kiểu nhóm 1 (〜って)
   const g2TeMc = allQuestions.find(
     (q) => q.lesson === 14 && q.type === 'mc' && q.conjugationMeta?.groupLabel === 'Nhóm 2',
   );

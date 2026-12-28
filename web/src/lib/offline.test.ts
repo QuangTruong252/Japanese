@@ -31,7 +31,6 @@ const page = (body: string, ...assets: string[]) => new Response(
 
 type Server = (path: string) => Response | Promise<Response>;
 
-/** Service worker thật chạy trong vm với cache và mạng giả; `caches` truyền lại được để giả lập khởi động lại. */
 function worker(server: Server, stores = new Map<string, FakeCache>()) {
   const handlers = new Map<string, (event: unknown) => void>();
   const timers: (() => void)[] = [];
@@ -83,7 +82,6 @@ const JS1 = '/_next/static/chunks/a1.js';
 const JS2 = '/_next/static/chunks/a2.js';
 const SHARED = '/_next/static/chunks/shared.js';
 const offline: Server = () => { throw new TypeError('Failed to fetch'); };
-/** Một bản deploy: chỉ trả JS của chính nó. */
 const deploy = (name: string, js: string): Server => (path) => {
   if (path === js || path === SHARED) return new Response(path);
   if (path.startsWith('/_next/')) return new Response('', { status: 404 });
@@ -117,7 +115,6 @@ test('RSC, /auth/ và yêu cầu không phải mở trang thì không bị chặ
 test('không lưu phản hồi lỗi, chuyển hướng hoặc không phải HTML, nhưng vẫn trả nguyên cho trình duyệt', async () => {
   const redirected = Object.defineProperty(page('đích'), 'redirected', { value: true });
   const flight = new Response('0:{}', { headers: { 'content-type': 'text/x-component' } });
-  // Trình duyệt trả opaqueredirect (ok = false) cho lượt mở trang gặp 307.
   const manual = new Response(null, { status: 307, headers: { location: '/ca-nhan/thong-ke' } });
   for (const res of [new Response('lỗi', { status: 500, headers: { 'content-type': 'text/html' } }), redirected, flight, manual]) {
     const sw = worker(() => res);
@@ -151,7 +148,6 @@ test('bản build mới: giữ bản cũ đến khi tải đủ, dở dang thì 
   sw.net.server = offline;
   assert.match(await (await sw.navigate('/').response)!.text(), /^v1/);
 
-  // Trình duyệt đã dừng service worker: chỉ còn cache, mọi biến đều mới.
   const again = worker(v2, sw.stores);
   await again.precache('b2', [JS2, SHARED], ['/', '/hoc']);
   assert.deepEqual(again.requested, ['/hoc', '/hoc/9']);

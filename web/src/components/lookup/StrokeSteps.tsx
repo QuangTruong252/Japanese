@@ -1,4 +1,3 @@
-/** Một bước viết: nét 1..step-1 màu chữ, nét `step` màu đỏ, phần chưa viết mờ. */
 export function StrokeStep({
   strokes,
   step,
@@ -32,7 +31,6 @@ export function StrokeStep({
   );
 }
 
-/** Thứ tự nét từng bước: ô thứ i vẽ nét 1..i, nét mới nhất màu đỏ, phần chưa viết mờ phía sau. */
 export function StrokeSteps({ strokes, label }: { strokes: string[]; label: string }) {
   return (
     <ol aria-label={label} className="grid grid-cols-4 gap-3">

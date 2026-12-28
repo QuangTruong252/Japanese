@@ -48,7 +48,6 @@ export function QuestionMultiFill({
 
   const handleSubmit = useCallback(() => {
     if (answered || !allFilled) return;
-    // Gộp kết quả theo targetId để FSRS chỉ áp một lần cho mỗi mục tiêu khi nhiều ô dùng chung targetId.
     const grouped = new Map<string, { isCorrect: boolean; answers: string[] }>();
     blanks.forEach((blank, i) => {
       const chosen = selected[i] ?? '';

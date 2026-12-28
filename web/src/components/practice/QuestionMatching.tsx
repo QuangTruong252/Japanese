@@ -18,10 +18,8 @@ export function QuestionMatching({
 
   const keyed = useMemo(() => keyPairs(pairs), [pairs]);
 
-  // Sổ kết quả sống theo bộ cặp.
   const tracker = useMemo(() => createMatchingTracker(pairs), [pairs]);
 
-  // Xáo trộn riêng từng cột bằng shuffle
   const leftItems = useMemo(
     () => shuffle(keyed.map((p) => ({ targetId: p.targetId, text: p.jp }))),
     [keyed],
@@ -43,7 +41,6 @@ export function QuestionMatching({
 
   const isResolvingRef = useRef<boolean>(false);
 
-  // Khởi tạo mốc thời gian khi mount
   useEffect(() => {
     tracker.start();
     if (pairs.length === 0) {
@@ -58,13 +55,11 @@ export function QuestionMatching({
         setMatchedTargetIds((prev) => new Set(prev).add(leftId));
         setSelectedLeft(null);
         setSelectedRight(null);
-        // Đã chốt hết các cặp: gọi onAnswer MỘT LẦN duy nhất
         if (done) onAnswer(done);
       } else {
         setIncorrectPair({ leftTargetId: leftId, rightTargetId: rightId });
         isResolvingRef.current = true;
 
-        // Rung 300ms rồi trở về idle
         setTimeout(() => {
           setIncorrectPair(null);
           setSelectedLeft(null);
@@ -86,11 +81,9 @@ export function QuestionMatching({
         return;
       }
 
-      // Nếu đã chọn ô bên phải -> Chốt cặp!
       if (selectedRight !== null) {
         resolvePair(targetId, selectedRight);
       } else {
-        // Chọn ô trái hoặc đổi ô trái
         setSelectedLeft(targetId);
       }
     },
@@ -107,11 +100,9 @@ export function QuestionMatching({
         return;
       }
 
-      // Nếu đã chọn ô bên trái -> Chốt cặp!
       if (selectedLeft !== null) {
         resolvePair(selectedLeft, targetId);
       } else {
-        // Chọn ô phải hoặc đổi ô phải
         setSelectedRight(targetId);
       }
     },
@@ -155,7 +146,6 @@ export function QuestionMatching({
 
         return (
           <Fragment key={`pair-row-${leftItem.targetId}-${rightItem.targetId}`}>
-            {/* Ô trái: tiếng Nhật */}
             <div
               className={cn('min-w-0 h-full flex', matchedLeft && 'opacity-40 transition-opacity duration-200')}
             >
@@ -165,12 +155,10 @@ export function QuestionMatching({
                 className="h-full"
                 onClick={() => handleLeftClick(leftItem.targetId)}
               >
-                {/* pairs[].jp là notation furigana, không phải chữ đã dựng ruby */}
                 <Furigana text={leftItem.text} zoomable={false} />
               </AnswerOption>
             </div>
 
-            {/* Ô phải: tiếng Việt */}
             <div
               className={cn('min-w-0 h-full flex', matchedRight && 'opacity-40 transition-opacity duration-200')}
             >
@@ -180,7 +168,6 @@ export function QuestionMatching({
                 className="h-full"
                 onClick={() => handleRightClick(rightItem.targetId)}
               >
-                {/* Đáp án của nối hỏi–đáp là tiếng Nhật có furigana; nghĩa tiếng Việt vẫn hiện nguyên chữ */}
                 {containsJapanese(rightItem.text) ? <Furigana text={rightItem.text} zoomable={false} /> : rightItem.text}
               </AnswerOption>
             </div>

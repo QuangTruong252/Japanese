@@ -48,7 +48,6 @@ test('image metadata rejects external, traversal, unversioned and malformed refe
 
 test('bundled references exist with exact case and match decoded image dimensions', async () => {
   const require = createRequire(import.meta.url);
-  // Next.js already supplies Sharp; this adds no dependency to the app.
   const sharp = createRequire(require.resolve('next/package.json'))('sharp');
   let references = 0;
   for (const number of AVAILABLE_LESSONS) {
@@ -95,8 +94,6 @@ test('bundled references exist with exact case and match decoded image dimension
     }
   }
   assert.ok(references > 0);
-  // Every sidecar that batch.mjs marked as linked must still be referenced where it says, so
-  // dropping an image from the learning JSON fails here without hand-kept ID lists or counts.
   const data = new Map<string, LinkedData>();
   let linked = 0;
   const walk = async (dir: URL): Promise<void> => {

@@ -40,7 +40,6 @@ type Back = { href: string; label: string };
 
 const LEARN_MODES: StrokeBoxMode[] = ['watch', 'trace', 'guided'];
 const STEP_LABELS = ['Xem', 'Tô', 'Gợi ý', 'Tự viết'];
-// Để người học kịp thấy chữ đủ nét trước khi tự sang bước kế.
 const AUTO_ADVANCE_MS = 600;
 
 type Init =
@@ -54,7 +53,6 @@ interface WrittenChar {
   result: WritingResult;
 }
 
-/** Kết quả một lượt Tự viết: icon + chữ, màu không tự mang nghĩa. */
 function ResultLine({ result, className }: { result: WritingResult; className?: string }) {
   const grade = rateWriting(result);
   const [tone, label, mark] =
@@ -99,7 +97,6 @@ function StepLine({ current }: { current: number }) {
   );
 }
 
-/** Các nét của chữ, mỗi ô thêm một nét (nét vừa thêm màu đỏ). Chỉ dùng ở bước học, nơi chữ đã hiện. */
 function StrokeOrder({ strokes }: { strokes: string[] }) {
   return (
     <ol aria-label="Thứ tự nét" className="grid grid-cols-2 gap-2">
@@ -118,7 +115,6 @@ function StrokeOrder({ strokes }: { strokes: string[] }) {
   );
 }
 
-/** Đề kanji: âm Hán Việt, nghĩa, On/Kun và từ ví dụ với chữ cần viết thay bằng ô trống. Không có chữ đáp án. */
 function KanjiPrompt({ info, className }: { info: KanjiWritingInfo; className?: string }) {
   const readings = [
     info.on.length > 0 && `On ${info.on.join('・')}`,
@@ -213,11 +209,9 @@ function SessionDone({ records, kanjiInfo, back }: { records: WrittenChar[]; kan
 function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanjiInfo: KanjiInfoMap; back: Back }) {
   const router = useRouter();
   const [turn, setTurn] = useState(0);
-  // Bước con trong lượt học: 0 Xem, 1 Tô, 2 Gợi ý. Lượt Tự viết luôn là 0.
   const [sub, setSub] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [stepDone, setStepDone] = useState(false);
-  // Kết quả lần viết đầu của lượt Tự viết: là lần duy nhất được chấm vào lịch.
   const [first, setFirst] = useState<WritingResult | null>(null);
   const [save, setSave] = useState<'saving' | 'saved' | 'error'>('saving');
   const [records, setRecords] = useState<WrittenChar[]>([]);
@@ -239,14 +233,12 @@ function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanji
     setSave('saving');
   }, []);
 
-  // Đồng hồ chỉ chạy khi không tạm dừng và phiên chưa xong.
   useEffect(() => {
     if (paused || turn >= steps.length) return;
     const timer = setInterval(() => setElapsed((s) => s + 1), 1000);
     return () => clearInterval(timer);
   }, [paused, turn, steps.length]);
 
-  // Bước học xong thì tự sang bước kế; lượt học xong thì sang lượt sau.
   useEffect(() => {
     if (!stepDone || paused || phase !== 'learn') return;
     const timer = setTimeout(() => {
@@ -256,7 +248,6 @@ function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanji
     return () => clearTimeout(timer);
   }, [stepDone, paused, phase, sub, turn, goTo]);
 
-  // Vào bước Tự viết: chỉ đọc chữ, không tự focus nút nào — Enter nhầm vào "Xem đáp án" sẽ lộ đáp án và bị tính Again.
   useEffect(() => {
     if (phase !== 'recall' || !char || kanjiInfo[char]) return;
     speak(char);
@@ -280,30 +271,23 @@ function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanji
 
   const strokes = getStrokes(char);
   const kanji = kanjiInfo[char];
-  // Kanji không có "cách đọc" để gọi tên chữ, nên nhãn ô dùng âm Hán Việt thay vì chữ (đề không được lộ chữ).
   const boxLabel = kanji ? `Ô viết chữ Hán ${kanji.hanviet}` : `Ô viết chữ ${kanaInfo(char)?.romaji ?? char}`;
   const romaji = kanaInfo(char)?.romaji ?? char;
-  // Kanji có thêm khối đề nên ô hẹp lại (320px) để cả màn 390×844 vừa không cuộn.
   const colWidth = cn(kanji ? 'max-w-80' : 'max-w-sm', 'md:max-w-[35rem] lg:max-w-[28rem]');
   const isRecall = step.phase === 'recall';
   const mode: StrokeBoxMode = isRecall ? 'recall' : LEARN_MODES[sub];
 
   const onComplete = (result: WritingResult) => {
-    // Bước học bị dừng thì đã sang lượt mới. Ở Tự viết, nét hoàn tất muộn (đã chạm trước lúc dừng) vẫn là bài viết
-    // thật: phải nhận, vì StrokeBox chỉ báo xong một lần — bỏ đi thì lượt kẹt không còn nút Tiếp.
     if (paused && !isRecall) return;
     if (!isRecall) {
       setStepDone(true);
       return;
     }
-    // "Viết lại" là luyện thêm: chỉ lần đầu của chữ được ghi vào lịch.
     if (first) return;
     setFirst(result);
     void persist(char, result);
   };
 
-  // Bước học dừng giữa chừng thì làm lại từ đầu (lượt mới, hủy hẹn tự chuyển); bước Tự viết giữ nét đang viết,
-  // `inert` ở vùng nội dung lo việc chặn thao tác.
   const pause = () => {
     if (!isRecall) {
       setStepDone(false);
@@ -390,7 +374,6 @@ function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanji
                     className={pillClass}
                     onClick={() => {
                       if (mode === 'watch') {
-                        // Phát lại bằng ô mới để hoạt ảnh xong lại báo hoàn tất và tự sang bước kế.
                         setStepDone(false);
                         setAttempt((n) => n + 1);
                       } else boxRef.current?.replay();
@@ -405,8 +388,6 @@ function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanji
                       variant="outline"
                       className={pillClass}
                       onClick={() => {
-                        // Ô mới thay vì clear(): clear() giữ cờ "đã xong" nên không báo hoàn tất lần nữa, và timer tự chuyển
-                        // đã hẹn phải bị hủy (stepDone=false dọn effect).
                         setStepDone(false);
                         setAttempt((n) => n + 1);
                       }}
@@ -494,10 +475,6 @@ function WritingRunner({ steps, kanjiInfo, back }: { steps: WritingStep[]; kanji
   );
 }
 
-/**
- * Tham số URL và thẻ đã có được chụp một lần lúc mở: thẻ đổi giữa phiên (vừa ghi lịch)
- * không được làm dựng lại hàng lượt hay biến chữ mới thành chữ cũ.
- */
 export function WritingSession({ kanjiInfo }: { kanjiInfo: KanjiInfoMap }) {
   const search = useSearchParams();
   const [params] = useState(() => ({

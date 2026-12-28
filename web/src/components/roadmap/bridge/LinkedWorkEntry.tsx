@@ -25,10 +25,6 @@ type Gate =
 let shared: LinkedBridge | null = null;
 const linkedBridge = () => (shared ??= createLinkedBridge({ store: roadmapBridge().store }));
 
-/**
- * Mở việc theo `?work`. Trạng thái gắn với khóa (việc + bài + trang) để đổi link không giữ kết quả cũ.
- * Không có work thì không làm gì: trang tự do chạy y như trước.
- */
 function useLinkedGate(workId: string | null, lesson: number, path: string) {
   const key = workId === null ? null : `${workId}|${lesson}|${path}`;
   const [attempt, setAttempt] = useState(0);
@@ -88,10 +84,6 @@ const DONE_TITLES: Record<string, string> = {
   [CHECKPOINT_PART]: 'Kiểm tra chốt bài',
 };
 
-/**
- * Điểm các phần ứng với việc, chỉ tính bài làm từ đầu ngày được giao (việc không nêu phần thì mọi phần),
- * để không hiện "Đã làm" khi chưa làm. Chỉ để đối chiếu trước khi tự xác nhận.
- */
 function useDoneParts(work: Work, enabled: boolean): string | null {
   const [found, setFound] = useState<{ key: string; text: string } | null>(null);
   const { lesson, templateId, day } = work;
@@ -109,7 +101,6 @@ function useDoneParts(work: Work, enabled: boolean): string | null {
     });
     return () => { cancelled = true; };
   }, [lesson, templateId, day, enabled, key]);
-  // Kết quả của việc khác (đổi bài hay ngày) không được hiện lại.
   return enabled && found?.key === key ? found.text : null;
 }
 
@@ -205,11 +196,6 @@ function LinkedNotice({ failure, onRetry }: { failure: Failure; onRetry: () => v
   );
 }
 
-/**
- * Cổng của trang học có link Lộ trình. Không có ?work thì chỉ render children (luồng tự do giữ nguyên).
- * Có work: kiểm trước; `block` quyết định link sai thay trang bằng lời giải thích (bài tập có ghi kết quả)
- * hay chỉ hiện thẻ báo phía trên nội dung đọc (trang bài học không ghi gì).
- */
 export function LinkedWorkEntry(props: {
   lesson: number; path: string; kanji?: Record<string, KanjiNote>; block?: boolean; children?: ReactNode;
 }) {

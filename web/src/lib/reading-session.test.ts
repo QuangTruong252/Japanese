@@ -23,7 +23,6 @@ const t0 = new Date('2026-10-29T01:00:00.000Z');
 const at = (min: number) => new Date(t0.getTime() + min * 60_000);
 
 const fresh = () => createReadingSession(fixture, scope, t0);
-/** Áp một action từ đúng trạng thái màn hình đang thấy. */
 function act(s: ReadingSession, action: ReadingAction, min = 1) {
   return applyReadingAction(s, action, { revision: s.revision, questionIndex: s.questionIndex }, at(min));
 }
@@ -32,7 +31,6 @@ const applied = (s: ReadingSession, action: ReadingAction, min = 1) => {
   assert.equal(r.status, 'applied', JSON.stringify(action));
   return r.session;
 };
-/** Làm đủ ba câu; `picks` là ID lựa chọn từng câu. */
 function finish(picks: string[]): ReadingSession {
   let s = fresh();
   picks.forEach((optionId, i) => {
@@ -65,7 +63,7 @@ test('luồng chọn → nộp → tiếp theo → hoàn tất, revision tăng s
   let s = fresh();
   s = applied(s, { type: 'select', optionId: 'b' });
   assert.deepEqual([s.selectedOptionId, s.revision], ['b', 1]);
-  s = applied(s, { type: 'select', optionId: 'a' }); // đổi lựa chọn trước khi nộp
+  s = applied(s, { type: 'select', optionId: 'a' });
   assert.equal(s.selectedOptionId, 'a');
   s = applied(s, { type: 'submit' });
   assert.deepEqual([s.answers, s.selectedOptionId, s.questionIndex, s.completedAt], [[{ questionId: 'q1', selectedOptionId: 'a' }], null, 0, undefined]);
@@ -97,7 +95,6 @@ test('chọn ID không thuộc câu hiện tại hoặc chọn lại cùng đáp
 test('nộp lặp không thay đáp án đầu; sau khi nộp khóa lựa chọn', () => {
   let s = applied(applied(fresh(), { type: 'select', optionId: 'a' }), { type: 'submit' });
   const before = s;
-  // Bấm đúp: lần hai mang revision cũ nhưng vẫn là no-op, không phải stale.
   const dup = applyReadingAction(s, { type: 'submit' }, { revision: before.revision - 1, questionIndex: 0 }, at(5));
   assert.equal(dup.status, 'noop');
   assert.equal(dup.session, before);

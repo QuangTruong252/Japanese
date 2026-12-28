@@ -56,7 +56,6 @@ const setup = () => {
     resetAudioSession: () => log.push('session'),
     now: () => clock.ms,
   });
-  /** Đưa một lần thu tới lúc máy ghi đã chạy; `result.take` có khi thu xong. */
   const begin = async () => {
     const result: { take?: Take | null } = {};
     void recorder.record(() => log.push('start')).then((take) => {

@@ -21,10 +21,8 @@ const FAILURE: Record<Failure['code'], string> = {
 };
 
 type Applied = { change: ChangeSet; restDays: readonly Day[] };
-// The exact plan the learner confirmed, kept so a retry can never send different content.
 type Sent = { change: ChangeSet; key: string; undo: boolean; restDays: readonly Day[] };
 
-/** Chọn thời gian còn lại, xem trước việc giữ, dời và chưa có chỗ, rồi mới ghi. */
 export function BudgetPanel({
   day, snapshot, calendar, remainingMinutes, onApply, onClose, busy, error, empty,
 }: BudgetPanelProps) {
@@ -59,7 +57,6 @@ export function BudgetPanel({
     [preview, day, minutes, calendar.exam, snapshot],
   );
 
-  // Same inputs keep the request id so a retry after a storage failure replays safely.
   function requestFor(): string {
     const sig = JSON.stringify([minutes, target, restDays, snapshot.daily.version, calendar.expectedVersion]);
     const prev = attempt.current;
@@ -94,7 +91,6 @@ export function BudgetPanel({
     void send(checked.value, false, restDays, () => setDone({ change: checked.value, restDays }));
   }
 
-  // Retry resends the confirmed plan as it was; any other change needs a new confirmation.
   function retry() {
     if (!sent || sent.key !== key) return;
     void send(sent.change, sent.undo, sent.restDays, () => (sent.undo ? setUndone(true) : setDone({ change: sent.change, restDays: sent.restDays })));

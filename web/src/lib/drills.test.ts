@@ -67,7 +67,6 @@ test('fill nhiều chỗ trống: gộp thành 1 câu duy nhất có blanks, gi�
   assert.equal(q.targetId, 'particle-mo');
   assert.equal(q.context, 'Chọn từ điền lần lượt vào các chỗ trống');
 
-  // Prompt thay toàn bộ placeholder thành ＿＿＿, không lộ đáp án của chỗ trống còn lại
   assert.deepEqual(q.prompt.split('\n'), [
     '田中[たなか]さん＿＿＿ 学生[がくせい]ですか。',
     'はい、＿＿＿です。',
@@ -75,7 +74,6 @@ test('fill nhiều chỗ trống: gộp thành 1 câu duy nhất có blanks, gi�
   assert.ok(!q.prompt.includes('さんも '));
   assert.ok(!q.prompt.includes('はい、学生です。'));
 
-  // promptLines giữ nguyên {0}, {1}
   assert.deepEqual(q.promptLines, [
     { speaker: 'mai', jp: '田中[たなか]さん{0} 学生[がくせい]ですか。' },
     { speaker: 'tanaka', jp: 'はい、{1}です。' },

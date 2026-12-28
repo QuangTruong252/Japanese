@@ -16,7 +16,6 @@ export function QuestionMc({ question, answered, onAnswer, paused = false }: Que
     (option: string) => {
       if (answered) return;
       setChosen(option);
-      // elapsedMs: 0 là cố ý — PracticeRunner giữ đồng hồ và ghi đè giá trị này.
       onAnswer([
         {
           targetId: question.targetId,

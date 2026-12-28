@@ -1,7 +1,3 @@
-/**
- * Kiểm tra tích hợp trên DỮ LIỆU THẬT trong src/data/n5.
- * Đây là loại lỗi chỉ lộ ra khi gặp câu thật, không lộ ra với dữ liệu giả.
- */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateQuestions } from './questions.ts';
@@ -51,7 +47,6 @@ test('listening: đáp án là kana và khớp đúng chuỗi người học gõ
   for (const q of listening) {
     if (q.id in readings) continue;
     const answer = q.answer as string;
-    // Người học nghe xong gõ kana của câu — phải khớp sau chuẩn hóa.
     const typed = normalizeJapaneseInput(toKanaSentence(q.explanationJp ?? q.prompt));
     assert.equal(
       normalizeJapaneseInput(answer),

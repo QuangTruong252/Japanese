@@ -26,7 +26,6 @@ import { ReadingToolbar } from './ReadingToolbar';
 
 const READING_LIST_HREF = '/luyen-tap/doc-hieu';
 
-/** Phiên của Bài tập bài N quay về màn đó thay vì danh sách Luyện đọc. */
 const readingBackHref = (session: ReadingSession): string => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : READING_LIST_HREF;
 const PANEL_ID = 'reading-question-panel';
 
@@ -55,13 +54,11 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
   const [display, setDisplay] = useState<ReadingDisplay>(DEFAULT_READING_DISPLAY);
   const [sheet, setSheet] = useState(false);
   const [showVi, setShowVi] = useState(true);
-  // Mặc định thu gọn để thấy bài trước; mở rồi thì giữ mở qua các câu.
   const [open, setOpen] = useState(false);
   const [lookup, setLookup] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<ReadingAction | null>(null);
   const [broken, setBroken] = useState('');
-  // Bản vừa ghi xong: chặn gửi action kế bằng revision cũ trước khi truy vấn Dexie kịp báo lại.
   const [written, setWritten] = useState<ReadingSession | null>(null);
   const current = written && written.id === session.id && written.revision > session.revision ? written : session;
   const panelBody = useRef<HTMLDivElement>(null);
@@ -97,7 +94,6 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     finally { setBusy(false); }
   }, [busy, current.id, current.revision, current.questionIndex]);
 
-  // Nộp đáp án và sang câu kế tiếp (hoặc màn kết quả ở câu cuối) chỉ với 1 lần nhấn.
   const submitAndAdvance = useCallback(async () => {
     if (busy || !current.selectedOptionId) return;
     setBusy(true);
@@ -119,13 +115,11 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
   }, [busy, current.id, current.revision, current.questionIndex, current.selectedOptionId]);
 
   const changeDisplay = (next: ReadingDisplay) => {
-    // Chuỗi đang phát đã chốt tốc độ và giọng lúc bấm Nghe; dừng thay vì phát tiếp theo cài đặt cũ (người học bấm Nghe lại).
     if (next.speed !== display.speed || next.passageVoice !== display.passageVoice) stopClip();
     setDisplay(next);
     saveReadingDisplay(next);
   };
   const dialogue = passage.kind === 'dialogue';
-  // Lỗi lưu / phiên hỏng nằm trong panel, nên ép mở để không bị giấu khi thu gọn.
   const expanded = open || !!failed || !!broken;
   const chrome = 'size-11 shrink-0 rounded-full border border-border hover:bg-muted';
 
@@ -138,13 +132,11 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     if (Math.abs(dy) > 24) { dragged.current = true; setOpen(dy < 0); }
   };
   const onPanelKey = (e: React.KeyboardEvent) => {
-    // Popover tra từ đóng trước (nó tự bắt Escape ở document); chỉ thu panel khi không còn popover.
     if (e.key === 'Escape' && open && !document.querySelector('[data-reading-scroll] [role="dialog"]')) setOpen(false);
   };
 
   return (
     <>
-      {/* Không ảnh bìa: header gọn nhường chỗ cho bài đọc; ảnh bìa chỉ còn ở danh sách và kết quả. */}
       <header className="-mx-4 flex shrink-0 items-center gap-3 border-b border-border px-4 py-2 sm:-mx-6 sm:px-6">
         <Button type="button" variant="ghost" size="icon" className={cn(chrome, 'bg-secondary text-foreground')} aria-label="Về danh sách" onClick={() => router.push(readingBackHref(session))}>
           <ChevronLeft className="size-5" aria-hidden="true" />
@@ -244,7 +236,6 @@ function QuestionCard({ question, index, total, chosen, locked, busy, onSelect }
   total: number;
   chosen: string | null;
   locked: boolean;
-  /** Đang lưu lựa chọn trước: khóa radio để không bỏ mất thao tác âm thầm. */
   busy: boolean;
   onSelect: (optionId: string) => void;
 }) {

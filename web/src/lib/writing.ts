@@ -72,7 +72,6 @@ export function buildWritingSession(
   shuffle: <T>(items: T[]) => T[] = shuffleItems,
 ): WritingStep[] {
   const unique = [...new Set(chars)];
-  // Tách hai pha để chữ mới được viết lại sau vài chữ khác thay vì ngay sau khi học.
   return [
     ...unique.filter((char) => !known.has(char)).map((char): WritingStep => ({ char, phase: 'learn' })),
     ...shuffle([...unique]).map((char): WritingStep => ({ char, phase: 'recall' })),

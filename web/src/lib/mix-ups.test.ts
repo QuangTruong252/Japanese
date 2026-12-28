@@ -13,7 +13,6 @@ const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS
 const cloze = pool.filter((q) => q.id.startsWith('cloze-'));
 
 let position = 0;
-/** Một dòng lịch sử như app ghi: mỗi `day` là một ngày của tháng 12, thứ tự gọi là thứ tự làm. */
 function entry(q: QuestionItem, userAnswer: string | undefined, isCorrect: boolean, day = 1, extra: Partial<AnswerHistoryEntry> = {}): AnswerHistoryEntry {
   const date = `2026-12-${String(day).padStart(2, '0')}`;
   position++;
@@ -24,13 +23,11 @@ function entry(q: QuestionItem, userAnswer: string | undefined, isCorrect: boole
   };
 }
 const right = (q: QuestionItem, day = 1, extra: Partial<AnswerHistoryEntry> = {}) => entry(q, answerText(q.answer), true, day, extra);
-/** `count` câu khác nhau có đáp án `answer` và ô chọn chứa `other`. */
 function clozeWith(answer: string, other: string, count: number): QuestionItem[] {
   const found = new Map(cloze.filter((q) => q.answer === answer && q.particleBank!.includes(other)).map((q) => [sentenceKey(q), q]));
   return [...found.values()].slice(0, count);
 }
 const wrong = (q: QuestionItem, userAnswer: string, day = 1) => entry(q, userAnswer, false, day);
-/** Mã câu thể て của động từ; kho không hỏi thể て với mọi động từ nên mượn mã của thể khác. */
 const teId = (masu: string): string =>
   pool.find((q) => q.id.startsWith('conj-') && q.conjugationMeta!.baseReading === masu)!.id.replace(/-[a-z]+-(mc|cloze)$/, '-te-$1');
 
@@ -48,7 +45,6 @@ test('mọi ô chọn sai của mọi câu điền trợ từ đều ra đúng c
   for (const [key, entries] of groups) {
     const [answer, choice] = key.split(' ') as [string, string];
     for (let start = 0; start < entries.length; start += 20) {
-      // Cửa sổ là 20 lượt: lùi đoạn cuối lại để đoạn nào cũng đủ ngưỡng.
       const chunk = entries.slice(Math.max(0, Math.min(start, entries.length - 20))).slice(0, 20);
       if (chunk.length < 3 || new Set(chunk.map(sentenceKey)).size < 2) continue;
       const pairs = summarizeMixUps(chunk);
@@ -121,7 +117,6 @@ test('chia sai nhóm động từ: chỉ kết luận khi đúng là dạng củ
   for (const q of pool.filter((p) => p.id.startsWith('conj-'))) {
     assert.notEqual(checkConjugationGroup(q.id, answerText(q.answer), answerText(q.answer))?.mixedUp, true, q.id);
   }
-  // Đuôi し: はなして vừa là đáp án vừa là はなし + て, nên không bao giờ là lỗi hay bằng chứng.
   assert.equal(checkConjugationGroup(teId('はなします'), 'はなして', 'はなして'), null);
 });
 
@@ -150,7 +145,6 @@ test('ngưỡng: 3 lần ở ít nhất 2 câu trong 20 lượt liên quan liên
   const later = (n: number) => Array.from({ length: n }, () => right(c));
   assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...later(17), wrong(a, 'で')]).length, 1);
   assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...later(18), wrong(a, 'で')]).length, 0);
-  // Lượt đúng ở câu không liên quan tới cặp thì không tính vào 20 lượt.
   const unrelated = clozeWith('も', 'は', 1)[0]!;
   const others = Array.from({ length: 30 }, () => right(unrelated));
   assert.equal(summarizeMixUps([wrong(a, 'で'), wrong(b, 'で'), ...others, wrong(a, 'で')]).length, 1);
@@ -165,7 +159,6 @@ test('khá lên: bên từng sai phải đúng trên 2 ngày, không gợi ý; n
   assert.equal(improved(right(ni1, 2), right(ni2, 3, { usedHint: true })), false);
   assert.equal(improved(right(ni1, 2), right(ni2, 3)), true);
   assert.equal(improved(right(ni1, 2), right(ni2, 3), wrong(ni1, 'で', 4)), false);
-  // Sai cả hai bên thì cả hai bên phải đúng lại.
   assert.equal(improved(wrong(de1, 'に'), right(ni1, 2), right(ni2, 3)), false);
   assert.equal(improved(wrong(de1, 'に'), right(ni1, 2), right(de1, 2), right(ni2, 3), right(de2, 3)), true);
 });
@@ -181,7 +174,6 @@ test('luyện đúng hết không làm cặp biến mất: hai ngày thì đã c
     assert.deepEqual(state(...session(2), ...session(2), ...session(2)), [['ni-de', false, count]]);
     assert.deepEqual(state(...session(2), ...session(3)), [['ni-de', true, count]]);
     assert.deepEqual(state(...session(2), ...session(3), ...session(4), ...session(5)), [['ni-de', true, count]]);
-    // Nhầm lại một lần sau rất nhiều lượt đúng vẫn quay về Cần luyện, không biến mất.
     assert.deepEqual(state(...session(2), ...session(3), ...session(4), wrong(ni[0]!, 'で', 5)), [['ni-de', false, count + 1]]);
     assert.deepEqual(state(...session(2), ...session(2), ...session(2), wrong(ni[0]!, 'で', 3)), [['ni-de', false, count + 1]]);
   }
@@ -229,7 +221,6 @@ test('phiên luyện: 5 câu mỗi bên, không trùng câu, đủ ô chọn, tr
   const second = selectMixUpQuestions(pool, 'ni-de', first.map((q) => right(q)), 25);
   assert.deepEqual(second.filter((q) => first.some((f) => sentenceKey(f) === sentenceKey(q))), []);
 
-  // Hết câu cho một bên, hoặc mã lạ, thì không có phiên.
   for (const id of ['wa-ga', 'wa-ni', 'ni-e', 'to-ya', 'xyz', 'ni', 'ni-de-ga', '']) assert.deepEqual(selectMixUpQuestions(pool, id, [], 50), [], id);
 });
 
@@ -239,11 +230,9 @@ test('giải thích: chỉ lấy cặp câu khác đúng một trợ từ, trong
     const note = findPairNote(upTo(25), id);
     assert.ok(note?.compare && note.lesson <= 25, id);
   }
-  // は chỉ sai chắc chắn sau từ để hỏi, nên lời giải thích phải nói đúng chuyện đó.
   assert.match(findPairNote(upTo(25), 'wa-ga')!.text, /Từ để hỏi/);
   assert.equal(findPairNote([], 'ni-de'), null);
   assert.equal(findPairNote(lessons, 'xyz'), null);
-  // Mục soạn thêm sau này tự được nhận.
   const lesson = structuredClone(upTo(1)[0]!);
   assert.equal(findPairNote([lesson], 'wo-de'), null);
   const added = { text: 'mới', compare: { right: '図書館[としょかん]で 読[よ]みます。', wrong: '図書館[としょかん]を 読[よ]みます。' } };

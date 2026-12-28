@@ -9,7 +9,6 @@ const COMBINING_KANA = new Set([
   'ャ', 'ュ', 'ョ', 'ァ', 'ィ', 'ゥ', 'ェ', 'ォ', 'ヮ',
 ]);
 
-/** Tách chuỗi kana thành các mora chuẩn (gộp âm ghép nhỏ vào mora trước; っ/ん/ー đứng riêng). */
 export function splitMorae(kana: string): string[] {
   const cleaned = kana.normalize('NFKC').replace(/[\s・[\]()（）]/g, '');
   const morae: string[] = [];
@@ -23,7 +22,6 @@ export function splitMorae(kana: string): string[] {
   return morae;
 }
 
-/** Tính trạng thái cao/thấp và điểm hạ giọng cho từng mora theo trọng âm chuẩn Tokyo. */
 export function pitchPattern(kana: string, accent: number): PitchMora[] {
   const morae = splitMorae(kana);
   const n = morae.length;
@@ -48,7 +46,6 @@ export function pitchPattern(kana: string, accent: number): PitchMora[] {
   }));
 }
 
-/** Trọng âm mặc định của động từ thể ～ます (hạ giọng ngay sau ま = số mora - 1). */
 export function defaultMasuPitch(masuKana: string): number | null {
   const morae = splitMorae(masuKana);
   if (morae.length < 2) return null;

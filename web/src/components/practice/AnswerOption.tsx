@@ -6,7 +6,6 @@ import { containsJapanese } from '@/lib/japanese';
 
 export type AnswerOptionState = 'idle' | 'selected' | 'correct' | 'incorrect' | 'revealed-correct';
 
-// Viền 1px đổi màu + vòng mảnh thay cho viền dày, để ô không xê dịch khi đổi trạng thái.
 const STATE_CLASS: Record<AnswerOptionState, string> = {
   idle: 'border-border bg-card text-foreground hover:bg-accent',
   selected: 'border-primary bg-accent text-foreground ring-1 ring-primary',
@@ -37,15 +36,12 @@ export function AnswerOption({
   index?: number;
   disabled?: boolean;
   className?: string;
-  /** Chữ cho trình đọc màn hình; trên màn chỉ hiện icon. */
   feedbackLabel?: string;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
-      // aria-disabled chứ không phải disabled: sau khi chấm, ô vẫn phải Tab tới được để người
-      // dùng screen reader đọc lại đáp án đúng/sai. onClick đã được chặn ở component dạng bài.
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
       aria-pressed={state === 'selected'}
@@ -55,8 +51,6 @@ export function AnswerOption({
         'outline-none focus-visible:ring-3 focus-visible:ring-ring',
         'active:translate-y-px',
         disabled && 'pointer-events-none',
-        // Chỉ làm mờ ô KHÔNG mang thông tin. Ô đúng/sai phải giữ nguyên độ tương phản,
-        // nếu không thì phản hồi chính là thứ bị mờ đi.
         disabled && state === 'idle' && 'opacity-50',
         STATE_CLASS[state],
         className,
@@ -73,7 +67,6 @@ export function AnswerOption({
           {index}
         </span>
       )}
-      {/* Đáp án nghĩa tiếng Việt dùng font giao diện; chữ Nhật mới dùng bậc jp-vocab */}
       <span
         className={cn(
           'min-w-0 flex-1 break-words',

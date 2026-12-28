@@ -30,7 +30,6 @@ type Setup = { history: History; today: string; snapshot: Snapshot; calendar: Ca
 const dayTemplate = (day: string, rest = false, minutes = 30): DayTemplate =>
   ({ day, week: 1, totalMinutes: rest ? 0 : minutes, rest, tasks: [] });
 
-// Busy fixture: a 60-minute day with a review batch (15), 15 words (35) and their kanji (10).
 function setup(extra: {
   days?: number; free?: number; rest?: string[]; exam?: string; unplaced?: Work[]; drafts?: SessionDraft[];
   edit?: (h: History) => void; capacity?: number;
@@ -54,7 +53,6 @@ function setup(extra: {
 }
 const work = (s: Snapshot, mode: Work['mode']) => s.work.find(w => w.mode === mode)!;
 
-// Mirrors what the store does after a successful apply, including version bumps.
 function applied(history: History, change: ChangeSet): History {
   const next = structuredClone(history);
   const prior = new Map([...next.snapshots.flatMap(s => s.work), ...next.unplaced].map(w => [w.id, w]));
@@ -72,7 +70,6 @@ function applied(history: History, change: ChangeSet): History {
   next.unplaced = structuredClone(change.unplaced);
   return next;
 }
-// Targets owned once per origin: the sum of this over all work must equal the original plan.
 function owned(history: History) {
   const map = new Map<string, string[]>();
   for (const w of [...history.snapshots.flatMap(s => s.work), ...history.unplaced]) {
@@ -105,7 +102,6 @@ describe('previewMove', () => {
     const vocab = today.work.find(w => w.mode === 'vocab')!;
     assert.equal(vocab.status, 'deferred');
     assert.equal(vocab.successorIds.length, 2);
-    // 35 min for 15 words, 30 free per day: 12 words (28 min) then 3 words (7 min).
     const pieces = change.moves.filter(m => m.workId.includes('mon-2'));
     assert.deepEqual(pieces.map(m => [m.to, m.minutes]), [[addDays(s.today, 1), 28], [addDays(s.today, 2), 7]]);
     const kanji = change.moves.find(m => m.workId.includes('mon-3'))!;
@@ -174,7 +170,6 @@ describe('previewMove', () => {
     });
     const change = value(previewMove(s.snapshot, s.calendar, 15));
     const vocab = change.after[0].work.find(w => w.mode === 'vocab')!;
-    // 8 words cost ceil(35*8/15)=19 min; 15 min hold 6 of them, so 2 move.
     assert.equal(vocab.completedIds.length, 7);
     assert.equal(vocab.targetIds.length, 13);
     const moved = change.after.flatMap(d => d.work).filter(w => w.id.startsWith(vocab.originId + ':req-1'));
@@ -191,7 +186,6 @@ describe('previewMove', () => {
     assert.equal(change.after[0].work.find(w => w.id === vocab.id)!.status, 'pending');
     assert.ok(change.warnings.some(x => x.startsWith('Vượt')));
     assert.ok(!change.moves.some(m => m.workId.includes('mon-2')));
-    // Kanji depends on the kept words, so it follows them only when there is room.
     value(validateMove(s.history, change));
   });
 
@@ -215,7 +209,6 @@ describe('previewMove', () => {
     const origin = work(s.snapshot, 'vocab').originId;
     assert.deepEqual(sorted(owned(h2).get(origin)!), sorted(work(s.snapshot, 'vocab').targetIds));
     assert.ok(all(h2).filter(w => w.originId === origin).every(w => w.originalDay === s.today));
-    // The first plan's own pieces now carry one more generation: moving back is a new plan.
     assert.ok(second.moves.some(m => m.from === day2));
     assert.ok(second.moves.some(m => m.from > day2), 'the waiting kanji follows its words');
   });
@@ -227,7 +220,6 @@ describe('previewMove', () => {
     const change = value(previewMove(s.snapshot, s.calendar, 15));
     assert.ok(change.moves.every(m => m.to !== exam));
     assert.ok(change.warnings.some(w => w.includes('sát ngày thi')));
-    // Days 1 and 2 hold 30 min each (28+... ) and the rest day is skipped, so the tail has no room.
     const none = value(previewMove(s.snapshot, { ...s.calendar, days: s.calendar.days.slice(0, 1) }, 15));
     assert.ok(none.moves.some(m => m.to === null));
     assert.ok(none.warnings.some(w => w.includes('chưa có chỗ')));
@@ -247,7 +239,6 @@ describe('previewMove', () => {
     assert.deepEqual(change.unplaced.find(w => w.id === 'older'), other);
     const lost = change.moves.filter(m => m.to === null);
     assert.ok(lost.length > 0 && lost.every(m => m.reason.startsWith('Chưa có chỗ')));
-    // Kanji cannot sit before its words: when words stay unplaced, kanji does too.
     assert.equal(change.moves.find(m => m.workId.includes('mon-3'))!.to, null);
     value(validateMove(s.history, change));
     const view = describeChange(change, s.today, 15, s.calendar.exam);
@@ -315,7 +306,6 @@ describe('validateMove', () => {
       x.moves[0].to = '2027-01-09';
     }));
     rejects(s.history, c, 'invalid', /move/);
-    // A child placed on the exam day or the source day itself is the wrong destination.
     ({ s, c } = mutate(x => {
       const d = x.after[1];
       const w = d.work.find(v => v.id.includes(':req-1:'))!;
@@ -366,7 +356,6 @@ describe('validateMove', () => {
     rejects(s.history, c, 'conflict');
     ({ s, c } = mutate(x => { x.after[0].work[0].version = 77; }));
     rejects(s.history, c, 'conflict');
-    // Another tab already created the target day.
     ({ s, c } = mutate(() => undefined));
     s.history.snapshots.push(structuredClone(c.after[1]));
     rejects(s.history, c, 'conflict');
@@ -390,7 +379,6 @@ describe('undo', () => {
     assert.deepEqual(sorted(owned(h2).get(origin)!), sorted(work(s.snapshot, 'vocab').targetIds));
     assert.equal(h2.snapshots.find(d => d.daily.day === s.today)!.work.filter(w => ['pending', 'blocked'].includes(w.status)).length, 3);
     assert.equal(h2.snapshots.find(d => d.daily.day === s.today)!.work.some(w => w.status === 'deferred'), false);
-    // Undone pieces are deferred rows, so a second undo has nothing live to take.
     assert.equal(previewUndo(change, { snapshots: h2.snapshots, unplaced: h2.unplaced }, 'undo-2').ok, false);
   });
 
@@ -403,7 +391,6 @@ describe('undo', () => {
     piece.status = 'active';
     const r = previewUndo(change, { snapshots: h1.snapshots, unplaced: h1.unplaced }, 'undo-1');
     assert.deepEqual(r.ok, false);
-    // Same progress written into the undo's own before/after: the business rule still refuses it.
     const clean = applied(s.history, change);
     const forged = value(previewUndo(change, { snapshots: clean.snapshots, unplaced: clean.unplaced }, 'undo-x'));
     for (const d of [...forged.before, ...forged.after]) {
@@ -425,7 +412,6 @@ describe('undo', () => {
     const undo = value(previewUndo(change, { snapshots: h1.snapshots, unplaced: h1.unplaced }, 'u'));
     const notUndo = structuredClone(undo);
     delete notUndo.undoOf;
-    // The same rows without the undo mark are a plain edit of deferred work: refused.
     rejects(h1, notUndo, 'invalid', /direction|immutable/);
     const detour = structuredClone(undo);
     detour.moves[0].to = addDays(s.today, 5);
@@ -434,7 +420,6 @@ describe('undo', () => {
 });
 
 describe('recovery over several days', () => {
-  // Three past days that were opened: each has a review batch and a manual task left undone.
   function missed(count: number) {
     const s = setup({ days: 14 });
     s.history.enrollment.start = '2026-12-01';
@@ -527,10 +512,8 @@ describe('against the stores', () => {
     const origin = work(s.snapshot, 'vocab').originId;
     assert.deepEqual(sorted(owned(h).get(origin)!), sorted(work(s.snapshot, 'vocab').targetIds));
     assert.ok(h.snapshots.some(d => isReservedDay(d)));
-    // Another tab wrote first: the same preview is now stale and must be reviewed again.
     const stale = { ...value(previewMove(s.snapshot, { ...s.calendar, requestId: 'req-2' }, 15)) };
     assert.deepEqual(await store.apply(stale), { ok: false, code: 'conflict' });
-    // Undo through the real store, using what the store now holds.
     const undo = value(previewUndo(change, { snapshots: h.snapshots, unplaced: h.unplaced }, 'undo-1'));
     value(await store.apply(undo));
     const h2 = value(await store.history(s.history.enrollment.id));
@@ -568,7 +551,6 @@ describe('against the stores', () => {
   });
 });
 
-// ---- review round: each case below reproduces a finding from the independent review --------
 
 const setCapacity = (c: Calendar, caps: Record<string, number>): Calendar => ({
   ...c, days: c.days.map(d => ({ ...d, capacity: caps[d.template.day] ?? d.capacity })),
@@ -675,7 +657,6 @@ describe('recovery respects prerequisites saved by an earlier move', () => {
   it('a task in the backlog lands on or after the day its words already sit on', () => {
     const s = setup({ days: 10 });
     const late = addDays(s.today, 4);
-    // Only the late day has room for the words, so the kanji is left in the backlog.
     const first = setCapacity(s.calendar, Object.fromEntries(s.calendar.days.map(d => [d.template.day, d.template.day === late ? 70 : 30])));
     const change = value(previewMove(s.snapshot, first, 15));
     const h1 = applied(s.history, change);

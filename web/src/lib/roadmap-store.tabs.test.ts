@@ -5,8 +5,6 @@ import { register } from 'node:module';
 import type { ChangeSignal, Result } from './roadmap-contract.ts';
 import { createFixture } from './roadmap-fixtures.ts';
 
-// Two "tabs": each loads its own copy of db.ts, the store and backup (the ?tab=N suffix follows relative
-// imports), so they hold separate Dexie connections and separate in-page listener sets on one database.
 const srcRoot = new URL('../', import.meta.url).href;
 register(`data:text/javascript,${encodeURIComponent(`
 export const resolve = async (spec, ctx, next) => {
@@ -54,7 +52,6 @@ test('a committed write reaches the other tab once; replay and rejected writes s
   await settle();
   assert.equal(there.length, 1);
   assert.equal(here.length, 1);
-  // The other tab writes back and the first one hears it.
   value(await b.created.updateSettings(id, { dailyWordCap: 6 }, 2, 'back'));
   await settle();
   assert.deepEqual(here.at(-1), { enrollmentId: id, requestId: 'back' });

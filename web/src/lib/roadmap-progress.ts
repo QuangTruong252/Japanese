@@ -4,10 +4,8 @@ import type {
 import { addDays, daysBetween, isDay } from './roadmap-main.ts';
 import { findChecklist, isMeasured, reviewItems } from './roadmap-progress-checklist.ts';
 
-/** Số tuần gần nhất có kết quả truy hồi được đưa vào R2. */
 const RECENT_RECALL_WEEKS = 4;
 
-/** Tuần 1 bắt đầu ở enrollment.start. Trước ngày bắt đầu hoặc sau ngày thi thì không có tuần. */
 export function weekOf(enrollment: Enrollment, day: Day): number | null {
   if (!isDay(enrollment.start) || !isDay(day)) return null;
   const n = daysBetween(enrollment.start, day);
@@ -19,7 +17,6 @@ export const weekRange = (enrollment: Enrollment, week: number): [Day, Day] => [
   addDays(enrollment.start, (week - 1) * 7), addDays(enrollment.start, week * 7 - 1),
 ];
 
-/** Chỉ báo phần trăm khi có mẫu số, làm tròn xuống để 99,6% không thành 100%. */
 export const percent = (done: number, required: number): number | null =>
   required > 0 ? Math.floor((done * 100) / required) : null;
 
@@ -37,10 +34,6 @@ const dayOfAt = (dayOf: DayOf, at: string) => dayOf(Date.parse(at));
 const allExempt = (w: Work) => w.targetIds.length > 0 && w.targetIds.every(t => w.exemptIds.includes(t));
 const pendingLike = (w: Work) => w.status === 'pending' || w.status === 'active' || w.status === 'blocked';
 
-/**
- * Bằng chứng còn hiệu lực tại ngày cắt: bỏ bằng chứng và undo sau `asOf`, bỏ undo và mọi bằng chứng đã bị
- * undo đảo. Việc `done` mà mọi bằng chứng đã bị đảo hoặc chưa xảy ra tại mốc đó thì không tính là xong.
- */
 function evidenceIndex(evidence: readonly Evidence[], asOf: Day, dayOf: DayOf) {
   const upTo = evidence.filter(e => {
     const d = dayOfAt(dayOf, e.at);
@@ -61,7 +54,6 @@ function evidenceIndex(evidence: readonly Evidence[], asOf: Day, dayOf: DayOf) {
   };
 }
 
-/** Điểm đầu tiên sau `from` mà ngày địa phương đổi; nhị phân trên mili giây. */
 function nextMidnight(from: number, to: number, dayOf: DayOf): number {
   const first = dayOf(from);
   let lo = from;
@@ -73,10 +65,6 @@ function nextMidnight(from: number, to: number, dayOf: DayOf): number {
   return hi;
 }
 
-/**
- * Hợp các khoảng [at − activeMs, at] đã cắt theo nửa đêm địa phương, chỉ lấy phần của `day`; phiên
- * chồng nhau không bị cộng trùng.
- */
 function activeMsOn(day: Day, evidence: readonly Evidence[], dayOf: DayOf): number | null {
   const spans: [number, number][] = [];
   for (const e of evidence) {
@@ -109,7 +97,6 @@ function pickSnapshot(snapshots: readonly Snapshot[], day: Day): Snapshot | null
   return best;
 }
 
-/** Truy hồi lần đầu đúng/tổng của các tuần gần nhất; chỉ lấy số máy chấm đã lưu trong đánh giá. */
 function recallSkills(history: History, week: number | null): Progress['skills'] {
   const { enrollment } = history;
   const weeks = [...new Set(history.assessments.filter(a => a.type === 'checklist').map(a => a.week))]
@@ -124,7 +111,6 @@ function recallSkills(history: History, week: number | null): Progress['skills']
   return out;
 }
 
-/** Mục cần ôn của lần tự đánh giá hoàn tất gần nhất (không muộn hơn tuần hiện tại). */
 function reinforceOf(history: History, week: number | null, confirmedOnly: boolean): CriterionResult[] {
   const weeks = [...new Set(history.assessments.filter(a => a.type === 'checklist').map(a => a.week))]
     .filter(w => week === null || w <= week).sort((a, b) => b - a);
@@ -135,14 +121,12 @@ function reinforceOf(history: History, week: number | null, confirmedOnly: boole
   return [];
 }
 
-/** Chỉ mục đã được người học xác nhận, để lịch ôn dùng. summarize.reinforce chưa đòi xác nhận. */
 export function confirmedReinforce(history: History, asOf: Day): CriterionResult[] {
   return reinforceOf(history, weekOf(history.enrollment, asOf), true);
 }
 
 export type DayKind = 'before' | 'ended' | 'paused' | 'waiting' | 'unassigned' | 'rest' | 'noRequired' | 'working';
 
-/** Phân biệt “không có mẫu số” theo lý do để hiển thị đúng chữ, không bao giờ thành 100%. */
 export function dayKind(history: History, asOf: Day): DayKind {
   const { enrollment: e } = history;
   if (isDay(e.start) && asOf < e.start) return 'before';
@@ -153,7 +137,6 @@ export function dayKind(history: History, asOf: Day): DayKind {
   }
   const snap = pickSnapshot(history.snapshots, asOf);
   const working = !!snap?.work.some(w => w.required && !allExempt(w) && w.status !== 'deferred');
-  // Việc bắt buộc của ngày này còn nằm trong hàng chờ xếp thì không phải ngày nghỉ.
   if (!working && history.unplaced.some(w => w.originalDay === asOf && w.required && pendingLike(w) && !allExempt(w))) {
     return 'waiting';
   }
@@ -169,24 +152,18 @@ function groupByOrigin(all: readonly Work[]): Group[] {
   for (const w of all) byOrigin.set(w.originId, [...(byOrigin.get(w.originId) ?? []), w]);
   return [...byOrigin.values()].map(members => {
     const ids = new Set(members.map(m => m.id));
-    // Nguồn đã dời/tách được thay bằng con; deferred mà mất con vẫn là phần chưa xong.
     const leaves = members.filter(m => !(m.status === 'deferred' && m.successorIds.some(id => ids.has(id))));
     const originalDay = members.map(m => m.originalDay).sort()[0];
     return { originalDay, members, leaves };
   });
 }
 
-/**
- * `targetWeek` cho tổng kết tuần cũ ở thời điểm hiện tại: chỉ số tuần đó, bằng chứng vẫn cắt ở `asOf`
- * nên phần hoàn thành muộn được ghi nhận. Bằng chứng sau `asOf` không bao giờ được tính.
- */
 export function summarize(history: History, asOf: Day, targetWeek?: number): Progress {
   const { enrollment } = history;
   const week = targetWeek ?? weekOf(enrollment, asOf);
   const dayOf = dayFormatter(enrollment.zone);
   const index = evidenceIndex(history.evidence, asOf, dayOf);
 
-  // Dedupe theo id; bản trong unplaced là phần còn lại đang chờ.
   const byId = new Map<string, Work>();
   for (const s of history.snapshots) for (const w of s.work) byId.set(w.id, w);
   for (const w of history.unplaced) byId.set(w.id, w);

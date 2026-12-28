@@ -25,7 +25,6 @@ import type { LessonSetPart, PracticeLessonSetPart } from '@/types';
 import type { ReadingPassage, ReadingSession } from '@/types/reading';
 import { useLessonSet } from './useLessonSet';
 
-// Nghe hiểu và Điền trợ từ dùng icon lucide riêng để phân biệt với các icon nét mực có sẵn.
 const ICONS: Record<Exclude<PracticeLessonSetPart, 'comprehension' | 'particles'>, FeatureIconName> = {
   vocab: 'vocab',
   conjugation: 'verbs',
@@ -40,7 +39,6 @@ const TITLES: Record<LessonSetPart, string> = {
   [CHECKPOINT_PART]: 'Kiểm tra chốt bài',
 };
 
-// Phần đọc 1 bài hiện tên bài; phần luyện theo lượt (kho lớn hơn số câu mỗi lượt) ghi rõ "X câu mỗi lượt · có Y câu".
 const countText = (
   part: PracticeLessonSetPart,
   count: number,
@@ -88,7 +86,6 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
   const set = useLessonSet(lesson);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  // Phần luyện tập đang chờ người học quyết định có thay nháp luyện tập đang dở hay không.
   const [pendingReplace, setPendingReplace] = useState<PendingReplace | null>(null);
   const [readingPickerOpen, setReadingPickerOpen] = useState(false);
 

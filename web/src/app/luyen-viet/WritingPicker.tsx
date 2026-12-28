@@ -33,11 +33,9 @@ const TABS: { type: Tab; sample: string; label: string }[] = [
 ];
 const KANA_TABS = TABS.filter((t): t is { type: KanaType; sample: string; label: string } => t.type !== 'kanji');
 
-// Âm ghép không có ô viết riêng: ghép từ chữ đã có.
 const GROUP_IDS = new Set(['basic', 'dakuon']);
 const groupsOf = (type: KanaType) => getKanaGroups(type).filter((g) => GROUP_IDS.has(g.id));
 
-// Thứ tự lưới để chuỗi gửi sang phiên không phụ thuộc thứ tự bấm.
 const KANA_ORDER = KANA_TABS.flatMap((tab) =>
   groupsOf(tab.type).flatMap((g) => g.rows.flatMap((r) => r.cells.flatMap((c) => (c ? [c.kana] : [])))),
 );
@@ -111,7 +109,6 @@ function StartButton({ chosen, className }: { chosen: string[]; className?: stri
   );
 }
 
-/** Ô kẻ chữ thập như giấy tập viết, chữ đã chọn nằm giữa. */
 function RuledCell({ char }: { char: string }) {
   return (
     <li className="relative flex aspect-square items-center justify-center rounded-lg border border-border bg-card">
@@ -128,7 +125,6 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
   const router = useRouter();
   const now = useDueClock();
   const cards = useLiveQuery(() => db.writingCards.toArray(), []);
-  // Lối vào từ trang Kanji mở thẳng tab Kanji; tham số lạ thì về Hiragana.
   const tabParam = useSearchParams().get('tab');
   const [tab, setTab] = useState<Tab>(tabParam === 'katakana' || tabParam === 'kanji' ? tabParam : 'hiragana');
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -137,7 +133,6 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
   const dueCount = cards ? dueChars(cards, now).length : 0;
   const hardCount = cards ? hardChars(cards).length : 0;
 
-  // Bật cả nhóm chữ, trừ khi đã bật hết thì tắt hết.
   const toggle = (chars: string[]) =>
     setSelected((prev) => {
       const next = new Set(prev);
@@ -163,7 +158,6 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
         back={{
           href: '/',
           label: 'Quay lại',
-          // Đọc lúc bấm: AppNav ghi trang trước trong effect, có thể chạy sau lần render đầu của trang này.
           onClick: (e) => {
             e.preventDefault();
             router.push(writingBackHref());
@@ -200,7 +194,6 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
             )}
 
             <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
-              {/* Bảng kana dài hơn một màn: thanh tab dính ngay dưới thanh quay lại để đổi Hiragana/Katakana ở bất cứ đâu. */}
               <div className="sticky top-11 z-10 -mx-4 bg-paper px-4 py-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
                 <TabsList className="w-full max-w-md">
                   {TABS.map(({ type, sample, label }) => (
@@ -316,7 +309,6 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
                   const allOn = chars.every((c) => selected.has(c));
                   return (
                     <section key={group.id} aria-labelledby={`write-group-kanji-${group.id}`}>
-                      {/* SectionHeader không có chỗ cho nút: đặt nút chồng lên mép phải, cao hơn tiêu đề nên nâng lên cho giữa dòng. */}
                       <div className="relative">
                         <SectionHeader id={`write-group-kanji-${group.id}`} title={group.title} />
                         <button
@@ -409,9 +401,6 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
         }
       />
 
-      {/* Dưới md vùng cuộn chừa pb-28 (sm: pb-32) cho AppNav cao ~75px + vùng an toàn, và sticky dừng ở mép trong padding đó:
-          bù phần dư (37px, sm: 53px) để thanh nằm sát trên nav. Từ md nav là rail/thanh bên, vùng cuộn không có padding.
-          Từ lg nút nằm ở bảng bên phải nên thanh này ẩn. */}
       <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)-37px)] z-10 -mx-4 bg-paper px-4 py-2 sm:-mx-6 sm:bottom-[calc(env(safe-area-inset-bottom,0px)-53px)] sm:px-6 md:bottom-0 md:flex md:items-center md:gap-4 lg:hidden">
         <p className="hidden min-w-0 flex-1 truncate text-sm text-muted-foreground md:block" aria-live="polite">
           Đã chọn {chosen.length} chữ

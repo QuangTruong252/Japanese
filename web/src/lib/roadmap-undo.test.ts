@@ -32,7 +32,6 @@ function calendarOf(h: History, requestId: string, capacity = 60, count = 6): Ca
     }),
   };
 }
-// What the learner sees of a work: identity, order and what is left, never the version counter.
 const shape = (w: Work) => ({
   id: w.id, status: w.status, targets: w.targetIds, minutes: w.minutes, depends: w.dependsOn, done: w.completedIds,
 });
@@ -67,7 +66,6 @@ for (const [name, open] of [['Dexie store', dexie], ['fake store', fake]] as con
 
     const undo = value(previewUndo(change, { snapshots: h1.snapshots, unplaced: h1.unplaced, expectedVersion: h1.enrollment.version }, 'undo'));
     value(await store.apply(undo));
-    // The same request again is a replay, not a second write.
     assert.deepEqual(value(await store.apply(undo)), value(await store.apply(undo)));
 
     const h2 = value(await reopen().history(id));
@@ -76,7 +74,6 @@ for (const [name, open] of [['Dexie store', dexie], ['fake store', fake]] as con
     assert.equal(back.daily.budget, original.daily.budget);
     assert.deepEqual(back.daily.workIds, original.daily.workIds);
     assert.equal(back.work.find(w => w.mode === 'vocab')!.targetIds.length, 15);
-    // What the learner sees: 0/3, no moved row, no waiting job, kanji still waits for the words.
     const rows = dayRows({ day, week: 1, totalMinutes: 60, rest: false, tasks: [] }, back);
     assert.equal(rows.some(r => r.status === 'deferred'), false);
     assert.deepEqual(dayProgress(back.work), { done: 0, total: 3 });
@@ -86,18 +83,15 @@ for (const [name, open] of [['Dexie store', dexie], ['fake store', fake]] as con
     const kanji = back.work.find(w => w.id.endsWith('mon-3'))!;
     assert.deepEqual(kanji.dependsOn, original.work.find(w => w.id.endsWith('mon-3'))!.dependsOn);
     assert.equal(kanji.status, original.work.find(w => w.id.endsWith('mon-3'))!.status);
-    // The trail stays: every piece of the move is a deferred row linked to the work it came from.
     const pieces = h2.snapshots.filter(s => s.daily.day !== day).flatMap(s => s.work);
     assert.ok(pieces.length > 0 && pieces.every(w => w.status === 'deferred' && w.originId !== w.id));
     for (const w of pieces) assert.ok(back.work.some(p => p.successorIds.includes(w.id)), 'linked to its origin');
     assert.equal(h2.evidence.length, h0.evidence.length);
 
-    // Closed and reopened: a second undo of the same apply is refused, nothing doubles.
     const again = value(previewUndo(change, { snapshots: h1.snapshots, unplaced: h1.unplaced, expectedVersion: h2.enrollment.version }, 'undo-2'));
     const r = await reopen().apply(again);
     assert.equal(r.ok, false);
 
-    // The batch opens whole and can be moved again with a fresh request.
     const second = value(previewMove(back, calendarOf(h2, 'move-2'), 30));
     assert.ok(second.moves.length > 0);
     value(await reopen().apply(second));
@@ -120,20 +114,16 @@ for (const [name, open] of [['Dexie store', dexie], ['fake store', fake]] as con
     const current = { snapshots: h1.snapshots, unplaced: h1.unplaced, expectedVersion: h1.enrollment.version };
     const undo = value(previewUndo(change, current, 'undo'));
     const verdict = (r: Result<unknown>) => (r.ok ? 'ok' : r.code);
-    // The independent review job is not part of the move: reaching for it is refused.
     const forged: ChangeSet = structuredClone(undo);
     const review = forged.after.find(s => s.daily.day === day)!.work.find(w => w.mode === 'due')!;
     review.status = 'deferred';
     assert.notEqual(verdict(await store.apply({ ...forged, requestId: 'forged' })), 'ok');
-    // Naming another request is refused.
     assert.equal(verdict(await store.apply({ ...structuredClone(undo), undoOf: 'nothing', requestId: 'u2' })), 'invalid');
-    // Pieces changed since the apply: the preview refuses before anything is written.
     const moved = structuredClone(h1);
     const piece = moved.snapshots.flatMap(s => s.work).find(w => w.id.includes(':move:'))!;
     piece.completedIds = [piece.targetIds[0]];
     piece.status = 'active';
     assert.equal(previewUndo(change, { snapshots: moved.snapshots, unplaced: moved.unplaced }, 'x').ok, false);
-    // Nothing of the above wrote: the genuine undo still goes through once.
     value(await store.apply(undo));
   });
 }
@@ -142,7 +132,6 @@ test('pure engine: work with no room goes back out of the waiting list, history 
   const f = createFixture('busy');
   const h = f.history!;
   const day = h.snapshots[0].daily.day;
-  // One small day only, so most of what is moved has nowhere to go.
   const change = value(previewMove(h.snapshots[0], calendarOf(h, 'tight', 10, 1), 15));
   assert.ok(change.unplaced.some(w => w.id.includes(':tight:')), 'something is waiting');
   value(validateMove(h, change));
@@ -170,7 +159,6 @@ test('pure engine: a source that moved on since the apply takes its pieces back 
   const applied = structuredClone(h);
   applied.snapshots = [...applied.snapshots.filter(s => s.daily.day !== day), ...structuredClone(change.after)];
   for (const s of applied.snapshots) for (const w of s.work) w.version = 1;
-  // The words that stayed were studied after the apply: they are no longer as the apply left them.
   const vocab = todayOf(applied, day).work.find(w => w.mode === 'vocab')!;
   vocab.completedIds = [vocab.targetIds[0]];
   const undo = value(previewUndo(change, { snapshots: applied.snapshots, unplaced: applied.unplaced }, 'late'));
@@ -181,7 +169,6 @@ test('pure engine: a source that moved on since the apply takes its pieces back 
   const r = validateMove(applied, notUndo);
   assert.equal(r.ok, false);
   assert.match(r.ok ? '' : r.detail ?? '', /direction|immutable/);
-  // Progress is never lost: the studied word stays done.
   const kept = undo.after.find(s => s.daily.day === day)!.work.find(w => w.id === vocab.id)!;
   assert.deepEqual(kept.completedIds, vocab.completedIds);
 });

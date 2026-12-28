@@ -33,8 +33,7 @@ export default function TranslationConfigPage() {
     Promise.resolve().then(() => {
       if (!active) return;
       let saved: TranslationConfig | null = null;
-      try { saved = parseTranslationConfig(window.localStorage.getItem(TRANSLATION_CONFIG_KEY)); } catch { /* Dùng mặc định. */ }
-      // Bài mặc định chỉ lấy từ tiến độ học; chọn ở đây không ghi ngược vào cài đặt.
+      try { saved = parseTranslationConfig(window.localStorage.getItem(TRANSLATION_CONFIG_KEY)); } catch {  }
       setConfig(saved ?? { mode: 'jp-vi', scope: loadSettings().learnedThroughLesson || 1, count: 10 });
     });
     return () => { active = false; };
@@ -43,7 +42,6 @@ export default function TranslationConfigPage() {
   const unfinished = useLiveQuery(async () => {
     try {
       const sessions = await db.translationSessions.orderBy('updatedAt').reverse().toArray();
-      // Phiên dở của Bài tập bài N được nối lại từ màn đó, không phải từ đây.
       return { session: sessions.find((s) => !s.completedAt && !s.lessonSet), error: '' };
     } catch { return { session: undefined, error: 'Không đọc được phiên đã lưu. Hãy tải lại trang.' }; }
   }, []);

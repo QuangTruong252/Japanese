@@ -4,7 +4,6 @@ import { db } from './db.ts';
 import { partScore, type LessonSetRecords } from './lesson-set.ts';
 import { syncLessonSetResults } from './lesson-set-sync.ts';
 
-// Hai "máy" = hai bộ bảng Dexie giả đổi vào `db` lần lượt; máy chủ giả giữ bảng lesson_set_results và chạy đúng luật LWW của RPC.
 
 type Row = Record<string, unknown>;
 
@@ -66,7 +65,6 @@ function fakeServer(opts: { migrated: boolean } = { migrated: true }) {
       for (const r of args.rows) {
         const key = `${r.lesson}:${r.part}`;
         const cur = rows.get(key);
-        // Luật của RPC: chỉ ghi khi completed_at mới hơn.
         if (!cur || Date.parse(cur.completed_at as string) < Date.parse(r.completedAt as string)) {
           rows.set(key, { lesson: r.lesson, part: r.part, session_id: r.sessionId, correct: r.correct, total: r.total, completed_at: r.completedAt });
         }
@@ -152,7 +150,6 @@ test('server chưa migrate: bỏ qua im lặng, dữ liệu cục bộ còn nguy
   assert.equal(await onDevice(a, () => syncLessonSetResults(old.client, always)), 'unsupported');
   assert.deepEqual(partScore(3, 'dictation', records(a)), { correct: 4, total: 5 });
 
-  // Cũng đúng khi bảng có nhưng hàm RPC chưa có.
   const noRpc = fakeServer();
   noRpc.raw.rpc = async () => ({ data: null, error: { code: '42883', message: 'function does not exist' } }) as never;
   assert.equal(await onDevice(a, () => syncLessonSetResults(noRpc.client, always)), 'unsupported');
@@ -166,7 +163,7 @@ test('chuyển từ server cũ sang server mới: lượt sync kế tiếp đẩ
   const old = fakeServer({ migrated: false });
   await onDevice(a, () => syncLessonSetResults(old.client, always));
 
-  const fresh = fakeServer(); // server vừa chạy migration, bảng trống
+  const fresh = fakeServer();
   assert.equal(await onDevice(a, () => syncLessonSetResults(fresh.client, always)), 'ok');
   assert.deepEqual([...fresh.rows.keys()].sort(), ['3:dictation', '3:vocab']);
 
@@ -179,10 +176,10 @@ test('phiên dở, nhãn sai dạng, phiên 0 câu và dữ liệu cũ không c�
   const server = fakeServer();
   const a = newDevice({
     dictation: [
-      dictation('draft', 1, 1, 5), // chưa completedAt
-      dictation('bad', 99, 1, 5, '2026-11-01T10:00:00.000Z'), // bài ngoài 1..25
-      { id: 'old', sentences: [], answers: [], completedAt: '2026-11-01T10:00:00.000Z' }, // không có lessonSet
-      dictation('empty', 2, 0, 0, '2026-11-01T10:00:00.000Z'), // 0 câu: máy chủ từ chối total <= 0
+      dictation('draft', 1, 1, 5),
+      dictation('bad', 99, 1, 5, '2026-11-01T10:00:00.000Z'),
+      { id: 'old', sentences: [], answers: [], completedAt: '2026-11-01T10:00:00.000Z' },
+      dictation('empty', 2, 0, 0, '2026-11-01T10:00:00.000Z'),
     ],
   });
   assert.equal(await onDevice(a, () => syncLessonSetResults(server.client, always)), 'ok');

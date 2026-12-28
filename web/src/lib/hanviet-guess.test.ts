@@ -12,7 +12,6 @@ const words = new Map<string, VocabWord>(
   [...(await loadVocabMap([...AVAILABLE_LESSONS]))].flatMap(([lesson, list]) => list.map((w) => [`${lesson}:${w.id}`, w] as const)),
 );
 const lessonOf = (key: string) => Number(key.split(':')[0]);
-// Ngữ cảnh tùy chọn như `[車に〜]` không thuộc từ và không có trong âm Hán Việt.
 const surface = (word: string) => stripFurigana(word).replace(/\[[^\]]*\]/g, '');
 const kanji = (text: string) => (text.match(/\p{Script=Han}/gu) ?? []).join('');
 
@@ -37,7 +36,6 @@ test('gợi ý: từ đã gặp có thật, thuộc bài trước, chứa đúng
       assert.ok(lessonOf(ref) < lessonOf(key), `${key}: ${ref} không thuộc bài trước`);
       assert.ok(surface(clue.word).includes(part), `${key}: ${ref} không chứa ${part}`);
       assert.ok(clue.meaning.vi.trim(), `${key}: ${ref} chưa có nghĩa`);
-      // So cả phần ngữ cảnh: `慣れる[習慣に〜]` từng để lộ 習慣.
       assert.ok(!stripFurigana(clue.word).includes(surface(words.get(key)!.word)), `${key}: ${ref} chứa sẵn từ cần đoán`);
     }
   }
@@ -57,7 +55,6 @@ test('loadHanvietGuesses: chia âm theo từng phần, lấy từ và nghĩa t�
     { part: '動物', hanviet: 'ĐỘNG VẬT', word: words.get('18:doubutsu')!.word, meaning: words.get('18:doubutsu')!.meaning.vi },
     { part: '園', hanviet: 'VIÊN', word: words.get('10:kouen')!.word, meaning: words.get('10:kouen')!.meaning.vi },
   ]);
-  // 入 của 立入禁止 lấy từ một từ có ngữ cảnh trong ngoặc: hàng gợi ý chỉ hiện chính từ đó.
   const enter = Object.values(await loadHanvietGuesses(33)).flatMap((g) => g.clues ?? []).find((c) => c.part === '入');
   assert.deepEqual([enter?.word, enter?.meaning], ['入[はい]る', 'vào, đi vào']);
 

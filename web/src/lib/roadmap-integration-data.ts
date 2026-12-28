@@ -8,10 +8,6 @@ import { selectDue } from './roadmap-study.ts';
 
 const failure = (code: Failure['code'], detail: string): Failure => ({ ok: false, code, detail });
 
-/**
- * Mục tiêu mà bể câu hỏi của các bài đã học hỏi được. Nạp theo từng lần đọc: bài chưa nạp được thì báo
- * unavailable thay vì coi mọi thẻ là hỏi được hay không hỏi được.
- */
 export async function loadAskable(lessons: number[]): Promise<Set<string>> {
   if (!lessons.length) return new Set();
   const [{ loadLessons, loadVocabMap }, { generateQuestions }, { collectTargetIds }] = await Promise.all([
@@ -23,13 +19,11 @@ export async function loadAskable(lessons: number[]): Promise<Set<string>> {
 
 export type ReadOptions = {
   now: Date; zone: string; reviewBatchSize: number;
-  /** Hạn mức mục mới chung của app (settings.dailyNewLimit); thiếu thì không giới hạn thêm. */
   dailyNewLimit?: number;
   database?: AppDatabase;
   askable?: (lessons: number[]) => Promise<Set<string>>;
 };
 
-/** Đọc những gì ngày cần từ dữ liệu học thật: thẻ đến hạn, từ đã học, từ mới hôm nay. Chỉ đọc. */
 export async function readAppReads(options: ReadOptions): Promise<Result<AppReads>> {
   const d = options.database ?? appDb;
   try {
@@ -41,7 +35,6 @@ export async function readAppReads(options: ReadOptions): Promise<Result<AppRead
     try { askable = await (options.askable ?? loadAskable)(lessons); }
     catch { return failure('unavailable', 'catalog'); }
     const today: Day = dayInZone(options.now, options.zone);
-    // Cùng định nghĩa với hàng đợi ôn của app: mọi mục tạo từ đầu ngày máy, không riêng từ vựng.
     const startOfDay = new Date(options.now.getFullYear(), options.now.getMonth(), options.now.getDate()).toISOString();
     const loadedToday = items.filter(i => new Date(i.createdAt).toISOString() >= startOfDay).length;
     return {
@@ -60,11 +53,6 @@ export async function readAppReads(options: ReadOptions): Promise<Result<AppRead
   }
 }
 
-/**
- * Ghi một thay đổi học bù. Mỗi lần ghi có store riêng với bộ kiểm đóng gói lịch của chính lần ghi đó, nên hai lần
- * ghi chồng nhau không dùng chung trạng thái. Bộ kiểm chạy trong transaction với lịch sử vừa đọc, nháp đọc lại ngay
- * lúc đó. Tín hiệu thay đổi đi qua bus chung theo tên database nên mọi màn vẫn được báo.
- */
 export function applyMove(a: {
   change: ChangeSet; offered: Calendar; plan: Plan; readDrafts: (enrollmentId: string) => SessionDraft[];
   now?: () => Date; database?: AppDatabase;
@@ -81,10 +69,6 @@ export function applyMove(a: {
   }).apply(a.change);
 }
 
-/**
- * Bộ nhớ đệm nguồn lịch và học liệu. Lỗi hoặc catalog còn bài chưa tải được (unavailableLessons) không được giữ lại,
- * để lần đọc sau nạp lại thay vì kẹt cả phiên với một lần tải hỏng.
- */
 export function createSourcesCache<T extends { catalog: Catalog }>(load: () => Promise<Result<T>>) {
   let cached: Promise<Result<T>> | null = null;
   return {

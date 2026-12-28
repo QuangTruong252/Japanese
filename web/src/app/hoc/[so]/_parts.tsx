@@ -13,7 +13,6 @@ import { Progress } from '@/components/ui/progress';
 import { TornCard } from '@/components/PaperKit';
 import { cn } from '@/lib/utils';
 
-/** Thẻ hành động chính của bài: tiến độ từ vựng + bài tập + nút bước tiếp theo. */
 export function LessonHeroCard({
   lessonNum,
   totalVocab,
@@ -29,7 +28,6 @@ export function LessonHeroCard({
   const vocabDraft = drafts.vocabDraft?.lesson === lessonNum ? drafts.vocabDraft : null;
   const set = useLessonSet(lessonNum);
 
-  // Đọc bài không tạo reviewItems, nên 0 là đúng khi chưa học từ nào.
   const prefix = `vocab-${String(lessonNum).padStart(2, '0')}-`;
   const learnedCount = useLiveQuery(
     () => db.reviewItems.where('targetId').startsWith(prefix).count(),

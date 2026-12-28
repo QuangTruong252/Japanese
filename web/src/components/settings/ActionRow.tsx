@@ -3,10 +3,6 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-/**
- * Dòng giấy trong khối cài đặt, cùng dáng với `ListRow` nhưng không viền riêng (khối cha kẻ đường).
- * Có `href` thì là link, không thì là nút. `expanded` (nếu có) biến dòng thành nút mở/thu.
- */
 export function ActionRow({
   href,
   onClick,

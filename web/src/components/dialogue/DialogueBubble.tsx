@@ -7,14 +7,8 @@ import { formatOptionalBrackets, stripFurigana } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
 import type { DialogueLine, DialogueRole } from '@/types';
 
-/** Chuỗi để đọc thành tiếng: kana nếu dữ liệu có, không thì bỏ furigana khỏi câu. */
 export const lineText = (line: DialogueLine) => line.kana ?? stripFurigana(formatOptionalBrackets(line.jp));
 
-/**
- * Một câu thoại dùng chung cho tab đọc và màn nhập vai: tên vai + avatar, bong bóng, nghĩa, nút loa.
- * Nút loa nằm hàng dưới cạnh nghĩa (mép trong) để cột chữ Nhật giữ nguyên bề rộng bong bóng:
- * ở 390 px cột còn ~243 px, vừa một cụm 10 ký tự cỡ 20 px (200 px), đặt loa bên cạnh sẽ chỉ còn ~191 px.
- */
 export function DialogueBubble({
   role,
   clipId,
@@ -28,16 +22,13 @@ export function DialogueBubble({
   className,
 }: {
   role: DialogueRole;
-  /** id mp3 của câu (`<dialogueId>-<số thứ tự>`); bỏ trống thì chỉ đọc bằng giọng trình duyệt. */
   clipId?: string;
   line: DialogueLine;
   side: 'left' | 'right';
   pitch?: number;
   showSpeak?: boolean;
   bookmark?: { targetId: string; lesson: number };
-  /** Neo để nhảy tới câu. */
   id?: string;
-  /** Câu đang được đọc. */
   active?: boolean;
   className?: string;
 }) {

@@ -47,10 +47,8 @@ export default function AudioSettingsPage() {
     clearError,
   } = useAudioImport();
 
-  // Đọc danh sách audioFiles từ Dexie
   const audioFiles = useLiveQuery(() => db.audioFiles.toArray(), []);
 
-  // Ước tính dung lượng bộ nhớ trống từ trình duyệt
   useEffect(() => {
     if (typeof window !== 'undefined' && navigator.storage?.estimate) {
       navigator.storage.estimate().then((est) => {
@@ -65,7 +63,6 @@ export default function AudioSettingsPage() {
   const totalTracks = audioFiles?.length ?? 0;
   const totalBytes = audioFiles?.reduce((acc, f) => acc + (f.size || 0), 0) ?? 0;
 
-  // Bản đồ số track theo từng bài học (1..25)
   const lessonTrackMap = new Map<number, number>();
   if (audioFiles) {
     for (const file of audioFiles) {
@@ -79,7 +76,6 @@ export default function AudioSettingsPage() {
       clearError();
       startImport(file);
     }
-    // Reset value để người dùng có thể chọn lại cùng 1 file nếu muốn
     e.target.value = '';
   };
 
@@ -101,7 +97,6 @@ export default function AudioSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-2xl space-y-8 px-4 py-6 pb-28 md:max-w-3xl md:px-6 md:pb-12 lg:max-w-[1100px] lg:px-8">
       <BackLink href="/cai-dat" label="Cài đặt" />
-      {/* Tiêu đề nằm trong sách mở nên PageTitle thêm pt-2 như trang không có nút quay lại; bù lại để mobile giữ khoảng cũ. */}
       <BookSpread
         sticky="left"
         stickyTop="4.25rem"
@@ -110,7 +105,6 @@ export default function AudioSettingsPage() {
           <div className="space-y-8">
             <PageTitle title="Audio đĩa CD" />
 
-            {/* Thư viện hiện tại */}
             <div className="rounded-xl border border-border bg-card px-4 py-3">
               <div className="text-sm text-muted-foreground">Thư viện hiện tại</div>
               <div className="mt-0.5 text-2xl font-semibold tracking-tight text-foreground">
@@ -130,7 +124,6 @@ export default function AudioSettingsPage() {
         }
         right={
           <div className="space-y-8">
-          {/* Lưới 25 bài học */}
           <section aria-labelledby="heading-lessons">
             <SectionHeader id="heading-lessons" title="Tình trạng bài học" />
             <div className="mb-3 flex items-center gap-4 text-sm text-muted-foreground">
@@ -178,7 +171,6 @@ export default function AudioSettingsPage() {
             </div>
           </section>
 
-          {/* Cảnh báo file hỏng */}
           {corruptedFiles.length > 0 && (
             <div className="flex items-start gap-3 rounded-xl border border-destructive/40 bg-card p-4">
               <TriangleAlert className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />
@@ -198,7 +190,6 @@ export default function AudioSettingsPage() {
             </div>
           )}
 
-          {/* Nạp xong */}
           {importedLessons !== null && importedLessons > 0 && (
             <div className="flex items-center gap-3 rounded-xl border border-success/40 bg-card p-4" role="status">
               <CheckCircle2 className="size-5 shrink-0 text-success" aria-hidden="true" />
@@ -208,7 +199,6 @@ export default function AudioSettingsPage() {
             </div>
           )}
 
-          {/* Lỗi chung */}
           {error && (
             <div className="flex items-start gap-3 rounded-xl border border-destructive/40 bg-card p-4">
               <AlertCircle className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />
@@ -216,7 +206,6 @@ export default function AudioSettingsPage() {
             </div>
           )}
 
-          {/* Điều khiển / tiến trình */}
           <div className="space-y-4">
             {isImporting && progress ? (
               <div className="space-y-3 rounded-xl border border-border bg-card p-4">
@@ -275,7 +264,6 @@ export default function AudioSettingsPage() {
                   </div>
                 )}
 
-                {/* Chờ dữ liệu về rồi mới dựng, để mục không đóng lại khi đã có track */}
                 {audioFiles && <AudioPackageGuide defaultOpen={totalTracks === 0} />}
               </>
             )}
@@ -290,7 +278,6 @@ export default function AudioSettingsPage() {
         }
       />
 
-      {/* Hộp thoại xác nhận gỡ toàn bộ audio */}
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent className="max-w-md">
           <AlertDialogHeader>

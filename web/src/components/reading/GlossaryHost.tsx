@@ -13,7 +13,6 @@ import { entryDialogLabel, GlossaryEntryBody, GlossaryPopover, MAX_WIDTH, measur
 
 const KIND_LABEL = { word: 'Từ', grammar: 'Ngữ pháp', name: 'Tên' } as const;
 
-/** Chữ thuộc nhiều mục: danh sách chọn, mỗi mục một nút riêng (không lồng button trong nút của chữ). */
 function ChooserList({ entries, onChoose, style }: { entries: ReadingGlossaryEntry[]; onChoose: (id: string) => void; style?: CSSProperties }) {
   return (
     <ul style={style} className="flex flex-col overflow-y-auto rounded-2xl p-2">
@@ -22,7 +21,6 @@ function ChooserList({ entries, onChoose, style }: { entries: ReadingGlossaryEnt
           <button
             type="button"
             onClick={() => onChoose(entry.id)}
-            // Nhãn ngữ pháp có thể rất dài; nghĩa xuống hàng riêng để ba cột không bóp nhau thành chữ dọc.
             className="grid min-h-12 w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-0.5 rounded-xl px-3 py-2 text-left outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring"
           >
             <span className="jp jp-display break-words text-lg font-semibold">{glossaryLabel(entry)}</span>
@@ -57,10 +55,6 @@ function GlossaryChooser({ entries, anchor, onChoose, onClose }: { entries: Read
   );
 }
 
-/**
- * Mobile: cùng nội dung nhưng trượt từ đáy (kiểu ReadingDisplaySheet). Danh sách chọn và chi tiết đổi chỗ ngay trong
- * sheet; `onBack` chỉ có khi chi tiết đến từ danh sách. Đóng bằng X hoặc Escape.
- */
 function GlossarySheet({ entry, choices, trigger, onChoose, onBack, onClose, rate }: {
   rate?: number;
   entry?: ReadingGlossaryEntry;
@@ -71,7 +65,6 @@ function GlossarySheet({ entry, choices, trigger, onChoose, onBack, onClose, rat
   onClose: () => void;
 }) {
   return (
-    // Không phủ, không khóa cuộn, chạm ngoài không đóng: người học chạm từ khác để đổi nội dung sheet.
     <Sheet open modal={false} disablePointerDismissal onOpenChange={(next) => { if (!next) onClose(); }}>
       <SheetContent
         finalFocus={{ current: trigger }}
@@ -100,7 +93,6 @@ const subscribeWide = (onChange: () => void) => {
   media.addEventListener('change', onChange);
   return () => media.removeEventListener('change', onChange);
 };
-// Trùng breakpoint `md`. JS chọn nhánh vì sheet và popover khác nhau về DOM (portal, focus trap), không chỉ về style.
 const useNarrow = () => useSyncExternalStore(subscribeWide, () => !window.matchMedia('(min-width: 768px)').matches, () => false);
 
 export interface GlossaryHostApi {
@@ -109,16 +101,11 @@ export interface GlossaryHostApi {
   activeEntryId: string | null;
 }
 
-/**
- * Khung `relative` quanh vùng đọc: giữ chữ đang tra, danh sách chọn khi nhiều mục và popover nghĩa (tablet/PC)
- * hoặc bottom sheet (mobile). Dùng chung cho phiên đọc và màn kết quả.
- */
-export function GlossaryHost({ glossary, rate, children }: { glossary: readonly ReadingGlossaryEntry[]; /** Tốc độ đọc của nút loa trong mục từ. */ rate?: number; children: (api: GlossaryHostApi) => ReactNode }) {
+export function GlossaryHost({ glossary, rate, children }: { glossary: readonly ReadingGlossaryEntry[];  rate?: number; children: (api: GlossaryHostApi) => ReactNode }) {
   const [frame, setFrame] = useState<HTMLElement | null>(null);
   const [open, setOpen] = useState<{ ids: string[]; entryId: string | null; anchor: PopoverAnchor } | null>(null);
   const narrow = useNarrow();
 
-  // Đổi kích thước cửa sổ làm lệch chỗ neo; đổi qua lại mobile/desktop cũng đi qua đây.
   useEffect(() => {
     const close = () => setOpen(null);
     window.addEventListener('resize', close);

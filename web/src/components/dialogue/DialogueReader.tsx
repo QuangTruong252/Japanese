@@ -13,10 +13,8 @@ import { hasJapaneseVoice } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 import type { Dialogue } from '@/types';
 
-// Chừa chỗ cho thanh quay lại (44 px) và thanh tab (~68 px) cùng dính để câu được nhảy tới không bị che.
 const LINE_TARGET = 'scroll-mt-32';
 
-/** Một tình huống: ảnh + tiêu đề + nút nghe cả đoạn, các câu dạng bong bóng, nút sang màn nhập vai. */
 export function DialogueReader({
   dialogue,
   lessonNum,
@@ -24,7 +22,6 @@ export function DialogueReader({
 }: {
   dialogue: Dialogue;
   lessonNum: number;
-  /** Tab Hội thoại đang hiện; rời tab thì dừng đọc (panel vẫn mounted). */
   active: boolean;
 }) {
   const [hasVoice, setHasVoice] = useState(false);
@@ -45,14 +42,12 @@ export function DialogueReader({
   const stop = () => {
     stopRef.current?.();
     stopRef.current = null;
-    // Câu phát riêng bằng nút loa không nằm trong chuỗi; rời tab hay rời trang vẫn phải tắt nó.
     stopClip();
   };
 
   useEffect(() => {
     if (!active) stop();
   }, [active]);
-  // Rời trang: dừng chuỗi đang đọc.
   useEffect(() => stop, []);
 
   const togglePlay = () => {
@@ -74,7 +69,6 @@ export function DialogueReader({
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-card">
       {dialogue.illustration && (
-        // Người trong ảnh cảnh nằm khoảng 25–70% chiều cao: khung 16:10 + tâm 45% không cắt mặt ở 390/1280 px.
         <Illustration
           asset={dialogue.illustration}
           sizes="(min-width: 768px) 768px, 100vw"

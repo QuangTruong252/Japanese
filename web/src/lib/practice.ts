@@ -42,7 +42,6 @@ export function answeredQuestionIds(questions: QuestionItem[], results: AnswerRe
   return questions.filter((q) => answered.has(q.id)).map((q) => q.id);
 }
 
-/** Fisher-Yates. `rng` là tham số để test tất định được. */
 export function shuffle<T>(items: T[], rng: () => number = Math.random): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {
@@ -52,11 +51,6 @@ export function shuffle<T>(items: T[], rng: () => number = Math.random): T[] {
   return out;
 }
 
-/**
- * Ở phiên ôn theo lịch, mỗi mục tiêu chỉ được hỏi MỘT câu. Một targetId có thể có hàng chục
- * câu (`particle-wo` xuất hiện ở mọi bài): không khử trùng lặp thì một mục chiếm hết phiên,
- * các mục đến hạn còn lại không được hỏi và dueAt của chúng đứng yên.
- */
 function oneQuestionPerTarget(questions: QuestionItem[]): QuestionItem[] {
   const seen = new Set<string>();
   const picked: QuestionItem[] = [];
@@ -81,7 +75,6 @@ export function buildSession(
     availableAudioKeys,
     dueTargetIds,
   );
-  // Câu ghép cặp không có cặp nào thì không có gì để chấm: runner không có phản hồi để hiện và kẹt.
   const shuffled = shuffle(
     eligibleQuestions.filter((q) => q.type !== 'matching' || (q.pairs?.length ?? 0) > 0),
     rng,
@@ -95,20 +88,14 @@ export function buildSession(
   };
 }
 
-/** Văn bản câu trả lời của người học cho dạng sắp xếp: các cụm đã chọn, theo thứ tự chọn. */
 export function reorderUserAnswer(chosenWords: string[]): string {
   return chosenWords.join(' ');
 }
 
-/** Đáp án đúng dạng chuỗi; các cụm của câu sắp xếp nối bằng dấu cách, cùng khuôn `reorderUserAnswer`. */
 export function answerText(answer: string | string[]): string {
   return Array.isArray(answer) ? answer.join(' ') : answer;
 }
 
-/**
- * Văn bản các lần ghép sai của dạng ghép cặp, cùng khuôn `jp ↔ vi` với đáp án đúng.
- * Rỗng nếu người học ghép đúng hết (khi đó không có câu sai để hiện).
- */
 export function matchingUserAnswer(
   attempts: { leftTargetId: string; rightTargetId: string }[],
   pairs: { targetId: string; jp: string; vi: string }[],
@@ -122,11 +109,6 @@ export function matchingUserAnswer(
 const answerStrings = (question: QuestionItem): string[] =>
   Array.isArray(question.answer) ? question.answer : [question.answer];
 
-/**
- * Chấm ô nhập (dạng 3 và 5). Chỉ chuẩn hóa những khác biệt được phép — romaji↔kana,
- * full-width↔half-width, khoảng trắng, dấu câu. Không có luật nào biến đáp án sai nghĩa
- * thành đúng.
- */
 export function checkTextAnswer(input: string, question: QuestionItem): boolean {
   const normalized = normalizeJapaneseInput(input);
   if (normalized.length === 0) return false;
@@ -145,11 +127,6 @@ export function checkReorderAnswer(chosen: string[], question: QuestionItem): bo
   );
 }
 
-/**
- * Áp một loạt kết quả lên lịch ôn. Đơn vị là targetId: cùng một targetId xuất hiện nhiều lần
- * trong phiên thì applyReview chạy lần lượt theo đúng thứ tự trả lời, không gộp.
- * Trả về mảng ReviewItem để bulkPut — hàm thuần, không chạm Dexie.
- */
 export function applyResults(
   existing: ReviewItem[],
   results: AnswerResult[],
@@ -181,7 +158,6 @@ export function applyResults(
       fsrsCard: card,
       updatedAt: iso,
       createdAt: previous?.createdAt ?? iso,
-      // Thời gian của một câu trả sai không nói gì về độ thành thạo.
       recentElapsedMs: result.isCorrect
         ? pushElapsedSample(previous?.recentElapsedMs ?? [], result.elapsedMs)
         : (previous?.recentElapsedMs ?? []),
@@ -191,11 +167,6 @@ export function applyResults(
   return [...draft.values()];
 }
 
-/**
- * `totalQuestions` đếm MỤC TIÊU ĐÃ CHẤM, không phải số câu hiện ra. Một lượt ghép cặp là
- * một câu nhưng chấm 5 mục tiêu; lấy số câu thì bản ghi tự mâu thuẫn (correctCount 18 trên
- * totalQuestions 8) và tính sai tỷ lệ đúng.
- */
 export function summarizeSession(
   config: PracticeConfig,
   results: AnswerResult[],
@@ -217,16 +188,10 @@ export function summarizeSession(
   };
 }
 
-/** Đơn vị của điểm số: "mục" khi số mục chấm khác số câu của phiên (mỗi cặp ghép là một mục). */
 export function scoreUnit(gradedCount: number, questionCount: number): 'câu' | 'mục' {
   return gradedCount === questionCount ? 'câu' : 'mục';
 }
 
-/**
- * Câu sai và câu trả lời của người học cho màn kết quả, gom theo từng câu: một từ có thể vừa
- * hỏi cách đọc vừa hỏi nghĩa trong cùng phiên, gom theo targetId sẽ gán nhầm câu trả lời.
- * Kết quả cũ (nháp trước khi có questionId) vẫn khớp theo targetId.
- */
 export function summarizeIncorrect(
   questions: QuestionItem[],
   results: AnswerResult[],
@@ -243,7 +208,6 @@ export function summarizeIncorrect(
     }
     if (r.userAnswer !== undefined) {
       const key = r.questionId ?? r.targetId;
-      // Câu ghép cặp có một kết quả cho mỗi cặp sai: gộp lại để thấy mọi lần ghép nhầm, không chỉ cặp cuối.
       userAnswers[key] = r.questionId && userAnswers[key] ? `${userAnswers[key]} · ${r.userAnswer}` : r.userAnswer;
     }
   }
@@ -256,7 +220,6 @@ export function summarizeIncorrect(
   return { incorrectQuestions, userAnswers, matchingMistakes };
 }
 
-/** Câu trả lời đã gõ/chọn cho một câu ở màn kết quả (khóa mới theo câu, khóa cũ theo từ). */
 export function userAnswerFor(userAnswers: Record<string, string>, q: QuestionItem): string | undefined {
   return userAnswers[q.id] ?? userAnswers[q.targetId];
 }

@@ -10,14 +10,12 @@ export { isDrill, isKanjiReading } from './drill-kind.ts';
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 
-/** Số thứ tự điểm ngữ pháp trong bài quyết định targetId `grammar-LL-NN` (cùng khuôn với câu tự sinh). */
 function grammarTargetId(lesson: Lesson, grammarId: string | undefined): string {
   const idx = lesson.grammar.findIndex((g) => g.id === grammarId);
   if (idx < 0) throw new Error(`Bài tập thuộc bài ${lesson.number} trỏ tới điểm ngữ pháp không có: ${grammarId}`);
   return `grammar-${pad2(lesson.number)}-${pad2(idx + 1)}`;
 }
 
-/** Xáo khối/lựa chọn nhưng không để trùng thứ tự đáp án (trừ khi chỉ có một cách xếp). */
 function shuffleAwayFrom(items: string[], rng: () => number): string[] {
   for (let i = 0; i < 10; i++) {
     const out = shuffle(items, rng);
@@ -26,7 +24,6 @@ function shuffleAwayFrom(items: string[], rng: () => number): string[] {
   return shuffle(items, rng);
 }
 
-// Chỗ trống là trợ từ thì tính cho đúng trợ từ đó, cùng nhóm với câu cloze tự sinh.
 function blankTargetId(answer: string, grammarTarget: string): string {
   return PARTICLE_ROMAJI[answer] ? `particle-${PARTICLE_ROMAJI[answer]}` : grammarTarget;
 }
@@ -58,7 +55,6 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
     }];
   }
 
-  // Nhiều chỗ trống gộp thành 1 thẻ liền mạch để chỗ trống khác không lộ sẵn đáp án.
   const blanks: FillBlankSlot[] = d.blanks.map((blank, i) => ({
     index: i,
     targetId: blankTargetId(blank.answer, grammarTarget),
@@ -122,7 +118,6 @@ function orderQuestion(d: OrderDrill, grammarTarget: string, rng: () => number):
   };
 }
 
-/** Bỏ furigana của đoạn số cần đọc để đề không lộ đáp án; furigana ở phần khác giữ nguyên. */
 function hideTargetReading(jp: string, target: string): string {
   const segments = parseFurigana(jp);
   const plain = segments.map((s) => s.base).join('');
@@ -154,7 +149,6 @@ function readingQuestion(d: ReadingDrill, grammarTarget: string, rng: () => numb
   };
 }
 
-/** Đổi từng mục thành câu luyện tập; `fill` nhiều chỗ trống gộp thành một câu duy nhất. */
 export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number = Math.random): QuestionItem[] {
   const target = grammarTargetId(lesson, drill.grammarIds[0]);
   switch (drill.kind) {
@@ -165,10 +159,8 @@ export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number
   }
 }
 
-/** Câu drill của các bài đang nạp; bài chưa nạp thì bỏ qua vì không có bảng ngữ pháp để gán targetId. */
 export function drillQuestions(lessons: Lesson[], drills: Drill[] = DRILLS): QuestionItem[] {
   const byNumber = new Map(lessons.map((l) => [l.number, l]));
-  // Điểm ngữ pháp lạ bị bỏ ở đây thay vì ném lỗi làm hỏng cả bể câu hỏi; drills-data.test chặn dữ liệu sai.
   return drills.flatMap((d) => {
     const lesson = byNumber.get(d.lesson);
     if (!lesson) return [];

@@ -17,18 +17,13 @@ import type { AnswerResult, PracticeSession, ReviewItem } from '../types/index.t
 
 export type Expect = { mode: 'due' } | { mode: 'vocab'; lesson: number };
 
-/** Một lần mở việc đã qua mọi kiểm tra: runner chỉ được ghi nhờ nó. */
 export type Admission = {
   enrollment: Enrollment;
   work: Work;
-  /** targetIds là phần còn phải làm, giữ thứ tự gốc. */
   launch: Launch;
-  /** Thời điểm giao lô; sự kiện học trước mốc này không tính. */
   since: string;
-  /** ID phiên ghi nguyên tử, ổn định khi reload và khác nhau giữa các lần chốt của cùng việc. */
   sessionId: string;
   draft: DraftEntry | null;
-  /** Số lần chấm đã dùng cho từng từ, để mã sự kiện không trùng sau hoàn tác. */
   attempts: Record<string, number>;
 };
 
@@ -43,7 +38,6 @@ export type BridgeOptions = {
 const fail = (code: Failure['code'], detail?: string): Failure => ({ ok: false, code, detail });
 const unique = (ids: readonly string[]) => [...new Set(ids)];
 
-// Ngày địa phương theo múi giờ của lần tham gia, không cắt từ toISOString.
 function dayIn(zone: string, at: Date): string | null {
   try {
     return new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
@@ -55,14 +49,11 @@ function dayIn(zone: string, at: Date): string | null {
 export function createRoadmapBridge(options: BridgeOptions = {}) {
   const database = options.database ?? db;
   const clock = options.now ?? (() => new Date());
-  // Cầu chỉ đọc lịch, bắt đầu việc và ghi phiên; không bao giờ apply lịch nên composeDay chỉ để store đủ dùng.
   const store = options.store ?? createRoadmapStore({ composeDay: createComposeDay(selectDue), database, now: clock });
   const storage = options.storage;
   const loadCatalog = options.catalog ?? (async () => (await import('./roadmap-plan-data.ts')).loadCatalog());
   const drafts = (enrollmentId: string) => readRoadmapDraftEntries(enrollmentId, storage);
 
-  // Cùng requestId mà khác payload thì store báo invalid, nên thử lại (kể cả sau reload) phải gửi đúng
-  // thời điểm và thời gian hoạt động của lần đầu. Dấu được lưu bền; bộ nhớ giữ cho phiên không có storage.
   const intents = new Map<string, WriteIntent>();
   function intentFor(enrollmentId: string, id: string, activeMs: number): WriteIntent {
     const known = intents.get(id) ?? readWriteIntent(enrollmentId, id, storage);
@@ -75,14 +66,11 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
     saveWriteIntent(enrollmentId, id, made, storage);
     return made;
   }
-  // Chỉ xóa dấu bền sau khi kết quả đã được xác định; còn trong bộ nhớ để lần phát lại cùng tiến trình vẫn khớp.
   const settleIntent = (enrollmentId: string, id: string) => clearWriteIntent(enrollmentId, id, storage);
-  // Cùng requestId đã có trong store mà payload khác nghĩa là tab khác đã ghi trước với dấu riêng của nó:
-  // đó là xung đột cần tải lại, không phải lỗi lưu tạm. Invalid khác (không có yêu cầu nào đã ghi) giữ nguyên.
   async function overtaken<T>(res: Result<T>, enrollmentId: string, id: string): Promise<Result<T>> {
     if (res.ok || res.code !== 'invalid') return res;
     let seen = false;
-    try { seen = !!(await database.roadmapRequests.get(id)); } catch { /* không đọc được thì giữ lỗi gốc */ }
+    try { seen = !!(await database.roadmapRequests.get(id)); } catch {  }
     if (!seen) return res;
     intents.delete(id);
     settleIntent(enrollmentId, id);
@@ -97,8 +85,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
     return p;
   }
 
-  // Mục đã trả lời ở phiên khác sau lúc giao thì ghi nhận từ sự kiện đã lưu, kể cả khi nó đã đến hạn lại.
-  // Mục không có sự kiện mà không còn đến hạn thì được miễn kèm lý do. Mục chưa có lịch ôn vẫn còn nợ.
   async function reconcileDue(enrollment: Enrollment, work: Work, targets: string[], since: string): Promise<Result<Work>> {
     const sinceMs = Date.parse(since);
     const events = (await database.answerHistory.where('targetId').anyOf(targets).toArray())
@@ -120,7 +106,7 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
       const saved = await store.recordEvidenceInTransaction({
         id, requestId: id, enrollmentId: enrollment.id, workId: work.id, source: 'session',
         sessionId: current.resumeKey, at: new Date(group.at).toISOString(), targetIds: ids,
-      }, current.version, async () => { /* kết quả đã nằm ở phiên gốc, không chấm lại FSRS */ });
+      }, current.version, async () => {  });
       if (!saved.ok) return overtaken(saved, enrollment.id, id);
       current = saved.value;
     }
@@ -161,7 +147,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
     if (work.enrollmentId !== enrollment.id) return fail('invalid', 'work');
     const today = dayIn(enrollment.zone, clock());
     if (!today) return fail('invalid', 'zone');
-    // Việc của ngày đã qua học muộn được (bằng chứng ghi vào đúng việc gốc); ngày tương lai thì chưa.
     if (work.day > today) return fail('conflict', 'day');
 
     let catalog: Catalog;
@@ -172,7 +157,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
     if (launch.mode !== expect.mode) return fail('invalid', 'mode');
     if (expect.mode === 'vocab' && work.lesson !== expect.lesson) return fail('invalid', 'lesson');
 
-    // Catalog có thể tải qua nửa đêm: việc vẫn không được thuộc ngày tương lai tại lúc bắt đầu phiên.
     if (work.status === 'pending' && work.day > (dayIn(enrollment.zone, clock()) ?? today)) return fail('conflict', 'day');
     if (work.status === 'pending') {
       const started = await store.startWork({
@@ -192,8 +176,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
     if (!remaining.length) return fail('conflict', work.completedIds.length ? 'done' : 'exempt');
     launch = { ...launch, targetIds: remaining, resumeKey: work.resumeKey ?? launch.resumeKey };
 
-    // Nháp cùng resumeKey mà có mục đã chốt sau khi nháp được ghi thì tỉa, giữ câu và kết quả của mục còn nợ;
-    // khác resumeKey là xung đột thật.
     const owed = new Set(remaining);
     for (const entry of drafts(enrollment.id)) {
       if (entry.draft.workId !== work.id || entry.draft.resumeKey !== launch.resumeKey) continue;
@@ -232,7 +214,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
   return {
     store,
 
-    /** Kiểm quyền, bài, revision, trạng thái, tập đích còn lại và nháp; chỉ khi đạt mới bắt đầu việc. */
     async open(workId: string, expect: Expect): Promise<Result<Admission>> {
       try { return await openUnsafe(workId, expect, true); } catch { return fail('storage'); }
     },
@@ -248,7 +229,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
       clearRoadmapDraft(enrollmentId, resumeKey, storage);
     },
 
-    /** Bỏ mọi nháp của một việc (nháp của phiên khác đang chặn link), rồi người học mở lại. */
     async discardWorkDrafts(workId: string): Promise<void> {
       const enrolled = await store.getEnrollment();
       if (!enrolled.ok || !enrolled.value) return;
@@ -257,10 +237,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
       }
     },
 
-    /**
-     * Chốt phiên ôn: FSRS, lịch sử, pendingSync và bằng chứng trong một giao dịch. Mỗi mục chỉ nhận một kết quả,
-     * và mục đã được trả lời ở nơi khác sau lúc giao (kể cả lúc người học đang làm) được ghi nhận mà không chấm FSRS lần hai.
-     */
     async commitDue(
       a: Admission,
       input: Omit<PracticeWriteInput, 'sessionId' | 'now'> & { work?: Work },
@@ -281,7 +257,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
           };
           const sinceMs = Date.parse(a.since);
           const saved = await store.recordEvidenceInTransaction(evidence, input.work?.version ?? a.work.version, async tx => {
-            // Kiểm lại ngay trong giao dịch: mục vừa được ôn ở nơi khác thì không chấm FSRS thêm.
             const elsewhere = new Set(
               (await (tx.db as AppDatabase).answerHistory.where('targetId').anyOf(targetIds).toArray())
                 .filter(e => e.sessionId !== a.sessionId && Date.parse(e.occurredAt) >= sinceMs)
@@ -294,14 +269,13 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
               : preparePracticeWrite({ ...input, results: fresh, sessionId: a.sessionId, now: new Date(at) }));
           });
           if (!saved.ok) return overtaken(saved, a.enrollment.id, id);
-          // Đọc lại chỉ để hiển thị; lỗi đọc không được biến một lần ghi đã thành công thành "chưa lưu".
           let session: PracticeSession = whole.session;
           let reviewItems: ReviewItem[] = [];
           try {
             session = (await database.practiceSessions.get(a.sessionId)) ?? session;
             reviewItems = (await database.reviewItems.bulkGet(unique(results.map(r => r.targetId))))
               .filter((i): i is ReviewItem => !!i);
-          } catch { /* giữ bản tóm tắt tính từ kết quả */ }
+          } catch {  }
           clearRoadmapDraft(a.enrollment.id, a.launch.resumeKey, storage);
           settleIntent(a.enrollment.id, id);
           return { ok: true as const, value: { work: saved.value, session, reviewItems } };
@@ -311,11 +285,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
       });
     },
 
-    /**
-     * Một lần tự chấm từ mới. Mã sự kiện theo phiên + từ + lần chấm nên nhấn hai lần chỉ ghi một.
-     * Phát lại cùng lần chấm (sau reload hoặc ở bridge khác) trả bằng chứng đã có; `record` là null vì
-     * thẻ trước đó không còn để hoàn tác, và FSRS không bị chấm lại.
-     */
     async rateVocab(
       a: Admission, work: Work, input: { targetId: string; grade: Grade; elapsedMs: number },
     ): Promise<Result<{ work: Work; record: VocabRecallRecord | null; evidenceId: string }>> {
@@ -341,7 +310,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
       });
     },
 
-    /** Hoàn tác lần chấm cuối: đảo bằng chứng và FSRS cùng giao dịch. Phát lại cùng hoàn tác trả lại kết quả đó. */
     async undoVocab(
       a: Admission, work: Work, last: { record: VocabRecallRecord; evidenceId: string },
     ): Promise<Result<Work>> {
@@ -355,7 +323,6 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
             reverses: last.evidenceId, sessionId: a.launch.resumeKey, at, targetIds: [last.record.next.targetId],
             activeMs: 0,
           }, work.version, async tx => {
-            // Sync có thể đã lấy hàng chờ để gửi, nên không xóa hẳn: ghi bản đặt lại mới hơn để thắng khi đồng bộ.
             if (!(await writeVocabUndo(tx, last.record, { keepTrail: true }))) {
               stale = true;
               throw new Error('stale');
@@ -375,12 +342,10 @@ export function createRoadmapBridge(options: BridgeOptions = {}) {
 export type RoadmapBridge = ReturnType<typeof createRoadmapBridge>;
 
 let shared: RoadmapBridge | null = null;
-/** Cầu dùng chung của trang: một store và một bảng chống ghi đúp cho cả phiên duyệt web. */
 export function roadmapBridge(): RoadmapBridge {
   return shared ??= createRoadmapBridge();
 }
 
-/** Giải thích cho người học, kèm lối về Hôm nay; mã lỗi nội bộ không lộ ra giao diện. */
 export function describeGateFailure(f: Failure): string {
   switch (f.detail) {
     case 'paused': return 'Lộ trình đang tạm dừng. Hãy tiếp tục lộ trình trước khi làm việc này.';

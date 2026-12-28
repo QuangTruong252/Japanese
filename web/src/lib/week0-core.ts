@@ -1,9 +1,3 @@
-/**
- * Từ "cốt lõi" của bài 1–14 cho Tuần 0. Không có dữ liệu tần suất, nên coi một từ là cốt lõi khi lộ trình sẽ gặp lại
- * nó: được dùng trong bài tập, nghe hoặc đọc của bài 15 trở đi, hoặc là câu giao tiếp (expression) có trong hội thoại
- * bài 1–14. Từ còn lại (tên đồ vật, địa danh riêng của từng bài) sai cũng không tính là lỗ hổng.
- */
-
 export const WEEK0_LAST_LESSON = 14;
 
 export type CoreWord = { targetId: string; lesson: number; id: string; uses: number };
@@ -13,7 +7,6 @@ type Tagged = { lesson: number; vocabIds?: readonly string[] };
 type Passage = { vocabUsed: readonly { id: string }[]; coverage: { vocab: { byLesson: Record<string, number> } } };
 type LessonDialogues = { number: number; dialogues: readonly { lines: readonly { vocabIds?: readonly string[] }[] }[] };
 
-// Đọc hiểu ghi từ dạng `1:sensei`, bài tập và nghe ghi `sensei`.
 const bare = (id: string) => id.slice(id.indexOf(':') + 1);
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
@@ -40,7 +33,6 @@ export function computeWeek0Core(input: {
     file.words.forEach((w, i) => {
       const uses = later.get(w.id) ?? 0;
       if (uses > 0 || (w.type === 'expression' && spoken.has(w.id))) {
-        // Cùng khuôn targetId của lịch ôn: số thứ tự trong file từ vựng của bài.
         out.push({ targetId: `vocab-${pad2(file.lesson)}-${pad2(i + 1)}`, lesson: file.lesson, id: w.id, uses });
       }
     });

@@ -15,12 +15,9 @@ export interface StrokeBoxHandle {
   reveal(): void;
 }
 export interface StrokeBoxProps {
-  /** Path `d` từng nét theo thứ tự, hệ 109×109. */
   strokes: string[];
-  /** Vị trí số thứ tự nét. */
   numbers: [number, number][];
   mode: StrokeBoxMode;
-  /** aria-label của ô, vd. "Ô viết chữ a". */
   label: string;
   onComplete: (result: StrokeBoxResult) => void;
   ref?: React.Ref<StrokeBoxHandle>;
@@ -51,16 +48,11 @@ const subscribeReducedMotion = (cb: () => void) => {
 const getReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const getReducedMotionServer = () => false;
 
-// Một cú chạm vẫn phải ra chấm: thêm đoạn gần như bằng 0 để nét tròn có cái để vẽ.
 const inkPath = (pts: Point[]) =>
   pts.length === 0
     ? ''
     : `M${pts[0].x} ${pts[0].y}` + (pts.length === 1 ? 'l0.01 0' : pts.slice(1).map((p) => `L${p.x} ${p.y}`).join(''));
 
-/**
- * Đổi `strokes` hoặc `mode` giữa chừng thì tiến độ cũ vô nghĩa: key buộc dựng lại ô từ đầu,
- * thay vì để mực, số lỗi và điểm mẫu của chữ cũ chấm nhầm vào chữ mới.
- */
 export function StrokeBox(props: StrokeBoxProps) {
   return <StrokeBoxInner key={`${props.mode}\n${props.strokes.join('\n')}`} {...props} />;
 }
@@ -89,7 +81,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
   const hintUsed = useRef(false);
   const completed = useRef(false);
   const afterPlay = useRef<(() => void) | null>(null);
-  // Ref song song với `playing`: handler con trỏ cần giá trị tức thời, không đợi render.
   const playingRef = useRef(mode === 'watch');
 
   const onCompleteRef = useRef(onComplete);
@@ -104,7 +95,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
     onCompleteRef.current({ misses: misses.current, hintUsed: hintUsed.current });
   }, []);
 
-  // Điểm mẫu của từng nét: đo một lần trên path mẫu đang render (ẩn).
   useLayoutEffect(() => {
     setSamples(
       sampleRefs.current.slice(0, total).map((el) => {
@@ -118,8 +108,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
     );
   }, [total]);
 
-  // Hoạt ảnh thứ tự nét: tạo hết animation một lượt với delay cộng dồn, nên không khung hình nào
-  // thấy nét chưa tới lượt, và hủy là hủy sạch.
   useLayoutEffect(() => {
     if (playId === 0 || !playing) return;
     let cancelled = false;
@@ -136,7 +124,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
     };
 
     if (reduced) {
-      // Không chuyển động: hiện tĩnh kèm số thứ tự; `watch` xong ngay, chế độ khác tự ẩn sau một lúc.
       if (mode === 'watch') {
         finish();
         return () => {
@@ -180,8 +167,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
     return () => clearTimeout(t);
   }, [hintStroke]);
 
-  // `touch-action: none` trên <svg> không đủ với Safari iOS: kéo ngón tay vẫn cuộn trang thay vì vẽ.
-  // React gắn sự kiện touch ở chế độ passive nên không chặn được; phải gắn listener gốc passive: false.
   useEffect(() => {
     const box = boxRef.current;
     if (!box || mode === 'watch') return;
@@ -194,7 +179,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
     };
   }, [mode]);
 
-  // Bỏ nét đang viết dở và trả con trỏ đang bị giữ.
   const abortStroke = useCallback(() => {
     const id = pointerId.current;
     if (id !== null && svgRef.current?.hasPointerCapture(id)) svgRef.current.releasePointerCapture(id);
@@ -216,7 +200,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
       replay: play,
       clear() {
         if (mode === 'watch') return;
-        // Hủy lượt phát đang chạy: `playing` về false làm effect dọn animation/timer.
         afterPlay.current = null;
         playingRef.current = false;
         setPlaying(false);
@@ -249,7 +232,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
 
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     const canDraw = mode !== 'watch' && !playingRef.current && doneRef.current < total && !completed.current;
-    // Chỉ theo con trỏ đầu tiên: ngón thứ hai đặt xuống trong lúc đang viết bị bỏ qua.
     if (pointerId.current !== null || !canDraw || samples.length === 0) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     pointerId.current = e.pointerId;
@@ -264,7 +246,6 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
     setInk(points.current);
   };
 
-  // Hệ điều hành cướp con trỏ (cuộn, cử chỉ hệ thống): bỏ nét dở, không tính lỗi vì người học chưa nộp nét.
   const onPointerCancel = (e: React.PointerEvent<SVGSVGElement>) => {
     if (e.pointerId !== pointerId.current) return;
     pointerId.current = null;
@@ -292,9 +273,7 @@ function StrokeBoxInner({ strokes, numbers, mode, label, onComplete, ref, classN
 
     misses.current += 1;
     missesOnStroke.current += 1;
-    // Nội dung khác nhau giữa các lần trượt liên tiếp để vùng live luôn có thay đổi để đọc.
     setStatus(`Chưa đúng nét ${index + 1}` + (missesOnStroke.current > 1 ? `, lần ${missesOnStroke.current}` : ''));
-    // Gỡ rồi gắn lại class để rung chạy lại cả khi lần trượt trước chưa rung xong.
     const box = boxRef.current;
     if (box) {
       box.classList.remove(SHAKE_CLASS);

@@ -15,7 +15,6 @@ test('formatTime: định dạng giây thành mm:ss chính xác', () => {
   assert.equal(formatTime(195), '03:15');
   assert.equal(formatTime(3605), '60:05');
 
-  // Trường hợp không hợp lệ
   assert.equal(formatTime(-5), '00:00');
   assert.equal(formatTime(NaN), '00:00');
   assert.equal(formatTime(Infinity), '00:00');

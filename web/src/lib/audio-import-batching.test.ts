@@ -8,7 +8,6 @@ const entry = (path: string, body: string): BatchEntry => ({
   read: async () => new TextEncoder().encode(body).buffer as ArrayBuffer,
 });
 
-// Hash giả: chính nội dung, đủ để phân biệt đúng/sai
 const sha256 = async (b: ArrayBuffer) => new TextDecoder().decode(b);
 
 function run(entries: BatchEntry[], manifest: Record<string, string>, cancelAfter = Infinity) {

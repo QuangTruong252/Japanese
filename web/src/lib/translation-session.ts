@@ -14,9 +14,7 @@ export interface TranslationItem {
 }
 
 export interface TranslationAnswer {
-  /** Lần trả lời đầu; rỗng khi bấm "Chưa biết". */
   value: string;
-  /** `reviewing`: chưa khớp mẫu, chờ người học tự xác nhận (chưa tính đúng hay sai). */
   status: 'reviewing' | 'graded';
   correct: boolean;
   source?: 'automatic' | 'self';
@@ -45,7 +43,6 @@ export type TranslationAction =
   | { type: 'unknown' }
   | { type: 'confirm'; correct: boolean }
   | { type: 'next' }
-  /** Chỉ ghi đồng hồ, không đổi tiến độ. */
   | { type: 'tick' };
 
 const MODES: readonly string[] = ['jp-vi', 'vi-jp', 'mixed'];
@@ -65,7 +62,6 @@ export function createTranslationSession(scope: number, mode: TranslationMode, c
   return startSession(scope, mode, selectTranslationItems(scope, mode, count, random), now);
 }
 
-/** Câu có `minimumLesson === N`, lấy ngẫu nhiên (ưu tiên câu chưa nằm trong `excludeIds`); hai chiều xen kẽ rồi xáo. */
 export function createLessonTranslationSession(
   lesson: number,
   now = new Date(),
@@ -87,13 +83,11 @@ export function createLessonTranslationSession(
   return { ...startSession(lesson, 'mixed', items, now), lessonSet: { lesson, part: 'translation' } };
 }
 
-/** Phiên mới chỉ gồm các câu Cần ôn của phiên đã xong, giữ nguyên chiều của từng câu. */
 export function createRetrySession(session: TranslationSession, now = new Date()): TranslationSession {
   const items = session.items.filter((_, i) => session.answers[i]?.status === 'graded' && !session.answers[i]!.correct).map(({ id, direction }) => ({ id, direction }));
   return startSession(session.scope, session.mode, items, now);
 }
 
-/** Lần trả lời đầu không bao giờ bị thay, kể cả khi hai tab cùng gửi một câu. */
 export function applyTranslationAction(session: TranslationSession, index: number, action: TranslationAction, elapsedSec = 0): TranslationSession {
   if (session.completedAt || session.index !== index) return session;
   const item = session.items[index];
@@ -130,15 +124,10 @@ export function applyTranslationAction(session: TranslationSession, index: numbe
   }
 }
 
-/**
- * Gom việc lưu của một câu: input gõ gần nhất chưa lưu được sẽ được ghi lại trước mọi action khác,
- * nên một action thành công không che mất lỗi lưu input. `dirty` còn true khi input mới nhất chưa vào kho.
- */
 export function createTranslationSaver(write: (action: TranslationAction) => Promise<void>) {
   let pending: string | null = null;
   return {
     get dirty() { return pending !== null; },
-    /** Thử lại action lỗi: input luôn lấy giá trị mới nhất thay vì bản cũ. */
     retryOf(failed: TranslationAction): TranslationAction {
       return failed.type === 'input' && pending !== null ? { type: 'input', value: pending } : failed;
     },
@@ -171,7 +160,6 @@ function validAnswer(a: unknown, item: TranslationItem): a is TranslationAnswer 
   if (status === 'reviewing') return source === undefined && !correct && value.trim() !== '' && !isTranslationMatch(value, translationSentence(item.id)!, item.direction);
   if (status !== 'graded' || (source !== 'automatic' && source !== 'self')) return false;
   if (value.trim() === '') return source === 'self' && !correct;
-  // Khớp mẫu luôn là tự động; không khớp thì chỉ có thể do người học tự xác nhận.
   return isTranslationMatch(value, translationSentence(item.id)!, item.direction) ? source === 'automatic' && correct : source === 'self';
 }
 
@@ -198,13 +186,11 @@ export function validateTranslationSession(raw: unknown): TranslationSession | n
   if (!s.answers.every((a, i) => validAnswer(a, s.items[i]!))) return null;
   if (s.completedAt) return s.index === s.items.length && s.answers.length === s.items.length && s.answers.every((a) => a.status === 'graded') ? s : null;
   if (s.index >= s.items.length || (s.answers.length !== s.index && s.answers.length !== s.index + 1)) return null;
-  // Chỉ câu đang làm được ở trạng thái chờ xác nhận.
   return s.answers.every((a, i) => a.status === 'graded' || i === s.index) ? s : null;
 }
 
 const progress = (s: TranslationSession) => s.index + s.answers.length + s.answers.filter((a) => a.status === 'graded').length;
 
-/** Gộp sao lưu không bao giờ thay lần trả lời hay xác nhận đã có bằng bản ngắn hơn hoặc mâu thuẫn. */
 export function mergeTranslationSessions(existing: TranslationSession[], incoming: TranslationSession[]): TranslationSession[] {
   const byId = new Map(existing.map((s) => [s.id, s]));
   for (const next of incoming) {

@@ -1,7 +1,3 @@
-/**
- * Trạng thái Tuần 0 trên máy này (localStorage): bài làm dở, kết quả kiểm tra và hàng đợi việc ôn của một tuần.
- * Đi kèm file sao lưu, vì mất nó thì phải làm lại cả bài kiểm tra; không đồng bộ tài khoản.
- */
 import type { Day } from './roadmap-contract.ts';
 import type { Group, Rating, Week0Result, Week0Task } from './week0.ts';
 
@@ -10,17 +6,12 @@ export const WEEK0_HREF = '/lo-trinh/tuan-0';
 
 export type Week0State = {
   version: 1;
-  /** Bước quét từ: targetId → tự đánh giá. */
   ratings: Record<string, Rating>;
-  /** Phiên kiểm tra đã dựng; chấm khi phiên này được lưu. */
   test: { sessionId: string; groups: Record<string, Group>; lastLesson?: number } | null;
   result: Week0Result | null;
   tasks: Week0Task[];
-  /** Việc luyện → phiên đã mở cho nó; việc xong khi phiên này lưu xong. */
   launches: Record<string, string>;
-  /** Việc tự xác nhận → ngày xác nhận. */
   manual: Record<string, Day>;
-  /** Ngày hoàn thành đầu tiên của từng việc ôn từ trong kỳ này, để lần ôn/kiểm tra lại sau không kéo việc cũ sang ngày mới. */
   vocabDone: Record<string, Day>;
 };
 
@@ -48,7 +39,6 @@ function isResult(v: unknown): boolean {
 const isTask = (v: unknown): boolean => isRecord(v) && typeof v.id === 'string' && TASK_KINDS.includes(v.kind) &&
   typeof v.lesson === 'number' && typeof v.minutes === 'number' && isStrings(v.targetIds);
 
-/** null = sai hình dạng hoặc khác phiên bản. Kiểm hết trường mà màn hình đọc thẳng, vì file sao lưu có thể bị sửa tay. */
 export function validateWeek0(v: unknown): Week0State | null {
   if (!isRecord(v) || v.version !== 1 || !isStringMap(v.ratings) || !isStringMap(v.launches) || !isStringMap(v.manual) ||
     (v.vocabDone !== undefined && !isStringMap(v.vocabDone)) ||
@@ -60,7 +50,6 @@ export function validateWeek0(v: unknown): Week0State | null {
   return { ...(v as Omit<Week0State, 'vocabDone'>), vocabDone: (v.vocabDone ?? {}) as Record<string, Day> };
 }
 
-/** Bản lưu sai hình dạng hoặc khác phiên bản thì coi như chưa có, không làm hỏng trang. */
 export function parseWeek0(raw: string | null): Week0State {
   if (!raw) return emptyWeek0();
   try {
@@ -76,12 +65,11 @@ let cache: { raw: string | null; state: Week0State } | null = null;
 export function readWeek0(): Week0State {
   if (typeof window === 'undefined') return EMPTY;
   let raw: string | null = null;
-  try { raw = window.localStorage.getItem(WEEK0_KEY); } catch { /* Bộ nhớ bị chặn: coi như chưa có. */ }
+  try { raw = window.localStorage.getItem(WEEK0_KEY); } catch {  }
   if (cache?.raw !== raw) cache = { raw, state: parseWeek0(raw) };
   return cache.state;
 }
 
-/** Trả false khi không ghi được (bộ nhớ đầy, chế độ riêng tư) để màn hình báo lỗi thay vì mất bước làm. */
 export function writeWeek0(next: Week0State): boolean {
   try {
     window.localStorage.setItem(WEEK0_KEY, JSON.stringify(next));
@@ -95,14 +83,10 @@ export function writeWeek0(next: Week0State): boolean {
 export const updateWeek0 = (change: (s: Week0State) => Week0State): boolean => writeWeek0(change(readWeek0()));
 
 export function clearWeek0(): void {
-  try { window.localStorage.removeItem(WEEK0_KEY); } catch { /* Bộ nhớ bị chặn thì cũng không có gì để xóa. */ }
+  try { window.localStorage.removeItem(WEEK0_KEY); } catch {  }
   listeners.forEach(fn => fn());
 }
 
-/**
- * Đưa trạng thái từ file sao lưu vào máy. Gộp thì giữ kết quả hoặc bài kiểm tra đang làm trên máy (kể cả khi
- * làm lại, lúc kết quả cũ đã xóa); máy mới quét vài từ thì chỉ nhường cho file đã có kết quả. Trả false khi không ghi được.
- */
 export function restoreWeek0(incoming: Week0State, mode: 'merge' | 'replace'): boolean {
   if (mode === 'merge') {
     const local = readWeek0();

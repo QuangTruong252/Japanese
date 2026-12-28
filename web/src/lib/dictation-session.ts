@@ -9,7 +9,6 @@ export const DICTATION_SCOPE_KEY = 'jp:dictation-scope';
 
 export interface DictationSession {
   id: string;
-  /** Phiên của màn Bài tập bài N: có thể dài hơn 5 câu và không thuộc nghe mỗi ngày. */
   lessonSet?: LessonSetRef;
   day: string;
   scope: number;
@@ -43,7 +42,6 @@ export function createLessonDictationSession(lesson: number, now = new Date()): 
   };
 }
 
-/** First answers are immutable, including when two tabs submit the same question. */
 export function answerDictation(session: DictationSession, index: number, value: string): DictationSession {
   if (session.completedAt || session.index !== index || session.answers[index]) return session;
   return {
@@ -96,7 +94,6 @@ export function validateDictationSession(raw: unknown): DictationSession | null 
   return s;
 }
 
-/** Merging backups never replaces a first answer with a shorter or conflicting attempt. */
 export function mergeDictationSessions(existing: DictationSession[], incoming: DictationSession[]): DictationSession[] {
   const byId = new Map(existing.map((s) => [s.id, s]));
   for (const next of incoming) {

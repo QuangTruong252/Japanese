@@ -75,7 +75,6 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
 
   useEffect(() => {
     if (mic !== 'recording') return;
-    // Khóa màn hay chuyển app: không để micro mở phía sau.
     const stopWhenHidden = () => { if (document.hidden) void takeRecorder.stop(); };
     stopWhenHidden();
     document.addEventListener('visibilitychange', stopWhenHidden);
@@ -84,7 +83,6 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
 
   useEffect(() => {
     const canListen = listenAvailable(hasVoice, dialogue.lines.map((_, i) => clipOf(dialogue, i)));
-    // Giọng máy nạp xong muộn làm effect chạy lại, có thể đúng lúc micro đang mở.
     if (!canListen || speechStart === speechEnd || takeRecorder.active()) return;
     let active = true;
     let index = speechStart;
@@ -103,7 +101,6 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
     const area = scrollArea.current;
     if (!area) return;
     const line = revealedLine.current === null ? null : area.querySelector(`[data-line-index="${revealedLine.current}"]`);
-    // Giữ câu vừa mở trong tầm nhìn khi phần đối thoại tiếp theo được thêm vào.
     if (line) area.scrollTop += line.getBoundingClientRect().top - area.getBoundingClientRect().top;
     else area.scrollTop = area.scrollHeight;
     revealedLine.current = null;
@@ -130,7 +127,6 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
     if (advancing.current) return;
     cancelSpeech();
     if (takeRecorder.active()) {
-      // Câu tiếp theo tự phát tiếng nên phải chờ micro tắt; khóa để lần bấm thứ hai không nhảy thêm một lượt.
       advancing.current = true;
       await takeRecorder.stop();
       advancing.current = false;
@@ -148,7 +144,6 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
 
   const sampleOf = (index: number) =>
     listenAvailable(hasVoice, [clipOf(dialogue, index)]) ? () => playLine(dialogue, index) : undefined;
-  // Màn luôn mở ở bước chọn vai, nên kiểm tra trình duyệt ở đây không làm lệch HTML dựng sẵn.
   const canTake = state.phase === 'session' && !state.revealed && takeSupported();
   const hasTake = canTake && mic === 'idle' && takes[state.index] !== undefined;
 
@@ -232,7 +227,6 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
       {state.phase === 'session' && (
         <>
           <div ref={scrollArea} role="region" aria-label="Đoạn hội thoại" tabIndex={0} className="scroll-fade min-h-0 flex-1 overflow-y-auto rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring md:mx-auto md:w-full md:max-w-[47.5rem]">
-            {/* Các nút loa trong hội thoại bị khóa khi micro mở để không tiếng nào phát chồng lên bản thu. */}
             <ol inert={mic !== 'idle'} aria-live="polite" aria-relevant="additions text" className="flex flex-col gap-6 py-5 md:gap-8">
               {view.visibleLines.map(({ line, index, isOwn, hidden }) => {
                 const speaker = dialogue.roles.find((item) => item.id === line.speaker)!;
@@ -262,7 +256,6 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
                       pitch={rolePitch(dialogue.roles, line.speaker)}
                     />
                     {take && playSample && (
-                      // Chữ trên nút đổi khi phát; không để vùng đọc tự động nói chen vào tiếng đang nghe.
                       <div aria-live="off" className="flex justify-end">
                         <CompareButton line={index + 1} take={take} playSample={playSample} />
                       </div>

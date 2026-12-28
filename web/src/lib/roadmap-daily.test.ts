@@ -23,7 +23,6 @@ function task(id: string, kind: string, minutes: number, extra: Partial<TaskTemp
     dependsOn: [], ...extra,
   };
 }
-// Lesson with `size` words; every word carries one kanji so kanji selection is observable.
 function lessons(sizes: Record<number, number>) {
   const out: Inputs['catalog']['lessons'] = {};
   for (const [lesson, size] of Object.entries(sizes)) {
@@ -101,7 +100,6 @@ describe('createComposeDay with the real selectDue', () => {
     assert.equal(day.outstandingDue, 4);
     assert.ok(day.work.every(w => !w.targetIds.includes('vocab-25-17')));
     assert.ok(day.warnings!.some(w => w.includes('bản nháp')));
-    // Delivered work with a different resumeKey is not resumed either.
     const stored = { ...structuredClone(clean.work[0]), status: 'active' as const, resumeKey: 'old' };
     const mismatch = ok({ ...base, incoming: [stored], drafts: [{ ...stray[0], resumeKey: 'new' }] });
     assert.equal(mismatch.work.find(w => w.id === stored.id)!.resumeKey, 'old');
@@ -290,7 +288,7 @@ describe('vocabulary allocation', () => {
     const run = (n: number) => ok(vocabDay({ 13: 31 }, [
       task('d', 'anki', 15, { mode: 'due' }), vocabTask(13),
     ], { due: rows(n), remainingVocabSessions: 2, budget: 60 }));
-    assert.equal(run(40).work[1].targetIds.length, 15); // 20 left, not above one batch
+    assert.equal(run(40).work[1].targetIds.length, 15);
     assert.equal(run(50).work[1].targetIds.length, 7);
     const paused = run(70);
     assert.equal(paused.work.length, 1);

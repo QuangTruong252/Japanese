@@ -114,13 +114,13 @@ test('parseAndValidateImport: bỏ qua bản ghi hỏng và đếm số bỏ qua
     app: 'minna-n5',
     reviewItems: [
       createMockReviewItem({ targetId: 'valid-1' }),
-      { targetId: '', targetType: 'invalid-type' }, // Hỏng
-      { targetId: 'corrupt-2', dueAt: 'not-a-date' }, // Hỏng
+      { targetId: '', targetType: 'invalid-type' },
+      { targetId: 'corrupt-2', dueAt: 'not-a-date' },
       createMockReviewItem({ targetId: 'valid-2' }),
     ],
     practiceSessions: [
       createMockSession({ id: 'sess-1' }),
-      { id: '' }, // Hỏng
+      { id: '' },
     ],
   };
 
@@ -155,19 +155,16 @@ test('mergeReviewItems: mục trùng targetId thì bản có updatedAt mới hơ
   ];
 
   const incoming: ReviewItem[] = [
-    // vocab-1 mới hơn existing -> lấy incoming
     createMockReviewItem({
       targetId: 'vocab-1',
       correctCount: 3,
       updatedAt: '2026-09-21T10:00:00.000Z',
     }),
-    // vocab-2 cũ hơn existing -> giữ existing
     createMockReviewItem({
       targetId: 'vocab-2',
       correctCount: 2,
       updatedAt: '2026-09-21T10:00:00.000Z',
     }),
-    // vocab-3 mới hoàn toàn -> thêm vào
     createMockReviewItem({
       targetId: 'vocab-3',
       correctCount: 4,
@@ -553,7 +550,6 @@ test('reading backup roundtrip: xuất có readingSessions, backup cũ thiếu t
   assert.ok(empty.ok);
   assert.deepEqual(empty.data.readingSessions, []);
 
-  // Mảng đọc rỗng là ý định xóa; thiếu trường, sai kiểu hoặc toàn bản ghi lỗi vẫn là không có dữ liệu.
   const bare = { app: 'minna-n5', schemaVersion: 1, reviewItems: [], practiceSessions: [] };
   assert.ok(parseAndValidateImport(JSON.stringify({ ...bare, readingSessions: [] })).ok);
   for (const readingSessions of [undefined, null, {}, 'x', [forged]]) {
@@ -583,14 +579,12 @@ for (const mode of ['merge', 'replace'] as const) {
     await executeImport({ ...data, readingSessions: [] }, mode);
     assert.equal(clear.mock.callCount(), mode === 'replace' ? 1 : 0);
 
-    // Backup chỉ còn mảng đọc rỗng (mọi bảng khác rỗng) vẫn phải qua bước parse rồi xóa bảng khi replace.
     const emptyOnly = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, readingSessions: [], reviewItems: [], practiceSessions: [] }));
     assert.ok(emptyOnly.ok);
     clear.mock.resetCalls();
     await executeImport(emptyOnly.data, mode);
     assert.equal(clear.mock.callCount(), mode === 'replace' ? 1 : 0);
 
-    // Cùng ID với local nhưng bản chụp khác: merge giữ local và báo trùng; replace thay hẳn.
     const sameId = { ...local, passage: { ...local.passage, titleVi: 'khác' } };
     const fresh = { ...startedReading(), id: 'khac-id' };
     put.mock.resetCalls();
@@ -644,11 +638,9 @@ test('bookmarks backup: giữ bản hợp lệ, đếm bản lỗi, bỏ qua n�
   assert.deepEqual(empty.data.bookmarks, []);
 });
 
-// ---- Lộ trình: sao lưu, khôi phục và xóa dữ liệu qua IndexedDB thật (fake-indexeddb) ----
 
 const wipeTables = () => Promise.all(db.tables.map((table) => table.clear()));
 const seedRoadmap = (histories: History[]) => db.transaction('rw', roadmapTables(db), () => replaceRoadmap(histories, db));
-// JSON bỏ khóa undefined; so sánh trên bản đã đi qua JSON như file thật.
 const viaJson = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 function sampleHistories(): History[] {
   const week = createFixture('week').history!;
@@ -830,7 +822,6 @@ test('export đọc dòng ôn tập và bằng chứng Lộ trình từ cùng m�
   await wipeTables();
   const f = createFixture('resume');
   await seedRoadmap([f.history!]);
-  // A second connection stands in for another tab writing while the export is running.
   const other = new AppDatabase();
   const store = createRoadmapStore({ database: other, composeDay: () => ({ ok: false, code: 'unavailable' }) });
   try {
@@ -843,13 +834,11 @@ test('export đọc dòng ôn tập và bằng chứng Lộ trình từ cùng m�
     const read = db.reviewItems.toArray.bind(db.reviewItems);
     let write: ReturnType<typeof store.recordEvidenceInTransaction> | undefined;
     t.mock.method(db.reviewItems, 'toArray', () => {
-      // Started outside the export's zone, like a write from another tab.
       write = Dexie.ignoreTransaction(() => store.recordEvidenceInTransaction(event, vocab.version, async (tx) => {
         await tx.table('reviewItems').put(createMockReviewItem({ targetId: target }));
       }));
       return read();
     });
-    // Without one covering transaction the roadmap read is its own, so let the write land before it.
     const open = db.transaction.bind(db) as (...args: unknown[]) => Promise<unknown>;
     t.mock.method(db, 'transaction', async (...args: unknown[]) => {
       if (!Dexie.currentTransaction && !(args[1] as unknown[]).includes(db.reviewItems)) await write;
@@ -860,7 +849,6 @@ test('export đọc dòng ôn tập và bằng chứng Lộ trình từ cùng m�
     const hasEvidence = exported.roadmap!.histories[0].evidence.some((e) => e.id === event.id);
     const hasReview = exported.reviewItems.some((item) => item.targetId === target);
     assert.equal(hasEvidence, hasReview);
-    // The write did commit afterwards, so a second export carries both.
     t.mock.restoreAll();
     const later = await createExportData();
     assert.ok(later.roadmap!.histories[0].evidence.some((e) => e.id === event.id));
@@ -876,7 +864,6 @@ test('restore gặp lỗi giữa chừng với Lộ trình hợp lệ không là
   await seedRoadmap(local);
   await db.reviewItems.put(createMockReviewItem({ targetId: 'local-only' }));
   const incoming = parsedOf2(await exportJson());
-  // Fail on the last roadmap table written, after clear and most inserts already happened.
   t.mock.method(db.roadmapAssessments, 'bulkAdd', async () => { throw new Error('QuotaExceededError'); });
   await assert.rejects(executeImport({ ...incoming, reviewItems: [createMockReviewItem({ targetId: 'incoming' })] }, 'replace'));
   t.mock.restoreAll();

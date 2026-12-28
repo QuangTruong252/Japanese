@@ -27,7 +27,6 @@ export function useAudioImport() {
   const [runner] = useState(() =>
     createAudioImportRunner({
       readHashes: async () => {
-        // Hash hiện có để worker kiểm tra TOFU
         const hashes: Record<string, string> = {};
         for (const record of await db.audioFiles.toArray()) hashes[record.id] = record.sha256;
         return hashes;
@@ -74,7 +73,6 @@ export function useAudioImport() {
     }),
   );
 
-  // Cảnh báo beforeunload khi đang nạp
   useEffect(() => {
     if (!isImporting) return;
 
@@ -89,7 +87,6 @@ export function useAudioImport() {
     };
   }, [isImporting]);
 
-  // Rời trang giữa chừng = Hủy: dừng worker và hoàn tác
   useEffect(() => runner.cancel, [runner]);
 
   const cancelImport = runner.cancel;
@@ -101,7 +98,6 @@ export function useAudioImport() {
 
   const startImport = useCallback(
     async (file: File) => {
-      // Kiểm tra kích thước file ZIP ở main thread trước khi mở worker
       if (file.size > MAX_ZIP_FILE_SIZE) {
         setError('File ZIP vượt quá dung lượng tối đa cho phép (2 GB).');
         return;

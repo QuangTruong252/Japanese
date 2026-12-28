@@ -30,7 +30,6 @@ function remaining(w: Work): string[] {
   return w.targetIds.filter(t => !done.has(t));
 }
 
-/** Minutes still needed for the unfinished part. Time already studied is never charged again. */
 export function leftMinutes(w: Work): number {
   if (!isOpen(w)) return 0;
   if (!w.targetIds.length) return w.minutes;
@@ -44,19 +43,15 @@ const validDay = (day: unknown): day is Day =>
   typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
   new Date(dayNumber(day) * 86_400_000).toISOString().slice(0, 10) === day;
 
-/** A future day that only holds carried-over work, written before the day itself is planned. */
 export function isReservedDay(snapshot: Snapshot): boolean {
   return snapshot.daily.originalMinutes === 0 && snapshot.work.length > 0 &&
     snapshot.work.every(w => w.originId !== w.id);
 }
 
-// ---- shared relocation core ------------------------------------------------------------
 
-// `free` is the room the day already has; `extra` is time the learner agreed to add, used last.
 type Slot = { day: Day; free: number; extra: number; capacity: number };
 type Mover = {
   src: Work; moved: string[]; keepRest: boolean; minutes: number; reason: string;
-  /** Minutes left on the source after a partial split. */
   kept?: number;
 };
 type Core = {
@@ -70,7 +65,6 @@ type Relocated = {
 
 const COST = (minutes: number, n: number, total: number) => (total ? Math.ceil((minutes * n) / total) : minutes);
 
-/** Work that is running or fixed in time is never reshaped by a move. */
 const guarded = (w: Work, drafts: ReadonlySet<string>) =>
   drafts.has(w.id) || isFixed(w) || (w.status === 'active' && !!w.resumeKey);
 
@@ -82,7 +76,6 @@ export function slotFree(snapshot: Snapshot | null, capacity: number, templateMi
   return Math.max(0, capacity - load - planned);
 }
 
-/** A piece's own id plus every work it was split from: dependsOn keeps pointing at the first id. */
 function lineageOf(works: Work[]) {
   const parent = new Map<string, string>();
   const origin = new Map(works.map(w => [w.id, w.originId]));
@@ -90,7 +83,6 @@ function lineageOf(works: Work[]) {
   return (id: string): string[] => {
     const out = [id];
     for (let p = parent.get(id); p && out.length < 1000; p = parent.get(p)) out.push(p);
-    // The first work of a lineage may live in a day the caller did not load; its id is the originId.
     const root = origin.get(id);
     if (root && !out.includes(root)) out.push(root);
     return out;
@@ -129,12 +121,10 @@ function relocate(core: Core, planned: Mover[]): Relocated {
   const queued = new Set(movers.map(m => m.src.id));
   const everything = [...core.stored.values()].flatMap(x => x.work).concat(core.unplaced);
   const lineage = lineageOf(everything);
-  // Open work elsewhere that waits for a moved piece must not stay before it.
   const dependentsOf = (id: string) => {
     const family = lineage(id);
     return everything.filter(w => isOpen(w) && !queued.has(w.id) && w.dependsOn.some(d => family.includes(d)));
   };
-  // Live pieces of a prerequisite that this pass does not move: they fix the earliest day.
   const standing = (dep: string, self: string) => everything.filter(w =>
     w.id !== self && !queued.has(w.id) && isOpen(w) && lineage(w.id).includes(dep));
 
@@ -163,7 +153,6 @@ function relocate(core: Core, planned: Mover[]): Relocated {
     let lastDay: Day | null = null;
     const done = () => (count ? taken >= count : plan.length > 0);
     if (!blocked) {
-      // Room the day already has is used before any time the learner agreed to add.
       for (const phase of ['free', 'extra'] as const) {
         for (const slot of core.slots) {
           if (done()) break;
@@ -200,7 +189,6 @@ function relocate(core: Core, planned: Mover[]): Relocated {
       const last = old?.last && (!lastDay || old.last > lastDay) ? old.last : lastDay;
       reach.set(id, { last, unplaced: !placedAll || !!old?.unplaced });
     }
-    // Backlog that still has no room stays exactly as saved.
     if (!inDay && !plan.length) continue;
     for (const dep of dependentsOf(src.id)) {
       if (!placedAll || (lastDay && dep.day <= lastDay)) {
@@ -240,7 +228,6 @@ function relocate(core: Core, planned: Mover[]): Relocated {
       const gone = new Set(mover.moved);
       row.targetIds = row.targetIds.filter(t => !gone.has(t));
       const k = remaining(row).length;
-      // Scale the source so its remaining minutes are exactly what stays.
       if (k > 0) row.minutes = Math.floor(((mover.kept ?? 0) * row.targetIds.length) / k);
     } else row.status = 'deferred';
   }
@@ -264,7 +251,6 @@ function buildSlots(calendar: Calendar, opts: {
     if (day <= opts.after || day >= calendar.exam || (opts.to && day < opts.to)) continue;
     if (opts.horizon && day > opts.horizon) continue;
     const isRest = entry.template.rest;
-    // A rest day carries no capacity unless the learner agreed to open it.
     if (isRest && (!rest.has(day) || entry.capacity <= 0)) continue;
     const extra = isRest ? 0 : weekend(day) ? opts.weekendExtra ?? 0 : opts.extra ?? 0;
     const free = slotFree(entry.snapshot, entry.capacity, entry.template.totalMinutes);
@@ -291,9 +277,7 @@ function toChange(calendar: Calendar, r: Relocated, warnings: string[], undoOf?:
 }
 
 export type MoveOptions = {
-  /** Chosen first destination day. Work never lands before it. */
   to?: Day;
-  /** Rest days the learner agreed to study on. A rest day is otherwise never used. */
   restDays?: readonly Day[];
 };
 
@@ -303,10 +287,6 @@ function nearExam(days: Day[], exam: Day) {
 
 const missingText = (n: number) => n + ' phút chưa có chỗ';
 
-/**
- * Pure preview of today's rebalance. `budget` is what can still be studied from now on.
- * Nothing is written: the returned ChangeSet is applied by the caller.
- */
 export function previewMove(
   snapshot: Snapshot, calendar: Calendar, budget: number, options: MoveOptions = {},
 ): Result<ChangeSet> {
@@ -327,7 +307,6 @@ export function previewMove(
   const rank = (w: Work) => protectedIds.has(w.id) || (w.status === 'active' && !!w.resumeKey) ? 0 : isFixed(w) ? 1 :
     w.mode === 'due' ? 2 : w.originId !== w.id && w.required ? 3 : w.required ? 4 : 5;
 
-  // A kept work pulls the work it depends on along, so nothing ends up before its prerequisite.
   const pinned = new Set<string>();
   const pin = (w: Work) => {
     if (pinned.has(w.id)) return;
@@ -335,7 +314,6 @@ export function previewMove(
     for (const dep of w.dependsOn) snapshot.work.filter(x => lineage(x.id).includes(dep)).forEach(pin);
   };
   snapshot.work.filter(w => isOpen(w) && rank(w) <= 2).forEach(pin);
-  // A running or fixed piece on another day keeps its prerequisites here: they cannot move past it.
   for (const g of elsewhere) {
     if (isOpen(g) && guarded(g, protectedIds)) {
       for (const dep of g.dependsOn) snapshot.work.filter(x => isOpen(x) && lineage(x.id).includes(dep)).forEach(pin);
@@ -390,37 +368,24 @@ export function previewMove(
   return ok(toChange(calendar, r, warnings));
 }
 
-// ---- multi-day recovery ----------------------------------------------------------------
 
-/** An ordinary practice-exam week the caller allows to be replaced. Milestones are never listed. */
 export type PracticeWeek = { week: number; start: Day; end: Day; examIds: string[]; titles: string[]; minutes: number };
 export type RecoveryOptions = {
   restDays?: readonly Day[];
-  /** Extra minutes the learner accepts per weekday, at most 15. Used from two missed days up. */
   extraMinutes?: number;
-  /** Minutes the learner opens on weekend makeup days (Saturday, Sunday that are not rest days). */
   weekendMinutes?: number;
-  /** Days that never created a debt: paused, or optional. */
   ignore?: readonly Day[];
-  /** First day the learner took part. Earlier days never create debt. */
   since?: Day;
-  /** Learner chose a recovery plan after four or more missed days. */
   accept?: boolean;
-  /** Ordinary practice weeks that may be replaced when nothing else has room. */
   practiceWeeks?: readonly PracticeWeek[];
 };
 export type Backlog = {
   tier: 0 | 1 | 2 | 3;
-  /** Consecutive required study days missed, counted back from yesterday. */
   missedDays: Day[];
-  /** Every day with unfinished required work, including older ones. */
   allMissed: Day[];
-  /** Past days that were never planned (no day, or only reserved pieces). Estimates come from the template. */
   unopened: { day: Day; minutes: number }[];
   items: Work[];
-  /** Minutes still owed by stored work. */
   minutes: number;
-  /** `minutes` plus the template estimate of unopened days. */
   estimated: number;
 };
 
@@ -429,7 +394,6 @@ const debtOf = (w: Work, drafts: ReadonlySet<string>) =>
 const owedTask = (t: DayTemplate['tasks'][number]) =>
   t.required && t.mode !== 'due' && t.mode !== 'mock' && t.kind !== 'mock' && t.kind !== 'exam' && !t.examId;
 
-/** Counts what was missed. Review batches are never debt: only the current FSRS queue counts. */
 export function assessBacklog(snapshot: Snapshot | null, calendar: Calendar, options: RecoveryOptions = {}): Backlog {
   const drafts = new Set(calendar.drafts.map(d => d.workId));
   const ignore = new Set(options.ignore ?? []);
@@ -468,10 +432,6 @@ export function assessBacklog(snapshot: Snapshot | null, calendar: Calendar, opt
   };
 }
 
-/**
- * When nothing else has room: up to two ordinary practice weeks, earliest first, that together free
- * `short` minutes. Returns what would be replaced so the learner sees which exams go before confirming.
- */
 export function proposeBufferWeeks(
   weeks: readonly PracticeWeek[], today: Day, exam: Day, short: number,
 ): { weeks: PracticeWeek[]; titles: string[]; freed: number } | null {
@@ -486,10 +446,6 @@ export function proposeBufferWeeks(
   return chosen.length ? { weeks: chosen, titles: chosen.flatMap(w => w.titles), freed } : null;
 }
 
-/**
- * Proposes places for past unfinished required work and the saved backlog. One missed day looks
- * in the coming week; two or three may use agreed extra minutes; four or more need `accept`.
- */
 export function previewRecovery(
   snapshot: Snapshot | null, calendar: Calendar, options: RecoveryOptions = {},
 ): Result<ChangeSet> {
@@ -539,22 +495,15 @@ export function previewRecovery(
   return ok(toChange(calendar, r, warnings));
 }
 
-// ---- manual makeup (R1) ------------------------------------------------------------------
 
 export type ManualItem = {
   work: Work; left: number; backlog: boolean;
-  /** Why the learner cannot pick it: a saved draft, a running session, or a fixed exam. */
   locked: 'draft' | 'running' | 'fixed' | null;
 };
 
 const pausedOn = (e: History['enrollment'], day: Day) =>
   (e.pauses ?? []).some(p => day >= p.start && (!p.end || day < p.end));
 
-/**
- * Unfinished required work the learner may place by hand: the saved backlog and open work of earlier
- * days. Days before joining and paused days are skipped. Review batches are never listed because only
- * the current FSRS queue counts.
- */
 export function manualCandidates(history: History, calendar: Calendar): ManualItem[] {
   const e = history.enrollment;
   const from = e.joinedOn ?? e.start;
@@ -574,7 +523,6 @@ export function manualCandidates(history: History, calendar: Calendar): ManualIt
     }));
 }
 
-/** Earlier days enter the calendar as stored snapshots only: they carry no capacity and are never a target. */
 function withHistory(history: History, calendar: Calendar): Calendar {
   const future = new Set(calendar.days.map(d => d.template.day));
   const past = history.snapshots.filter(s => !future.has(s.daily.day)).map(s => ({
@@ -585,10 +533,6 @@ function withHistory(history: History, calendar: Calendar): Calendar {
 
 export type ManualOptions = { ids: readonly string[]; to?: Day; restDays?: readonly Day[] };
 
-/**
- * Pure preview of placing chosen backlog or past work on later days. Nothing is written. Running,
- * fixed and drafted work is refused; work that depends on a moved piece goes along or blocks the plan.
- */
 export function previewManual(history: History, calendar: Calendar, options: ManualOptions): Result<ChangeSet> {
   const { today } = calendar;
   if (!calendar.requestId || calendar.enrollmentId !== history.enrollment.id || !validDay(today) || today >= calendar.exam) {
@@ -636,10 +580,6 @@ export function previewManual(history: History, calendar: Calendar, options: Man
   return ok(toChange(calendar, r, warnings));
 }
 
-/**
- * The calendar sent with a write. A rest day keeps its capacity only when the learner opened it and the
- * change really moves work there; every other rest day is closed.
- */
 export function manualOffered(calendar: Calendar, change: ChangeSet, opened: readonly Day[]): Calendar {
   const used = new Set(change.moves.map(m => m.to).filter((d): d is Day => !!d));
   return {
@@ -649,15 +589,7 @@ export function manualOffered(calendar: Calendar, change: ChangeSet, opened: rea
   };
 }
 
-// ---- undo -------------------------------------------------------------------------------
 
-/**
- * Reverses an applied change. Work the apply split or deferred is put back as the row it was: the source
- * keeps its id, place in the day and target order, takes back the targets and minutes of its pieces,
- * and those pieces become deferred history. A source that changed since (finished, running) cannot be
- * merged, so its pieces go back as new pieces in its day. Each piece must still be exactly as the apply
- * left it. `current` is the stored state after the apply and `expectedVersion` the Enrollment version now.
- */
 export function previewUndo(
   applied: ChangeSet, current: { snapshots: Snapshot[]; unplaced: Work[]; expectedVersion?: number }, requestId: string,
 ): Result<ChangeSet> {
@@ -676,7 +608,6 @@ export function previewUndo(
     const child = all().find(w => w.id === m.workId);
     const first = committed.get(m.workId);
     if (!first) return bad('invalid', 'applied');
-    // Any change since the apply (progress, a new session, a version bump) makes the old plan stale.
     if (!child || stable(child) !== stable(first) || !['pending', 'blocked'].includes(child.status) || hasProgress(child)) {
       return bad('conflict', 'progress');
     }
@@ -691,8 +622,6 @@ export function previewUndo(
     const home = dayOf(parent.id);
     const first = committed.get(parent.id);
     const ids = new Set(kids.map(k => k.id));
-    // The source is merged only when it is exactly as the apply left it and every live piece goes back.
-    // The store bumps the version of a source it changed, so only the content is compared.
     const merge = !!first && stable({ ...parent, version: 0 }) === stable({ ...first, version: 0 }) && !isFixed(parent) && !hasProgress(parent) &&
       (parent.status === 'deferred' || (['pending', 'blocked'].includes(parent.status) && !parent.resumeKey)) &&
       all().filter(w => parent.successorIds.includes(w.id) && isOpen(w)).every(w => ids.has(w.id));
@@ -727,9 +656,7 @@ export function previewUndo(
         targetIds: remaining(child), completedIds: [], exemptIds: [], successorIds: [], version: 1,
         status: child.status === 'blocked' ? 'blocked' : 'pending', reason: 'Hoàn tác việc dời',
       };
-      // Backlog goes back to backlog; a planned day gets the piece back in that day.
       if (toPlan) {
-        // Right after its source, so what waits for the words still comes after them.
         const at = toPlan.work.findIndex(w => w.id === parent.id) + 1 || toPlan.work.length;
         toPlan.work.splice(at, 0, piece);
         toPlan.daily.workIds.splice(at, 0, piece.id);
@@ -745,7 +672,6 @@ export function previewUndo(
       });
     }
   }
-  // A budget the move lowered comes back when nobody changed it since.
   for (const old of applied.before) {
     const now = snaps.get(old.daily.day);
     const then = applied.after.find(x => x.daily.day === old.daily.day);
@@ -762,7 +688,6 @@ export function previewUndo(
   });
 }
 
-// ---- validation -------------------------------------------------------------------------
 
 const IDENTITY = ['originId', 'enrollmentId', 'templateId', 'kind', 'mode', 'title', 'required', 'lesson', 'examId', 'originalDay'] as const;
 
@@ -779,10 +704,6 @@ function snapshotShape(s: Snapshot, enrollmentId: string): boolean {
 
 type MergeKind = 'reopen' | 'grow' | 'close';
 
-/**
- * How an undo may change one stored row without creating a new one: a deferred source reopens, a kept
- * source takes its targets and minutes back, or an unstarted piece becomes deferred. Nothing else moves.
- */
 function mergeKind(p: Work, n: Work): MergeKind | null {
   const same = (extra: Partial<Work>) => stable({ ...n, ...extra }) === stable(p);
   const open = ['pending', 'blocked'];
@@ -793,7 +714,6 @@ function mergeKind(p: Work, n: Work): MergeKind | null {
   return same({ targetIds: p.targetIds, minutes: p.minutes }) ? 'grow' : null;
 }
 
-/** Checks that every reopened source takes back exactly the pieces that close, no more and no less. */
 function mergedUndo(
   merged: { kind: MergeKind; p: { work: Work; day: Day | null }; n: { work: Work; day: Day | null } }[],
   prev: Map<string, { work: Work; day: Day | null }>, next: Map<string, { work: Work; day: Day | null }>,
@@ -827,20 +747,10 @@ function mergedUndo(
     if (leftMinutes(n.work) !== (src.kind === 'grow' ? leftMinutes(p.work) : 0) + minutes) return 'minutes:' + p.work.id;
     if (n.day !== p.day) return 'relocated:' + p.work.id;
   }
-  // A piece that closes must go back into a source that reopens.
   for (const id of closed.keys()) if (!claimed.has(id) || !next.has(id)) return 'undo:' + id;
   return null;
 }
 
-/**
- * Business check before any write. Stale versions are `conflict`; everything that could lose,
- * duplicate or misplace work is `invalid`.
- *
- * Pass the current `calendar` to also check today, the exam day, rest days, running drafts and day
- * capacity with the same rules the preview used. Without it the history alone cannot know today.
- * The calendar must be the one read at write time, with `capacity` already including time the
- * learner agreed to add and 0 on rest days they did not open.
- */
 export function validateMove(history: History, change: ChangeSet, calendar?: Calendar): Result<ChangeSet> {
   const e = history.enrollment;
   const reject = (detail: string) => bad('invalid', detail);
@@ -880,7 +790,6 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
   const next = new Map(entries.map(x => [x.work.id, x] as const));
   if (next.size !== entries.length) return reject('duplicate-id');
 
-  // Every earlier work survives in the same place with the same history.
   const changed: Work[] = [];
   const joins: { kind: MergeKind; p: Loc; n: Loc }[] = [];
   for (const [id, p] of prev) {
@@ -915,7 +824,6 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
     changed.push(n.work);
   }
 
-  // Each new work is a child of exactly one changed parent and has exactly one move row.
   const children = [...next.values()].filter(x => !prev.has(x.work.id));
   const closing = new Map(joins.filter(x => x.kind === 'close').map(x => [x.p.work.id, x] as const));
   if (children.length + closing.size !== change.moves.length || new Set(change.moves.map(m => m.workId)).size !== change.moves.length) {
@@ -960,12 +868,10 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
         if (hasProgress(parent) || !['pending', 'blocked'].includes(parent.status) || !ancestorDays(parent).includes(here)) return reject('undo:' + c.id);
       } else if (here <= parent.day) return reject('direction:' + c.id);
     } else if (change.undoOf) {
-      // Back to the backlog only when the work it came from was backlog too.
       const up = predecessor(parent);
       if (!up || prev.get(up.id)!.day !== null || hasProgress(parent)) return reject('undo:' + c.id);
     }
   }
-  // Moved work keeps every target exactly once; whole or partial moves leave no gap.
   for (const parent of changed) {
     const old = prev.get(parent.id)!.work;
     const moved = covered.get(parent.id) ?? new Set<string>();
@@ -974,7 +880,6 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
     if (!old.targetIds.length ? moved.size !== 0 : need.some(t => !kept.has(t) && !moved.has(t))) return reject('lost-target:' + parent.id);
     if ([...moved].some(t => kept.has(t) && !new Set([...old.completedIds, ...old.exemptIds]).has(t))) return reject('duplicate-target:' + parent.id);
     if (!parent.successorIds.some(id => childOf.has(id))) return reject('no-child:' + parent.id);
-    // Time owed is split, never invented or lost; a unit with no targets has exactly one piece.
     const kids = children.map(x => x.work).filter(k => childOf.get(k.id) === old);
     if (leftMinutes(parent) + kids.reduce((n, k) => n + k.minutes, 0) !== leftMinutes(old)) return reject('minutes:' + parent.id);
     if (!remaining(old).length ? kids.length !== 1 || kids[0].targetIds.length > 0
@@ -990,7 +895,6 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
       if (minutes > slotFree(entry.snapshot, entry.capacity, entry.template.totalMinutes)) return reject('capacity:' + day);
     }
   }
-  // A target belongs to one piece per origin.
   const owner = new Set<string>();
   for (const { work: w } of next.values()) {
     const owned = w.status === 'deferred' ? [...w.completedIds, ...w.exemptIds] : w.targetIds;
@@ -1000,7 +904,6 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
       owner.add(key);
     }
   }
-  // Graphs must be acyclic, and no piece may sit before what it depends on.
   const state = new Map<string, number>();
   const cyclic = (id: string, edges: (w: Work) => string[]): boolean => {
     const s = state.get(id);
@@ -1034,10 +937,8 @@ export function validateMove(history: History, change: ChangeSet, calendar?: Cal
   return ok(change);
 }
 
-// ---- reading a change for display --------------------------------------------------------
 
 export type ChangeView = {
-  /** Open work left today with the minutes it still needs. */
   kept: { work: Work; left: number }[];
   moved: (ChangeSet['moves'][number] & { title: string })[];
   unplaced: (ChangeSet['moves'][number] & { title: string })[];
@@ -1047,10 +948,6 @@ export type ChangeView = {
   nearExam: boolean;
 };
 
-/**
- * Three groups for the confirmation sheet: today, other days, no place yet. `source` is today's
- * stored day, used when the change touches nothing.
- */
 export function describeChange(change: ChangeSet, day: Day, budget: number, exam: Day, source?: Snapshot): ChangeView {
   const todayBefore = change.before.find(s => s.daily.day === day) ?? source;
   const todayAfter = change.after.find(s => s.daily.day === day) ?? source;

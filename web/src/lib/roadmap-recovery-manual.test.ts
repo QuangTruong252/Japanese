@@ -50,7 +50,6 @@ async function harness() {
       expectedVersion: cur.version,
     }));
   }
-  // Room to place work: the learner raised the daily minutes, as the settings allow.
   async function roomy() {
     const cur = value(await store.getEnrollment())!;
     value(await store.updateSettings(cur.id, { weekdayMinutes: 120, saturdayMinutes: 120 }, cur.version, rid('set')));
@@ -82,7 +81,6 @@ test('one word of lesson 13 left in the backlog can be placed by hand, written f
   assert.ok(word && !word.locked);
 
   const preview = value(previewManual(h, calendar, { ids: [word.work.id] }));
-  // Work that waits for the word may travel with it; the word itself lands after today.
   const mine = preview.after.flatMap(s => s.work).find(w => w.targetIds.includes('vocab-13-31') && w.id !== word.work.id)!;
   assert.ok(mine.day > today);
   assert.ok(preview.moves.every(m => m.to === null || m.to > today));
@@ -123,7 +121,6 @@ test('unfinished work of an earlier day moves with its dependent and passes the 
   value(await x.write(change, manualOffered(calendar, change, []), today));
   const after = await x.history();
   assert.equal(after.snapshots.find(s => s.daily.day === '2027-01-04')!.work.find(w => w.id === vocab.work.id)!.status, 'deferred');
-  // Replay of the same request is idempotent.
   value(await x.write(change, manualOffered(calendar, change, []), today));
   assert.equal((await x.history()).snapshots.length, after.snapshots.length);
 });
@@ -147,7 +144,6 @@ test('drafts, rest days, past targets and exam work are protected', async () => 
   const past = previewManual(probe.h, probe.calendar, { ids: [vocab.work.id], to: addDays(today, -1) });
   assert.ok(!past.ok && past.detail === 'to');
 
-  // Rest day opened on purpose: only then does the write calendar carry its capacity.
   const open = value(previewManual(probe.h, probe.calendar, { ids: [vocab.work.id], to: rest, restDays: [rest] }));
   assert.ok(open.moves.every(m => m.to === null || m.to >= rest));
   const closed = manualOffered(probe.calendar, open, []);

@@ -1,9 +1,3 @@
--- ==============================================================================
--- 0001_init.sql — Lược đồ cơ sở dữ liệu Supabase, RLS và hàm RPC đồng bộ
--- Đặc tả: project-design-spec.md §3.2 & SPEC-08 §2.2
--- ==============================================================================
-
--- 1. Bảng hồ sơ cá nhân và thiết lập học tập (Profiles)
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email TEXT NOT NULL,
@@ -24,7 +18,6 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 2. Bảng lịch sử các lượt luyện tập (Practice Sessions)
 CREATE TABLE IF NOT EXISTS public.practice_sessions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -41,7 +34,6 @@ CREATE TABLE IF NOT EXISTS public.practice_sessions (
 CREATE INDEX IF NOT EXISTS idx_practice_sessions_user_time 
   ON public.practice_sessions (user_id, created_at DESC);
 
--- 3. Bảng mục tiêu ôn tập (Review Items - FSRS)
 CREATE TABLE IF NOT EXISTS public.review_items (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
@@ -63,7 +55,6 @@ CREATE INDEX IF NOT EXISTS idx_review_items_due
 CREATE INDEX IF NOT EXISTS idx_review_items_weak 
   ON public.review_items (user_id, target_type, incorrect_count DESC);
 
--- 4. Kích hoạt Row Level Security (RLS)
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.practice_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.review_items ENABLE ROW LEVEL SECURITY;
@@ -77,7 +68,6 @@ CREATE POLICY "Users can only read/write their own practice sessions" ON public.
 CREATE POLICY "Users can only read/write their own review items" ON public.review_items
   FOR ALL USING (auth.uid() = user_id);
 
--- 5. Trigger tự động tạo profile khi người dùng đăng ký qua Supabase Auth
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -97,8 +87,6 @@ CREATE OR REPLACE TRIGGER on_auth_user_created
   AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
--- 6. RPC Function: sync_practice(payload jsonb)
--- Đảm bảo idempotent, atomic transaction và giải quyết xung đột Last-Write-Wins (SPEC-08 §2.2)
 CREATE OR REPLACE FUNCTION public.sync_practice(payload jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -116,7 +104,6 @@ BEGIN
     RAISE EXCEPTION 'Not authenticated';
   END IF;
 
-  -- Xử lý lệnh xóa (Wipe)
   IF kind = 'wipe' THEN
     IF payload->>'scope' = 'account' THEN
       DELETE FROM public.review_items WHERE user_id = current_user_id;
@@ -126,13 +113,11 @@ BEGIN
     RETURN jsonb_build_object('status', 'ok', 'action', 'wiped_local_ignored');
   END IF;
 
-  -- Xử lý import chế độ Thay thế (Replace)
   IF kind = 'import' AND (payload->>'replaced')::boolean = true THEN
     DELETE FROM public.review_items WHERE user_id = current_user_id;
     DELETE FROM public.practice_sessions WHERE user_id = current_user_id;
   END IF;
 
-  -- Ghi các phiên luyện tập (Practice Sessions) - Idempotent
   IF payload ? 'session' THEN
     session_record := payload->'session';
     INSERT INTO public.practice_sessions (
@@ -168,7 +153,6 @@ BEGIN
     END LOOP;
   END IF;
 
-  -- Ghi các mục ôn tập (Review Items) - Last-Write-Wins theo updated_at
   IF payload ? 'reviewItems' THEN
     FOR item_record IN SELECT * FROM jsonb_array_elements(payload->'reviewItems') LOOP
       INSERT INTO public.review_items (

@@ -9,7 +9,6 @@ import type { PracticeConfig } from '@/types';
 
 function ResumedSession() {
   const router = useRouter();
-  // Đọc nháp MỘT lần khi mount, không subscribe nháp đang sống. Nháp ôn chỉ mở được ở /on-tap/phien.
   const [draft] = useState(() => {
     const saved = loadPracticeDraft();
     return draftMatchesMode(saved, 'lesson') ? saved : null;
@@ -59,8 +58,6 @@ function PracticeSessionContent() {
     return <SessionSkeleton />;
   }
 
-  // Mọi nơi mở phiên đều ghi nháp trước, nên phiên sống qua tải lại trang (iOS tự nạp lại tab, hoặc mất mạng).
-  // Token resume đổi => remount runner sạch (làm lại câu sai).
   return <ResumedSession key={resumeToken ?? 'draft'} />;
 }
 

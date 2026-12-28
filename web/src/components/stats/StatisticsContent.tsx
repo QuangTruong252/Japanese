@@ -34,7 +34,6 @@ import { TargetDistribution } from '@/components/stats/TargetDistribution';
 import { cn } from '@/lib/utils';
 
 const TABLE_HEAD = 'sticky top-0 bg-secondary text-muted-foreground';
-// Từ md mỗi mục là một ô giấy; mobile giữ mục trần như cũ.
 const PANEL = 'md:col-span-2 md:rounded-2xl md:border md:border-border md:bg-card md:p-5 lg:p-6';
 
 export function StatisticsContent() {

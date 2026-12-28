@@ -2,7 +2,6 @@ import { ChartColumn } from 'lucide-react';
 import { forecastDayLabel, type ForecastDay } from '@/lib/review-forecast';
 import { cn } from '@/lib/utils';
 
-/** Biểu đồ cột 7 ngày; số liệu nằm cả trên cột lẫn trong `aria-label` vì cột chỉ là hình. */
 export function ForecastChart({ days, as: Heading = 'h2' }: { days: ForecastDay[]; as?: 'h2' | 'h3' }) {
   const max = Math.max(1, ...days.map((d) => d.count));
   const labels = days.map(forecastDayLabel);

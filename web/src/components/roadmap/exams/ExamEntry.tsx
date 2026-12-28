@@ -16,10 +16,6 @@ import { ErrorNotice } from '../main/shared';
 
 export type SaveState = { saving: boolean; error: Failure | null };
 
-/**
- * Giữ nguyên cả yêu cầu đã gửi khi thử lại sau lỗi lưu (store so toàn bộ nội dung khi replay),
- * dựng mới khi ý định đổi hoặc sau khi xong/bị từ chối. Chặn bấm đôi trong lúc đang lưu.
- */
 export function useAssessmentSave(onSave: RoadmapStore['saveAssessment'], newId?: () => string) {
   const [retry] = useState(() => createRetryable(newId ?? (() => crypto.randomUUID())));
   const [state, setState] = useState<SaveState>({ saving: false, error: null });
@@ -37,7 +33,6 @@ export function useAssessmentSave(onSave: RoadmapStore['saveAssessment'], newId?
       if (alive.current) setState({ saving: false, error: result.ok ? null : result });
       return result;
     } catch {
-      // Không biết yêu cầu đã tới store chưa: giữ nguyên để gửi lại y hệt.
       if (alive.current) setState({ saving: false, error: { ok: false, code: 'storage' } });
       return null;
     } finally {
@@ -81,7 +76,6 @@ export type ExamEntryProps = {
   onOpen: (attempt: number) => void;
 };
 
-/** Danh sách lần làm của một đề (đúng ngày gốc), so sánh cùng phạm vi và nhóm cần củng cố. */
 export function ExamEntry({ examId, originalDay, attempts, busy, error, onOpen }: ExamEntryProps) {
   const mine = examAttempts(attempts, examId, originalDay);
   const latest = mine[mine.length - 1]?.payload;
@@ -174,7 +168,6 @@ function Comparison({ series }: { series: ReturnType<typeof compareAttempts> }) 
 }
 
 export type EditSession = {
-  /** Đề và ngày gốc lúc mở: form luôn ghi vào đây dù panel đã chuyển sang đề khác. */
   examId: string; originalDay: Day; attempt: number; milestone: Milestone | null; group: ExamGroup | null;
 };
 
@@ -189,7 +182,6 @@ export function AttemptEditor({ session, attempts, ctx, disabled, parentError, s
   const expected = expectedSections(group);
   const [num, setNum] = useState(session.attempt);
   const current = examAttempts(attempts, examId, originalDay).find(a => a.payload.attempt === num);
-  // Bản gốc lúc mở. Chỉ đổi khi chính editor lưu xong hoặc người học chọn rõ ràng.
   const [base, setBase] = useState<Assessment | null>(current ?? null);
   const initial = (): AttemptForm => current
     ? formFromAttempt(current.payload)

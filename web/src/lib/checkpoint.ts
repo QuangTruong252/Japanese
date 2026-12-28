@@ -18,10 +18,6 @@ export function isCheckpointPassed(score?: { correct: number; total: number }): 
   return correct / total >= CHECKPOINT_PASS_RATIO;
 }
 
-/**
- * Giây/câu chỉ so sánh được giữa phiên chốt bài và bài tập tổng hợp (không `source`, không `lessonSet`).
- * Bài kiểm tra Tuần 0, luyện điểm yếu và các phần của Bài tập bài N có độ dài và loại câu khác nhau.
- */
 export function showsPace(config: Pick<PracticeConfig, 'source' | 'lessonSet'> | undefined, isDue: boolean): boolean {
   if (isDue) return false;
   if (config?.lessonSet) return config.lessonSet.part === CHECKPOINT_PART;
@@ -33,18 +29,12 @@ export function checkpointConfig(lesson: number): PracticeConfig {
     mode: 'lesson',
     lessons: [lesson],
     maxLearnedLesson: lesson,
-    // Loại bỏ 'matching' khỏi checkpoint để mỗi thẻ = đúng 1 điểm (12 câu = 12 điểm) và không lộ feedback từng cặp giữa phiên.
     selectedTypes: ['mc', 'cloze', 'reorder'],
     questionCount: CHECKPOINT_QUESTION_COUNT,
     lessonSet: { lesson, part: CHECKPOINT_PART },
   };
 }
 
-/**
- * Chọn tối đa 12 câu tổng hợp cho Kiểm tra chốt bài: ưu tiên 5 câu từ vựng (`mc`,
- * không phải drill) và 7 câu ngữ pháp/drill (`drill-*` không phải `matching`, `cloze`, `reorder`),
- * bù chéo nếu một nhóm thiếu, giữ duy nhất theo id rồi xáo trộn.
- */
 export function selectCheckpointQuestions(
   pool: QuestionItem[],
   lesson: number,
@@ -75,7 +65,6 @@ export function selectCheckpointQuestions(
     lessonSet: { lesson, part: 'grammar' },
   };
 
-  // Loại câu nhiều chỗ trống và câu chia thể để checkpoint luôn giữ đúng 12 thẻ = 12 điểm.
   const isCheckpointEligible = (q: QuestionItem) => !(q.blanks && q.blanks.length > 1) && !isConjugation(q);
 
   const vocabCandidates = buildSession(

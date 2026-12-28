@@ -34,7 +34,6 @@ export default function RootLayout({
     <html lang="vi" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: getFOUCScriptContent() }} />
-        {/* Chỉ bản build: ở dev, cache sẽ che mất ảnh và code vừa sửa. */}
         {process.env.NODE_ENV === 'production' && (
           <script
             dangerouslySetInnerHTML={{

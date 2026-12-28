@@ -11,10 +11,6 @@ type Props = ExamPanelProps & {
   work: readonly Work[]; reload: () => void;
 };
 
-/**
- * Giữ một panel thi cho suốt thời gian màn mở. Ngữ cảnh được dựng một lần và chỉ cập nhật danh sách việc và
- * hàm đọc lại, nên đổi dữ liệu không làm panel dựng lại và mất bản nháp đang nhập.
- */
 export function ExamHost({ enrollmentId, week, originalDay, tentative, work, reload, ...panel }: Props) {
   const live = useRef({ work, reload });
   useEffect(() => { live.current = { work, reload }; });

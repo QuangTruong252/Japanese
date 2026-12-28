@@ -1,18 +1,9 @@
-/**
- * CTA chính của Bảng tin (v3, 08/10/2026).
- *
- * Nút chính luôn là hành động bài học: người mới "Bắt đầu Bài 1", còn lại "Tiếp tục Bài N".
- * Mục đến hạn và phiên dở là các dòng phụ dưới thẻ; dòng ôn đi qua /on-tap khi đang có nháp
- * Luyện/Ôn để hộp xác nhận ở đó bảo vệ nháp (hai loại dùng chung khóa).
- */
-
 export type DashboardCtaKind = 'start_first_lesson' | 'continue_lesson';
 
 export interface DashboardCtaInput {
   isNewUser: boolean;
   activeLessonNum: number;
   activeLessonTitle?: string;
-  /** Có nháp Luyện/Ôn (chung khóa lưu) — dòng ôn phải qua /on-tap để hộp xác nhận bảo vệ nháp. */
   hasPracticeDraft?: boolean;
 }
 
@@ -21,7 +12,6 @@ export interface DashboardCtaDecision {
   href: string;
   ctaText: string;
   heading: string;
-  /** Đích của dòng "Ôn tập đến hạn" bên dưới thẻ. */
   reviewHref: '/on-tap' | '/on-tap/phien';
 }
 

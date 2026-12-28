@@ -97,18 +97,15 @@ function SyncIcon({ state }: { state: string }) {
 export default function CaNhanPage() {
   const now = useDueClock();
 
-  // 1. Dữ liệu tiến độ từ Dexie
   const sessions = useLiveQuery(() => db.practiceSessions.toArray());
   const reviewItems = useLiveQuery(() => db.reviewItems.toArray());
   const dexiePendingCount = useLiveQuery(() => db.pendingSync.count()) ?? 0;
 
-  // Số mục đến hạn ôn tập
   const dueCount = useLiveQuery(
     () => db.reviewItems.where('dueAt').belowOrEqual(now).count(),
     [now]
   ) ?? 0;
 
-  // Danh sách tóm tắt các bài
   const [summaries, setSummaries] = useState<LessonSummary[]>([]);
   useEffect(() => {
     let active = true;
@@ -120,7 +117,6 @@ export default function CaNhanPage() {
     };
   }, []);
 
-  // 2. Trạng thái Auth & Supabase
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [isCheckingSession, setIsCheckingSession] = useState(isSupabaseConfigured);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -138,7 +134,6 @@ export default function CaNhanPage() {
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
-    // Chỉ đọc session cục bộ: onAuthStateChange phát INITIAL_SESSION ngay khi đăng ký.
     const supabase = createClient();
     const {
       data: { subscription },
@@ -185,7 +180,6 @@ export default function CaNhanPage() {
     }
   };
 
-  // Tính số lượng mục chờ đồng bộ thực tế
   const totalPending = Math.max(dexiePendingCount, syncEngineStatus.pendingCount);
 
   const syncResolution = resolveSyncBadgeState({
@@ -194,7 +188,6 @@ export default function CaNhanPage() {
     engineState: syncEngineStatus.state,
   });
 
-  // 3. Phân tích tiến độ học tập bài
   const settings = loadSettings();
   const learnedThroughLesson = settings.learnedThroughLesson ?? 0;
 
@@ -219,7 +212,6 @@ export default function CaNhanPage() {
   const totalInActive = activeSummary?.vocabCount ?? 0;
   const activePercent = totalInActive > 0 ? Math.min(100, Math.round((learnedInActive / totalInActive) * 100)) : 0;
 
-  // Đếm số bài đã hoàn thành
   const completedLessonsCount = useMemo(() => {
     if (summaries.length === 0) return 0;
     return summaries.filter((s) => {
@@ -229,7 +221,6 @@ export default function CaNhanPage() {
     }).length;
   }, [summaries, learnedThroughLesson, learnedByLesson]);
 
-  // Kiểm tra nếu người dùng chưa có bất kỳ dữ liệu nào
   const isGuestEmpty =
     !currentUser &&
     (sessions?.length ?? 0) === 0 &&
@@ -467,9 +458,6 @@ export default function CaNhanPage() {
       <RoadmapProfileLink />
       </BentoGrid>
 
-      {/* ========================================================
-          3. HỘP THOẠI XÁC NHẬN ĐĂNG XUẤT
-          ======================================================== */}
       <AlertDialog open={logoutConfirmOpen} onOpenChange={setLogoutConfirmOpen}>
         <AlertDialogContent className="max-w-md">
           <AlertDialogHeader>

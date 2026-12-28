@@ -24,7 +24,6 @@ export interface AnswerHistoryEntry {
   explanationJp?: string;
 }
 
-/** Snapshot đúng câu đã làm; nháp cũ thiếu questionId không được đoán câu trả lời. */
 export function buildAnswerHistory(sessionId: string, questions: QuestionItem[], results: AnswerResult[], now: Date): AnswerHistoryEntry[] {
   const byId = new Map(questions.map((q) => [q.id, q]));
   return results.flatMap((result, position) => {
@@ -67,7 +66,6 @@ export function summarizeWeakPoints(items: ReviewItem[], history: AnswerHistoryE
     const latestMistake = mistakes.at(-1);
     const lastFailedAt = [item.lastFailedAt, latestMistake?.occurredAt].filter((s): s is string => !!s).sort().at(-1);
     const days = new Set<string>();
-    // Một lỗi mới từ thiết bị khác vô hiệu hóa bằng chứng cải thiện cũ trên máy này.
     if (latestMistake && latestMistake.occurredAt === lastFailedAt) {
       for (const entry of entries.slice(entries.indexOf(latestMistake) + 1)) {
         if (entry.isCorrect && !entry.usedHint && entry.occurredAt >= lastFailedAt) days.add(entry.day);
@@ -88,7 +86,6 @@ export function summarizeWeakPoints(items: ReviewItem[], history: AnswerHistoryE
     || a.item.targetId.localeCompare(b.item.targetId));
 }
 
-/** Giữ thứ tự ưu tiên, một câu mỗi mục, không kéo thêm các cặp ngoài phạm vi. */
 export function selectWeakQuestions(questions: QuestionItem[], targetIds: string[], maxLearnedLesson: number, audioKeys: Set<string>): QuestionItem[] {
   const config: PracticeConfig = {
     mode: 'due', lessons: [], maxLearnedLesson,

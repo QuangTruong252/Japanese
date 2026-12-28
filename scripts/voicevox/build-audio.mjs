@@ -12,13 +12,11 @@ const LEVELS = ['n5', 'n4'];
 const readLevels = (file, field) => LEVELS.flatMap((level) => readJson(path.join(root, 'web/src/data', level, file))[field]);
 const API = 'http://127.0.0.1:50021';
 
-// Đoạn văn có hai bản, người học chọn: nữ là giọng Mai, nam là giọng thầy Mori (cùng giọng trong characters.json).
 const PASSAGE_VOICES = {
   reading: { speaker: '冥鳴ひまり', style: 'ノーマル' },
   'reading-male': { speaker: '青山龍星', style: 'しっとり' },
 };
 
-// Câu nghe không thuộc nhân vật nào nên dùng một người dẫn cố định.
 const NARRATOR = { speaker: 'No.7', style: 'ノーマル' };
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -27,7 +25,6 @@ const fail = (msg) => {
   process.exit(1);
 };
 
-/** Đổi WAV đã duyệt sang mp3 mono 24 kHz 32 kbps; chỉ xuất lại khi nội dung WAV hoặc tham số mã hóa đổi (dấu vân tay lưu cạnh WAV). */
 function exportMp3(argv) {
   const opts = { from: path.join(root, '.work/20261105-after-lesson/audio'), to: path.join(root, 'web/public/assets/audio') };
   for (let i = 1; i < argv.length; i++) {
@@ -60,7 +57,6 @@ function exportMp3(argv) {
     converted++;
   }
   writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n');
-  // Một đợt thu bổ sung chỉ có WAV của các câu mới. Giữ cả các bản thu và ghi nguồn đã phát hành.
   if (opts.merge) {
     const previous = readJson(path.join(data, 'audio-index.json'));
     for (const key of Object.keys(index)) index[key] = [...new Set([...previous[key], ...index[key]])].sort();
@@ -113,7 +109,6 @@ function collectItems({ source, lessons }) {
   if (source in PASSAGE_VOICES) return passageItems(readLevels('reading.json', 'passages'), PASSAGE_VOICES[source]);
   const characters = readJson(path.join(data, 'characters.json'));
   const items = [];
-  // Mỗi dòng thoại một clip theo giọng nhân vật, id `<idNguồn>-<số dòng>`.
   const addLines = (id, lines) =>
     lines.forEach((line, i) => {
       const voice = characters[line.speaker]?.voice;
@@ -142,7 +137,6 @@ async function speak(text, styleId) {
   return { wav, engine };
 }
 
-/** Đọc lệch thì thử lại với chữ Hán thay bằng furigana; vẫn lệch thì giữ bản đầu và đánh dấu cần duyệt. */
 async function synthesize(jp, styleId) {
   const first = await speak(speechText(jp), styleId);
   if (readingMatches(jp, first.engine)) return { ...first, reading: 'ok' };

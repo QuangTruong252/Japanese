@@ -5,10 +5,6 @@ import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-/**
- * Mục biểu đồ: tiêu đề sans cùng kiểu `SectionHeader`, nút ghost mở bảng số liệu cạnh tiêu đề.
- * `SectionHeader` không có chỗ cho nút hành động nên tiêu đề được dựng lại ở đây.
- */
 export function ChartSection({
   id,
   title,
@@ -19,7 +15,6 @@ export function ChartSection({
 }: {
   id: string;
   title: string;
-  /** Tên đầy đủ của nút cho trình đọc màn hình, bắt đầu bằng chữ hiển thị "Bảng số liệu". */
   tableLabel: string;
   table: ReactNode;
   className?: string;

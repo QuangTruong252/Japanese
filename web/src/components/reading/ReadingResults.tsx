@@ -48,7 +48,6 @@ export function ReadingResults({ session }: { session: ReadingSession }) {
   function showEvidence(questionId: string, ids: string[]) {
     if (evidence?.questionId === questionId) { setEvidence(null); return; }
     setEvidence({ questionId, ids });
-    // Chờ highlight vẽ xong rồi mới đo, để cuộn tới đúng chỗ.
     requestAnimationFrame(() => {
       const target = ids.map((id) => document.getElementById(sentenceDomId(id))).find(Boolean);
       target?.scrollIntoView({ block: 'center', behavior: scrollBehavior() });

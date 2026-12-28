@@ -23,7 +23,6 @@ type Changes = Partial<Settings & { state: Enrollment['state'] }>;
 const success = <T>(value: T): Result<T> => ({ ok: true, value });
 const storage: Failure = { ok: false, code: 'storage' };
 
-// Thrown inside a transaction so Dexie aborts it; mapped back to a Failure only outside.
 class Reject extends Error {
   readonly failure: Failure;
   constructor(code: Failure['code'], detail?: string) {
@@ -42,14 +41,12 @@ function fingerprint(value: unknown) {
   });
 }
 
-// One bus per database: stores in this page share it, and a BroadcastChannel relays committed
-// signals to other tabs on the same database (a channel never echoes to itself).
 type Bus = { listeners: Set<(signal: ChangeSignal) => void>; channel: BroadcastChannel | null };
 const buses = new Map<string, Bus>();
 function deliver(bus: Bus, signal: ChangeSignal) {
   for (const listener of [...bus.listeners]) {
     try { listener(structuredClone(signal)); }
-    catch { /* An observer cannot roll back a committed write. */ }
+    catch {  }
   }
 }
 function busFor(name: string): Bus {
@@ -61,7 +58,6 @@ function busFor(name: string): Bus {
       if (typeof BroadcastChannel !== 'undefined') {
         created.channel = new BroadcastChannel('maipace-roadmap:' + name);
         created.channel.onmessage = event => deliver(created, event.data as ChangeSignal);
-        // Node keeps the process alive for an open channel; browsers have no unref.
         (created.channel as { unref?: () => void }).unref?.();
       }
     } catch { created.channel = null; }
@@ -73,7 +69,7 @@ function publish(name: string, signal: ChangeSignal) {
   const bus = busFor(name);
   deliver(bus, signal);
   try { bus.channel?.postMessage(signal); }
-  catch { /* A closed channel only loses the cross-tab hint; data is already committed. */ }
+  catch {  }
 }
 export const announceRoadmapReset = (d: AppDatabase = appDb) => publish(d.name, { reset: true });
 
@@ -81,7 +77,6 @@ export const roadmapTables = (d: AppDatabase = appDb) => [
   d.roadmapEnrollments, d.roadmapDays, d.roadmapWork, d.roadmapUnplaced,
   d.roadmapEvidence, d.roadmapAssessments, d.roadmapRequests,
 ];
-// Study data W7 may write together with roadmap evidence, drafts included.
 const studyTables = (d: AppDatabase) => [
   d.reviewItems, d.pendingSync, d.practiceSessions, d.answerHistory,
   d.dictationSessions, d.translationSessions, d.comprehensionSessions, d.readingSessions,
@@ -124,7 +119,6 @@ function validInventory(h: History) {
   return true;
 }
 
-// Deferred rows keep lineage, but only the completed/exempt portion belongs to them.
 function preserved(previous: Work[], next: Work[]) {
   const byId = new Map(next.map(w => [w.id, w]));
   const coverage = (rows: Work[]) => rows.flatMap(w => {
@@ -139,7 +133,6 @@ function preserved(previous: Work[], next: Work[]) {
   }) && fingerprint(coverage(previous)) === fingerprint(coverage(next));
 }
 
-// Local calendar day in the enrollment zone, never a UTC slice.
 function dayIn(zone: string, at: Date): string {
   try {
     return new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
@@ -148,12 +141,10 @@ function dayIn(zone: string, at: Date): string {
   }
 }
 
-// ---- rows <-> domain objects -------------------------------------------------------------
 
 function enrollmentOf(row: RoadmapEnrollmentRow): Enrollment {
   const { seq, ...e } = row;
   void seq;
-  // Rows saved before the duration settings existed read as the defaults.
   return {
     ...e,
     dailyWordCap: e.dailyWordCap ?? DEFAULT_SETTINGS.dailyWordCap,
@@ -179,7 +170,6 @@ const range = (id: string) => [[id, Dexie.minKey], [id, Dexie.maxKey]] as const;
 
 async function currentRow(d: AppDatabase) {
   const rows = await d.roadmapEnrollments.toArray();
-  // An enrollment still in progress wins over finished ones, whatever order they were added in.
   const open = rows.filter(row => row.state !== 'ended');
   return (open.length ? open : rows)
     .reduce<RoadmapEnrollmentRow | undefined>((best, row) => !best || row.seq > best.seq ? row : best, undefined);
@@ -244,7 +234,6 @@ async function writeHistory(d: AppDatabase, h: History) {
   await d.roadmapAssessments.bulkAdd(h.assessments.map((a, i) => ({ ...a, seq: assessmentBase + i + 1 })));
 }
 
-// ---- backup, restore, reset --------------------------------------------------------------
 
 export async function readRoadmapHistories(d: AppDatabase = appDb): Promise<History[]> {
   return d.transaction('r', roadmapTables(d), async () => {
@@ -253,18 +242,15 @@ export async function readRoadmapHistories(d: AppDatabase = appDb): Promise<Hist
   });
 }
 
-// Replay results are local bookkeeping and are deliberately not part of a backup.
 export async function clearRoadmap(d: AppDatabase = appDb) {
   for (const table of roadmapTables(d)) await table.clear();
 }
 
-/** Call inside a transaction that includes roadmapTables(). Histories must come from validateRoadmapBackup. */
 export async function replaceRoadmap(histories: History[], d: AppDatabase = appDb) {
   await clearRoadmap(d);
   for (const h of histories) await writeHistory(d, h);
 }
 
-/** Adds histories that do not collide with local data and would not create a second open enrollment. */
 export async function mergeRoadmap(histories: History[], d: AppDatabase = appDb) {
   const local = await d.roadmapEnrollments.toArray();
   const taken = {
@@ -352,8 +338,6 @@ function parseEnrollment(v: unknown): Enrollment | null {
   return validSettings(e) ? e : null;
 }
 
-// Walks evidence in stored order: a target must belong to its work, and an undo must reverse an earlier,
-// still-effective, non-undo event of the same work with the same targets.
 function evidenceChainOk(events: Evidence[], works: Map<string, Work>) {
   const seen = new Map<string, Evidence>();
   const reversed = new Set<string>();
@@ -385,7 +369,6 @@ function hasCycle(works: Work[]) {
   return works.some(w => visit(w.id));
 }
 
-/** Checks shape, references, duplicate IDs and successor loops before any local data is replaced. */
 export function validateRoadmapBackup(raw: unknown): { ok: true; histories: History[] } | { ok: false; detail: string } {
   const bad = (detail: string) => ({ ok: false as const, detail });
   if (!isObj(raw) || raw.version !== 1 || !Array.isArray(raw.histories)) return bad('Định dạng Lộ trình không hợp lệ.');
@@ -425,17 +408,10 @@ export function validateRoadmapBackup(raw: unknown): { ok: true; histories: Hist
   return { ok: true, histories };
 }
 
-// ---- store -------------------------------------------------------------------------------
 
 const settled = (w: Work) => w.status === 'done' || w.status === 'skipped';
-// W2 words a prerequisite wait as "Sau khi ..."; any other blocked reason (missing material) is not ours to lift.
 const waitsOnDependency = (w: Work) => w.dependsOn.length > 0 && (!w.reason || w.reason.startsWith('Sau khi'));
 
-/**
- * Opening a reserved day may add work from that day's own plan, so new origins are free. Every origin that
- * already existed must keep exactly the same (origin, target) multiset and the same completed/exempt rows:
- * no target lost, none counted twice, none handed to a different piece's progress.
- */
 function preservedOnOpen(previous: Work[], next: Work[]) {
   const owned = (rows: Work[]) => {
     const map = new Map<string, string[]>();
@@ -457,11 +433,6 @@ function preservedOnOpen(previous: Work[], next: Work[]) {
   }) && [...before].every(([origin, ids]) => fingerprint(after.get(origin)) === fingerprint(ids));
 }
 
-/**
- * Keeps dependency blocking in step with the work just written, in the same transaction. A prerequisite
- * counts as met when every live piece of its origin (including the unplaced backlog) is settled; an unknown
- * prerequisite never unblocks. An unblocked work comes back to blocked only when it has no progress yet.
- */
 async function refreshDependents(d: AppDatabase, changed: Work, changedDay: RoadmapDayRow) {
   const id = changed.enrollmentId;
   const [days, placed, backlog] = await Promise.all([
@@ -493,7 +464,6 @@ async function refreshDependents(d: AppDatabase, changed: Work, changedDay: Road
     bumped.add(w.day);
   }
   for (const day of bumped) {
-    // The changed work's own day was already bumped once by the write itself.
     const row = touched.get(day);
     if (row && day !== changedDay.day) { row.daily.version++; await d.roadmapDays.put(row); }
   }
@@ -509,8 +479,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
     catch (e) { return e instanceof Reject ? { ...e.failure } : { ...storage }; }
   }
 
-  // One read-write transaction per operation. A recorded request is replayed before any
-  // validation, a failure throws (abort) and signals go out only after commit.
   async function write<T>(
     op: string, request: Request, payload: unknown,
     body: (tx: Transaction) => Promise<{ value: T; changed: boolean; meta?: RoadmapRequestRow['meta'] }>,
@@ -541,8 +509,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
     }
   }
 
-  // An undo may only touch work that the apply it names created, and only if that work is still as that
-  // apply left it, in the same enrollment, and only once.
   async function checkUndo(change: ChangeSet, previous: Work[]) {
     const applied = change.undoOf ? (await d.roadmapRequests.get(change.undoOf))?.meta?.applied : undefined;
     if (!applied || applied.enrollmentId !== change.enrollmentId) fail('invalid', 'undoOf');
@@ -553,8 +519,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
       return old && fingerprint(old) !== fingerprint(w);
     });
     if (!touched.length) fail('invalid', 'undo-empty');
-    // A source the apply split or deferred may take its pieces back: it must list a piece that apply
-    // created, and it must still be at the version the apply saved it with.
     const saved = new Map(((await d.roadmapRequests.get(change.undoOf!))?.result as Snapshot[] | undefined)
       ?.flatMap(s => s.work).map(w => [w.id, w.version] as const) ?? []);
     for (const w of touched) {
@@ -611,7 +575,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
       if (evidence && await d.roadmapEvidence.get(evidence.id)) fail('invalid');
       const events = (await d.roadmapEvidence.where('workId').equals(w.id).sortBy('seq')).map(evidenceOf);
       edit(w, { enrollment: enrollmentOf(row), evidence: events });
-      // Exactly once, only through tx; any throw from here on rolls back the study writes too.
       if (writeStudy) await writeStudy(tx);
       if (evidence) {
         const { enrollmentId, requestId, ...event } = evidence;
@@ -633,7 +596,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
       if (!requestId || enrollmentId !== w.enrollmentId || !event.id?.trim() || !Number.isFinite(Date.parse(event.at)) ||
         (event.activeMs !== undefined && (!Number.isFinite(event.activeMs) || event.activeMs < 0))) fail('invalid');
       const ids = event.targetIds;
-      // Recall, session and their undo move FSRS state, so only the atomic helper may carry them.
       const source = event.source === 'undo'
         ? ctx.evidence.find(e => e.id === event.reverses && e.workId === w.id)?.source
         : event.source;
@@ -645,8 +607,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
         if (fingerprint(ids) !== fingerprint(last.targetIds)) fail('invalid');
         w.completedIds = w.completedIds.filter(id => !ids.includes(id));
         w.exemptIds = w.exemptIds.filter(id => !ids.includes(id));
-        // Without a session a work stays pending even when exemptions remain; startWork sets the resumeKey.
-        // A hand-confirmed linked work was active before the confirmation, so undo returns it there.
         w.status = w.resumeKey || w.completedIds.length || (last.source === 'manual' && w.mode === 'linked') ? 'active' : 'pending';
         return;
       }
@@ -656,8 +616,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
           w.completedIds.includes(id) || w.exemptIds.includes(id))) fail('invalid');
       if (w.targetIds.length) {
         if (!ids.length || (w.status !== 'active' && event.source !== 'exemption')) fail('invalid');
-        // A linked work has no machine result, so the learner confirms it by hand: only while it is active
-        // and only for everything still left, never a partial or due/vocab answer.
         if (event.source === 'manual' && w.mode === 'linked') {
           if (ids.length !== w.targetIds.length - w.completedIds.length - w.exemptIds.length) fail('invalid');
         } else if (event.source !== 'exemption' && event.source !== (w.mode === 'vocab' ? 'recall' : 'session')) fail('invalid');
@@ -668,7 +626,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
         w.exemptIds.push(...ids);
         w.reason = event.reason;
       } else w.completedIds.push(...ids);
-      // Exempting part of an unstarted work must not fake a session: resolveLaunch needs a resumeKey for active.
       w.status = w.completedIds.length + w.exemptIds.length === w.targetIds.length ? 'done'
         : event.source === 'exemption' ? w.status : 'active';
     };
@@ -705,7 +662,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
         void requestId;
         const enrollment: Enrollment = { ...fields, id: enrollmentId, state: 'active', version: 1 };
         if (expectedVersion !== 0 || !validSettings(enrollment)) fail('invalid');
-        // At most one enrollment that is not ended, decided inside this transaction.
         if (await d.roadmapEnrollments.get(enrollmentId) ||
           await d.roadmapEnrollments.where('state').notEqual('ended').count()) fail('conflict');
         await d.roadmapEnrollments.add({ ...enrollment, seq: (await d.roadmapEnrollments.count()) + 1 });
@@ -730,17 +686,11 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
         if (given.id !== enrollment.id || today !== template.day || today < enrollment.start || today > enrollment.exam ||
           dayIn(enrollment.zone, new Date(input.now)) !== today) fail('invalid');
         if (expectedVersion !== enrollment.version || given.version !== expectedVersion) fail('conflict');
-        // Another tab or request may have assigned the day first; return that same assignment.
         const existing = await readSnapshot(d, enrollmentId, today);
-        // A move can reserve a future day with only carried-over work and no planned minutes. A real
-        // rest day also has none, but its template has no minutes either, so only a day whose template
-        // plans minutes is an unfinished reservation that must still be composed.
         const reserved = existing !== null && !template.rest && template.totalMinutes > 0 &&
           existing.daily.originalMinutes === 0 && existing.work.length > 0 &&
           existing.work.every(w => w.originId !== w.id);
         if (existing && !reserved) return { value: existing, changed: false };
-        // Only work still to be studied goes back to the composer; deferred, done and skipped rows are
-        // history of earlier moves (also what an undo leaves behind) and are kept as they are.
         const live = reserved ? existing.work.filter(w => ['pending', 'active', 'blocked'].includes(w.status)) : [];
         const history = reserved ? existing.work.filter(w => !live.includes(w)) : [];
         const composed = options.composeDay(structuredClone({
@@ -757,7 +707,6 @@ export function createRoadmapStore(options: RoadmapStoreOptions): DexieRoadmapSt
           if (live.some(w => !kept.has(w.id))) fail('invalid', 'reserved work lost');
           snapshot.work.push(...history);
           snapshot.daily.workIds = snapshot.work.map(w => w.id);
-          // The reserved day keeps its identity: next version, and carried work keeps its own version.
           snapshot.daily.version = existing.daily.version + 1;
           const old = new Map(existing.work.map(w => [w.id, w]));
           for (const w of snapshot.work) {

@@ -41,7 +41,6 @@ test('tập câu đã duyệt khớp chính xác ví dụ và mẫu ngữ pháp 
     assert.doesNotMatch(toKanaSentence(sentence.jp), /[\[\]0-9０-９A-Za-z]/u, `${sentence.id}: notation hoặc số chưa kiểm đọc`);
   }
   assert.equal(DICTATION_SENTENCES.length, audit.sentences.length);
-  // Không trùng câu sau khi bỏ furigana và dấu cách; mỗi bài có ít nhất 5 câu của chính nó.
   assert.equal(new Set(audit.sentences.map((sentence) => compact(sentence.jp))).size, audit.sentences.length);
   for (let lesson = 1; lesson <= 25; lesson++) {
     assert.ok(audit.sentences.filter((sentence) => sentence.lesson === lesson).length >= 5, `bài ${lesson} thiếu câu`);
@@ -61,7 +60,6 @@ test('từ vựng có bằng chứng đúng bản nguồn, dùng lần xuất hi
     const earliest = Math.min(...allWords.filter((item) => item.word === word.word && item.kana === word.kana).map((item) => item.lesson));
     assert.equal(reference.lesson, earliest, `${key}: phải lấy lần xuất hiện sớm nhất`);
   }
-  // ある xuất hiện ở cả bài 9 và 10; câu tồn tại bài 10 vẫn tham chiếu từ bài 9.
   const repeated = audit.sentences.find((sentence) => sentence.id === 'l10-arimasu-imasu-0')!;
   assert.ok(repeated.vocabulary.includes('9:arimasu'));
   assert.ok(!repeated.vocabulary.includes('10:arimasu'));
@@ -69,7 +67,6 @@ test('từ vựng có bằng chứng đúng bản nguồn, dùng lần xuất hi
 
 test('kiểm lại từng token nội dung theo danh sách từ đã duyệt của câu, cùng thể động từ', () => {
   const vocabulary = audit.vocabulary as Record<string, { word: string; kana: string }>;
-  // Hai danh từ chức năng thuộc chính mẫu ngữ pháp, không phải từ nội dung được miễn tùy ý.
   const grammarNouns: Record<string, string[]> = { 'l18-dekimasu-1': ['こと'], 'l23-toki-0': ['とき'] };
   for (const sentence of audit.sentences) {
     const basics = new Set(sentence.vocabulary.flatMap((reference) => {
@@ -82,9 +79,7 @@ test('kiểm lại từng token nội dung theo danh sách từ đã duyệt c�
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i];
       if (['助詞', '助動詞', '記号', '接頭詞'].includes(token.pos) || (token.pos === '動詞' && token.pos_detail_1 === '非自立')) continue;
-      // じゃありません là phủ định của です, đã học từ bài 1.
       if (token.basic_form === 'ある' && tokens[i - 1]?.surface_form === 'じゃ') continue;
-      // Mảnh của từ ghép đã duyệt (何 trong 何時) tính là có mặt; tham chiếu đúng nghĩa được kiểm ở test riêng.
       const inCompound = sentence.vocabulary.some((reference) => compact(vocabulary[reference].word).includes(token.surface_form));
       assert.ok(basics.has(token.basic_form) || inCompound, `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã duyệt`);
       if (token.pos !== '動詞') continue;
@@ -117,7 +112,6 @@ test('chọn ổn định theo ngày/phạm vi, đủ đa dạng bài và không
 
 test('mốc biên, dữ liệu chưa duyệt và thiếu cách đọc không lọt vào bộ câu', () => {
   const pool = new Set(DICTATION_SENTENCES.map((sentence) => sentence.id));
-  // Tên riêng chưa duyệt và ngoặc tùy chọn không được tự suy cách đọc hoặc miễn phạm vi.
   assert.ok(!pool.has('l01-wa-desu-0'));
   assert.ok(!pool.has('l05-doko-mo-0'));
   assert.ok(!pool.has('l10-wa-ni-arimasu-0'));
@@ -161,11 +155,9 @@ test('IME được trộn kanji/kana giữa các cụm có cách đọc đã duy
 test('tham chiếu từ vựng theo đúng đơn vị học và nghĩa, không chỉ khớp token', () => {
   const byId = new Map(audit.sentences.map((sentence) => [sentence.id, sentence.vocabulary]));
   const refs = (id: string) => byId.get(id) ?? assert.fail(`thiếu câu ${id}`);
-  // Đồng âm: kakeru/deru/tsurete kuru phải đúng nghĩa trong câu, không lấy mục sớm nhất cùng dạng.
   assert.ok(refs('l22-v-kakemasu-gafas').includes('22:kakemasu-gafas') && !refs('l22-v-kakemasu-gafas').includes('7:kakemasu'));
   assert.ok(refs('l23-v-demasu-cambio').includes('23:demasu-cambio') && !refs('l23-v-demasu-cambio').includes('14:demasu'));
   assert.ok(refs('l24-v-tsurete-kimasu').includes('24:tsurete-kimasu') && !refs('l24-v-tsurete-kimasu').includes('24:tsurete-ikimasu'));
-  // Từ nguyên vẹn thay vì mảnh token của mục khác.
   assert.ok(refs('l11-v-too').includes('11:too'));
   assert.ok(refs('l16-v-douyatte').includes('16:douyatte'));
   assert.ok(!refs('l16-v-douyatte').some((ref) => ['8:dou', '11:yattsu'].includes(ref)));
@@ -173,11 +165,9 @@ test('tham chiếu từ vựng theo đúng đơn vị học và nghĩa, không c
   assert.ok(refs('l04-v-nanpun').includes('4:nanji') && !refs('l04-v-nanpun').includes('1:nansai'));
   assert.ok(refs('l12-v-waa-sugoi').every((ref) => ref !== '1:ano-hito'));
   assert.ok(!refs('l05-v-nannen').includes('1:kara-kimashita'));
-  // Lời chào và mảnh của cụm không được dùng chứng minh します/どうぞ.
   for (const sentence of audit.sentences) {
     const text = compact(sentence.jp);
     if (sentence.vocabulary.includes('1:douzo-yoroshiku')) assert.ok(text.includes('どうぞよろしく'), sentence.id);
-    // Từ không biến cách phải xuất hiện nguyên vẹn trong câu.
     for (const ref of sentence.vocabulary) {
       const word = (audit.vocabulary as Record<string, { word: string; verbForms?: unknown }>)[ref];
       const plain = compact(word.word);

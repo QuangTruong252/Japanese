@@ -15,7 +15,6 @@ import { dialogueAnchorId } from '@/lib/kaiwa';
 import { AVAILABLE_LESSONS, loadLesson, parseLessonNumber } from '@/lib/lessons';
 import { cn } from '@/lib/utils';
 
-/** Số câu hội thoại hiện sẵn; phần còn lại gấp trong «Xem thêm» để trang không dài ra theo số câu. */
 const DIALOGUE_PREVIEW = 3;
 
 type Params = { so: string; id: string };
@@ -148,7 +147,6 @@ export default async function GrammarPointPage({ params }: { params: Promise<Par
               asset={scene}
               sizes="(min-width: 1024px) 300px, (min-width: 768px) 310px, 100vw"
               eager
-              // Tranh 4:3 cắt còn khoảng 2:1 trên điện thoại; mặt người thường ở phần ba trên nên lấy lệch lên.
               imageClassName="h-48 object-[center_30%] sm:h-64 md:aspect-[4/3] md:h-auto"
               className="-mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full md:col-start-2 md:row-start-1 lg:col-start-1 lg:row-start-2 lg:w-3/5 lg:@min-[560px]/grammar:col-start-2 lg:@min-[560px]/grammar:row-start-1 lg:@min-[560px]/grammar:w-full"
             />
@@ -179,7 +177,6 @@ export default async function GrammarPointPage({ params }: { params: Promise<Par
           )}
         </header>
 
-        {/* Mở sẵn ngay dưới mẫu câu: người mới học cần hiểu mẫu trước khi đọc ví dụ; ai đã hiểu thì thu lại. */}
         <details open className="group mt-6 rounded-xl border border-border bg-card">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
             Giải thích

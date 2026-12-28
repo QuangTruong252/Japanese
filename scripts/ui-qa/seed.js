@@ -1,5 +1,3 @@
-// Seed IndexedDB + localStorage cho QA giao diện. Trạng thái: 'new' | 'normal' | 'many' | 'done';
-// theme: 'light' | 'dark'. Đặt window.__STATE / window.__THEME rồi eval file này, sau đó tải lại trang.
 (async () => {
   const state = window.__STATE || 'normal';
   const theme = window.__THEME || 'light';
@@ -25,7 +23,6 @@
       dueAt: due,
       fsrsCard: { due, stability: 3, difficulty: 5, elapsed_days: 2, scheduled_days: 2, learning_steps: 0, reps: 2, lapses: 0, state: 2, last_review: last },
       updatedAt: last.toISOString(),
-      // 'done': items created today use up dailyNewLimit, so no new items are queued.
       createdAt: new Date(state === 'done' ? now : now - 5 * DAY).toISOString(),
       recentElapsedMs: [3000, 4000],
     };

@@ -1,4 +1,3 @@
-/** Đầu trang tra cứu nằm trong trang trái của sách mở: tiêu đề serif và một dòng số liệu. */
 export function LookupHeader({ title, meta }: { title: string; meta?: string }) {
   return (
     <header>

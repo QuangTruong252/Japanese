@@ -26,7 +26,6 @@ define('document', {
   body: { appendChild() {}, removeChild() {} },
 });
 
-// Lệnh thu hồi blob hoãn 60 giây không được giữ tiến trình test sống tới lúc đó.
 const realSetTimeout = globalThis.setTimeout;
 define('setTimeout', (fn: () => void, ms?: number) => {
   const timer = realSetTimeout(fn, ms);
@@ -87,7 +86,6 @@ test('week0: gộp chỉ lấy của file khi máy chưa có kết quả, không
   await executeImport({ ...file, week0: emptyWeek0() }, 'merge');
   assert.deepEqual(readWeek0(), started);
 
-  // Làm lại kiểm tra: kết quả cũ đã xóa nhưng bài đang dở không được mất vì file cũ có kết quả.
   const retake: Week0State = { ...started, test: { sessionId: 'retake', groups: { q1: 'verify' }, lastLesson: 14 } };
   writeWeek0(retake);
   await executeImport(file, 'merge');

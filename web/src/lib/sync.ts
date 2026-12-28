@@ -112,9 +112,6 @@ export function setLastPulledAt(isoString: string | null): void {
   }
 }
 
-/**
- * Gỡ liên kết máy với tài khoản: lần đồng bộ sau coi máy như chưa thuộc ai và không kéo lại dữ liệu cũ.
- */
 export function clearAccountLink(): void {
   syncGeneration++;
   setOwnerUserId(null);
@@ -122,27 +119,19 @@ export function clearAccountLink(): void {
 }
 
 let isSyncRunning = false;
-// Tăng mỗi khi gỡ liên kết tài khoản: lượt sync đã bắt đầu từ trước thấy số đổi thì bỏ mọi thao tác ghi còn lại,
-// nếu không phản hồi pull đến trễ sẽ ghi dữ liệu và con trỏ ngược lại sau khi người dùng đã xóa.
 let syncGeneration = 0;
-// Bản ghi pendingSync đến trong lúc đang đồng bộ: chạy thêm một lượt khi lượt hiện tại xong.
 let rerunRequested = false;
 
 const SYNC_DEBOUNCE_MS = 300;
 
 type SyncClient = ReturnType<typeof createClient>;
-// Nạp động: thư viện Supabase chỉ tải khi thật sự đồng bộ, không nằm trong bundle chung của mọi trang.
 const loadClient = async (): Promise<SyncClient> => (await import('./supabase/client.ts')).createClient();
 let makeClient: () => SyncClient | Promise<SyncClient> = loadClient;
 
-/** Chỉ cho test: thay client Supabase bằng bản giả. */
 export function setSyncClientFactoryForTest(factory: (() => SyncClient) | null): void {
   makeClient = factory ?? loadClient;
 }
 
-/**
- * Đẩy hàng đợi pendingSync lên Supabase RPC sync_practice.
- */
 async function pushPendingQueue(
   supabase: ReturnType<typeof createClient>,
 ): Promise<{ success: boolean; pushedCount: number }> {
@@ -159,7 +148,6 @@ async function pushPendingQueue(
       });
 
       if (error) {
-        // Lỗi 4xx (client error) -> không retry vô hạn
         if (error.code?.startsWith('4') || error.message.includes('Not authenticated')) {
           updateSyncStatus({
             errorMessage: 'Một số bản ghi không đồng bộ được. Vui lòng xuất file JSON dự phòng.',
@@ -181,9 +169,6 @@ async function pushPendingQueue(
   return { success: true, pushedCount: pushed };
 }
 
-/**
- * Kéo delta từ Supabase về Dexie với phân trang keyset bắt buộc.
- */
 async function pullRemoteChanges(
   supabase: ReturnType<typeof createClient>,
   isCurrent: () => boolean,
@@ -191,7 +176,6 @@ async function pullRemoteChanges(
   const lastPulledAt = getLastPulledAt();
   let newestTimestamp = lastPulledAt;
 
-  // 1. Phân trang keyset kéo review_items
   const PAGE_SIZE = 500;
   let cursor = lastPulledAt;
   let hasMore = true;
@@ -217,7 +201,6 @@ async function pullRemoteChanges(
       break;
     }
 
-    // Convert snake_case sang ReviewItem
     const incomingReviews: ReviewItem[] = (rows as unknown as SupabaseReviewRow[]).filter((r) => !isUntrackedTarget(r.target_id)).map((r) => ({
       targetId: r.target_id,
       targetType: r.target_type as TargetType,
@@ -232,11 +215,10 @@ async function pullRemoteChanges(
         last_review: r.fsrs_card.last_review ? new Date(r.fsrs_card.last_review) : undefined,
       },
       updatedAt: r.updated_at,
-      createdAt: r.updated_at, // fallback
+      createdAt: r.updated_at,
       recentElapsedMs: [],
     }));
 
-    // Hợp nhất vào Dexie theo nguyên tắc LWW (updatedAt mới hơn thắng)
     await db.transaction('rw', db.reviewItems, async () => {
       if (!isCurrent()) return;
       for (const item of incomingReviews) {
@@ -257,7 +239,6 @@ async function pullRemoteChanges(
     }
   }
 
-  // 2. Kéo practice_sessions (90 ngày gần nhất nếu chưa kéo bao giờ)
   let sessionsQuery = supabase
     .from('practice_sessions')
     .select('*')
@@ -285,21 +266,16 @@ async function pullRemoteChanges(
 
     await db.transaction('rw', db.practiceSessions, async () => {
       if (!isCurrent()) return;
-      // practice_sessions trên máy chủ không có lessonSet: bản kéo về không được xóa dấu "đã làm" đang có trên máy này.
       const local = await db.practiceSessions.bulkGet(incomingSessions.map((s) => s.id));
       incomingSessions.forEach((s, i) => { if (local[i]?.lessonSet) s.lessonSet = local[i]!.lessonSet; });
       await db.practiceSessions.bulkPut(incomingSessions);
     });
   }
 
-  // Cài đặt là riêng từng máy nên không kéo profiles.settings: làm vậy sẽ ghi đè cài đặt máy bằng mặc định của server.
 
   return { maxUpdatedAt: newestTimestamp };
 }
 
-/**
- * Chu trình đồng bộ hai chiều hoàn chỉnh: Đẩy trước, Kéo sau.
- */
 export async function triggerSync(): Promise<boolean> {
   if (isSyncRunning) return false;
   const generation = syncGeneration;
@@ -326,7 +302,6 @@ export async function triggerSync(): Promise<boolean> {
   try {
     supabase = await makeClient();
   } catch {
-    // Đã qua kiểm cấu hình ở trên nên lỗi ở đây là nạp chunk Supabase thất bại (offline, chunk cũ sau deploy): báo offline để lượt sau thử lại.
     updateSyncStatus({ state: 'offline', pendingCount: await db.pendingSync.count() });
     return false;
   }
@@ -340,18 +315,16 @@ export async function triggerSync(): Promise<boolean> {
 
   if (!user) {
     updateSyncStatus({
-      state: 'offline', // Đã lưu trên máy
+      state: 'offline',
       pendingCount,
     });
     return false;
   }
 
-  // Kiểm tra tài khoản sở hữu
   const owner = getOwnerUserId();
   if (!owner) {
     setOwnerUserId(user.id);
   } else if (owner !== user.id) {
-    // Tài khoản không khớp -> chặn để tránh trộn dữ liệu
     updateSyncStatus({
       state: 'pending',
       pendingCount,
@@ -364,17 +337,14 @@ export async function triggerSync(): Promise<boolean> {
   updateSyncStatus({ state: 'syncing', errorMessage: undefined });
 
   try {
-    // 1. Đẩy trước (Push)
     await pushPendingQueue(supabase);
 
-    // 2. Kéo sau (Pull)
     const { maxUpdatedAt } = await pullRemoteChanges(supabase, isCurrent);
     if (!isCurrent()) return false;
     if (maxUpdatedAt) {
       setLastPulledAt(maxUpdatedAt);
     }
 
-    // Điểm Bài tập bài N: máy chủ chưa migrate ('unsupported') không phải lỗi; lỗi khác không làm hỏng lượt này.
     const lessonSetResult = await syncLessonSetResults(supabase, isCurrent);
     if (!isCurrent()) return false;
 
@@ -404,9 +374,6 @@ export async function triggerSync(): Promise<boolean> {
   }
 }
 
-/**
- * Khởi tạo các listener tự động kích hoạt đồng bộ.
- */
 export function initSyncEngine(): () => void {
   if (typeof window === 'undefined') return () => {};
 
@@ -420,9 +387,6 @@ export function initSyncEngine(): () => void {
     }
   };
 
-  // Một chỗ chung cho mọi nơi ghi pendingSync (học từ, luyện tập, nhập sao lưu): hẹn đẩy sau một nhịp ngắn
-  // để nhiều bản ghi liên tiếp gộp thành một lượt. Hook chạy trước khi transaction commit, còn lượt sync
-  // đọc hàng đợi bằng transaction mới nên luôn thấy bản ghi đã commit.
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   const onPendingCreated = () => {
     if (debounceTimer) clearTimeout(debounceTimer);
@@ -437,7 +401,6 @@ export function initSyncEngine(): () => void {
   window.addEventListener('online', onOnline);
   document.addEventListener('visibilitychange', onVisibilityChange);
 
-  // Kích hoạt đồng bộ ban đầu
   triggerSync();
 
   return () => {
@@ -472,11 +435,6 @@ export async function signInWithGoogle(): Promise<{ error: Error | null }> {
   }
 }
 
-/**
- * `local`: chỉ thu hồi phiên của máy này, nhưng thư viện vẫn gửi một request lên server nên offline sẽ trả lỗi
- * dù phiên cục bộ đã bị bỏ. Vì vậy với `local` ta quyết định theo phiên còn trên máy (đọc lưu trữ, không cần mạng):
- * hết phiên thì coi như đăng xuất xong, còn phiên thì giữ nguyên lỗi.
- */
 export async function signOut(options?: { local?: boolean }): Promise<{ error: Error | null }> {
   if (!isSupabaseConfigured()) return { error: null };
   try {

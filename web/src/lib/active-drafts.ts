@@ -9,17 +9,16 @@ import { LAST_LESSON } from './lesson-range.ts';
 
 export interface ActiveVocabDraft {
   lesson: number;
-  currentWordIndex: number; // 1-based (e.g. từ thứ 3)
+  currentWordIndex: number;
   totalWords: number;
   resumeHref: string;
 }
 
 export interface ActivePracticeDraftInfo {
-  currentQuestionIndex: number; // 1-based (e.g. câu thứ 5)
+  currentQuestionIndex: number;
   totalQuestions: number;
   selectedLessons?: number[];
   resumeHref: string;
-  /** Nháp ôn (`mode: 'due'`) và nháp luyện dùng chung một khóa lưu. */
   label: 'Luyện tập' | 'Ôn tập';
 }
 
@@ -28,10 +27,6 @@ export interface ActiveDraftsState {
   practiceDraft: ActivePracticeDraftInfo | null;
 }
 
-/**
- * Tìm nháp học từ vựng cho một bài cụ thể.
- * Trả về null nếu không có nháp hoặc nháp đã hoàn tất.
- */
 export function getActiveVocabDraftForLesson(
   lesson: number,
   storage?: Storage,
@@ -60,14 +55,10 @@ export function getActiveVocabDraftForLesson(
       };
     }
   } catch {
-    // Bỏ qua dữ liệu hỏng
   }
   return null;
 }
 
-/**
- * Tìm nháp học từ vựng đầu tiên còn đang dở trong các bài có trong app.
- */
 export function findActiveVocabDraft(storage?: Storage): ActiveVocabDraft | null {
   for (let lesson = 1; lesson <= LAST_LESSON; lesson++) {
     const draft = getActiveVocabDraftForLesson(lesson, storage);
@@ -76,7 +67,6 @@ export function findActiveVocabDraft(storage?: Storage): ActiveVocabDraft | null
   return null;
 }
 
-/** Tên phiên đang dở, để người học biết phiên nào sẽ tiếp tục hoặc bị xóa. */
 export function describePracticeDraft(
   info: Pick<ActivePracticeDraftInfo, 'label' | 'currentQuestionIndex' | 'totalQuestions'>,
   name: string = info.label === 'Ôn tập' ? 'Ôn tập' : 'Bài tập',
@@ -84,9 +74,6 @@ export function describePracticeDraft(
   return `${name} · Câu ${info.currentQuestionIndex}/${info.totalQuestions}`;
 }
 
-/**
- * Chuyển đổi PracticeDraft thô thành ActivePracticeDraftInfo nếu phiên chưa hoàn thành.
- */
 export function getActivePracticeDraftInfo(
   draft: PracticeDraft | null,
 ): ActivePracticeDraftInfo | null {
@@ -118,7 +105,6 @@ export function getActiveDraftsSnapshot(): ActiveDraftsState {
 
   const vocab = findActiveVocabDraft();
   const practice = getActivePracticeDraftInfo(getPracticeDraftSnapshot());
-  // Đổi mode hoặc bài có thể giữ nguyên số câu; cache phải đổi cả đích tiếp tục để không mở nhầm phiên ôn.
   const serialized = JSON.stringify({ vocab, practice });
 
   if (serialized !== lastSerialized) {
@@ -131,9 +117,6 @@ export function getActiveDraftsSnapshot(): ActiveDraftsState {
 
 const SERVER_SNAPSHOT: ActiveDraftsState = { vocabDraft: null, practiceDraft: null };
 
-/**
- * Hook lắng nghe cả nháp học từ vựng và nháp luyện tập.
- */
 export function useActiveDrafts(): ActiveDraftsState {
   return useSyncExternalStore(
     (callback) => {

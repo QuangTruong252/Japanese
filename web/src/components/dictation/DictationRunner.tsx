@@ -75,11 +75,9 @@ function DictationQuestion({ session }: { session: DictationSession }) {
     setPlaying(true);
     try {
       const clip = { source: 'dictation', id: sentence.id, fallbackText: sentence.kana } as const;
-      // Có mp3 thì không cần giọng Nhật của trình duyệt; mp3 lỗi mới quay về giọng đó.
       if (!hasClip(clip.source, clip.id) && !await hasJapaneseVoice()) throw new Error('Chưa có giọng Nhật. Hãy cài giọng tiếng Nhật trên thiết bị rồi thử lại.');
       if (attempt.current !== token) return;
       if (loadSettings().soundVolume === 0) throw new Error('Âm lượng trong cài đặt đang bằng 0. Hãy tăng âm lượng rồi thử lại.');
-      // Giọng trình duyệt có thể treo không phát; mp3 không báo "bắt đầu" nên chờ lâu hơn.
       speechTimeout.current = setTimeout(() => {
         if (token !== attempt.current) return;
         attempt.current++;
@@ -106,7 +104,7 @@ function DictationQuestion({ session }: { session: DictationSession }) {
   async function submit(value: string) {
     if (busy || answer) return;
     setBusy(true);
-    try { await save('answer', value); } catch { /* Nội dung nhập vẫn ở trên màn hình. */ }
+    try { await save('answer', value); } catch {  }
     finally { setBusy(false); }
   }
   const hint = answer && !answer.correct ? particleHint(answer.value, [sentence.kana, sentence.jp]) : null;
@@ -152,7 +150,7 @@ function DictationQuestion({ session }: { session: DictationSession }) {
               <div className="sticky bottom-0 -mx-1 bg-background px-1 py-3">
               <Button ref={nextButton} className="w-full" size="quiz" disabled={busy} onClick={async () => {
                 setBusy(true);
-                try { await save('next'); } catch { /* Có thể thử lại mà không đổi điểm. */ }
+                try { await save('next'); } catch {  }
                 finally { setBusy(false); }
               }}>{session.index === session.sentences.length - 1 ? 'Xem kết quả' : 'Câu tiếp'}<ArrowRight aria-hidden="true" /></Button>
               </div>

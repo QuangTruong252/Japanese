@@ -22,7 +22,6 @@ export const comprehensionIdsForLesson = (lesson: number, catalog: Comprehension
 export const dictationForLesson = (lesson: number, sentences: readonly DictationSentence[] = DICTATION_SENTENCES): DictationSentence[] =>
   sentences.filter((s) => s.minimumLesson === lesson);
 
-/** Toàn bộ bài đọc gắn với bài N (hội thoại Minna đứng đầu, sau đó là đoạn văn biên soạn theo id). */
 export const readingsForLesson = (lesson: number, passages: readonly ReadingPassage[] = READING_PASSAGES): ReadingPassage[] =>
   passages
     .filter((p) => readingPassageLesson(p) === lesson)
@@ -32,7 +31,6 @@ export const readingsForLesson = (lesson: number, passages: readonly ReadingPass
       return aMinna - bMinna || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     });
 
-/** Bài đọc đầu tiên của bài (ưu tiên hội thoại Minna). */
 export const readingForLesson = (lesson: number): ReadingPassage | undefined => readingsForLesson(lesson)[0];
 
 export interface LessonSetCatalog {

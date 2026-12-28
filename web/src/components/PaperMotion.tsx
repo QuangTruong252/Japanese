@@ -3,12 +3,7 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
 import { countUpValue } from '@/lib/count-up';
 
-/** Phần chuyển động cần JS của bộ thành phần giấy. Phần còn lại của bộ nằm ở PaperKit (server-safe). */
 
-/**
- * Bề mặt có vệt sáng theo con trỏ (lớp `.spotlight`). Chỉ ghi `--mx/--my` lên phần tử, không setState,
- * nên di chuột không render lại. Cảm ứng cũng ghi nhưng CSS chỉ vẽ vệt sáng khi có chuột.
- */
 export function SpotlightSurface({
   as: Tag = 'div',
   className,
@@ -35,10 +30,6 @@ export function SpotlightSurface({
 
 const COUNT_UP_MS = 600;
 
-/**
- * Số chạy từ 0 tới `value` một lần, khi lần đầu lọt vào màn hình. SSR, không JS, giảm chuyển động hay đổi
- * `value` sau đó đều hiện thẳng giá trị cuối (`tabular-nums` để không nhảy bố cục).
- */
 export function CountUp({ value, className }: { value: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const played = useRef(false);

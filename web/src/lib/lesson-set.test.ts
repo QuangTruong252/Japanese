@@ -47,7 +47,6 @@ test('câu luyện tập chỉ thuộc bài N và đúng dạng của phần', (
 test('phần rỗng bị ẩn và không tính vào mẫu số', () => {
   const counts = { vocab: 10, particles: 0, conjugation: 0, grammar: 0, dictation: 8, comprehension: 6, translation: 5, reading: 0 };
   assert.deepEqual(visibleParts(counts), ['vocab', 'dictation', 'comprehension', 'translation']);
-  // Không có câu hỏi nào của bài thì các phần luyện tập rỗng.
   const empty = partCounts(1, []);
   assert.deepEqual([empty.vocab, empty.particles, empty.conjugation, empty.grammar], [0, 0, 0, 0]);
 });
@@ -94,7 +93,7 @@ test('latestResults: mỗi (bài, phần) một hàng mới nhất; bỏ phiên 
       practice({ id: 'v-old', createdAt: '2026-11-01T10:00:00.000Z' }),
       practice({ id: 'v-new', correctCount: 9, createdAt: '2026-11-03T10:00:00.000Z' }),
       practice({ id: 'g', lessonSet: { lesson: 2, part: 'grammar' }, createdAt: '2026-11-01T10:00:00.000Z' }),
-      practice({ id: 'wrong-part', lessonSet: { lesson: 1, part: 'dictation' } }), // phiên luyện không chấm phần nghe chép
+      practice({ id: 'wrong-part', lessonSet: { lesson: 1, part: 'dictation' } }),
       practice({ id: 'out-of-range', lessonSet: { lesson: LAST_LESSON + 1, part: 'vocab' } }),
       practice({ id: 'plain', lessonSet: undefined }),
     ],
@@ -116,7 +115,7 @@ test('partScore hợp nhất phiên trên máy với kết quả từ máy chủ
   assert.deepEqual(partScore(1, 'vocab', { ...local, remote: [remote({})] }), { correct: 8, total: 10 });
   assert.deepEqual(partScore(1, 'reading', { ...noRecords, remote: [remote({ part: 'reading', correct: 3, total: 4 })] }), { correct: 3, total: 4 });
   assert.deepEqual(partScores(1, ['vocab', 'reading'], { ...noRecords, remote: [remote({}), remote({ part: 'reading', correct: 3, total: 4 })] }), { vocab: { correct: 2, total: 10 }, reading: { correct: 3, total: 4 } });
-  assert.equal(partScore(1, 'vocab', { ...noRecords, remote: [remote({ lesson: 99 })] }), undefined); // hàng sai dạng bị bỏ
+  assert.equal(partScore(1, 'vocab', { ...noRecords, remote: [remote({ lesson: 99 })] }), undefined);
   assert.equal(newerResult(undefined, undefined), undefined);
 });
 
@@ -224,7 +223,6 @@ test('tích hợp mọi bài: Chia thể ẩn ở bài 1–3, đủ 10 câu từ
       assert.equal(counts.conjugation, 10, `Bài ${lesson} phải có đủ 10 câu Chia thể`);
       assert.equal(visible.includes('conjugation'), true);
     }
-    // Thẻ bài ngoài danh sách tính tổng phần bằng công thức này, không nạp kho câu hỏi.
     assert.equal(expectedLessonPartCount(lesson), visible.length, `Bài ${lesson}: số phần`);
     assert.ok(counts.particles > 0, `Bài ${lesson} phải có câu Điền trợ từ`);
     assert.ok(counts.grammar > 0, `Bài ${lesson} phải có câu Mẫu câu & hội thoại`);

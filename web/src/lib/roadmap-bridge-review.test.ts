@@ -92,7 +92,7 @@ test('a roadmap batch asks matching-only targets through their real pairs, one r
   ];
   const owed = new Set(['t1', 't2', 't3']);
   const free = buildSession(pool, { ...config, questionCount: 3 }, new Set(), owed).questions;
-  assert.deepEqual(free.map(x => x.id), ['mc-t3']); // the free due filter drops every matching question
+  assert.deepEqual(free.map(x => x.id), ['mc-t3']);
 
   const plan = buildRoadmapSession(pool, config, new Set(), owed);
   assert.deepEqual(plan.unaskable, []);
@@ -125,7 +125,6 @@ test('a saved draft is judged by its pairs, and trimming keeps the answers still
   assert.equal(trimmed.elapsedSec, 40);
   assert.equal(trimDraftPayload(draft, new Set(['zz'])), null);
   assert.equal(trimDraftPayload({ junk: true }, new Set(['t1'])), null);
-  // The pending-commit marker survives only while answers remain.
   const pending = { ...draft, currentIndex: 2, pendingCommit: true };
   assert.equal(validatePracticeDraft(pending)!.pendingCommit, true);
   assert.equal(validatePracticeDraft(draft)!.pendingCommit, undefined);
@@ -161,23 +160,22 @@ test('answers given elsewhere after delivery are credited even when the item is 
   assert.ok(a.work.completedIds.includes(s.targets[0]));
   assert.equal(a.launch.targetIds.includes(s.targets[0]), false);
   assert.equal(a.launch.targetIds.length, 19);
-  assert.equal((await counts()).sync, before.sync); // credited from the stored event, nothing re-rated
+  assert.equal((await counts()).sync, before.sync);
 });
 
 test('an item answered freely after the work opened is not rated a second time when the session commits', async () => {
   const s = await dueSetup();
   const a = value(await s.bridge.open(s.w.id, { mode: 'due' }));
   const batch = a.launch.targetIds.slice(0, 5);
-  // A free review of batch[0] lands after Roadmap opened: it already has reps=1 and its own sync row.
   await db.reviewItems.update(batch[0], { fsrsCard: { ...newCard(new Date()), reps: 1 }, updatedAt: '2027-01-04T06:00:00Z' });
   await db.answerHistory.put(history('h', batch[0], 'free-2', '2027-01-04T06:00:00Z'));
   await db.pendingSync.add({ id: 'free-sync', payload: { kind: 'practice' }, createdAt: 1 });
 
   const saved = value(await s.bridge.commitDue(a, { ...base(batch), results: batch.map(t => result(t)) }));
-  assert.equal(saved.work.completedIds.length, 5); // credited: the learner did answer it
+  assert.equal(saved.work.completedIds.length, 5);
   assert.equal((await db.reviewItems.get(batch[0]))!.fsrsCard.reps, 1);
   assert.equal((await db.reviewItems.get(batch[1]))!.fsrsCard.reps, 1);
-  assert.equal(await db.pendingSync.count(), 2); // the free row plus one commit row, not one per rating twice
+  assert.equal(await db.pendingSync.count(), 2);
   const rows = await db.pendingSync.toArray();
   const commit = rows.find(r => r.id.startsWith('sync-'))!;
   const synced = (commit.payload as { reviewItems: ReviewItem[] }).reviewItems.map(r => r.targetId);
@@ -203,7 +201,6 @@ test('a retry after reload reuses the first attempt, so a different clock or dur
   assert.equal(why(await s.bridge.commitDue(a, input)), 'storage:undefined');
   db.roadmapEvidence.hook('creating').unsubscribe(fail);
 
-  // A new page load: new bridge, later clock, the runner reports a different elapsed time.
   const reloaded = s.make(() => new Date('2027-01-04T09:30:00Z'));
   const saved = value(await reloaded.commitDue(a, { ...input, durationSeconds: 77 }));
   assert.equal(saved.work.completedIds.length, 4);
@@ -221,7 +218,6 @@ test('replaying a commit that already succeeded returns it instead of failing, a
   value(await s.bridge.commitDue(a, input));
   const before = await counts();
   const [ev] = await db.roadmapEvidence.where('workId').equals(s.w.id).toArray();
-  // The tab died after the transaction but before the page learned the result: the intent is still stored.
   saveWriteIntent(s.enrollmentId, ev.id, { at: ev.at, activeMs: ev.activeMs ?? 0 }, s.storage);
   const other = s.make(() => new Date('2027-01-04T11:00:00Z'));
   const again = value(await other.commitDue(a, { ...input, durationSeconds: 5 }));
@@ -235,7 +231,6 @@ test('a failure while reading back after commit still reports the commit as save
   const batch = a.launch.targetIds.slice(0, 2);
   const real = db.practiceSessions.get.bind(db.practiceSessions);
   (db.practiceSessions as { get: unknown }).get = async (key: string) => {
-    // Only the display read after the commit fails; the read inside the transaction must work.
     if (key === a.sessionId && !Dexie.currentTransaction) throw new Error('read');
     return real(key);
   };
@@ -289,7 +284,7 @@ test('vocab undo of a first rating resets the card with a newer row instead of d
 });
 
 test('crossing midnight while the catalog loads still opens the unstarted work late, on its own id', async () => {
-  let now = new Date('2027-01-04T16:59:59.000Z'); // 23:59:59 in Asia/Bangkok
+  let now = new Date('2027-01-04T16:59:59.000Z');
   const s = await dueSetup({ clock: () => now });
   const slow = createRoadmapBridge({
     catalog: async () => { now = new Date('2027-01-04T17:00:01.000Z'); return s.f.inputs.catalog; },
@@ -321,7 +316,7 @@ test('an empty or repeated work query is a broken link, not "no work"', () => {
 test('two tabs writing one request with different clocks: the second gets a conflict, not a retryable save error', async () => {
   const s = await dueSetup();
   const tabA = s.make(() => new Date('2027-01-04T16:59:00.000Z'));
-  const tabB = s.make(() => new Date('2027-01-04T17:00:30.000Z')); // past midnight in Asia/Bangkok
+  const tabB = s.make(() => new Date('2027-01-04T17:00:30.000Z'));
   const a = value(await tabA.open(s.w.id, { mode: 'due' }));
   const b = value(await tabB.open(s.w.id, { mode: 'due' }));
   const batch = a.launch.targetIds.slice(0, 3);
@@ -330,10 +325,8 @@ test('two tabs writing one request with different clocks: the second gets a conf
   const lost = await tabB.commitDue(b, { ...base(batch), durationSeconds: 77, results: batch.map(t => result(t)) });
   assert.equal(why(lost), 'conflict:elsewhere');
   assert.deepEqual(await counts(), before);
-  // The losing tab keeps no stale fingerprint: nothing is left in storage for it to replay forever.
   const leftover = Array.from({ length: s.storage.length }, (_, i) => s.storage.key(i)!).filter(k => k.startsWith('jp:roadmap-intent:'));
   assert.deepEqual(leftover, []);
-  // A real replay of the same payload through the same tab still returns the stored result.
   assert.equal(why(await tabA.commitDue(a, { ...base(batch), results: batch.map(t => result(t)) })), 'ok');
 });
 

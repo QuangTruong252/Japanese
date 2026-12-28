@@ -69,14 +69,11 @@ function Panel(props: ExamPanelProps & { ctx: ExamContext }) {
   const real = isRealExam(examId, milestone);
   const coverage = coverageOf(examId, milestone);
   const groups = groupExamWork(ctx.work ?? []);
-  // Nhóm theo việc được giao; không có thì theo đề và ngày gốc do I truyền.
   const group = groups.find(g => g.examId === examId && g.workIds.some(id => workIds.includes(id)))
     ?? groups.find(g => g.examId === examId && (!ctx.originalDay || g.originalDay === ctx.originalDay)) ?? null;
   const originalDay = ctx.originalDay ?? group?.originalDay ?? milestone?.date ?? day;
   const date = milestone?.date ?? group?.originalDay ?? day;
 
-  // Phiên sửa thuộc panel, không thuộc đề đang xem: đổi đề giữa chừng không làm mất nháp
-  // và không đổi nơi ghi.
   const [session, setSession] = useState<(EditSession & { id: number }) | null>(null);
   const counter = useRef(0);
   const saver = useAssessmentSave(onSave, ctx.newRequestId);
@@ -148,11 +145,6 @@ function Panel(props: ExamPanelProps & { ctx: ExamContext }) {
   );
 }
 
-/**
- * Tạo panel đúng ExamPanelProps. Props của hợp đồng không mang mã lần tham gia và tuần,
- * nên I truyền ngữ cảnh một lần. Giữ kết quả ổn định theo phiên, đừng gọi lại mỗi lần render.
- * Bản R1 (mặc định) chỉ có lịch và xác nhận dự thi; bật `results` cho R2.
- */
 export function createExamPanel(ctx: ExamContext): ComponentType<ExamPanelProps> {
   return function ExamPanel(props) {
     return <Panel {...props} ctx={ctx} />;

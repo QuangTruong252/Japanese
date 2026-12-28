@@ -48,7 +48,6 @@ const FALLBACK_SCENE_COVER: IllustrationAsset = {
 
 const GROUP_SIZE = 5;
 
-/** Chặng = 5 bài liền nhau. Mỗi lần màn chỉ hiện một chặng để không phải cuộn qua cả 50 bài. */
 const LESSON_GROUPS = Array.from({ length: LAST_LESSON / GROUP_SIZE }, (_, i) => {
   const min = i * GROUP_SIZE + 1;
   const max = min + GROUP_SIZE - 1;
@@ -58,7 +57,6 @@ const LEVELS = ['N5', 'N4'];
 const groupOf = (lesson: number) =>
   LESSON_GROUPS[Math.ceil(lesson / GROUP_SIZE) - 1] ?? LESSON_GROUPS[0];
 
-// Chặng xem gần nhất, sống tới khi tải lại trang: mở một bài rồi quay lại thì vẫn đứng ở chặng đó
 let lastViewedGroup: number | null = null;
 const rememberGroup = (min: number) => {
   lastViewedGroup = min;
@@ -66,10 +64,8 @@ const rememberGroup = (min: number) => {
 
 const LESSON_SET_PART_KEYS = LESSON_SET_PARTS.map((p) => p.part);
 
-// Tâm thẻ theo bề ngang khối lộ trình: thẻ rộng 78%, lệch trái thì tâm 39%, lệch phải thì 61%
 const centerX = (index: number) => (index % 2 === 0 ? 39 : 61);
 
-/** Nét nối giữa các thẻ; bài đã học thì tô đỏ, còn lại xám nhạt. */
 function RoadLine({
   d,
   height,
@@ -103,14 +99,11 @@ function RoadLine({
 export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
-  // Chưa chọn chặng thì theo bài đang học (bài này đến muộn vì dữ liệu ôn tải bất đồng bộ)
   const [pickedGroup, setPickedGroup] = useState(lastViewedGroup);
   const roadRef = useRef<HTMLElement>(null);
 
-  // Lắng nghe các nháp dở dang
   const drafts = useActiveDrafts();
 
-  // 1 query cho cả danh sách: danh sách targetId từ vựng đã vào lịch ôn
   const targetIds = useLiveQuery(
     () => db.reviewItems.where('targetId').startsWith('vocab-').primaryKeys(),
     [],
@@ -118,7 +111,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
   );
   const learnedByLesson = useMemo(() => countLearnedByLesson(targetIds ?? []), [targetIds]);
 
-  // 1 query cho toàn bộ phiên Bài tập & kết quả chốt bài đồng bộ
   const setRecords = useLiveQuery(async (): Promise<LessonSetRecords> => {
     const [practice, dictation, comprehension, translation, reading, remote] = await Promise.all([
       db.practiceSessions.filter((s) => Boolean(s.lessonSet)).toArray(),
@@ -157,7 +149,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
     () => DEFAULT_SETTINGS,
   );
 
-  // Phân loại trạng thái các bài học
   const lessonStats = useMemo(() => {
     let completed = 0;
     let inProgress = 0;
@@ -198,7 +189,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
     learnedThroughLesson === 0 &&
     (targetIds?.length ?? 0) === 0;
 
-  // Bài đang học: nếu đã học hết tất cả bài thì hiển thị bài cuối cùng
   const activeLessonNum = isAllLearned
     ? (summaries[summaries.length - 1]?.number ?? LAST_LESSON)
     : lessonStats.activeLessonNum;
@@ -215,7 +205,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
     rememberGroup(min);
     setPickedGroup(min);
   };
-  // Đổi trình độ thì vào chặng đang học nếu có, không thì chặng đầu của trình độ đó
   const showLevel = (level: string) => {
     const active = groupOf(activeLessonNum);
     showGroup(
@@ -224,7 +213,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
   };
   const rememberLesson = (n: number) => () => rememberGroup(groupOf(n).min);
 
-  // Có chữ lọc thì tìm trong cả 50 bài, không thì chỉ hiện chặng đang chọn
   const visibleSummaries = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     if (!q) return summaries.filter((s) => s.number >= group.min && s.number <= group.max);
@@ -271,7 +259,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
       learnedThroughLesson,
     });
 
-  // Xem trước chỉ có từ `lg` và luôn là một bài đang hiện trong danh sách: bài vừa bấm, bài đang học, rồi bài đầu
   const [pickedLesson, setPickedLesson] = useState<number | null>(null);
   const isVisible = (n: number | null) => visibleSummaries.some((s) => s.number === n);
   const selectedNum =
@@ -387,7 +374,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
         {filterInput('lesson-filter-wide', 'w-64 shrink-0')}
       </header>
 
-      {/* Tablet: thẻ bài đang học đứng đầu (PC thì bài đang học nằm ở trang phải) */}
       <div className="mt-5 lg:hidden">
         <TornCard className="grid items-center gap-5 md:grid-cols-2 md:gap-6">
           <SoftScene
@@ -448,7 +434,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                   if (groupLessons.length === 0) return null;
                   return (
                     <div key={g.min}>
-                      {/* Ngoài lúc lọc, chặng đã nằm ở hàng chọn phía trên nên không nhắc lại */}
                       {searching && (
                         <h2 className="mt-5 border-b border-border pb-1.5 font-serif text-sm font-semibold text-primary">
                           / {g.level} · Bài {g.range} /
@@ -543,7 +528,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                               >
                                 {body}
                               </Link>
-                              {/* Từ `lg`: hàng là nút chọn xem trước, link "Mở bài" nằm riêng bên cạnh */}
                               <div className="hidden items-center lg:flex">
                                 <button
                                   type="button"
@@ -742,7 +726,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                     return (
                       <div key={g.min}>
                         {prevLesson ? (
-                          // Nét đi từ thẻ cuối nhóm trước, qua mốc ở tâm, tới thẻ đầu nhóm sau; mốc có nền giấy nên nằm "trên đường"
                           <div className="relative flex h-14 items-center justify-center">
                             <RoadLine
                               d={`M ${centerX(firstIndex - 1)} 0 C ${centerX(firstIndex - 1)} 14 50 14 50 28 C 50 42 ${centerX(firstIndex)} 42 ${centerX(firstIndex)} 56`}
@@ -782,9 +765,7 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                                       : 'border-border hover:border-foreground/30',
                                   )}
                                 >
-                                  {/* Tranh giữ trọn tỉ lệ 3:2 phía trên, chữ nằm dưới chứ không đè lên tranh */}
                                   <span className="relative block aspect-[3/2] overflow-hidden">
-                                    {/* Phóng nhẹ để cắt mép nhạt của tranh, mép tan vào màu giấy thay vì thành khung sáng */}
                                     <Illustration
                                       asset={s.cover ?? FALLBACK_SCENE_COVER}
                                       sizes="(min-width: 640px) 384px, 78vw"
@@ -832,7 +813,6 @@ export function LessonGrid({ summaries }: { summaries: LessonSummary[] }) {
                                       )}
                                     </span>
                                   </span>
-                                  {/* Mép giấy xé chỉ chạm chân tranh */}
                                   <span className="paper-tear-above block bg-card px-4 pb-3 pt-2 [--tear-paper:var(--card)]">
                                     {s.jpTitle && (
                                       <span className="jp block font-medium text-foreground">

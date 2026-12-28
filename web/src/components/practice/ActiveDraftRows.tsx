@@ -39,9 +39,7 @@ export function ActiveDraftRows({ includeVocab = false, featured = false }: { in
   const comprehension = useLiveQuery(
     async () => {
       try {
-        // Phiên của Bài tập bài N nối lại từ hub bài đó, không liệt kê ở đây.
         const sessions = await db.comprehensionSessions.orderBy('updatedAt').reverse().filter((s) => !s.lessonSet).toArray();
-        // Kiểm phiên bản dữ liệu cần kho nghe hiểu; chỉ nạp khi thật sự có phiên dở.
         const open = sessions.filter((s) => !s.completedAt);
         if (open.length === 0) return { draft: undefined, error: false };
         const { findResumableComprehension } = await import('@/lib/comprehension-session');

@@ -67,7 +67,6 @@ test('getAllReferenceDocs & getReferenceDocBySlug trả về đủ 10 bảng tha
   assert.ok(demonstratives);
   assert.equal(demonstratives.title.vi, 'Đại từ chỉ thị');
 
-  // Kiểm tra bảo toàn 8 ô header rỗng có chủ đích
   const firstTable = demonstratives.sections[0]?.tables[0];
   assert.ok(firstTable);
   const emptyHeader = firstTable.headers[0];
@@ -142,15 +141,12 @@ test('filterVerbs lọc theo nhóm, bài và tìm kiếm q', () => {
   assert.ok(l18.length > 0);
   assert.ok(l18.every((v) => v.lesson === 18));
 
-  // Tìm kiếm theo từ điển
   const byDict = filterVerbs(all, { query: 'あう' });
   assert.ok(byDict.some((v) => v.dictionary === 'あう'));
 
-  // Tìm kiếm theo masu
   const byMasu = filterVerbs(all, { query: 'あいます' });
   assert.ok(byMasu.some((v) => v.masu === 'あいます'));
 
-  // Tìm kiếm theo nghĩa tiếng Việt
   const byMeaning = filterVerbs(all, { query: 'rửa' });
   assert.ok(byMeaning.some((v) => v.meaning.vi.includes('rửa')));
 });
@@ -165,27 +161,22 @@ test('mọi ví dụ Kanji đều đã có nghĩa tiếng Việt', () => {
 test('các động từ quan trọng có nghĩa tiếng Việt chuẩn xác', () => {
   const all = getAllVerbs();
 
-  // 泳ぎます="bơi"
   const oyogi = all.find((v) => v.masu === 'およぎます');
   assert.ok(oyogi, 'Phải tìm thấy およぎます');
   assert.equal(oyogi.meaning.vi, 'bơi');
 
-  // 食べます chứa "ăn"
   const tabe = all.find((v) => v.masu === 'たべます');
   assert.ok(tabe, 'Phải tìm thấy たべます');
   assert.ok(tabe.meaning.vi.includes('ăn'), `たべます phải chứa "ăn", hiện tại là: "${tabe.meaning.vi}"`);
 
-  // 書きます chứa "viết"
   const kaki = all.find((v) => v.masu === 'かきます');
   assert.ok(kaki, 'Phải tìm thấy かきます');
   assert.ok(kaki.meaning.vi.includes('viết'), `かきます phải chứa "viết", hiện tại là: "${kaki.meaning.vi}"`);
 
-  // 来ます chứa "đến" (Group 3: 来ます)
   const kuru = all.find((v) => v.group === 3 && v.masu === 'きます');
   assert.ok(kuru, 'Phải tìm thấy きます (nhóm 3)');
   assert.ok(kuru.meaning.vi.includes('đến'), `きます phải chứa "đến", hiện tại là: "${kuru.meaning.vi}"`);
 
-  // filterVerbs với query "bơi" trả về およぎます
   const searchBoi = filterVerbs(all, { query: 'bơi' });
   assert.ok(
     searchBoi.some((v) => v.masu === 'およぎます'),

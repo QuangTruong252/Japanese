@@ -3,32 +3,21 @@ import { buildSession, shuffle } from './practice.ts';
 import { validatePracticeDraft, type PracticeDraft } from './practice-draft.ts';
 import type { PracticeConfig, QuestionItem } from '../types/index.ts';
 
-/**
- * Đọc `work` từ query. null = không có query, luồng tự do. Chuỗi rỗng (`?work=` hoặc lặp nhiều lần)
- * là link hỏng chứ không phải "không có", nên gate chặn thay vì mở luồng tự do.
- */
 export function workQuery(params: { getAll(name: string): string[] }): string | null {
   const all = params.getAll('work');
   if (!all.length) return null;
   return all.length === 1 ? all[0] : '';
 }
 
-/** Mục tiêu mà một câu hỏi chấm: các cặp thật của câu ghép cặp, còn lại là targetId của chính câu. */
 export function questionTargets(q: QuestionItem): string[] {
   return q.type === 'matching' ? (q.pairs ?? []).map(p => p.targetId) : [q.targetId];
 }
 
 export type RoadmapSessionPlan = {
   questions: QuestionItem[];
-  /** Mục còn nợ mà máy này chưa dựng được câu: giữ nguyên là chưa làm, không bị ghi gì. */
   unaskable: string[];
 };
 
-/**
- * Lô ôn của một việc Lộ trình: mỗi mục còn nợ đúng một câu. Mục có câu thường dùng câu thường như
- * ôn tự do; mục chỉ có trong câu ghép cặp được dựng thành câu ghép cặp chỉ gồm các cặp còn nợ, nên
- * câu hỏi không chạm tới mục ngoài lô và không có mục nào nhận hai kết quả.
- */
 export function buildRoadmapSession(
   all: QuestionItem[],
   config: PracticeConfig,
@@ -40,7 +29,6 @@ export function buildRoadmapSession(
   const open = new Set([...owed].filter(id => !plain.some(q => q.targetId === id)));
   const matching: QuestionItem[] = [];
   if (open.size) {
-    // Cùng bộ lọc bài phụ trợ, bài tập sách và cài đặt như ôn tự do, chỉ giữ lại dạng ghép cặp.
     const { eligibleQuestions } = filterExercises(
       all,
       { ...config, mode: 'lesson', lessons: [...new Set(all.map(q => q.lesson))], selectedTypes: ['matching'] },
@@ -66,10 +54,6 @@ export function buildRoadmapSession(
   return { questions: shuffle([...plain, ...matching], rng), unaskable: [...open] };
 }
 
-/**
- * Giữ phần nháp còn hợp lệ khi một số mục đã được ghi nhận ở nơi khác: bỏ câu và cặp không còn nợ,
- * giữ câu trả lời của các mục còn lại và đưa vị trí về đúng câu tương ứng.
- */
 export function trimDraftPayload(payload: unknown, owed: ReadonlySet<string>): PracticeDraft | null {
   const draft = validatePracticeDraft(payload, { retargetConjugation: false });
   if (!draft) return null;

@@ -14,17 +14,11 @@ export interface AppSettings {
   theme: 'light' | 'dark' | 'system';
   soundVolume: number;
   dailyNewLimit: number;
-  /** Số mục tối đa của một phiên ôn. */
   reviewBatchSize: number;
-  /** "Đã học đến bài N" do người học khai báo; 0 = chưa khai báo. */
   learnedThroughLesson: number;
-  /** Cấu hình mặc định/lưu tạm thời của màn Luyện tập. */
   practicePreset: PracticePreset;
-  /** Cách xem danh sách từ vựng trong trang bài; riêng từng máy. */
   vocabView: 'list' | 'grid' | 'table';
-  /** Hiển thị đường ngữ điệu (pitch accent) trên kana khi xem từ vựng/flashcard. */
   showPitchAccent: boolean;
-  /** Câu "chọn cách đọc kanji" (từ vựng và số/giờ/giá); tắt cho người chưa học kanji. */
   kanjiReadingQuestions: boolean;
 }
 
@@ -144,9 +138,6 @@ export const loadSettings = (): AppSettings => {
   }
 };
 
-/**
- * Kiểm tra xem một practicePreset có trùng với cấu hình mặc định ban đầu hay không.
- */
 export const isDefaultPracticePreset = (preset: PracticePreset): boolean => {
   if (preset.questionCount !== DEFAULT_PRACTICE_PRESET.questionCount) {
     return false;
@@ -164,11 +155,6 @@ export const isDefaultPracticePreset = (preset: PracticePreset): boolean => {
   return preset.types.every((t) => defaultTypes.has(t));
 };
 
-/**
- * Đọc practicePreset đã được lưu thật sự trong localStorage.
- * Trả về null nếu người học chưa từng tùy chỉnh hoặc localStorage rỗng,
- * hoặc preset trùng giá trị mặc định DEFAULT_SETTINGS.practicePreset (chưa có preset hữu ích).
- */
 export const loadSavedPracticePreset = (): PracticePreset | null => {
   if (typeof window === 'undefined' || !window.localStorage) {
     return null;
@@ -224,7 +210,6 @@ export const saveSettings = (partial: Partial<AppSettings>): AppSettings => {
       window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(next));
       applySettingsToDOM(next);
     } catch {
-      // Bỏ qua lỗi quota storage nếu có
     }
   }
   lastRawSettings = typeof window !== 'undefined' ? window.localStorage.getItem(SETTINGS_STORAGE_KEY) : null;
@@ -237,28 +222,24 @@ export const applySettingsToDOM = (settings: AppSettings): void => {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
 
-  // Furigana visibility
   if (!settings.furigana) {
     root.classList.add('hide-furigana');
   } else {
     root.classList.remove('hide-furigana');
   }
 
-  // Furigana size
   if (settings.furiganaSize === 'large') {
     root.classList.add('furigana-large');
   } else {
     root.classList.remove('furigana-large');
   }
 
-  // Translations visibility (Study mode)
   if (settings.hideTranslations) {
     root.classList.add('hide-translations');
   } else {
     root.classList.remove('hide-translations');
   }
 
-  // Theme
   const isDark =
     settings.theme === 'dark' ||
     (settings.theme === 'system' &&

@@ -17,7 +17,6 @@ const readFromDb = (lesson: number): Promise<LessonSetRecords> => {
   ]).then(([practice, dictation, comprehension, translation, reading, remote]) => ({ practice, dictation, comprehension, translation, reading, remote }));
 };
 
-/** Lỗi đọc trả về dạng `error`, không ném, để màn hình báo lỗi; gọi lại là đọc lại từ đầu. */
 export async function loadLessonSetRecords(lesson: number, read: (lesson: number) => Promise<LessonSetRecords> = readFromDb): Promise<LessonSetRecordsResult> {
   try {
     return { lesson, value: await read(lesson), error: false };

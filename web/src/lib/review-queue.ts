@@ -4,11 +4,8 @@ import { filterExercises, isConjugation } from './filter.ts';
 import { buildSession, isUntrackedTarget, lessonFromTargetId, targetTypeFromId } from './practice.ts';
 import { startOfLocalDay } from './stats.ts';
 
-/** Nội dung hiển thị của một mục tiêu ôn tập. */
 export interface TargetLabel {
-  /** Chuỗi tiếng Nhật, có thể mang notation furigana thô `私[わたし]は` — render qua <Furigana>. */
   jp: string;
-  /** Nghĩa tiếng Việt; rỗng khi dữ liệu không có. */
   vi: string;
 }
 
@@ -16,11 +13,6 @@ const DAY_MS = 86_400_000;
 
 export { lessonFromTargetId };
 
-/**
- * Mọi targetId mà bể câu hỏi có thể hỏi tới, kể cả targetId nằm trong `pairs` của dạng
- * matching (mỗi cặp có lịch ôn riêng). Xếp bài nhỏ trước: người mới học
- * không bị nạp mục của bài 20 trước bài 2.
- */
 export function collectTargetIds(questions: QuestionItem[]): string[] {
   const ids = new Set<string>();
   for (const question of questions) {
@@ -34,10 +26,6 @@ export function collectTargetIds(questions: QuestionItem[]): string[] {
   );
 }
 
-/**
- * Mục tiêu chưa từng vào lịch ôn, cắt theo hạn mức mục mới CÒN LẠI trong ngày.
- * `remaining <= 0` nghĩa là đã đủ hạn mức: trả rỗng, không nạp thêm.
- */
 export function selectNewTargetIds(
   poolTargetIds: string[],
   existingTargetIds: Set<string>,
@@ -53,10 +41,6 @@ export function selectNewTargetIds(
   return fresh;
 }
 
-/**
- * Chia hàng đợi thành một lô. Mục đến hạn (đã xếp quá hạn lâu nhất trước) lấp
- * lô trước; mục mới chỉ lấp chỗ còn trống — nên khi tồn đọng ≥ một lô thì không nạp mục mới.
- */
 export function dueItemsWithQuestions(dueItems: ReviewItem[], questions: QuestionItem[], config: PracticeConfig): ReviewItem[] {
   const { eligibleQuestions } = filterExercises(
     questions,
@@ -85,21 +69,13 @@ export function planReviewBatch<T>(
 }
 
 export interface NextBatchPlanResult {
-  /** Các mục đến hạn trong lô này */
   batchDue: ReviewItem[];
-  /** Các targetId mục mới được bổ sung vào lô này */
   newTargetIds: string[];
-  /** Toàn bộ targetId trong phiên ôn = batchDue + newTargetIds */
   sessionTargetIds: Set<string>;
-  /** Số lượng câu hỏi thực tế có thể chơi được trong lô này (khớp chính xác buildSession) */
   playableCount: number;
-  /** Số mục đến hạn còn lại sau lô này */
   remainingDue: number;
-  /** Tổng số mục đến hạn hiện tại trong toàn bộ hàng đợi */
   totalDueCount: number;
-  /** Có phiên ôn tiếp theo khả dụng hay không (playableCount > 0) */
   hasMore: boolean;
-  /** Lý do nếu còn mục tiêu nhưng không tạo được câu nào */
   blockedReason?: 'no-audio' | 'no-questions';
 }
 
@@ -205,7 +181,6 @@ export function resolveNextBatchPlan({
   };
 }
 
-/** Dòng phụ của thẻ ôn: chỉ nói "x trong y" khi lượt này không ôn hết. */
 export function describeSessionLine(sessionCount: number, totalCount: number, minutes: number | null): string {
   return [
     sessionCount < totalCount ? `Ôn ${sessionCount} trong ${totalCount} mục` : null,
@@ -213,14 +188,12 @@ export function describeSessionLine(sessionCount: number, totalCount: number, mi
   ].filter(Boolean).join(' · ');
 }
 
-/** Gộp bài 1…N người học khai báo đã học vào tập bài đã có trong lịch ôn. */
 export function withDeclaredLessons(learnedLessons: number[], learnedThroughLesson: number): number[] {
   const all = new Set(learnedLessons);
   for (let lesson = 1; lesson <= learnedThroughLesson; lesson++) all.add(lesson);
   return [...all].sort((a, b) => a - b);
 }
 
-/** Phân rã theo loại mục tiêu cho dòng "12 từ vựng · 4 ngữ pháp · 2 trợ từ". */
 export function countByTargetType(targetIds: string[]): Record<TargetType, number> {
   const counts: Record<TargetType, number> = {
     vocab: 0,
@@ -235,24 +208,14 @@ export function countByTargetType(targetIds: string[]): Record<TargetType, numbe
   return counts;
 }
 
-/**
- * Số ngày trễ, cắt theo nửa đêm GIỜ ĐỊA PHƯƠNG. Đến hạn lúc 23:30 hôm qua mà bây giờ là
- * 00:30 hôm nay thì trễ 1 ngày, không phải 0. Chưa quá hạn → 0.
- */
 export function overdueDays(dueAt: Date, now: Date): number {
   const diff = startOfLocalDay(now).getTime() - startOfLocalDay(dueAt).getTime();
   return diff <= 0 ? 0 : Math.round(diff / DAY_MS);
 }
 
-/**
- * Dòng "Lần ôn kế tiếp" của màn kết quả: "3 mục ngày mai, 12 mục sau 4 ngày".
- * Gom theo ngày địa phương, lấy `maxGroups` mốc gần nhất. Không có gì → chuỗi rỗng.
- */
 export function describeNextReviews(dueDates: Date[], now: Date, maxGroups = 3): string {
   const today = startOfLocalDay(now).getTime();
   const byOffset = new Map<number, number>();
-  // Cùng định nghĩa "đến hạn" với hàng đợi (dueAt <= now): mục hẹn lát nữa trong hôm nay
-  // có nhãn riêng để không bị đọc nhầm là đã nằm trong số "đến hạn".
   const dueNow = dueDates.filter((due) => due.getTime() <= now.getTime()).length;
 
   for (const due of dueDates) {
@@ -269,11 +232,6 @@ export function describeNextReviews(dueDates: Date[], now: Date, maxGroups = 3):
   return groups.slice(0, maxGroups).join(', ');
 }
 
-/**
- * Nội dung hiển thị của từng mục tiêu, suy từ chính bể câu hỏi — không nạp lại file dữ liệu
- * và không tạo nguồn sự thật thứ hai. Một targetId có nhiều câu nên giữ câu mang nhiều thông
- * tin nhất: điểm cao thắng.
- */
 export function buildTargetLabels(questions: QuestionItem[]): Map<string, TargetLabel> {
   const best = new Map<string, { score: number; label: TargetLabel }>();
 
@@ -297,8 +255,6 @@ export function buildTargetLabels(questions: QuestionItem[]): Map<string, Target
 
     switch (question.type) {
       case 'mc':
-        // `mc-mean-*`: prompt là từ CÒN furigana, answer là nghĩa tiếng Việt — nguồn tốt nhất.
-        // `mc-read-*`: prompt đã bị bỏ furigana, chỉ dùng khi không còn nguồn nào khác.
         if (question.id.startsWith('mc-mean-')) {
           put(question.targetId, 3, { jp: question.prompt, vi: answerText(question) });
         } else {
@@ -343,13 +299,6 @@ export type ReviewSyncNotice =
       text: string;
     };
 
-/**
- * Xác định nội dung hiển thị dòng trạng thái sync trên trang /on-tap.
- * - Chưa cấu hình Supabase (!isConfigured): trả về null (không hiện dòng chờ đồng bộ lên máy chủ).
- * - Đang offline (!isOnline) hoặc không có bản ghi chờ (pendingSyncCount <= 0): trả về null.
- * - Đã cấu hình nhưng chưa đăng nhập: nhắc lưu trên máy và dẫn link /ca-nhan để đăng nhập.
- * - Đã cấu hình và đã đăng nhập: báo số kết quả đang chờ đồng bộ lên máy chủ.
- */
 export function resolveReviewSyncNotice({
   pendingSyncCount,
   isOnline,
@@ -383,9 +332,6 @@ export function resolveReviewSyncNotice({
   };
 }
 
-/**
- * Kiểm tra xem người học có bản nháp ôn tập đang dở dang hay không.
- */
 export function hasActiveReviewDraft(
   draft: { currentIndex: number; questions: unknown[] } | null | undefined,
 ): boolean {
@@ -403,11 +349,6 @@ export interface ReviewStartActionConfig {
   requiresConfirmation: boolean;
 }
 
-/**
- * Quyết định mức ưu tiên của nút "Bắt đầu ôn" khi có nháp dở dang.
- * Khi có nháp: "Tiếp tục phiên ôn" là primary duy nhất; "Bắt đầu ôn" hạ xuống outline và cần xác nhận.
- * Khi không có nháp: "Bắt đầu ôn" giữ mức primary (default) và không cần xác nhận.
- */
 export function resolveReviewStartAction(hasActiveDraft: boolean): ReviewStartActionConfig {
   return {
     hasActiveDraft,
@@ -416,10 +357,6 @@ export function resolveReviewStartAction(hasActiveDraft: boolean): ReviewStartAc
   };
 }
 
-/**
- * Lời cảnh báo khi việc sắp làm sẽ ghi đè nháp dở (phiên ôn hoặc bài tập).
- * `info` rỗng khi nháp không còn câu nào để đếm: vẫn phải cảnh báo, chỉ bỏ phần mô tả.
- */
 export function formatDraftOverwriteWarning(
   info: Parameters<typeof describePracticeDraft>[0] | null,
   action = 'Bắt đầu mới',

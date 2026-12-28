@@ -47,10 +47,6 @@ export function getCachedSearchIndex(): SearchEntry[] | null {
   return cachedSearchIndex;
 }
 
-/**
- * Danh sách điểm đến tính năng tĩnh cho hộp tìm kiếm.
- * Cung cấp đường vào nhanh cho các phân hệ của app khi người dùng gõ tên hoặc alias.
- */
 export function getFeatureEntries(): SearchEntry[] {
   const rawFeatures: Array<{
     id: string;
@@ -180,7 +176,6 @@ export function getFeatureEntries(): SearchEntry[] {
       href: '/cai-dat',
       aliases: ['cai dat', 'thiet lap', 'settings', 'sao luu', 'dong bo'],
     },
-    // Nạp audio CD đang tạm ẩn: tìm kiếm không được thành lối vào.
     ...(AUDIO_IMPORT_ENABLED
       ? [
           {
@@ -215,16 +210,11 @@ export function getFeatureEntries(): SearchEntry[] {
   });
 }
 
-// "học sinh, sinh viên" là hai nghĩa: gõ đúng một nghĩa phải tính là khớp chính xác.
 function senseKeys(meaning: string): string[] {
   const senses = meaning.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
   return senses.length > 1 ? senses.flatMap((s) => [s.toLowerCase(), normalizeSearchText(s)]) : [];
 }
 
-/**
- * Xây dựng chỉ mục tìm kiếm tĩnh.
- * Nạp bất đồng bộ khi mở hộp thoại lần đầu, lưu cache singleton.
- */
 export async function buildSearchIndex(): Promise<SearchEntry[]> {
   if (cachedSearchIndex) {
     return cachedSearchIndex;
@@ -232,10 +222,8 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
 
   const entries: SearchEntry[] = [];
 
-  // 0. Nạp danh mục tính năng tĩnh
   entries.push(...getFeatureEntries());
 
-  // 1. Nạp mọi bài học và từ vựng
   const lessonPromises = AVAILABLE_LESSONS.map(async (n) => {
     const [lesson, vocabList] = await Promise.all([loadLesson(n), loadVocab(n)]);
     return { lesson, vocabList };
@@ -246,7 +234,6 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
   for (const { lesson, vocabList } of allLessonsData) {
     const lessonNum = lesson.number;
 
-    // A. Bài học
     entries.push({
       id: `lesson-${lessonNum}`,
       kind: 'lesson',
@@ -263,7 +250,6 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
       ],
     });
 
-    // B. Từ vựng
     for (const w of vocabList) {
       const plainWord = stripFurigana(w.word);
       const romaji = wanakana.toRomaji(w.kana);
@@ -304,7 +290,6 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
       });
     }
 
-    // C. Ngữ pháp
     for (const g of lesson.grammar) {
       const patternPlain = stripFurigana(g.pattern.vi);
       const titleNorm = normalizeSearchText(g.title.vi);
@@ -324,14 +309,12 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
           patternPlain.toLowerCase(),
           patternNorm,
           normalizeSearchText(g.explanation.vi),
-          // Câu gõ có dấu chỉ so bản có dấu, nên phần giải thích cũng cần bản này.
           stripFurigana(g.explanation.vi).toLowerCase(),
         ],
       });
     }
   }
 
-  // 2. Kanji
   const allKanji = getAllKanji();
   for (const k of allKanji) {
     const viMeanings = k.meanings.vi;
@@ -362,7 +345,6 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     });
   }
 
-  // 3. Động từ
   const allVerbs = getAllVerbs();
   for (const v of allVerbs) {
     const plainVerb = stripFurigana(v.verb);
@@ -393,7 +375,6 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     });
   }
 
-  // 4. Bảng tham chiếu (10 bảng)
   const allTables = getAllReferenceDocs();
   for (const t of allTables) {
     entries.push({
@@ -414,14 +395,12 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     });
   }
 
-  // Chuẩn NFC một lần ở đây để mỗi phím gõ không phải chuẩn hóa lại từng khóa.
   for (const entry of entries) entry.keys = entry.keys.map((k) => k.normalize('NFC'));
 
   cachedSearchIndex = entries;
   return entries;
 }
 
-// 1 chính xác, 2 đầu khóa, 3 đầu một từ bên trong khóa, 4 giữa từ; 0 là không khớp.
 function matchRank(keys: string[], needles: string[], maxRank: number): number {
   let best = 0;
   for (const key of keys) {
@@ -439,16 +418,6 @@ function matchRank(keys: string[], needles: string[], maxRank: number): number {
   return best;
 }
 
-/**
- * Thực thi tìm kiếm trên tập chỉ mục:
- * 1. Xếp hạng 4 mức: chính xác > đầu khóa > đầu một từ bên trong khóa > giữa từ
- * 2. Tính năng không khớp giữa từ (câu 1 ký tự chỉ khớp đầu khóa), luôn so cả bản bỏ dấu
- * 3. Câu gõ có dấu tiếng Việt: nội dung chỉ so bản có dấu, không khớp giữa từ; không ra mục nào
- *    thì so lại bằng bản bỏ dấu (người gõ đặt dấu kiểu khác, "hoà"/"hòa")
- * 4. Câu không dấu, romaji, kana, kanji: so cả bản đổi sang kana bằng wanakana, được khớp giữa từ
- * 5. Nhóm có mức khớp tốt nhất đứng trước, bằng nhau theo KIND_ORDER; tối đa 5 mục/nhóm
- *    (tính năng 4), tối đa 20 mục tổng cộng
- */
 export function executeSearch(
   entries: SearchEntry[],
   query: string
@@ -478,10 +447,8 @@ export function executeSearch(
   if (accented) collect(false, [qRaw], 3);
   if (ranked.length === featureCount) collect(false, loose, 4);
 
-  // sort ổn định: cùng mức khớp thì giữ thứ tự chỉ mục
   ranked.sort((a, b) => a.rank - b.rank);
 
-  // Thứ tự chèn vào Map chính là thứ tự nhóm trước khi xét KIND_ORDER
   const grouped = new Map<SearchKind, { rank: number; items: SearchEntry[] }>();
   for (const { entry, rank } of ranked) {
     const group = grouped.get(entry.kind);

@@ -42,7 +42,6 @@ test('mọi bài đều có ít nhất 1 chữ Kanji, không trùng và không l
 });
 
 test('chữ N4 có trong từ của bài N5 chỉ được dạy từ bài 26', () => {
-  // 運 đã nằm trong 運転する ở bài 18, 度 trong 一度 ở bài 19.
   for (let n = 1; n <= LAST_N5_LESSON; n++) {
     const { fresh, review } = getKanjiForLesson(n);
     assert.deepEqual([...fresh, ...review].filter((k) => k.level === 'n4'), [], `bài ${n}`);

@@ -19,11 +19,6 @@ const KIND_LABELS: Record<SearchKind, string> = {
   lesson: 'BÀI HỌC',
 };
 
-/**
- * Link cùng trang chỉ khác hash: pushState không bắn hashchange nên trang bài không biết để đổi tab.
- * Gọi history.pushState (Next bọc hàm này nên router vẫn đồng bộ URL) rồi tự bắn hashchange như trình duyệt làm
- * với link neo thường. Không gán location.hash: Next không thấy URL mới và ghi đè lại ở lượt render sau.
- */
 function navigate(router: ReturnType<typeof useRouter>, href: string) {
   const url = new URL(href, window.location.href);
   if (url.hash && url.pathname === window.location.pathname && url.search === window.location.search) {
@@ -35,9 +30,7 @@ function navigate(router: ReturnType<typeof useRouter>, href: string) {
   }
 }
 
-// lib/search kéo cả kho từ vựng/kanji; nạp động ở lần mở hộp tìm đầu tiên để layout không phải gánh.
 type SearchApi = typeof import('@/lib/search');
-// Giữ module đã nạp ở cấp module để mở lại hộp tìm không qua khung "đang tải".
 let loadedApi: SearchApi | null = null;
 const loadSearch = () => import('@/lib/search').then((m) => (loadedApi = m));
 
@@ -61,7 +54,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listboxRef = useRef<HTMLUListElement | null>(null);
 
-  // 1. Khi mount: lưu active element trước đó, focus input, khi unmount trả lại focus
   useEffect(() => {
     const prevEl = document.activeElement as HTMLElement | null;
     requestAnimationFrame(() => {
@@ -72,7 +64,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
     };
   }, []);
 
-  // 2. Nạp module tìm kiếm và chỉ mục lazy khi modal mở (chỉ mục có cache thì dùng luôn)
   const loadIndex = useCallback((isActive: () => boolean) => {
     loadSearch()
       .then(async (m) => {
@@ -111,12 +102,10 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
     loadIndex(() => true);
   };
 
-  // 3. Thực thi tìm kiếm
   const { results, totalMatches } = useMemo(() => {
     return api ? api.executeSearch(entries, query) : { results: [], totalMatches: 0 };
   }, [api, entries, query]);
 
-  // Cuộn mục active vào tầm nhìn
   useEffect(() => {
     if (results.length > 0) {
       const activeEl = listboxRef.current?.querySelector('[aria-selected="true"]');
@@ -124,7 +113,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
     }
   }, [selectedIndex, results.length]);
 
-  // 4. Xử lý thay đổi từ khóa
   const handleQueryChange = (val: string) => {
     setQuery(val);
     setSelectedIndex(0);
@@ -142,7 +130,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
     inputRef.current?.focus();
   };
 
-  // 5. Điều khiển bàn phím trong hộp thoại
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -166,7 +153,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
         navigate(router, target.href);
       }
     } else if (e.key === 'Tab') {
-      // Bẫy focus trong dialog, Tab không đóng hộp
       e.preventDefault();
     }
   };
@@ -176,7 +162,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
     navigate(router, item.href);
   };
 
-  // Gom nhóm kết quả để hiển thị header nhóm
   let globalItemIndex = 0;
   const groupedResults: Array<{ kind: SearchKind; items: Array<{ entry: SearchEntry; index: number }> }> = [];
 
@@ -206,14 +191,11 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
       <div
         className={cn(
           'w-full bg-card shadow-2xl flex flex-col overflow-hidden',
-          // Mobile: chiếm toàn màn hình
           'h-full sm:h-auto sm:max-h-[80vh] sm:max-w-xl sm:rounded-2xl sm:border sm:border-border/80',
-          // Mở 250ms smooth-out: mobile trồi 8px, desktop phóng từ 0.96. Đóng tức thì (gỡ khỏi DOM).
           'motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-2 motion-safe:duration-250 motion-safe:ease-smooth-out',
           'sm:motion-safe:slide-in-from-bottom-0 sm:motion-safe:zoom-in-96'
         )}
       >
-        {/* 1. Header & Ô nhập Combobox */}
         <div className="flex items-center gap-3 p-3.5 sm:p-4 border-b border-border/80 bg-background shrink-0">
           <Search className="size-5 text-muted-foreground shrink-0 ml-1" />
           <input
@@ -242,7 +224,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
             </button>
           )}
 
-          {/* Nút Hủy trên mobile */}
           <button
             type="button"
             onClick={onClose}
@@ -252,14 +233,11 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
           </button>
         </div>
 
-        {/* Thông báo số lượng cho screen reader */}
         <div className="sr-only" aria-live="polite">
           {query.trim() ? `${totalMatches} kết quả cho ${query}` : ''}
         </div>
 
-        {/* 2. Thân danh sách kết quả / Trạng thái */}
         <div className="flex-1 overflow-y-auto overscroll-contain divide-y divide-border/40">
-          {/* Trạng thái lỗi nạp chỉ mục: thông báo và lối duyệt danh mục */}
           {!isLoadingIndex && hasIndexError && (
             <div className="p-4 sm:p-5 space-y-4">
               <div className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3.5 text-xs sm:text-sm">
@@ -310,7 +288,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
             </div>
           )}
 
-          {/* Trạng thái đang nạp chỉ mục lần đầu */}
           {isLoadingIndex && (
             <div className="p-4 space-y-3">
               <div className="h-12 rounded-xl bg-muted/60 animate-pulse" />
@@ -319,7 +296,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
             </div>
           )}
 
-          {/* Trạng thái chưa gõ gì: Gợi ý cách dùng */}
           {!isLoadingIndex && !query.trim() && !hasIndexError && (
             <div className="p-5 sm:p-6 space-y-3 text-center sm:text-left">
               <p className="text-xs sm:text-sm text-muted-foreground">
@@ -340,7 +316,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
             </div>
           )}
 
-          {/* Trạng thái không có kết quả */}
           {!isLoadingIndex && query.trim() && results.length === 0 && (
             <div className="p-8 text-center space-y-2">
               <p className="text-sm font-semibold text-foreground">
@@ -352,7 +327,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
             </div>
           )}
 
-          {/* Danh sách kết quả có nhóm */}
           {!isLoadingIndex && query.trim() && results.length > 0 && (
             <ul
               id={listboxId}
@@ -363,7 +337,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
             >
               {groupedResults.map((group) => (
                 <li key={group.kind} role="presentation" className="list-none">
-                  {/* Tiêu đề nhóm */}
                   <div
                     role="presentation"
                     className="px-4 pt-3 pb-1.5 text-xs font-bold tracking-wider text-muted-foreground uppercase select-none"
@@ -371,7 +344,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
                     {KIND_LABELS[group.kind]}
                   </div>
 
-                  {/* Danh sách mục trong nhóm */}
                   <div role="presentation" className="space-y-0.5">
                     {group.items.map(({ entry, index }) => {
                       const isActive = index === selectedIndex;
@@ -429,7 +401,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
                 </li>
               ))}
 
-              {/* Thông báo nếu còn kết quả ngoài top 20 */}
               {totalMatches > 20 && (
                 <li role="presentation" className="p-3 text-center text-xs text-muted-foreground list-none">
                   Còn {totalMatches - 20} kết quả khác — gõ thêm từ khóa để thu hẹp
@@ -439,7 +410,6 @@ function SearchModalInner({ onClose }: SearchModalInnerProps) {
           )}
         </div>
 
-        {/* 3. Chân hộp thoại hướng dẫn phím tắt (chỉ hiện desktop) */}
         <div className="hidden sm:flex items-center justify-between px-4 py-2.5 border-t border-border/80 bg-muted/30 text-xs text-muted-foreground shrink-0 select-none">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
@@ -477,7 +447,6 @@ export function SearchDialog() {
   const openSearch = useUIStore((s) => s.openSearch);
   const closeSearch = useUIStore((s) => s.closeSearch);
 
-  // Đăng ký phím tắt toàn cục Ctrl+K / Cmd+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {

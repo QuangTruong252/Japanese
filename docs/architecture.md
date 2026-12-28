@@ -83,3 +83,4 @@ Luồng chính:
   thì lấy HTML đã lưu theo đường dẫn, chưa lưu thì `public/offline.html`. RSC không bị chặn: `experimental.useOffline` phải
   tắt để Next tự mở lại cả trang khi yêu cầu RSC lỗi. Vì vậy chuyển trang lúc mất mạng làm mất trạng thái trong
   bộ nhớ: phiên phải ghi nháp trước khi mở, và chỉ đổi query thì dùng `history.replaceState`, không `router.replace`.
+- Trong `public/sw.js`: sửa `offline.html` thì tăng số ở `FALLBACK_CACHE`; thay nội dung audio mà giữ nguyên id thì tăng số ở `AUDIO_CACHE`; thay ảnh thì đổi hậu tố `-vN` của tên file.

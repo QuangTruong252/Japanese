@@ -1,16 +1,13 @@
 import type { DayValue } from '@/lib/stats';
 
-// Hộp vẽ hẹp để chữ trục không bị thu nhỏ quá mức ở 360 px; SVG co theo chiều rộng khung.
 const VIEW_W = 340;
 const LEFT = 34;
 const RIGHT = 336;
 const TOP = 20;
 const BASE = 130;
 
-// Từ md biểu đồ lấp đầy ô thay vì dừng ở 36rem.
 const FRAME = 'w-full max-w-xl overflow-visible md:max-w-none';
 
-/** Biểu đồ cột phút học; cột cao nhất có nhãn `{n}p`. Nhãn trục X thưa dần để không chồng. */
 export function MinutesBarChart({ data }: { data: DayValue[] }) {
   const maxMinutes = Math.max(...data.map((d) => d.value), 30);
   const highest = data.reduce((prev, curr) => (curr.value > prev.value ? curr : prev));
@@ -66,13 +63,11 @@ export function MinutesBarChart({ data }: { data: DayValue[] }) {
   );
 }
 
-/** Đường tỷ lệ đúng 30 ngày: ngày không học để khoảng trống, mỗi ngày có dữ liệu một chấm tròn. */
 export function AccuracyLineChart({ data }: { data: DayValue[] }) {
   const step = (RIGHT - LEFT - 6) / (data.length - 1);
   const xAt = (idx: number) => LEFT + 4 + idx * step;
   const yAt = (value: number) => BASE - (value / 100) * (BASE - TOP);
 
-  // Gộp các ngày có dữ liệu liền nhau thành một đoạn để đường đứt ở ngày nghỉ.
   const segments: { idx: number; item: DayValue }[][] = [];
   let current: { idx: number; item: DayValue }[] = [];
   data.forEach((item, idx) => {

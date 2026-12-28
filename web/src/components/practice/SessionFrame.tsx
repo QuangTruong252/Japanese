@@ -18,7 +18,6 @@ import { containsJapanese, stripFurigana } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
 import type { AnswerResult, QuestionItem } from '@/types';
 
-/** Khung chung của phiên luyện tập và phiên ôn tập: toàn màn, nội dung căn giữa. */
 
 export function formatDuration(sec: number): string {
   const m = Math.floor(sec / 60);
@@ -41,7 +40,6 @@ export function SessionShell({ className, children }: { className?: string; chil
   );
 }
 
-/** Ghi chú phím tắt ở lề phải, chỉ khi màn rộng và có chuột. Định vị theo `main` cố định của phiên. */
 export function KeyHints({ items }: { items: { keys: string; label: string }[] }) {
   if (items.length === 0) return null;
   return (
@@ -59,7 +57,6 @@ export function KeyHints({ items }: { items: { keys: string; label: string }[] }
   );
 }
 
-/** Đầu phiên: nút thoát, tiến độ mảnh, tạm dừng + đồng hồ, bộ đếm câu. */
 export function SessionHeader({
   regionLabel,
   exitLabel,
@@ -76,10 +73,8 @@ export function SessionHeader({
   regionLabel: string;
   exitLabel: string;
   onExit: () => void;
-  /** Số thứ tự câu đang làm, từ 0. */
   index: number;
   total: number;
-  /** Phần đã xong, 0..1. */
   progress: number;
   duration: number;
   isPaused: boolean;
@@ -122,7 +117,6 @@ export function SessionHeader({
   );
 }
 
-/** Lớp tạm dừng phủ vùng câu hỏi: câu hỏi vẫn nằm dưới nên giữ nguyên chữ đang gõ. */
 export function PauseLayer({
   title,
   resumeLabel,
@@ -165,10 +159,6 @@ function questionInstruction(question: QuestionItem): string {
   }
 }
 
-/**
- * Chỉ dẫn nhỏ xám và đề bài lớn, căn giữa. Dạng nghe không có đề chữ: đề là âm thanh.
- * Đề hội thoại (`promptLines`) vẽ từng dòng theo người nói; `filled` là chữ điền vào chỗ trống sau khi trả lời.
- */
 export function QuestionPrompt({
   question,
   filled,
@@ -209,7 +199,6 @@ export function QuestionPrompt({
     );
   }
   const isJp = containsJapanese(question.prompt);
-  // Đề nhiều dòng (hội thoại): mỗi dòng một khối, chữ cỡ vừa.
   const lines = question.prompt.split('\n');
   const isShort = lines.length === 1 && stripFurigana(question.prompt).length <= 12;
   const jpClass = cn(
@@ -220,7 +209,6 @@ export function QuestionPrompt({
     <div className="flex flex-col items-center text-center">
       <p className="text-sm text-muted-foreground">{questionInstruction(question)}</p>
       {conjugationPill && <div className="mt-2">{conjugationPill}</div>}
-      {/* Ghép cặp: các ô là đề, dòng chỉ dẫn phía trên là đủ. */}
       {question.type !== 'listening' && question.type !== 'matching' &&
         (isJp ? (
           <div className="mt-3 flex max-w-full flex-col items-center gap-2">
@@ -237,10 +225,6 @@ export function QuestionPrompt({
   );
 }
 
-/**
- * Khối phản hồi sau khi trả lời. Dòng kết quả và nút sang câu tiếp luôn thấy được; chỉ phần giữa (đáp án, giải thích,
- * bảng cặp) cuộn khi dài, với dải mờ ở mép dưới báo còn nội dung.
- */
 export function FeedbackPanel({
   question,
   result,
@@ -355,7 +339,6 @@ export function FeedbackPanel({
   );
 }
 
-/** Màn giữa chỗ chữ ngắn + nút: trống, bị chặn. Một nút chính, còn lại outline/ghost do người gọi chọn. */
 export function SessionNotice({ message, children }: { message: string; children: ReactNode }) {
   return (
     <SessionShell className="items-center justify-center">

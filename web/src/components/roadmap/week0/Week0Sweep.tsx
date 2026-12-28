@@ -13,7 +13,6 @@ const CHOICES: { rating: Rating; label: string; key: string }[] = [
   { rating: 'unknown', label: 'Không biết', key: '3' },
 ];
 
-/** Một từ mỗi lần, tự đánh giá có biết nghĩa không. Phím 1–3 chọn, Backspace quay lại từ trước. */
 export function Week0Sweep({ word, lesson, index, total, onRate, onBack }: {
   word: VocabWord; lesson: number; index: number; total: number; onRate: (r: Rating) => void; onBack: (() => void) | null;
 }) {

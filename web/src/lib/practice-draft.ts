@@ -20,15 +20,9 @@ export interface PracticeDraft {
   elapsedSec: number;
   savedAt: number;
   config?: PracticeConfig;
-  /** Chỉ phiên Lộ trình: đã trả lời hết, chỉ còn chốt. Khôi phục thẳng màn lưu thay vì hỏi lại câu cuối. */
   pendingCommit?: boolean;
 }
 
-/**
- * Xác định xem có nên lưu nháp sau khi trả lời câu hỏi hay không.
- * Ở câu cuối cùng (currentIndex + 1 >= totalQuestions), không lưu nháp
- * để tránh câu cuối bị lặp lại hoặc tính 2 lần khi khôi phục.
- */
 export function shouldSaveDraftOnAnswer(
   currentIndex: number,
   totalQuestions: number,
@@ -56,10 +50,6 @@ function regroupConjugation(questions: QuestionItem[], results: AnswerResult[]):
   };
 }
 
-/**
- * Kiểm tra tính hợp lệ của bản nháp phiên luyện tập.
- * Trả về PracticeDraft đã chuẩn hóa nếu hợp lệ, null nếu hỏng hoặc khác version.
- */
 export function validatePracticeDraft(data: unknown, options: { retargetConjugation?: boolean } = {}): PracticeDraft | null {
   if (!data || typeof data !== 'object') {
     return null;
@@ -75,7 +65,6 @@ export function validatePracticeDraft(data: unknown, options: { retargetConjugat
     return null;
   }
 
-  // Kiểm tra cấu trúc câu hỏi cơ bản
   for (const q of obj.questions) {
     if (
       !q ||
@@ -86,7 +75,6 @@ export function validatePracticeDraft(data: unknown, options: { retargetConjugat
       typeof q.targetId !== 'string' ||
       typeof q.prompt !== 'string' ||
       q.answer === undefined ||
-      // Ghép cặp không có cặp nào không chấm được: runner sẽ kẹt, coi như nháp hỏng.
       (q.type === 'matching' && !(Array.isArray(q.pairs) && q.pairs.length > 0))
     ) {
       return null;
@@ -139,10 +127,6 @@ export function validatePracticeDraft(data: unknown, options: { retargetConjugat
   };
 }
 
-/**
- * Nháp luyện và nháp ôn dùng chung một khóa lưu; mỗi route chỉ được khôi phục nháp của mình,
- * nếu không `/luyen-tap/phien` mở phiên ôn (due) như một phiên luyện thường.
- */
 export function draftMatchesMode(
   draft: PracticeDraft | null,
   mode: PracticeConfig['mode'],
@@ -227,10 +211,6 @@ export function savePracticeDraft(draft: PracticeDraft, storage?: Storage): bool
   }
 }
 
-/**
- * Ghi phiên mới trước khi mở màn phiên: mất mạng thì chuyển trang là tải lại cả trang, cấu hình trong bộ nhớ sẽ mất.
- * Ghi đè trong một lần nên ghi hỏng (bộ nhớ đầy) thì phiên dở cũ còn nguyên; đừng xóa nháp cũ trước khi gọi.
- */
 export function saveNewSession(questions: QuestionItem[], config: PracticeConfig, storage?: Storage): boolean {
   return savePracticeDraft({
     version: PRACTICE_DRAFT_VERSION, sessionId: crypto.randomUUID(), questions, currentIndex: 0, results: [], elapsedSec: 0,
@@ -259,15 +239,9 @@ export function clearPracticeDraft(storage?: Storage): void {
     cachedDraft = null;
     draftListeners.forEach((fn) => fn());
   } catch {
-    // Bỏ qua lỗi truy cập storage
   }
 }
 
-/**
- * Gợi ý có mục tiêu khi câu trả lời sai của người dùng chỉ khác đáp án
- * ở các trợ từ đọc khác viết: わ↔は, え↔へ, お↔を.
- * Tuyệt đối không thay đổi kết quả chấm.
- */
 export function particleHint(
   user: string,
   expected: string | string[],
@@ -280,7 +254,6 @@ export function particleHint(
   const normUser = normalizeJapaneseInput(user);
   if (!normUser) return null;
 
-  // Nếu người dùng đã khớp với một trong các đáp án đúng thì không gợi ý sai trợ từ
   for (const exp of expectedList) {
     const normExp = normalizeJapaneseInput(toKanaSentence(exp));
     if (normUser === normExp) {
@@ -288,12 +261,10 @@ export function particleHint(
     }
   }
 
-  // Duyệt qua các đáp án kỳ vọng để tìm xem có đáp án nào CHỈ khác ở trợ từ không
   for (const exp of expectedList) {
     const normExp = normalizeJapaneseInput(toKanaSentence(exp));
     if (!normExp) continue;
 
-    // So sánh độ dài
     if (normUser.length !== normExp.length) {
       continue;
     }
@@ -325,7 +296,6 @@ export function particleHint(
       } else if (u === 'を' && e === 'お') {
         hasWoO = true;
       } else {
-        // Có ký tự khác biệt không thuộc nhóm trợ từ nhầm lẫn
         onlyParticleMismatch = false;
         break;
       }
@@ -361,7 +331,6 @@ export function particleHint(
   return null;
 }
 
-// Space/Enter chỉ sang câu khi đã trả lời, phiên chưa kết thúc và không có dialog che phía trước.
 export function shouldAdvanceOnKey(state: {
   key: string;
   code?: string;
@@ -377,7 +346,6 @@ export function shouldAdvanceOnKey(state: {
 
 const seenKey = (lesson: number, part: string) => `jp:lesson-seen:${lesson}:${part}`;
 
-/** Đọc danh sách ID câu đã làm gần đây trong session để ưu tiên rút câu mới ở lượt tiếp theo. */
 export function loadSeenLessonIds(lesson: number, part: string): Set<string> {
   if (typeof window === 'undefined' || !window.sessionStorage) return new Set();
   try {
@@ -390,7 +358,6 @@ export function loadSeenLessonIds(lesson: number, part: string): Set<string> {
   }
 }
 
-/** Ghi nhận các câu vừa hoàn thành; nếu đã phủ hết kho (`poolSize`) thì chỉ giữ lượt vừa xong để quay vòng sạch. */
 export function recordSeenLessonIds(
   lesson: number,
   part: string,
@@ -405,7 +372,6 @@ export function recordSeenLessonIds(
     try {
       window.sessionStorage.setItem(seenKey(lesson, part), JSON.stringify([...next]));
     } catch {
-      // Bỏ qua lỗi hạn mức sessionStorage
     }
   }
   return next;

@@ -13,7 +13,6 @@ const ids: Criterion[] = ['dialogue', 'grammar', 'recall', 'kanji', 'listening',
 async function open(joinedOn?: string) {
   const f = createFixture('week');
   const h = f.history!;
-  // Tuần 1: cả selfcheck lẫn plan còn mở, chưa có đánh giá.
   h.assessments = [];
   h.evidence = h.evidence.filter(e => !e.workId.endsWith('sat-2'));
   for (const w of h.snapshots[0].work) if (w.kind === 'selfcheck') { w.status = 'pending'; w.completedIds = []; }
@@ -46,7 +45,7 @@ test('9/1: đủ sáu mục hoàn thành selfcheck, xác nhận củng cố hoà
   const { store, eid } = await open();
   assert.ok((await saveWeeklyAssessment(store, req(eid), SAT)).ok);
   assert.deepEqual(await statuses(store, eid), { s: 'done', p: 'pending', n: 1 });
-  assert.ok((await saveWeeklyAssessment(store, req(eid), SAT)).ok); // replay cùng request
+  assert.ok((await saveWeeklyAssessment(store, req(eid), SAT)).ok);
   const r = await saveWeeklyAssessment(store, req(eid, { version: 1, confirmed: true, requestId: 'r2' }), SAT);
   assert.ok(r.ok, JSON.stringify(r));
   assert.deepEqual(await statuses(store, eid), { s: 'done', p: 'done', n: 2 });
@@ -73,10 +72,9 @@ test('lỗi sau khi lưu assessment: thử lại cùng request làm nốt eviden
 });
 
 test('chặn tuần tương lai và tuần trước joinedOn, kể cả khi gọi thẳng', async () => {
-  const { store, eid } = await open('2027-01-18'); // tham gia giữa kỳ, tuần 3
+  const { store, eid } = await open('2027-01-18');
   const future = await saveWeeklyAssessment(store, req(eid, { week: 9 }), SAT);
   assert.deepEqual(future, { ok: false, code: 'invalid', detail: 'week-future' });
-  // 09/01 là tuần 1 nhưng joinedOn tuần 3 và "hôm nay" lúc 20/01 là tuần 3
   const before = await saveWeeklyAssessment(store, req(eid, { week: 1 }), '2027-01-20T05:00:00Z');
   assert.deepEqual(before, { ok: false, code: 'invalid', detail: 'week-before-join' });
   const own = await saveWeeklyAssessment(store, req(eid, { week: 3 }), '2027-01-20T05:00:00Z');
@@ -94,6 +92,6 @@ test('conflict phiên bản không ghi evidence', async () => {
 
 test('weekScope theo múi giờ của lần tham gia', async () => {
   const e = createFixture('week').history!.enrollment;
-  assert.equal(weekScope(e, 1, '2027-01-03T20:00:00Z'), 'ok'); // đã là 04/01 ở Bangkok
-  assert.equal(weekScope(e, 1, '2027-01-03T16:00:00Z'), 'future'); // 03/01 trước ngày bắt đầu
+  assert.equal(weekScope(e, 1, '2027-01-03T20:00:00Z'), 'ok');
+  assert.equal(weekScope(e, 1, '2027-01-03T16:00:00Z'), 'future');
 });

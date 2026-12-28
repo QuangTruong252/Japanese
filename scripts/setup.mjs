@@ -30,7 +30,7 @@ export function setupAgents(root, platform = process.platform) {
   if (managed.test(current)) {
     codex = current.replace(managed, () => block);
   } else if (!current.trim() || current.replaceAll(' ', '').trim() === tomlServer('win32').replaceAll(' ', '').trim()) {
-    codex = `${block}\n`; // Migrate the original Windows-only setup.
+    codex = `${block}\n`;
   } else {
     if (/^\s*\[mcp_servers\.(?:next-devtools|"next-devtools"|'next-devtools')[.\]]/m.test(current)) {
       throw new Error('Custom next-devtools config found in .codex/config.toml; merge it manually before setup.');
@@ -42,7 +42,6 @@ export function setupAgents(root, platform = process.platform) {
   const mcp = existsSync(mcpPath) ? JSON.parse(readFileSync(mcpPath, 'utf8')) : {};
   mcp.mcpServers = { ...mcp.mcpServers, 'next-devtools': { ...mcp.mcpServers?.['next-devtools'], ...mcpServer(platform) } };
 
-  // Validate all destinations before changing links or configuration.
   const links = skills.map(name => {
     const source = join(root, '.agents/skills', name);
     if (!existsSync(join(source, 'SKILL.md'))) throw new Error(`Missing skill: ${source}`);
@@ -54,7 +53,7 @@ export function setupAgents(root, platform = process.platform) {
   mkdirSync(join(root, '.claude/skills'), { recursive: true });
   for (const { source, target, stat } of links) {
     if (stat && existsSync(target) && realpathSync(target) === realpathSync(source)) continue;
-    if (stat) unlinkSync(target); // Remove only the link, never its destination.
+    if (stat) unlinkSync(target);
     symlinkSync(platform === 'win32' ? source : relative(dirname(target), source), target,
       platform === 'win32' ? 'junction' : 'dir');
   }

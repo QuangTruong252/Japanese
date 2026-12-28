@@ -1,5 +1,3 @@
-// node --test scripts/build-reading.test.mjs
-// Câu Nhật trong test lấy từ hội thoại bài 8 (web/src/data/n5/lessons/lesson-08.json), không tự bịa.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -11,7 +9,6 @@ import { checkDraft, computeCoverage, contentUnits, displayText, getTokenizer, g
 const ctx = { tokenizer: await getTokenizer(), source: loadSource() };
 const lines = ctx.source.lessons[7].dialogues[0].lines.slice(0, 4);
 
-// Draft hợp lệ dựng từ 4 lượt đầu: glossary lấy từ vocab qua chính contentUnits (cùng cách người soạn bắt đầu).
 function validDraft() {
   const sentences = lines.map((l, i) => ({ id: `t-${i + 1}`, jp: l.jp, vi: l.translation.vi }));
   const glossary = new Map();
@@ -221,7 +218,6 @@ test('đơn vị từ: cụm cố định, số + lượng từ, động từ tr
   assert.deepEqual(units('マイさんは 甲子園[こうしえん]へ 行[い]きました。', ['マイ']), ['name:マイ', 'name:甲子園', 'word:行きました']);
   assert.deepEqual(units('わあ、すごい 人[ひと]ですね。'), ['phrase:わあ、すごい 人ですね']);
   assert.deepEqual(units('いっしょに 行[い]きませんか。'), ['phrase:いっしょに', 'word:行きません']);
-  // こと nằm trong anchor mẫu ngữ pháp thì không đếm như từ vựng; ngoài mẫu vẫn là từ.
   const jp = '予約[よやく]する ことが できますか。';
   const at = displayText(jp).indexOf('ことが');
   assert.ok(units(jp, [], [[at, at + 12]]).includes('word:こと*'));
@@ -270,7 +266,6 @@ test('review: models/date bắt buộc, lớp not-applicable chỉ cho lớp 2/5
   assert.match(errorsOf(na).join('\n'), /chỉ được not-applicable/);
 });
 
-// Câu bên dưới copy nguyên văn từ hội thoại bài 5, 8, 9 trong lessons/*.json (displayText, không furigana).
 const rulesOf = (text) => new Map(grammarSignals(ctx.tokenizer, text).map((s) => [s.rule, s]));
 
 test('detector: trợ từ/từ vựng phổ biến của N5 được gắn cờ, ID gợi ý đều có thật trong lessons', () => {

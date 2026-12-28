@@ -23,7 +23,6 @@ test('parseReadingDisplay: bản lưu cũ chưa có speed/passageVoice giữ c�
   assert.deepEqual(parseReadingDisplay(old), { fontStep: 5, background: 'dark', font: 'gothic', speed: 1, passageVoice: 'female' });
 });
 
-/** Thay `window` toàn cục trong một test rồi trả lại như cũ. */
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 function stubWindow(t: TestContext, value: unknown) {
   Object.defineProperty(globalThis, 'window', { value, configurable: true });

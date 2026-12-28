@@ -34,7 +34,6 @@ test('knownTypes cộng byLesson[1..N], newCounts đếm loại chưa biết k�
 });
 
 test('lọc coverage ở biên: so sánh số nguyên, không làm tròn', () => {
-  // 9/10 = 90% đúng ngưỡng; 8/9 = 88,9% không đạt 89% dù làm tròn sẽ thành 89.
   const nine = passage('a', bucket({ 1: 9 }, 1));
   assert.equal(isReadingEligible(nine, scope(1, 90)), true);
   assert.equal(isReadingEligible(nine, scope(1, 91)), false);
@@ -112,7 +111,6 @@ test('resolveReadingScope: đã lưu thắng; chưa có thì lấy learnedThroug
   assert.equal(resolveReadingScope(null, 99), null);
 });
 
-/** Thay `window` toàn cục trong một test rồi trả lại như cũ. */
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 function stubWindow(t: TestContext, value: unknown) {
   Object.defineProperty(globalThis, 'window', { value, configurable: true });
@@ -166,6 +164,5 @@ test('tìm bài đọc: tên nhân vật chỉ khớp bài có nhân vật; từ
   const tanaka = found('tanaka');
   assert.ok(tanaka.length > 0 && tanaka.length < READING_PASSAGES.length);
   assert.ok(!tanaka.includes('reading-p-directions-home'));
-  // "ca" → か và "na" → な có trong gần như mọi bài; chỉ được khớp theo chữ Việt/Latin.
   for (const q of ['ca', 'na', 'to']) assert.ok(found(q).length < READING_PASSAGES.length, q);
 });

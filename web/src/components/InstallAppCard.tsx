@@ -6,7 +6,6 @@ import { SectionHeader } from '@/components/PaperKit';
 import { ActionRow } from '@/components/settings/ActionRow';
 import { SettingsGroup } from '@/components/settings/SettingRow';
 
-// Hướng dẫn bằng chữ, không dùng beforeinstallprompt (không có trên Safari iOS).
 const noop = () => () => {};
 function isStandalone() {
   return (
@@ -22,7 +21,6 @@ function isIOS() {
 export function InstallAppCard() {
   const headingId = useId();
   const [open, setOpen] = useState(false);
-  // Server và lần render đầu coi như đã cài để không nháy khối rồi ẩn.
   const standalone = useSyncExternalStore(noop, isStandalone, () => true);
   const ios = useSyncExternalStore(noop, isIOS, () => false);
   if (standalone) return null;

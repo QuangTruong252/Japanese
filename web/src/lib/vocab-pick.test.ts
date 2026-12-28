@@ -11,7 +11,6 @@ test('orderForPicking: chưa học lên trước, giữ thứ tự trong bài, k
   assert.deepEqual(ids(orderForPicking(input)), [1, 3, 0, 2]);
   assert.deepEqual(ids(input), [0, 1, 2, 3]);
 
-  // Hoàn tác sau khi đồng bộ còn để lại mục ôn trống: từ đó vẫn phải đứng cùng nhóm từ mới.
   const undone = { id: 9, reviewItem: { fsrsCard: { reps: 0 } } };
   assert.deepEqual(ids(orderForPicking([entry(0, true), undone])), [9, 0]);
 });

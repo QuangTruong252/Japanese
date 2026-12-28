@@ -20,12 +20,9 @@ import type { VocabEntry } from './vocab-shared';
 
 const FACE =
   'relative col-start-1 row-start-1 flex min-h-[26rem] min-w-0 flex-col rounded-xl border border-border bg-card [backface-visibility:hidden] [-webkit-backface-visibility:hidden]';
-// Lớp phủ bắt chạm/Enter/Space để lật; nội dung bên dưới không bắt chuột, nút con nổi lên trên (z-20).
 const FLIP_OVERLAY =
   'absolute inset-0 z-10 cursor-pointer rounded-xl border-0 bg-transparent p-0 outline-none focus-visible:ring-3 focus-visible:ring-ring';
 
-// Cụm dài nhất (giữa hai dấu cách) không được ngắt, nên cỡ chữ phải co theo nó để vừa mặt thẻ ở 360 px
-// (còn ~294 px mặt trước, ~286 px mặt sau; chữ Nhật toàn chiều rộng = 1em/ký tự).
 function wordSizeClass(surface: string, tiers: readonly (readonly [number, string])[], fallback: string) {
   const longest = Math.max(...surface.split(/\s+/).map((part) => [...part].length));
   return tiers.find(([max]) => longest <= max)?.[1] ?? fallback;
@@ -145,7 +142,6 @@ export function VocabCard({
   onSwipeEnd,
 }: {
   entry: VocabEntry;
-  /** Chỉ truyền khi chắc chắn từ chưa học: gợi ý làm lần ôn dễ giả tạo. */
   clues?: HanvietClue[];
   trap?: string;
   revealed: boolean;

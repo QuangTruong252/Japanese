@@ -17,11 +17,8 @@ import type { MapProps } from './types';
 import { TopBar, pillLink, useWide } from './shared';
 
 export type MapScreenProps = MapProps & {
-  /** Có khi đã tham gia mà chưa tới ngày bắt đầu. */
   startsOn?: Day;
-  /** Tranh nhỏ từng chặng. Thiếu thì dùng icon đúng chủ đề chặng. */
   art?: Partial<Record<PhaseId, IllustrationAsset>>;
-  /** Cụm sách, trà, hoa cạnh tiêu đề. Thiếu thì chỉ còn tiêu đề (từ lg có cành hoa trang trí). */
   headerArt?: IllustrationAsset;
   backHref?: string;
   settingsHref?: string;
@@ -81,7 +78,6 @@ export function RoadmapMap({
 }: MapScreenProps) {
   const wide = useWide();
   const weeks = totalWeeks(phases);
-  // Thu gọn chỉ có nghĩa trên mobile: trang phải của bản rộng luôn cần một chặng.
   const openId = wide ? expanded ?? initialPhase(null, current, phases) : expanded;
   const shown = phases.find(p => p.id === openId) ?? phases[0];
   const detailId = 'phase-detail';
@@ -121,7 +117,6 @@ export function RoadmapMap({
 
   const cards = (
     <ol className="relative mt-6 space-y-2">
-      {/* Đường nối mốc: bắt đầu ở tâm mốc 1, dừng ở cờ đích. */}
       <span aria-hidden="true" className="absolute top-11 bottom-10 left-5 w-px bg-border" />
       {phases.map((phase, i) => {
         const copy = PHASE_COPY[phase.id];
@@ -155,7 +150,6 @@ export function RoadmapMap({
                 onClick={() => onExpand(open && !wide ? null : phase.id)}
                 className={cn(
                   'flex min-h-[5.5rem] w-full items-center gap-3 rounded-2xl p-3 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring lg:gap-2',
-                  // Bản rộng: tô chặng đang hiện ở trang phải, vì mũi tên không đổi chiều như trên mobile.
                   open && wide ? 'bg-accent' : 'hover:bg-muted/40',
                 )}
               >

@@ -18,11 +18,8 @@ function Tool({ pressed, onClick, children }: { pressed?: boolean; onClick: () =
   );
 }
 
-/** Nghe · Tra từ · Ẩn/Hiện dịch; nằm ở đáy cố định, trên panel câu hỏi. Không có giọng ja-JP thì ẩn nút nghe (nút chết tệ hơn không có nút). */
 export function ReadingToolbar({ lines, rate, lookup, onLookup, showVi, onShowVi }: {
-  /** Phát lần lượt từng câu; câu không có mp3 thì đọc bằng giọng trình duyệt. */
   lines: { source: ClipSource; id: string; text: string }[];
-  /** Tốc độ đọc theo cài đặt đọc. */
   rate: number;
   lookup: boolean;
   onLookup: () => void;

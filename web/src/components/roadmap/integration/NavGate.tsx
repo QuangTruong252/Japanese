@@ -10,10 +10,6 @@ import { cn } from '@/lib/utils';
 const ITEMS = [{ href: '/', label: 'Hôm nay' }, { href: '/lo-trinh', label: 'Lộ trình' }];
 const link = 'flex min-h-11 flex-1 items-center justify-center rounded-lg px-3 text-sm font-medium text-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring md:flex-none md:justify-start';
 
-/**
- * Thanh điều hướng của bản thử: chỉ các đích đã cách ly (mang scenario) và Thoát. Menu thật, tìm kiếm và đếm
- * thẻ đến hạn không được dựng nên bản thử không lộ URL thật và không đọc dữ liệu học thật.
- */
 function PreviewNav({ scenario }: { scenario: Parameters<typeof scopeHref>[1] | null }) {
   return (
     <nav
@@ -43,7 +39,6 @@ function Gate({ nav, search }: { nav: ReactNode; search: ReactNode }) {
   return <>{nav}{search}</>;
 }
 
-/** Chọn khung điều hướng của app: bình thường là menu thật, có `scenario` (ngoài production) là thanh của bản thử. */
 export function NavGate({ nav, search }: { nav: ReactNode; search: ReactNode }) {
   return <Suspense fallback={<>{nav}{search}</>}><Gate nav={nav} search={search} /></Suspense>;
 }
@@ -69,10 +64,6 @@ function ContentGuard({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-/**
- * Chặn trước khi dựng trang thật khi link có `scenario` nhưng route chưa cách ly hoặc query sai/trùng (kể cả mở thẳng
- * hay reload). Ngoài production, lúc chưa biết query thì không dựng gì để trang thật không kịp đọc dữ liệu thật.
- */
 export function ContentGate({ children }: { children: ReactNode }) {
   return <Suspense fallback={previewAllowed() ? null : children}><ContentGuard>{children}</ContentGuard></Suspense>;
 }

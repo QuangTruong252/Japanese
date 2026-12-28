@@ -3,7 +3,6 @@ import { computeReadingCoverage } from './reading-data.ts';
 import { formatOptionalBrackets, stripFurigana } from './japanese.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 
-/** `lesson:wordId` của toàn bộ từ vựng N5, để kiểm `ref`/`vocabRef`. */
 export async function allVocabIds(): Promise<Set<string>> {
   const lists = await Promise.all(Array.from({ length: 25 }, (_, i) => loadVocab(i + 1)));
   return new Set(lists.flatMap((words, i) => words.map((word) => `${i + 1}:${word.id}`)));
@@ -16,10 +15,6 @@ const anchorOf = (sentenceId: string, jp: string, text: string): ReadingAnchor =
   return { sentenceId, start, end: start + text.length, text };
 };
 
-/**
- * Bài hội thoại tối thiểu từ nguyên văn `l10-heya` (bài 10): câu Nhật và bản dịch lấy từ dữ liệu bài học,
- * chỉ câu hỏi, giải thích và glossary là nội dung soạn cho kiểm thử.
- */
 export async function makeDialogueFixture(): Promise<ReadingPassage> {
   const lesson = await loadLesson(10);
   const dialogue = lesson.dialogues!.find((d) => d.id === 'l10-heya')!;

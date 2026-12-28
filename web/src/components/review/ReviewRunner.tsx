@@ -64,9 +64,7 @@ export interface ReviewRunnerProps {
   allPoolQuestions?: QuestionItem[];
   availableAudioKeys?: Set<string>;
   dailyNewLimit?: number;
-  /** Nháp đã trả lời hết, chỉ còn chốt (reload hoặc lỗi ghi lần trước): vào thẳng màn lưu, không hỏi lại. */
   resumeCommit?: boolean;
-  /** Phiên của một việc Lộ trình: ghi nguyên tử qua cầu, nháp riêng, không đụng nháp tự do. */
   roadmap?: { admission: Admission; bridge: RoadmapBridge };
 }
 
@@ -102,13 +100,11 @@ export function ReviewRunner({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveConflict, setSaveConflict] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
-  // Focus mặc định của dialog thoát nằm ở nút đầu tiên ("Bỏ phiên"); Esc rồi Space sẽ xóa phiên. Đặt focus vào nút an toàn.
   const keepGoingRef = useRef<HTMLButtonElement>(null);
   const [nextBatchPlan, setNextBatchPlan] = useState<NextBatchPlanResult | null>(null);
   const [roadmapLeft, setRoadmapLeft] = useState(0);
   const homeHref = roadmap ? '/' : '/on-tap';
 
-  // Nháp giữa phiên: Lộ trình giữ riêng theo lần tham gia và resumeKey; phiên tự do giữ nháp chung.
   const persistDraft = useCallback((index: number, results: AnswerResult[], pendingCommit = false): boolean => {
     const draft = {
       version: PRACTICE_DRAFT_VERSION,
@@ -133,7 +129,6 @@ export function ReviewRunner({
   const saveOnceRef = useRef(createOnce<void>());
   const savedSessionRef = useRef<PracticeSession | null>(null);
 
-  // Đo thời gian làm bài của từng câu không tính lúc tạm dừng
   const questionActiveMsRef = useRef<number>(0);
   const lastResumeTimeRef = useRef<number | null>(null);
 
@@ -173,7 +168,6 @@ export function ReviewRunner({
     startQuestionTimer();
   }, [startQuestionTimer]);
 
-  // Đồng hồ tổng phiên: dừng cả khi dialog thoát đang mở
   useEffect(() => {
     if (isFinished || isPaused || answered || exitDialogOpen) return;
     const timer = setInterval(() => {
@@ -199,13 +193,11 @@ export function ReviewRunner({
     const map = new Map<string, number>();
     for (const q of questions) {
       map.set(q.targetId, targetLesson(q));
-      // Câu ghép cặp chấm từng cặp: mỗi cặp cũng cần bài của nó khi tạo lịch ôn mới.
       for (const pair of q.pairs ?? []) if (!map.has(pair.targetId)) map.set(pair.targetId, q.lesson);
     }
     return map;
   }, [questions]);
 
-  // Ghi kết quả vào Dexie (nguyên tử) và tính toán chính xác lô tiếp theo (hàm thuần)
   const saveResults = useCallback(
     async (resultsToSave: AnswerResult[]) => {
       setSaveError(null);
@@ -226,7 +218,6 @@ export function ReviewRunner({
             if (roadmap) {
               const saved = await roadmap.bridge.commitDue(roadmap.admission, input);
               if (!saved.ok) {
-                // Thử lại cùng yêu cầu không giải được xung đột, nên nút Thử lại chuyển thành tải lại trang.
                 setSaveConflict(saved.code === 'conflict');
                 throw new Error(
                   saved.code === 'conflict'
@@ -252,11 +243,8 @@ export function ReviewRunner({
             setNextReviewLine(describeNextReviews(reviewItems.map((r: ReviewItem) => r.dueAt), now));
           }
 
-          // Việc Lộ trình tự chốt: lô kế do Hôm nay quyết định, không tính lô ôn tự do ở đây.
           if (roadmap) return;
 
-          // Tính toán lô tiếp theo bằng resolveNextBatchPlan
-          // (khớp 100% logic useDueQueue/planReviewBatch, tính cả newTargetIds và lọc audio/câu hỏi hợp lệ)
           const allItems = await db.reviewItems.toArray();
           const nextPlan = resolveNextBatchPlan({
             allReviewItems: allItems,
@@ -331,7 +319,6 @@ export function ReviewRunner({
       if (shouldSaveDraftOnAnswer(currentIndex, questions.length)) {
         persistDraft(currentIndex + 1, nextResults);
       } else if (roadmap) {
-        // Câu cuối của việc Lộ trình: giữ đủ kết quả ở trạng thái chờ chốt để reload hoặc lỗi ghi không mất gì.
         persistDraft(currentIndex, nextResults, true);
       }
     },
@@ -376,7 +363,6 @@ export function ReviewRunner({
     allResults,
   ]);
 
-  // Phím tắt: Escape mở dialog thoát, Space sang câu tiếp khi đã trả lời
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -411,7 +397,6 @@ export function ReviewRunner({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [answered, exitDialogOpen, isFinished, isPaused, pauseQuestionTimer, handleNext]);
 
-  // Câu sai và câu trả lời theo từng câu (một từ có thể nằm ở nhiều câu)
   const { incorrectQuestions, userAnswers, matchingMistakes } = useMemo(
     () => summarizeIncorrect(questions, allResults),
     [questions, allResults],
@@ -424,7 +409,6 @@ export function ReviewRunner({
       return;
     }
     const resumeIndex = answered ? currentIndex + 1 : currentIndex;
-    // Không điều hướng khi nháp chưa lưu được: rời đi lúc này là mất tiến độ mà người học tưởng đã lưu.
     if (!persistDraft(resumeIndex, allResults)) {
       setExitError('Chưa lưu được tiến độ vào máy (bộ nhớ có thể đã đầy). Phiên vẫn còn ở đây, hãy làm tiếp hoặc thử lưu lại.');
       if (!answered && !isPaused) resumeQuestionTimer();
@@ -448,7 +432,6 @@ export function ReviewRunner({
     }
   };
 
-  // Nháp chờ chốt: tự thử ghi lại ngay khi vào, cùng kết quả và cùng dấu vân tay lần trước.
   const resumedRef = useRef(false);
   useEffect(() => {
     if (!isFinished || !resumeCommit || resumedRef.current) return;
@@ -456,7 +439,6 @@ export function ReviewRunner({
     void saveResults(allResults);
   }, [isFinished, resumeCommit, saveResults, allResults]);
 
-  // Màn hình kết quả sau khi hoàn thành lô ôn (Finding 7)
   if (isFinished) {
     const displaySession: PracticeSession =
       savedSession ?? summarizeSession(config, allResults, sessionDuration);
@@ -522,7 +504,6 @@ export function ReviewRunner({
           />
         );
       case 'matching':
-        // Chỉ việc Lộ trình dựng câu ghép cặp (từng cặp là một mục nợ); ôn tự do đã lọc dạng này khỏi lô.
         return (
           <QuestionMatching
             key={currentQuestion.id}
@@ -550,7 +531,6 @@ export function ReviewRunner({
   return (
     <SessionShell>
       {exitError && <p role="alert" className="px-4 py-2 text-sm text-destructive">{exitError}</p>}
-      {/* Thông báo tiếp cận cho Screen Reader */}
       <div role="status" className="sr-only">
         {`Câu ${currentIndex + 1} trên ${questions.length}`}
       </div>
@@ -584,9 +564,7 @@ export function ReviewRunner({
           <PauseLayer title="Đang tạm dừng phiên ôn tập" resumeLabel="Tiếp tục ôn" onResume={togglePause} />
         )}
 
-        {/* Chỉ vùng câu hỏi cuộn khi tràn; khối phản hồi luôn nằm dưới cùng */}
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden py-2">
-          {/* Tạm dừng: câu vẫn mounted để giữ chữ đang gõ; inert chặn focus và chạm xuyên lớp phủ */}
           <section
             aria-label="Nội dung câu hỏi"
             key={currentQuestion.id}
@@ -608,7 +586,6 @@ export function ReviewRunner({
         )}
       </div>
 
-      {/* Hộp thoại xác nhận thoát phiên */}
       <AlertDialog open={exitDialogOpen} onOpenChange={setExitDialogOpen}>
         <AlertDialogContent initialFocus={keepGoingRef}>
           <AlertDialogHeader>
@@ -617,7 +594,6 @@ export function ReviewRunner({
               Bạn có thể lưu lại tiến độ để ôn tiếp sau, hoặc bỏ phiên để xóa tiến trình dở.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          {/* Bỏ phiên tách khỏi cặp chính: cuối cột trên mobile, sát trái trên desktop */}
           <AlertDialogFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button
               type="button"

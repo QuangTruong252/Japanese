@@ -12,26 +12,16 @@ import { useDueClock } from '@/lib/use-due-clock';
 import { useQuestionPool } from '@/lib/use-question-pool';
 import type { ExerciseType, PracticeConfig, QuestionItem, ReviewItem } from '@/types';
 
-/**
- * Phiên ôn không cho người học chọn dạng bài: lấy hết. `filterExercises` tự loại `matching`
- * ở `mode: 'due'` vì một lượt ghép cặp gom nhiều mục tiêu khác hạn ôn.
- */
 const ALL_EXERCISE_TYPES: ExerciseType[] = ['mc', 'matching', 'cloze', 'reorder', 'listening'];
 
 export interface DueQueue {
   loading: boolean;
-  /** Không tải được dữ liệu bài: khác với "không có mục nào", không được chốt phiên rỗng. */
   error: boolean;
   retry: () => void;
-  /** Mốc "bây giờ" dùng chung cho mọi phép so hạn ôn của trang. */
   now: Date;
-  /** Mục đến hạn của lô này, quá hạn lâu nhất xếp trước. */
   dueItems: ReviewItem[];
-  /** Mục đến hạn còn lại sau lô này — ôn ở lô sau. */
   remainingDue: number;
-  /** Mục tiêu mới của lô: chỉ lấp chỗ trống, đã cắt theo hạn mức còn lại. */
   newTargetIds: string[];
-  /** Tập mục tiêu của phiên ôn = đến hạn + mới, tối đa một lô. */
   sessionTargetIds: Set<string>;
   reviewBatchSize: number;
   newLoadedToday: number;
@@ -42,31 +32,19 @@ export interface DueQueue {
   learnedLessons: number[];
   questions: QuestionItem[];
   config: PracticeConfig;
-  /** Tổng số mục đến hạn hiện tại trong cơ sở dữ liệu (tất cả các lô). */
   totalDueCount: number;
-  /** Số bản ghi đang chờ đồng bộ lên máy chủ. */
   pendingSyncCount: number;
 }
 
-/**
- * Hàng đợi ôn tập hôm nay. Cả `/on-tap` lẫn `/on-tap/phien` dùng chung hook này để hai màn
- * không bao giờ tính ra hai con số khác nhau.
- */
 export function useDueQueue(): DueQueue {
   const now = useDueClock();
 
   const snapshot = useLiveQuery(async () => {
-    // loadSettings đọc localStorage. Callback của useLiveQuery chỉ chạy phía client nên
-    // không lệch hydrate, và không phải gọi setState trong effect.
     const { dailyNewLimit, reviewBatchSize, learnedThroughLesson } = loadSettings();
 
     const startToday = startOfLocalDay(now);
-    // createdAt là chuỗi ISO: so chuỗi với chuỗi. So chuỗi với Date luôn ra false.
     const startTodayIso = startToday.toISOString();
 
-    // ponytail: đọc cả bảng một lần rồi lọc trong JS. Cần trường `lesson` (không nằm trong
-    // index nào) cùng bốn con số khác; một lần đọc rẻ hơn bốn truy vấn. Bảng bị chặn trần bởi
-    // dailyNewLimit (mặc định 20 mục/ngày). Quay lại truy vấn index `dueAt` nếu vượt ~10k dòng.
     const all = await db.reviewItems.toArray();
     const pendingSyncCount = await db.pendingSync.count();
 

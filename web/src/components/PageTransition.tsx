@@ -4,12 +4,6 @@ import { useLayoutEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { navDirection } from '@/lib/nav-direction';
 
-// Chuyển trang: trang mới trượt/mờ vào ngay trên DOM thật, không chụp ảnh
-// như View Transitions (Safari iOS chụp @3x rồi đóng băng trang nên thấy khựng). Key theo pathname
-// để mỗi lần đổi trang gắn lại DOM và chạy lại animation; đổi query không kích hoạt. Wrapper là
-// `display: contents` nên không đổi layout; animation đặt lên phần tử gốc của trang (CSS
-// `.page-enter > *`) để màn `fixed inset-0` không bị transform của wrapper kéo lệch.
-// Hướng trượt đặt vào --nav-dir trong layout effect, trước khi trình duyệt vẽ khung đầu.
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const prev = useRef(pathname);
@@ -23,12 +17,10 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     }
     prev.current = pathname;
 
-    // Hash từ URL/search có thể đến trước phần bài được stream. Shell cuộn riêng,
-    // nên không dựa vào scroll của window; đợi đúng mục rồi cuộn một lần.
     const scrollToHash = () => {
       if (!window.location.hash) return true;
       let id = window.location.hash.slice(1);
-      try { id = decodeURIComponent(id); } catch { /* Giữ nguyên hash malformed. */ }
+      try { id = decodeURIComponent(id); } catch {  }
       const target = document.getElementById(id);
       if (!target) return false;
       target.scrollIntoView({ block: 'start', behavior: 'instant' });

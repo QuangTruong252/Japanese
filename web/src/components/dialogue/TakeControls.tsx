@@ -16,7 +16,6 @@ const ERROR_TEXT: Record<TakeError, string> = {
   empty: 'Chưa thu được tiếng, thử lại.',
 };
 
-/** URL chỉ sống trong lúc phát, nên thu lại, đổi vai hay rời màn không để sót URL nào phải thu hồi. */
 const playTake = (take: Blob) => {
   const url = URL.createObjectURL(take);
   return playUrl(url).finally(() => URL.revokeObjectURL(url));
@@ -35,7 +34,6 @@ function PlayButton({ label, play, line }: { label: string; play: () => Promise<
       onClick={() => {
         if (playing) return stopClip();
         setPlaying(true);
-        // Âm khác chen vào cũng kết thúc lần phát này, nên nút tự trở lại.
         void play().then(() => setPlaying(false));
       }}
     >
@@ -44,10 +42,6 @@ function PlayButton({ label, play, line }: { label: string; play: () => Promise<
   );
 }
 
-/**
- * Phát giọng mình rồi giọng mẫu; bị dừng giữa chừng thì không phát tiếp giọng mẫu.
- * `line` là số câu khi nút nằm dưới bong bóng, để trình đọc màn hình phân biệt các nút cùng tên.
- */
 export function CompareButton({ take, playSample, line }: { take: Blob; playSample: () => Promise<boolean>; line?: number }) {
   return <PlayButton label="So với mẫu" line={line} play={async () => (await playTake(take)) && playSample()} />;
 }
@@ -58,11 +52,9 @@ function Elapsed() {
     const timer = setInterval(() => setSeconds((value) => value + 1), 1000);
     return () => clearInterval(timer);
   }, []);
-  // Ẩn khỏi trình đọc màn hình để tên nút không đổi mỗi giây.
   return <span aria-hidden="true" className="tabular-nums">{formatDuration(seconds)}</span>;
 }
 
-/** Các nút nằm cùng hàng flex-wrap với nút "Hiện câu" của nơi gọi. */
 export function TakeControls({
   mic,
   take,
@@ -74,7 +66,6 @@ export function TakeControls({
   mic: MicState;
   take?: Blob;
   error: TakeError | null;
-  /** Bỏ trống khi máy không phát được giọng mẫu của câu. */
   playSample?: () => Promise<boolean>;
   onRecord: () => void;
   onStop: () => void;
@@ -82,7 +73,6 @@ export function TakeControls({
   const ready = mic === 'idle' ? take : undefined;
   return (
     <>
-      {/* Thu, Chờ và Dừng là một phần tử, kể cả lúc khóa, để bàn phím và trình đọc không mất chỗ đứng. */}
       <Button
         type="button"
         size="quiz"
@@ -92,7 +82,6 @@ export function TakeControls({
         focusableWhenDisabled
         aria-label={ready ? 'Thu lại' : undefined}
         onClick={(event) => {
-          // Nhấp đúp vào Thu không được dừng ngay bản vừa mở, nhấp đúp vào Dừng không được thu lại.
           if (event.detail > 1) return;
           if (mic === 'recording') onStop();
           else onRecord();

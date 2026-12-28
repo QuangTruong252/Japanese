@@ -4,8 +4,8 @@ import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import { availableTranslationSentences, isTranslationMatch, keywordChecks, normalizeVietnamese, selectTranslationItems, translationHint, translationSentence } from './translation.ts';
 import { LAST_LESSON } from './lesson-range.ts';
 
-const bread = translationSentence('g-l06-o-transitivo-0')!; // パンを 食[た]べます。 / Tôi ăn bánh mì.
-const santos = translationSentence('g-l01-ja-arimasen-0')!; // サントスさんは 学生[がくせい]じゃありません。 / Anh Santos không phải là sinh viên.
+const bread = translationSentence('g-l06-o-transitivo-0')!;
+const santos = translationSentence('g-l01-ja-arimasen-0')!;
 const lcg = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 
 test('selection stays inside the learned range, never repeats, and clamps to the pool', () => {
@@ -67,7 +67,6 @@ test('key ideas: jp→vi matches case-insensitively on whole words, vi→jp acce
   assert.deepEqual(keywordChecks('パンを たべます', bread, 'vi-jp').map((k) => k.hit), [true, true]);
   assert.deepEqual(keywordChecks('パンを食べます', bread, 'vi-jp').map((k) => k.hit), [true, true]);
   assert.deepEqual(keywordChecks('', bread, 'vi-jp').map((k) => k.hit), [false, false]);
-  // て chỉ là đuôi của あるいて, không phải "tay"; viết chữ Hán 手 thì vẫn ✓.
   const hand = translationSentence('v-l07-te')!;
   assert.deepEqual(keywordChecks('えきから あるいて かえります。', hand, 'vi-jp').map((k) => k.hit), hand.keywords.map(() => false));
   assert.equal(keywordChecks('手を あらいます。', hand, 'vi-jp')[0]!.hit, true);

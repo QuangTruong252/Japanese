@@ -7,19 +7,15 @@ export const READING_SPEEDS = [0.75, 0.9, 1, 1.1] as const;
 export const PASSAGE_VOICES = ['female', 'male'] as const;
 
 export interface ReadingDisplay {
-  /** Cỡ chữ 5 nấc, 3 là mặc định. */
   fontStep: 1 | 2 | 3 | 4 | 5;
   background: (typeof READING_BACKGROUNDS)[number];
   font: (typeof READING_FONTS)[number];
-  /** Tốc độ mọi âm thanh trong Luyện đọc. */
   speed: (typeof READING_SPEEDS)[number];
-  /** Giọng đọc bài đoạn văn; hội thoại luôn theo giọng từng vai. */
   passageVoice: (typeof PASSAGE_VOICES)[number];
 }
 
 export const DEFAULT_READING_DISPLAY: ReadingDisplay = { fontStep: 3, background: 'auto', font: 'mincho', speed: 1, passageVoice: 'female' };
 
-/** Validate cả object: một trường sai thì dùng mặc định cho cả bộ, không nhặt từng phần. Trường thêm sau (speed, passageVoice) thiếu trong bản lưu cũ thì lấy mặc định, các trường cũ giữ nguyên. */
 export function parseReadingDisplay(raw: string | null): ReadingDisplay {
   try {
     const c = JSON.parse(raw ?? '') as Record<string, unknown> | null;
@@ -31,12 +27,10 @@ export function parseReadingDisplay(raw: string | null): ReadingDisplay {
       return { fontStep: c.fontStep as ReadingDisplay['fontStep'], background: c.background as ReadingDisplay['background'], font: c.font as ReadingDisplay['font'], speed: speed as ReadingDisplay['speed'], passageVoice: passageVoice as ReadingDisplay['passageVoice'] };
     }
   } catch {
-    // JSON hỏng: dùng mặc định.
   }
   return DEFAULT_READING_DISPLAY;
 }
 
-/** Chỉ ảnh hưởng vùng đọc, không đổi theme hay cài đặt chung của app. */
 export function loadReadingDisplay(): ReadingDisplay {
   try {
     return parseReadingDisplay(window.localStorage.getItem(READING_DISPLAY_KEY));
@@ -45,7 +39,6 @@ export function loadReadingDisplay(): ReadingDisplay {
   }
 }
 
-/** Trả false khi localStorage lỗi; cài đặt vẫn áp dụng trong phiên hiện tại. */
 export function saveReadingDisplay(display: ReadingDisplay): boolean {
   try {
     window.localStorage.setItem(READING_DISPLAY_KEY, JSON.stringify({ version: 1, ...display }));

@@ -12,7 +12,6 @@ import { defaultDraft, type EnrollJoin } from '@/lib/roadmap-main';
 import { draftStorage } from './storage';
 import { Week0Entry } from '@/components/roadmap/week0/Week0Today';
 
-/** /lo-trinh/bat-dau: xem thử tuần 1 và xác nhận. Chỉ lần xác nhận mới ghi. */
 export function EnrollRoute() {
   const env = useRoadmapEnv();
   const { plan, today } = env;
@@ -21,7 +20,6 @@ export function EnrollRoute() {
   const [draft] = useState<SettingsDraft>(() => loadDraft(draftStorage(env.preview), defaultDraft(plan.start)));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Failure | null>(null);
-  // Cùng một lần đăng ký giữ nguyên mã qua các lần thử lại, nếu không lỗi lưu có thể tạo hai lộ trình.
   const ids = useRef<{ enrollmentId: string; requestId: string } | null>(null);
   const sending = useRef(false);
 

@@ -40,7 +40,6 @@ export function ComprehensionRunner({ id }: { id: string }) {
   );
 }
 
-/** Phiên dở từ bản dữ liệu cũ không mở lại được (mục/đáp án có thể đã đổi): thay bằng phiên mới của cùng bài. */
 function RenewSession({ session }: { session: ComprehensionSession }) {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
@@ -68,7 +67,6 @@ function SessionView({ session }: { session: ComprehensionSession }) {
   const [busy, setBusy] = useState(false);
   const total = session.items.length;
   const backHref = comprehensionBackHref(session);
-  // Rời trang: dừng âm thanh đang phát.
   useEffect(() => stopClip, []);
 
   const run = useCallback(async (action: Parameters<typeof updateComprehension>[2]) => {
@@ -124,9 +122,7 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
   const nextButton = useRef<HTMLButtonElement>(null);
   const { lines, failed } = useComprehensionLines(item);
   const heading = useRef<HTMLHeadingElement>(null);
-  // Câu mới: đưa focus lên đề bài để người dùng bàn phím không bị rơi về đầu trang khi nút "Câu tiếp" biến mất.
   useEffect(() => { heading.current?.focus(); }, []);
-  // Sau khi trả lời: focus nút tiếp, thử lại khi nút hết bị khóa vì đang lưu.
   const answered = !!answer;
   useEffect(() => {
     if (answered && !busy) nextButton.current?.focus();
@@ -142,7 +138,6 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 pb-4 md:max-w-[760px]">
           <div className="relative flex flex-col gap-2 pr-24 pt-1">
             <Accent kind="sprig-right" className="-top-3 right-0 block w-24" />
-            {/* Cả khối chừa chỗ bên phải cho cành hoa: đề bài dài xuống dòng cũng không bị đè. */}
             <p className="flex items-center gap-2 font-serif text-sm font-bold italic text-primary">
               <Headphones className="size-5 shrink-0" aria-hidden="true" />
               {comprehensionInstruction(item)}
@@ -165,7 +160,6 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
               <p role="status" className={cn('flex items-start gap-2 text-lg font-semibold', correct ? 'text-success' : 'text-destructive')}>
                 {correct ? <Check className="mt-0.5 size-6 shrink-0 stroke-[2.5]" aria-hidden="true" /> : <X className="mt-0.5 size-6 shrink-0 stroke-[2.5]" aria-hidden="true" />}
                 {correct ? 'Đúng rồi' : (
-                  // Nhãn không gãy giữa chừng; đáp án dài không vừa cạnh nhãn thì xuống dòng dưới nhãn.
                   <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
                     <span className="whitespace-nowrap">Chưa đúng. Đáp án:</span>
                     <span className="min-w-0"><CorrectAnswerText item={item} /></span>

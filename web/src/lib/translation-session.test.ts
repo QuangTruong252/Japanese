@@ -131,7 +131,6 @@ test('tick checkpoint stores only elapsed time, never lowers it, and never overw
   assert.equal(ticked.elapsedSec, 120);
   assert.deepEqual({ ...ticked, elapsedSec: 0, updatedAt: s.updatedAt }, { ...s, elapsedSec: 0 });
   assert.equal(act(ticked, 0, { type: 'tick' }, 90), ticked);
-  // Tab cũ gửi tick của câu trước sau khi tab khác đã sang câu sau: bỏ qua.
   s = act(act(s, 0, { type: 'confirm', correct: true }), 0, { type: 'next' }, 130);
   assert.equal(act(s, 0, { type: 'tick' }, 500), s);
 });

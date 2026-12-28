@@ -14,7 +14,6 @@ export default function ReferenceTablesIndexPage() {
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 md:pb-12 lg:max-w-[1200px] lg:px-8">
-      {/* Mobile: danh sách bảng. Từ md: sách mở với bảng đầu tiên, bảng khác chọn bằng chip/mục lục */}
       <div className="space-y-6 md:hidden">
         <PageTitle title="Bảng tham chiếu" meta="10 bảng" back={{ href: '/hoc/tra-cuu', label: 'Tra cứu' }} />
 

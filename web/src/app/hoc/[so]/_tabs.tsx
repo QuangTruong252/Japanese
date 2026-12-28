@@ -50,10 +50,8 @@ const TAB_LABELS: { value: TabValue; label: string }[] = [
   ...(AUDIO_IMPORT_ENABLED ? [{ value: 'nghe' as const, label: 'Nghe' }] : []),
 ];
 
-// Chừa chỗ cho các thanh dính (quay lại 44 px, tab ~68 px, thêm dải từ vựng ~44 px) để đích cuộn không bị che.
 const VOCAB_TARGET = 'scroll-mt-40';
 
-/** Đích cuộn chờ sau commit: phần tử theo id (null = đầu thanh tab) hoặc đầu panel đang hiện khi thanh dính. */
 type PendingScroll = { id: string | null } | 'panel';
 
 function InlineRuby({ text }: { text: string }) {
@@ -83,7 +81,6 @@ function VocabBadges({ w }: { w: VocabWord }) {
   );
 }
 
-// Lọc chỉ có ở md trở lên: ẩn bằng CSS để mobile giữ nguyên và neo hội thoại vẫn có trong DOM.
 function VocabItem({
   w,
   view,
@@ -124,7 +121,6 @@ function VocabItem({
 
   if (view === 'grid') {
     const wordEm = w.illustration ? 0 : maxFuriganaWordEm(w.word);
-    // Cụm dài (câu chào, câu hỏi) co trong một cột sẽ nhỏ quá khó đọc, nên cho chiếm hai cột.
     const wide = wordEm > 6;
     return (
       <div
@@ -150,9 +146,6 @@ function VocabItem({
               className="size-full object-cover"
             />
           ) : (
-            // Cụm không ngắt được, nên co cỡ chữ theo bề rộng ô thay vì cắt chữ. cqi phải đặt ở phần tử con:
-            // trên chính container nó tính theo khung nhìn.
-            // pb-12 chừa chỗ cho nút loa ở góc dưới để chữ không bị đè.
             <div className="@container flex size-full items-center justify-center px-2 pb-12 pt-2 text-center text-foreground">
               <span style={{ fontSize: `min(1.5rem, ${(100 / Math.max(1, wordEm)).toFixed(2)}cqi)` }}>
                 <Furigana text={w.word} className="jp-display font-bold" />
@@ -298,13 +291,11 @@ export function LessonTabs({
 }: {
   vocab: VocabWord[];
   grammar: ReactNode;
-  /** Id các điểm ngữ pháp của bài, để đổi link cũ `#grammar-<id>` sang trang điểm */
   grammarIds: string[];
   kanji?: ReactNode;
   listening?: ReactNode;
   lessonNum: number;
   dialogues: Dialogue[];
-  /** vocabId → neo câu hội thoại đầu tiên dùng từ đó */
   vocabAnchors: Record<string, string>;
 }) {
   const router = useRouter();
@@ -313,7 +304,6 @@ export function LessonTabs({
     (t) => (t.value !== 'hoi-thoai' || hasDialogues) && (t.value !== 'kanji' || Boolean(kanji)),
   );
   const [tab, setTab] = useState<TabValue>('tu-vung');
-  // Đích cuộn nằm trong ref (xóa không cần render lại); `request` chỉ để đánh thức effect khi tab không đổi.
   const pending = useRef<PendingScroll | null>(null);
   const [request, setRequest] = useState(0);
   const requestScroll = (target: PendingScroll) => {
@@ -369,19 +359,15 @@ export function LessonTabs({
         return;
       }
       setTab(parsed.tab);
-      // Từ đích có thể đang bị lọc ẩn.
       setFilter('all');
       requestScroll({ id: parsed.targetId });
     };
     goToHash();
-    // Link cùng trang từ SearchDialog cũng bắn hashchange (pushState tự nó thì không).
     window.addEventListener('hashchange', goToHash);
     return () => window.removeEventListener('hashchange', goToHash);
   }, [hasDialogues, lessonNum, grammarIds, router]);
 
-  // Panel ẩn không cuộn tới được, nên cuộn sau commit khi panel đích đã hiện.
   useEffect(() => {
-    // Lưới lưu sẵn chưa áp vào lượt render hydrate đầu: đợi `view` đổi rồi cuộn để vị trí không lệch.
     const target = pending.current;
     if (!target || view !== getSettingsSnapshot().vocabView) return;
     const root = rootRef.current;
@@ -394,8 +380,6 @@ export function LessonTabs({
       }
     } else {
       const el = target.id ? document.getElementById(target.id) : root;
-      // Tải trang với neo: effect này chạy trong cùng commit với setTab nên panel đích còn `hidden`.
-      // Giữ pending, lượt chạy sau khi tab đổi sẽ cuộn.
       if (el?.closest('[hidden]')) return;
       el?.scrollIntoView({ block: 'start' });
     }
@@ -404,8 +388,6 @@ export function LessonTabs({
 
   const onTabChange = (value: TabValue) => {
     const bar = barRef.current;
-    // Thanh là con đầu của root nên chỉ tách khỏi mép trên root khi đã dính (đã cuộn qua); so với root thay vì
-    // đỉnh khung nhìn vì trên mobile vùng cuộn nằm dưới header. Lúc dính, đổi tab phải kéo đầu panel về dưới thanh.
     const rootTop = rootRef.current?.getBoundingClientRect().top;
     const stuck = !!bar && rootTop !== undefined && bar.getBoundingClientRect().top - rootTop > 1;
     setTab(value);
@@ -499,7 +481,6 @@ export function LessonTabs({
                   </div>
                 </DialogContent>
               </Dialog>
-              {/* Mobile đổi giữa danh sách và lưới; md+ xoay vòng danh sách -> lưới -> bảng */}
               <Button
                 type="button"
                 variant="ghost"

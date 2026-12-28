@@ -10,7 +10,6 @@ import { loadDraft, saveDraft } from '@/lib/roadmap-integration';
 import { defaultDraft, draftFromEnrollment, totalWeeks } from '@/lib/roadmap-main';
 import { draftStorage } from './storage';
 
-/** /lo-trinh/cau-hinh: trước đăng ký chỉ sửa nháp; sau đăng ký lưu qua updateSettings. */
 export function SettingsRoute() {
   const env = useRoadmapEnv();
   const rm = useRoadmap(env.today);

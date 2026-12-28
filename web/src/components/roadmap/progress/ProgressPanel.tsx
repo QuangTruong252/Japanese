@@ -9,10 +9,6 @@ import { ChecklistSection } from './ChecklistSection';
 import { SummaryBlock } from './SummaryBlock';
 import { useChecklistDraft } from './use-checklist-draft';
 
-/**
- * `onReload` ngoài hợp đồng panel: I gắn vào đọc lại history. Panel tự gọi khi gặp conflict và khi
- * người học bấm Đọc lại; không có thì chỉ báo và chặn gửi lại.
- */
 export function ProgressPanel(props: ProgressPanelProps & { onReload?: () => void }) {
   const { history, progress, week, empty, busy, error, onClose } = props;
   const ended = history.enrollment.state === 'ended';
@@ -24,7 +20,6 @@ export function ProgressPanel(props: ProgressPanelProps & { onReload?: () => voi
     return <p className="text-base text-muted-foreground">Chưa có lộ trình.</p>;
   }
 
-  // Nháp đang chờ đọc lại không gửi được; cho thoát có chủ đích thay vì kẹt trong panel.
   const close = async () => {
     if (draft.conflict || draft.waitingReload || (await draft.flush())) onClose();
   };

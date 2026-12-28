@@ -56,7 +56,6 @@ function validInventory(h: History) {
   return true;
 }
 
-// Deferred rows keep lineage, but only the completed/exempt portion belongs to them.
 function preserved(previous: Work[], next: Work[]) {
   const byId = new Map(next.map(w => [w.id, w]));
   function coverage(rows: Work[]) {
@@ -74,8 +73,6 @@ function preserved(previous: Work[], next: Work[]) {
 }
 
 export type FakeStudy = { reviewItems: string[]; pendingSync: string[]; sessions: string[] };
-// `applies` records what each apply created and saved, so an undo can only take back that apply's own
-// pieces, once. It lives in the state so a rolled-back write leaves no trace.
 type Applied = { enrollmentId: string; created: Record<string, number>; saved: Record<string, number> };
 type State = {
   study: FakeStudy; current: string | null; histories: Map<string, History>;
@@ -104,7 +101,7 @@ export function createFakeStore(
   function notify(signal: ChangeSignal) {
     for (const listener of [...listeners]) {
       try { listener(structuredClone(signal)); }
-      catch { /* An observer cannot roll back a committed write. */ }
+      catch {  }
     }
   }
 
@@ -128,7 +125,6 @@ export function createFakeStore(
   }
   reset();
 
-  // Each result type owns a typed replay cache. IDs are unique across all operations.
   function transaction<T>() {
     const cache = new Map<string, T>();
     caches.push(cache);
@@ -166,7 +162,6 @@ export function createFakeStore(
           return { ok: false, code: 'storage' };
         }
       };
-      // Serialize even unrelated writes while a study callback is suspended.
       const pending = queue.then(execute);
       queue = pending.then(() => undefined, () => undefined);
       return pending;
@@ -343,7 +338,6 @@ export function createFakeStore(
           unchanged();
           return success(existing);
         }
-        // A fixed preview cannot stand in for a composer after the user changes inputs.
         const result = engines.composeDay
           ? engines.composeDay(structuredClone({ ...inputs, enrollment: h.enrollment }))
           : fingerprint(inputs) === fingerprint(seed.inputs) && validSettings(h.enrollment) &&

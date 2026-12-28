@@ -40,13 +40,10 @@ test('parseAudioTrackPath: chấp nhận đường dẫn chuẩn 25 bài', () =>
 });
 
 test('parseAudioTrackPath: từ chối các đường dẫn sai hoặc nguy hiểm', () => {
-  // Path traversal
   assert.equal(parseAudioTrackPath('../L01/01_vocab.mp3'), null);
   assert.equal(parseAudioTrackPath('L01/../../evil.mp3'), null);
-  // Lesson ngoài khoảng 1..25
   assert.equal(parseAudioTrackPath('L00/01_vocab.mp3'), null);
   assert.equal(parseAudioTrackPath('L26/01_vocab.mp3'), null);
-  // Track ngoài 4 loại chuẩn
   assert.equal(parseAudioTrackPath('L01/05_bonus.mp3'), null);
   assert.equal(parseAudioTrackPath('L01/01_vocab.wav'), null);
   assert.equal(parseAudioTrackPath('L01/01_vocab.txt'), null);
@@ -55,7 +52,6 @@ test('parseAudioTrackPath: từ chối các đường dẫn sai hoặc nguy hi�
 });
 
 test('validateZipLimits: kiểm tra các giới hạn tài nguyên trước khi giải nén', () => {
-  // Hợp lệ
   assert.deepEqual(
     validateZipLimits({
       fileSize: 500 * 1024 * 1024,
@@ -67,31 +63,26 @@ test('validateZipLimits: kiểm tra các giới hạn tài nguyên trước khi 
     { valid: true }
   );
 
-  // File ZIP vượt 2 GB
   assert.equal(
     validateZipLimits({ fileSize: MAX_ZIP_FILE_SIZE + 1 }).valid,
     false
   );
 
-  // Số lượng entry vượt 200
   assert.equal(
     validateZipLimits({ entryCount: MAX_ZIP_ENTRIES + 1 }).valid,
     false
   );
 
-  // Tổng dung lượng uncompressed vượt 4 GB
   assert.equal(
     validateZipLimits({ uncompressedTotal: MAX_UNCOMPRESSED_TOTAL + 1 }).valid,
     false
   );
 
-  // Tỉ lệ nén vượt 100x (nghi ngờ zip-bomb)
   assert.equal(
     validateZipLimits({ maxCompressionRatio: MAX_COMPRESSION_RATIO + 1 }).valid,
     false
   );
 
-  // File đơn lẻ vượt 100 MB
   assert.equal(
     validateZipLimits({ maxSingleSize: MAX_SINGLE_FILE_SIZE + 1 }).valid,
     false
@@ -99,7 +90,6 @@ test('validateZipLimits: kiểm tra các giới hạn tài nguyên trước khi 
 });
 
 test('parseAndValidateManifest: kiểm tra tính hợp lệ của manifest.json', () => {
-  // Hợp lệ
   const validJson = JSON.stringify({
     'L01/01_vocab.mp3': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
     'L01/02_sentence_patterns.mp3': 'a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e',
@@ -109,13 +99,10 @@ test('parseAndValidateManifest: kiểm tra tính hợp lệ của manifest.json'
   assert.ok(res.manifest);
   assert.equal(Object.keys(res.manifest).length, 2);
 
-  // JSON hỏng
   assert.equal(parseAndValidateManifest('not a json').valid, false);
 
-  // Rỗng
   assert.equal(parseAndValidateManifest('{}').valid, false);
 
-  // Chứa hash không phải sha256 64 hex chars
   const invalidHashJson = JSON.stringify({
     'L01/01_vocab.mp3': 'not-a-valid-sha256-hex',
   });

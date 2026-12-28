@@ -138,7 +138,6 @@ test('điểm yếu: tối đa 3 nhóm, hòa chọn nhóm sai ở lần mới h�
   const top = weakGroups(list);
   assert.equal(top.length, 3);
   assert.deepEqual(top.map(w => [w.group, w.count]), [['vocab', 3], ['grammar', 2], ['reading', 2]]);
-  // reading và grammar cùng 2 lần: grammar còn sai ở lần 3 nên đứng trước.
   const tie = weakGroups(list.slice(0, 2));
   assert.deepEqual(tie.map(w => w.group), ['reading', 'vocab', 'kanji']);
   assert.equal(weakGroups(list)[0].attempts, 2);
@@ -211,7 +210,6 @@ test('X1: thử lại sau lỗi lưu gửi đúng yêu cầu cũ, store không g
   assert.ok(ok.ok && ok.value.version === 1);
   const replay = await store.saveAssessment(send());
   assert.ok(replay.ok && replay.value.version === 1);
-  // Kiểu lưu khác (bản cuối) là ý định khác nên dựng yêu cầu mới.
   retry.release();
   const other = retry.prepare('final|1|x', id => attemptRequest(ctx, draft.attempt, ok.value, id, 'later'));
   assert.notEqual(other.requestId, first.requestId);
@@ -223,11 +221,9 @@ test('W9.2: giữ version gốc, phát hiện bản đổi ở nơi khác hoặc
   const v2 = { ...base, version: 2 } as Assessment;
   assert.equal(changedElsewhere(base, base), false);
   assert.equal(changedElsewhere(base, v2), true);
-  // Bản chính editor vừa lưu (v2) đứng trước props cũ (v1): không phải thay đổi bên ngoài.
   assert.equal(changedElsewhere(v2, base), false);
   assert.equal(changedElsewhere(null, undefined), false);
   assert.equal(changedElsewhere(null, base), true);
-  // Yêu cầu dùng bản gốc, không dùng bản mới hơn trong props.
   assert.equal(attemptRequest({ enrollmentId: 'e', week: 46 }, attempt(1, []), base, 'r', 't').expectedVersion, 1);
 });
 
@@ -242,7 +238,6 @@ test('W9.3: xóa phần theo lịch thì không được ghi đủ phần', () =
   assert.ok(part.ok && part.attempt.status === 'partial');
   assert.equal(totalOf(part.attempt), null);
   assert.ok(buildAttempt(f, { ...key, expected }, 'draft').ok);
-  // Đủ phần thì vẫn complete, 0 vẫn là điểm.
   const full = buildAttempt(filled(), { ...key, expected }, 'final');
   assert.ok(full.ok && full.attempt.status === 'complete');
   assert.equal(isIncomplete(filled(), expected), false);
@@ -266,7 +261,6 @@ test('W9.4: nhóm theo ngày gốc, một việc gốc chỉ đếm một lần,
   assert.deepEqual(y.workIds.sort(), ['c', 'c.1', 'c.2', 'd']);
   assert.deepEqual(groups.find(g => g.originalDay === '2027-11-21' && g.examId === 'x')!.reviewWorkIds, ['r']);
   assert.deepEqual(groups.find(g => g.originalDay === '2027-11-20')!.reviewWorkIds, []);
-  // Lần làm của hai ngày gốc không lẫn nhau.
   const two = [attempt(1, []), { ...attempt(1, []), originalDay: '2027-11-21' }].map((p, i) =>
     ({ id: 'i' + i, enrollmentId: 'e', week: 46, version: 1, updatedAt: 't', type: 'mock', payload: p }) as Assessment);
   assert.equal(examAttempts(two, 'mock-2', '2027-06-27').length, 1);

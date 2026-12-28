@@ -18,7 +18,6 @@ import { useAlive, useGuard, useHistory } from './hooks';
 type ProgressWithReload = ComponentType<ProgressPanelProps & { onReload?: () => void }>;
 const noWork: readonly Work[] = [];
 
-/** Chi tiết một việc (?work=): xác nhận thủ công, hoàn tác, mở phiên, tiến độ tuần và thi thử. */
 export function WorkRoute({ id }: { id: string }) {
   const env = useRoadmapEnv();
   const { today, plan, catalog } = env;
@@ -37,12 +36,10 @@ export function WorkRoute({ id }: { id: string }) {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
   const [notice, setNotice] = useState<Failure | null>(null);
-  // Cùng ý định giữ cùng mốc thời gian, vì store so cả nội dung khi gặp yêu cầu lặp lại.
   const stamps = useRef(new Map<string, string>());
   const atFor = (key: string) => {
     const known = stamps.current.get(key);
     if (known) return known;
-    // Bản thử dùng đồng hồ cố định của tình huống để số liệu theo ngày không lệch theo ngày máy.
     const fresh = env.preview ? env.now : new Date().toISOString();
     stamps.current.set(key, fresh);
     return fresh;
@@ -80,7 +77,6 @@ export function WorkRoute({ id }: { id: string }) {
     setNotice(null);
     const result = await startWork({
       store, work: w, today, catalog, readDrafts: env.readDrafts, preview: env.preview, clock: () => new Date(),
-      // Kết quả đến muộn sau khi người học đã rời màn này không điều hướng.
       go: launch => !alive.current ? { ok: false, code: 'conflict', detail: 'left' }
         : rm.launch ? rm.launch(launch) : { ok: false, code: 'unavailable', detail: 'preview-runner-blocked' },
     });
@@ -89,7 +85,6 @@ export function WorkRoute({ id }: { id: string }) {
     setBusy(false);
   });
 
-  // ---- Panel tiến độ và thi thử ----
   const lesson = work?.lesson ?? null;
   const task = work ? taskOf(plan, work.templateId) : null;
   const examWeek = enrollment && work ? weekOf(enrollment, work.originalDay) : null;
@@ -103,7 +98,6 @@ export function WorkRoute({ id }: { id: string }) {
   let panel: ReactNode;
   if (work && enrollment && history) {
     const Progress = rm.panels?.progress as ProgressWithReload | undefined;
-    // Checklist đã dời sang tuần khác vẫn là của tuần gốc: lưu theo tuần gốc mới hoàn thành đúng selfcheck/plan.
     const week = weekOf(enrollment, work.originalDay);
     if (work.mode === 'checklist' && Progress && week) {
       panel = (

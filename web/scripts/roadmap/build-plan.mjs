@@ -1,7 +1,3 @@
-// Rebuilds web/src/data/roadmap/n4-2027-full.json from the authoring files.
-// Run from web/:  node scripts/roadmap/build-plan.mjs [--check]
-// --check validates and fails if the committed bundle or lesson signatures are stale, without writing.
-// catalog-signature.json fingerprints each shipped lesson so a temporary load error cannot change the catalog revision.
 import { readFileSync, writeFileSync, readdirSync, realpathSync, existsSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +17,6 @@ export function readSource(dir = sourceDir) {
   const plan = readJson(join(dir, 'plan.json'));
   const weeks = plan.weeks.map(row => {
     const target = resolve(dir, row.file);
-    // Reject manifest paths that leave weeks/ lexically or through links.
     if (!target.startsWith(weeksDir + sep) || !target.startsWith(resolve(dir, 'weeks') + sep) || !existsSync(target) || !realpathSync(target).startsWith(weeksDir + sep)) {
       throw new Error('Đường dẫn ngoài thư mục weeks: ' + row.file);
     }
@@ -34,7 +29,6 @@ export function readSource(dir = sourceDir) {
 }
 
 export function render(bundle) {
-  // One line per week keeps diffs readable without bloating the file.
   const { weeks, ...head } = bundle;
   return JSON.stringify({ ...head, weeks: '@@' }).replace('"@@"', '[\n' + weeks.map(w => JSON.stringify(w)).join(',\n') + '\n]') + '\n';
 }

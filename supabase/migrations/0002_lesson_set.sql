@@ -1,9 +1,3 @@
--- ==============================================================================
--- 0002_lesson_set.sql — Đồng bộ điểm và dấu "đã làm" của Bài tập bài N giữa các máy
--- Mỗi (bài, phần) một hàng: kết quả phiên hoàn thành gần nhất. Client kéo cả bảng (tối đa 25 x 6 hàng) và
--- đẩy kết quả suy từ phiên trên máy, nên không cần con trỏ hay hàng đợi. Chạy lại an toàn.
--- ==============================================================================
-
 CREATE TABLE IF NOT EXISTS public.lesson_set_results (
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   lesson INT NOT NULL CHECK (lesson BETWEEN 1 AND 25),
@@ -23,7 +17,6 @@ DROP POLICY IF EXISTS "Users can only read/write their own lesson set results" O
 CREATE POLICY "Users can only read/write their own lesson set results" ON public.lesson_set_results
   FOR ALL USING (auth.uid() = user_id);
 
--- Last-Write-Wins theo completed_at: kết quả cũ hơn hoặc bằng không ghi đè.
 CREATE OR REPLACE FUNCTION public.sync_lesson_set_results(rows jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -68,8 +61,6 @@ BEGIN
 END;
 $$;
 
--- sync_practice giữ nguyên bản 0001, chỉ thêm DELETE lesson_set_results ở nhánh wipe account và import thay thế,
--- để "thay thế" không để lại dấu "đã làm" cũ trên máy chủ.
 CREATE OR REPLACE FUNCTION public.sync_practice(payload jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -87,7 +78,6 @@ BEGIN
     RAISE EXCEPTION 'Not authenticated';
   END IF;
 
-  -- Xử lý lệnh xóa (Wipe)
   IF kind = 'wipe' THEN
     IF payload->>'scope' = 'account' THEN
       DELETE FROM public.review_items WHERE user_id = current_user_id;
@@ -98,14 +88,12 @@ BEGIN
     RETURN jsonb_build_object('status', 'ok', 'action', 'wiped_local_ignored');
   END IF;
 
-  -- Xử lý import chế độ Thay thế (Replace)
   IF kind = 'import' AND (payload->>'replaced')::boolean = true THEN
     DELETE FROM public.review_items WHERE user_id = current_user_id;
     DELETE FROM public.practice_sessions WHERE user_id = current_user_id;
     DELETE FROM public.lesson_set_results WHERE user_id = current_user_id;
   END IF;
 
-  -- Ghi các phiên luyện tập (Practice Sessions) - Idempotent
   IF payload ? 'session' THEN
     session_record := payload->'session';
     INSERT INTO public.practice_sessions (
@@ -141,7 +129,6 @@ BEGIN
     END LOOP;
   END IF;
 
-  -- Ghi các mục ôn tập (Review Items) - Last-Write-Wins theo updated_at
   IF payload ? 'reviewItems' THEN
     FOR item_record IN SELECT * FROM jsonb_array_elements(payload->'reviewItems') LOOP
       INSERT INTO public.review_items (

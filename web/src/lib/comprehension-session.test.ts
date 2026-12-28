@@ -112,7 +112,6 @@ test('điểm phần Nghe hiểu lấy phiên hoàn thành gần nhất của đ
 });
 
 test('bài chưa có mục nghe hiểu thì phần bị ẩn', () => {
-  // Dữ liệu thật dần có đủ bài, nên đếm trên catalog giả không có bài 4.
   const counts = { ...partCounts(1, []), comprehension: comprehensionIdsForLesson(4, catalog).length };
   assert.equal(counts.comprehension, 0);
   assert.ok(!visibleParts(counts).includes('comprehension'));
@@ -124,21 +123,17 @@ test('phiên từ bản dữ liệu khác: không làm tiếp được, nhưng v
   const midway = applyComprehensionAction(session, 0, { type: 'answer', choice: right(session.items[0]!) }, catalog);
   const old = { ...midway, dataVersion: 'phiên-bản-cũ' };
   assert.equal(isComprehensionSessionOutdated(old), true);
-  // Không trả lời thêm, không sang câu sau; phải tạo phiên mới.
   assert.equal(applyComprehensionAction(old, 0, { type: 'next' }, catalog), old);
   assert.equal(applyComprehensionAction({ ...old, answers: [] }, 0, { type: 'answer', choice: right(old.items[0]!) }, catalog).answers.length, 0);
   assert.deepEqual(validateComprehensionSession(old, catalog), old);
 
-  // Hoàn thành ở bản cũ: giữ nguyên điểm đã chấm lúc đó dù đáp án trong catalog hiện tại đã đổi.
   const done = play(session, right);
   const changedCatalog = catalog.map((item) => (item.id === 'c01-01' ? text('c01-01', 1, 'b') : item));
   const oldDone = { ...done, dataVersion: 'phiên-bản-cũ' };
   assert.deepEqual(validateComprehensionSession(oldDone, changedCatalog), oldDone);
   assert.deepEqual(comprehensionTally(oldDone), { correct: 3, total: 3 });
   assert.deepEqual(partScore(1, 'comprehension', { ...noRecords, comprehension: [oldDone] }), { correct: 3, total: 3 });
-  // Mục đã bị xóa khỏi catalog cũng không làm mất phiên cũ.
   assert.deepEqual(validateComprehensionSession(oldDone, []), oldDone);
-  // Hình dạng vẫn bị kiểm: đáp án thiếu trường thì loại.
   assert.equal(validateComprehensionSession({ ...oldDone, answers: [{ choice: 'a' }, ...oldDone.answers.slice(1)] }, catalog), null);
 });
 

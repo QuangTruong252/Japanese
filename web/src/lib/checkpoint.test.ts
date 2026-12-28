@@ -124,7 +124,7 @@ test('selectCheckpointQuestions bù chéo khi một nhóm thiếu và không tr�
   const synthetic: QuestionItem[] = [
     makeMc('v-1'),
     makeMc('v-2'),
-    makeMc('v-1'), // trùng id để kiểm tra khử trùng lặp
+    makeMc('v-1'),
     ...Array.from({ length: 12 }, (_, i) => makeCloze(`g-${i + 1}`)),
   ];
 

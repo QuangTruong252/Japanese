@@ -78,12 +78,10 @@ ctx.onmessage = async (event: MessageEvent<WorkerInMessage>) => {
     const { file, existingHashes } = data;
 
     try {
-      // 1. Nạp zip
       const zip = await JSZip.loadAsync(file);
 
       const entries = Object.keys(zip.files).filter((name) => !zip.files[name]?.dir);
 
-      // 2. Kiểm tra giới hạn số lượng file
       if (entries.length > MAX_ZIP_ENTRIES) {
         ctx.postMessage({
           type: 'ERROR',
@@ -92,7 +90,6 @@ ctx.onmessage = async (event: MessageEvent<WorkerInMessage>) => {
         return;
       }
 
-      // 3. Kiểm tra manifest.json
       const manifestEntry = zip.file('manifest.json') || zip.file('minna-audio/manifest.json');
       if (!manifestEntry) {
         ctx.postMessage({
@@ -113,7 +110,6 @@ ctx.onmessage = async (event: MessageEvent<WorkerInMessage>) => {
       }
       const manifest = manifestRes.manifest;
 
-      // 4. Lọc các track hợp lệ và kiểm tra dung lượng sơ bộ
       let totalUncompressed = 0;
       const validTrackEntries: Array<{ relativePath: string; entry: JSZip.JSZipObject }> = [];
       const skippedFiles: string[] = [];
@@ -121,7 +117,6 @@ ctx.onmessage = async (event: MessageEvent<WorkerInMessage>) => {
       for (const rawName of entries) {
         if (rawName.endsWith('manifest.json')) continue;
 
-        // Chuẩn hóa tên đường dẫn nếu nằm trong thư mục gốc dạng minna-audio/L01/...
         const normalizedPath = rawName.replace(/^[^/]+\/(?=L\d{2}\/)/, '');
         const parsed = parseAudioTrackPath(normalizedPath);
 
@@ -176,7 +171,6 @@ ctx.onmessage = async (event: MessageEvent<WorkerInMessage>) => {
         return;
       }
 
-      // 5. Giải nén, băm SHA-256 và gom lô 20 file chuyển về Main Thread
       const result = await runBatchLoop({
         entries: validTrackEntries.map(({ relativePath, entry }) => ({
           relativePath,

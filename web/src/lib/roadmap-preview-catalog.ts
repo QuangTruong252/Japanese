@@ -2,12 +2,9 @@ import type { Day, Failure, Result } from './roadmap-contract.ts';
 import type { FixtureId } from './roadmap-fixtures.ts';
 
 export const PREVIEW_NAMESPACE = 'maipace.roadmap-preview.v1';
-/** Khóa nhớ chặng đang mở của một tình huống: nằm trong namespace thử nên Đặt lại và Thoát xóa được. */
 export const expandedKeyOf = (id: string) => PREVIEW_NAMESPACE + ':' + id + ':expanded';
 
-/** Preview chỉ chạy ngoài production. Không có đường nào bật nó bằng query hay storage. */
 export function previewAllowed(nodeEnv?: string) {
-  // Môi trường thật luôn thắng tham số: tham số chỉ để thử thêm trường hợp bị tắt.
   return process.env.NODE_ENV !== 'production' && nodeEnv !== 'production';
 }
 
@@ -31,7 +28,6 @@ export type PreviewScenario = {
   links: readonly [PreviewLink, ...PreviewLink[]];
 };
 
-/** Thứ tự theo bảng fixture: mục lục hiện đúng thứ tự này. */
 export const PREVIEW_SCENARIOS: readonly PreviewScenario[] = process.env.NODE_ENV === 'production' ? [] : [
   {
     id: 'start', label: 'Bắt đầu', state: 'Chưa tham gia',
@@ -160,10 +156,6 @@ function validDay(day: string) {
   return new Date(day + 'T00:00:00Z').toISOString().startsWith(day);
 }
 
-/**
- * Chỉ nhận các key trong danh sách và đúng một giá trị mỗi key. Query lạ, scenario lạ,
- * panel không thuộc scenario, tuần/ngày sai định dạng đều bị từ chối thay vì bỏ qua.
- */
 export function parsePreviewQuery(input: QueryInput): Result<PreviewParams> {
   const entries: [string, string | readonly string[] | undefined][] =
     input instanceof URLSearchParams
@@ -201,7 +193,6 @@ export function parsePreviewQuery(input: QueryInput): Result<PreviewParams> {
   };
 }
 
-/** Link tương đối tới trang thật, chỉ chứa query đã duyệt. */
 export function previewHref(scenario: PreviewScenario, link: PreviewLink = scenario.links[0]): string {
   const query = new URLSearchParams();
   if (link.tuan) query.set('tuan', String(link.tuan));
@@ -212,18 +203,12 @@ export function previewHref(scenario: PreviewScenario, link: PreviewLink = scena
 }
 
 export const PREVIEW_INDEX_PATH = '/lo-trinh/preview';
-// Chỉ các route Lộ trình đã ghép vào store giả; route khác (kể cả dưới /lo-trinh) chưa cách ly được.
 const ROUTE = /^\/lo-trinh(?:\/(?:bat-dau|cau-hinh)|\/tuan\/(?:[1-9]|[1-3]\d|4[0-8])(?:\/tong-ket)?)?$/;
 
-/** Đường dẫn đã ghép vào store giả: màn Hôm nay, các route Lộ trình đã cách ly và mục lục bản thử. */
 export function previewRoutable(pathname: string): boolean {
   return pathname === '/' || pathname === PREVIEW_INDEX_PATH || ROUTE.test(pathname);
 }
 
-/**
- * Gắn scenario vào link nội bộ của Lộ trình, hoặc trả null khi đích chưa cách ly được
- * (bài học, runner, cài đặt, URL ngoài, query lạ). Điều hướng bằng code cũng phải đi qua đây.
- */
 export function scopeHref(href: string, scenario: FixtureId): string | null {
   if (!href.startsWith('/') || href.startsWith('//')) return null;
   let url: URL;
@@ -233,7 +218,6 @@ export function scopeHref(href: string, scenario: FixtureId): string | null {
   if (path === PREVIEW_INDEX_PATH) return path;
   if (!previewRoutable(path)) return null;
   url.searchParams.set('scenario', scenario);
-  // Trang đích sẽ từ chối query lạ, trùng hoặc sai; chặn sớm thay vì gắn link hỏng.
   if (!parsePreviewQuery(url.searchParams).ok) return null;
   return path + url.search + url.hash;
 }
@@ -244,10 +228,6 @@ export type AnchorLike = {
   removeAttribute(name: string): void;
 };
 
-/**
- * Đưa chính thuộc tính href của link về đích đã cách ly để mở tab mới hay sao chép link
- * không rời phiên thử. Đích chưa cách ly bị bỏ href và đánh dấu vô hiệu.
- */
 export function scopeAnchor(anchor: AnchorLike, scenario: FixtureId) {
   const href = anchor.getAttribute('href');
   if (href === null) return;

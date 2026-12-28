@@ -8,7 +8,6 @@ import { dayInZone } from '@/lib/roadmap-integration';
 import { weekOf } from '@/lib/roadmap-progress';
 import { useDueClock } from '@/lib/use-due-clock';
 
-/** Lối vào Lộ trình từ Cá nhân: tự kiểm tra tuần hiện tại khi đã tham gia, nếu chưa thì chỉ là lời mời khám phá. */
 export function RoadmapProfileLink() {
   const now = useDueClock();
   const rows = useLiveQuery(() => db.roadmapEnrollments.toArray(), [], undefined);

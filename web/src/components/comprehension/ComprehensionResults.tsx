@@ -12,7 +12,6 @@ import { stopClip } from '@/lib/audio-clip';
 import { cn } from '@/lib/utils';
 import type { ComprehensionItem } from '@/types/drills';
 
-/** Lời thoại của câu sai; chỉ nạp khi người học mở ra. */
 function WrongTranscript({ item }: { item: ComprehensionItem }) {
   const { lines, failed } = useComprehensionLines(item);
   if (lines) return <TranscriptCard lines={lines} />;
@@ -22,7 +21,6 @@ function WrongTranscript({ item }: { item: ComprehensionItem }) {
 export function ComprehensionResults({ session }: { session: ComprehensionSession }) {
   const [opened, setOpened] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  // Vào màn kết quả: focus tiêu đề; rời màn (về hub, đóng) thì dừng âm đang phát từ thẻ lời thoại.
   useEffect(() => { heading.current?.focus(); return stopClip; }, []);
   const { correct, total } = comprehensionTally(session);
   const backHref = comprehensionBackHref(session);

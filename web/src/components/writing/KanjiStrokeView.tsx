@@ -4,7 +4,6 @@ import { useRef } from 'react';
 import { RotateCw } from 'lucide-react';
 import { StrokeBox, type StrokeBoxHandle } from './StrokeBox';
 
-/** Ô chữ đầu trang kanji: tự chạy thứ tự nét một lần khi mở, nút tròn để xem lại. */
 export function KanjiStrokeView({
   strokes,
   numbers,

@@ -104,7 +104,6 @@ export function QuestionListening({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Vùng phát audio: nút tròn 56px (không đỏ đặc: màn chỉ có một nút son) và hai chip tốc độ */}
       <div className="flex flex-col items-center justify-center gap-3">
         <Button
           type="button"
@@ -126,7 +125,6 @@ export function QuestionListening({
         </div>
       </div>
 
-      {/* Vùng nhập câu trả lời */}
       <div className="flex flex-col gap-4">
         <JpInput
           value={value}

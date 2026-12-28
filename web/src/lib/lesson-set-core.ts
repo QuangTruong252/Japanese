@@ -12,7 +12,6 @@ export interface LessonSetPartInfo {
 
 export const CHECKPOINT_PART = 'checkpoint' as const;
 
-/** Thứ tự cũng là thứ tự "Tiếp theo". */
 export const LESSON_SET_PARTS: readonly LessonSetPartInfo[] = [
   { part: 'vocab', title: 'Từ vựng' },
   { part: 'particles', title: 'Điền trợ từ' },
@@ -27,7 +26,6 @@ export const LESSON_SET_PARTS: readonly LessonSetPartInfo[] = [
 export const PART_NAMES = LESSON_SET_PARTS.map((p) => p.part);
 const ALL_PART_NAMES: readonly LessonSetPart[] = [...PART_NAMES, CHECKPOINT_PART];
 
-/** Bản ghi từ backup hay đồng bộ có thể sai hình dạng; trả null thay vì tin. */
 export function parseLessonSet(raw: unknown): LessonSetRef | null {
   if (!raw || typeof raw !== 'object') return null;
   const { lesson, part } = raw as LessonSetRef;
@@ -45,11 +43,9 @@ export interface LessonSetRecords {
   comprehension: readonly ComprehensionSession[];
   translation: readonly TranslationSession[];
   reading: readonly ReadingSession[];
-  /** Kết quả kéo từ máy chủ (phiên làm trên máy khác); thiếu thì chỉ tính phiên trên máy này. */
   remote?: readonly LessonSetResult[];
 }
 
-/** Một loại phiên: các phần nó chấm điểm và cách lấy (id, mốc hoàn thành, điểm) từ một phiên. */
 interface ResultSource {
   parts: readonly LessonSetPart[];
   finished: (r: LessonSetRecords) => { lessonSet?: LessonSetRef; id: string; at: string | undefined; score: PartScore }[];
@@ -76,7 +72,6 @@ export const SOURCES: readonly ResultSource[] = [
 
 export const resultKey = (r: LessonSetRef) => `${r.lesson}:${r.part}`;
 
-/** Phiên hoàn thành gần nhất của mỗi (bài, phần) trong các phiên trên máy này (phiên dở và nhãn sai dạng bị bỏ). */
 export function latestResults(records: LessonSetRecords): LessonSetResult[] {
   const best = new Map<string, { at: number; result: LessonSetResult }>();
   for (const src of SOURCES) {
@@ -91,10 +86,6 @@ export function latestResults(records: LessonSetRecords): LessonSetResult[] {
   return [...best.values()].map((b) => b.result);
 }
 
-/**
- * Phần của Bài tập mà một việc của Lộ trình yêu cầu, suy từ đuôi id việc (`...-translation`, `...-fri-checkpoint`).
- * Việc không nêu phần cụ thể (Bài tập bài N) trả null: người học tự chọn phần.
- */
 export function workParts(templateId: string): LessonSetPart[] | null {
   if (/-translation$/.test(templateId)) return ['translation'];
   if (/-wed-reading$/.test(templateId)) return ['reading'];
@@ -103,7 +94,6 @@ export function workParts(templateId: string): LessonSetPart[] | null {
   return null;
 }
 
-/** Điểm các phần hoàn thành từ mốc `sinceMs` trở đi (máy này và máy chủ), để không coi bài làm cũ là việc hôm nay. */
 export function partScoresSince(
   lesson: number, parts: readonly LessonSetPart[], records: LessonSetRecords, sinceMs: number,
 ): { part: LessonSetPart; score: PartScore }[] {
@@ -126,7 +116,6 @@ export const visibleParts = (counts: Record<PracticeLessonSetPart, number>): Pra
   PART_NAMES.filter((part) => counts[part] > 0);
 
 
-/** Kết quả mới hơn thắng giữa phiên trên máy này và bản từ máy chủ; hòa thì giữ bản trên máy này. */
 export function newerResult(local: LessonSetResult | undefined, remote: LessonSetResult | undefined): LessonSetResult | undefined {
   if (!local || !remote) return local ?? remote;
   return Date.parse(remote.completedAt) > Date.parse(local.completedAt) ? remote : local;
@@ -144,7 +133,6 @@ function bestResults(records: LessonSetRecords): Map<string, LessonSetResult> {
 
 const toScore = (r: LessonSetResult | undefined): PartScore | undefined => r && { correct: r.correct, total: r.total };
 
-/** Điểm của phiên hoàn thành gần nhất của phần; undefined khi chưa làm. */
 export function partScore(lesson: number, part: LessonSetPart, records: LessonSetRecords): PartScore | undefined {
   return toScore(bestResults(records).get(resultKey({ lesson, part })));
 }
@@ -159,7 +147,6 @@ export function partScores<P extends LessonSetPart>(lesson: number, parts: reado
   return scores;
 }
 
-/** Số phiên đã hoàn thành của mỗi phần trong bài (từ lịch sử máy này; có remote mà chưa có phiên máy này thì tính 1). */
 export function partAttempts<P extends LessonSetPart>(
   lesson: number,
   parts: readonly P[],
@@ -191,11 +178,9 @@ export function partAttempts<P extends LessonSetPart>(
   return out;
 }
 
-/** Phần chưa làm đầu tiên theo thứ tự; null khi đã làm hết. */
 export const nextPart = <P extends LessonSetPart>(parts: readonly P[], scores: Partial<Record<P, PartScore>>): P | null =>
   parts.find((part) => !scores[part]) ?? null;
 
-/** Phần có tỷ lệ đúng thấp nhất (hòa thì phần đứng trước); dùng khi đã làm đủ để gợi ý làm lại. */
 export function weakestPart<P extends LessonSetPart>(parts: readonly P[], scores: Partial<Record<P, PartScore>>): P | null {
   const ratio = (part: P) => {
     const s = scores[part];

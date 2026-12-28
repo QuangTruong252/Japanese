@@ -32,7 +32,6 @@ function KanjiCard({ kanji, lessonNum }: { kanji: KanjiData; lessonNum: number }
   );
 }
 
-/** Danh sách Kanji xuất hiện trong bài học, tách chữ mới và chữ gặp lại. */
 export function LessonKanjiPanel({
   lessonNum,
   fresh,
@@ -42,7 +41,6 @@ export function LessonKanjiPanel({
   fresh: KanjiData[];
   review: KanjiData[];
 }) {
-  // Chữ chưa có dữ liệu nét không viết được: bỏ ra để nút không mở phiên rỗng.
   const charsOf = (kanji: KanjiData[]) => kanji.map((k) => k.character).filter(hasStrokes).join('');
   const freshChars = charsOf(fresh);
   const writeChars = freshChars || charsOf(review);

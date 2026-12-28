@@ -1,6 +1,3 @@
-// Chờ tin Orca cho Điều phối, bỏ qua heartbeat: lô chỉ có heartbeat được ack ở lần chờ kế tiếp;
-// gặp worker_done / escalation / question thì in cả lô (CHƯA ack) rồi thoát để Điều phối xử lý.
-// node scripts/orca-wait.mjs [timeoutMs=3600000]   — sau khi xử lý: orca orchestration check --ack <deliveryId>
 import { execFileSync } from 'node:child_process';
 
 const orca = (args) =>

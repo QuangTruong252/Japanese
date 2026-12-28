@@ -19,16 +19,13 @@ const validRecall = (r: CriterionResult['recall']): r is Recall =>
   !!r && Number.isInteger(r.correct) && Number.isInteger(r.total) && r.total > 0 &&
   r.correct >= 0 && r.correct <= r.total;
 
-/** Tối thiểu 80% theo số nguyên (24/31 chưa đạt, 25/31 đạt), không làm tròn trước khi so. */
 export function recallStatus(recall: CriterionResult['recall']): CriterionResult['status'] {
   if (!validRecall(recall)) return 'unchecked';
   return recall.correct * 5 >= recall.total * 4 ? 'passed' : 'review';
 }
 
-/** Điểm máy chấm quyết định trạng thái; tự đánh giá không ghi đè được. */
 export const isMeasured = (item: CriterionResult): boolean => validRecall(item.recall);
 
-/** Luôn đủ sáu tiêu chí theo thứ tự cố định; mã lạ hoặc trùng bị bỏ. */
 export function normalizeItems(saved?: readonly CriterionResult[]): CriterionResult[] {
   return CRITERIA.map(({ id }) => {
     const found = saved?.find(item => item.id === id);
@@ -66,7 +63,6 @@ export function stateFrom(saved: ChecklistAssessment | null): ChecklistState {
   };
 }
 
-/** Đổi danh sách cần ôn thì xác nhận củng cố cũ không còn đúng. */
 export function setStatus(
   state: ChecklistState, id: Criterion, status: CriterionResult['status'],
 ): ChecklistState {
@@ -82,14 +78,12 @@ export function setNote(state: ChecklistState, id: Criterion, note: string): Che
   return { ...state, items: state.items.map(i => (i.id === id ? { ...i, note } : i)) };
 }
 
-/** Chỉ xác nhận được khi đã đánh giá đủ sáu mục. */
 export function confirmReinforce(state: ChecklistState): ChecklistState {
   return isComplete(state.items) && !state.confirmed ? { ...state, confirmed: true } : state;
 }
 
 export const checklistId = (enrollmentId: string, week: number): string => enrollmentId + ':week-' + week;
 
-/** Bản mới nhất của tuần; trùng tuần thì lấy version cao. */
 export function findChecklist(assessments: readonly Assessment[], week: number): ChecklistAssessment | null {
   let best: ChecklistAssessment | null = null;
   for (const a of assessments) {
@@ -105,7 +99,6 @@ export const payloadOf = (state: ChecklistState): ChecklistAssessment['payload']
 export const sameState = (a: ChecklistState, b: ChecklistState): boolean =>
   JSON.stringify(payloadOf(a)) === JSON.stringify(payloadOf(b));
 
-/** version = expectedVersion của bản đang giữ; tạo mới dùng 0. Không đụng FSRS hay lịch ôn. */
 export function buildRequest(a: {
   enrollmentId: string; week: number; id?: string; version: number;
   state: ChecklistState; requestId: string; now: string;
@@ -117,19 +110,13 @@ export function buildRequest(a: {
   };
 }
 
-/** Cùng phiên bản và cùng nội dung thì thử lại dùng lại requestId. */
 export const requestSignature = (id: string, version: number, state: ChecklistState): string =>
   JSON.stringify([id, version, payloadOf(state)]);
 
-/** Khóa nháp: nháp của tuần hoặc lần tham gia khác không bao giờ dùng chung timer hay kết quả. */
 export const editKey = (enrollmentId: string, week: number): string => enrollmentId + '#' + week;
 
 export type RememberedRequest = { sig: string; request: AssessmentRequest };
 
-/**
- * Thử lại cùng (id, version, nội dung) gửi lại nguyên request cũ, kể cả updatedAt, vì store so cả
- * request khi nhận requestId đã thấy. Nội dung hoặc version đổi thì dựng request mới.
- */
 export function requestFor(
   previous: RememberedRequest | null, sig: string, make: () => AssessmentRequest,
 ): RememberedRequest {

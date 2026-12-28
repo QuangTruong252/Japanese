@@ -38,7 +38,6 @@ export function TranslationRunner({ id }: { id: string }) {
   );
 }
 
-/** Đếm lên từng giây; dừng khi tạm dừng, ẩn tab hoặc khi `running` tắt. */
 function useClock(initial: number, running: boolean) {
   const [seconds, setSeconds] = useState(initial);
   const latest = useRef(initial);
@@ -66,7 +65,6 @@ function TranslationSessionView({ session }: { session: TranslationSession }) {
   const [failed, setFailed] = useState<TranslationAction | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Đồng hồ chỉ nằm trong bộ nhớ: ghi định kỳ, và khi tạm dừng, ẩn tab, xong câu hay thoát, để reload không mất thời gian đã trôi.
   const timed = !paused && answer?.status !== 'graded';
   useEffect(() => {
     if (!timed) return;
@@ -92,7 +90,7 @@ function TranslationSessionView({ session }: { session: TranslationSession }) {
   const run = useCallback(async (action: TranslationAction) => {
     if (busy) return;
     setBusy(true);
-    try { await save(action); } catch { /* Thông báo lỗi và nút thử lại nằm ở màn hình. */ }
+    try { await save(action); } catch {  }
     finally { setBusy(false); }
   }, [busy, save]);
 

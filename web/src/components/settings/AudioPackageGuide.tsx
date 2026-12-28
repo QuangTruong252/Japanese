@@ -7,7 +7,6 @@ import { SAMPLE_MANIFEST_JSON, MANIFEST_FIELD_DOCS } from '@/lib/audio-manifest-
 
 const codeClass = 'font-mono text-foreground';
 
-/** Hướng dẫn tạo gói ZIP audio: bước, cây thư mục, mẫu manifest có nút sao chép. Mở sẵn bằng `defaultOpen`. */
 export function AudioPackageGuide({ defaultOpen }: { defaultOpen: boolean }) {
   const [copied, setCopied] = useState(false);
   const codeRef = useRef<HTMLPreElement>(null);
@@ -22,7 +21,6 @@ export function AudioPackageGuide({ defaultOpen }: { defaultOpen: boolean }) {
       }
       throw new Error('Clipboard API unavailable');
     } catch {
-      // Fallback: chọn văn bản trong DOM để người dùng dễ dàng bấm Ctrl+C
       if (codeRef.current) {
         const selection = window.getSelection();
         const range = document.createRange();

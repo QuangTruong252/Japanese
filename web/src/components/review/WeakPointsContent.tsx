@@ -82,7 +82,6 @@ export function WeakPointsContent() {
   const mixUpLib = useMixUpLib(hasHistory, attempt);
   const pairs = useMemo(() => mixUpLib && mixUpLib !== 'failed' ? mixUpLib.summarizeMixUps(data?.history ?? []) : [], [mixUpLib, data]);
   const pair = pairs.find((entry) => entry.id === pairId);
-  // Câu luyện của một cặp nằm rải ở mọi bài đã học; sinh cả kho mất cả giây trên điện thoại nên chỉ làm khi mở cặp.
   const poolLessons = useMemo(() => pair?.canPractice ? Array.from({ length: maxLesson }, (_, i) => i + 1) : lessons, [pair?.canPractice, maxLesson, lessons]);
   const pool = useQuestionPool(poolLessons);
   const hasVoice = useJapaneseVoice();
@@ -140,7 +139,6 @@ export function WeakPointsContent() {
     ? mixUpLib.selectMixUpQuestions(pool.questions, pair.id, data?.history ?? [], maxLesson) : [], [mixUpLib, pair, poolReady, pool.questions, data, maxLesson]);
   const practiceQuestions = pairId ? pairQuestions : selectWeakQuestions(pool.questions,
     selectedId ? (selected ? [selected.item.targetId] : []) : visible.map((point) => point.item.targetId), maxLesson, audioKeys);
-  // Câu luyện cặp không có phần nghe nên không cần chờ dò giọng đọc.
   const ready = !!data && !data.error && poolReady && (!!pairId || hasVoice !== null);
 
   const startPractice = (questions: QuestionItem[], savedAt: number) => {
@@ -169,7 +167,6 @@ export function WeakPointsContent() {
   const notFound = <div className="py-10"><h1 className="font-serif text-2xl font-semibold">Không tìm thấy mục này</h1><Link href={listHref} className="mt-4 inline-flex min-h-11 items-center text-primary">Về Điểm yếu</Link></div>;
   const label = selected ? labels.get(selected.item.targetId) : undefined;
   const mistake = selected?.latestMistake;
-  // Câu ghép cặp lưu đáp án đúng dạng "từ ↔ nghĩa"; dữ liệu cũ cùng khuôn nên hiển thị được như dữ liệu mới.
   const matchedPair = mistake?.answer.includes(" ↔ ") ? parsePairAnswer(mistake.answer) : null;
   const info = selected && study.key === lessonKey ? study.info.get(selected.item.targetId) : undefined;
 

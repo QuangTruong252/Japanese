@@ -42,7 +42,6 @@ test('buildAuxiliaryIndex & extractAuxiliaryLessons: quét từ dài trước ng
 
   const index = buildAuxiliaryIndex(vocabMap);
   const lessons = extractAuxiliaryLessons('私[わたし]は 会社員[かいしゃいん]です。', index);
-  // Phải match "会社員" (bài 2), không được match nhầm "会社" (bài 1)
   assert.deepEqual(lessons, [2]);
 });
 
@@ -58,12 +57,10 @@ test('PARTICLE_PATTERN khớp sau ngoặc ], katakana và từ hiragana phổ bi
     assert.deepEqual(matches, expected, `Sai với câu: ${sentence}`);
   }
 
-  // Câu thuần kana không dấu cách không bị khớp nhầm
   const kanaSentence = 'わたしはがくせいです';
   const kanaMatches = [...kanaSentence.matchAll(PARTICLE_PATTERN)];
   assert.equal(kanaMatches.length, 0);
 
-  // Guard いつも trong generateQuestions không khoét も thành trợ từ
   const itsumoLessons: Lesson[] = [
     {
       level: 'n5',
@@ -101,12 +98,10 @@ test('generateQuestions sinh đủ 5 dạng bài và tuân thủ các điều ki
           pattern: { vi: 'N1 は N2 です' },
           explanation: { vi: 'Giải thích' },
           examples: [
-            // 4 khối bunsetsu => hợp lệ cho reorder
             {
               jp: '私[わたし]は 明日[あした] 京都[きょうと]へ 行[い]きます。',
               translation: { vi: 'Tôi ngày mai đi Kyoto.' },
             },
-            // 2 khối bunsetsu => không hợp lệ cho reorder
             { jp: '学生[がくせい] です。', translation: { vi: 'Là học sinh.' } },
           ],
         },
@@ -136,7 +131,6 @@ test('generateQuestions sinh đủ 5 dạng bài và tuân thủ các điều ki
   assert.ok(types.has('reorder'), 'Phải có câu hỏi reorder');
   assert.ok(types.has('listening'), 'Phải có câu hỏi listening');
 
-  // Kiểm tra targetId convention
   const mc = questions.find((q) => q.type === 'mc');
   assert.match(mc!.targetId, /^vocab-01-\d{2}$/);
 
@@ -165,10 +159,8 @@ test('generateQuestions memo hóa kết quả theo tập bài học', () => {
 
   const q1 = generateQuestions(mockLessons, mockVocab);
   const q2 = generateQuestions(mockLessons, mockVocab);
-  // Phải trả về cùng một instance do đã được cache
   assert.equal(q1, q2);
 
-  // Sau khi xóa cache, gọi lại sẽ sinh instance mới
   clearQuestionsCache();
   const q3 = generateQuestions(mockLessons, mockVocab);
   assert.notEqual(q1, q3);
@@ -194,7 +186,6 @@ test('không sinh câu hỏi cách đọc cho từ không có kanji (đề bài 
 
   assert.equal(questions.find((q) => q.id === 'mc-read-vocab-02-01'), undefined);
   assert.equal(questions.find((q) => q.id === 'mc-read-vocab-02-02'), undefined);
-  // Từ có kanji vẫn có câu cách đọc; từ kana vẫn còn câu nghĩa.
   assert.ok(questions.find((q) => q.id === 'mc-read-vocab-02-03'));
   assert.ok(questions.find((q) => q.id === 'mc-mean-vocab-02-01'));
   for (const q of questions.filter((q) => q.id.startsWith('mc-read-'))) {
@@ -254,7 +245,6 @@ test('câu chọn cách đọc kèm từ + cách đọc + nghĩa để hiện sa
   assert.equal(read.explanationJp, '所[ところ]');
   assert.equal(read.explanationVi, 'ところ · nơi, chỗ');
   assert.equal(questions.find((q) => q.id === 'mc-mean-vocab-01-01')!.explanationVi, undefined);
-  // Chỉ có 1 từ nên không có distractor => không sinh mc-vi-jp
   assert.equal(questions.find((q) => q.id === 'mc-vi-jp-vocab-01-01'), undefined);
 });
 
@@ -280,7 +270,6 @@ test('mc-mean ưu tiên distractor cùng nhóm loại từ (gom các loại đ�
   assert.equal(verbQ.explanationVi, undefined);
   assert.deepEqual(verbQ.options, ['uống', 'ăn', 'đi', 'đến'].sort());
 
-  // Nhóm noun chỉ có 1 ứng viên khác ('từ điển') nên bổ sung thêm 2 từ nhóm verb
   const nounQ = questions.find((q) => q.id === 'mc-mean-vocab-04-05')!;
   assert.equal(nounQ.options!.length, 4);
   assert.ok(nounQ.options!.includes('sách'));
@@ -375,7 +364,6 @@ test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn
     assert.equal(q.particleBank!.includes(other), false, `${jp} ${other}`);
     assert.equal(q.particleBank!.length, 6, jp);
   }
-  // Vẫn là lỗi thật thì phải bị chấm sai.
   for (const [jp, answer, wrong] of [
     ['6時[じ]に 起[お]きます。', 'に', 'で'],
     ['駅[えき]で 新聞[しんぶん]を 買[か]います。', 'で', 'に'],
@@ -384,7 +372,6 @@ test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn
     const q = cloze(jp, answer);
     assert.equal(checkTextAnswer(wrong, q), false, `${jp} ${wrong}`);
   }
-  // は và が cùng đúng trong câu kể nên không đối chọi nhau; sau từ để hỏi thì は sai.
   assert.equal(cloze('この 本[ほん]は 私[わたし]のです。', 'は').particleBank!.includes('が'), false);
   assert.equal(cloze('誰[だれ]が 来[き]ましたか。', 'が').particleBank!.includes('は'), true);
 });

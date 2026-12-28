@@ -27,7 +27,6 @@ const COVERAGE = [80, 85, 90, 95, 100];
 const GRAMMAR = [0, 1, 2];
 const chip = 'w-full justify-center rounded-xl';
 
-/** Số câu đã nộp của phiên dở và điểm của lần xong gần nhất, theo bài. */
 function progressOf(sessions: ReadingSession[], passageId: string) {
   const open = pickResumableSession(sessions, passageId);
   const done = sessions.find((s) => s.completedAt && s.passage.id === passageId);
@@ -84,7 +83,6 @@ function ReadingCard({ item, progress, busy, outOfScope, onOpen }: { item: Readi
 
 export function ReadingList() {
   const router = useRouter();
-  // undefined: chưa đọc cấu hình; null: người học phải chọn mốc.
   const [scope, setScope] = useState<ReadingScope | null | undefined>(undefined);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [error, setError] = useState('');
@@ -124,7 +122,6 @@ export function ReadingList() {
   const sessions = data?.sessions ?? [];
   const searching = query.trim() !== '';
   const statuses = readingStatuses(sessions);
-  // Đang tìm thì bỏ phạm vi; chưa có mốc thì đếm từ mới theo bài cuối.
   const items = searching ? buildReadingItems(searchReadingPassages(READING_PASSAGES, query), scope?.lesson ?? LAST_LESSON, statuses)
     : scope ? listReadingPassages(READING_PASSAGES, scope, statuses) : [];
   const unfinished = searching ? undefined : sessions.find((s) => !s.completedAt);
@@ -242,7 +239,6 @@ export function ReadingList() {
           stickyTop="4.25rem"
           left={
             <div className="flex flex-col gap-4">
-              {/* Chưa chọn mốc thì bộ lọc luôn mở và nhãn "Đã học đến bài" là tiêu đề duy nhất; nút thu gọn chỉ có nghĩa khi đã có mốc. */}
               {scope && (
                 <Button type="button" variant="outline" size="quiz" className="justify-between lg:hidden" aria-expanded={filtersOpen} aria-controls="reading-filters" onClick={() => setFiltersOpen((v) => !v)}>
                   <span>{`Bộ lọc · Đến bài ${scope.lesson}`}</span>

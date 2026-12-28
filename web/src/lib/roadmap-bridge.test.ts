@@ -76,7 +76,7 @@ test('draft storage is split by enrollment and resumeKey and survives bad data',
   assert.deepEqual(readRoadmapDrafts('e2', s).length, 1);
   assert.deepEqual(readRoadmapDrafts('e1', null), []);
   assert.equal(writeRoadmapDraft('e1', draft('k'), null, null), false);
-  assert.deepEqual(readRoadmapDrafts('e1'), []); // no localStorage in Node
+  assert.deepEqual(readRoadmapDrafts('e1'), []);
 });
 
 test('open: resumes the remaining original-index targets and starts nothing twice', async () => {
@@ -102,7 +102,6 @@ test('open blocks wrong links before any write', async () => {
   assert.equal(await code(dueId, { mode: 'due' }), 'conflict:done');
   assert.equal(await code('fixture-resume:w01-mon-3', { mode: 'vocab', lesson: 13 }), 'unavailable:blocked');
   assert.deepEqual(await counts(), before);
-  // Catalog revision drift (content changed under an old link).
   const drift = createRoadmapBridge({
     catalog: async () => ({ ...f.inputs.catalog, revision: 'changed' }), now: () => new Date(f.inputs.now), storage: memoryStorage(),
   });
@@ -149,12 +148,10 @@ test('vocab rating is atomic, idempotent under double submit, and undoable', asy
 
   const undone = value(await bridge.undoVocab(a, rated.work, { record: rated.record!, evidenceId: rated.evidenceId }));
   assert.equal(undone.completedIds.includes('vocab-13-08'), false);
-  // Sync may already hold a copy of the first row, so undo leaves a newer reset card instead of deleting it.
   const reset = (await db.reviewItems.get('vocab-13-08'))!;
   assert.equal(reset.correctCount + reset.incorrectCount, 0);
   assert.ok(reset.updatedAt > rated.record!.next.updatedAt);
   assert.equal(await db.pendingSync.count(), before.sync + 1);
-  // Rating the same card again uses a new attempt number, never the undone event ID.
   const again = value(await bridge.rateVocab(a, undone, input));
   assert.notEqual(again.evidenceId, rated.evidenceId);
   assert.equal(again.work.completedIds.length, 8);
@@ -209,12 +206,10 @@ test('due commit writes FSRS, history, sync and evidence once and finishes the w
   assert.equal(await db.practiceSessions.count(), 1);
   assert.equal((await db.reviewItems.get(targets[0]))!.fsrsCard.reps, 1);
   assert.deepEqual(readRoadmapDrafts(id, storage), []);
-  // Late replay of the same commit neither re-rates nor duplicates anything.
   const replay = await bridge.commitDue(a, input);
   assert.ok(replay.ok);
   assert.equal((await db.reviewItems.get(targets[0]))!.fsrsCard.reps, 1);
   assert.equal((await counts()).sync, before.sync + 1);
-  // The link is dead once the work is done.
   const again = await bridge.open(dueId, { mode: 'due' });
   assert.deepEqual(again.ok ? 'ok' : again.detail, 'done');
 });
@@ -241,7 +236,6 @@ test('due commit ignores answers outside the batch and rolls back on failure', a
   const ok = value(await bridge.commitDue(a, { ...base, results }));
   assert.equal(ok.work.status, 'active');
   assert.equal(ok.work.completedIds.length, 5);
-  // Next open: only the other 15, under a new session ID.
   const b = value(await bridge.open(dueId, { mode: 'due' }));
   assert.equal(b.launch.targetIds.length, 15);
   assert.notEqual(b.sessionId, a.sessionId);
@@ -261,7 +255,6 @@ test('due open credits answers from another session and excuses items no longer 
     occurredAt: '2027-01-03T03:00:00Z', day: '2027-01-03', isCorrect: true, usedHint: false, questionId: 'q', prompt: 'p', answer: 'a',
   });
   const a = value(await bridge.open(dueId, { mode: 'due' }));
-  // targets[0] answered after delivery elsewhere; targets[1] (old event) and [2] excused; none re-asked.
   assert.deepEqual(a.work.completedIds, [targets[0]]);
   assert.deepEqual([...a.work.exemptIds].sort(), [targets[1], targets[2]].sort());
   assert.equal(a.launch.targetIds.length, 17);
@@ -275,7 +268,7 @@ test('drafts: matching key resumes, trimmed after commits, foreign key conflicts
   assert.equal(a.draft, null);
   bridge.saveDraft(a, { targetIds: ['vocab-13-07', ...a.launch.targetIds], position: 2, answers: [] });
   const b = value(await bridge.open(vocabId, { mode: 'vocab', lesson: 13 }));
-  assert.deepEqual(b.draft!.draft.targetIds, a.launch.targetIds); // the already saved card is trimmed
+  assert.deepEqual(b.draft!.draft.targetIds, a.launch.targetIds);
   assert.equal(b.draft!.draft.position, 0);
 
   writeRoadmapDraft(id, { resumeKey: 'someone-else', workId: vocabId, targetIds: a.launch.targetIds, position: 0, answers: [] }, null, storage);

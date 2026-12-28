@@ -17,23 +17,14 @@ export const STATUS_LABEL: Record<AttemptStatus, string> = {
 };
 export const SCORING_LABEL: Record<Scoring, string> = { correct: 'Số câu đúng', points: 'Điểm của đề' };
 
-// ---- Nhóm việc theo đề ----
 
 export type ExamGroup = {
-  /** Khóa lần làm gốc: ngày gốc + examId. Cùng examId khác ngày gốc là hai nhóm. */
   key: string; examId: string; originalDay: Day;
-  /** Mọi ID việc thuộc phần thi, kể cả bản nguồn đã dời, để I khớp với `workIds`. */
   workIds: string[]; sections: string[]; reviewWorkIds: string[]; minutes: number;
 };
 
 export const groupKey = (examId: string, originalDay: Day): string => originalDay + '|' + examId;
 
-/**
- * Gom việc mock cùng examId và cùng ngày gốc thành một lần làm. Một việc gốc đã tách chỉ
- * đếm một lần: bản nguồn deferred bị bỏ khi còn bản con, các con cộng phút. Việc chữa đề
- * (kind review) chỉ được liên kết, nối vào nhóm cùng ngày gốc rồi mới đến nhóm duy nhất
- * cùng examId, và không bao giờ coi là xong khi nhập điểm. Việc không có examId bị bỏ.
- */
 export function groupExamWork(work: readonly Work[]): ExamGroup[] {
   const groups = new Map<string, ExamGroup>();
   const parts = new Map<string, Map<string, Work[]>>();
@@ -66,27 +57,20 @@ export function groupExamWork(work: readonly Work[]): ExamGroup[] {
   return [...groups.values()];
 }
 
-/**
- * Một việc mock duy nhất là cả đề, tên việc không phải tên phần thi, nên để người học đặt tên.
- * Nhiều việc mock cùng đề (từng phần) thì lấy đúng danh sách phần đã giao, không thêm phần nghe.
- */
 export const defaultSectionNames = (group: Pick<ExamGroup, 'sections'> | null): string[] =>
   group && group.sections.length > 1 ? [...group.sections] : [''];
 
-/** Chỉ đề giao theo từng phần mới có danh sách phần bắt buộc; một việc cả đề thì để người học tự đặt. */
 export const expectedSections = (group: Pick<ExamGroup, 'sections'> | null): string[] =>
   group && group.sections.length > 1 ? [...group.sections] : [];
 
 export const isRealExam = (examId: string, milestone: Milestone | null): boolean =>
   milestone?.id === 'exam' || examId === 'exam';
 
-// ponytail: phát hiện đề một phần bằng chữ trong scope của mốc; thêm trường riêng vào Milestone nếu cần chắc hơn.
 export function coverageOf(examId: string, milestone: Milestone | null): Coverage {
   if (isRealExam(examId, milestone)) return 'real';
   return milestone && /nửa đề|một phần/i.test(milestone.scope) ? 'partial' : 'full';
 }
 
-// ---- Khóa và ID ----
 
 export const assessmentId = (enrollmentId: string, examId: string, originalDay: Day, attempt: number): string =>
   [enrollmentId, 'mock', examId, originalDay, attempt].join(':');
@@ -103,11 +87,9 @@ export function examAttempts(assessments: readonly Assessment[], examId: string,
 export const nextAttempt = (assessments: readonly Assessment[], examId: string, originalDay?: Day): number =>
   examAttempts(assessments, examId, originalDay).reduce((m, a) => Math.max(m, a.payload.attempt), 0) + 1;
 
-// ---- Nhập điểm ----
 
 export type Issue = { path: string; code: 'required' | 'number' | 'range' | 'integer' | 'maximum' | 'minutes' | 'date' | 'target' | 'status' };
 
-/** Ô trống là chưa nhập (null), không phải 0. Chữ không phải số hữu hạn thì lỗi. */
 export function parseNumber(text: string): { ok: true; value: number | null } | { ok: false } {
   const t = text.trim();
   if (t === '') return { ok: true, value: null };
@@ -120,7 +102,6 @@ export type SectionForm = { name: string; score: string; maximum: string; minute
 export type AttemptForm = {
   name: string; level: ExamAttempt['level']; scope: string; takenOn: string; scoring: Scoring;
   sections: SectionForm[]; mistakes: ExamMistake[]; reviewed: boolean;
-  /** Người học xác nhận chỉ làm một phần: cho phép lưu phần đã nhập thành "Thiếu phần". */
   partial: boolean; absent: boolean;
 };
 
@@ -144,11 +125,9 @@ export function formFromAttempt(a: ExamAttempt): AttemptForm {
 
 const norm = (name: string) => name.trim().toLowerCase();
 
-/** Phần theo lịch chưa có hàng nào trên form. */
 export const plannedMissing = (form: Pick<AttemptForm, 'sections'>, expected: readonly string[] = []): string[] =>
   expected.filter(n => !form.sections.some(s => norm(s.name) === norm(n)));
 
-/** Còn thiếu điểm hoặc thiếu phần theo lịch, nên bản cuối cần xác nhận chỉ làm một phần. */
 export const isIncomplete = (form: AttemptForm, expected: readonly string[] = []): boolean =>
   plannedMissing(form, expected).length > 0 || form.sections.some(s => s.score.trim() === '' || s.maximum.trim() === '');
 
@@ -156,10 +135,6 @@ export type BuildResult =
   | { ok: true; attempt: ExamAttempt }
   | { ok: false; issues: Issue[] };
 
-/**
- * Chuyển biểu mẫu thành ExamAttempt. 'draft' cho phép thiếu, nhưng giá trị đã nhập vẫn phải hợp lệ.
- * 'final' cần đủ phần, trừ khi người học xác nhận một phần hoặc ghi vắng.
- */
 export function buildAttempt(
   form: AttemptForm,
   key: { examId: string; originalDay: Day; attempt: number; expected?: readonly string[] },
@@ -193,7 +168,6 @@ export function buildAttempt(
       if (mx !== null && !Number.isInteger(mx)) issues.push({ path: at('maximum'), code: 'integer' });
     }
     if (mi !== null && mi < 0) issues.push({ path: at('minutes'), code: 'minutes' });
-    // Đạt mà chưa có tối đa (hoặc ngược lại) không so sánh được, tính là thiếu.
     if (score.ok && maximum.ok && (sc === null || mx === null)) missing++;
     sections.push({ name: s.name.trim(), score: sc, maximum: mx, minutes: mi, note: s.note.trim() });
   });
@@ -203,7 +177,6 @@ export function buildAttempt(
     if (!m.question.trim()) issues.push({ path: `mistakes.${i}.question`, code: 'required' });
     if (!MISTAKE_GROUPS.includes(m.group)) issues.push({ path: `mistakes.${i}.group`, code: 'required' });
     const targetId = m.targetId?.trim();
-    // Chỉ nhận target có thật; ghi lỗi không có target vẫn hợp lệ.
     if (targetId && knownTargets && !knownTargets.has(targetId)) issues.push({ path: `mistakes.${i}.targetId`, code: 'target' });
     mistakes.push({
       question: m.question.trim(), group: m.group, cause: m.cause.trim(), note: m.note.trim(),
@@ -211,7 +184,6 @@ export function buildAttempt(
     });
   });
 
-  // Phần theo lịch mà người học đã xóa khỏi form cũng là phần còn thiếu.
   const planned = plannedMissing(form, key.expected);
   missing += planned.length;
   let status: AttemptStatus;
@@ -240,7 +212,6 @@ export function buildAttempt(
   };
 }
 
-/** Tổng chỉ có khi mọi phần đã có điểm. Không quy đổi sang thang JLPT. */
 export function totalOf(a: ExamAttempt): { score: number; maximum: number } | null {
   if (a.status !== 'complete' || !a.sections.length) return null;
   let score = 0;
@@ -258,15 +229,12 @@ export const totalMinutes = (a: ExamAttempt): number | null => {
   return m.length && m.every((x): x is number => x !== null) ? m.reduce((x, y) => x + y, 0) : null;
 };
 
-// ---- So sánh và điểm yếu ----
 
-/** Cùng cấp, phạm vi, hệ điểm và đúng cùng các phần với cùng thang đo thì mới so được. */
 export const comparableKey = (a: ExamAttempt): string =>
   JSON.stringify([a.level, a.scope.trim().toLowerCase(), a.scoring, a.sections.map(s => [s.name.trim().toLowerCase(), s.maximum])]);
 
 export type Series = { key: string; attempts: ExamAttempt[]; change: { score: number; maximum: number } | null };
 
-/** Chuỗi các lần đủ phần cùng thang đo, từ cũ đến mới. `change` là hiệu của hai lần mới nhất. */
 export function compareAttempts(attempts: readonly ExamAttempt[]): Series[] {
   const byKey = new Map<string, ExamAttempt[]>();
   for (const a of [...attempts].sort(byOrder)) {
@@ -287,10 +255,6 @@ function byOrder(a: ExamAttempt, b: ExamAttempt): number {
 
 export type Weakness = { group: MistakeGroup; count: number; attempts: number; lastIndex: number };
 
-/**
- * Tối đa 3 nhóm theo số lần sai. Hòa thì nhóm có lỗi ở lần làm mới hơn đứng trước,
- * còn hòa nữa thì theo thứ tự nhóm cố định để kết quả ổn định. Chỉ nhận các lần cùng phạm vi.
- */
 export function weakGroups(attempts: readonly ExamAttempt[], limit = 3): Weakness[] {
   const stats = new Map<MistakeGroup, Weakness>();
   [...attempts].sort(byOrder).forEach((a, index) => {
@@ -308,26 +272,18 @@ export function weakGroups(attempts: readonly ExamAttempt[], limit = 3): Weaknes
     .slice(0, limit);
 }
 
-/** Lần làm cùng khóa so sánh với `attempt`, kể cả chính nó. */
 export const sameScope = (attempts: readonly ExamAttempt[], attempt: ExamAttempt): ExamAttempt[] =>
   attempts.filter(a => a.level === attempt.level && a.scope.trim().toLowerCase() === attempt.scope.trim().toLowerCase() && a.scoring === attempt.scoring);
 
-// ---- Lưu ----
 
 export type ExamContext = {
   enrollmentId: string; week: number;
-  /** Ngày gốc của đề trong lịch; thiếu thì dùng ngày mốc, rồi ngày đang mở. */
   originalDay?: Day;
-  /** Việc của đề này (từ lịch sử), dùng để lấy danh sách phần và việc chữa đề. */
   work?: readonly Work[];
-  /** Ngày thi chính thức còn dự kiến. */
   tentative?: boolean;
-  /** ID mục tiêu có thật; có thì chỉ nhận liên kết nằm trong tập này. */
   knownTargets?: ReadonlySet<string>;
-  /** Bật nhập kết quả (R2). Tắt thì chỉ lịch và xác nhận dự thi (R1). */
   results?: boolean;
   newRequestId?: () => string;
-  /** Gọi khi xung đột để đọc lại bản mới; nháp trong form được giữ nguyên. */
   reload?: () => void;
 };
 
@@ -354,11 +310,6 @@ export function attendanceRequest(
   };
 }
 
-/**
- * Giữ nguyên cả yêu cầu đã gửi (requestId, updatedAt, kiểu lưu) cho đến khi gửi xong hoặc bị
- * từ chối vì lý do khác lỗi lưu, vì store so toàn bộ nội dung khi replay. `intent` mô tả
- * điều người học muốn gửi (kiểu lưu, bản gốc, nội dung); đổi intent thì dựng yêu cầu mới.
- */
 export function createRetryable(fresh: () => string) {
   let held: { intent: string; request: AssessmentRequest } | null = null;
   return {
@@ -371,6 +322,5 @@ export function createRetryable(fresh: () => string) {
   };
 }
 
-/** Bản đang xem đã đổi so với bản mở ra (hoặc xuất hiện khi mở lần mới): không được ghi đè lặng lẽ. */
 export const changedElsewhere = (base: Assessment | null, current: Assessment | undefined): boolean =>
   !!current && (!base || current.version > base.version);

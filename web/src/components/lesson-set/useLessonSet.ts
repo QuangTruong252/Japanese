@@ -10,17 +10,14 @@ type PartCounts = Record<PracticeLessonSetPart, number>;
 type PartPoolSizes = PartCounts;
 import { useQuestionPool } from '@/lib/use-question-pool';
 
-/** Số câu từng phần, điểm lần gần nhất và phiên dở của bài N; dùng chung cho màn Bài tập và dòng lối vào ở trang bài. */
 export function useLessonSet(lesson: number) {
   const pool = useQuestionPool([lesson]);
-  // Đổi `attempt` để chạy lại truy vấn records; pool có `retry` riêng.
   const [attempt, setAttempt] = useState(0);
   const records = useLiveQuery((): Promise<LessonSetRecordsResult> => loadLessonSetRecords(lesson), [lesson, attempt]);
   const { retry: retryPool } = pool;
   const retry = useCallback(() => { setAttempt((n) => n + 1); retryPool(); }, [retryPool]);
 
   const current = records?.lesson === lesson ? records : undefined;
-  // Đếm số câu cần kho nghe/đọc/dịch; nạp động để trang bài không gánh kho này trong bundle đầu.
   const [sizes, setSizes] = useState<{ lesson: number; questions: QuestionItem[]; counts: PartCounts; poolSizes: PartPoolSizes } | null>(null);
   const ready = !pool.loading && !pool.error;
   useEffect(() => {

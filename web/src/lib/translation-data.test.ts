@@ -16,7 +16,6 @@ const SKIPPED_POS = ['助詞', '助動詞', '記号', '接頭詞'];
 
 const lessons = await Promise.all(Array.from({ length: 25 }, (_, i) => loadLesson(i + 1)));
 const vocab = await Promise.all(Array.from({ length: 25 }, (_, i) => loadVocab(i + 1)));
-// Chuỗi tra cứu mỗi bài: mọi cách viết và cách đọc của từ vựng, bỏ furigana, ghi chú tùy chọn và dấu 〜.
 const haystackUpTo = (limit: number) => vocab.slice(0, limit).flat()
   .flatMap((word) => [word.word, word.kana])
   .map((text) => stripFurigana(text).replace(/\[[^\]]*\]/gu, '').replace(/[〜～…\s　]/gu, ''))
@@ -83,15 +82,12 @@ test('thán từ あれ không bị gắn với động từ ある', () => {
 });
 
 test('kiểm lại từng token nội dung bằng kuromoji: thuộc từ đã học tới mốc, cùng thể động từ', () => {
-  // Ngoại lệ có lý do, cùng bộ với bản sinh: tên riêng đã duyệt tay, các danh từ chức năng do mẫu ngữ pháp dạy
-  // (の bài 2, こと bài 18, とき bài 23), ない là phủ định của ある (bài 17).
   const grammarNouns: Record<string, number> = { の: 2, こと: 18, とき: 23 };
   const names = new Set<string>(audit.properNames);
   for (const sentence of TRANSLATION_SENTENCES) {
     const haystack = haystackUpTo(sentence.minimumLesson);
     const tokens = tokenizer.tokenize(compact(sentence.jp));
     tokens.forEach((token, i) => {
-      // Token nằm trong cụm từ vựng đã chọn làm từ khóa (な trong ひらがな) không phải ngữ pháp.
       const inKeyword = sentence.keywords.some((keyword) => compact(keyword.jp).length > token.surface_form.length && compact(keyword.jp).includes(token.surface_form));
       if (SKIPPED_POS.includes(token.pos) || (token.pos === '動詞' && token.pos_detail_1 === '非自立')) return;
       if (token.pos === '名詞' && token.pos_detail_1 === '数') return;
@@ -102,7 +98,6 @@ test('kiểm lại từng token nội dung bằng kuromoji: thuộc từ đã h�
       }
       if (token.pos === '形容詞' && token.basic_form === 'ない' && !inKeyword) { assert.ok(sentence.minimumLesson >= 17, sentence.id); return; }
       if (token.basic_form === 'ある' && tokens[i - 1]?.surface_form === 'じゃ') return;
-      // Câu viết chữ Hán còn vocab dạy bằng kana (今日/きょう): so cả cách đọc; hợp từ/cụm có token con không đứng riêng trong vocab.
       const candidates = [token.surface_form, token.basic_form, hira(token.reading ?? '')].filter((text) => text && text !== '*');
       assert.ok(candidates.some((text) => haystack.includes(text)), `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã học tới bài ${sentence.minimumLesson}`);
       if (token.pos !== '動詞') return;

@@ -6,7 +6,6 @@ import { formatOptionalBrackets, stripFurigana } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
 import type { ExampleSentence } from '@/types';
 
-/** Câu ví dụ có mark: phần cố định đậm đỏ, phần ô gạch chân màu ô. `lead` = ví dụ đầu, cỡ hiển thị lớn. */
 export function GrammarExample({
   example,
   slots,

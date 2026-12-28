@@ -8,7 +8,6 @@ import { SECTION_THUMB } from '@/lib/illustrations';
 import { cn } from '@/lib/utils';
 import type { GrammarPoint } from '@/types';
 
-/** Mục lục ngữ pháp của một bài: mỗi điểm một dòng link tới trang riêng; điểm đang xem nền sakura. */
 export function GrammarIndex({
   lessonNum,
   points,

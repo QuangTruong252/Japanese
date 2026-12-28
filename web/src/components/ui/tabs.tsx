@@ -3,10 +3,6 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { cn } from '@/lib/utils';
 
-/**
- * Tab dạng ô liền nhau: chia một trang thành vài phần ngang hàng. Nhãn chỉ chữ, các ô bằng nhau.
- * Phím mũi tên, Home, End do Base UI lo. Tab là trang riêng (đổi URL) thì dùng link trong `nav`, không dùng cái này.
- */
 export const Tabs = TabsPrimitive.Root;
 export const TabsPanel = TabsPrimitive.Panel;
 

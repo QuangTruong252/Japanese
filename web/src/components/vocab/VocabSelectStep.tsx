@@ -66,7 +66,6 @@ export function VocabSelectStep({
 }) {
   const renderWord = ({ targetId, word, reviewItem }: VocabEntry) => {
     const hasMeaning = Boolean(word.meaning.vi.trim());
-    // Từ mới có gợi ý sẽ được đoán ở mặt trước thẻ, nên bước chọn không được lộ đáp án, kể cả qua ảnh hay nhãn đọc.
     const guessing = Boolean(guesses[word.id]?.clues) && isNewWord(reviewItem);
     const meaning = guessing ? 'Đoán khi học' : word.meaning.vi;
     const selected = selectedIds.has(targetId);
@@ -119,7 +118,6 @@ export function VocabSelectStep({
   };
   const isSuggested = ({ targetId }: VocabEntry) => suggestedIds.includes(targetId);
   const groups = [
-    // Từ được chọn sẵn qua link ôn thường là từ đã học: tách lên đầu để không khuất dưới nhóm chưa học.
     { title: 'Cần ôn', items: entries.filter(isSuggested) },
     { title: 'Chưa học', items: entries.filter((entry) => !isSuggested(entry) && isNewWord(entry.reviewItem)) },
     { title: 'Đã học', items: entries.filter((entry) => !isSuggested(entry) && !isNewWord(entry.reviewItem)) },
@@ -129,8 +127,6 @@ export function VocabSelectStep({
     <div className="w-full min-w-0 space-y-8 py-4">
       <PageTitle title={`Học từ vựng bài ${lessonNumber}`} meta={lessonTitle} />
 
-      {/* Chưa tải xong thì cả vùng chọn (hộp nháp + danh sách) là một khung xương duy nhất, rồi được thay nguyên
-          khối: hộp nháp và danh sách cùng xuất hiện trong một khung hình, không có phần tử nào bị đẩy xuống. */}
       {loading ? (
         <div className="space-y-2" aria-label="Đang tải tiến độ từ vựng">
           <Skeleton className="h-24 w-full rounded-xl" />
@@ -206,7 +202,6 @@ export function VocabSelectStep({
         </>
       )}
 
-      {/* Chỉ dựng khi đã tải: lúc đang tải nó sẽ nằm ngay dưới khung xương rồi bị danh sách thật đẩy xuống. */}
       {!loading && (
         <section aria-labelledby="memory-title">
           <SectionHeader id="memory-title" title="Theo dõi khả năng ghi nhớ" />

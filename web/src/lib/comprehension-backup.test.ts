@@ -6,8 +6,6 @@ import { createExportData, executeImport, executeWipeAllData, parseAndValidateIm
 import { startComprehension, updateComprehension } from './comprehension-store.ts';
 import type { ComprehensionSession } from './comprehension-session.ts';
 
-// IndexedDB thật (fake-indexeddb): kiểm đường ghi của bảng nghe hiểu qua store, xuất/nhập sao lưu và xóa dữ liệu.
-// Fixture mang dataVersion cũ nên hợp lệ độc lập với nội dung comprehension.json (phiên cũ chỉ kiểm hình dạng).
 const session = (id: string, over: Partial<ComprehensionSession> = {}): ComprehensionSession => ({
   id, lessonSet: { lesson: 2, part: 'comprehension' }, dataVersion: 'cũ', items: ['c02-01', 'c02-02', 'c02-03'],
   answers: [{ choice: 'a', correct: true }, { choice: '12000', correct: false }], index: 2,
@@ -30,7 +28,6 @@ test('store: lưu thật, trả lời qua updateComprehension giữ lần đầu
   const started = await startComprehension({ ...inProgress, answers: [], index: 0 });
   assert.deepEqual(await startComprehension({ ...started, updatedAt: 'x' }), started);
   assert.equal(await db.comprehensionSessions.count(), 1);
-  // Phiên cũ (dataVersion lệch) không nhận thêm câu trả lời.
   await updateComprehension(started.id, 0, { type: 'answer', choice: 'a' });
   assert.deepEqual((await db.comprehensionSessions.get(started.id))!.answers, []);
 });

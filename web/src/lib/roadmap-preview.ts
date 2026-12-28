@@ -8,13 +8,11 @@ import { expandedKeyOf, previewAllowed, PREVIEW_NAMESPACE, scopeHref } from './r
 export { PREVIEW_NAMESPACE };
 const MAX_ENTRIES = 200;
 const MAX_CHARS = 1_500_000;
-// Every store method that can change state. Reads are never replayed.
 const WRITE_OPS = [
   'enroll', 'ensureDay', 'startWork', 'record', 'apply', 'saveAssessment',
   'setState', 'updateSettings', 'failNextWrite',
 ] as const;
 type Op = (typeof WRITE_OPS)[number];
-// ok = kết quả đã ghi lúc chạy; replay phải cho cùng kết quả mới coi là dựng lại đúng.
 type Entry = { op: Op; args: unknown[]; ok?: boolean };
 type Saved = { v: 1; scenario: FixtureId; log: Entry[] };
 
@@ -28,20 +26,15 @@ export type PreviewOptions = {
 
 export type PreviewSession = {
   scenario: FixtureId;
-  /** Store giả dùng chung cho RoadmapProvider. Mọi ghi được ghi nhật ký để reload dựng lại. */
   store: RoadmapStore;
-  /** Runner thật chưa cách ly được nên luôn từ chối. */
   launch: (launch: Launch) => StoreResult<void>;
-  /** Dữ liệu đầu vào mẫu của fixture để dựng EnsureInputs. */
   inputs: Inputs;
   today: Day;
   now: string;
-  /** persisted=false: storage không dùng được hoặc quá lớn, reload sẽ về fixture. recovered: phiên cũ hỏng và đã bị bỏ. */
   status: { persisted: boolean; recovered: boolean };
   href(href: string): string | null;
   failNextWrite(): void;
   reset(): Promise<void>;
-  /** Xóa mọi phiên thử của tab. Việc điều hướng do UI làm. */
   exit(): void;
 };
 
@@ -53,7 +46,6 @@ function defaultStorage(): PreviewStorage | null {
 
 const keyOf = (id: string) => PREVIEW_NAMESPACE + ':' + id;
 
-/** Chỉ xóa key của namespace thử, không động tới dữ liệu khác trong tab. */
 export function clearPreviewNamespace(storage: PreviewStorage | null = defaultStorage()) {
   if (!storage) return;
   try {
@@ -63,11 +55,11 @@ export function clearPreviewNamespace(storage: PreviewStorage | null = defaultSt
       if (k?.startsWith(PREVIEW_NAMESPACE + ':')) keys.push(k);
     }
     for (const k of keys) storage.removeItem(k);
-  } catch { /* storage bị chặn: không còn gì để xóa */ }
+  } catch {  }
 }
 
 export function clearPreviewScenario(id: string, storage: PreviewStorage | null = defaultStorage()) {
-  try { storage?.removeItem(keyOf(id)); storage?.removeItem(expandedKeyOf(id)); } catch { /* như trên */ }
+  try { storage?.removeItem(keyOf(id)); storage?.removeItem(expandedKeyOf(id)); } catch {  }
 }
 
 const isObject = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -100,7 +92,6 @@ function parseSaved(raw: string, id: FixtureId): Saved | null {
   } catch { return null; }
 }
 
-/** Phiên đã lưu cho tình huống này, để mục lục báo "đang dở". */
 export function hasPreviewSession(id: FixtureId, storage: PreviewStorage | null = defaultStorage()) {
   try {
     const raw = storage?.getItem(keyOf(id));
@@ -125,23 +116,20 @@ export async function openPreviewSession(
   function persist() {
     if (!storage || !status.persisted) return;
     try {
-      // Một lệnh chưa có kết quả chặn các lệnh sau nó, vì replay cần so từng kết quả theo thứ tự.
       const done = log.findIndex(e => e.ok === undefined);
       const saved = done < 0 ? log : log.slice(0, done);
       const text = JSON.stringify({ v: 1, scenario: id, log: saved } satisfies Saved);
       if (log.length > MAX_ENTRIES || text.length > MAX_CHARS) throw new RangeError('preview log too large');
       storage.setItem(keyOf(id), text);
     } catch {
-      // ponytail: một phiên quá dài chỉ sống trong bộ nhớ; nâng trần hoặc nén nhật ký nếu cần.
       status.persisted = false;
-      try { storage.removeItem(keyOf(id)); } catch { /* bỏ qua */ }
+      try { storage.removeItem(keyOf(id)); } catch {  }
     }
   }
 
   const call = (e: Entry): unknown =>
     (fake[e.op] as (...a: unknown[]) => unknown)(...structuredClone(e.args));
 
-  // Dựng lại từ nhật ký. Gọi theo thứ tự ban đầu mà không chờ từng lệnh để giữ hàng đợi như cũ.
   let raw: string | null = null;
   try { raw = storage?.getItem(keyOf(id)) ?? null; } catch { status.persisted = false; }
   if (raw !== null) {
@@ -171,7 +159,6 @@ export async function openPreviewSession(
       const result = fn(...args);
       if (result instanceof Promise) {
         result.then(r => {
-          // Sau reset, log là mảng khác: kết quả muộn không được ghi vào phiên mới.
           if (mine !== log) return;
           entry.ok = isObject(r) && r.ok === true;
           persist();

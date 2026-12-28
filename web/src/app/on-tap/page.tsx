@@ -53,7 +53,6 @@ const TYPE_ORDER: TargetType[] = ['vocab', 'grammar', 'kanji', 'particle', 'list
 
 const MAIN_CLASS = 'mx-auto w-full max-w-5xl space-y-8 px-4 pb-12 pt-3 sm:px-6 lg:max-w-[1200px] lg:px-8';
 
-// Mobile xem trước 5 mục; từ md hiện 12 để lấp trọn hàng ở cả 2 và 3 cột.
 const PREVIEW_MOBILE = 5;
 const PREVIEW_WIDE = 12;
 
@@ -86,11 +85,9 @@ export default function ReviewTodayPage() {
   const queue = useDueQueue();
   const hasVoice = useJapaneseVoice();
   const { draft, clearDraft } = useReviewDraft();
-  // Bài tập dùng chung khóa nháp với phiên ôn: phải biết cả nháp đó để hỏi trước khi ghi đè.
   const { practiceDraft } = useActiveDrafts();
   const isOnline = useOnlineStatus();
 
-  // Trạng thái Supabase Auth chỉ đọc session cục bộ (onAuthStateChange), không gọi mạng getUser
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
@@ -103,7 +100,6 @@ export default function ReviewTodayPage() {
       });
       return () => subscription.unsubscribe();
     } catch {
-      // Supabase unconfigured / unavailable
     }
   }, []);
 
@@ -133,7 +129,6 @@ export default function ReviewTodayPage() {
     return { eligibleCount, excludedAudioCount, questions };
   }, [hasVoice, queue.loading, queue.questions, queue.config, queue.sessionTargetIds, audioKeys]);
 
-  // Ước lượng theo dạng câu thật của phiên; mục đã có `recentElapsedMs` thì dùng trung vị của chính nó.
   const minutesEstimate = useMemo(() => {
     if (preview.questions.length === 0) return null;
     const measured = new Map<string, number>();
@@ -144,7 +139,6 @@ export default function ReviewTodayPage() {
     return estimateReviewMinutes(preview.questions, measured);
   }, [preview.questions, queue.dueItems]);
 
-  // Đếm số mục cần củng cố (từng sai ít nhất 1 lần)
   const weakCount = useLiveQuery(
     () => db.reviewItems.filter((item) => item.incorrectCount > 0).count(),
     [],
@@ -186,7 +180,6 @@ export default function ReviewTodayPage() {
     clearDraft();
   }, [clearDraft, setConfirmDiscardOpen]);
 
-  // Phím tắt Space: ưu tiên tiếp tục nháp nếu có
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== ' ' && event.code !== 'Space') return;
@@ -215,7 +208,6 @@ export default function ReviewTodayPage() {
     [queue.pendingSyncCount, isOnline, isLoggedIn],
   );
 
-  // Thông báo ngoại tuyến và chờ đồng bộ: dòng nhỏ có icon, không dựng hộp
   const networkStatusNotice = (
     <>
       {!isOnline && (
@@ -249,7 +241,6 @@ export default function ReviewTodayPage() {
     </>
   );
 
-  // Phiên đang dở: "Tiếp tục phiên ôn" là nút đỏ duy nhất khi có nháp
   const draftResumeCard = hasActiveDraft && draft && (
     <TornCard>
       <p className="font-serif text-sm font-bold tracking-wide text-primary">/ Phiên dở /</p>
@@ -307,8 +298,6 @@ export default function ReviewTodayPage() {
     </AlertDialog>
   );
 
-  // Khung chung của mọi trạng thái (trừ đang tải): tiêu đề, thông báo mạng, nháp dở, hộp thoại bỏ nháp.
-  // `wide`: nội dung là lưới Bento tràn bề ngang; các trạng thái còn lại giữ cột hẹp.
   const shell = (content: ReactNode, wide = false) => (
     <main className={MAIN_CLASS}>
       <PageTitle title="Ôn tập hôm nay" />
@@ -321,7 +310,6 @@ export default function ReviewTodayPage() {
     </main>
   );
 
-  // Trạng thái đang tải
   if (loading) {
     return (
       <main className={MAIN_CLASS}>
@@ -338,7 +326,6 @@ export default function ReviewTodayPage() {
     );
   }
 
-  // Trạng thái: Người học mới, chưa từng có mục ôn nào
   if (!queue.hasAnyReviewItem && totalCount === 0 && queue.learnedLessons.length === 0) {
     return shell(
       <>
@@ -355,7 +342,6 @@ export default function ReviewTodayPage() {
     );
   }
 
-  // Trạng thái: Đã đạt hạn mức mục mới hôm nay
   if (totalCount === 0 && queue.limitReached) {
     return shell(
       <>
@@ -386,7 +372,6 @@ export default function ReviewTodayPage() {
     );
   }
 
-  // Trạng thái: Đã ôn xong hôm nay
   if (totalCount === 0) {
     const nextDueText = queue.dueTomorrowCount > 0
       ? `${queue.dueTomorrowCount} mục vào ngày mai`
@@ -419,7 +404,6 @@ export default function ReviewTodayPage() {
     );
   }
 
-  // Trạng thái: Bị chặn (thiếu giọng Nhật hoặc thiếu câu hỏi hợp lệ)
   if (!canStart) {
     return shell(
       <>
@@ -463,8 +447,6 @@ export default function ReviewTodayPage() {
     );
   }
 
-  // Dữ liệu cho trạng thái đến hạn ôn tập
-  // Một loại duy nhất thì số phân rã và nhãn từng dòng chỉ lặp lại tiêu đề.
   const sessionTypes = TYPE_ORDER.filter((type) => (breakdown[type] ?? 0) > 0);
   const mixedTypes = sessionTypes.length > 1;
   const breakdownText = mixedTypes
@@ -472,7 +454,6 @@ export default function ReviewTodayPage() {
     : '';
   const sessionLine = describeSessionLine(totalCount, queue.totalDueCount + newCount, minutesEstimate);
 
-  // Danh sách các mục trong lượt sắp ôn (xem trước 5 dòng ở mobile, 12 từ md)
   const batchItems = [
     ...queue.dueItems.map((item) => ({ targetId: item.targetId, dueAt: item.dueAt })),
     ...queue.newTargetIds.map((targetId) => ({ targetId, dueAt: null as Date | null })),
@@ -545,7 +526,6 @@ export default function ReviewTodayPage() {
         <ForecastChart days={forecast} />
       </Tile>
 
-      {/* Sắp ôn: chỉ xem, không bấm */}
       <section aria-labelledby="batch-preview-heading" className="md:col-span-2 lg:col-span-12">
         <SectionHeader id="batch-preview-heading" title="Sắp ôn" />
         <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-2 md:space-y-0 lg:grid-cols-3">
@@ -601,7 +581,6 @@ export default function ReviewTodayPage() {
       </div>
       </BentoGrid>
 
-      {/* Hộp thoại xác nhận ghi đè phiên nháp ôn tập đang dở */}
       <AlertDialog
         open={confirmNewSessionOpen}
         onOpenChange={setConfirmNewSessionOpen}

@@ -21,10 +21,6 @@ const SLOT_CLASS: Record<DialogueBlankState['status'], string> = {
   incorrect: 'border-destructive bg-destructive/10 font-bold text-destructive',
 };
 
-/**
- * Đề dạng hội thoại: mỗi dòng một hàng, avatar tròn nhỏ + tên vai nhỏ phía trên + câu Nhật. Chỗ trống là ô gạch chân;
- * sau khi trả lời `filled` được điền vào ô đó, hoặc `slotStates` hiển thị từng ô trong câu nhiều chỗ trống.
- */
 export function PromptDialogue({
   lines,
   filled,

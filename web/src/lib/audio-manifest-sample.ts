@@ -1,8 +1,3 @@
-/**
- * Mẫu manifest.json chuẩn cho nạp audio
- * Khớp hoàn toàn với schema validator trong web/src/lib/audio-zip.ts
- */
-
 export const SAMPLE_MANIFEST_RECORD: Record<string, string> = {
   'L01/01_vocab.mp3': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
   'L01/02_sentence_patterns.mp3': 'ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb',

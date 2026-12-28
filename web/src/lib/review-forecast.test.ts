@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { forecastDayLabel, reviewForecast } from './review-forecast.ts';
 
-// Thứ Sáu 23/10/2026, giờ địa phương.
 const NOW = new Date(2026, 9, 23, 14, 30);
 const counts = (dates: Date[]) => reviewForecast(dates, NOW).map((d) => d.count + d.later);
 

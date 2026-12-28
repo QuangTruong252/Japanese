@@ -25,7 +25,6 @@ export function dayLabel(date: Date, now: Date): string {
   return localDayKey(date) === localDayKey(yesterday) ? 'hôm qua' : date.toLocaleDateString('vi-VN');
 }
 
-/** Bộ gom cặp nhầm kéo theo kho câu kiểu sách, nên chỉ nạp khi có lịch sử để xét. `null` là chưa nạp xong. */
 export function useMixUpLib(enabled: boolean, attempt: number): MixUpLib | 'failed' | null {
   const [lib, setLib] = useState<MixUpLib | 'failed' | null>(null);
   useEffect(() => {
@@ -46,7 +45,6 @@ function MixedText({ text }: { text: string }) {
   return splitMixedText(text).map((part, i) => part.japanese ? <Furigana key={i} text={part.text} marks={emphasisSegments(part.text)} /> : part.text);
 }
 
-/** Câu sai hoặc câu đúng, kèm dấu để không chỉ phân biệt bằng màu. */
 function Answer({ ok, label, text }: { ok: boolean; label: string; text: string }) {
   const Icon = ok ? Check : X;
   return (
@@ -66,7 +64,6 @@ export function MixUpList({ pairs, now, hrefFor, showAll, onShowAll }: {
   onShowAll: () => void;
 }) {
   const expand = () => {
-    // Nút biến mất sau khi bấm: đưa focus tới dòng đầu tiên vừa hiện để bàn phím không rơi về đầu trang.
     flushSync(onShowAll);
     document.getElementById(`weak-${pairs[VISIBLE_PAIRS]!.id}`)?.focus();
   };
@@ -103,7 +100,6 @@ export function MixUpList({ pairs, now, hrefFor, showAll, onShowAll }: {
   );
 }
 
-/** Một chiều của cặp: đáp án thuộc bên `side`, người học dùng bên kia. */
 function DirectionLabel({ pair, side }: { pair: MixUp; side: 0 | 1 }) {
   const answer = pair.labels[side];
   const chosen = pair.labels[side === 0 ? 1 : 0];
@@ -122,7 +118,6 @@ export function MixUpDetail({ pair, lib, maxLesson, headingRef }: {
   useEffect(() => {
     let active = true;
     loadLessons(Array.from({ length: maxLesson }, (_, i) => i + 1))
-      // Không nạp được bài thì vẫn xem được câu đã nhầm, chỉ thiếu lời giải thích.
       .catch(() => [])
       .then((lessons) => {
         if (!active) return;
@@ -132,7 +127,6 @@ export function MixUpDetail({ pair, lib, maxLesson, headingRef }: {
     return () => { active = false; };
   }, [pair, lib, maxLesson]);
 
-  // Nhầm lại cùng một câu thì chỉ hiện lần mới nhất.
   const sentences = pair.mistakes
     .filter((m, i, all) => all.findIndex((other) => lib.sentenceKey(other.entry) === lib.sentenceKey(m.entry)) === i)
     .slice(0, VISIBLE_SENTENCES);

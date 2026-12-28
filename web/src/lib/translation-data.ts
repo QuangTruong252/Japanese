@@ -6,7 +6,6 @@ export type TranslationSource =
   | { kind: 'vocab'; lesson: number; wordId: string };
 
 export interface TranslationKeyword {
-  /** `bài:id` của từ trong vocab; vi chỉ có khi tìm được cụm Việt tương ứng nguyên văn trong `vi` của câu. */
   ref: string;
   jp: string;
   vi?: string;

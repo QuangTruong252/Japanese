@@ -12,7 +12,6 @@ import {
   triggerSync,
 } from './sync.ts';
 
-// Engine chạy với Dexie và Supabase giả: node không có IndexedDB, và cần điều khiển thứ tự các Promise.
 
 type Row = Record<string, unknown>;
 
@@ -97,7 +96,6 @@ function setup() {
         return { unsubscribe: (f: () => void) => creatingHooks.delete(f) };
       },
     },
-    // Giới hạn: không mô phỏng khóa/thứ tự commit của Dexie, nên test không chứng minh được tuần tự hóa transaction thật.
     transaction: async (_mode: string, ...rest: unknown[]) => (rest[rest.length - 1] as () => Promise<void>)(),
   };
   const originals = new Map<string, PropertyDescriptor | undefined>();
@@ -130,7 +128,6 @@ function setup() {
 
 const flush = () => new Promise<void>((r) => setImmediate(r));
 
-// Truy vấn giả: select/order/limit/gt trả về chính nó, await ra kết quả của `rows`.
 function fakeClient(opts: {
   rows?: () => Promise<Row[]>;
   rpc?: (payload: unknown) => Promise<{ data: unknown; error: null }>;
@@ -184,7 +181,6 @@ const reviewRow = {
 };
 const sessionRow = { id: 's1', type: 'vocab', lesson: 1, completed_at: '2026-10-02T00:00:00.000Z', updated_at: '2026-10-02T00:00:00.000Z' };
 
-// Hai ca: phản hồi trễ của review, rồi của sessions; mỗi ca chạy chuỗi gỡ liên kết → đăng xuất → wipe thật.
 for (const late of ['review_items', 'practice_sessions'] as const) {
   test(`xóa dữ liệu lúc pull ${late} đang bay: kết quả trễ không ghi lại bảng, hàng đợi, owner hay con trỏ`, async () => {
     await withEngine(async (ctx) => {
@@ -197,13 +193,13 @@ for (const late of ['review_items', 'practice_sessions'] as const) {
 
       const running = triggerSync();
       await flush();
-      assert.equal(ctx.store.get(OWNER_STORAGE_KEY), 'u1'); // lượt sync đã gắn owner và đang chờ pull
+      assert.equal(ctx.store.get(OWNER_STORAGE_KEY), 'u1');
       ctx.reviewItems.set('old', { targetId: 'old' });
       ctx.sessions.set('old', { id: 'old' });
       ctx.pending.set('p', { id: 'p' });
       ctx.store.set(LAST_PULLED_STORAGE_KEY, '2026-10-01T00:00:00.000Z');
 
-      await wipeAllLocalData(); // người dùng xóa dữ liệu trong lúc đó
+      await wipeAllLocalData();
       release(late === 'review_items' ? [reviewRow] : [sessionRow]);
       await running;
       await flush();
@@ -230,14 +226,14 @@ test('pendingSync mới tự được đẩy sau debounce và chỉ xóa sau ACK
     mock.timers.enable({ apis: ['setTimeout'] });
     try {
       const stop = initSyncEngine();
-      await flush(); // lượt khởi tạo xong, hàng đợi rỗng
+      await flush();
       assert.equal(sent.length, 0);
 
       await ctx.addPending({ id: 'a', payload: { v: 1 } });
-      await ctx.addPending({ id: 'b', payload: { v: 2 } }); // gộp vào cùng một nhịp
+      await ctx.addPending({ id: 'b', payload: { v: 2 } });
       mock.timers.tick(300);
       await flush();
-      assert.equal(sent.length, 2); // một lượt gửi cả a và b; chưa ACK ok nên vẫn nằm lại
+      assert.equal(sent.length, 2);
       assert.equal(ctx.pending.has('a'), true);
 
       status = 'ok';
@@ -247,7 +243,7 @@ test('pendingSync mới tự được đẩy sau debounce và chỉ xóa sau ACK
       assert.equal(ctx.pending.size, 0);
 
       stop();
-      assert.equal(ctx.creatingHooks.size, 0); // cleanup gỡ hook
+      assert.equal(ctx.creatingHooks.size, 0);
     } finally {
       mock.timers.reset();
     }
@@ -272,9 +268,9 @@ test('pendingSync thêm giữa lượt đang chạy thì chạy thêm một lư�
       await flush();
       await ctx.addPending({ id: 'p1', payload: { id: 'p1' } });
       mock.timers.tick(300);
-      await flush(); // lượt 1 kẹt ở RPC của p1
+      await flush();
       await ctx.addPending({ id: 'p2', payload: { id: 'p2' } });
-      mock.timers.tick(300); // đến hạn khi lượt 1 còn chạy: chỉ đánh dấu chạy lại
+      mock.timers.tick(300);
       await flush();
       assert.deepEqual(sent, ['p1']);
 

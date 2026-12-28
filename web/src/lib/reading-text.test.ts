@@ -19,7 +19,6 @@ test('readingWords: chồng lấn giữ cả tập mục, từ (anchor ngắn) x
   const passage = await makeDialogueFixture();
   const first = passage.sentences[0]!;
   const flat = readingWords(first.id, first.jp, passage.glossary).flat();
-  // 'どこに あります' (ngữ pháp) chứa 'あります' (từ): phần chồng mở được cả hai, phần còn lại chỉ ngữ pháp.
   assert.ok(flat.some((r) => r.text === 'どこに' && r.entryIds.join() === 'g-wa-ni'));
   assert.ok(flat.some((r) => r.text === 'あります' && r.entryIds.join() === 'g-arimasu,g-wa-ni'));
 });
@@ -31,7 +30,6 @@ test('readingWords: anchor trùng hoàn toàn hoặc mẫu bị từ phủ hết
   const same = passage.glossary.map((g) => (g.id === 'g-wa-ni' ? { ...g, anchors: arimasu.anchors } : g));
   const ids = (glossary: typeof same) => new Set(readingWords(first.id, first.jp, glossary).flat().flatMap((r) => r.entryIds));
   assert.ok(ids(same).has('g-wa-ni') && ids(same).has('g-arimasu'));
-  // Hai từ phủ trọn mẫu ngữ pháp: mẫu không còn chữ riêng nhưng vẫn mở được từ cả hai từ.
   const grammar = passage.glossary.find((g) => g.id === 'g-wa-ni')!;
   const [a] = grammar.anchors;
   const halves = [{ ...arimasu, id: 'w1', anchors: [{ ...a!, end: a!.start + 2 }] }, { ...arimasu, id: 'w2', anchors: [{ ...a!, start: a!.start + 2 }] }];
@@ -59,7 +57,6 @@ test('readingWords: dấu cách sau tiền tố お/ご không ngắt cụm, anc
   assert.deepEqual(text('お 祭り です'), ['お祭り', 'です']);
   assert.deepEqual(text('ご 飯[はん]を 食べます'), ['ご飯[はん]を', '食べます']);
   assert.deepEqual(text('私は お 金[かね]が ない'), ['私は', 'お金[かね]が', 'ない']);
-  // Chỉ tiền tố đứng đầu cụm: お trong cụm dài vẫn ngắt bình thường.
   assert.deepEqual(text('おはよう ございます'), ['おはよう', 'ございます']);
   const [word] = readingWords('s', 'お 祭り です', glossary);
   assert.deepEqual(word!.map((r) => [r.text, r.entryIds.length]), [['お', 0], ['祭り', 1]]);

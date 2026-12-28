@@ -11,7 +11,6 @@ function Progress({
   max = 100,
   ...props
 }: ProgressPrimitive.Root.Props) {
-  // Progress fill chỉ animate scaleX, không animate width
   const ratio =
     value == null || max <= min ? 0 : Math.min(1, Math.max(0, (value - min) / (max - min)))
   return (
@@ -90,11 +89,6 @@ export {
   ProgressValue,
 }
 
-/**
- * Thanh tiến độ của một phiên học. `step` là câu đang làm (đọc lên "Câu 3 trên 10"), `done` là số câu đã xong (độ dài
- * thanh): hai số khác nhau vì câu đang làm chưa được tính là xong. Đếm thứ khác câu hỏi (từ, chữ) thì
- * truyền `valueText`. Bề rộng đặt ở `className` (`flex-1`, `w-full`).
- */
 export function StepProgress({ step, done, total, label, valueText, className }: {
   step: number
   done: number

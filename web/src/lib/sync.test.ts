@@ -15,10 +15,9 @@ import {
 } from './sync.ts';
 
 test('OwnerUserId: đọc và ghi localStorage chuẩn khóa jp:ownerUserId', () => {
-  // Chạy trong môi trường node (không có window): hàm trả về null an toàn
   assert.equal(getOwnerUserId(), null);
   setOwnerUserId('test-user-123');
-  assert.equal(getOwnerUserId(), null); // không ném lỗi
+  assert.equal(getOwnerUserId(), null);
 });
 
 test('LastPulledAt: đọc và ghi an toàn', () => {

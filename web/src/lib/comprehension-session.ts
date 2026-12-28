@@ -7,7 +7,6 @@ import { shuffle } from './practice.ts';
 import { isLessonNumber } from './lesson-range.ts';
 
 export interface ComprehensionAnswer {
-  /** Id lựa chọn (text, picture) hoặc số người học nhập (number), đúng như đã gửi. */
   choice: string;
   correct: boolean;
 }
@@ -21,16 +20,11 @@ export interface ComprehensionConfig {
   count: ComprehensionCount;
 }
 
-/**
- * Phiên của Bài tập bài N có `lessonSet` (và tính điểm cho hub); phiên luyện tự do từ tab Luyện tập không có
- * `lessonSet` mà có `scope` (bài cuối của phạm vi) để tạo lại phiên khi bản dữ liệu đổi. Không ghi lịch ôn FSRS.
- */
 export interface ComprehensionSession {
   id: string;
   lessonSet?: LessonSetRef;
   scope?: number;
   dataVersion: string;
-  /** Id mục, thứ tự chốt lúc tạo để tải lại không xáo lại. */
   items: string[];
   optionOrder?: Record<string, string[]>;
   answers: ComprehensionAnswer[];
@@ -42,7 +36,6 @@ export interface ComprehensionSession {
 
 const COMPREHENSION_PRACTICE_HREF = '/luyen-tap/nghe-hieu';
 
-/** Phiên của Bài tập bài N quay về hub bài đó; phiên tự do quay về trang chọn. */
 export const comprehensionBackHref = (session: ComprehensionSession): string =>
   session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : COMPREHENSION_PRACTICE_HREF;
 
@@ -80,11 +73,9 @@ export function createLessonComprehensionSession(lesson: number, now = new Date(
   };
 }
 
-/** Mục nghe hiểu của các bài 1..scope; `catalog` chỉ để test truyền dữ liệu giả. */
 export const availableComprehensionIds = (scope: number, catalog: ComprehensionCatalog = COMPREHENSION_ITEMS): string[] =>
   isLessonNumber(scope) ? catalog.filter((item) => item.lesson <= scope).map((item) => item.id) : [];
 
-/** Phiên tự do: N mục ngẫu nhiên trong các bài ≤ scope, mỗi mục một lần; ít hơn N thì lấy hết. */
 export function createFreeComprehensionSession(scope: number, count: number | 'all', now = new Date(), random: () => number = Math.random, catalog?: ComprehensionCatalog): ComprehensionSession {
   const pool = shuffle(availableComprehensionIds(scope, catalog), random);
   if (!pool.length) throw new Error('Chưa có mục nghe hiểu trong phạm vi này.');
@@ -114,17 +105,11 @@ export function parseComprehensionConfig(raw: string | null): ComprehensionConfi
   }
 }
 
-/**
- * Phiên tạo từ bản dữ liệu khác bản hiện tại: mục hoặc đáp án có thể đã đổi, nên không cho làm tiếp
- * (phải tạo phiên mới). Phiên đã hoàn thành vẫn giữ nguyên điểm cho hub.
- */
 export const isComprehensionSessionOutdated = (session: ComprehensionSession): boolean => session.dataVersion !== String(COMPREHENSION_DATA_VERSION);
 
-/** Phiên dở có thể làm tiếp: chưa xong và cùng phiên bản dữ liệu. Không có thì hub/route tạo phiên mới. */
 export const findResumableComprehension = (sessions: readonly ComprehensionSession[]): ComprehensionSession | undefined =>
   sessions.find((s) => !s.completedAt && !isComprehensionSessionOutdated(s));
 
-/** Lần trả lời đầu không bao giờ bị thay, kể cả khi hai tab cùng gửi một mục. */
 export function applyComprehensionAction(session: ComprehensionSession, index: number, action: ComprehensionAction, catalog?: ComprehensionCatalog): ComprehensionSession {
   if (session.completedAt || session.index !== index || isComprehensionSessionOutdated(session)) return session;
   const item = comprehensionItem(session.items[index] ?? '', catalog);
@@ -186,7 +171,6 @@ export function validateComprehensionSession(raw: unknown, catalog?: Comprehensi
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as ComprehensionSession;
   const timestamp = (value: unknown) => typeof value === 'string' && Number.isFinite(Date.parse(value));
-  // Có `lessonSet` thì phải là phần Nghe hiểu; không có thì là phiên tự do và phải mang `scope` hợp lệ.
   const set = s.lessonSet === undefined ? undefined : parseLessonSet(s.lessonSet);
   if (s.lessonSet !== undefined && set?.part !== 'comprehension') return null;
   if (!set && !isLessonNumber(s.scope)) return null;
@@ -199,7 +183,6 @@ export function validateComprehensionSession(raw: unknown, catalog?: Comprehensi
   const answersShaped = s.answers.every((a) => a && typeof a.choice === 'string' && typeof a.correct === 'boolean');
   if (!answersShaped || s.items.some((id) => typeof id !== 'string' || !id)) return null;
   let resolvedItems: ComprehensionItem[] | undefined;
-  // Đối chiếu với dữ liệu hiện tại chỉ có nghĩa khi cùng phiên bản; phiên cũ giữ nguyên điểm đã chấm lúc đó.
   if (!isComprehensionSessionOutdated(s)) {
     const items = s.items.map((id) => comprehensionItem(id, catalog));
     if (items.some((item) => !item || !inSet(item.lesson))) return null;
@@ -221,7 +204,6 @@ export function validateComprehensionSession(raw: unknown, catalog?: Comprehensi
 
 const progress = (s: ComprehensionSession) => s.index + s.answers.length;
 
-/** Gộp sao lưu không bao giờ thay câu đã trả lời bằng bản ngắn hơn hoặc mâu thuẫn. */
 export function mergeComprehensionSessions(existing: ComprehensionSession[], incoming: ComprehensionSession[]): ComprehensionSession[] {
   const byId = new Map(existing.map((s) => [s.id, s]));
   for (const next of incoming) {

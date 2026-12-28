@@ -12,7 +12,6 @@ import type { Drill, FillDrill, Line, ReadingDrill } from '../types/drills.ts';
 
 const compact = (text: string) => stripFurigana(text).replace(/[ 　]/gu, '');
 
-/** Câu `jp` của mục sau khi mọi chỗ trống đã điền; `blank`/`choice` thay riêng một chỗ để thử đáp án khác. */
 const fillLines = (drill: FillDrill, blank?: number, choice?: string, only = false): string[] =>
   drill.lines.filter((line) => !only || line.jp.includes(`{${blank}}`)).map((line) => line.jp.replace(/\{(\d+)\}/gu, (_, n: string) => (Number(n) === blank ? choice! : drill.blanks[Number(n)]!.answer)));
 
@@ -24,7 +23,6 @@ const sentencesOf = (drill: Drill): string[] =>
   : drill.kind === 'match' ? drill.pairs.flatMap((p) => [p.q.jp, p.a.jp])
   : [drill.jp];
 
-/** Cách đọc của `target` suy từ furigana của `jp`; null khi `target` không nằm trọn trong các cụm furigana. */
 function readingOf(jp: string, target: string): string | null {
   const start = stripFurigana(jp).indexOf(target);
   if (start < 0) return null;
@@ -42,10 +40,8 @@ function readingOf(jp: string, target: string): string | null {
   return covered === target.length ? kana : null;
 }
 
-// Cặp trợ từ dễ cùng đúng trong một câu; cần `cueVi` chốt ngữ cảnh.
 const CONFUSABLE = [['は', 'も'], ['は', 'が'], ['の', 'は']];
 
-/** Câu thật tạo ra khi đổi chỗ trống `i` thành `choice`; chỉ xét dòng chứa chỗ đó, các dòng khác giữ nguyên nên luôn là câu thật. */
 const realSentencesFrom = (drill: FillDrill, i: number, choice: string, known: Set<string>): string[] =>
   fillLines(drill, i, choice, true).filter((text) => known.has(compact(text)));
 
@@ -114,10 +110,8 @@ test('fill hai dòng: chỉ dòng chứa chỗ trống đang xét bị đối ch
     lines: [line('mai', 'マイさん{0} 学生です。'), line('tanaka', 'はい、学生です。')],
     blanks: [{ choices: ['は', 'も'], answer: 'は', cueVi: 'x' }],
   } as FillDrill;
-  // Dòng 2 là câu thật nhưng không chứa chỗ trống; đáp án sai ở dòng 1 không tạo câu thật.
   const known = new Set(['はい、学生です。', 'マイさんは学生です。']);
   assert.deepEqual(realSentencesFrom(drill, 0, 'も', known), []);
-  // Đáp án sai mà vẫn ra câu thật thì vẫn bị bắt.
   assert.deepEqual(realSentencesFrom(drill, 0, 'は', known), ['マイさんは 学生です。']);
   known.add('マイさんも学生です。');
   assert.deepEqual(realSentencesFrom(drill, 0, 'も', known), ['マイさんも 学生です。']);
@@ -159,7 +153,6 @@ test('readingOf: chỉ nhận target nằm trọn trong cụm furigana', () => {
   assert.equal(readingOf('十九歳[じゅうきゅうさい]です。', '九歳'), null);
 });
 
-/** Số câu runner nhận được từ các mục: đúng bằng số `QuestionItem` mà `drillToQuestions` sinh ra. */
 const questionCount = (drills: Drill[], lessons: Lesson[]): Record<number, number> => {
   const counts: Record<number, number> = {};
   for (const d of drills) {
@@ -181,7 +174,6 @@ test('mỗi mục một câu; fill nhiều chỗ trống gộp thành 1 câu man
   assert.equal(drillToQuestions(fill, lesson1)[0]?.blanks?.length, 2);
 });
 
-// Nội dung soạn dần theo bài: chỉ xét các bài đã có mục.
 test('số lượng: bài nào có câu kiểu sách thì đủ ≥ 12 câu sau khi bung chỗ trống', { skip: DRILLS.length === 0 && 'drills.json chưa có nội dung' }, async () => {
   const present = [...new Set(DRILLS.map((d) => d.lesson))];
   const counts = questionCount(DRILLS, await Promise.all(present.map(lessonOf)));

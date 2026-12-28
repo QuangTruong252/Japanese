@@ -15,15 +15,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* Không tự tham chiếu var(--font-sans) bên trong @theme inline: giá trị được
-     nội tuyến tại điểm dùng nên tham chiếu vòng sẽ hỏng ngầm, không báo lỗi. */
   --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
-  /* v3: chữ hiển thị (lời chào, tiêu đề lớn). Utility `font-serif` đang dùng ở nhiều màn. */
   --font-serif: 'Noto Serif Variable', ui-serif, Georgia, serif;
-  /* v3: câu tiếng Nhật hiển thị lớn (Mincho), qua class `.jp-display`. Chữ Nhật nhỏ giữ --font-jp. */
   --font-jp-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
-  /* Hiragino (có sẵn trên iOS/macOS) đứng trước: máy Apple không phải tải ~400KB webfont
-     Noto khi lần đầu gặp chữ Nhật (giật lúc chuyển trang). Máy khác vẫn dùng Noto. */
   --font-jp: 'Hiragino Sans', 'Noto Sans JP Variable', 'Yu Gothic', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', monospace;
 
@@ -49,8 +43,6 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Màu phản hồi ngữ nghĩa — dùng cho chấm bài, trạng thái đồng bộ, cảnh báo.
-     Luôn đi kèm icon + nhãn chữ, không bao giờ để màu tự mang nghĩa một mình. */
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -67,65 +59,53 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 
-  /* Độ nổi: ba bậc, theo vị trí của lớp giấy. Sinh utility `shadow-tile`, `shadow-panel`, `shadow-sheet`. */
   --shadow-tile: 0 6px 16px -6px color-mix(in oklch, var(--foreground) 12%, transparent);
   --shadow-panel: 0 -4px 16px rgb(0 0 0 / 0.08);
   --shadow-sheet: 0 -8px 24px rgb(0 0 0 / 0.18);
 
-  /* Chuyển động. Sinh utility `ease-smooth-out`, `animate-jp-shake`. */
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-jp-shake: jp-shake 300ms ease-in-out;
 }
 
-/* `.theme-light` giữ một vùng ở bản sáng khi app đang tối (nền đọc Giấy ngà, Trắng). */
 :root,
 .theme-light {
-  /* Phố giấy (06/10/2026): màu lấy từ bộ minh họa màu nước — giấy ngà, mực sumi ấm (hue ~65),
-     đỏ son, rêu, gỗ, chàm. */
-  --background: oklch(0.975 0.014 85);        /* #fbf6ec */
-  --foreground: oklch(0.26 0.014 65);         /* #29231d · 14.5:1 */
-  --card: oklch(0.99 0.007 85);               /* #fefbf7 */
+  --background: oklch(0.975 0.014 85);
+  --foreground: oklch(0.26 0.014 65);
+  --card: oklch(0.99 0.007 85);
   --card-foreground: oklch(0.26 0.014 65);
   --popover: oklch(0.99 0.007 85);
   --popover-foreground: oklch(0.26 0.014 65);
-  --primary: oklch(0.55 0.165 32);            /* son #bf412c · 4.9:1 */
+  --primary: oklch(0.55 0.165 32);
   --primary-foreground: oklch(0.99 0.007 85);
-  --secondary: oklch(0.945 0.02 82);          /* kem #f4ecde */
+  --secondary: oklch(0.945 0.02 82);
   --secondary-foreground: oklch(0.26 0.014 65);
   --muted: oklch(0.945 0.02 82);
-  --muted-foreground: oklch(0.5 0.02 70);     /* #6b6157 · 5.6:1 */
-  --accent: oklch(0.955 0.028 32);            /* sakura · chữ primary trên nền này 4.5:1 */
+  --muted-foreground: oklch(0.5 0.02 70);
+  --accent: oklch(0.955 0.028 32);
   --accent-foreground: oklch(0.42 0.11 32);
-  --destructive: oklch(0.52 0.18 22);         /* #ba2936 · 5.6:1 */
-  --border: oklch(0.885 0.024 80);            /* #e2d8c8 */
+  --destructive: oklch(0.52 0.18 22);
+  --border: oklch(0.885 0.024 80);
   --input: oklch(0.885 0.024 80);
   --ring: oklch(0.55 0.165 32);
 
-  /* Phản hồi ngữ nghĩa — đạt ≥ 4.5:1 trên background, card và trên nền 15% của chính nó
-     (`bg-warning/15 text-warning`), nên dùng trực tiếp làm màu chữ được. */
-  --success: oklch(0.5 0.1 140);              /* rêu #427138 · 5.4:1 */
+  --success: oklch(0.5 0.1 140);
   --success-foreground: oklch(0.99 0.007 85);
-  --warning: oklch(0.505 0.11 65);            /* gỗ · 5.6:1 */
+  --warning: oklch(0.505 0.11 65);
   --warning-foreground: oklch(0.99 0.007 85);
-  --info: oklch(0.5 0.09 245);                /* chàm #326893 · 5.5:1 */
+  --info: oklch(0.5 0.09 245);
   --info-foreground: oklch(0.99 0.007 85);
 
-  /* Verb groups */
   --verb-1: oklch(0.53 0.15 32);
   --verb-2: oklch(0.48 0.09 245);
   --verb-3: oklch(0.48 0.09 135);
 
-  /* Biểu đồ thống kê — chàm, kaki, rêu, mận, ochre. Validator (dataviz) trên card #fefbf7:
-     lightness band PASS · chroma PASS · CVD ΔE 13.3 PASS · normal-vision ΔE 21.4 PASS ·
-     cả 5 slot ≥ 3:1. */
-  --chart-1: #3275b4;  /* chàm  */
-  --chart-2: #934319;  /* kaki  */
-  --chart-3: #6e9441;  /* rêu   */
-  --chart-4: #8d3d67;  /* mận   */
-  --chart-5: #ac7d1b;  /* ochre */
+  --chart-1: #3275b4;
+  --chart-2: #934319;
+  --chart-3: #6e9441;
+  --chart-4: #8d3d67;
+  --chart-5: #ac7d1b;
 }
 
-/* Không thuộc bảng màu nên không nằm trong `.theme-light`: đặt lại ở đó sẽ mất cỡ furigana người học đã chọn. */
 :root {
   --radius: 0.625rem;
   --furigana-scale: 1;
@@ -136,40 +116,36 @@
 }
 
 .dark {
-  /* Phố đêm: mực ấm hue 65, không đảo màu tự động của bậc sáng. */
-  --background: oklch(0.19 0.012 65);         /* #18130e */
-  --foreground: oklch(0.93 0.014 85);         /* #ece7de · 15:1 */
-  --card: oklch(0.23 0.012 65);               /* #211c17 */
+  --background: oklch(0.19 0.012 65);
+  --foreground: oklch(0.93 0.014 85);
+  --card: oklch(0.23 0.012 65);
   --card-foreground: oklch(0.93 0.014 85);
   --popover: oklch(0.23 0.012 65);
   --popover-foreground: oklch(0.93 0.014 85);
-  --primary: oklch(0.68 0.15 32);             /* #e6715b · 6:1 */
+  --primary: oklch(0.68 0.15 32);
   --primary-foreground: oklch(0.17 0.012 65);
   --secondary: oklch(0.27 0.012 65);
   --secondary-foreground: oklch(0.93 0.014 85);
   --muted: oklch(0.27 0.012 65);
-  --muted-foreground: oklch(0.72 0.018 80);   /* #aba498 · 7.5:1 */
+  --muted-foreground: oklch(0.72 0.018 80);
   --accent: oklch(0.3 0.04 32);
   --accent-foreground: oklch(0.9 0.03 32);
-  --destructive: oklch(0.69 0.16 22);         /* 5.6:1 trên card */
+  --destructive: oklch(0.69 0.16 22);
   --border: oklch(0.31 0.012 65);
   --input: oklch(0.31 0.012 65);
   --ring: oklch(0.68 0.15 32);
 
-  /* Bậc riêng cho nền tối, không phải đảo màu tự động của bậc sáng. */
-  --success: oklch(0.74 0.11 140);            /* #85bc79 · 8.3:1 */
+  --success: oklch(0.74 0.11 140);
   --success-foreground: oklch(0.17 0.012 65);
-  --warning: oklch(0.8 0.11 70);              /* #ebb16c · 9.7:1 */
+  --warning: oklch(0.8 0.11 70);
   --warning-foreground: oklch(0.17 0.012 65);
-  --info: oklch(0.75 0.08 245);               /* #83b4de · 8.4:1 */
+  --info: oklch(0.75 0.08 245);
   --info-foreground: oklch(0.17 0.012 65);
 
   --verb-1: oklch(0.72 0.13 32);
   --verb-2: oklch(0.72 0.08 245);
   --verb-3: oklch(0.72 0.09 135);
 
-  /* Bộ 5 slot bậc tối — validator trên card #211c17: mọi check PASS (CVD ΔE 11.5,
-     normal-vision ΔE 18.7, cả 5 slot ≥ 3:1). */
   --chart-1: #5497d9;
   --chart-2: #a6552d;
   --chart-3: #7aa14e;
@@ -184,7 +160,6 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
-  /* Mọi vùng cuộn ẩn thanh cuộn (chuột, chạm, bàn phím vẫn cuộn); không màn nào phải nhớ gắn class. */
   * {
     scrollbar-width: none;
   }
@@ -195,23 +170,18 @@
     background: var(--accent);
     color: var(--accent-foreground);
   }
-  /* App đã cài: kéo quá không lộ nền, không kéo-để-tải-lại giữa phiên học. */
   @media (display-mode: standalone) {
     html,
     body {
       overscroll-behavior-y: none;
     }
   }
-  /* Chạm trên mobile: bỏ vệt xám mặc định (đã có trạng thái active riêng) và
-     bỏ double-tap zoom để phản hồi nhấn tức thì. */
   a, button, label, summary, [role="button"], [role="tab"], [role="option"] {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
 }
 
-/* Vai chữ giao diện. Không kèm màu (mặc định thừa hưởng `foreground`). `cn` không biết các tên này nên không gỡ
-   được chúng khi trùng: cần cỡ khác thì bỏ vai chữ và viết thẳng `text-*`, không chồng lên. */
 @utility type-page {
   @apply font-serif text-2xl font-semibold tracking-tight sm:text-3xl;
 }
@@ -225,12 +195,10 @@
   @apply text-lg font-semibold;
 }
 
-/* Mặt giấy: dòng, ô chọn, khối nhỏ. Dùng được cho div, link, button, label nên là utility chứ không phải component. */
 @utility surface {
   @apply rounded-xl border border-border bg-card;
 }
 
-/* Khung trang. `page-shell-wide` thêm vào màn tổng quan để nới tới 1200 px từ `lg`. */
 @utility page-shell {
   @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
 }
@@ -238,9 +206,6 @@
   @apply lg:max-w-[1200px];
 }
 
-/* v3 "Sách sống". Mép giấy xé quanh tranh: dải giấy rách phủ lên mép, chừa một viền xơ sáng như lõi
-   giấy lộ ra khi xé. Phủ lên chứ không cắt tranh, nên `--tear-paper` phải trùng màu nền ngay sau tranh.
-   Mẫu mép lặp ngang theo bề rộng cố định để không bị kéo giãn trên màn rộng; chu kỳ khớp hai đầu. */
 .paper-tear,
 .paper-tear-above {
   position: relative;
@@ -267,7 +232,6 @@
   mask-repeat: repeat-x;
   mask-position: top, bottom;
 }
-/* Nhô 1px theo chiều dọc: khi trang bị thu phóng, mép tranh lộ ra thành đường kẻ mảnh. */
 .paper-tear::before,
 .paper-tear::after {
   inset: -1px 0;
@@ -280,10 +244,8 @@
   background: var(--tear-paper);
   mask-image: var(--tear-top-paper), var(--tear-bottom-paper);
 }
-/* Khối giấy đè lên phần dưới tranh: mép xé là dải ngay phía trên khối, cùng màu khối. */
 .paper-tear-above::before,
 .paper-tear-above::after {
-  /* Lấn 1px vào mảnh giấy: khi bề cao lẻ pixel, khe giữa hai lớp lộ tranh thành vệt sáng. */
   inset: auto 0 calc(100% - 1px);
   height: 1.25rem;
 }
@@ -295,7 +257,6 @@
   background: var(--tear-paper);
   mask-image: var(--tear-bottom-paper);
 }
-/* Mây giấy sau khối chữ đặt trên tranh: lõi đục dưới chữ, chỉ viền tan. Tự đổi theo theme. */
 .paper-cloud {
   position: relative;
   isolation: isolate;
@@ -311,9 +272,6 @@
   border-radius: 46% 54% 48% 52% / 52% 48% 54% 46%;
   box-shadow: 0 0 24px 14px var(--background);
 }
-/* Thẻ giấy washi mép xé mềm, lồi lõm cả 4 cạnh. Hình giấy là mask 9 mảnh (góc 24px giữ nguyên, cạnh lặp
-   theo kích thước cố định nên không bị kéo giãn trên thẻ rộng). Lớp xơ sáng là mask thứ hai nhô ra quanh
-   giấy. Bóng nằm ở lớp bọc vì mask cắt mất box-shadow; drop-shadow đi theo hình mép. */
 .torn-card-shadow {
   position: relative;
   filter: drop-shadow(0 8px 18px color-mix(in oklch, var(--foreground) 12%, transparent));
@@ -347,8 +305,6 @@
   -webkit-mask-box-image: var(--tear-paper-shape) 24 fill / 24px round;
   mask-border: var(--tear-paper-shape) 24 fill / 24px round;
 }
-/* Chrome vẽ lệch mảnh phải và dưới của mask 9 mảnh khi trang bị thu phóng, nên phủ đặc lòng thẻ;
-   chừa 9px mỗi bên vì vết xé sâu nhất 8,8px. Chỉ nơi có mask 9 mảnh, nếu không lớp này cắt cụt mép. */
 @supports (-webkit-mask-box-image: none) {
   .torn-card,
   .torn-card-shadow::before {
@@ -359,12 +315,10 @@
   }
 }
 
-/* Japanese typography & Furigana rules */
 .jp {
   font-family: var(--font-jp);
   line-height: 2;
 }
-/* v3: câu tiếng Nhật hiển thị lớn dùng Mincho. Luôn đi kèm `jp` (class thường để thắng `.jp`). */
 .jp-display {
   font-family: var(--font-jp-display);
 }
@@ -374,14 +328,12 @@ ruby {
 }
 
 rt {
-  /* Sàn 11px theo token furigana, vẫn nhân theo --furigana-scale */
   font-size: calc(max(11px, min(0.62em, 0.95rem)) * var(--furigana-scale));
   font-weight: 500;
   color: var(--muted-foreground);
   user-select: none;
 }
 
-/* Settings toggles */
 html.hide-furigana rt {
   visibility: hidden;
 }
@@ -390,7 +342,6 @@ html.furigana-large {
   --furigana-scale: 1.25;
 }
 
-/* Active Recall / Study Mode */
 html.hide-translations .translation {
   filter: blur(5px);
   transition: filter 150ms ease;
@@ -403,7 +354,6 @@ html.hide-translations .translation:active {
   filter: none;
 }
 
-/* Furigana hover zoom */
 @media (hover: hover) and (pointer: fine) {
   .ruby-word {
     display: inline-block;
@@ -421,7 +371,6 @@ html.hide-translations .translation:active {
   }
 }
 
-/* Bậc chữ Nhật. Luôn đi kèm class `jp`. */
 .jp-example {
   font-size: 1.25rem;
   font-weight: 400;
@@ -432,23 +381,18 @@ html.hide-translations .translation:active {
   font-weight: 400;
 }
 
-/* Rung báo sai: 300ms, biên độ 4px, 3 nhịp. Dùng `motion-safe:animate-jp-shake`. */
 @keyframes jp-shake {
   0%, 100% { transform: translateX(0); }
   16%, 50%, 83% { transform: translateX(-4px); }
   33%, 66% { transform: translateX(4px); }
 }
 
-/* Ẩn nút cancel (x) mặc định của trình duyệt trong input search để không bị nhân đôi (BUG-04) */
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration {
   -webkit-appearance: none;
   appearance: none;
   display: none;
 }
-/* Chuyển trang: trang mới trượt 8px theo --nav-dir (1 tiến, -1 lùi, 0 chỉ mờ;
-   đặt bởi PageTransition) và mờ vào 250ms, chạy trên DOM thật. Chỉ opacity/translate để GPU
-   tự lo; không blur. `backwards`: hết animation không còn translate giữ lại trên phần tử. */
 @media (prefers-reduced-motion: no-preference) {
   .page-enter > * {
     animation: page-in 250ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -462,7 +406,6 @@ input[type="search"]::-webkit-search-decoration {
   }
 }
 
-/* Hai tờ giấy lệch sau thẻ: trang trí tĩnh, không phải chuyển động, nên giữ cả khi giảm chuyển động. */
 .paper-stack {
   position: relative;
   isolation: isolate;
@@ -483,7 +426,6 @@ input[type="search"]::-webkit-search-decoration {
 .paper-stack::after {
   transform: rotate(2deg);
 }
-/* Chuyển động nhẹ cho thẻ giấy (màn rộng). Chỉ transform/opacity/background, không đổi bố cục. */
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .spotlight::after {
     content: "";
@@ -510,7 +452,6 @@ input[type="search"]::-webkit-search-decoration {
   }
 }
 
-/* Vân giấy rất nhẹ cho nền màn rộng: noise đen ~3% (sáng) hoặc trắng ~4% (tối). Dưới 768px không có. */
 @media (min-width: 768px) {
   :root {
     --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -521,23 +462,16 @@ input[type="search"]::-webkit-search-decoration {
   body {
     background-image: var(--paper-grain);
   }
-  /* Vùng giữ bản sáng tự tô nền trơn, thanh dính bên trong cũng phải trơn. */
   .theme-light {
     --paper-grain: none;
   }
 }
 
-/* Nền đục cùng vân với body cho thanh dính: màu trơn sẽ hiện thành dải lệch màu trên màn rộng. */
 @utility bg-paper {
   background-color: var(--background);
   background-image: var(--paper-grain, none);
 }
 
-/*
- * Vùng cuộn dọc mờ mép khi còn nội dung theo hướng đó: mép trên mờ dần khi đã cuộn xuống, mép dưới mờ dần
- * cho tới khi chạm cuối. Không cuộn được thì timeline không chạy nên không mờ. Trình duyệt chưa hỗ trợ
- * scroll-driven animation thì chỉ là không mờ. Mờ theo vị trí cuộn, không có animation theo thời gian.
- */
 @property --fade-top {
   syntax: "<length>";
   inherits: false;

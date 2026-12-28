@@ -12,25 +12,16 @@ import {
 import { ErrorNotice, StatusMark, TopBar } from './shared';
 
 export type WorkDetailProps = {
-  /** Việc tìm theo ?work=; null khi link cũ hoặc sai. */
   work: Work | null;
   enrollment: Enrollment | null;
   today: Day;
   evidence: readonly Evidence[];
-  /** Hướng dẫn đã duyệt của mẫu việc (nếu có). Hiển thị nguyên văn. */
   guide?: string | null;
-  /** Bài chưa có nội dung trong app (N4): chỉ xác nhận học ngoài app, không mở route N5. */
   external: boolean;
-  /** Bài đã hỗ trợ nhưng lỗi tải: cho thử lại, không coi là đã học. */
   loadFailed: boolean;
   busy: boolean;
   error: Failure | null;
-  /** Việc dở của ngày trước còn nháp hợp lệ: được tiếp tục, không được ghi gì khác. */
   resumable?: boolean;
-  /**
-   * Panel Tiến độ hoặc Thi thử (W8/W9) cho mode checklist/mock. Chỉ được render khi việc được phép ghi; khi có
-   * panel, panel tự quyết định hoàn thành nên không có nút "Đã xong" chung.
-   */
   panel?: ReactNode;
   onStart: (work: Work) => void;
   onConfirm: (work: Work) => void;

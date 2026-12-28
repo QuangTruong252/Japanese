@@ -10,10 +10,6 @@ import { WEEK0_HREF } from '@/lib/week0-storage';
 import { Week0Tasks } from './Week0Tasks';
 import { useWeek0, useWeek0Done } from './use-week0';
 
-/**
- * Hàng đợi ôn theo kết quả bài kiểm tra bài 1–14. Không phải việc của lộ trình: người học làm tới đâu hay tới đó,
- * nên nó nằm ngoài danh sách "Việc hôm nay" và không tính vào tiến độ tuần.
- */
 export function Week0Today({ today, start, zone, testInList = false }: { today: Day; start: Day; zone: string; testInList?: boolean }) {
   const state = useWeek0();
   const done = useWeek0Done(state, zone);
@@ -27,7 +23,6 @@ export function Week0Today({ today, start, zone, testInList = false }: { today: 
   }
   if (!done) return null;
   const testedOn = dayInZone(new Date(result.completedAt), zone);
-  // Kết quả làm trước ngày bắt đầu coi là xong; chỉ nhắc nhẹ là có thể làm lại.
   const tested = (
     <ListRow
       href={WEEK0_HREF} title="Kiểm tra bài 1–14"
@@ -63,7 +58,6 @@ export function Week0Today({ today, start, zone, testInList = false }: { today: 
   );
 }
 
-/** Dòng trên màn đăng ký: kiểm tra bài 1–14 là tùy chọn, có kết quả thì hiện số từ cần ôn. */
 export function Week0Entry() {
   const { test, result } = useWeek0();
   const detail = test && !test.lastLesson

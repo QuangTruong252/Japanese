@@ -28,7 +28,6 @@ const complete: WorkerOutMessage = {
 const FILE = {} as File;
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
-// Giữ một bước DB/đọc lại cho tới khi test mở; `entered` báo bước đã thật sự chạy tới
 function gate() {
   let enter!: () => void;
   let open!: () => void;
@@ -126,7 +125,7 @@ test('Hủy khi lô đang ghi: dừng worker ngay, onEnd chỉ sau khi hoàn tá
   t.runner.cancel();
   assert.equal(t.log.stops, 1);
   putGate.release();
-  await restoreGate.entered; // hoàn tác đã chạy tới, chưa xong
+  await restoreGate.entered;
   await tick();
   assert.equal(t.log.ends, 0);
   restoreGate.release();
@@ -141,22 +140,22 @@ test('phiên trước còn hoàn tác: phiên B bị hủy không tạo worker, 
   const putGate = gate();
   const restoreGate = gate();
   const t = setup({ putGate, restoreGate });
-  await t.runner.start(FILE); // A
+  await t.runner.start(FILE);
   t.send(batch('L01/a.mp3'));
   await putGate.entered;
   putGate.release();
-  t.runner.cancel(); // A: hoàn tác chờ lô ghi xong rồi dừng ở restore
+  t.runner.cancel();
   await restoreGate.entered;
   const b = t.runner.start(FILE);
-  t.runner.cancel(); // B
+  t.runner.cancel();
   const c = t.runner.start(FILE);
   restoreGate.release();
   await b;
   await c;
   await tick();
-  assert.equal(t.log.workers, 2); // A và C, không có B
-  assert.equal(t.log.stops, 1); // chỉ worker của A
-  assert.equal(t.log.ends, 0); // phiên C đang chạy, A/B không được kết thúc UI của nó
+  assert.equal(t.log.workers, 2);
+  assert.equal(t.log.stops, 1);
+  assert.equal(t.log.ends, 0);
   assert.equal(t.db.get('L01/a.mp3')?.sha256, 'old');
 });
 

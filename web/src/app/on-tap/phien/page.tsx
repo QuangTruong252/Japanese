@@ -28,12 +28,9 @@ function ReviewSessionContent() {
 
   const [batchKey, setBatchKey] = useState(0);
 
-  // Có ?work thì phiên thuộc một việc Lộ trình: kiểm trước, rồi chỉ hỏi đúng tập đích còn lại.
-  // `?work=` rỗng hoặc lặp là link hỏng, không phải phiên tự do: gate chặn nó.
   const workId = workQuery(searchParams);
   const { gate, retry: retryGate } = useRoadmapGate(workId, { mode: 'due' });
   const admission = gate.status === 'ready' ? gate.admission : null;
-  // Phiên chỉ thuộc về đúng định danh đã dựng nó: đổi hoặc bỏ ?work thì câu hỏi và kết quả cũ không được giữ lại.
   const sessionKey = workId === null ? 'free' : admission ? `roadmap:${admission.work.id}:${admission.sessionId}` : null;
   const [freeDraftSkippedFor, setFreeDraftSkippedFor] = useState<string | null>(null);
   const awaitingChoice = gate.status === 'ready' && draft !== null && freeDraftSkippedFor !== sessionKey;
@@ -54,8 +51,6 @@ function ReviewSessionContent() {
   const session = stored && stored.key === sessionKey ? stored : null;
   const ready = !queue.loading && hasVoice !== null;
 
-  // Khởi tạo phiên từ bản nháp (nếu có yêu cầu resume hoặc nháp đang dở) hoặc tạo lô mới
-  // Lỗi tải dữ liệu bài không được chốt thành phiên rỗng (sẽ hiện "không còn mục nào" dù mục vẫn đến hạn).
   const roadmapReady = gate.status === 'none' || (admission !== null && !awaitingChoice);
   if (ready && !queue.error && session === null && roadmapReady && sessionKey !== null) {
     const shouldResume =
@@ -65,7 +60,6 @@ function ReviewSessionContent() {
       const owed = new Set(admission.launch.targetIds);
       const saved = validatePracticeDraft(admission.draft?.payload, { retargetConjugation: false });
       const config = { ...queue.config, questionCount: owed.size };
-      // Nháp cùng việc và cùng resumeKey vẫn dùng được khi mã phiên đổi (đối soát tăng phiên bản); chỉ cần mọi câu còn thuộc tập nợ.
       if (saved && saved.questions.every((q) => questionTargets(q).every((id) => owed.has(id)))) {
         setSession({
           key: sessionKey,
@@ -158,7 +152,6 @@ function ReviewSessionContent() {
     return <SessionSkeleton />;
   }
 
-  // Không dựng được câu nào: nói rõ lý do và KHÔNG ghi gì — dueAt của các mục giữ nguyên.
   if (session.questions.length === 0 && admission) {
     return (
       <SessionNotice message="Các mục của việc này chưa tạo được câu hỏi trên máy này. Việc giữ nguyên, chưa ghi nhận gì.">

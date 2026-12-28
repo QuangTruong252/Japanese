@@ -15,7 +15,6 @@ import {
 import { PreviewBanner } from './PreviewBanner';
 
 export type PreviewContext = PreviewParams & {
-  /** Ngày hiển thị: `ngay` trong query nếu có, không thì ngày cố định của fixture. */
   day: Day;
   today: Day;
   now: string;
@@ -49,11 +48,6 @@ function Problem({ detail, exitHref }: { detail?: string; exitHref: string }) {
   );
 }
 
-/**
- * Bọc một route Lộ trình bằng store giả, banner và chặn điều hướng chưa cách ly.
- * Nạp bằng dynamic import chỉ khi `previewAllowed()` để production không chứa fixture.
- * `engines` và `panels` nên ổn định giữa các lần render; engines chỉ đọc lúc mở phiên.
- */
 export default function PreviewRoot({
   params, engines, panels, exitHref = PREVIEW_INDEX_PATH, children,
 }: {
@@ -72,7 +66,6 @@ export default function PreviewRoot({
   const [phase, setPhase] = useState<Phase | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
-  // Đặt lại gỡ cây con (hủy nháp và timer) rồi dựng lại từ seed bằng khóa mới.
   const [epoch, setEpoch] = useState(0);
   const [resetting, setResetting] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -107,13 +100,11 @@ export default function PreviewRoot({
   const { session } = current;
   const query = parsed.value;
 
-  // Link chưa cách ly được (bài học, runner, URL ngoài) bị chặn; link Lộ trình giữ scenario của tab.
   function guard(event: MouseEvent<HTMLDivElement>) {
     const anchor = (event.target as Element).closest('a[href], a[data-preview-blocked]');
     if (!anchor || anchor.closest('[data-preview-banner]')) return;
     const raw = anchor.getAttribute('href') ?? anchor.getAttribute('data-preview-blocked') ?? '';
     const scoped = session.href(raw);
-    // Ctrl/Cmd/Shift/giữa chuột hoặc target=_blank: để trình duyệt mở tab khi href đã là đích cách ly.
     const newTab = event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || anchor.getAttribute('target') === '_blank';
     if (newTab && scoped !== null && scoped === anchor.getAttribute('href')) return;
     event.preventDefault();

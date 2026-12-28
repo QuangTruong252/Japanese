@@ -13,7 +13,6 @@ const ITEMS = [
   { id: 'sec-app', label: 'Ứng dụng', icon: LayoutGrid },
 ];
 
-// Thẻ cài app tự ẩn ở standalone; mục lục theo nội dung thật, kể cả sau hydration.
 function subscribeAppSection(onChange: () => void) {
   const section = document.getElementById('sec-app');
   if (!section) return () => {};
@@ -26,7 +25,6 @@ function hasAppSection() {
   return !!document.getElementById('sec-app')?.firstElementChild;
 }
 
-/** Mục lục các nhóm cài đặt: bấm cuộn tới nhóm, nhóm đang nằm gần đầu khung nhìn có `Ribbon`. */
 export function SettingsToc() {
   const [active, setActive] = useState(ITEMS[0].id);
   const showApp = useSyncExternalStore(subscribeAppSection, hasAppSection, () => false);
@@ -42,7 +40,6 @@ export function SettingsToc() {
           if (e.isIntersecting) visible.add(e.target.id);
           else visible.delete(e.target.id);
         }
-        // Nhóm trên cùng trong dải quan sát là nhóm đang xem.
         const first = items.find((i) => visible.has(i.id));
         if (first) setActive(first.id);
       },

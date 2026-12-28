@@ -7,10 +7,6 @@ import { BLANK } from './prompt-lines.ts';
 import { splitReorderBlocks } from './reorder-blocks.ts';
 import { resolveListening } from './listening-readings.ts';
 
-/**
- * Lựa chọn sai cho từng trợ từ, ưu tiên theo thứ tự. Chỉ để những trợ từ điền vào là sai, hoặc lệch với bản dịch hiện
- * kèm câu hỏi. Vì vậy は không đi với が và を: `これが 辞書です`, `お酒は 飲みません` đều đúng và dịch ra giống nhau.
- */
 export const CONFUSION_PARTICLES: Record<string, string[]> = {
   は: ['も', 'に', 'で', 'と', 'へ', 'から'],
   が: ['を', 'に', 'も', 'で', 'と', 'へ'],
@@ -26,10 +22,6 @@ export const CONFUSION_PARTICLES: Record<string, string[]> = {
   や: ['と', 'も', 'の', 'に', 'で', 'が'],
 };
 
-/**
- * Chỗ trống có hơn một đáp án đúng: [đáp án trong câu, trợ từ cũng đúng, phần đứng ngay sau, phần đứng ngay trước].
- * So trên câu đã bỏ furigana và dấu cách. Trợ từ cũng đúng thì gõ vào được tính đúng và không hiện làm lựa chọn sai.
- */
 const ALSO_CORRECT: [string, string[], RegExp, RegExp?][] = [
   ['は', ['に'], /^(?![^。、がは]*です)/, /(曜日|の日|今晩|今夜|夏)$/],
   ['は', ['で'], /^/, /外$/],
@@ -55,7 +47,6 @@ const ALSO_CORRECT: [string, string[], RegExp, RegExp?][] = [
   ['や', ['と'], /^[^。、]*など/],
 ];
 
-/** Sau từ để hỏi chỉ dùng が, nên ở đó は là lựa chọn sai thật. */
 const AFTER_QUESTION_WORD = /(誰|だれ|何|なに|いつ|どこ|どれ|どちら|(どんな|どの)[^。、はがをにでへとも]*)$/;
 
 export const PARTICLE_ROMAJI: Record<string, string> = {
@@ -83,7 +74,6 @@ export const PARTICLE_PATTERN = new RegExp(
 
 const PARTICLE_BANK_ORDER = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで', 'の', 'や'] as const;
 
-/** Trợ từ khác cũng đúng ở chỗ trống này, mọi trợ từ chắc chắn sai, và ô chọn gồm đáp án cùng năm lựa chọn sai. */
 export const particleChoices = (
   particle: string,
   before: string,
@@ -121,7 +111,6 @@ export const buildAuxiliaryIndex = (vocabByLesson: Map<number, VocabWord[]>): Ma
 
 export const extractAuxiliaryLessons = (sentence: string, index: Map<string, number>): number[] => {
   const stripped = stripFurigana(sentence);
-  // Sắp xếp các từ khóa theo độ dài giảm dần (dài trước ngắn)
   const sortedKeys = Array.from(index.keys()).sort((a, b) => b.length - a.length);
   const lessons = new Set<number>();
   let remaining = stripped;
@@ -166,7 +155,6 @@ export const generateQuestions = (
   const questions: QuestionItem[] = [];
   const auxIndex = buildAuxiliaryIndex(vocabByLesson);
 
-  // Chuẩn bị distractor pool cho từ vựng
   const allVocabCandidates: DistractorCandidate[] = [];
   const allWordEntries: { word: string; stripped: string; meaning: string; group: string }[] = [];
 
@@ -189,13 +177,11 @@ export const generateQuestions = (
     }
   }
 
-  // 1. Dạng MC (Đọc & Nghĩa) từ Vocab
   for (const [lessonNum, words] of vocabByLesson.entries()) {
     words.forEach((word, idx) => {
       const targetId = `vocab-${pad2(lessonNum)}-${pad2(idx + 1)}`;
       const strippedWord = stripFurigana(word.word);
 
-      // 1.1 MC Reading: prompt = stripped kanji, options = kana.
       if (containsKanji(stripFurigana(cleanDisplayWord(word.word)))) {
         const readingDistractors = pickDistractors(
           { kana: word.kana, type: word.type, stripped: strippedWord },
@@ -212,7 +198,6 @@ export const generateQuestions = (
           context: 'Chọn cách đọc đúng của từ',
           options: [word.kana, ...readingDistractors].sort(),
           answer: word.kana,
-          // Sau khi trả lời (kể cả chọn bừa mà đúng) người học thấy lại từ, cách đọc và nghĩa.
           explanationJp: word.word,
           explanationVi: `${word.kana} · ${word.meaning.vi}`,
         });
@@ -220,8 +205,6 @@ export const generateQuestions = (
 
       const group = wordTypeGroup(word.type);
 
-      // 1.2 MC Meaning: prompt = word with furigana, options = meaning.vi
-      // Ưu tiên từ nhiễu cùng nhóm loại từ để tránh lộ đáp án theo từ loại; chỉ bổ sung nhóm khác khi thiếu.
       const sameGroupMeanings = [
         ...new Set(
           allWordEntries
@@ -254,7 +237,6 @@ export const generateQuestions = (
         answer: word.meaning.vi,
       });
 
-      // 1.3 MC Việt → Nhật: prompt = meaning.vi, options = word (ưu tiên cùng nhóm loại từ)
       if (word.meaning.vi) {
         const sameGroupWords = new Map<string, string>();
         for (const c of allWordEntries) {
@@ -293,9 +275,6 @@ export const generateQuestions = (
       }
     });
 
-    // 2. Dạng Matching từ Vocab (chia từng nhóm 4-5 từ cùng bài)
-    // Mỗi cặp mang targetId riêng: cả nhóm dùng chung một targetId thì 4 từ còn lại
-    // không bao giờ được lên lịch ôn.
     for (let i = 0; i < words.length; i += 5) {
       const chunk = words.slice(i, i + 5);
       if (chunk.length >= 4) {
@@ -319,7 +298,6 @@ export const generateQuestions = (
     }
   }
 
-  // 3. Dạng Cloze, Reorder, Listening từ Lesson Grammar & Examples
   for (const lesson of lessons) {
     const lessonNum = lesson.number;
 
@@ -333,11 +311,9 @@ export const generateQuestions = (
           auxLessons.sort((a, b) => a - b);
         }
 
-        // 3.1 Cloze (Điền trợ từ)
         const matches = [...example.jp.matchAll(PARTICLE_PATTERN)];
         matches.forEach((match, matchIdx) => {
           const particle = match[1]!;
-          // Không khoét も trong いつも khi nối với kanji phía sau.
           if (particle === 'も' && example.jp.slice(Math.max(0, match.index! - 2), match.index!) === 'いつ') return;
           const romaji = PARTICLE_ROMAJI[particle] ?? particle;
           const targetId = `particle-${romaji}`;
@@ -364,7 +340,6 @@ export const generateQuestions = (
           });
         });
 
-        // 3.2 Reorder (Sắp xếp câu: chỉ nhận câu có 4-6 khối bunsetsu)
         const blocks = splitReorderBlocks(example.jp);
         if (blocks) {
           questions.push({
@@ -382,7 +357,6 @@ export const generateQuestions = (
           });
         }
 
-        // 3.3 Listening (Nghe và chép chính tả câu)
         const listening = resolveListening({
           id: `listening-${pad2(lessonNum)}-${point.id}-${exIdx}`,
           type: 'listening',
@@ -401,10 +375,8 @@ export const generateQuestions = (
     });
   }
 
-  // 4. Bài tập kiểu sách (nội dung viết tay, không sinh)
   questions.push(...drillQuestions(lessons));
 
-  // 5. Bài tập chia thể động từ & tính từ theo mốc bài học
   questions.push(...conjugationQuestions(lessons, vocabByLesson));
 
   questionsCache.set(cacheKey, questions);

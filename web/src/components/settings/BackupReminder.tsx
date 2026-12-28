@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { saveBackup } from '@/lib/backup';
 import { backedUpRecently, lastBackupText, readLastBackup, subscribeLastBackup } from '@/lib/backup-status';
 
-/** Nhắc sao lưu cuối trang tổng kết tuần; vừa sao lưu trong tuần thì chỉ còn ngày. */
 export function BackupReminder() {
   const last = useSyncExternalStore(subscribeLastBackup, readLastBackup, () => null);
   const [saving, setSaving] = useState(false);

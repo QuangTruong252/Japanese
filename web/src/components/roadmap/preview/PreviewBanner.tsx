@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils';
 
 const action = cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4');
 
-/** Luôn hiện trên đầu trang thử. Đặt lại chỉ xóa phiên thử của tình huống này. */
 export function PreviewBanner({
   label, persisted, recovered, busy, onReset, onExit, exitHref,
 }: {

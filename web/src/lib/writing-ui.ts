@@ -24,13 +24,11 @@ export function kanaInfo(char: string): { romaji: string; altRomaji?: string } |
   return ROMAJI.get(char);
 }
 
-/** Tham số URL là đầu vào không tin cậy: chỉ giữ chữ có dữ liệu nét, bỏ trùng, giữ thứ tự. */
 export function parseWritingChars(param: string | null): string[] {
   if (!param) return [];
   return [...new Set([...param].filter(hasStrokes))];
 }
 
-/** Đến hạn ưu tiên hơn khó: chữ khó nhưng chưa đến hạn thì chưa cần ôn ngay. */
 export function charStatus(card: WritingCard | undefined, now: Date): CharStatus {
   if (!card) return 'new';
   if (card.dueAt <= now) return 'due';
@@ -46,14 +44,9 @@ export interface KanjiWritingInfo {
   meaning: string;
   on: string[];
   kun: string[];
-  /** Từ ghép với chữ cần viết thay bằng ＿; không lộ chữ đáp án. */
   example?: { blanked: string; reading: string; meaning: string };
 }
 
-/**
- * `isVerified` do bên gọi truyền vào để file này (client cũng import) không kéo theo `lookup.ts`
- * và toàn bộ từ vựng.
- */
 export function kanjiWritingInfo(kanji: KanjiData, isVerified: (ex: KanjiExample) => boolean): KanjiWritingInfo {
   const { character } = kanji;
   const found = kanji.examples

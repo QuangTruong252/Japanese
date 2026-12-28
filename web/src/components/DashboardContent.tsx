@@ -41,7 +41,6 @@ const FALLBACK_COVER: IllustrationAsset = {
   alt: { vi: '' },
 };
 
-/** Bài đang học, suy từ mốc đã khai và số từ đã vào hàng ôn. */
 function useActiveLesson(summaries: LessonSummary[]) {
   const { learnedThroughLesson } = useSyncExternalStore(subscribeSettings, getSettingsSnapshot, () => DEFAULT_SETTINGS);
   const vocabTargetIds = useLiveQuery(
@@ -54,7 +53,6 @@ function useActiveLesson(summaries: LessonSummary[]) {
   return { number, summary, cover, learnedThroughLesson, vocabCount: vocabTargetIds?.length ?? 0, loading: vocabTargetIds === undefined };
 }
 
-/** Thẻ "Hôm nay" có tranh; `children` là phần hành động dưới nghĩa. Cha phải `relative` để đặt cành hoa. */
 function TodayCard({
   lesson: { number, summary, cover },
   sentences,
@@ -99,7 +97,6 @@ function TodayCard({
           )}
           {children}
         </div>
-        {/* Thu nhỏ tranh ở phần nhãn trên mobile để câu Nhật có đủ chiều rộng. */}
         <div className="tilt-hover relative hidden min-h-72 md:block [clip-path:polygon(7%_0,3%_9%,6%_19%,1%_30%,5%_42%,0_53%,4%_65%,1%_77%,5%_89%,2%_100%,100%_100%,100%_0)]">
           <Illustration
             asset={cover}
@@ -113,7 +110,6 @@ function TodayCard({
   );
 }
 
-/** Khung thẻ Hôm nay cho người đã tham gia Lộ trình: cùng tranh và câu, việc của lộ trình nằm dưới đường kẻ. */
 function EnrolledTodayCard({
   summaries,
   lessonExamples = {},
@@ -125,7 +121,6 @@ function EnrolledTodayCard({
 }) {
   const now = useDueClock();
   const lesson = useActiveLesson(summaries);
-  // Chưa đọc xong thì bài đang học còn là Bài 1, nút trong thẻ sẽ đổi đích ngay dưới tay người học.
   if (lesson.loading) return <BlockSkeleton rows={0} />;
   return (
     <section aria-labelledby="home-today-heading" className="relative">
@@ -138,7 +133,6 @@ function EnrolledTodayCard({
   );
 }
 
-/** Trang chủ khi chưa tham gia Lộ trình: giữ nguyên luồng cũ. */
 function LegacyDashboard({
   summaries,
   lessonExamples = {},
@@ -197,7 +191,6 @@ function LegacyDashboard({
 
   const parts = buildParts(activeSummary, activeLessonNum);
 
-  // Người mới chưa có mục nào: lịch toàn số 0 chỉ là nhiễu, nên ẩn hẳn.
   const showForecast = !isNewUser;
 
   return (
@@ -340,10 +333,6 @@ function LegacyDashboard({
   );
 }
 
-/**
- * Hôm nay. Chưa tham gia Lộ trình thì giữ nguyên trang cũ; đã tham gia thì việc kế tiếp của lộ trình thay hành
- * động chính, còn các lối học tự do vẫn nằm bên dưới.
- */
 export function DashboardContent(props: {
   summaries: LessonSummary[];
   lessonExamples?: Record<number, TodaySentenceItem[]>;
@@ -357,7 +346,6 @@ export function DashboardContent(props: {
   );
 }
 
-/** Cách luyện và phần bài đang học: những lối vào không phụ thuộc lộ trình. */
 function FreeStudy({ summaries }: { summaries: LessonSummary[] }) {
   const { number: activeLessonNum, summary: activeSummary } = useActiveLesson(summaries);
   const parts = activeSummary ? buildParts(activeSummary, activeLessonNum) : [];
@@ -384,7 +372,6 @@ function FreeStudy({ summaries }: { summaries: LessonSummary[] }) {
   );
 }
 
-/** Các phần của bài đang học (từ vựng, ngữ pháp, hội thoại, luyện nghe). */
 function buildParts(activeSummary: LessonSummary, activeLessonNum: number): PartData[] {
   return [    {
       key: 'vocab',
@@ -441,7 +428,6 @@ const PART_ICON_CLASS =
   'flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground [&_svg]:size-6';
 const TILE_LINK_CLASS = 'flex h-full flex-col rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring';
 
-/** Thẻ phần bài (md+): thấp, chỉ icon, tên, số liệu, chevron; cả thẻ là link. */
 function PartTile({ part }: { part: PartData }) {
   return (
     <Tile interactive className="p-0 lg:p-0">
@@ -461,11 +447,9 @@ function PartTile({ part }: { part: PartData }) {
   );
 }
 
-// Hai đường kẻ mảnh chia ô viết thành bốn phần, như vở tập viết.
 const WRITING_GRID =
   'bg-[linear-gradient(to_right,transparent_calc(50%-0.5px),var(--border)_calc(50%-0.5px),var(--border)_calc(50%+0.5px),transparent_calc(50%+0.5px)),linear-gradient(to_bottom,transparent_calc(50%-0.5px),var(--border)_calc(50%-0.5px),var(--border)_calc(50%+0.5px),transparent_calc(50%+0.5px))]';
 
-/** Thẻ "Viết chữ đến hạn" (md+) hiện vài chữ đến hạn thật trong ô kẻ; một hàng ngang, rộng hai ô. */
 function WritingTile({ count, chars }: { count: number; chars: string[] }) {
   return (
     <Tile interactive className="overflow-hidden p-0 md:col-span-2 lg:p-0">

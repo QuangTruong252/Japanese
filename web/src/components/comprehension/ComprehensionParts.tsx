@@ -22,7 +22,6 @@ import type { ComprehensionItem } from '@/types/drills';
 
 const SLOW_RATE = 0.8;
 
-/** Lượt thoại của mục; null khi hội thoại nguồn còn đang nạp (hoặc nạp lỗi: `failed`). */
 export function useComprehensionLines(item: ComprehensionItem, enabled = true): { lines: ComprehensionLine[] | null; failed: boolean } {
   const [loaded, setLoaded] = useState<{ lesson: number; dialogue?: Dialogue; failed: boolean } | null>(null);
   const needsDialogue = item.source.kind === 'dialogue';
@@ -42,10 +41,6 @@ export function useComprehensionLines(item: ComprehensionItem, enabled = true): 
   return { lines, failed: !!mine && (mine.failed || !lines) };
 }
 
-/**
- * Nút Nghe lớn, Chậm 0,8× và số lượt thoại. Chỉ phát khi chạm (trình duyệt chặn tự phát), phát lần lượt từng lượt,
- * lượt mới dừng lượt cũ, rời màn thì dừng. Không có giọng ja-JP và thiếu mp3 thì báo thay vì để nút chết.
- */
 export function ListenControls({ lines }: { lines: ComprehensionLine[] }) {
   const [voice, setVoice] = useState(false);
   const [playing, setPlaying] = useState<'normal' | 'slow' | null>(null);
@@ -118,7 +113,6 @@ function StateBadge({ state }: { state: ChoiceState }) {
   );
 }
 
-/** Phím 1–n chọn lựa chọn thứ n khi chưa trả lời. */
 function useOptionKeys(count: number, enabled: boolean, pick: (index: number) => void) {
   useEffect(() => {
     if (!enabled) return;
@@ -131,7 +125,6 @@ function useOptionKeys(count: number, enabled: boolean, pick: (index: number) =>
   }, [count, enabled, pick]);
 }
 
-/** Lựa chọn chữ (một cột) hoặc tranh (lưới 2 cột, chạm cả ô). `chosen` có giá trị nghĩa là đã chấm. */
 export function OptionChoices({ item, optionOrder, chosen, onChoose }: { item: ComprehensionItem; optionOrder?: readonly string[]; chosen?: string; onChoose: (id: string) => void }) {
   const options = orderedComprehensionOptions(item, optionOrder);
   useOptionKeys(options.length, chosen === undefined, (i) => onChoose(options[i]!.id));
@@ -184,7 +177,6 @@ export function OptionChoices({ item, optionOrder, chosen, onChoose }: { item: C
   );
 }
 
-/** Ô nhập số với hậu tố 歳/円. Gửi bằng nút hoặc Enter; sau khi chấm thì khóa và báo đúng/sai bằng icon kèm chữ. */
 export function NumberAnswer({ item, chosen, onChoose }: { item: ComprehensionItem; chosen?: string; onChoose: (value: string) => void }) {
   const [value, setValue] = useState('');
   const unit = item.answerNumber?.unit ?? '';
@@ -225,13 +217,11 @@ export function NumberAnswer({ item, chosen, onChoose }: { item: ComprehensionIt
   );
 }
 
-/** Đáp án đúng báo khi chọn sai: lựa chọn chữ vẽ qua Furigana (không in thô ngoặc), còn lại là chữ thường. */
 export function CorrectAnswerText({ item }: { item: ComprehensionItem }) {
   const option = item.mode === 'text' ? item.options?.find((o) => o.id === item.answerId) : undefined;
   return option?.kind === 'text' ? <Furigana text={option.jp} zoomable={false} /> : <>{correctAnswerLabel(item)}</>;
 }
 
-/** Thẻ Lời thoại: avatar vai, chữ Nhật có furigana, nghĩa Việt, nút nghe từng lượt. */
 export function TranscriptCard({ lines }: { lines: ComprehensionLine[] }) {
   useEffect(() => stopClip, []);
   return (

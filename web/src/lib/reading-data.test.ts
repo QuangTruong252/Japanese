@@ -50,7 +50,6 @@ test('evidence phải không rỗng và trỏ câu có thật', () => {
 
 test('anchor: slice phải khớp text sau stripFurigana, không cắt ruby hay vượt câu', () => {
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.text = '田'; }).join('\n'), /không khớp text/);
-  // 田中[たなか]: cắt ở giữa "田|中" là cắt cụm ruby, dù text "田" khớp slice.
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0] = { sentenceId: 'l10-heya-1', start: 0, end: 1, text: '田' }; }).join('\n'), /cắt giữa cụm ruby/);
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.end = 999; }).join('\n'), /không khớp text/);
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.sentenceId = 'khong-co'; }).join('\n'), /anchor không hợp lệ/);
@@ -59,7 +58,6 @@ test('anchor: slice phải khớp text sau stripFurigana, không cắt ruby hay 
 
 test('anchor không cắt đôi cặp surrogate', () => {
   const p = clone();
-  // 𠮷 (U+20BB7) chiếm 2 đơn vị UTF-16; cắt giữa là sai dù text khớp slice.
   p.sentences[0]!.jp = '𠮷田です。';
   p.glossary[1]!.anchors[0] = { sentenceId: 'l10-heya-1', start: 1, end: 2, text: '\udfb7' };
   assert.match(validateReadingPassage(p, { vocabIds }).join('\n'), /cắt surrogate/);
@@ -107,7 +105,6 @@ test('tên riêng: glossary kind name có anchor, ngoài coverage và vocabUsed/
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.text = 'x'; }).join('\n'), /không khớp text/);
   assert.match(errorsOf((p) => { p.glossary[1]!.vocabRef = { lesson: 10, wordId: 'arimasu' }; }).join('\n'), /vocabRef không hợp lệ/);
   assert.match(errorsOf((p) => { p.glossary[1]!.ref = '10:arimasu'; }).join('\n'), /tên riêng không có ref/);
-  // Đưa tên riêng vào vocabUsed là tính nó vào mẫu số coverage.
   assert.match(errorsOf((p) => { p.vocabUsed.push({ id: 'unknown:tanaka', lesson: null, glossaryId: 'g-tanaka' }); }).join('\n'), /tên riêng/);
 });
 

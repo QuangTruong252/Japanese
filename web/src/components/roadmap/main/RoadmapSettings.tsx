@@ -13,13 +13,10 @@ import type { SettingsDraft, SettingsProps } from './types';
 import { ErrorNotice, TopBar } from './shared';
 
 export type SettingsScreenProps = SettingsProps & {
-  /** Số tuần của lịch (4 chặng liền nhau), để tính ngày kết thúc dự kiến. */
   weeks: number;
   exam: Day;
   backHref?: string;
-  /** Sau khi lưu xong thành công. Trước đăng ký, onSave chỉ cập nhật nháp nên cha tự điều hướng. */
   onSaved?: (enrollment: Enrollment) => void;
-  /** Gọi khi gặp xung đột để cha đọc lại bản mới; nháp được giữ nguyên. */
   onReload?: () => void;
 };
 
@@ -53,11 +50,8 @@ export function RoadmapSettings(props: SettingsScreenProps) {
   const enrolled = enrollment !== null;
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
-  // Cùng nội dung và phiên bản thì thử lại phải mang cùng requestId để lưu lặp không nhân đôi.
   const request = useRef<{ key: string; id: string } | null>(null);
-  // Khóa đồng bộ: state `saving` cập nhật muộn nên hai lần bấm sát nhau vẫn gửi hai yêu cầu.
   const sending = useRef(false);
-  // Lệnh đã gửi cứ hoàn tất, nhưng màn đã rời thì không được điều hướng hay tải lại thay màn mới.
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;

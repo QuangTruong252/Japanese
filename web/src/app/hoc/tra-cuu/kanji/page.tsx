@@ -15,7 +15,6 @@ export default function KanjiLookupPage() {
   const allKanji = getAllKanji();
   const vocabIndex = getKanjiVocabIndex();
 
-  // Tạo map char -> danh sách targetIds phục vụ kiểm tra "đã học" ở client
   const kanjiTargetIds: Record<string, string[]> = {};
   for (const k of allKanji) {
     const refs = vocabIndex.get(k.character) ?? [];
@@ -38,7 +37,6 @@ export default function KanjiLookupPage() {
     <main className="mx-auto w-full max-w-5xl space-y-6 px-4 pb-24 sm:px-6 md:pb-12 lg:max-w-[1200px] lg:px-8">
       <BackLink href="/hoc/tra-cuu" label="Tra cứu" />
 
-      {/* Suspense vì KanjiGrid đọc useSearchParams */}
       <Suspense fallback={<div className="h-64 animate-pulse rounded-xl border border-border bg-card" />}>
         <KanjiGrid kanjiList={allKanji} kanjiTargetIds={kanjiTargetIds} header={header} />
       </Suspense>

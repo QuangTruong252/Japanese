@@ -28,8 +28,7 @@ export default function ComprehensionConfigPage() {
     Promise.resolve().then(() => {
       if (!active) return;
       let saved: ComprehensionConfig | null = null;
-      try { saved = parseComprehensionConfig(window.localStorage.getItem(COMPREHENSION_CONFIG_KEY)); } catch { /* Dùng mặc định. */ }
-      // Bài mặc định chỉ lấy từ tiến độ học; chọn ở đây không ghi ngược vào cài đặt.
+      try { saved = parseComprehensionConfig(window.localStorage.getItem(COMPREHENSION_CONFIG_KEY)); } catch {  }
       setConfig(saved ?? { scope: loadSettings().learnedThroughLesson || 1, count: 10 });
     });
     return () => { active = false; };
@@ -38,7 +37,6 @@ export default function ComprehensionConfigPage() {
   const unfinished = useLiveQuery(async () => {
     try {
       const sessions = await db.comprehensionSessions.orderBy('updatedAt').reverse().toArray();
-      // Phiên dở của Bài tập bài N được nối lại từ màn đó, không phải từ đây.
       return { session: findResumableComprehension(sessions.filter((s) => !s.lessonSet)), error: '' };
     } catch { return { session: undefined, error: 'Không đọc được phiên đã lưu. Hãy tải lại trang.' }; }
   }, []);

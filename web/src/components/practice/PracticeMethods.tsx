@@ -24,7 +24,6 @@ export function PracticeMethods({ compact = false, lesson }: { compact?: boolean
           className={cn(
             'group relative flex min-w-0 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring',
             compact ? 'min-h-20 flex-row items-center gap-2 rounded-xl border border-border bg-card p-3 lg:p-4' : 'min-h-18 items-center gap-3 border-b border-border py-3 md:min-h-20 md:rounded-xl md:border md:bg-card md:px-4',
-            // Ô đầu chiếm trọn hàng để sáu ô còn lại lấp kín lưới 2 và 3 cột.
             !compact && i === 0 && 'md:col-span-2 xl:col-span-3',
           )}
         >

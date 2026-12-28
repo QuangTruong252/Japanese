@@ -40,7 +40,6 @@ function ReferenceSections({ doc }: { doc: ReferenceDocument }) {
             <SectionHeader id={`section-${section.id || sIdx}`} title={section.title.vi} />
           )}
 
-          {/* Các bảng trong section */}
           {section.tables.map((table, tIdx) => (
             <div
               key={tIdx}
@@ -56,7 +55,6 @@ function ReferenceSections({ doc }: { doc: ReferenceDocument }) {
                 <thead>
                   <tr className="border-b border-border bg-secondary text-xs font-semibold text-muted-foreground">
                     {table.headers.map((h, hIdx) => {
-                      // Bảo toàn 8 ô header rỗng có chủ đích
                       if (h.vi === '') {
                         return <th key={hIdx} scope="col" className={cn('px-3.5 py-3', hIdx === 0 ? 'min-w-30' : 'w-8')} aria-hidden="true" />;
                       }
@@ -89,7 +87,6 @@ function ReferenceSections({ doc }: { doc: ReferenceDocument }) {
             </div>
           ))}
 
-          {/* Ghi chú của section (nếu có) */}
           {section.note?.vi && (
             <p className="flex items-start gap-2 text-sm text-muted-foreground">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -102,7 +99,6 @@ function ReferenceSections({ doc }: { doc: ReferenceDocument }) {
   );
 }
 
-/** Viên thuốc link tới một bảng; bảng đang xem dùng nền sakura chữ đỏ. */
 export function DocChip({ href, current, children }: { href: string; current?: boolean; children: ReactNode }) {
   return (
     <Link
@@ -118,10 +114,6 @@ export function DocChip({ href, current, children }: { href: string; current?: b
   );
 }
 
-/**
- * Sách mở của bảng tham chiếu từ `md`: tablet là hàng chip rồi bảng, PC là mục lục 10 bảng ở trang trái và bảng
- * chiếm trang phải. Dưới `md` chỉ còn nội dung bảng (tiêu đề + các bảng) với `mobileBack` làm nút quay lại.
- */
 export function ReferenceBook({
   docs,
   doc,

@@ -6,15 +6,12 @@ type TakeMediaRecorder = Pick<MediaRecorder, 'state' | 'mimeType' | 'onstart' | 
 interface TakeDeps {
   openMic: () => Promise<MediaStream>;
   createRecorder: (stream: MediaStream) => TakeMediaRecorder;
-  /** Trả đường tiếng về loa sau khi micro tắt. */
   resetAudioSession: () => void;
   now: () => number;
 }
 
 const MAX_TAKE_MS = 60_000;
-/** Máy ghi không báo dừng thì vẫn phải tắt micro và trả lời, vì nút sang câu đang chờ. */
 const STOP_GRACE_MS = 1_000;
-/** Dừng gần như ngay thì file chỉ có phần đầu: có dung lượng nhưng không phát được. */
 const MIN_TAKE_MS = 300;
 
 const reasonOf = (error: unknown): TakeError => {
@@ -24,17 +21,14 @@ const reasonOf = (error: unknown): TakeError => {
   return 'busy';
 };
 
-/** Mỗi lần thu mở micro riêng. Kết quả chỉ được trả sau khi mọi track đã tắt, nên phát tiếng ngay sau đó là an toàn. */
 export const createTakeRecorder = (deps: TakeDeps) => {
   let active: { done: Promise<Take | null>; stop: () => void; cancel: () => void } | null = null;
 
   const release = (stream: MediaStream) => {
     for (const track of stream.getTracks()) track.stop();
-    // Quyền của lần đã hủy có thể tới khi lần sau đang thu; đặt lại lúc đó sẽ cắt micro của lần sau.
     if (!active) deps.resetAudioSession();
   };
 
-  /** null khi bị hủy, hoặc khi đang có lần thu khác. `onStart` chạy khi máy ghi báo đã bắt đầu. */
   const record = (onStart: () => void): Promise<Take | null> => {
     if (active) return Promise.resolve(null);
     let resolve!: (take: Take | null) => void;
@@ -80,7 +74,6 @@ export const createTakeRecorder = (deps: TakeDeps) => {
         };
         recorder.ondataavailable = (event) => { chunks.push(event.data); };
         recorder.onstop = deliver;
-        // Rút micro hay cuộc gọi chen vào: giữ phần đã thu thay vì ghi tiếp khoảng lặng.
         const interrupted = () => { if (startedAt) stop(); };
         for (const track of opened.getTracks()) track.onended = track.onmute = interrupted;
         recorder.start();
@@ -98,25 +91,21 @@ export const createTakeRecorder = (deps: TakeDeps) => {
   return {
     record,
     active: () => active !== null,
-    /** Dừng và giữ bản thu; đang chờ quyền thì hủy. Xong khi micro đã tắt hẳn. */
     stop: async () => {
       const current = active;
       current?.stop();
       await current?.done;
     },
-    /** Tắt micro ngay và bỏ bản đang thu. */
     cancel: () => active?.cancel(),
   };
 };
 
-// Khử vọng làm iPhone phát tiếng rè, và app không phát gì trong lúc thu nên không cần tới nó.
 const ECHO_CANCELLATION = false;
 
 export const takeRecorder = createTakeRecorder({
   openMic: () => navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: ECHO_CANCELLATION } }),
   createRecorder: (stream) => new MediaRecorder(stream, { audioBitsPerSecond: 64_000 }),
   resetAudioSession: () => {
-    // iPhone có thể giữ âm lượng nhỏ của chế độ thu sau khi micro tắt; đổi qua 'playback' rồi trả về 'auto' để thoát ra.
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
     if (!session) return;
     session.type = 'playback';
@@ -125,5 +114,4 @@ export const takeRecorder = createTakeRecorder({
   now: Date.now,
 });
 
-/** Ngoài HTTPS và localhost, trình duyệt không có `mediaDevices`. */
 export const takeSupported = () => typeof MediaRecorder !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia);
