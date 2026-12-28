@@ -21,10 +21,10 @@ export function taskQuestions(task: Week0Task, pool: readonly QuestionItem[]): Q
     const byId = new Map(pool.map(q => [q.id, q]));
     return task.targetIds.map(t => byId.get('mc-mean-' + t)).filter((q): q is QuestionItem => !!q);
   }
-  const mine = pool.filter(q => q.lesson === task.lesson);
+  const mine = pool.filter(q => q.lesson === task.lesson && !isCheckpointOnly(q));
   if (task.kind === 'reading') return shuffle(mine.filter(isKanjiReading)).slice(0, PRACTICE_SIZE);
   const weak = new Set(task.targetIds);
-  const hits = shuffle(mine.filter(q => q.id.startsWith('drill-') && !isCheckpointOnly(q) && !isKanjiReading(q) &&
+  const hits = shuffle(mine.filter(q => q.id.startsWith('drill-') && !isKanjiReading(q) &&
     (weak.has(q.targetId) || q.blanks?.some(b => weak.has(b.targetId)))));
   const fill = selectPracticeQuestions([...mine], task.lesson, 'grammar');
   const out: QuestionItem[] = [];

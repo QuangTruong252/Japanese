@@ -4,6 +4,9 @@ import type { Lesson, QuestionItem } from '../types/index.ts';
 import type { Drill } from '../types/drills.ts';
 import { drillToQuestions } from './drills.ts';
 import { partPoolSizes } from './lesson-set.ts';
+import { LAST_LESSON } from './lesson-range.ts';
+import { loadLessons, loadVocabMap } from './lessons.ts';
+import { generateQuestions } from './questions.ts';
 import { PRACTICE_PART_QUESTIONS, isSingleParticle, selectPracticeQuestions } from './lesson-set-practice.ts';
 
 const seeded = (seed: number) => () => {
@@ -43,6 +46,35 @@ test('Mẫu câu: câu chưa gặp luôn được chọn trước câu đã gặ
   for (let seed = 1; seed <= 20; seed++) {
     const picked = new Set(selectPracticeQuestions(drills, 30, 'grammar', seeded(seed), seen).map((q) => q.id));
     assert.ok(unseen.every((id) => picked.has(id)), `seed ${seed}`);
+  }
+});
+
+test('Mẫu câu: mẫu chỉ có một câu drill không bị câu nhiều ô chấm trợ từ chen mất', () => {
+  const particleDrills = ['e', 'wo', 'ga', 'ni', 'de', 'to', 'kara', 'made'].map((p, i) =>
+    make(`drill-d30-fill-p${i}`, `particle-${p}`, { blanks: [{ targetId: `particle-${p}` }, { targetId: 'particle-wa' }] as QuestionItem['blanks'] }));
+  const generated = patterns.slice(1).flatMap((target, p) => [0, 1].map((n) => make(`reorder-30-${p}-${n}`, target, { type: 'reorder', answer: ['a', 'b'] })));
+  const pool = [make('drill-d30-order-01', patterns[0]!, { type: 'reorder', answer: ['a', 'b'] }), ...particleDrills, ...generated];
+  for (let seed = 1; seed <= 60; seed++) {
+    const picked = selectPracticeQuestions(pool, 30, 'grammar', seeded(seed));
+    assert.equal(picked.length, PRACTICE_PART_QUESTIONS);
+    assert.deepEqual([...new Set(picked.map((q) => q.targetId))].filter((t) => t.startsWith('grammar-')).sort(), patterns, `seed ${seed}`);
+  }
+});
+
+test('Mẫu câu trên dữ liệu thật: mỗi lượt phủ mọi mẫu có câu của bài', async () => {
+  const numbers = Array.from({ length: LAST_LESSON }, (_, i) => i + 1);
+  const pool = generateQuestions(await loadLessons(numbers), await loadVocabMap(numbers));
+  for (const n of numbers) {
+    const mine = pool.filter((q) => q.lesson === n);
+    const prefix = `grammar-${String(n).padStart(2, '0')}-`;
+    const own = (questions: QuestionItem[]) => [...new Set(questions.map((q) => q.targetId).filter((t) => t.startsWith(prefix)))].sort();
+    const reachable = own(Array.from({ length: 12 }, (_, i) => selectPracticeQuestions(mine, n, 'grammar', seeded(i + 100))).flat());
+    const size = Math.min(PRACTICE_PART_QUESTIONS, partPoolSizes(n, mine).grammar);
+    for (let seed = 1; seed <= 12; seed++) {
+      const picked = selectPracticeQuestions(mine, n, 'grammar', seeded(seed));
+      assert.equal(picked.length, size, `bài ${n} seed ${seed}`);
+      assert.deepEqual(own(picked), reachable, `bài ${n} seed ${seed}`);
+    }
   }
 });
 

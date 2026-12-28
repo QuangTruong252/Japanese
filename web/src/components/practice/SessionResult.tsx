@@ -15,6 +15,7 @@ import {
   PRACTICE_DRAFT_VERSION,
 } from '@/lib/practice-draft';
 import { checkpointConfig, isCheckpointPassed, selectCheckpointQuestions, showsPace } from '@/lib/checkpoint';
+import { isCheckpointOnly } from '@/lib/drill-kind';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import { WEEK0_HREF } from '@/lib/week0-storage';
 import { CHECKPOINT_PART, lessonSetHref } from '@/lib/lesson-set-core';
@@ -102,13 +103,15 @@ export function SessionResult({
     }
   }, [router, lessonHref, primaryLesson, practiceHref]);
 
+  const retryQuestions = incorrectQuestions.filter((q) => !isCheckpointOnly(q));
+
   const handleRetryIncorrect = () => {
-    if (incorrectQuestions.length === 0 || roadmap || loadingMore) return;
+    if (retryQuestions.length === 0 || roadmap || loadingMore) return;
     setMoreError('');
 
     const saved = savePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
-      questions: incorrectQuestions,
+      questions: retryQuestions,
       currentIndex: 0,
       results: [],
       elapsedSec: 0,
@@ -116,10 +119,10 @@ export function SessionResult({
       config: {
         mode: 'lesson',
         ...(config?.source === 'weak-points' ? { source: 'weak-points' as const } : {}),
-        lessons: [...new Set(incorrectQuestions.map((q) => q.lesson))].sort((a, b) => a - b),
-        maxLearnedLesson: Math.max(0, ...incorrectQuestions.map((q) => q.lesson)),
-        selectedTypes: [...new Set(incorrectQuestions.map((q) => q.type))],
-        questionCount: incorrectQuestions.length,
+        lessons: [...new Set(retryQuestions.map((q) => q.lesson))].sort((a, b) => a - b),
+        maxLearnedLesson: Math.max(0, ...retryQuestions.map((q) => q.lesson)),
+        selectedTypes: [...new Set(retryQuestions.map((q) => q.type))],
+        questionCount: retryQuestions.length,
       },
     });
     if (!saved) {
@@ -175,10 +178,10 @@ export function SessionResult({
   const unit = scoreUnit(session.totalQuestions, questionCount);
   const checkpointFailed = isCheckpoint && !passed;
   const opensNewRound = Boolean(roundPart) || checkpointFailed;
-  const retryFirst = !isDue && !roadmap && incorrectQuestions.length > 0;
+  const retryFirst = !isDue && !roadmap && retryQuestions.length > 0;
   const keepsPrimary = checkpointFailed || config?.source === 'tuan-0';
   const demoted = retryFirst && !keepsPrimary;
-  const retryLabel = `Làm lại ${incorrectQuestions.length} câu sai`;
+  const retryLabel = `Làm lại ${retryQuestions.length} câu sai`;
   const primaryLabel = loadingMore
     ? 'Đang mở…'
     : roundPart

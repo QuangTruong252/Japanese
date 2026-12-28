@@ -39,6 +39,15 @@ test('câu drill chỉ được dùng khi mục không có câu nào khác, và 
   assert.equal(session.questions.length, 1);
 });
 
+test('mẫu có câu chốt riêng luôn còn câu thường để ôn đến hạn, không cần giọng đọc', () => {
+  const dedicated = pool.filter((q) => q.use === 'checkpoint');
+  assert.ok(dedicated.length > 0);
+  for (const q of dedicated) {
+    const usable = askable(q.targetId, q.lesson, false);
+    assert.ok(usable.length > 0 && usable.every((item) => item.use !== 'checkpoint'), q.id);
+  }
+});
+
 const now = new Date('2026-12-28T10:00:00Z');
 const dueItem = (targetId: string, daysAgo: number): ReviewItem => ({
   targetId, targetType: targetId.startsWith('vocab-') ? 'vocab' : 'grammar', lesson: lessonFromTargetId(targetId),

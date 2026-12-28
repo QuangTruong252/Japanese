@@ -59,6 +59,13 @@ function preferNewTargets<T extends { targetId: string }>(items: readonly T[], c
   return [...fresh, ...repeated];
 }
 
+function firstPerPattern(items: readonly QuestionItem[], lesson: number, excludeIds?: ReadonlySet<string>): QuestionItem[] {
+  const prefix = `grammar-${String(lesson).padStart(2, '0')}-`;
+  const own = items.filter((q) => q.targetId.startsWith(prefix));
+  const unseenFirst = [...own.filter((q) => !excludeIds?.has(q.id)), ...own.filter((q) => excludeIds?.has(q.id))];
+  return [...new Map(unseenFirst.reverse().map((q) => [q.targetId, q])).values()];
+}
+
 export function selectPracticeQuestions(
   pool: QuestionItem[],
   lesson: number,
@@ -84,8 +91,14 @@ export function selectPracticeQuestions(
     ),
   );
   const drillTake = Math.min(drills.length, Math.max(MIN_DRILL_QUESTIONS, PRACTICE_PART_QUESTIONS - generated.length));
-  const chosenDrills = preferNewTargets(drills, new Set()).slice(0, drillTake);
-  const covered = new Set(chosenDrills.map((q) => q.targetId));
-  const chosen = [...chosenDrills, ...preferNewTargets(generated, covered).slice(0, PRACTICE_PART_QUESTIONS - drillTake)];
-  return shuffle(chosen, rng);
+  const patterns = shuffle(firstPerPattern([...drills, ...generated], lesson, excludeIds), rng).slice(0, PRACTICE_PART_QUESTIONS);
+  const chosen = new Set(patterns);
+  const addFrom = (items: QuestionItem[], limit: number) => {
+    const covered = new Set([...chosen].map((q) => q.targetId));
+    const rest = preferNewTargets(items.filter((q) => !chosen.has(q)), covered);
+    rest.slice(0, Math.max(0, Math.min(limit, PRACTICE_PART_QUESTIONS - chosen.size))).forEach((q) => chosen.add(q));
+  };
+  addFrom(drills, drillTake - patterns.filter(isDrill).length);
+  addFrom(generated, PRACTICE_PART_QUESTIONS);
+  return shuffle([...chosen], rng);
 }

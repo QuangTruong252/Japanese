@@ -1,5 +1,5 @@
 import type { PracticeConfig, QuestionItem } from '../types/index.ts';
-import { isCheckpointOnly, isDrill } from './drill-kind.ts';
+import { isCheckpointOnly, isDrill, isKanjiReading } from './drill-kind.ts';
 import { isConjugation } from './filter.ts';
 import { CHECKPOINT_PART } from './lesson-set-core.ts';
 import { buildSession, shuffle } from './practice.ts';
@@ -40,6 +40,7 @@ function selectDedicatedQuestions(pool: QuestionItem[], lesson: number, rng: () 
   const own = pool.filter(
     (q) =>
       isCheckpointOnly(q) &&
+      !isKanjiReading(q) &&
       q.lesson === lesson &&
       q.auxiliaryLessons.every((l) => l <= lesson) &&
       q.type !== 'matching' &&

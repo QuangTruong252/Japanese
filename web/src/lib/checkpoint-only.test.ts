@@ -7,6 +7,7 @@ import { drillToQuestions } from './drills.ts';
 import { buildSession } from './practice.ts';
 import { partCounts, partPoolSizes } from './lesson-set.ts';
 import { selectPracticeQuestions, type PracticePart } from './lesson-set-practice.ts';
+import { collectTargetIds } from './review-queue.ts';
 import { availableTestCounts, buildTest } from './week0.ts';
 import { taskQuestions } from './week0-launch.ts';
 
@@ -99,4 +100,10 @@ test('Tuần 0 không lấy câu chốt: bài kiểm tra, số câu khả dụng
   assert.ok(built.questions.every((q) => q.use !== 'checkpoint'));
   const task = { id: 'g-3', kind: 'grammar' as const, lesson: 3, targetIds: ['grammar-03-09'], minutes: 5 };
   assert.ok(taskQuestions(task, week0Pool).every((q) => q.use !== 'checkpoint'));
+  assert.deepEqual(taskQuestions({ id: 'r-3', kind: 'reading', lesson: 3, targetIds: [], minutes: 5 }, week0Pool), []);
+});
+
+test('collectTargetIds không gợi ý mục mới chỉ có trong câu chốt', () => {
+  assert.deepEqual(collectTargetIds(pool), collectTargetIds(withoutCheckpoint));
+  assert.ok(!collectTargetIds(pool).includes('grammar-03-05'));
 });

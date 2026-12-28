@@ -245,7 +245,8 @@ export function buildTranslation(level = 'n5', released = releasedN4()) {
   const dupes = { grammar: 0, vocab: 0, vocabAgainstGrammar: 0 };
   const id2 = (n) => String(n).padStart(2, '0');
 
-  for (const lesson of lessons) {
+  const considered = level === 'n4' ? LAST : LAST_N5;
+  for (const lesson of lessons.slice(0, considered)) {
     for (const point of lesson.grammar) {
       point.examples.forEach((example, exampleIndex) => {
         const key = compact(example.jp);
@@ -268,7 +269,7 @@ export function buildTranslation(level = 'n5', released = releasedN4()) {
       });
     }
   }
-  vocabByLesson.forEach((words, i) => {
+  vocabByLesson.slice(0, considered).forEach((words, i) => {
     for (const word of words) {
       if (!word.example) continue;
       const { jp, translation } = word.example;

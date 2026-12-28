@@ -1,5 +1,6 @@
 import type { PracticeConfig, QuestionItem, ReviewItem, TargetType } from '../types/index.ts';
 import { describePracticeDraft } from './active-drafts.ts';
+import { isCheckpointOnly } from './drill-kind.ts';
 import { filterExercises, isConjugation } from './filter.ts';
 import { buildSession, isUntrackedTarget, lessonFromTargetId, targetTypeFromId } from './practice.ts';
 import { startOfLocalDay } from './stats.ts';
@@ -16,6 +17,7 @@ export { lessonFromTargetId };
 export function collectTargetIds(questions: QuestionItem[]): string[] {
   const ids = new Set<string>();
   for (const question of questions) {
+    if (isCheckpointOnly(question)) continue;
     if (!isUntrackedTarget(question.targetId)) ids.add(question.targetId);
     for (const pair of question.pairs ?? []) {
       ids.add(pair.targetId);
