@@ -664,3 +664,6 @@ export async function checkDictation(
     },
   );
 }
+
+export const wrongKuruReadings = (text: string): string[] =>
+  text.match(/来\[(?:こ\](?=[まてたちに])|き\](?=[なられるいよ])|く\](?=[^るれ*])).{0,6}/gu) ?? [];

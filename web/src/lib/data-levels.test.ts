@@ -11,6 +11,7 @@ import { TRANSLATION_SENTENCES, type TranslationSentence } from './translation-d
 import type { DictationSentence } from './dictation.ts';
 import { DEFAULT_CATALOG, dictationForLesson, partCounts, partPoolSizes, readingsForLesson, translationIdsForLesson, visibleParts, type LessonSetCatalog } from './lesson-set.ts';
 import { expectedLessonPartCount, indexedPartCounts } from './lesson-parts.ts';
+import { wrongKuruReadings } from './scope-check.test-helpers.ts';
 import { LAST_LESSON, LAST_N5_LESSON } from './lesson-range.ts';
 import type { ComprehensionItem } from '../types/drills.ts';
 import type { ReadingPassage } from '../types/reading.ts';
@@ -108,6 +109,15 @@ function staticJson(entries: string[]): string[] {
   }
   return json;
 }
+
+test('cách đọc của 来 khớp đuôi động từ trong mọi dữ liệu bài học', () => {
+  const dataRoot = path.join(appRoot, 'data');
+  for (const file of fs.readdirSync(dataRoot, { recursive: true, encoding: 'utf8' })) {
+    if (file.endsWith('.json')) assert.deepEqual(wrongKuruReadings(fs.readFileSync(path.join(dataRoot, file), 'utf8')), [], file);
+  }
+  assert.equal(wrongKuruReadings('来[こ]ませんでした 来[き]ない 来[く]て').length, 3);
+  assert.deepEqual(wrongKuruReadings('来[こ]ない 来[こ]られる 来[き]ます 来[き]た 来[く]る 来[く]れば'), []);
+});
 
 test('trang đầu / và /on-tap không kéo tĩnh kho câu nào', () => {
   const stores = /(drills|comprehension|dictation|translation|reading)\.json$/u;

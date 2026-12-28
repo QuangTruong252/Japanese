@@ -26,10 +26,13 @@ const read = async (name) => {
     errors.push(`${name}: thiếu file`);
     return null;
   }
-  return JSON.parse(await readFile(file, 'utf8'));
+  const text = await readFile(file, 'utf8');
+  h.wrongKuruReadings(text).forEach((m) => errors.push(`${name}: cách đọc 来 sai: ${m}`));
+  return JSON.parse(text);
 };
 
 const drafts = { drills: await read('drills.json'), dictation: await read('dictation.json'), comprehension: await read('comprehension.json') };
+if (existsSync(path.join(dir, 'reading-draft.json'))) await read('reading-draft.json');
 const drills = drafts.drills?.items ?? [];
 const dictation = drafts.dictation?.sentences ?? [];
 const comprehension = drafts.comprehension?.items ?? [];
