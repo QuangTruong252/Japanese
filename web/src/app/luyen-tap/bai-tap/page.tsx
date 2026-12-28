@@ -63,7 +63,7 @@ const EXERCISE_TYPES: { type: ExerciseType; label: string }[] = [
   { type: 'cloze', label: 'Điền từ' },
   { type: 'matching', label: 'Ghép cặp' },
   { type: 'reorder', label: 'Sắp xếp' },
-  { type: 'listening', label: 'Nghe chọn đáp án' },
+  { type: 'listening', label: 'Nghe và chép câu' },
 ];
 
 const QUESTION_COUNTS = [10, 15, 20, 30];

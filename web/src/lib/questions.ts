@@ -2,9 +2,10 @@ import type { Lesson, VocabWord, QuestionItem, MatchingPair } from '../types/ind
 import { containsKanji, stripFurigana, toKanaSentence } from './japanese.ts';
 import { pickDistractors, type DistractorCandidate } from './distractors.ts';
 import { drillQuestions } from './drills.ts';
-import { conjugationQuestions } from './conjugation.ts';
+import { cleanDisplayWord, conjugationQuestions } from './conjugation.ts';
 import { BLANK } from './prompt-lines.ts';
 import { splitReorderBlocks } from './reorder-blocks.ts';
+import { resolveListening } from './listening-readings.ts';
 
 /**
  * Lựa chọn sai cho từng trợ từ, ưu tiên theo thứ tự. Chỉ để những trợ từ điền vào là sai, hoặc lệch với bản dịch hiện
@@ -191,8 +192,7 @@ export const generateQuestions = (
       const strippedWord = stripFurigana(word.word);
 
       // 1.1 MC Reading: prompt = stripped kanji, options = kana.
-      // Từ không có kanji thì đề bài chính là đáp án, nên bỏ qua.
-      if (containsKanji(strippedWord)) {
+      if (containsKanji(stripFurigana(cleanDisplayWord(word.word)))) {
         const readingDistractors = pickDistractors(
           { kana: word.kana, type: word.type, stripped: strippedWord },
           allVocabCandidates,
@@ -379,24 +379,20 @@ export const generateQuestions = (
         }
 
         // 3.3 Listening (Nghe và chép chính tả câu)
-        // Đáp án là KANA: người nghe xong gõ kana, không gõ kanji.
-        // Câu còn sót chữ Hán sau khi chuyển nghĩa là thiếu cách đọc — loại, không đoán.
-        const kanaAnswer = toKanaSentence(example.jp);
-        if (!containsKanji(kanaAnswer)) {
-          questions.push({
-            id: `listening-${pad2(lessonNum)}-${point.id}-${exIdx}`,
-            type: 'listening',
-            lesson: lessonNum,
-            auxiliaryLessons: auxLessons,
-            targetId: grammarTargetId,
-            prompt: example.jp,
-            context: 'Nghe audio/phát âm và nhập lại câu chính xác',
-            answer: kanaAnswer,
-            acceptedVariants: [kanaAnswer, stripFurigana(example.jp)],
-            explanationVi: example.translation.vi,
-            explanationJp: example.jp,
-          });
-        }
+        const listening = resolveListening({
+          id: `listening-${pad2(lessonNum)}-${point.id}-${exIdx}`,
+          type: 'listening',
+          lesson: lessonNum,
+          auxiliaryLessons: auxLessons,
+          targetId: grammarTargetId,
+          prompt: example.jp,
+          context: 'Nghe audio/phát âm và nhập lại câu chính xác',
+          answer: toKanaSentence(example.jp),
+          acceptedVariants: [toKanaSentence(example.jp), stripFurigana(example.jp)],
+          explanationVi: example.translation.vi,
+          explanationJp: example.jp,
+        });
+        if (listening) questions.push(listening);
       });
     });
   }

@@ -110,8 +110,14 @@ export function formatOptionalBrackets(text: string): string {
   return text.replace(/(?<![一-鿿㐀-䶿々〆〇ヶ])\[([^\]]+)\]/g, '($1)');
 }
 
+export function unwrapOptionalBrackets(text: string): string {
+  return text.replace(/(?<![一-鿿㐀-䶿々〆〇ヶ])\[([^\]]+)\]/g, '$1');
+}
+
 /** Ký tự Hán — dùng để kiểm câu đã kana hóa hết chưa */
 const KANJI_CHAR = /[一-鿿㐀-䶿々〆ヶ]/;
+
+const ELLIPSIS = /\.{2,}/g;
 
 /** Dấu câu bỏ qua khi chấm: người chép chính tả gõ hay không gõ đều được */
 const SKIPPED_PUNCTUATION = /[。、．，！？!?「」『』・…‥]/g;
@@ -147,6 +153,7 @@ export function normalizeJapaneseInput(input: string): string {
     .normalize('NFKC')
     .trim()
     .replace(/[\s\u3000]+/g, '')
+    .replace(ELLIPSIS, '')
     .replace(SKIPPED_PUNCTUATION, '');
   return wanakana.toHiragana(trimmed, { useObsoleteKana: false });
 }

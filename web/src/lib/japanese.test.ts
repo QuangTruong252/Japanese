@@ -148,3 +148,9 @@ test('splitAfterPunctuation: cụm tách sau dấu câu, giữ chữ gốc với
   assert.deepEqual(splitAfterPunctuation([{ base: 'です。' }]), [[{ base: 'です。' }]]);
   assert.deepEqual(splitAfterPunctuation([]), []);
 });
+
+test('normalizeJapaneseInput: dấu ba chấm gõ hay không, kiểu nào cũng được; dấu chấm đơn giữ nguyên', () => {
+  const plain = normalizeJapaneseInput('いいえまだ');
+  for (const input of ['いいえ…まだ', 'いいえ‥まだ', 'いいえ...まだ', 'いいえ。。。まだ', 'いいえまだ']) assert.equal(normalizeJapaneseInput(input), plain);
+  assert.notEqual(normalizeJapaneseInput('3.5'), normalizeJapaneseInput('35'));
+});
