@@ -126,10 +126,10 @@
         },
         "usage": [
           {
-            "text": "Trong tiếng Việt là \"thích cái gì\", nên rất dễ dùng nhầm を.",
+            "text": "Thứ mình thích đi với が, không dùng を. 好[す]き là tính từ, không chia thành 好[す]きます.",
             "compare": {
               "right": "野菜[やさい]が 好[す]きです。",
-              "wrong": "野菜[やさい]を 好[す]きです。"
+              "wrong": "野菜[やさい]が 好[す]きます。"
             }
           },
           {
@@ -361,7 +361,8 @@
       ],
       "guide": {
         "formulas": [
-          "*よく* ／ *だいたい* ／ *たくさん* ／ *少[すこ]し* + V (khẳng định)",
+          "*よく* + V",
+          "*だいたい* ／ *たくさん* ／ *少[すこ]し* + V (khẳng định)",
           "*あまり* ／ *全然[ぜんぜん]* + V (phủ định)"
         ],
         "table": {
@@ -405,10 +406,10 @@
             }
           },
           {
-            "text": "あまり và 全然[ぜんぜん] đi với câu phủ định.",
-            "compare": {
-              "right": "全然[ぜんぜん] わかりません。",
-              "wrong": "全然[ぜんぜん] わかります。"
+            "text": "Ở bài này, あまり và 全然[ぜんぜん] đi với câu phủ định.",
+            "example": {
+              "jp": "全然[ぜんぜん] わかりません。",
+              "vi": "Tôi hoàn toàn không hiểu."
             }
           },
           {
@@ -416,6 +417,13 @@
             "example": {
               "jp": "この 部屋[へや]は 少[すこ]し 寒[さむ]いです。",
               "vi": "Phòng này hơi lạnh."
+            }
+          },
+          {
+            "text": "よく đi được với cả câu phủ định.",
+            "example": {
+              "jp": "すみません、 よく わかりません。",
+              "vi": "Xin lỗi, tôi không hiểu rõ."
             }
           }
         ]

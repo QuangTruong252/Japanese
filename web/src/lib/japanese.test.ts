@@ -32,6 +32,16 @@ test('parseFurigana tách kanji + ruby và giữ nguyên phần thuần', () => 
   assert.deepEqual(parseFurigana(''), []);
 });
 
+test('số có cách đọc riêng nhận furigana cho cả số, số thường thì không', () => {
+  assert.deepEqual(parseFurigana('2人[ふたり]'), [{ base: '2人', ruby: 'ふたり' }]);
+  assert.deepEqual(parseFurigana('2 人[ふたり]'), [{ base: '2人', ruby: 'ふたり' }]);
+  assert.deepEqual(parseFurigana('14日[じゅうよっか]'), [{ base: '14日', ruby: 'じゅうよっか' }]);
+  assert.deepEqual(parseFurigana('3人[にん]'), [{ base: '3' }, { base: '人', ruby: 'にん' }]);
+  assert.deepEqual(parseFurigana('15日[にち]'), [{ base: '15' }, { base: '日', ruby: 'にち' }]);
+  assert.equal(toKanaSentence('学生[がくせい]が 2人[ふたり] います。'), 'がくせいが ふたり います。');
+  assert.equal(stripFurigana('1日[ついたち]'), '1日');
+});
+
 test('parseFurigana đổi ngoặc tùy chọn ở phần thuần, giữ furigana', () => {
   assert.deepEqual(parseFurigana('どこ[へ]も'), [{ base: 'どこ(へ)も' }]);
   assert.deepEqual(parseFurigana('[どうも]ありがとう[ございます]'), [{ base: '(どうも)ありがとう(ございます)' }]);

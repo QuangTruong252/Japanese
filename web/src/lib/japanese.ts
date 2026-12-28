@@ -5,7 +5,7 @@ export interface FuriganaSegment {
   ruby?: string;
 }
 
-const KANJI_RUN_WITH_READING = /([一-鿿㐀-䶿々〆〇ヶ]+)\[([^\]]+)\]/g;
+const KANJI_RUN_WITH_READING = /((?:[0-9０-９]+ ?(?=人\[(?:ひとり|ふたり)\]|日\[(?:ついたち|[^\]]+か)\]))?[一-鿿㐀-䶿々〆〇ヶ]+)\[([^\]]+)\]/g;
 
 export function parseFurigana(text: string): FuriganaSegment[] {
   const segments: FuriganaSegment[] = [];
@@ -19,7 +19,7 @@ export function parseFurigana(text: string): FuriganaSegment[] {
   for (const match of matches) {
     const [, base, ruby] = match;
     pushPlain(text.slice(lastIndex, match.index));
-    segments.push({ base: base ?? '', ruby });
+    segments.push({ base: (base ?? '').replace(' ', ''), ruby });
     lastIndex = (match.index ?? 0) + match[0].length;
   }
 

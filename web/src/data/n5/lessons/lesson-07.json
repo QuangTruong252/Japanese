@@ -622,10 +622,10 @@
         },
         "usage": [
           {
-            "text": "Chưa làm thì trả lời まだです. Không dùng ませんでした, vì câu đó nghĩa là \"đã không làm\".",
-            "compare": {
-              "right": "もう 食[た]べましたか。…いいえ、 まだです。",
-              "wrong": "もう 食[た]べましたか。…いいえ、 食[た]べませんでした。"
+            "text": "Chưa làm nhưng còn định làm thì nói まだです. ませんでした là việc đã qua và mình đã không làm.",
+            "example": {
+              "jp": "もう 食[た]べましたか。…いいえ、 まだです。",
+              "vi": "Bạn ăn chưa? — Chưa."
             }
           },
           {

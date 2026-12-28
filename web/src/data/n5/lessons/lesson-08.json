@@ -854,10 +854,10 @@
         },
         "usage": [
           {
-            "text": "Sau どんな phải có danh từ.",
+            "text": "Ở mẫu này, ngay sau どんな là danh từ, không thêm の.",
             "compare": {
               "right": "どんな 人[ひと]ですか。",
-              "wrong": "どんなですか。"
+              "wrong": "どんなの 人[ひと]ですか。"
             }
           },
           {

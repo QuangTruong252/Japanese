@@ -129,6 +129,13 @@
             }
           },
           {
+            "text": "Hỏi có con vật gì thì dùng 何[なに]が いますか, không dùng 誰[だれ].",
+            "example": {
+              "jp": "庭[にわ]に 何[なに]が いますか。…猫[ねこ]が います。",
+              "vi": "Trong vườn có con gì? — Có con mèo."
+            }
+          },
+          {
             "text": "Không có gì, không có ai thì dùng 何[なに]も, 誰[だれ]も + phủ định.",
             "example": {
               "jp": "部屋[へや]に 誰[だれ]も いません。",

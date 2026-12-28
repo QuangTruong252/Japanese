@@ -580,7 +580,7 @@
         },
         "usage": [
           {
-            "text": "Với 行[い]きます, 来[き]ます, 帰[かえ]ります thì dùng へ, không dùng で.",
+            "text": "Nơi mình đi tới thì dùng へ, không dùng で.",
             "compare": {
               "right": "学校[がっこう]へ 行[い]きます。",
               "wrong": "学校[がっこう]で 行[い]きます。"
