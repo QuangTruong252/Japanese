@@ -119,6 +119,13 @@
               "jp": "けさ 何[なに]も 食[た]べませんでした。",
               "vi": "Sáng nay tôi không ăn gì cả."
             }
+          },
+          {
+            "text": "会[あ]います là \"gặp ai\", nhưng người mình gặp đi với に, không đi với を.",
+            "compare": {
+              "right": "友達[ともだち]に 会[あ]います。",
+              "wrong": "友達[ともだち]を 会[あ]います。"
+            }
           }
         ]
       },
@@ -338,6 +345,13 @@
             "example": {
               "jp": "あしたは 何[なに]を しますか。",
               "vi": "Còn ngày mai thì bạn làm gì?"
+            }
+          },
+          {
+            "text": "Trả lời là đi đâu, về đâu thì nơi đến vẫn đi với へ, dù câu hỏi dùng を.",
+            "compare": {
+              "right": "来月[らいげつ] 何[なに]を しますか。…国[くに]へ 帰[かえ]ります。",
+              "wrong": "来月[らいげつ] 何[なに]を しますか。…国[くに]を 帰[かえ]ります。"
             }
           }
         ]
@@ -581,6 +595,13 @@
           },
           {
             "text": "で ở bài 5 đi với tên xe, nghĩa là \"bằng\". Nhìn từ đứng trước là phân biệt được."
+          },
+          {
+            "text": "Thư viện là nơi đọc nên đi với で. Sách là thứ được đọc nên đi với を.",
+            "compare": {
+              "right": "図書館[としょかん]で 本[ほん]を 読[よ]みます。",
+              "wrong": "図書館[としょかん]を 本[ほん]を 読[よ]みます。"
+            }
           }
         ]
       },

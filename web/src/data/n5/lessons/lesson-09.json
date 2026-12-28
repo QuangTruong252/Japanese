@@ -144,6 +144,13 @@
           },
           {
             "text": "嫌[きら]い nghe khá mạnh. Muốn nói nhẹ thì dùng あまり 好[す]きじゃありません."
+          },
+          {
+            "text": "Giỏi hay kém cái gì thì cái đó đi với が. で đi với nơi làm, xe cộ và đồ dùng.",
+            "compare": {
+              "right": "マイさんは 歌[うた]が 上手[じょうず]です。",
+              "wrong": "マイさんは 歌[うた]で 上手[じょうず]です。"
+            }
           }
         ]
       },
@@ -261,6 +268,13 @@
             "example": {
               "jp": "どんな スポーツを しますか。",
               "vi": "Bạn chơi môn thể thao nào?"
+            }
+          },
+          {
+            "text": "Từ để hỏi không đi với は. Hỏi thích gì thì đi với が.",
+            "compare": {
+              "right": "どんな 音楽[おんがく]が 好[す]きですか。",
+              "wrong": "どんな 音楽[おんがく]は 好[す]きですか。"
             }
           }
         ]

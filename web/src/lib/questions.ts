@@ -83,8 +83,12 @@ export const PARTICLE_PATTERN = new RegExp(
 
 const PARTICLE_BANK_ORDER = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで', 'の', 'や'] as const;
 
-/** Trợ từ khác cũng đúng ở chỗ trống này, và ô chọn gồm đáp án cùng năm lựa chọn sai. */
-const particleChoices = (particle: string, before: string, after: string): { alsoCorrect: string[]; bank: string[] } => {
+/** Trợ từ khác cũng đúng ở chỗ trống này, mọi trợ từ chắc chắn sai, và ô chọn gồm đáp án cùng năm lựa chọn sai. */
+export const particleChoices = (
+  particle: string,
+  before: string,
+  after: string,
+): { alsoCorrect: string[]; wrong: string[]; bank: string[] } => {
   const plain = (text: string) => stripFurigana(text).replace(/[ 　]/g, '');
   const [left, right] = [plain(before), plain(after)];
   const alsoCorrect = ALSO_CORRECT.filter(
@@ -93,7 +97,7 @@ const particleChoices = (particle: string, before: string, after: string): { als
   const wrong = CONFUSION_PARTICLES[particle]!.filter((p) => !alsoCorrect.includes(p));
   if (particle === 'が' && AFTER_QUESTION_WORD.test(left)) wrong.unshift('は');
   const bank = [particle, ...wrong.slice(0, 5)];
-  return { alsoCorrect, bank: PARTICLE_BANK_ORDER.filter((p) => bank.includes(p)) };
+  return { alsoCorrect, wrong, bank: PARTICLE_BANK_ORDER.filter((p) => bank.includes(p)) };
 };
 
 const wordTypeGroup = (type: VocabWord['type']): string =>
