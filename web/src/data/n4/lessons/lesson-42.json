@@ -107,10 +107,10 @@
             }
           },
           {
-            "text": "Đi đâu đó để làm gì, việc nhỏ hằng ngày, thì vẫn dùng 〜に 行[い]きます.",
-            "compare": {
-              "right": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]いに 行[い]きます。",
-              "wrong": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]う ために 行[い]きます。"
+            "text": "Đi đâu để làm việc nhỏ hằng ngày thì nói 〜に 行[い]きます cho gọn.",
+            "example": {
+              "jp": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]いに 行[い]きます。",
+              "vi": "Tôi đi siêu thị mua sữa."
             }
           }
         ],
@@ -223,7 +223,7 @@
         ],
         "usage": [
           {
-            "text": "Phần sau chỉ là 使[つか]います hoặc lời nhận xét. Nói mục đích của việc mình làm thì dùng ために.",
+            "text": "Sau のに thường là lời nhận xét, 使[つか]います, かかります… Nói mình làm gì để đạt mục đích thì dùng ために.",
             "compare": {
               "right": "論文[ろんぶん]を 書[か]く ために、 図書館[としょかん]へ 通[かよ]います。",
               "wrong": "論文[ろんぶん]を 書[か]くのに、 図書館[としょかん]へ 通[かよ]います。"

@@ -27,7 +27,7 @@
       ],
       "explanation": {
         "en": "Causative sentence with an intransitive verb. The person made or allowed to act is marked with を.",
-        "vi": "Người trên bắt người dưới làm, hoặc cho phép làm. Động từ không kèm món đồ nào."
+        "vi": "Bắt hoặc cho ai làm gì. Với các việc như đi, về, chơi thì người làm đi với を."
       },
       "examples": [
         {
@@ -87,7 +87,7 @@
           "Nhóm 1: 行[い]く → 行[い]*かせる*",
           "Nhóm 2: 食[た]べる → 食[た]べ*させる*",
           "Nhóm 3: する → *させる*、 来[く]る → 来[こ]*させる*",
-          "Người trên *は* + người làm *を* + V sai khiến"
+          "Người trên *は* + người làm *を* + V sai khiến (行[い]く, 帰[かえ]る, 遊[あそ]ぶ…)"
         ],
         "usage": [
           {
@@ -98,17 +98,24 @@
             }
           },
           {
-            "text": "Người bắt, người cho phép là người trên: cha mẹ với con, thầy với trò, sếp với nhân viên.",
-            "compare": {
-              "right": "先生[せんせい]に 来[き]て いただきました。",
-              "wrong": "私[わたし]は 先生[せんせい]を 来[こ]させました。"
+            "text": "Khi bắt hay cho phép, người làm thường là người dưới. Nhờ thầy cô, cấp trên thì dùng 〜て いただきます.",
+            "example": {
+              "jp": "先生[せんせい]に 来[き]て いただきました。",
+              "vi": "Tôi đã nhờ thầy đến."
             }
           },
           {
-            "text": "Cũng dùng khi mình làm ai đó phải đợi, phải lo.",
+            "text": "Cũng dùng khi mình làm ai đó phải đợi, phải lo. Người đó đi với を.",
             "example": {
               "jp": "友達[ともだち]を 三十分[さんじゅっぷん] 待[ま]たせて しまいました。",
               "vi": "Tôi để bạn phải đợi 30 phút."
+            }
+          },
+          {
+            "text": "読[よ]む, 食[た]べる, 手伝[てつだ]う thì người làm thường đi với に, kể cả khi không nói rõ việc làm.",
+            "example": {
+              "jp": "弟[おとうと]に 手伝[てつだ]わせました。",
+              "vi": "Tôi bắt em trai phụ giúp."
             }
           }
         ],
@@ -119,7 +126,7 @@
           ],
           "groups": [
             {
-              "label": "Nhóm 1: âm cuối u đổi thành a, thêm せる",
+              "label": "Nhóm 1: âm cuối u đổi thành a, thêm せる (đuôi う đổi thành わ)",
               "rows": [
                 [
                   "行[い]く",
@@ -198,7 +205,7 @@
       ],
       "explanation": {
         "en": "When the verb already has an object with を, the person made to act is marked with に.",
-        "vi": "Vẫn là bắt làm, cho làm, nhưng câu đã có một chữ を nên người làm đổi sang に."
+        "vi": "Vẫn là bắt làm, cho làm. Với các việc như đọc, ăn, giúp thì người làm thường đi với に."
       },
       "examples": [
         {
@@ -285,17 +292,17 @@
             }
           },
           {
-            "text": "Nhờ bạn bè, người ngoài thì đừng dùng thể này. Hãy dùng 〜て もらいます.",
-            "compare": {
-              "right": "友達[ともだち]に 写真[しゃしん]を 撮[と]って もらいました。",
-              "wrong": "友達[ともだち]に 写真[しゃしん]を 撮[と]らせました。"
+            "text": "Muốn nói mình nhờ bạn giúp thì dùng 〜て もらいます.",
+            "example": {
+              "jp": "友達[ともだち]に 写真[しゃしん]を 撮[と]って もらいました。",
+              "vi": "Tôi đã nhờ bạn chụp ảnh cho."
             }
           }
         ],
         "table": {
           "headers": [
-            "Không có món đồ: người を",
-            "Có món đồ: người に"
+            "行[い]く, 帰[かえ]る, 休[やす]む…: người を",
+            "読[よ]む, 食[た]べる, 手伝[てつだ]う…: người に"
           ],
           "groups": [
             {
@@ -399,10 +406,17 @@
         ],
         "usage": [
           {
-            "text": "Mình xin làm thì dùng thể sai khiến. Nhờ người kia làm thì dùng 〜て いただけませんか.",
+            "text": "Mình xin làm thì dùng thể sai khiến.",
             "example": {
-              "jp": "きょうは 早[はや]く 帰[かえ]って いただけませんか。",
-              "vi": "Hôm nay anh chị về sớm giúp được không ạ?"
+              "jp": "きょうは 早[はや]く 帰[かえ]らせて いただけませんか。",
+              "vi": "Hôm nay cho em xin về sớm được không ạ?"
+            }
+          },
+          {
+            "text": "Nhờ người kia làm thì dùng 〜て いただけませんか.",
+            "example": {
+              "jp": "ここで 少[すこ]し 待[ま]って いただけませんか。",
+              "vi": "Anh chị chờ ở đây một chút được không ạ?"
             }
           },
           {

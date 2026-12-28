@@ -354,10 +354,10 @@
             }
           },
           {
-            "text": "Không dùng khi phần sau là mệnh lệnh, cấm đoán. Khi ấy dùng から.",
-            "compare": {
-              "right": "危[あぶ]ないから、 触[さわ]るな。",
-              "wrong": "危[あぶ]ないので、 触[さわ]るな。"
+            "text": "Với lệnh cấm cộc như 触[さわ]るな, người Nhật thường dùng から.",
+            "example": {
+              "jp": "危[あぶ]ないから、 触[さわ]るな。",
+              "vi": "Nguy hiểm đấy, đừng có sờ vào."
             }
           },
           {

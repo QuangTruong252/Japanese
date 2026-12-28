@@ -78,7 +78,7 @@
         ],
         "usage": [
           {
-            "text": "Chỉ dùng với bạn bè, người nhà. Nói lịch sự thì vẫn dùng 〜ましょう.",
+            "text": "Rủ bạn bè, người nhà thì dùng thể này ở cuối câu. Nói lịch sự thì dùng 〜ましょう.",
             "example": {
               "jp": "疲[つか]れたね。 少[すこ]し 休[やす]もう。",
               "vi": "Mệt nhỉ. Nghỉ chút đi."
@@ -254,10 +254,10 @@
         ],
         "usage": [
           {
-            "text": "Đi với thể ý chí, không đi với thể từ điển.",
-            "compare": {
-              "right": "車[くるま]を 買[か]おうと 思[おも]って います。",
-              "wrong": "車[くるま]を 買[か]うと 思[おも]って います。"
+            "text": "Muốn nói mình định làm thì dùng thể ý chí. Dùng thể từ điển thì thành \"tôi cho là sẽ…\".",
+            "example": {
+              "jp": "車[くるま]を 買[か]おうと 思[おも]って います。",
+              "vi": "Tôi đang định mua xe."
             }
           },
           {
@@ -386,10 +386,10 @@
             }
           },
           {
-            "text": "Việc nhỏ làm ngay bây giờ thì không dùng つもり.",
-            "compare": {
-              "right": "じゃ、 今[いま]から 帰[かえ]ります。",
-              "wrong": "じゃ、 今[いま]から 帰[かえ]る つもりです。"
+            "text": "Vừa quyết ngay lúc đang nói thì thường nói thẳng việc sẽ làm.",
+            "example": {
+              "jp": "じゃ、 今[いま]から 帰[かえ]ります。",
+              "vi": "Vậy tôi về bây giờ đây."
             }
           },
           {

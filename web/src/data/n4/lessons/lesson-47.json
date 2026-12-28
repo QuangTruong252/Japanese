@@ -84,7 +84,7 @@
       "guide": {
         "formulas": [
           "V, A い thể thông thường + *そうです*",
-          "A な, N + *だそうです*",
+          "A な, N thể thông thường + *そうです* (giữ だ, だった, じゃない…)",
           "Nguồn tin + *に* *よると*、 〜*そうです*"
         ],
         "usage": [
@@ -96,7 +96,7 @@
             }
           },
           {
-            "text": "Danh từ và tính từ な phải có だ.",
+            "text": "Danh từ, tính từ な ở hiện tại khẳng định thì giữ だ trước そうです.",
             "compare": {
               "right": "田中[たなか]さんは 病気[びょうき]だそうです。",
               "wrong": "田中[たなか]さんは 病気[びょうき]そうです。"

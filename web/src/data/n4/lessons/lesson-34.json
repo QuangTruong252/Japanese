@@ -82,7 +82,8 @@
       "guide": {
         "formulas": [
           "V thể từ điển, V thể た + *とおりに*、 V2",
-          "N の + *とおりに*、 V2"
+          "N の + *とおりに*、 V2",
+          "予定[よてい], 説明書[せつめいしょ]… + *どおりに*、 V2"
         ],
         "usage": [
           {
@@ -100,7 +101,11 @@
             }
           },
           {
-            "text": "Có thể thấy viết 通[とお]り bằng chữ Hán, nhưng nghĩa vẫn vậy."
+            "text": "Danh từ đi liền, không có の, thì đọc là どおり. Nghĩa vẫn là \"đúng như\".",
+            "example": {
+              "jp": "予定[よてい]どおりに 着[つ]きました。",
+              "vi": "Tôi đến đúng như dự định."
+            }
           }
         ],
         "table": {

@@ -210,7 +210,7 @@
       "guide": {
         "formulas": [
           "V, A い thể thông thường + *でしょう*",
-          "A な, N (bỏ だ) + *でしょう*"
+          "A な, N (bỏ だ; だった thì giữ) + *でしょう*"
         ],
         "usage": [
           {
@@ -350,7 +350,7 @@
       "guide": {
         "formulas": [
           "V, A い thể thông thường + *かもしれません*",
-          "A な, N (bỏ だ) + *かもしれません*"
+          "A な, N (bỏ だ; だった thì giữ) + *かもしれません*"
         ],
         "usage": [
           {
@@ -361,10 +361,10 @@
             }
           },
           {
-            "text": "Không đi với きっと, vì きっと là \"nhất định\".",
-            "compare": {
-              "right": "きっと 合格[ごうかく]するでしょう。",
-              "wrong": "きっと 合格[ごうかく]する かもしれません。"
+            "text": "Khá tin là sẽ như vậy thì dùng でしょう. かもしれません là còn chưa chắc.",
+            "example": {
+              "jp": "きっと 合格[ごうかく]するでしょう。",
+              "vi": "Nhất định bạn sẽ đỗ thôi."
             }
           },
           {

@@ -95,6 +95,7 @@
       "guide": {
         "formulas": [
           "Nhóm 1: 書[か]く → 書[か]*かれる*",
+          "Đuôi う: 言[い]う → 言[い]*われる*",
           "Nhóm 2: 食[た]べる → 食[た]べ*られる*",
           "Nhóm 3: する → *される*、 来[く]る → 来[こ]*られる*",
           "Người nhận *は* + người làm *に* + V bị động"
@@ -102,9 +103,9 @@
         "usage": [
           {
             "text": "Người làm việc đó đi với に.",
-            "compare": {
-              "right": "私[わたし]は 母[はは]に しかられました。",
-              "wrong": "私[わたし]は 母[はは]が しかられました。"
+            "example": {
+              "jp": "私[わたし]は 母[はは]に しかられました。",
+              "vi": "Tôi bị mẹ mắng."
             }
           },
           {
@@ -122,10 +123,10 @@
             }
           },
           {
-            "text": "Việc làm hộ mình, thấy biết ơn thì dùng 〜て くれる/もらう (bài 24), không dùng bị động.",
-            "compare": {
-              "right": "友達[ともだち]に 道[みち]を 教[おし]えて もらいました。",
-              "wrong": "友達[ともだち]に 道[みち]を 教[おし]えられました。"
+            "text": "Nhờ ai làm hộ và muốn tỏ ý biết ơn thì thường dùng 〜て もらいます (bài 24).",
+            "example": {
+              "jp": "友達[ともだち]に 道[みち]を 教[おし]えて もらいました。",
+              "vi": "Tôi được bạn chỉ đường cho."
             }
           }
         ],
@@ -136,7 +137,7 @@
           ],
           "groups": [
             {
-              "label": "Nhóm 1: âm cuối u đổi thành a, thêm れる",
+              "label": "Nhóm 1: âm cuối u đổi thành a, thêm れる (đuôi う đổi thành わ)",
               "rows": [
                 [
                   "頼[たの]む",
@@ -307,10 +308,10 @@
         ],
         "usage": [
           {
-            "text": "Người bị phiền đứng đầu câu với は, không phải món đồ.",
-            "compare": {
-              "right": "私[わたし]は 財布[さいふ]を とられました。",
-              "wrong": "私[わたし]の 財布[さいふ]は とられました。"
+            "text": "Kể chuyện mình bị phiền thì để mình ở đầu câu với は, món đồ đi với を.",
+            "example": {
+              "jp": "私[わたし]は 財布[さいふ]を とられました。",
+              "vi": "Tôi bị lấy mất ví."
             }
           },
           {
@@ -612,7 +613,7 @@
         ],
         "usage": [
           {
-            "text": "Chỉ dùng に よって với việc tạo ra, tìm ra. Bị ai mắng, ai cắn thì vẫn dùng に.",
+            "text": "Nói ai tạo ra, ai tìm ra thì dùng に よって. Còn bị ai mắng, bị con gì cắn thì dùng に.",
             "compare": {
               "right": "私[わたし]は 母[はは]に しかられました。",
               "wrong": "私[わたし]は 母[はは]に よって しかられました。"
@@ -626,7 +627,7 @@
             }
           },
           {
-            "text": "Câu này nghe trang trọng, hay gặp trong sách và lời hướng dẫn viên. Nói thường thì dùng câu này.",
+            "text": "に よって nghe trang trọng, hay gặp trong sách. Nói chuyện thường thì nói như câu dưới.",
             "example": {
               "jp": "この 曲[きょく]は ショパンが 作[つく]りました。",
               "vi": "Bản nhạc này do Chopin viết."

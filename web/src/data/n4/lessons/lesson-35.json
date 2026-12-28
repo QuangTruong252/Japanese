@@ -76,7 +76,8 @@
           "Nhóm 2: 食[た]べる → 食[た]べ*れば*",
           "Nhóm 3: する → *すれば*、 来[く]る → 来[く]*れば*",
           "A い: 安[やす]い → 安[やす]*ければ*",
-          "A な, N → *なら*"
+          "A な, N → *なら*",
+          "Phủ định: 行[い]かない → 行[い]かな*ければ*"
         ],
         "usage": [
           {
@@ -87,14 +88,14 @@
             }
           },
           {
-            "text": "V + ば thì sau đó không nói ý muốn, lời nhờ, mệnh lệnh. Khi ấy dùng 〜たら.",
+            "text": "Cùng một người làm hai việc nối tiếp thì dùng 〜たら trước lời nhờ, lời rủ hay ý muốn.",
             "compare": {
               "right": "駅[えき]に 着[つ]いたら、 電話[でんわ]してください。",
               "wrong": "駅[えき]に 着[つ]けば、 電話[でんわ]してください。"
             }
           },
           {
-            "text": "Tính từ, ある và thể phủ định thì phía sau nói ý muốn, lời nhờ được.",
+            "text": "Tính từ, ある, いる, thể khả năng, thể ない + ば thì phía sau nói ý muốn, lời nhờ được.",
             "example": {
               "jp": "時間[じかん]が あれば、 手伝[てつだ]ってください。",
               "vi": "Nếu có thời gian thì giúp tôi nhé."
@@ -400,6 +401,7 @@
         "formulas": [
           "V thể ば + V thể từ điển + *ほど*",
           "A い*ければ* + A い + *ほど*",
+          "いい → *よければ* いい *ほど*",
           "A な *なら* + A な*な* + *ほど*"
         ],
         "usage": [

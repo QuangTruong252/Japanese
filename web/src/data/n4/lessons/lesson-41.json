@@ -231,9 +231,9 @@
           },
           {
             "text": "Đừng nói thẳng với người trên là mình làm giúp họ bằng て あげます hay て やります.",
-            "compare": {
-              "right": "荷物[にもつ]を 持[も]ちましょうか。",
-              "wrong": "荷物[にもつ]を 持[も]って あげましょうか。"
+            "example": {
+              "jp": "荷物[にもつ]を 持[も]ちましょうか。",
+              "vi": "Để em xách đồ giúp thầy nhé?"
             }
           },
           {
@@ -241,6 +241,20 @@
             "example": {
               "jp": "先生[せんせい]の 荷物[にもつ]を 持[も]ちました。",
               "vi": "Tôi đã xách đồ cho thầy."
+            }
+          },
+          {
+            "text": "Trợ từ giữ như câu thường: 私[わたし]を 送[おく]る, 私[わたし]の レポートを 直[なお]す, 私[わたし]に 教[おし]える.",
+            "example": {
+              "jp": "先生[せんせい]は 私[わたし]の レポートを 直[なお]して くださいました。",
+              "vi": "Thầy đã sửa bài báo cáo cho tôi."
+            }
+          },
+          {
+            "text": "て やります nghe kiểu bề trên. Chỉ nên dùng khi nói về con cháu trong nhà hay thú nuôi.",
+            "example": {
+              "jp": "娘[むすめ]に 絵本[えほん]を 読[よ]んで やりました。",
+              "vi": "Tôi đọc sách tranh cho con gái."
             }
           }
         ],
