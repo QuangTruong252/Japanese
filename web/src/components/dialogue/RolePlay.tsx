@@ -10,6 +10,7 @@ import { StepProgress } from '@/components/ui/progress';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { DialogueBubble } from '@/components/dialogue/DialogueBubble';
+import { CompareButton, TakeControls, type MicState } from '@/components/dialogue/TakeControls';
 import { RoleAvatar } from '@/components/dialogue/RoleAvatar';
 import { verticalRoleIndex } from '@/components/dialogue/role-navigation';
 import { createRolePlay, rolePlayView, stepRolePlay, type RolePlayAction } from '@/lib/roleplay';
@@ -18,9 +19,17 @@ import { toKanaSentence } from '@/lib/japanese';
 import { clipEvents, listenAvailable, playClip, stopClip } from '@/lib/audio-clip';
 import { hasJapaneseVoice } from '@/lib/tts';
 import { cn } from '@/lib/utils';
+import { takeRecorder, takeSupported, type TakeError } from '@/lib/voice-take';
 import type { Dialogue } from '@/types';
 
 const cancelSpeech = stopClip;
+
+const clipOf = (dialogue: Dialogue, index: number) => ({ source: 'dialogues', id: `${dialogue.id}-${index + 1}` }) as const;
+const playLine = (dialogue: Dialogue, index: number) => {
+  const line = dialogue.lines[index];
+  const clip = { ...clipOf(dialogue, index), fallbackText: line.kana ?? toKanaSentence(line.jp) };
+  return playClip(clip, 1, undefined, rolePitch(dialogue.roles, line.speaker));
+};
 
 function subscribeWideScreen(onChange: () => void) {
   const media = window.matchMedia('(min-width: 768px)');
@@ -39,6 +48,11 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
     createRolePlay,
   );
   const [hasVoice, setHasVoice] = useState(false);
+  const [mic, setMic] = useState<MicState>('idle');
+  const [takeError, setTakeError] = useState<TakeError | null>(null);
+  const [takes, setTakes] = useState<Record<number, Blob>>({});
+  const advancing = useRef(false);
+  const leaving = useRef(false);
   const scrollArea = useRef<HTMLDivElement>(null);
   const revealedLine = useRef<number | null>(null);
   const view = rolePlayView(dialogue, state);
@@ -54,21 +68,29 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
     });
     return () => {
       alive = false;
+      takeRecorder.cancel();
       cancelSpeech();
     };
   }, []);
 
   useEffect(() => {
-    const canListen = listenAvailable(hasVoice, dialogue.lines.map((_, i) => ({ source: 'dialogues', id: `${dialogue.id}-${i + 1}` })));
-    if (!canListen || speechStart === speechEnd) return;
+    if (mic !== 'recording') return;
+    // Khóa màn hay chuyển app: không để micro mở phía sau.
+    const stopWhenHidden = () => { if (document.hidden) void takeRecorder.stop(); };
+    stopWhenHidden();
+    document.addEventListener('visibilitychange', stopWhenHidden);
+    return () => document.removeEventListener('visibilitychange', stopWhenHidden);
+  }, [mic]);
+
+  useEffect(() => {
+    const canListen = listenAvailable(hasVoice, dialogue.lines.map((_, i) => clipOf(dialogue, i)));
+    // Giọng máy nạp xong muộn làm effect chạy lại, có thể đúng lúc micro đang mở.
+    if (!canListen || speechStart === speechEnd || takeRecorder.active()) return;
     let active = true;
     let index = speechStart;
     const playNext = () => {
       if (!active || index >= speechEnd) return;
-      const n = index++;
-      const line = dialogue.lines[n];
-      const clip = { source: 'dialogues', id: `${dialogue.id}-${n + 1}`, fallbackText: line.kana ?? toKanaSentence(line.jp) } as const;
-      clipEvents(playClip(clip, 1, undefined, rolePitch(dialogue.roles, line.speaker))).addEventListener('end', playNext);
+      clipEvents(playLine(dialogue, index++)).addEventListener('end', playNext);
     };
     playNext();
     return () => {
@@ -87,19 +109,48 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
     revealedLine.current = null;
   }, [currentIndex, revealed, state.phase]);
 
+  const record = async () => {
+    if (currentIndex === null || takeRecorder.active()) return;
+    cancelSpeech();
+    setMic('waiting');
+    setTakeError(null);
+    const take = await takeRecorder.record(() => setMic('recording'));
+    setMic('idle');
+    if (!take) return;
+    if ('error' in take) setTakeError(take.error);
+    else setTakes((current) => ({ ...current, [currentIndex]: take.blob }));
+  };
   const exit = () => {
+    leaving.current = true;
+    takeRecorder.cancel();
     cancelSpeech();
     router.push(`/hoc/${lessonNum}#hoi-thoai`);
   };
-  const advance = () => {
+  const advance = async () => {
+    if (advancing.current) return;
     cancelSpeech();
+    if (takeRecorder.active()) {
+      // Câu tiếp theo tự phát tiếng nên phải chờ micro tắt; khóa để lần bấm thứ hai không nhảy thêm một lượt.
+      advancing.current = true;
+      await takeRecorder.stop();
+      advancing.current = false;
+      if (leaving.current) return;
+    }
+    setTakeError(null);
     revealedLine.current = state.phase === 'session' && !state.revealed ? state.index : null;
     dispatch({ type: 'next' });
   };
   const changeRole = () => {
     cancelSpeech();
+    setTakes({});
     dispatch({ type: 'change-role' });
   };
+
+  const sampleOf = (index: number) =>
+    listenAvailable(hasVoice, [clipOf(dialogue, index)]) ? () => playLine(dialogue, index) : undefined;
+  // Màn luôn mở ở bước chọn vai, nên kiểm tra trình duyệt ở đây không làm lệch HTML dựng sẵn.
+  const canTake = state.phase === 'session' && !state.revealed && takeSupported();
+  const hasTake = canTake && mic === 'idle' && takes[state.index] !== undefined;
 
   return (
     <SessionShell className="md:max-w-3xl lg:max-w-5xl">
@@ -181,7 +232,8 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
       {state.phase === 'session' && (
         <>
           <div ref={scrollArea} role="region" aria-label="Đoạn hội thoại" tabIndex={0} className="scroll-fade min-h-0 flex-1 overflow-y-auto rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring md:mx-auto md:w-full md:max-w-[47.5rem]">
-            <ol aria-live="polite" aria-relevant="additions text" className="flex flex-col gap-6 py-5 md:gap-8">
+            {/* Các nút loa trong hội thoại bị khóa khi micro mở để không tiếng nào phát chồng lên bản thu. */}
+            <ol inert={mic !== 'idle'} aria-live="polite" aria-relevant="additions text" className="flex flex-col gap-6 py-5 md:gap-8">
               {view.visibleLines.map(({ line, index, isOwn, hidden }) => {
                 const speaker = dialogue.roles.find((item) => item.id === line.speaker)!;
                 if (hidden) {
@@ -198,23 +250,41 @@ export function RolePlay({ dialogue, lessonNum }: { dialogue: Dialogue; lessonNu
                     </li>
                   );
                 }
+                const take = isOwn ? takes[index] : undefined;
+                const playSample = sampleOf(index);
                 return (
                   <li key={index} data-line-index={index} className="min-w-0">
                     <DialogueBubble
                       role={speaker}
-                      clipId={`${dialogue.id}-${index + 1}`}
+                      clipId={clipOf(dialogue, index).id}
                       line={line}
                       side={isOwn ? 'right' : 'left'}
                       pitch={rolePitch(dialogue.roles, line.speaker)}
                     />
+                    {take && playSample && (
+                      // Chữ trên nút đổi khi phát; không để vùng đọc tự động nói chen vào tiếng đang nghe.
+                      <div aria-live="off" className="flex justify-end">
+                        <CompareButton line={index + 1} take={take} playSample={playSample} />
+                      </div>
+                    )}
                   </li>
                 );
               })}
             </ol>
           </div>
           <footer className="shrink-0 py-4 md:mx-auto md:w-full md:max-w-[40rem]">
-            <TornCard className="p-3 sm:p-4">
-              <Button type="button" size="quiz" className="w-full" onClick={advance}>
+            <TornCard className="flex flex-wrap gap-2 p-3 sm:p-4">
+              {canTake && (
+                <TakeControls
+                  mic={mic}
+                  take={takes[state.index]}
+                  error={takeError}
+                  playSample={sampleOf(state.index)}
+                  onRecord={() => void record()}
+                  onStop={() => void takeRecorder.stop()}
+                />
+              )}
+              <Button type="button" size="quiz" className={cn('flex-1', hasTake && 'basis-full')} onClick={() => void advance()}>
                 {view.buttonLabel} <ArrowRight aria-hidden="true" data-icon="inline-end" />
               </Button>
             </TornCard>

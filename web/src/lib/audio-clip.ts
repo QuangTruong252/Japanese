@@ -40,6 +40,33 @@ export const createClipPlayer = (deps: ClipDeps) => {
     deps.cancelSpeech();
   };
 
+  const playFile = (url: string, rate: number, volume: number, resolve: (ok: boolean) => void, onFail: () => void) => {
+    const audio = deps.createAudio(url);
+    audio.volume = volume;
+    audio.playbackRate = rate;
+    let settled = false;
+    const finish = (failed: boolean) => {
+      if (settled) return;
+      settled = true;
+      audio.onended = audio.onerror = null;
+      if (stopCurrent === halt) stopCurrent = null;
+      if (failed) onFail();
+      else resolve(true);
+    };
+    const halt = () => {
+      if (settled) return;
+      settled = true;
+      audio.onended = audio.onerror = null;
+      audio.pause();
+      resolve(false);
+    };
+    stopCurrent = halt;
+    deps.claim(halt);
+    audio.onended = () => finish(false);
+    audio.onerror = () => finish(true);
+    audio.play().catch(() => finish(true));
+  };
+
   const play = (clip: Clip, rate: number, volume: number, pitch: number): Promise<boolean> => {
     stop();
     return new Promise<boolean>((resolve) => {
@@ -54,35 +81,17 @@ export const createClipPlayer = (deps: ClipDeps) => {
         deps.claim(halt);
       };
       if (!deps.has(clip.source, clip.id)) return fallback();
-
-      const audio = deps.createAudio(clipUrl(clip.source, clip.id));
-      audio.volume = volume;
-      audio.playbackRate = rate;
-      let settled = false;
-      const finish = (failed: boolean) => {
-        if (settled) return;
-        settled = true;
-        audio.onended = audio.onerror = null;
-        if (stopCurrent === halt) stopCurrent = null;
-        if (failed) fallback();
-        else resolve(true);
-      };
-      const halt = () => {
-        if (settled) return;
-        settled = true;
-        audio.onended = audio.onerror = null;
-        audio.pause();
-        resolve(false);
-      };
-      stopCurrent = halt;
-      deps.claim(halt);
-      audio.onended = () => finish(false);
-      audio.onerror = () => finish(true);
-      audio.play().catch(() => finish(true));
+      playFile(clipUrl(clip.source, clip.id), rate, volume, resolve, fallback);
     });
   };
 
-  return { play, stop };
+  /** Phát một file bất kỳ (bản thu giọng); không có chữ để đọc thay nên lỗi là kết thúc. */
+  const playUrl = (url: string, volume: number): Promise<boolean> => {
+    stop();
+    return new Promise<boolean>((resolve) => playFile(url, 1, volume, resolve, () => resolve(false)));
+  };
+
+  return { play, playUrl, stop };
 };
 
 const index = audioIndex as Record<ClipSource, string[]> & { credits: string[] };
@@ -96,9 +105,17 @@ const ids: Record<ClipSource, Set<string>> = {
 
 export const audioCredits: string[] = index.credits;
 
+// Một phần tử cho mọi file: Safari cho phép phát theo từng phần tử, nên tiếng thứ hai trong chuỗi (không còn nằm
+// trong thao tác bấm) vẫn phát được nhờ lần bấm trước đã mở khóa chính phần tử này.
+let element: HTMLAudioElement | undefined;
+
 const player = createClipPlayer({
   has: (source, id) => ids[source].has(id),
-  createAudio: (url) => new Audio(url),
+  createAudio: (url) => {
+    element ??= new Audio();
+    element.src = url;
+    return element;
+  },
   speak: (text, rate, volume, pitch) => speak(text, rate, volume, pitch),
   claim: claimPlayback,
   cancelSpeech: () => {
@@ -109,6 +126,7 @@ const player = createClipPlayer({
 /** Tham số như `speak`; `volume` mặc định theo cài đặt, `pitch` chỉ áp cho giọng trình duyệt khi quay về TTS. */
 export const playClip = (clip: Clip, rate = 1, volume: number = loadSettings().soundVolume, pitch = 1) =>
   player.play(clip, rate, volume, pitch);
+export const playUrl = (url: string) => player.playUrl(url, loadSettings().soundVolume);
 /** Dừng cả mp3 lẫn giọng trình duyệt. */
 export const stopClip = player.stop;
 export const hasClip = (source: ClipSource, id: string) => ids[source].has(id);
