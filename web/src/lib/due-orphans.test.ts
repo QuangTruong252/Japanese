@@ -21,8 +21,8 @@ const firstPoints = lessons.filter((l) => l.number >= 4).map((l) => ({ lesson: l
 const unaskable = (hasVoice: boolean) => firstPoints.filter((p) => askable(p.id, p.lesson, hasVoice).length === 0).map((p) => p.id);
 
 test('mục grammar-LL-01 cũ còn câu drill thì ôn đến hạn hỏi được; mục còn lại không có câu nào, không bị đếm', () => {
-  assert.deepEqual(unaskable(true), ['grammar-14-01']);
-  assert.deepEqual(unaskable(false), ['grammar-04-01', 'grammar-08-01', 'grammar-10-01', 'grammar-14-01']);
+  assert.deepEqual(unaskable(true), []);
+  assert.deepEqual(unaskable(false), ['grammar-04-01']);
 });
 
 test('câu drill chỉ được dùng khi mục không có câu nào khác, và không phải ghép cặp hay chọn cách đọc', () => {
@@ -49,6 +49,9 @@ test('mẫu có câu chốt riêng luôn còn câu thường để ôn đến h�
   }
 });
 
+const NO_QUESTIONS = 'grammar-14-01';
+const poolWithGap = pool.filter((q) => q.targetId !== NO_QUESTIONS);
+
 const now = new Date('2026-12-28T10:00:00Z');
 const dueItem = (targetId: string, daysAgo: number): ReviewItem => ({
   targetId, targetType: targetId.startsWith('vocab-') ? 'vocab' : 'grammar', lesson: lessonFromTargetId(targetId),
@@ -68,18 +71,18 @@ test('ôn đến hạn không nhận câu nhiều chỗ trống: màn ôn không
 });
 
 test('mục không có câu nào bị bỏ khỏi hàng đợi; mục chỉ có câu nghe vẫn được đếm', () => {
-  const kept = dueItemsWithQuestions([dueItem('grammar-14-01', 3), dueItem('grammar-04-01', 1)], pool, dueConfig(14));
+  const kept = dueItemsWithQuestions([dueItem(NO_QUESTIONS, 3), dueItem('grammar-04-01', 1)], poolWithGap, dueConfig(14));
   assert.deepEqual(kept.map((i) => i.targetId), ['grammar-04-01']);
 });
 
 test('lô tiếp theo: mục không có câu không chặn mục hỏi được, và một mình nó thì coi như đã xong', () => {
   const plan = (items: ReviewItem[], maxLearnedLesson: number, voice = true) => resolveNextBatchPlan({
-    allReviewItems: items, poolQuestions: pool, dailyNewLimit: 0, reviewBatchSize: 1, now,
+    allReviewItems: items, poolQuestions: poolWithGap, dailyNewLimit: 0, reviewBatchSize: 1, now,
     availableAudioKeys: new Set(voice ? ['tts'] : []), config: dueConfig(maxLearnedLesson),
   });
-  const mixed = plan([dueItem('grammar-14-01', 3), dueItem('vocab-14-01', 1)], 14);
+  const mixed = plan([dueItem(NO_QUESTIONS, 3), dueItem('vocab-14-01', 1)], 14);
   assert.deepEqual([mixed.batchDue.map((i) => i.targetId), mixed.hasMore, mixed.totalDueCount], [['vocab-14-01'], true, 1]);
-  const alone = plan([dueItem('grammar-14-01', 3)], 14);
+  const alone = plan([dueItem(NO_QUESTIONS, 3)], 14);
   assert.deepEqual([alone.totalDueCount, alone.hasMore, alone.blockedReason], [0, false, undefined]);
   assert.equal(plan([dueItem('grammar-04-01', 1)], 4, false).blockedReason, 'no-audio');
   assert.equal(plan([dueItem('grammar-14-02', 1)], 5).hasMore, true);

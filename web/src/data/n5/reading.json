@@ -57978,6 +57978,1468 @@
       }
     },
     {
+      "id": "reading-p-party-message",
+      "kind": "passage",
+      "titleVi": "Trước buổi tiệc",
+      "source": {
+        "kind": "original",
+        "materialIds": [
+          "4:ima",
+          "4:ji",
+          "12:paatii",
+          "1:watashi",
+          "3:uchi",
+          "5:tomodachi",
+          "9:ongaku",
+          "6:kikimasu",
+          "10:teeburu",
+          "10:ue",
+          "11:sandoicchi",
+          "10:arimasu",
+          "10:reizouko",
+          "6:ocha",
+          "6:mizu",
+          "6:juusu",
+          "3:sumimasen",
+          "5:suupaa",
+          "6:kaimasu",
+          "5:kimasu",
+          "1:wa-desu",
+          "4:ima-nanji",
+          "4:verbos-masu",
+          "4:kara-made",
+          "4:ni-tiempo",
+          "6:de-lugar",
+          "5:to-persona",
+          "6:o-transitivo",
+          "14:forma-te",
+          "14:te-imasu",
+          "1:no",
+          "10:posiciones",
+          "10:arimasu-imasu",
+          "4:to",
+          "8:ga-pero",
+          "14:sumimasen-ga",
+          "14:te-kudasai",
+          "5:e-ikimasu"
+        ]
+      },
+      "sentences": [
+        {
+          "id": "p-party-message-1",
+          "jp": "田中[たなか]さん、マイです。",
+          "vi": "Anh Tanaka, em là Mai đây."
+        },
+        {
+          "id": "p-party-message-2",
+          "jp": "今[いま]は 二時[にじ]です。 パーティーは 三時[さんじ]から 五時[ごじ]までです。",
+          "vi": "Bây giờ là hai giờ. Buổi tiệc từ ba giờ đến năm giờ."
+        },
+        {
+          "id": "p-party-message-3",
+          "jp": "今[いま]、私[わたし]は うちで 友達[ともだち]と 音楽[おんがく]を 聞[き]いています。",
+          "vi": "Bây giờ em đang nghe nhạc cùng bạn ở nhà."
+        },
+        {
+          "id": "p-party-message-4",
+          "jp": "テーブルの 上[うえ]に サンドイッチが あります。",
+          "vi": "Trên bàn có bánh mì kẹp."
+        },
+        {
+          "id": "p-party-message-5",
+          "jp": "冷蔵庫[れいぞうこ]に お 茶[ちゃ]と 水[みず]が ありますが、 ジュースは ありません。",
+          "vi": "Trong tủ lạnh có trà và nước, nhưng không có nước trái cây."
+        },
+        {
+          "id": "p-party-message-6",
+          "jp": "すみませんが、 スーパーで ジュースを 買[か]ってください。",
+          "vi": "Anh ghé siêu thị mua giúp em nước trái cây với ạ."
+        },
+        {
+          "id": "p-party-message-7",
+          "jp": "三時[さんじ]に うちへ 来[き]てください。",
+          "vi": "Anh đến nhà em lúc ba giờ nhé."
+        }
+      ],
+      "vocabUsed": [
+        {
+          "id": "4:ima",
+          "ref": "4:ima",
+          "lesson": 4,
+          "glossaryId": "w:4:ima"
+        },
+        {
+          "id": "4:ji",
+          "ref": "4:ji",
+          "lesson": 4,
+          "glossaryId": "w:4:ji"
+        },
+        {
+          "id": "12:paatii",
+          "ref": "12:paatii",
+          "lesson": 12,
+          "glossaryId": "w:12:paatii"
+        },
+        {
+          "id": "1:watashi",
+          "ref": "1:watashi",
+          "lesson": 1,
+          "glossaryId": "w:1:watashi"
+        },
+        {
+          "id": "3:uchi",
+          "ref": "3:uchi",
+          "lesson": 3,
+          "glossaryId": "w:3:uchi"
+        },
+        {
+          "id": "5:tomodachi",
+          "ref": "5:tomodachi",
+          "lesson": 5,
+          "glossaryId": "w:5:tomodachi"
+        },
+        {
+          "id": "9:ongaku",
+          "ref": "9:ongaku",
+          "lesson": 9,
+          "glossaryId": "w:9:ongaku"
+        },
+        {
+          "id": "6:kikimasu",
+          "ref": "6:kikimasu",
+          "lesson": 6,
+          "glossaryId": "w:6:kikimasu"
+        },
+        {
+          "id": "10:teeburu",
+          "ref": "10:teeburu",
+          "lesson": 10,
+          "glossaryId": "w:10:teeburu"
+        },
+        {
+          "id": "10:ue",
+          "ref": "10:ue",
+          "lesson": 10,
+          "glossaryId": "w:10:ue"
+        },
+        {
+          "id": "11:sandoicchi",
+          "ref": "11:sandoicchi",
+          "lesson": 11,
+          "glossaryId": "w:11:sandoicchi"
+        },
+        {
+          "id": "10:arimasu",
+          "ref": "10:arimasu",
+          "lesson": 10,
+          "glossaryId": "w:10:arimasu"
+        },
+        {
+          "id": "10:reizouko",
+          "ref": "10:reizouko",
+          "lesson": 10,
+          "glossaryId": "w:10:reizouko"
+        },
+        {
+          "id": "6:ocha",
+          "ref": "6:ocha",
+          "lesson": 6,
+          "glossaryId": "w:6:ocha"
+        },
+        {
+          "id": "6:mizu",
+          "ref": "6:mizu",
+          "lesson": 6,
+          "glossaryId": "w:6:mizu"
+        },
+        {
+          "id": "6:juusu",
+          "ref": "6:juusu",
+          "lesson": 6,
+          "glossaryId": "w:6:juusu"
+        },
+        {
+          "id": "3:sumimasen",
+          "ref": "3:sumimasen",
+          "lesson": 3,
+          "glossaryId": "w:3:sumimasen"
+        },
+        {
+          "id": "5:suupaa",
+          "ref": "5:suupaa",
+          "lesson": 5,
+          "glossaryId": "w:5:suupaa"
+        },
+        {
+          "id": "6:kaimasu",
+          "ref": "6:kaimasu",
+          "lesson": 6,
+          "glossaryId": "w:6:kaimasu"
+        },
+        {
+          "id": "5:kimasu",
+          "ref": "5:kimasu",
+          "lesson": 5,
+          "glossaryId": "w:5:kimasu"
+        }
+      ],
+      "grammarUsed": [
+        {
+          "id": "1:wa-desu",
+          "glossaryId": "g:1:wa-desu"
+        },
+        {
+          "id": "4:ima-nanji",
+          "glossaryId": "g:4:ima-nanji"
+        },
+        {
+          "id": "4:verbos-masu",
+          "glossaryId": "g:4:verbos-masu"
+        },
+        {
+          "id": "4:kara-made",
+          "glossaryId": "g:4:kara-made"
+        },
+        {
+          "id": "4:ni-tiempo",
+          "glossaryId": "g:4:ni-tiempo"
+        },
+        {
+          "id": "6:de-lugar",
+          "glossaryId": "g:6:de-lugar"
+        },
+        {
+          "id": "5:to-persona",
+          "glossaryId": "g:5:to-persona"
+        },
+        {
+          "id": "6:o-transitivo",
+          "glossaryId": "g:6:o-transitivo"
+        },
+        {
+          "id": "14:forma-te",
+          "glossaryId": "g:14:forma-te"
+        },
+        {
+          "id": "14:te-imasu",
+          "glossaryId": "g:14:te-imasu"
+        },
+        {
+          "id": "1:no",
+          "glossaryId": "g:1:no"
+        },
+        {
+          "id": "10:posiciones",
+          "glossaryId": "g:10:posiciones"
+        },
+        {
+          "id": "10:arimasu-imasu",
+          "glossaryId": "g:10:arimasu-imasu"
+        },
+        {
+          "id": "4:to",
+          "glossaryId": "g:4:to"
+        },
+        {
+          "id": "8:ga-pero",
+          "glossaryId": "g:8:ga-pero"
+        },
+        {
+          "id": "14:sumimasen-ga",
+          "glossaryId": "g:14:sumimasen-ga"
+        },
+        {
+          "id": "14:te-kudasai",
+          "glossaryId": "g:14:te-kudasai"
+        },
+        {
+          "id": "5:e-ikimasu",
+          "glossaryId": "g:5:e-ikimasu"
+        }
+      ],
+      "questions": [
+        {
+          "id": "p-party-message-q1",
+          "promptVi": "Đồ uống nào chưa có trong tủ lạnh?",
+          "options": [
+            {
+              "id": "a",
+              "textVi": "Trà xanh"
+            },
+            {
+              "id": "b",
+              "textVi": "Nước lọc"
+            },
+            {
+              "id": "c",
+              "textVi": "Nước trái cây"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanationVi": "Câu 5 nói trong tủ lạnh có trà và nước nhưng không có nước trái cây.",
+          "evidenceSentenceIds": [
+            "p-party-message-5"
+          ]
+        },
+        {
+          "id": "p-party-message-q2",
+          "promptVi": "Người nhận được hẹn đến nhà lúc mấy giờ?",
+          "options": [
+            {
+              "id": "a",
+              "textVi": "Hai giờ"
+            },
+            {
+              "id": "b",
+              "textVi": "Ba giờ"
+            },
+            {
+              "id": "c",
+              "textVi": "Năm giờ"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanationVi": "Câu 7 hẹn đến nhà lúc ba giờ. Hai giờ là giờ viết tin; năm giờ là giờ kết thúc buổi tiệc.",
+          "evidenceSentenceIds": [
+            "p-party-message-7"
+          ]
+        },
+        {
+          "id": "p-party-message-q3",
+          "promptVi": "Bánh mì kẹp hiện đang ở đâu?",
+          "options": [
+            {
+              "id": "a",
+              "textVi": "Mặt bàn"
+            },
+            {
+              "id": "b",
+              "textVi": "Tủ lạnh"
+            },
+            {
+              "id": "c",
+              "textVi": "Siêu thị"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanationVi": "Câu 4 nói bánh mì kẹp ở trên bàn. Tủ lạnh chứa trà và nước; siêu thị là nơi được nhờ ghé mua nước trái cây.",
+          "evidenceSentenceIds": [
+            "p-party-message-4"
+          ]
+        }
+      ],
+      "coverage": {
+        "version": 2,
+        "vocab": {
+          "totalTypes": 20,
+          "byLesson": {
+            "1": 1,
+            "3": 2,
+            "4": 2,
+            "5": 3,
+            "6": 5,
+            "9": 1,
+            "10": 4,
+            "11": 1,
+            "12": 1
+          },
+          "unknownTypes": 0
+        },
+        "grammar": {
+          "totalTypes": 18,
+          "byLesson": {
+            "1": 2,
+            "4": 5,
+            "5": 2,
+            "6": 2,
+            "8": 1,
+            "10": 2,
+            "14": 4
+          },
+          "unknownTypes": 0
+        }
+      },
+      "glossary": [
+        {
+          "id": "w:4:ima",
+          "kind": "word",
+          "labelJp": "今[いま]",
+          "reading": "いま",
+          "meaningsVi": [
+            "bây giờ, hiện tại"
+          ],
+          "vocabRef": {
+            "lesson": 4,
+            "wordId": "ima"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 0,
+              "end": 1,
+              "text": "今"
+            },
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 0,
+              "end": 1,
+              "text": "今"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/looking-at-watch-now-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai nhìn đồng hồ đeo tay chỉ ngón tay vào mặt đồng hồ nhấn mạnh thời điểm hiện tại."
+            }
+          },
+          "exampleJp": "今[いま] 四時[よじ]です。",
+          "exampleVi": "Bây giờ là 4 giờ."
+        },
+        {
+          "id": "w:4:ji",
+          "kind": "word",
+          "labelJp": "〜時[じ]",
+          "reading": "じ",
+          "meaningsVi": [
+            "giờ (chỉ thời gian)"
+          ],
+          "vocabRef": {
+            "lesson": 4,
+            "wordId": "ji"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 3,
+              "end": 5,
+              "text": "二時"
+            },
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 16,
+              "end": 18,
+              "text": "三時"
+            },
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 21,
+              "end": 23,
+              "text": "五時"
+            },
+            {
+              "sentenceId": "p-party-message-7",
+              "start": 0,
+              "end": 2,
+              "text": "三時"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/clock-hour-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Đồng hồ treo tường chỉ đúng 3 giờ với mũi tên nhấn mạnh kim giờ ngắn."
+            }
+          },
+          "exampleJp": "今[いま] 四時[よじ]です。",
+          "exampleVi": "Bây giờ là 4 giờ."
+        },
+        {
+          "id": "w:12:paatii",
+          "kind": "word",
+          "labelJp": "パーティー",
+          "reading": "パーティー",
+          "meaningsVi": [
+            "bữa tiệc"
+          ],
+          "vocabRef": {
+            "lesson": 12,
+            "wordId": "paatii"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 9,
+              "end": 14,
+              "text": "パーティー"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/party-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Nhóm bạn nâng ly bên bàn tiệc có bánh và bóng bay."
+            }
+          },
+          "exampleJp": "昨日[きのう] パーティーを しました。",
+          "exampleVi": "Hôm qua tôi đã tổ chức tiệc."
+        },
+        {
+          "id": "w:1:watashi",
+          "kind": "word",
+          "labelJp": "私[わたし]",
+          "reading": "わたし",
+          "meaningsVi": [
+            "tôi"
+          ],
+          "vocabRef": {
+            "lesson": 1,
+            "wordId": "watashi"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 2,
+              "end": 3,
+              "text": "私"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/self-pointing-woman-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái đứng một mình, tay đặt lên ngực tự chỉ vào mình và mỉm cười."
+            }
+          },
+          "exampleJp": "私[わたし]は 学生[がくせい]です。",
+          "exampleVi": "Tôi là học sinh."
+        },
+        {
+          "id": "w:3:uchi",
+          "kind": "word",
+          "labelJp": "うち",
+          "reading": "うち",
+          "meaningsVi": [
+            "nhà, tổ ấm"
+          ],
+          "vocabRef": {
+            "lesson": 3,
+            "wordId": "uchi"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 5,
+              "end": 7,
+              "text": "うち"
+            },
+            {
+              "sentenceId": "p-party-message-7",
+              "start": 4,
+              "end": 6,
+              "text": "うち"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/house-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một ngôi nhà kiểu Nhật có cổng và vườn nhỏ."
+            }
+          },
+          "exampleJp": "うちは どこですか。",
+          "exampleVi": "Nhà ở đâu?"
+        },
+        {
+          "id": "w:5:tomodachi",
+          "kind": "word",
+          "labelJp": "友達[ともだち]",
+          "reading": "ともだち",
+          "meaningsVi": [
+            "bạn, bạn bè"
+          ],
+          "vocabRef": {
+            "lesson": 5,
+            "wordId": "tomodachi"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 9,
+              "end": 11,
+              "text": "友達"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/friends-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Hai người bạn đứng cạnh nhau, cười và vẫy tay."
+            }
+          },
+          "exampleJp": "友達[ともだち]と 日本[にほん]へ 行[い]きます。",
+          "exampleVi": "Tôi đi Nhật với bạn."
+        },
+        {
+          "id": "w:9:ongaku",
+          "kind": "word",
+          "labelJp": "音楽[おんがく]",
+          "reading": "おんがく",
+          "meaningsVi": [
+            "âm nhạc"
+          ],
+          "vocabRef": {
+            "lesson": 9,
+            "wordId": "ongaku"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 13,
+              "end": 15,
+              "text": "音楽"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/music-headphones-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chiếc tai nghe chụp tai trên mặt bàn cùng các nốt nhạc bay bổng."
+            }
+          },
+          "exampleJp": "音楽[おんがく]を 聞[き]きます。",
+          "exampleVi": "Tôi nghe nhạc."
+        },
+        {
+          "id": "w:6:kikimasu",
+          "kind": "word",
+          "labelJp": "聞[き]く",
+          "reading": "きく",
+          "meaningsVi": [
+            "nghe"
+          ],
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "kikimasu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 17,
+              "end": 23,
+              "text": "聞いています"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/listening-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái đeo tai nghe nghe nhạc."
+            }
+          },
+          "exampleJp": "ラジオを 聞[き]きます。",
+          "exampleVi": "Tôi nghe đài."
+        },
+        {
+          "id": "w:10:teeburu",
+          "kind": "word",
+          "labelJp": "テーブル",
+          "reading": "テーブル",
+          "meaningsVi": [
+            "bàn ăn, bàn tròn"
+          ],
+          "vocabRef": {
+            "lesson": 10,
+            "wordId": "teeburu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 0,
+              "end": 4,
+              "text": "テーブル"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/dining-table-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Bàn ăn tròn và hai chiếc ghế."
+            }
+          },
+          "exampleJp": "テーブルの 上[うえ]に 本[ほん]が あります。",
+          "exampleVi": "Trên bàn ăn có cuốn sách."
+        },
+        {
+          "id": "w:10:ue",
+          "kind": "word",
+          "labelJp": "上[うえ]",
+          "reading": "うえ",
+          "meaningsVi": [
+            "trên, phía trên"
+          ],
+          "vocabRef": {
+            "lesson": 10,
+            "wordId": "ue"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 6,
+              "end": 7,
+              "text": "上"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/cat-on-box-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chú mèo mướp ngồi ngoan ngoãn trên nắp chiếc hộp gỗ sáng màu."
+            }
+          },
+          "exampleJp": "机[つくえ]の 上[うえ]に ペンが あります。",
+          "exampleVi": "Trên bàn có cái bút."
+        },
+        {
+          "id": "w:11:sandoicchi",
+          "kind": "word",
+          "labelJp": "サンドイッチ",
+          "reading": "サンドイッチ",
+          "meaningsVi": [
+            "bánh mì kẹp, sandwich"
+          ],
+          "vocabRef": {
+            "lesson": 11,
+            "wordId": "sandoicchi"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 9,
+              "end": 15,
+              "text": "サンドイッチ"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/sandwich-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Bánh mì kẹp cắt đôi."
+            }
+          },
+          "exampleJp": "サンドイッチを 作[つく]ります。",
+          "exampleVi": "Tôi làm bánh sandwich."
+        },
+        {
+          "id": "w:10:arimasu",
+          "kind": "word",
+          "labelJp": "ある",
+          "reading": "ある",
+          "meaningsVi": [
+            "ở, có (dành cho đồ vật vô tri)"
+          ],
+          "vocabRef": {
+            "lesson": 10,
+            "wordId": "arimasu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 17,
+              "end": 21,
+              "text": "あります"
+            },
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 13,
+              "end": 17,
+              "text": "あります"
+            },
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 26,
+              "end": 31,
+              "text": "ありません"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/items-on-desk-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cuốn sổ và chiếc cốc đặt ngay ngắn trên mặt bàn gỗ, biểu thị đồ vật có ở trên bàn."
+            }
+          },
+          "exampleJp": "机[つくえ]の 上[うえ]に 本[ほん]が あります。",
+          "exampleVi": "Trên bàn có cuốn sách."
+        },
+        {
+          "id": "w:10:reizouko",
+          "kind": "word",
+          "labelJp": "冷蔵庫[れいぞうこ]",
+          "reading": "れいぞうこ",
+          "meaningsVi": [
+            "tủ lạnh"
+          ],
+          "vocabRef": {
+            "lesson": 10,
+            "wordId": "reizouko"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 0,
+              "end": 3,
+              "text": "冷蔵庫"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/refrigerator-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chiếc tủ lạnh."
+            }
+          },
+          "exampleJp": "冷蔵庫[れいぞうこ]に 果物[くだもの]が あります。",
+          "exampleVi": "Trong tủ lạnh có hoa quả."
+        },
+        {
+          "id": "w:6:ocha",
+          "kind": "word",
+          "labelJp": "お 茶[ちゃ]",
+          "reading": "おちゃ",
+          "meaningsVi": [
+            "trà, trà xanh"
+          ],
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "ocha"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 5,
+              "end": 8,
+              "text": "お 茶"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/green-tea-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Ấm trà và chén trà xanh."
+            }
+          },
+          "exampleJp": "お茶[ちゃ]を 飲[の]みませんか。",
+          "exampleVi": "Anh/chị có muốn cùng uống trà không?"
+        },
+        {
+          "id": "w:6:mizu",
+          "kind": "word",
+          "labelJp": "水[みず]",
+          "reading": "みず",
+          "meaningsVi": [
+            "nước"
+          ],
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "mizu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 10,
+              "end": 11,
+              "text": "水"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/water-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cốc nước lọc có đá và chai nước."
+            }
+          },
+          "exampleJp": "水[みず]を 飲[の]みます。",
+          "exampleVi": "Tôi uống nước."
+        },
+        {
+          "id": "w:6:juusu",
+          "kind": "word",
+          "labelJp": "ジュース",
+          "reading": "ジュース",
+          "meaningsVi": [
+            "nước hoa quả, nước ép"
+          ],
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "juusu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 20,
+              "end": 24,
+              "text": "ジュース"
+            },
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 14,
+              "end": 18,
+              "text": "ジュース"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/juice-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cốc nước cam có ống hút."
+            }
+          },
+          "exampleJp": "ジュースを 飲[の]みます。",
+          "exampleVi": "Tôi uống nước ép."
+        },
+        {
+          "id": "w:3:sumimasen",
+          "kind": "word",
+          "labelJp": "すみません",
+          "reading": "すみません",
+          "meaningsVi": [
+            "Xin lỗi / Làm phiền bạn"
+          ],
+          "vocabRef": {
+            "lesson": 3,
+            "wordId": "sumimasen"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 0,
+              "end": 5,
+              "text": "すみません"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/bowing-apology-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai cúi gập người lịch sự để xin lỗi."
+            }
+          },
+          "exampleJp": "すみません、トイレは どこですか。",
+          "exampleVi": "Xin lỗi, nhà vệ sinh ở đâu?"
+        },
+        {
+          "id": "w:5:suupaa",
+          "kind": "word",
+          "labelJp": "スーパー",
+          "reading": "スーパー",
+          "meaningsVi": [
+            "siêu thị"
+          ],
+          "vocabRef": {
+            "lesson": 5,
+            "wordId": "suupaa"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 8,
+              "end": 12,
+              "text": "スーパー"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/supermarket-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Siêu thị có cửa kính, xe đẩy và thùng trái cây."
+            }
+          },
+          "exampleJp": "スーパーへ 行[い]きます。",
+          "exampleVi": "Tôi đi đến siêu thị."
+        },
+        {
+          "id": "w:6:kaimasu",
+          "kind": "word",
+          "labelJp": "買[か]う",
+          "reading": "かう",
+          "meaningsVi": [
+            "mua"
+          ],
+          "vocabRef": {
+            "lesson": 6,
+            "wordId": "kaimasu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 20,
+              "end": 27,
+              "text": "買ってください"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/buying-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Cô gái trả tiền mua đồ ở quầy."
+            }
+          },
+          "exampleJp": "スーパーで 時計[とけい]を 買[か]いました。",
+          "exampleVi": "Tôi đã mua đồng hồ ở siêu thị."
+        },
+        {
+          "id": "w:5:kimasu",
+          "kind": "word",
+          "labelJp": "来[く]る",
+          "reading": "くる",
+          "meaningsVi": [
+            "đến"
+          ],
+          "vocabRef": {
+            "lesson": 5,
+            "wordId": "kimasu"
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-7",
+              "start": 8,
+              "end": 14,
+              "text": "来てください"
+            }
+          ],
+          "illustration": {
+            "src": "/assets/illustrations/vocab/coming-towards-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Chàng trai bước đi về phía người xem với nụ cười thân thiện."
+            }
+          },
+          "exampleJp": "昨日[きのう] ここへ 来[き]ました。",
+          "exampleVi": "Tôi đã đến đây hôm qua."
+        },
+        {
+          "id": "n:田中",
+          "kind": "name",
+          "labelJp": "田中",
+          "reading": "たなか",
+          "meaningsVi": [
+            "Tanaka — người nhận tin nhắn"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-1",
+              "start": 0,
+              "end": 2,
+              "text": "田中"
+            }
+          ]
+        },
+        {
+          "id": "n:マイ",
+          "kind": "name",
+          "labelJp": "マイ",
+          "reading": "マイ",
+          "meaningsVi": [
+            "Mai — người gửi tin nhắn"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-1",
+              "start": 5,
+              "end": 7,
+              "text": "マイ"
+            }
+          ]
+        },
+        {
+          "id": "g:1:wa-desu",
+          "kind": "grammar",
+          "labelJp": "N1 は N2 です",
+          "meaningsVi": [
+            "N1 は N2 です — «N1 là N2»"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-1",
+              "start": 5,
+              "end": 9,
+              "text": "マイです"
+            },
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 0,
+              "end": 7,
+              "text": "今は 二時です"
+            }
+          ]
+        },
+        {
+          "id": "g:4:ima-nanji",
+          "kind": "grammar",
+          "labelJp": "今[いま] − 時[じ] − 分[ふん]です",
+          "meaningsVi": [
+            "今[いま] −時[じ]−分[ふん]です — Nói giờ giấc"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 0,
+              "end": 7,
+              "text": "今は 二時です"
+            }
+          ]
+        },
+        {
+          "id": "g:4:verbos-masu",
+          "kind": "grammar",
+          "labelJp": "V ます ／ V ません ／ V ました ／ V ませんでした",
+          "meaningsVi": [
+            "Vます／Vません／Vました／Vませんでした — Động từ lịch sự"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 17,
+              "end": 21,
+              "text": "あります"
+            },
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 26,
+              "end": 31,
+              "text": "ありません"
+            }
+          ]
+        },
+        {
+          "id": "g:4:kara-made",
+          "kind": "grammar",
+          "labelJp": "N1 から N2 まで",
+          "meaningsVi": [
+            "S1 から S2 まで — «Từ… đến…»"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-2",
+              "start": 16,
+              "end": 27,
+              "text": "三時から 五時までです"
+            }
+          ]
+        },
+        {
+          "id": "g:4:ni-tiempo",
+          "kind": "grammar",
+          "labelJp": "thời gian に V",
+          "meaningsVi": [
+            "Thời gian に V — Làm lúc nào"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-7",
+              "start": 0,
+              "end": 3,
+              "text": "三時に"
+            }
+          ]
+        },
+        {
+          "id": "g:6:de-lugar",
+          "kind": "grammar",
+          "labelJp": "địa điểm で V",
+          "meaningsVi": [
+            "Nơi chốn で V — Làm việc gì ở đâu"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 7,
+              "end": 8,
+              "text": "で"
+            },
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 12,
+              "end": 13,
+              "text": "で"
+            }
+          ]
+        },
+        {
+          "id": "g:5:to-persona",
+          "kind": "grammar",
+          "labelJp": "người と V",
+          "meaningsVi": [
+            "Người と V — Làm cùng ai"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 9,
+              "end": 12,
+              "text": "友達と"
+            }
+          ]
+        },
+        {
+          "id": "g:6:o-transitivo",
+          "kind": "grammar",
+          "labelJp": "N を V",
+          "meaningsVi": [
+            "N を V — Ăn gì, uống gì, xem gì…"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 13,
+              "end": 23,
+              "text": "音楽を 聞いています"
+            },
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 14,
+              "end": 27,
+              "text": "ジュースを 買ってください"
+            }
+          ]
+        },
+        {
+          "id": "g:14:forma-te",
+          "kind": "grammar",
+          "labelJp": "書[か]きます→書[か]いて ／ 飲[の]みます→飲[の]んで ／ 食[た]べます→食[た]べて ／ します→して",
+          "meaningsVi": [
+            "Cách chia thể て (Te) của động từ"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 17,
+              "end": 20,
+              "text": "聞いて"
+            },
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 20,
+              "end": 23,
+              "text": "買って"
+            },
+            {
+              "sentenceId": "p-party-message-7",
+              "start": 8,
+              "end": 10,
+              "text": "来て"
+            }
+          ]
+        },
+        {
+          "id": "g:14:te-imasu",
+          "kind": "grammar",
+          "labelJp": "V て います",
+          "meaningsVi": [
+            "V て います — Hành động đang diễn ra"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-3",
+              "start": 17,
+              "end": 23,
+              "text": "聞いています"
+            }
+          ]
+        },
+        {
+          "id": "g:1:no",
+          "kind": "grammar",
+          "labelJp": "N1 の N2",
+          "meaningsVi": [
+            "N1 の N2 — Người của công ty, trường học"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 0,
+              "end": 7,
+              "text": "テーブルの 上"
+            }
+          ]
+        },
+        {
+          "id": "g:10:posiciones",
+          "kind": "grammar",
+          "labelJp": "N の 上[うえ]／下[した]／前[まえ]／後[うし]ろ／右[みぎ]／左[ひだり]／中[なか]／外[そと]／隣[となり]／近[ちか]く／間[あいだ]",
+          "meaningsVi": [
+            "上[うえ], 下[した], 前[まえ], 隣[となり]… — Trên, dưới, trước, bên cạnh…"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 0,
+              "end": 8,
+              "text": "テーブルの 上に"
+            }
+          ]
+        },
+        {
+          "id": "g:10:arimasu-imasu",
+          "kind": "grammar",
+          "labelJp": "N が あります (đồ vật) ／ N が います (người/động vật)",
+          "meaningsVi": [
+            "N が あります ／ います — Có đồ vật, có người"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-4",
+              "start": 9,
+              "end": 21,
+              "text": "サンドイッチが あります"
+            },
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 20,
+              "end": 31,
+              "text": "ジュースは ありません"
+            }
+          ]
+        },
+        {
+          "id": "g:4:to",
+          "kind": "grammar",
+          "labelJp": "N1 と N2",
+          "meaningsVi": [
+            "N1 と N2 — Nối hai danh từ: «và»"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 5,
+              "end": 11,
+              "text": "お 茶と 水"
+            }
+          ]
+        },
+        {
+          "id": "g:8:ga-pero",
+          "kind": "grammar",
+          "labelJp": "S1 が、S2",
+          "meaningsVi": [
+            "S1 が、S2 — «… nhưng …»"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-5",
+              "start": 13,
+              "end": 31,
+              "text": "ありますが、 ジュースは ありません"
+            }
+          ]
+        },
+        {
+          "id": "g:14:sumimasen-ga",
+          "kind": "grammar",
+          "labelJp": "すみませんが、〜てください",
+          "meaningsVi": [
+            "すみませんが、〜 — Xin lỗi trước khi nhờ"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 0,
+              "end": 6,
+              "text": "すみませんが"
+            }
+          ]
+        },
+        {
+          "id": "g:14:te-kudasai",
+          "kind": "grammar",
+          "labelJp": "V て ください",
+          "meaningsVi": [
+            "V て ください — Nhờ vả, yêu cầu lịch sự"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-6",
+              "start": 20,
+              "end": 27,
+              "text": "買ってください"
+            },
+            {
+              "sentenceId": "p-party-message-7",
+              "start": 8,
+              "end": 14,
+              "text": "来てください"
+            }
+          ]
+        },
+        {
+          "id": "g:5:e-ikimasu",
+          "kind": "grammar",
+          "labelJp": "địa điểm へ 行[い]きます／来[き]ます／帰[かえ]ります",
+          "meaningsVi": [
+            "N (địa điểm) へ 行[い]きます／来[き]ます／帰[かえ]ります"
+          ],
+          "anchors": [
+            {
+              "sentenceId": "p-party-message-7",
+              "start": 6,
+              "end": 14,
+              "text": "へ 来てください"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "method": "ai-multilayer",
+        "layers": [
+          {
+            "layer": 1,
+            "status": "passed",
+            "note": "scripts/build-reading.mjs check --level n5 không còn lỗi"
+          },
+          {
+            "layer": 2,
+            "status": "passed",
+            "note": "đạt ở lượt duyệt lại sau khi sửa"
+          },
+          {
+            "layer": 3,
+            "status": "passed",
+            "note": "đạt ở lượt duyệt lại sau khi sửa"
+          },
+          {
+            "layer": 4,
+            "status": "passed",
+            "note": "có bài: người duyệt khớp khóa 3/3; chưa đo đoán mù khi không có bài"
+          },
+          {
+            "layer": 5,
+            "status": "passed",
+            "note": "đạt ở lượt duyệt lại sau khi sửa"
+          }
+        ],
+        "models": [
+          "gpt-6.1-sol (soạn)",
+          "gemini-4-neon (duyệt lớp 2–5)",
+          "claude-sonnet-5-5 (duyệt lại lớp 2–5 sau khi sửa)",
+          "claude-opus-5-6 (điều phối)",
+          "scripts/build-reading.mjs check (lớp 1)"
+        ],
+        "date": "2026-12-28",
+        "nativeReviewed": false
+      }
+    },
+    {
       "id": "reading-p-river-invite",
       "kind": "passage",
       "titleVi": "Thư mời đi câu cá ở sông cuối tuần",

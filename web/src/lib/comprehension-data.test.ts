@@ -49,10 +49,10 @@ test('clip: lines có clip listening cho từng dòng', { skip: linesItems.lengt
   }
 });
 
-test('số lượng: bài nào có nghe hiểu thì có 6–8 mục', { skip: ALL.comprehension.items.length === 0 && 'comprehension.json chưa có nội dung' }, () => {
+test('số lượng: bài nào có nghe hiểu thì có 6–10 mục', { skip: ALL.comprehension.items.length === 0 && 'comprehension.json chưa có nội dung' }, () => {
   for (const lesson of new Set(ALL.comprehension.items.map((i) => i.lesson))) {
     const count = ALL.comprehension.items.filter((i) => i.lesson === lesson).length;
-    assert.ok(count >= 6 && count <= 8, `bài ${lesson}: có ${count} mục, cần 6–8`);
+    assert.ok(count >= 6 && count <= 10, `bài ${lesson}: có ${count} mục, cần 6–10`);
   }
 });
 

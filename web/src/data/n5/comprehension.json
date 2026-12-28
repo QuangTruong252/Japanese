@@ -10991,6 +10991,731 @@
         "at": "2026-11-10",
         "verdict": "pass"
       }
+    },
+    {
+      "id": "c08-09",
+      "mode": "number",
+      "lesson": 8,
+      "grammarIds": [
+        "totemo-amari",
+        "predicado-adjetivo"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません、 この 時計[とけい]は いくらですか。",
+            "vi": "Xin lỗi, cái đồng hồ này giá bao nhiêu ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "それですか。 それは 三万円[さんまんえん]です。 こちらの 時計[とけい]は あまり 新[あたら]しくないですが、 一万円[いちまんえん]です。",
+            "vi": "Cái đó ạ? Cái đó ba mươi nghìn yên. Cái đồng hồ bên này không mới lắm, nhưng giá mười nghìn yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 こちらを ください。",
+            "vi": "Vậy cho tôi cái này."
+          }
+        ]
+      },
+      "questionVi": "Chiếc đồng hồ không mới lắm giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 10000,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c08-10",
+      "mode": "text",
+      "lesson": 8,
+      "grammarIds": [
+        "ga-pero",
+        "totemo-amari",
+        "predicado-adjetivo"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、 あの 新[あたら]しい スーパーは どうですか。",
+            "vi": "Mai, siêu thị mới đằng kia thế nào?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "とても きれいですが、 あまり 安[やす]くないです。",
+            "vi": "Rất sạch đẹp, nhưng không rẻ lắm ạ."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "小[ちい]さいですか。",
+            "vi": "Có nhỏ không?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "いいえ、 大[おお]きいですよ。",
+            "vi": "Không ạ, to lắm anh."
+          }
+        ]
+      },
+      "questionVi": "Mai chưa hài lòng về điều gì ở siêu thị mới?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "安[やす]くないです"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "小[ちい]さいです"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "きれいじゃ ありません"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c09-09",
+      "mode": "number",
+      "lesson": 9,
+      "grammarIds": [
+        "kara-causa",
+        "ga-objeto"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "ookawa",
+            "jp": "マイさん、 歌舞伎[かぶき]の チケットが ありますよ。 いっしょに いかがですか。",
+            "vi": "Mai ơi, chị có vé xem kabuki đấy. Em đi cùng nhé?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "ありがとう ございます。 いくらですか。",
+            "vi": "Em cảm ơn chị. Vé giá bao nhiêu ạ?"
+          },
+          {
+            "speaker": "ookawa",
+            "jp": "私[わたし]は 六千円[ろくせんえん]ですが、 マイさんは 学生[がくせい]ですから、 四千円[よんせんえん]ですよ。",
+            "vi": "Của chị là sáu nghìn yên, nhưng em là sinh viên nên bốn nghìn yên thôi."
+          }
+        ]
+      },
+      "questionVi": "Mai phải trả bao nhiêu yên cho vé?",
+      "answerNumber": {
+        "value": 4000,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c09-10",
+      "mode": "text",
+      "lesson": 9,
+      "grammarIds": [
+        "doushite",
+        "kara-causa"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さん、 きょうの 晩[ばん]ごはんは いっしょに いかがですか。",
+            "vi": "Anh Tanaka, bữa tối hôm nay mình ăn cùng nhau nhé?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "すみません。 きょうは 早[はや]く うちへ 帰[かえ]ります。",
+            "vi": "Xin lỗi em. Hôm nay anh về nhà sớm."
+          },
+          {
+            "speaker": "mai",
+            "jp": "どうしてですか。 仕事[しごと]ですか。",
+            "vi": "Sao vậy anh? Anh có việc ở công ty à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、 仕事[しごと]じゃ ありません。 母[はは]が 来[き]ますから。",
+            "vi": "Không, không phải chuyện công việc. Vì mẹ anh sẽ đến."
+          }
+        ]
+      },
+      "questionVi": "Vì sao anh Tanaka về nhà sớm?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "母[はは]が 来[き]ますから"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "仕事[しごと]が ありますから"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "友達[ともだち]と 約束[やくそく]が ありますから"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c10-09",
+      "mode": "text",
+      "lesson": 10,
+      "grammarIds": [
+        "wa-ni-arimasu",
+        "posiciones",
+        "desu-ka-confirmacion"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さん、 コーヒーは どこに ありますか。",
+            "vi": "Anh Tanaka, cà phê ở đâu vậy anh?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "コーヒーですか。 冷蔵庫[れいぞうこ]の 上[うえ]に ありますよ。 ジュースは 冷蔵庫[れいぞうこ]の 中[なか]です。 お 茶[ちゃ]は 棚[たな]の 中[なか]です。",
+            "vi": "Cà phê hả? Ở trên tủ lạnh đấy. Nước trái cây ở trong tủ lạnh. Trà thì ở trong kệ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ありがとう ございます。",
+            "vi": "Em cảm ơn anh."
+          }
+        ]
+      },
+      "questionVi": "Cà phê để ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "冷蔵庫[れいぞうこ]の 上[うえ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "冷蔵庫[れいぞうこ]の 中[なか]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "棚[たな]の 中[なか]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c10-10",
+      "mode": "text",
+      "lesson": 10,
+      "grammarIds": [
+        "arimasu-imasu",
+        "ni-lugar",
+        "posiciones"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "マイさん、 この 写真[しゃしん]は どこですか。",
+            "vi": "Mai, tấm ảnh này chụp ở đâu vậy?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "ベトナムの うちの 庭[にわ]です。 庭[にわ]に 犬[いぬ]と 猫[ねこ]が います。",
+            "vi": "Là khu vườn nhà em ở Việt Nam ạ. Trong vườn có chó và mèo."
+          },
+          {
+            "speaker": "mori",
+            "jp": "木[き]の 下[した]に 何[なに]が いますか。",
+            "vi": "Dưới gốc cây có con gì vậy?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "猫[ねこ]が います。 犬[いぬ]は うちの 前[まえ]です。",
+            "vi": "Có con mèo ạ. Còn con chó thì ở trước nhà."
+          }
+        ]
+      },
+      "questionVi": "Con chó ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "うちの 前[まえ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "木[き]の 下[した]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "うちの 後[うし]ろ"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c11-09",
+      "mode": "number",
+      "lesson": 11,
+      "grammarIds": [
+        "uso-cuantificador"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "何[なに]を 買[か]いましたか。",
+            "vi": "Anh đã mua gì vậy?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "切手[きって]を 三枚[さんまい]と はがきを 二枚[にまい] 買[か]いました。",
+            "vi": "Anh mua ba con tem và hai tấm bưu thiếp."
+          },
+          {
+            "speaker": "mai",
+            "jp": "全部[ぜんぶ]で いくらですか。",
+            "vi": "Tất cả hết bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "切手[きって]は 三百円[さんびゃくえん]、はがきは 二百円[にひゃくえん]です。 全部[ぜんぶ]で 五百円[ごひゃくえん]です。",
+            "vi": "Tem hết ba trăm yên, bưu thiếp hai trăm yên. Tổng cộng năm trăm yên."
+          }
+        ]
+      },
+      "questionVi": "Riêng các tấm bưu thiếp anh Tanaka mua hết bao nhiêu yên?",
+      "answerNumber": {
+        "value": 200,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c11-10",
+      "mode": "text",
+      "lesson": 11,
+      "grammarIds": [
+        "duracion-kai"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tomodachi",
+            "jp": "一週間[いっしゅうかん]に 図書館[としょかん]へ 二回[にかい] 行[い]きます。",
+            "vi": "Mỗi tuần mình đến thư viện hai lần."
+          },
+          {
+            "speaker": "mai",
+            "jp": "スーパーも 二回[にかい]ですか。",
+            "vi": "Siêu thị cũng hai lần à?"
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "いいえ、スーパーは 一回[いっかい]です。 銀行[ぎんこう]は 三回[さんかい]です。",
+            "vi": "Không, siêu thị một lần. Ngân hàng ba lần."
+          }
+        ]
+      },
+      "questionVi": "Mỗi tuần người bạn đến siêu thị mấy lần?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "一回[いっかい]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "二回[にかい]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "三回[さんかい]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c12-09",
+      "mode": "number",
+      "lesson": 12,
+      "grammarIds": [
+        "pasado-nominal"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "きのうの 昼[ひる]ごはんは いくらでしたか。",
+            "vi": "Bữa trưa hôm qua bao nhiêu tiền?"
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "カレーは 六百円[ろっぴゃくえん]でした。 コーヒーは 二百円[にひゃくえん]でした。",
+            "vi": "Cà ri sáu trăm yên. Cà phê hai trăm yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "全部[ぜんぶ]で 八百円[はっぴゃくえん]ですね。",
+            "vi": "Tất cả tám trăm yên nhỉ."
+          }
+        ]
+      },
+      "questionVi": "Riêng món cà ri hôm qua giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 600,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c12-10",
+      "mode": "text",
+      "lesson": 12,
+      "grammarIds": [
+        "yori"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tomodachi",
+            "jp": "この かばんは 三千円[さんぜんえん]です。 あの かばんは 五千円[ごせんえん]です。",
+            "vi": "Cặp này ba nghìn yên. Cặp kia năm nghìn yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、この かばんは あの かばんより 安[やす]いですね。",
+            "vi": "Vậy cặp này rẻ hơn cặp kia nhỉ."
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "ええ、 安[やす]いですが、 あの かばんの ほうが 軽[かる]いです。",
+            "vi": "Ừ, rẻ hơn nhưng cặp kia nhẹ hơn."
+          }
+        ]
+      },
+      "questionVi": "So với cái cặp ở gần, cái cặp ở xa có đặc điểm nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "安[やす]いです。 軽[かる]いです"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "高[たか]いです。 軽[かる]いです"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "安[やす]いです。 重[おも]いです"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c13-09",
+      "mode": "text",
+      "lesson": 13,
+      "grammarIds": [
+        "ni-ikimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tomodachi",
+            "jp": "今日[きょう]は 郵便局[ゆうびんきょく]へ 切手[きって]を 買[か]いに 行[い]きます。",
+            "vi": "Hôm nay mình đến bưu điện mua tem."
+          },
+          {
+            "speaker": "mai",
+            "jp": "それから、デパートへ 行[い]きますか。",
+            "vi": "Sau đó cậu đến trung tâm bách hóa à?"
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "いいえ、銀行[ぎんこう]へ 行[い]きます。 デパートは あしたです。",
+            "vi": "Không, mình đến ngân hàng. Trung tâm bách hóa thì ngày mai."
+          }
+        ]
+      },
+      "questionVi": "Địa điểm thứ hai người bạn đến trong hôm nay là đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "郵便局[ゆうびんきょく]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "銀行[ぎんこう]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "デパート"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c13-10",
+      "mode": "number",
+      "lesson": 13,
+      "grammarIds": [
+        "go-cortesia"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "ten-in",
+            "jp": "ご 家族[かぞく]に あげますか。",
+            "vi": "Chị tặng cho gia đình ạ?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "はい、国[くに]の 家族[かぞく]に あげます。",
+            "vi": "Vâng, tôi tặng gia đình ở quê."
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "この 紅茶[こうちゃ]は 五百円[ごひゃくえん]です。 あの 紅茶[こうちゃ]は 千円[せんえん]です。",
+            "vi": "Hồng trà này năm trăm yên ạ. Hồng trà kia một nghìn yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、この 紅茶[こうちゃ]を ふたつ ください。",
+            "vi": "Vậy cho tôi hai hộp hồng trà này."
+          }
+        ]
+      },
+      "questionVi": "Một hộp hồng trà Mai chọn giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 500,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c14-09",
+      "mode": "text",
+      "lesson": 14,
+      "grammarIds": [
+        "te-kudasai"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "すみませんが、その 本[ほん]を 取[と]ってください。",
+            "vi": "Em lấy giúp anh cuốn sách cạnh em với."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ここに 辞書[じしょ]と 雑誌[ざっし]が ありますが……。",
+            "vi": "Ở đây có từ điển và tạp chí ạ..."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、その 隣[となり]の 英語[えいご]の 本[ほん]を お願[ねが]いします。",
+            "vi": "Không, cho anh cuốn sách tiếng Anh ở bên cạnh ấy."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka nhờ Mai lấy gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "辞書[じしょ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "雑誌[ざっし]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "英語[えいご]の 本[ほん]"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c14-10",
+      "mode": "number",
+      "lesson": 14,
+      "grammarIds": [
+        "mashou-ka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-opus-5-6",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "タクシーを 呼[よ]びましょうか。",
+            "vi": "Anh gọi taxi nhé?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "駅[えき]まで いくらですか。",
+            "vi": "Đến ga hết bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "タクシーは 二千円[にせんえん]です。 バスは 二百円[にひゃくえん]です。",
+            "vi": "Taxi hai nghìn yên. Xe buýt hai trăm yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、バスで 行[い]きます。",
+            "vi": "Vậy em đi xe buýt ạ."
+          }
+        ]
+      },
+      "questionVi": "Mai đi đến ga hết bao nhiêu yên?",
+      "answerNumber": {
+        "value": 200,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
     }
   ]
 }

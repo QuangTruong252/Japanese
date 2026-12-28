@@ -13,6 +13,6 @@ assert.deepEqual(passageItems(passages, voice), [
 ]);
 
 const real = JSON.parse(readFileSync(new URL('../../web/src/data/n5/reading.json', import.meta.url), 'utf8')).passages;
-assert.equal(passageItems(real, voice).length, 180);
+assert.equal(passageItems(real, voice).length, 187);
 
 assert.equal(passageLesson({ coverage: { vocab: { byLesson: { 2: 1, 43: 1 } }, grammar: { byLesson: { 9: 1 } } } }), 43);
