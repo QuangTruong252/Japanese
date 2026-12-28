@@ -180,7 +180,7 @@
             }
           ],
           "correctOptionId": "l01-shoukai-q1-a",
-          "explanationVi": "Câu 1 là 森先生、こちらは 田中さんです: người được giới thiệu là Tanaka, người được nói tới là Mori. Mai chỉ được nhắc đến ở câu 4, 5 như sinh viên của Mori.",
+          "explanationVi": "Mai gọi thầy Mori rồi nói こちらは 田中[たなか]さんです (đây là anh Tanaka), tức giới thiệu anh Tanaka cho thầy, không phải giới thiệu thầy hay Mai.",
           "evidenceSentenceIds": [
             "l01-shoukai-1"
           ]
@@ -203,7 +203,7 @@
             }
           ],
           "correctOptionId": "l01-shoukai-q2-b",
-          "explanationVi": "Câu 4: マイさんは 森先生の 学生ですか. Việc Mai giới thiệu (câu 1) và lời chào はじめまして (câu 2) là các câu khác, không phải điều được hỏi.",
+          "explanationVi": "Anh Tanaka hỏi マイさんは 森[もり]先生[せんせい]の 学生[がくせい]ですか (Mai là sinh viên của thầy à?). Việc Mai giới thiệu và lời chào はじめまして là lời trước đó.",
           "evidenceSentenceIds": [
             "l01-shoukai-4"
           ]
@@ -226,7 +226,7 @@
             }
           ],
           "correctOptionId": "l01-shoukai-q3-b",
-          "explanationVi": "Câu 3 Mori tự giới thiệu (森です) rồi câu 4 Tanaka mới hỏi về Mai. Tanaka nói tên mình ở câu 2, còn lời どうぞ よろしく đến sau cùng ở câu 6.",
+          "explanationVi": "Thầy Mori tự giới thiệu 森[もり]です (Tôi là Mori) rồi anh Tanaka mới hỏi về Mai. Anh Tanaka nói tên trước đó, còn lời mong giúp đỡ (どうぞ よろしく) nói sau cùng.",
           "evidenceSentenceIds": [
             "l01-shoukai-3",
             "l01-shoukai-4"
@@ -998,7 +998,7 @@
             }
           ],
           "correctOptionId": "l02-kasa-q1-b",
-          "explanationVi": "Mori hỏi あの 傘は マイさんのですか (câu 1), rồi 田中さんのですか (câu 3).",
+          "explanationVi": "Thầy Mori hỏi あの 傘[かさ]は マイさんのですか (ô kia của Mai à?) trước, rồi mới hỏi 田中[たなか]さんのですか (của anh Tanaka à?). Thầy hỏi cả hai người theo thứ tự đó.",
           "evidenceSentenceIds": [
             "l02-kasa-1",
             "l02-kasa-3"
@@ -1022,7 +1022,7 @@
             }
           ],
           "correctOptionId": "l02-kasa-q2-b",
-          "explanationVi": "Mai (câu 2) và Tanaka (câu 4) đều phủ nhận; Tanaka nói 先生のです, Mori ngạc nhiên 私のですか (câu 5) và Mai xác nhận そうです (câu 6).",
+          "explanationVi": "Mai và anh Tanaka đều phủ nhận (いいえ); anh Tanaka nói 先生[せんせい]のです (của thầy) và Mai xác nhận はい、そうです nên chiếc ô là của thầy Mori.",
           "evidenceSentenceIds": [
             "l02-kasa-4",
             "l02-kasa-5",
@@ -1047,7 +1047,7 @@
             }
           ],
           "correctOptionId": "l02-kasa-q3-a",
-          "explanationVi": "そうです ở câu 6 đáp lại 私のですか (câu 5); câu 1 và câu 3 đã được trả lời bằng いいえ (câu 2 và câu 4).",
+          "explanationVi": "Mai đáp はい、そうです ngay sau khi thầy Mori hỏi えっ、私[わたし]のですか (Ơ, của tôi à?). Hai lượt hỏi về Mai và anh Tanaka trước đó đều đã được đáp いいえ.",
           "evidenceSentenceIds": [
             "l02-kasa-5",
             "l02-kasa-6"
@@ -1904,7 +1904,7 @@
             }
           ],
           "correctOptionId": "l03-depaato-q1-a",
-          "explanationVi": "Mai chốt あれを ください (câu 10) sau khi nghe 日本の ネクタイ, 三千五百円 (câu 9). Hàng Pháp là chiếc 一万二千円 (câu 5 và 7); không có chiếc hàng Pháp nào giá ba nghìn năm trăm yên.",
+          "explanationVi": "Nghe nhân viên báo 日本[にほん]の ネクタイです (cà vạt Nhật), 三千五百円[さんぜんごひゃくえん]です (3.500 yên), Mai chốt あれを ください (lấy chiếc kia). Hàng Pháp giá 12.000 yên.",
           "evidenceSentenceIds": [
             "l03-depaato-9",
             "l03-depaato-10"
@@ -1928,7 +1928,7 @@
             }
           ],
           "correctOptionId": "l03-depaato-q2-b",
-          "explanationVi": "Nhân viên đáp フランスのです (câu 5) thì Mai hỏi いくらですか (câu 6). Xin xem cà vạt là lời mở đầu (câu 2); chọn lấy chiếc kia là lời chốt cuối bài (câu 10).",
+          "explanationVi": "Nhân viên vừa đáp フランスのです (hàng Pháp), Mai hỏi ngay いくらですか (bao nhiêu tiền?). Xin xem là lúc mới vào, còn あれを ください là lúc chốt mua.",
           "evidenceSentenceIds": [
             "l03-depaato-5",
             "l03-depaato-6"
@@ -1952,7 +1952,7 @@
             }
           ],
           "correctOptionId": "l03-depaato-q3-c",
-          "explanationVi": "Chiếc được đưa xem ở câu 3 là フランスの (câu 5), 一万二千円 (câu 7). Chiếc hàng Nhật ba nghìn năm trăm yên là chiếc “kia” ở câu 9.",
+          "explanationVi": "Với chiếc đưa xem trước, nhân viên báo フランスのです (hàng Pháp) và 一万二千円[いちまんにせんえん]です (12.000 yên). Hàng Nhật 三千五百円[さんぜんごひゃくえん] là chiếc kia.",
           "evidenceSentenceIds": [
             "l03-depaato-3",
             "l03-depaato-5",
@@ -3024,7 +3024,7 @@
             }
           ],
           "correctOptionId": "l04-denwa-q1-b",
-          "explanationVi": "Câu 5: 土曜日と 日曜日は 五時までです. Tám giờ là giờ đóng cửa ngày thường (câu 3); ngày nghỉ cả ngày là thứ hai (câu 7).",
+          "explanationVi": "Nhân viên đáp 土曜日[どようび]と 日曜日[にちようび]は 五時[ごじ]までです (thứ bảy, chủ nhật mở đến 5 giờ). 夜[よる] 八時[はちじ] là giờ ngày thường, 月曜日[げつようび] mới nghỉ.",
           "evidenceSentenceIds": [
             "l04-denwa-5"
           ]
@@ -3047,7 +3047,7 @@
             }
           ],
           "correctOptionId": "l04-denwa-q2-b",
-          "explanationVi": "Câu 8: 月曜日ですね rồi mới どうも ありがとう. Tám giờ và năm giờ nằm ở câu 3, 5, không được nhắc lại ở cuối.",
+          "explanationVi": "Mai nhắc lại 月曜日[げつようび]ですね (Thứ hai ạ) rồi mới cảm ơn どうも ありがとう ございました. Giờ 8 giờ và 5 giờ được hỏi từ trước, không nhắc lại lúc này.",
           "evidenceSentenceIds": [
             "l04-denwa-7",
             "l04-denwa-8"
@@ -3071,7 +3071,7 @@
             }
           ],
           "correctOptionId": "l04-denwa-q3-b",
-          "explanationVi": "Câu 4 Mai hỏi 土曜日と 日曜日も 八時までですか, câu 5 đáp いいえ… 五時までです. Hai ý còn lại không có ai hỏi hay đính chính.",
+          "explanationVi": "Mai hỏi 土曜日[どようび]と 日曜日[にちようび]も 八時[はちじ]までですか (cuối tuần cũng đến 8 giờ à?) nhưng nhân viên đáp いいえ rồi báo 五時[ごじ]までです (chỉ đến 5 giờ).",
           "evidenceSentenceIds": [
             "l04-denwa-4",
             "l04-denwa-5"
@@ -4003,7 +4003,7 @@
             }
           ],
           "correctOptionId": "l05-nichiyoubi-q1-a",
-          "explanationVi": "Mai trả lời はい、行きます (câu 8) khi được rủ đi 甲子園 vào chủ nhật tuần sau (câu 7). Đi trung tâm thương mại là chuyện chủ nhật vừa rồi (câu 2); 「どこも 行きませんでした」 là chuyện của Tanaka (câu 5).",
+          "explanationVi": "Anh Tanaka rủ đi 甲子園[こうしえん] (sân Koshien) tuần sau và Mai đáp はい、行[い]きます (có, em đi). Trung tâm thương mại Mai đi tuần rồi, còn không đi đâu là anh Tanaka.",
           "evidenceSentenceIds": [
             "l05-nichiyoubi-7",
             "l05-nichiyoubi-8"
@@ -4027,7 +4027,7 @@
             }
           ],
           "correctOptionId": "l05-nichiyoubi-q2-c",
-          "explanationVi": "Mai đi 友達と (câu 2) và 自転車で (câu 4). 電車 chỉ là câu hỏi ở câu 3, còn 会社の 人 là người đi cùng Tanaka vào chủ nhật tuần sau (câu 7).",
+          "explanationVi": "Mai nói 友達[ともだち]と (với bạn) và 自転車[じてんしゃ]で 行[い]きました (đi xe đạp). Mai phủ nhận đi tàu điện (電車[でんしゃ]), còn người ở công ty đi cùng anh Tanaka tuần sau.",
           "evidenceSentenceIds": [
             "l05-nichiyoubi-2",
             "l05-nichiyoubi-4"
@@ -4051,7 +4051,7 @@
             }
           ],
           "correctOptionId": "l05-nichiyoubi-q3-a",
-          "explanationVi": "Tanaka nói 私は どこも 行きませんでした (câu 5). Trung tâm thương mại là nơi Mai đi (câu 2), Koshien là kế hoạch tuần sau (câu 7).",
+          "explanationVi": "Anh Tanaka nói 私[わたし]は どこも 行[い]きませんでした (anh chẳng đi đâu cả). Trung tâm thương mại là nơi Mai đã đi, còn sân Koshien là kế hoạch chủ nhật tuần sau.",
           "evidenceSentenceIds": [
             "l05-nichiyoubi-5"
           ]
@@ -5216,7 +5216,7 @@
             }
           ],
           "correctOptionId": "l06-ohanami-q1-c",
-          "explanationVi": "Câu 4 Mai nói パンと 果物を 食べます。ジュースも 飲みます: bánh mì được nhắc trước, rồi đến trái cây, nước ép nói sau cùng.",
+          "explanationVi": "Mai kể パンと 果物[くだもの]を 食[た]べます (ăn bánh mì và trái cây) rồi mới thêm ジュース (nước ép), nên bánh mì (パン) được nhắc đầu tiên.",
           "evidenceSentenceIds": [
             "l06-ohanami-4"
           ]
@@ -5239,7 +5239,7 @@
             }
           ],
           "correctOptionId": "l06-ohanami-q2-c",
-          "explanationVi": "Mai nói お花見を します (câu 2) rồi mời 先生も いっしょに 行きませんか (câu 6): đi cùng chính là đi ngắm hoa. Chụp ảnh là điều Mori hỏi (câu 5); bánh mì, trái cây là món cả nhóm dự định ăn (câu 4).",
+          "explanationVi": "Mai kể sẽ お 花見[はなみ]を します (ngắm hoa) rồi mời 先生[せんせい]も いっしょに 行[い]きませんか (thầy cùng đi nhé). Chụp ảnh và đồ ăn chỉ là việc trong buổi đó.",
           "evidenceSentenceIds": [
             "l06-ohanami-2",
             "l06-ohanami-6"
@@ -5263,7 +5263,7 @@
             }
           ],
           "correctOptionId": "l06-ohanami-q3-a",
-          "explanationVi": "Mori hỏi 写真も 撮りますか (câu 5), rồi Mai trả lời và mời đi cùng (câu 6). Câu hỏi ăn gì ở câu 3 là sớm hơn; hỏi giờ gặp nhau ở câu 7 là sau lời mời.",
+          "explanationVi": "Thầy Mori hỏi 写真[しゃしん]も 撮[と]りますか (có chụp ảnh không?) rồi Mai đáp và mời thầy đi cùng. Hỏi ăn gì nói từ trước, hỏi giờ gặp nói sau lời mời.",
           "evidenceSentenceIds": [
             "l06-ohanami-5",
             "l06-ohanami-6"
@@ -6824,7 +6824,7 @@
             }
           ],
           "correctOptionId": "l07-bangohan-q1-c",
-          "explanationVi": "Câu 4: はしで 食べます。田中さんは？. Cơm tối xong là lời mở đầu (câu 1), còn câu hỏi ăn xong chưa đến sau (câu 7).",
+          "explanationVi": "Mai đáp はしで 食[た]べます (ăn bằng đũa) rồi hỏi lại 田中[たなか]さんは？ (còn anh?) để hỏi anh Tanaka ăn bằng gì. Chuyện cơm xong và ăn xong chưa là lời anh Tanaka.",
           "evidenceSentenceIds": [
             "l07-bangohan-4"
           ]
@@ -6847,7 +6847,7 @@
             }
           ],
           "correctOptionId": "l07-bangohan-q2-c",
-          "explanationVi": "Câu 4: はしで 食べます. Nĩa chỉ là lựa chọn được hỏi ở câu 3; dao và nĩa là cách Tanaka ăn thịt (câu 5).",
+          "explanationVi": "Mai trả lời はしで 食[た]べます (em ăn bằng đũa). フォーク (nĩa) là lựa chọn anh Tanaka hỏi thêm, còn ナイフと フォーク (dao và nĩa) là cách anh ăn thịt.",
           "evidenceSentenceIds": [
             "l07-bangohan-4"
           ]
@@ -6870,7 +6870,7 @@
             }
           ],
           "correctOptionId": "l07-bangohan-q3-c",
-          "explanationVi": "Câu 5: 肉は ナイフと フォークで. Đũa là dụng cụ cho cá (câu 4, 5); nĩa một mình chỉ là lựa chọn được hỏi ở câu 3.",
+          "explanationVi": "Anh Tanaka nói 肉[にく]は ナイフと フォークで 食[た]べます (thịt ăn bằng dao và nĩa). はし (đũa) dùng cho cá; フォーク một mình chỉ được hỏi lúc trước.",
           "evidenceSentenceIds": [
             "l07-bangohan-5"
           ]
@@ -8095,7 +8095,7 @@
             }
           ],
           "correctOptionId": "l08-ryou-q1-b",
-          "explanationVi": "Mai nói 静かです về ký túc xá (câu 2) và 静かな 町です về khu phố (câu 6); phòng thì nhỏ nhưng tiện (câu 4).",
+          "explanationVi": "Mai nói ký túc xá 静[しず]かです (yên tĩnh) và khu phố là 静[しず]かな 町[まち]です (khu yên tĩnh). Còn phòng chỉ được tả là 小[ちい]さいですが、 とても 便利[べんり]です (nhỏ nhưng tiện).",
           "evidenceSentenceIds": [
             "l08-ryou-2",
             "l08-ryou-6"
@@ -8119,7 +8119,7 @@
             }
           ],
           "correctOptionId": "l08-ryou-q2-a",
-          "explanationVi": "きれいです là nhận xét về ký túc xá ở câu 2; nhà ăn được nói là rẻ và ngon (câu 8), khu phố là yên tĩnh và không nổi tiếng (câu 6).",
+          "explanationVi": "Khi tả ký túc xá (寮[りょう]), Mai nói そして きれいです (và sạch sẽ). Khu phố là yên tĩnh, không nổi tiếng; nhà ăn là 安[やす]いです và おいしいです (rẻ, ngon).",
           "evidenceSentenceIds": [
             "l08-ryou-2"
           ]
@@ -8142,7 +8142,7 @@
             }
           ],
           "correctOptionId": "l08-ryou-q3-a",
-          "explanationVi": "あまり 有名じゃ ありません đi liền sau 静かな 町です ở câu 6, nên nói về khu phố.",
+          "explanationVi": "Ngay sau 静[しず]かな 町[まち]です (khu phố yên tĩnh), Mai nói あまり 有名[ゆうめい]じゃ ありません (không nổi tiếng lắm), nên ý này tả khu phố, không phải ký túc xá hay nhà ăn.",
           "evidenceSentenceIds": [
             "l08-ryou-6"
           ]
@@ -9474,7 +9474,7 @@
             }
           ],
           "correctOptionId": "l09-doushite-q1-c",
-          "explanationVi": "Câu 7 rủ 日曜日に いっしょに 野球を 見ませんか, câu 8 đáp ええ、いいですね. Jazz (câu 4) và tiếng Nhật (câu 1) chỉ là đề tài đã nói.",
+          "explanationVi": "Anh Tanaka rủ 日曜日[にちようび]に いっしょに 野球[やきゅう]を 見[み]ませんか (chủ nhật cùng xem bóng chày nhé) và Mai đáp ええ、いいですね. Nhạc jazz và tiếng Nhật chỉ là đề tài trước đó.",
           "evidenceSentenceIds": [
             "l09-doushite-7",
             "l09-doushite-8"
@@ -9498,7 +9498,7 @@
             }
           ],
           "correctOptionId": "l09-doushite-q2-a",
-          "explanationVi": "Câu 6: 野球が 全然 わかりません. \"Thích nhưng chơi dở\" là lời của Tanaka (câu 5), jazz là gu nhạc của Mai (câu 4).",
+          "explanationVi": "Mai đáp 私[わたし]は 野球[やきゅう]が 全然[ぜんぜん] わかりません (em chẳng hiểu gì về bóng chày). Thích nhưng chơi dở là lời anh Tanaka; thích nhạc jazz Mai kể trước đó.",
           "evidenceSentenceIds": [
             "l09-doushite-6"
           ]
@@ -9521,7 +9521,7 @@
             }
           ],
           "correctOptionId": "l09-doushite-q3-a",
-          "explanationVi": "Câu 4: ジャズの 歌が 好きです。それから、田中さんは どんな スポーツが 好きですか. Lý do học tiếng Nhật ở câu 2, lời rủ xem bóng chày ở câu 7.",
+          "explanationVi": "Sau それから, Mai hỏi 田中[たなか]さんは どんな スポーツが 好[す]きですか (anh thích môn thể thao nào?). Lý do học tiếng Nhật nói trước đó, lời rủ xem bóng chày là của anh Tanaka.",
           "evidenceSentenceIds": [
             "l09-doushite-4"
           ]
@@ -11028,7 +11028,7 @@
             }
           ],
           "correctOptionId": "l10-michi-q1-b",
-          "explanationVi": "Sau câu chỉ dẫn ở câu 4, Mai nói ああ、あります (câu 5): đã thấy hòm thư. Hỏi gần đây có hòm thư là câu mở đầu (câu 1); hỏi lại về cửa hàng tiện lợi là câu 3, trước chỉ dẫn bổ sung.",
+          "explanationVi": "Nghe chỉ hòm thư ở sau bé gái, Mai đáp ああ、あります (a, em thấy rồi). Hai lượt hỏi gần đây có hòm thư không và có phải trước cửa hàng tiện lợi đều nói trước đó.",
           "evidenceSentenceIds": [
             "l10-michi-4",
             "l10-michi-5"
@@ -11048,11 +11048,11 @@
             },
             {
               "id": "l10-michi-q2-c",
-              "textVi": "Ở ngay gần bé gái"
+              "textVi": "Ở bên cạnh bé gái"
             }
           ],
           "correctOptionId": "l10-michi-q2-a",
-          "explanationVi": "Người đàn ông nói ポストは その 女の 子の 後ろです (câu 4). “Phía trước” là vị trí hòm thư so với cửa hàng tiện lợi (câu 2–3); “gần” chỉ là mức độ trong câu hỏi đầu (câu 1).",
+          "explanationVi": "Người đàn ông chỉ ポストは その 女[おんな]の 子[こ]の 後[うし]ろです (hòm thư ở sau bé gái đó). Phía trước là so với cửa hàng tiện lợi, không phải so với bé gái.",
           "evidenceSentenceIds": [
             "l10-michi-4"
           ]
@@ -11075,7 +11075,7 @@
             }
           ],
           "correctOptionId": "l10-michi-q3-c",
-          "explanationVi": "Mai hỏi コンビニの 前ですか (câu 3). “Sau bé gái” là lời người đàn ông nói thêm ở câu 4; “gần đây có hòm thư không” là câu hỏi đầu tiên (câu 1).",
+          "explanationVi": "Mai hỏi lại コンビニの 前[まえ]ですか (trước cửa hàng tiện lợi ạ?). Hỏi gần đây có hòm thư là lúc mở lời, còn vị trí sau bé gái là người đàn ông nói thêm sau đó.",
           "evidenceSentenceIds": [
             "l10-michi-3"
           ]
@@ -12189,7 +12189,7 @@
             }
           ],
           "correctOptionId": "l11-kaimono-q1-c",
-          "explanationVi": "Ngay sau câu 3 (ジュースを みっつ), nhân viên nói はい、みっつですね (câu 4). Bánh mì kẹp (câu 1) và bưu thiếp (câu 5) không được nhắc lại.",
+          "explanationVi": "Ngay sau khi Mai gọi ジュースを みっつ ください (ba nước trái cây), nhân viên nhắc はい、みっつですね (vâng, ba phần nhé). Bánh mì kẹp và bưu thiếp không được lặp lại số.",
           "evidenceSentenceIds": [
             "l11-kaimono-3",
             "l11-kaimono-4"
@@ -12213,7 +12213,7 @@
             }
           ],
           "correctOptionId": "l11-kaimono-q2-a",
-          "explanationVi": "Bánh mì kẹp みっつ (câu 1), nước trái cây みっつ (câu 3); bưu thiếp chỉ 二枚 (câu 5).",
+          "explanationVi": "Mai lấy サンドイッチを みっつ (3 bánh mì kẹp) và ジュースを みっつ (3 nước trái cây), cùng số lượng là ba. Còn はがきを 二枚[にまい] (bưu thiếp) chỉ lấy 2 tấm.",
           "evidenceSentenceIds": [
             "l11-kaimono-1",
             "l11-kaimono-3"
@@ -12237,7 +12237,7 @@
             }
           ],
           "correctOptionId": "l11-kaimono-q3-b",
-          "explanationVi": "Câu 1: サンドイッチを みっつ お願いします. Nước trái cây và bưu thiếp đều dùng ください (câu 3, 5).",
+          "explanationVi": "Mai nói サンドイッチを みっつ お願[ねが]いします (cho ba bánh mì kẹp). Khi gọi ジュース (nước trái cây) và はがき (bưu thiếp), Mai đều dùng ください.",
           "evidenceSentenceIds": [
             "l11-kaimono-1"
           ]
@@ -13317,7 +13317,7 @@
             }
           ],
           "correctOptionId": "l12-matsuri-q1-b",
-          "explanationVi": "きのうは あまり にぎやかでは ありませんでした。きょうの ほうが ずっと にぎやかです (câu 4). “Như hôm nay” là điều Mai đoán khi hỏi ở câu 3.",
+          "explanationVi": "Anh Tanaka nói きのうは あまり にぎやかでは ありませんでした (hôm qua không náo nhiệt lắm) và きょうの ほうが ずっと にぎやかです (hôm nay náo nhiệt hơn hẳn).",
           "evidenceSentenceIds": [
             "l12-matsuri-4"
           ]
@@ -13340,7 +13340,7 @@
             }
           ],
           "correctOptionId": "l12-matsuri-q2-b",
-          "explanationVi": "Mai trả lời はい、初めてです rồi hỏi きのうも にぎやかでしたか (câu 3). Nhận xét đông người là lời mở đầu (câu 1); hỏi có phải lần đầu là câu của Tanaka (câu 2).",
+          "explanationVi": "Sau はい、初[はじ]めてです (lần đầu ạ), Mai hỏi tiếp きのうも にぎやかでしたか (hôm qua cũng náo nhiệt à?). Khen đông người nói từ đầu; hỏi lần đầu là lời anh Tanaka.",
           "evidenceSentenceIds": [
             "l12-matsuri-2",
             "l12-matsuri-3"
@@ -13364,7 +13364,7 @@
             }
           ],
           "correctOptionId": "l12-matsuri-q3-a",
-          "explanationVi": "Sau câu 4 (so sánh hôm qua và hôm nay), Mai hỏi あの 店は 何の 店ですか (câu 5). Hỏi hôm qua có náo nhiệt là câu 3, trước phần so sánh; hỏi có phải lần đầu là câu của Tanaka (câu 2).",
+          "explanationVi": "Sau khi anh Tanaka so sánh hai ngày, Mai hỏi あの 店[みせ]は 何[なん]の 店[みせ]ですか (quán kia là quán gì?). Hỏi hôm qua nói trước đó; hỏi lần đầu là lời anh Tanaka.",
           "evidenceSentenceIds": [
             "l12-matsuri-4",
             "l12-matsuri-5"
@@ -14590,7 +14590,7 @@
             }
           ],
           "correctOptionId": "l13-chuumon-q1-c",
-          "explanationVi": "Câu 4 hỏi giá てんぷら 定食, câu 5 báo giá, rồi câu 6 chọn それ. Nước lạnh là câu 2, cà phê được gọi sau đó trong cùng câu 6.",
+          "explanationVi": "Mai vừa hỏi giá てんぷら 定食[ていしょく] (suất cơm tempura), nghe báo 800 yên rồi chốt それを お願[ねが]いします. Nước lạnh Mai gọi trước đó, cà phê gọi ngay sau đó.",
           "evidenceSentenceIds": [
             "l13-chuumon-4",
             "l13-chuumon-5",
@@ -14615,7 +14615,7 @@
             }
           ],
           "correctOptionId": "l13-chuumon-q2-b",
-          "explanationVi": "Câu 6: それを お願いします。コーヒーも お願いします. Nước lạnh chỉ xuất hiện ở câu 2, và không được gọi lại.",
+          "explanationVi": "Mai nói liền それを お願[ねが]いします (lấy suất tempura đó) và コーヒーも お願[ねが]いします (thêm cà phê). 冷[つめ]たい 水[みず] (nước lạnh) Mai nói ở lượt trước.",
           "evidenceSentenceIds": [
             "l13-chuumon-6"
           ]
@@ -14638,7 +14638,7 @@
             }
           ],
           "correctOptionId": "l13-chuumon-q3-a",
-          "explanationVi": "Câu 3: お食事は？. Báo giá (câu 5) và nhờ đợi (câu 7) đến sau.",
+          "explanationVi": "Sau khi Mai nói muốn uống nước lạnh, nhân viên đáp はい rồi hỏi お 食事[しょくじ]は？ (còn đồ ăn ạ?). Báo giá và nhờ đợi đều đến sau đó.",
           "evidenceSentenceIds": [
             "l13-chuumon-2",
             "l13-chuumon-3"
@@ -15927,7 +15927,7 @@
             }
           ],
           "correctOptionId": "l14-takushii-q1-c",
-          "explanationVi": "Tài xế báo 七百円です (câu 8) thì Mai nói これで お願いします (câu 9), tức là đưa tiền. Nhờ dừng xe (câu 7) và nhờ rẽ phải (câu 5) là việc đã làm trước khi có số tiền cước.",
+          "explanationVi": "Tài xế báo 七百円[ななひゃくえん]です (700 yên), Mai đáp これで お願[ねが]いします (gửi tiền đây ạ) để đưa tiền. Nhờ rẽ phải và nhờ dừng xe Mai đã nói trước đó.",
           "evidenceSentenceIds": [
             "l14-takushii-8",
             "l14-takushii-9"
@@ -15951,7 +15951,7 @@
             }
           ],
           "correctOptionId": "l14-takushii-q2-c",
-          "explanationVi": "あの 信号を 右へ 曲がってください (câu 5). Trước ga là nơi tài xế tưởng có thư viện (câu 2), trường đại học là nơi cần đến (câu 3).",
+          "explanationVi": "Mai dặn あの 信号[しんごう]を 右[みぎ]へ 曲[ま]がってください (rẽ phải ở đèn giao thông kia). 駅[えき]の 前[まえ] là chỗ tài xế đoán nhầm, 大学[だいがく] là nơi Mai đến.",
           "evidenceSentenceIds": [
             "l14-takushii-5"
           ]
@@ -15974,7 +15974,7 @@
             }
           ],
           "correctOptionId": "l14-takushii-q3-c",
-          "explanationVi": "この 地図に 大学が ありませんね (câu 4). Ga (câu 2) và đèn giao thông (câu 5) được nhắc nhưng không phải chỗ bản đồ thiếu.",
+          "explanationVi": "Tài xế nói この 地図[ちず]に 大学[だいがく]が ありませんね (bản đồ này không có trường đại học). Nhà ga và đèn giao thông có được nhắc nhưng không phải chỗ bị thiếu.",
           "evidenceSentenceIds": [
             "l14-takushii-4"
           ]
@@ -17488,7 +17488,7 @@
             }
           ],
           "correctOptionId": "l15-toshokan-q1-a",
-          "explanationVi": "Câu 1 xin sao chụp, câu 2 đồng ý và bảo làm ở あそこ. Từ điển phải dùng tại đây (câu 4), cà phê bị từ chối (câu 6).",
+          "explanationVi": "Mai xin sao chụp tài liệu, nhân viên đáp はい、いいですよ rồi bảo あそこで コピーしてください (sao chụp ở đằng kia). Từ điển phải dùng tại chỗ, cà phê không được uống ở đây.",
           "evidenceSentenceIds": [
             "l15-toshokan-1",
             "l15-toshokan-2"
@@ -17512,7 +17512,7 @@
             }
           ],
           "correctOptionId": "l15-toshokan-q2-c",
-          "explanationVi": "Câu 4 mở đầu bằng すみません trước khi bảo dùng từ điển tại chỗ. Việc cà phê bị từ chối bằng いいえ (câu 6); sao chụp được đồng ý (câu 2).",
+          "explanationVi": "Khi Mai xin mượn 辞書[じしょ] (từ điển), nhân viên mở lời すみません (xin lỗi) rồi bảo dùng tại đây. Uống cà phê bị từ chối bằng いいえ, còn sao chụp được đồng ý.",
           "evidenceSentenceIds": [
             "l15-toshokan-3",
             "l15-toshokan-4"
@@ -17536,7 +17536,7 @@
             }
           ],
           "correctOptionId": "l15-toshokan-q3-a",
-          "explanationVi": "Câu 6: 飲み物は ロビーで お願いします. あそこ là chỗ sao chụp (câu 2), ここ là chỗ vừa nói với cuốn từ điển (câu 4).",
+          "explanationVi": "Nhân viên nói 飲[の]み 物[もの]は ロビーで お願[ねが]いします (đồ uống xin dùng ở sảnh). あそこ (đằng kia) là chỗ sao chụp, ここ (ở đây) là chỗ dùng từ điển và cấm uống.",
           "evidenceSentenceIds": [
             "l15-toshokan-6"
           ]
@@ -18811,7 +18811,7 @@
             }
           ],
           "correctOptionId": "l16-atm-q1-b",
-          "explanationVi": "Mai hỏi 確認ボタンも 押しますか (câu 6) sau khi đã bấm mã số và số tiền theo lời dặn ở câu 5.",
+          "explanationVi": "Sau khi bấm mã số và số tiền theo lời dặn, Mai hỏi thêm 確認[かくにん]ボタンも 押[お]しますか (có bấm nút xác nhận không?). Hai nút kia nhân viên đã dặn trước đó.",
           "evidenceSentenceIds": [
             "l16-atm-5",
             "l16-atm-6"
@@ -18835,7 +18835,7 @@
             }
           ],
           "correctOptionId": "l16-atm-q2-c",
-          "explanationVi": "Câu 5: 暗証番号を 押して、金額を 押してください. Cho thẻ vào là bước đầu (câu 3); bấm nút xác nhận là bước cuối (câu 7).",
+          "explanationVi": "Nhân viên dặn 暗証番号[あんしょうばんごう]を 押[お]して、 金額[きんがく]を 押[お]してください (bấm mã số rồi bấm số tiền). Cho thẻ là bước đầu, bấm xác nhận là bước sau cùng.",
           "evidenceSentenceIds": [
             "l16-atm-5"
           ]
@@ -18858,7 +18858,7 @@
             }
           ],
           "correctOptionId": "l16-atm-q3-c",
-          "explanationVi": "お金が 出ました (câu 8) đến sau 金額を 確認して、ボタンを 押してください (câu 7). Cho thẻ (câu 3–4) và bấm số tiền (câu 5–6) là các bước trước đó.",
+          "explanationVi": "Nghe dặn 金額[きんがく]を 確認[かくにん]して、 ボタンを 押[お]してください (xác nhận số tiền rồi bấm nút), Mai báo お 金[かね]が 出[で]ました (tiền ra rồi). Cho thẻ, bấm số tiền ở trước.",
           "evidenceSentenceIds": [
             "l16-atm-7",
             "l16-atm-8"
@@ -20095,7 +20095,7 @@
             }
           ],
           "correctOptionId": "l17-repooto-q1-a",
-          "explanationVi": "Câu 4: ノートは 出さなくても いいです. Từ điển phải mang (câu 6), báo cáo phải nộp trước thứ sáu (câu 2).",
+          "explanationVi": "Thầy Mori nói ノートは 出[だ]さなくても いいです (vở ghi không cần nộp). Còn レポート (báo cáo) phải nộp trước thứ sáu và 辞書[じしょ] (từ điển) phải mang đến.",
           "evidenceSentenceIds": [
             "l17-repooto-3",
             "l17-repooto-4"
@@ -20119,7 +20119,7 @@
             }
           ],
           "correctOptionId": "l17-repooto-q2-c",
-          "explanationVi": "Câu 6 đáp いいえ、辞書は 持って 来なければ なりません. Không cần nộp vở ghi là đáp án của câu hỏi khác (câu 4).",
+          "explanationVi": "Thầy Mori đáp いいえ、 辞書[じしょ]は 持[も]って 来[こ]なければ なりません (không, phải mang từ điển đến). Chuyện không cần nộp vở là lời đáp về ノート trước đó.",
           "evidenceSentenceIds": [
             "l17-repooto-5",
             "l17-repooto-6"
@@ -20143,7 +20143,7 @@
             }
           ],
           "correctOptionId": "l17-repooto-q3-c",
-          "explanationVi": "Câu 2: 金曜日までに 出してください。名前を 忘れないでください. Dặn mang từ điển (câu 6) và đừng lo (câu 8) ở lượt nói khác, đến sau.",
+          "explanationVi": "Cùng lượt báo hạn 金曜日[きんようび]までに (trước thứ sáu), thầy dặn 名前[なまえ]を 忘[わす]れないでください (đừng quên ghi tên). Dặn mang từ điển và đừng lo ở các lượt sau.",
           "evidenceSentenceIds": [
             "l17-repooto-2"
           ]
@@ -21575,7 +21575,7 @@
             }
           ],
           "correctOptionId": "l18-yoyaku-q1-c",
-          "explanationVi": "Câu 8 Mai nói じゃ、あした お願いします: nhờ nhà hàng cho ngày mai. Hỏi trả tiền mặt là câu 6; nói số người và giờ là câu 4.",
+          "explanationVi": "Lúc kết thúc cuộc gọi, Mai nói じゃ、 あした お 願[ねが]いします (vậy mai nhờ nhà hàng nhé). Số người, giờ đặt và chuyện trả tiền mặt đều đã trao đổi trước đó.",
           "evidenceSentenceIds": [
             "l18-yoyaku-8"
           ]
@@ -21598,7 +21598,7 @@
             }
           ],
           "correctOptionId": "l18-yoyaku-q2-a",
-          "explanationVi": "Câu 5 nhân viên nói インターネットでも 予約する ことが できますよ, rồi Mai mới hỏi 現金で 払う (câu 6); chuyện thẻ nói sau (câu 7), chuyện mấy người nói trước (câu 3).",
+          "explanationVi": "Nhân viên nói インターネットでも 予約[よやく]する ことが できますよ (cũng đặt qua mạng được) rồi Mai mới hỏi trả tiền mặt. Hỏi mấy người nói trước, chuyện dùng thẻ nói sau.",
           "evidenceSentenceIds": [
             "l18-yoyaku-5",
             "l18-yoyaku-6"
@@ -21622,7 +21622,7 @@
             }
           ],
           "correctOptionId": "l18-yoyaku-q3-b",
-          "explanationVi": "Mai mở đầu bằng あしたの 晩、予約する ことが できますか (câu 2). Hỏi tiền mặt (câu 6) đến sau; chuyện đặt qua mạng là nhân viên nói (câu 5).",
+          "explanationVi": "Mai mở lời hỏi あしたの 晩[ばん]、 予約[よやく]する ことが できますか (tối mai đặt bàn được không?). Tiền mặt Mai hỏi sau, còn đặt qua mạng là nhân viên tự giới thiệu.",
           "evidenceSentenceIds": [
             "l18-yoyaku-2"
           ]
@@ -23043,7 +23043,7 @@
             }
           ],
           "correctOptionId": "l19-yama-q1-b",
-          "explanationVi": "Câu 7: ジョギングを して いますから、体が 強く なりました. Chưa leo lần nào (câu 2) và xin xem ảnh (câu 8) là lời Mai nhưng không phải lý do được nêu.",
+          "explanationVi": "Thầy Mori nói ジョギングを して いますから、 体[からだ]が 強[つよ]く なりましたね (chạy bộ nên khỏe lên rồi). Chưa leo lần nào và xin xem ảnh không phải lý do thầy nêu.",
           "evidenceSentenceIds": [
             "l19-yama-7"
           ]
@@ -23066,7 +23066,7 @@
             }
           ],
           "correctOptionId": "l19-yama-q2-b",
-          "explanationVi": "Câu 4 Mai hỏi 山で 何を しましたか, câu 5 đáp 写真を 撮ったり、お茶を 飲んだり. Chạy bộ là việc của Mai (câu 7); trọ khách sạn Mori kể trước đó, ở câu 3, không nằm trong câu trả lời.",
+          "explanationVi": "Thầy Mori đáp 写真[しゃしん]を 撮[と]ったり、 お 茶[ちゃ]を 飲[の]んだり しました (như chụp ảnh, uống trà). Trọ khách sạn thầy kể trước đó, còn chạy bộ là việc của Mai.",
           "evidenceSentenceIds": [
             "l19-yama-4",
             "l19-yama-5"
@@ -23090,7 +23090,7 @@
             }
           ],
           "correctOptionId": "l19-yama-q3-c",
-          "explanationVi": "Câu 8: 山の 写真を また 見せてください. Khách sạn (câu 3) và uống trà (câu 5) là chuyện Mori kể, Mai không nhắc lại.",
+          "explanationVi": "Ở lời kết, Mai nói 山[やま]の 写真[しゃしん]を また 見[み]せてください (thầy lại cho em xem ảnh núi nhé). Khách sạn và uống trà là chuyện thầy kể, Mai không nhắc lại.",
           "evidenceSentenceIds": [
             "l19-yama-8"
           ]
@@ -24995,7 +24995,7 @@
             }
           ],
           "correctOptionId": "l20-tomodachi-q1-a",
-          "explanationVi": "Câu 4 Mai chọn すしが いい, câu 5 bạn chốt すしを 食べに 行く. Cà ri bị loại vì hôm qua đã ăn (câu 4); câu 3 mới chỉ đưa ra hai lựa chọn.",
+          "explanationVi": "Mai chọn すしが いい (sushi đi) và bạn chốt すしを 食[た]べに 行[い]く？ (đi ăn sushi nhé?). カレー (cà ri) bị loại vì Mai nói きのう 食[た]べた (hôm qua ăn rồi).",
           "evidenceSentenceIds": [
             "l20-tomodachi-4",
             "l20-tomodachi-5"
@@ -25019,7 +25019,7 @@
             }
           ],
           "correctOptionId": "l20-tomodachi-q2-a",
-          "explanationVi": "Câu 7 người bạn đoán あの 赤い 店, câu 8 Mai đính chính あの 白い 店. Quán màu trắng là điều Mai nói (câu 8), còn câu 6 chỉ nói chung あっちの 店.",
+          "explanationVi": "Người bạn đoán あの 赤[あか]い 店[みせ]？ (quán đỏ kia à?) nhưng Mai phủ nhận ううん rồi sửa là あの 白[しろ]い 店[みせ] (quán trắng). あっちの 店[みせ] là lời Mai gợi trước đó.",
           "evidenceSentenceIds": [
             "l20-tomodachi-7",
             "l20-tomodachi-8"
@@ -25043,7 +25043,7 @@
             }
           ],
           "correctOptionId": "l20-tomodachi-q3-c",
-          "explanationVi": "Câu 7 hỏi どれ？ ngay sau あっちの 店 (câu 6). Sushi hay cà ri là câu 3; hỏi có rảnh là câu 1.",
+          "explanationVi": "Mai vừa khen あっちの 店[みせ]が おいしいよ (quán đằng kia ngon), người bạn hỏi ngay どれ？ (quán nào?) để hỏi rõ quán. Chuyện rảnh và chọn món đã xong từ trước.",
           "evidenceSentenceIds": [
             "l20-tomodachi-6",
             "l20-tomodachi-7"
@@ -26598,7 +26598,7 @@
             }
           ],
           "correctOptionId": "l21-iken-q1-b",
-          "explanationVi": "Câu 5: 毎日 少し 日本語で 話してください. 毎日 勉強します ở câu 6 là lời hứa của Mai; dùng ở công ty là chuyện Tanaka (câu 4).",
+          "explanationVi": "Thầy Mori khuyên 毎日[まいにち] 少[すこ]し 日本語[にほんご]で 話[はな]してくださいね (mỗi ngày nói tiếng Nhật một chút). Học mỗi ngày là lời Mai hứa, dùng ở công ty là anh Tanaka.",
           "evidenceSentenceIds": [
             "l21-iken-5"
           ]
@@ -26621,7 +26621,7 @@
             }
           ],
           "correctOptionId": "l21-iken-q2-b",
-          "explanationVi": "Câu 4: 田中さんも 会社で 日本語を 使う, nối với câu 3 (仕事にも 役に 立つ). Khó nhưng thú vị là câu 2; nói mỗi ngày là câu 5, đến sau.",
+          "explanationVi": "Thầy vừa nói 仕事[しごと]にも 役[やく]に 立[た]つ (có ích cho công việc), Mai tiếp lời 田中[たなか]さんも 会社[かいしゃ]で 日本語[にほんご]を 使[つか]う (cũng dùng ở công ty) để bổ sung ý này.",
           "evidenceSentenceIds": [
             "l21-iken-3",
             "l21-iken-4"
@@ -26645,7 +26645,7 @@
             }
           ],
           "correctOptionId": "l21-iken-q3-c",
-          "explanationVi": "Câu 6: これからも 毎日 勉強します. Nói tiếng Nhật một chút là lời dặn (câu 5), dùng ở công ty là chuyện Tanaka (câu 4).",
+          "explanationVi": "Mai kết lời bằng これからも 毎日[まいにち] 勉強[べんきょう]します (từ nay em sẽ tiếp tục học mỗi ngày). Nói một chút mỗi ngày là lời thầy khuyên, dùng ở công ty là anh Tanaka.",
           "evidenceSentenceIds": [
             "l21-iken-6"
           ]
@@ -27969,7 +27969,7 @@
             }
           ],
           "correctOptionId": "l22-heya-q1-a",
-          "explanationVi": "Mai nói 友達は 大学に 近い 部屋が いいと 言っています (câu 2): yêu cầu này là của bạn Mai. Mai chỉ xin thời gian xem phòng (câu 4); nhân viên giới thiệu phòng có bếp rộng (câu 3).",
+          "explanationVi": "Mai nói 友達[ともだち]は 大学[だいがく]に 近[ちか]い 部屋[へや]が いいと 言[い]っています (bạn tôi muốn phòng gần trường đại học), nên là bạn của Mai, không phải Mai hay nhân viên.",
           "evidenceSentenceIds": [
             "l22-heya-2"
           ]
@@ -27992,7 +27992,7 @@
             }
           ],
           "correctOptionId": "l22-heya-q2-b",
-          "explanationVi": "Sau lượt nói đầu tiên của Mai (câu 2), nhân viên nói こちらは どうですか。台所が 広い 部屋です (câu 3). Hỏi muốn tìm phòng thế nào là câu mở đầu (câu 1); đề nghị đi xem ngay là câu 5, sau khi Mai hỏi thời gian.",
+          "explanationVi": "Nghe Mai nêu yêu cầu, nhân viên giới thiệu 台所[だいどころ]が 広[ひろ]い 部屋[へや]です (phòng có bếp rộng). Hỏi nhu cầu là lúc mở đầu; rủ đi xem ngay đến sau khi Mai hỏi có thời gian xem phòng không.",
           "evidenceSentenceIds": [
             "l22-heya-2",
             "l22-heya-3"
@@ -28016,7 +28016,7 @@
             }
           ],
           "correctOptionId": "l22-heya-q3-b",
-          "explanationVi": "Mai hỏi 部屋を 見る 時間は ありますか (câu 4). Chuyện gần trường đại học là lời Mai nói trước (câu 2) và chuyện bếp rộng là lời nhân viên (câu 3); Mai không hỏi hai điều đó.",
+          "explanationVi": "Mai hỏi 部屋[へや]を 見[み]る 時間[じかん]は ありますか (có thời gian xem phòng không?). Chuyện gần trường Mai đã nêu trước, còn bếp rộng là lời nhân viên tự giới thiệu.",
           "evidenceSentenceIds": [
             "l22-heya-4"
           ]
@@ -29441,7 +29441,7 @@
             }
           ],
           "correctOptionId": "l23-michi-q1-b",
-          "explanationVi": "Câu 6: 大きい 建物が あります。それが 美術館です. Cầu ở câu 4, ga tiếp theo ở câu 2.",
+          "explanationVi": "Nhân viên nói 左[ひだり]に 大[おお]きい 建物[たてもの]が あります (bên trái có tòa nhà lớn) rồi nối それが 美術館[びじゅつかん]です, nên それ chỉ tòa nhà lớn, không phải cầu hay ga.",
           "evidenceSentenceIds": [
             "l23-michi-6"
           ]
@@ -29464,7 +29464,7 @@
             }
           ],
           "correctOptionId": "l23-michi-q2-a",
-          "explanationVi": "Câu 6: 左に 大きい 建物が あります. Bên phải là hướng rẽ (câu 4); trước ga là chỗ có cây cầu (câu 4).",
+          "explanationVi": "Nhân viên chỉ 少[すこ]し 歩[ある]くと、 左[ひだり]に 大[おお]きい 建物[たてもの]が あります (tòa nhà lớn bên trái). 右[みぎ] (phải) là hướng rẽ, 駅[えき]の 前[まえ] (trước ga) là cây cầu.",
           "evidenceSentenceIds": [
             "l23-michi-6"
           ]
@@ -29487,7 +29487,7 @@
             }
           ],
           "correctOptionId": "l23-michi-q3-b",
-          "explanationVi": "Câu 3: 電車を 降りたとき、どちらへ 行きますか. Xác nhận 右ですね (câu 5) và lời cảm ơn (câu 7) đến sau.",
+          "explanationVi": "Nghe bảo xuống ga kế, Mai hỏi 電車[でんしゃ]を 降[お]りたとき、 どちらへ 行[い]きますか (xuống tàu thì đi phía nào?). Xác nhận 右[みぎ]ですね và lời cảm ơn đều nói sau đó.",
           "evidenceSentenceIds": [
             "l23-michi-2",
             "l23-michi-3"
@@ -31224,7 +31224,7 @@
             }
           ],
           "correctOptionId": "l24-junbi-q1-c",
-          "explanationVi": "Câu 4: 友達に 買って もらった. Ookawa làm đồ ăn (câu 2), còn Mai dọn phòng (câu 4).",
+          "explanationVi": "Anh Tanaka hỏi 飲[の]み 物[もの]は？ (đồ uống thì sao?), Mai đáp 友達[ともだち]に 買[か]って もらった (nhờ bạn mua giúp). Chị Ookawa nấu ăn, còn Mai dọn phòng.",
           "evidenceSentenceIds": [
             "l24-junbi-3",
             "l24-junbi-4"
@@ -31248,7 +31248,7 @@
             }
           ],
           "correctOptionId": "l24-junbi-q2-a",
-          "explanationVi": "Câu 4: 私は 部屋を 掃除したよ. Đồ ăn do Ookawa làm (câu 2), đồ uống nhờ bạn mua (câu 4).",
+          "explanationVi": "Mai nói 私[わたし]は 部屋[へや]を 掃除[そうじ]したよ (em dọn phòng). Đồ ăn (料理[りょうり]) chị Ookawa làm giúp, đồ uống Mai nhờ bạn (友達[ともだち]) mua.",
           "evidenceSentenceIds": [
             "l24-junbi-4"
           ]
@@ -31271,7 +31271,7 @@
             }
           ],
           "correctOptionId": "l24-junbi-q3-a",
-          "explanationVi": "Câu 6: 荷物が 多かったから、持って いって あげた. Đồ ăn do Ookawa làm (câu 2), đồ uống nhờ bạn mua (câu 4).",
+          "explanationVi": "Mai kể 大川[おおかわ]さんは 荷物[にもつ]が 多[おお]かったから (nhiều đồ đạc/hành lý) nên Mai mang giúp về phòng. Đồ ăn và đồ uống là phần chuẩn bị cho bữa tiệc.",
           "evidenceSentenceIds": [
             "l24-junbi-6"
           ]
@@ -32738,7 +32738,7 @@
             }
           ],
           "correctOptionId": "l25-denwa-q1-c",
-          "explanationVi": "Tanaka nói 駅に 着いたら、電話するね (câu 2). Trời mưa là điều kiện của lời dặn đợi trong ga (câu 3); đi xem phim là đề nghị của Mai nếu mưa (câu 5).",
+          "explanationVi": "Anh Tanaka nói 駅[えき]に 着[つ]いたら、 電話[でんわ]するね (đến ga anh sẽ gọi). Trời mưa là điều kiện để đợi trong ga hay đi xem phim, không phải lúc gọi điện.",
           "evidenceSentenceIds": [
             "l25-denwa-2"
           ]
@@ -32761,7 +32761,7 @@
             }
           ],
           "correctOptionId": "l25-denwa-q2-b",
-          "explanationVi": "Tanaka nói 電車の 中だよ (câu 2). Trong nhà ga là chỗ Mai dặn đợi nếu trời mưa (câu 3); công viên là nơi hai người dự định đi (câu 4).",
+          "explanationVi": "Anh Tanaka đáp 電車[でんしゃ]の 中[なか]だよ (anh đang trên tàu). 駅[えき]の 中[なか] (trong ga) là chỗ hẹn đợi nếu mưa, 公園[こうえん] (công viên) là nơi định đi.",
           "evidenceSentenceIds": [
             "l25-denwa-2"
           ]
@@ -32784,7 +32784,7 @@
             }
           ],
           "correctOptionId": "l25-denwa-q3-a",
-          "explanationVi": "Mai đề nghị 雨だったら、映画を 見に 行かない？ (câu 5) và Tanaka đồng ý いいね (câu 6). Đợi trong ga là lời dặn ở câu 3; gọi điện là việc làm khi đến ga (câu 2).",
+          "explanationVi": "Khi anh Tanaka hỏi có ra công viên không, Mai gợi ý 雨[あめ]だったら、 映画[えいが]を 見[み]に 行[い]かない？ (đi xem phim) và anh đồng ý いいね. Đợi ở ga chỉ là lúc chờ nhau.",
           "evidenceSentenceIds": [
             "l25-denwa-5",
             "l25-denwa-6"
@@ -34276,7 +34276,7 @@
             }
           ],
           "correctOptionId": "q1-a",
-          "explanationVi": "Câu 5: 今日は 三万円を 押して — hôm nay chọn 30.000 yên; 10.000 yên và 20.000 yên chỉ là các nút có sẵn (câu 4).",
+          "explanationVi": "Bài ghi 今日[きょう]は 三万円[さんまんえん]を 押[お]して (hôm nay nhấn 30.000 yên). 一万円[いちまんえん] và 二万円[にまんえん] chỉ là các nút có sẵn trên máy.",
           "evidenceSentenceIds": [
             "p-atm-steps-5"
           ]
@@ -34299,7 +34299,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 10: 四時から 五時まで ATMは 休みです — máy bắt đầu nghỉ từ 4 giờ; 5 giờ là lúc nghỉ xong (câu 10), 7 giờ là giờ ngừng dùng cả ngày (câu 9).",
+          "explanationVi": "Bài ghi 四時[よじ]から 五時[ごじ]まで ATMは 休[やす]みです (nghỉ từ 4 giờ đến 5 giờ), nên bắt đầu nghỉ lúc 4 giờ. 5 giờ là lúc nghỉ xong, 7 giờ là hết giờ dùng.",
           "evidenceSentenceIds": [
             "p-atm-steps-10"
           ]
@@ -34322,7 +34322,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 9: 九時から 七時まで — dùng được từ 9 giờ đến 7 giờ; 4 giờ là lúc máy bắt đầu nghỉ (câu 10).",
+          "explanationVi": "Bài ghi ATMは 毎日[まいにち] 九時[くじ]から 七時[しちじ]までです (mỗi ngày từ 9 giờ đến 7 giờ). 9 giờ là giờ bắt đầu dùng, còn 4 giờ là lúc máy nghỉ giữa giờ.",
           "evidenceSentenceIds": [
             "p-atm-steps-9"
           ]
@@ -35916,7 +35916,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 5: 店の 後ろに 桜の 木が あります — cây anh đào ở phía sau quán; chiếc bàn ở trước cửa sổ (câu 4), quán nằm cạnh công viên (câu 2).",
+          "explanationVi": "Bài ghi 店[みせ]の 後[うし]ろに 桜[さくら]の 木[き]が あります (phía sau quán có cây anh đào). 窓[まど]の 前[まえ] (trước cửa sổ) có bàn, còn 公園[こうえん]の 隣[となり] là vị trí quán.",
           "evidenceSentenceIds": [
             "p-cafe-flyer-5"
           ]
@@ -35939,7 +35939,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 6, 7, 8: cà phê 350 yên, bánh mì 280 yên, nước trái cây 420 yên; nước trái cây quá 400 yên, còn trong hai món mua được thì cà phê đắt hơn bánh mì.",
+          "explanationVi": "コーヒーは 三百五十円[さんびゃくごじゅうえん]です (cà phê 350 yên), đắt hơn bánh mì (280 yên) mà vẫn dưới 400 yên. Nước trái cây 420 yên nên Mai không đủ tiền.",
           "evidenceSentenceIds": [
             "p-cafe-flyer-6",
             "p-cafe-flyer-7",
@@ -35964,7 +35964,7 @@
             }
           ],
           "correctOptionId": "q3-c",
-          "explanationVi": "Câu 9: 二時半から おいしい パンが あります — từ 2 giờ rưỡi có bánh mì; 9 giờ rưỡi là giờ mở cửa và 5 giờ rưỡi là giờ đóng cửa (câu 10).",
+          "explanationVi": "Bài ghi 二時半[にじはん]から おいしい パンが あります (từ 2 giờ rưỡi có bánh mì ngon). 九時半[くじはん] (9 giờ rưỡi) là giờ mở cửa và 五時半[ごじはん] (5 giờ rưỡi) là giờ đóng.",
           "evidenceSentenceIds": [
             "p-cafe-flyer-9"
           ]
@@ -37506,7 +37506,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 5: 事務所は 地下です — văn phòng ở tầng hầm; tầng ba là phòng học (câu 4), tầng hai là nhà ăn (câu 6).",
+          "explanationVi": "Mai ghi 事務所[じむしょ]は 地下[ちか]です (văn phòng ở tầng hầm). 三階[さんがい] (tầng ba) là phòng học và 二階[にかい] (tầng hai) là nhà ăn.",
           "evidenceSentenceIds": [
             "p-campus-note-5"
           ]
@@ -37529,7 +37529,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 9: cà phê ở máy bán hàng giá 140 yên, không quá 150 yên; cà phê ở nhà ăn giá 180 yên (câu 7) và sô-cô-la ở nhà ăn giá 160 yên (câu 8) đều quá 150 yên.",
+          "explanationVi": "自動販売機[じどうはんばいき]の コーヒーは 百四十円[ひゃくよんじゅうえん]です (cà phê máy bán hàng 140 yên), dưới 150 yên. Cà phê (180 yên) và sô-cô-la nhà ăn (160 yên) đều vượt tiền.",
           "evidenceSentenceIds": [
             "p-campus-note-9"
           ]
@@ -37552,7 +37552,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 6: nhà ăn ở tầng hai nên Mai bắt đầu từ tầng hai; tầng hầm là văn phòng (câu 5), tầng ba là phòng học (câu 4), nơi Mai đi đến.",
+          "explanationVi": "Mai ghi 食堂[しょくどう]は 二階[にかい]です (nhà ăn ở tầng hai) nên Mai đi từ tầng hai. 地下[ちか] (tầng hầm) là văn phòng, còn 三階[さんがい] (tầng ba) là nơi Mai lên tới.",
           "evidenceSentenceIds": [
             "p-campus-note-6"
           ]
@@ -38663,7 +38663,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 5–6: 野菜も おいしかったです; 野菜が 四百円 — rau ngon và 400 yên, vừa túi tiền 500 yên; cá ngon nhưng 600 yên, vượt ngân sách (câu 4, 6); thịt 500 yên vừa túi tiền nhưng không ngon lắm (câu 4, 6).",
+          "explanationVi": "Người viết khen 野菜[やさい]も おいしかったです (rau cũng ngon) và giá 四百円[よんひゃくえん] (400 yên). Cá ngon nhưng 600 yên, vượt 500 yên; thịt 500 yên nhưng không ngon lắm.",
           "evidenceSentenceIds": [
             "p-canteen-review-5",
             "p-canteen-review-6"
@@ -38687,7 +38687,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 6: 魚が 六百円、肉が 五百円、野菜が 四百円 — cá + rau = 600 + 400 = 1000 yên, vừa đúng; cá + thịt = 1100 yên, vượt 1000 yên; thịt + rau = 900 yên, còn dư 100 yên.",
+          "explanationVi": "魚[さかな]が 六百円[ろっぴゃくえん] (600 yên) cộng 野菜[やさい]が 四百円[よんひゃくえん] (400 yên) vừa tròn 1000 yên. Cá với thịt là 1100 yên, thịt với rau chỉ 900 yên.",
           "evidenceSentenceIds": [
             "p-canteen-review-6"
           ]
@@ -38710,7 +38710,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 9: 野菜を ぜひ 食べて ください — dặn ăn thử rau; tối thứ sáu là lúc quán đông (câu 7), đi cùng bạn là điều người viết muốn làm tuần sau (câu 8).",
+          "explanationVi": "Người viết dặn 野菜[やさい]を ぜひ 食[た]べて ください (nhất định hãy ăn thử rau). Tối thứ sáu chỉ nói quán đông, còn đi cùng bạn là dự định của người viết.",
           "evidenceSentenceIds": [
             "p-canteen-review-9"
           ]
@@ -40588,7 +40588,7 @@
             }
           ],
           "correctOptionId": "q1-a",
-          "explanationVi": "Câu 3: ピアノは 日曜日の 午後に、友達と いっしょに 弾きます — chơi piano chiều Chủ nhật; tối thứ bảy là lúc hát (câu 5), mỗi sáng trước khi đến trường là lúc viết nhật ký (câu 2).",
+          "explanationVi": "Người viết nói ピアノは 日曜日[にちようび]の 午後[ごご]に (piano vào chiều Chủ nhật). Tối thứ bảy để hát, còn mỗi sáng trước khi đến trường để viết nhật ký.",
           "evidenceSentenceIds": [
             "p-club-qa-3"
           ]
@@ -40611,7 +40611,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 2: 毎朝、学校へ 行く まえに 書きます — viết nhật ký mỗi sáng trước khi đến trường; chiều Chủ nhật chơi piano (câu 3), tối thứ bảy hát (câu 5).",
+          "explanationVi": "Người viết kể 毎朝[まいあさ]、 学校[がっこう]へ 行[い]く まえに 書[か]きます (viết mỗi sáng trước khi đến trường). Chiều Chủ nhật chơi piano, tối thứ bảy hát.",
           "evidenceSentenceIds": [
             "p-club-qa-2"
           ]
@@ -40634,7 +40634,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 3: ピアノは 日曜日の 午後に、友達と いっしょに 弾きます — chỉ chơi piano được bài nói rõ là làm cùng bạn bè; hát (câu 5) và viết nhật ký (câu 1–2) không nêu người làm cùng.",
+          "explanationVi": "Người viết kể chơi piano 友達[ともだち]と いっしょに 弾[ひ]きます (chơi cùng bạn bè). Khi kể chuyện hát và viết nhật ký, bài không nói làm cùng ai.",
           "evidenceSentenceIds": [
             "p-club-qa-3"
           ]
@@ -42042,7 +42042,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 2: 駅の 前に 銀行が あります — trước ga là ngân hàng; bưu điện cạnh ngân hàng (câu 3), công viên bên phải bưu điện (câu 4).",
+          "explanationVi": "Người viết ghi 駅[えき]の 前[まえ]に 銀行[ぎんこう]が あります (trước ga có ngân hàng). 郵便局[ゆうびんきょく] (bưu điện) ở cạnh ngân hàng, 公園[こうえん] (công viên) bên phải bưu điện.",
           "evidenceSentenceIds": [
             "p-directions-home-2"
           ]
@@ -42065,7 +42065,7 @@
             }
           ],
           "correctOptionId": "q2-b",
-          "explanationVi": "Câu 8: ビルの 前に 自転車が 三台 あります — xe đạp ở trước tòa nhà; trước ga là ngân hàng (câu 2), bên phải bưu điện là công viên (câu 4).",
+          "explanationVi": "Người viết ghi ビルの 前[まえ]に 自転車[じてんしゃ]が 三台[さんだい] あります (trước tòa nhà có 3 xe đạp). Trước ga là ngân hàng, còn bên phải bưu điện là công viên.",
           "evidenceSentenceIds": [
             "p-directions-home-8"
           ]
@@ -42088,7 +42088,7 @@
             }
           ],
           "correctOptionId": "q3-b",
-          "explanationVi": "Câu 4–5: 郵便局の 右に 公園; 公園の 後ろに 喫茶店 — công viên bên phải bưu điện và quán cà phê ở phía sau nó; ngân hàng chỉ ở cạnh bưu điện (câu 3), tòa nhà cũ ở bên trái quán cà phê (câu 6).",
+          "explanationVi": "Người viết ghi 郵便局[ゆうびんきょく]の 右[みぎ]に 公園[こうえん] (bên phải bưu điện có công viên), sau nó là quán cà phê (公園[こうえん]の 後[うし]ろに). Ngân hàng và tòa nhà cũ ở chỗ khác.",
           "evidenceSentenceIds": [
             "p-directions-home-4",
             "p-directions-home-5"
@@ -43673,7 +43673,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 3: テレビは 日曜日の 午後に あげます — muốn nhận ti vi thì đến chiều Chủ nhật; sáng thứ bảy là lúc tặng xe đạp, không phải ti vi (câu 3); tối thứ sáu là lúc mời đến phòng uống trà (câu 7), không phải lúc tặng đồ.",
+          "explanationVi": "Người viết ghi テレビは 日曜日[にちようび]の 午後[ごご]に あげます (ti vi tặng chiều Chủ nhật). Sáng thứ bảy tặng xe đạp, tối thứ sáu tuần này là buổi mời uống trà.",
           "evidenceSentenceIds": [
             "p-dorm-giveaway-3"
           ]
@@ -43696,7 +43696,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 5: テレビは 小さいですが、きれいです — ti vi nhỏ nhưng đẹp; xe đạp được nói là cũ nhưng rất tiện (câu 4), còn phòng của người viết chỉ được nói là ở tầng hai (câu 6).",
+          "explanationVi": "Người viết tả テレビは 小[ちい]さいですが、 きれいです (ti vi nhỏ nhưng đẹp). 自転車[じてんしゃ] (xe đạp) cũ nhưng tiện, còn phòng chỉ nói ở tầng hai.",
           "evidenceSentenceIds": [
             "p-dorm-giveaway-5"
           ]
@@ -43719,7 +43719,7 @@
             }
           ],
           "correctOptionId": "q3-c",
-          "explanationVi": "Câu 1: 来週の 金曜日に、国へ 帰ります — về nước vào thứ sáu tuần sau; thứ bảy tuần này là ngày tặng xe đạp (câu 2–3), tối thứ sáu tuần này là lúc mời đến phòng uống trà (câu 7).",
+          "explanationVi": "Người viết ghi 来週[らいしゅう]の 金曜日[きんようび]に、国[くに]へ 帰[かえ]ります (thứ sáu tuần sau về nước). Thứ bảy tuần này tặng xe đạp, tối thứ sáu tuần này mời uống trà.",
           "evidenceSentenceIds": [
             "p-dorm-giveaway-1"
           ]
@@ -45379,7 +45379,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 2: 二月に ベトナムへ 帰ります — tháng 2 về nước; tháng 4 là lúc Mai đến Nhật (câu 3), tháng 11 là lúc mời Mori sang (câu 7).",
+          "explanationVi": "Mai viết 二月[にがつ]に ベトナムへ 帰[かえ]ります (tháng 2 em về Việt Nam). 四月[しがつ] (tháng 4) là lúc Mai sang Nhật, 十一月[じゅういちがつ] (tháng 11) là lúc mời thầy sang chơi.",
           "evidenceSentenceIds": [
             "p-farewell-card-2"
           ]
@@ -45402,7 +45402,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 7: 十一月に ベトナムへ 来てください — mời sang vào tháng 11; tháng 2 là lúc Mai về nước (câu 2), tháng 4 là lúc Mai đến Nhật (câu 3).",
+          "explanationVi": "Mai viết 十一月[じゅういちがつ]に ベトナムへ 来[き]てください (tháng 11 thầy hãy đến Việt Nam). Tháng 2 là lúc Mai về nước, tháng 4 là lúc Mai đến Nhật.",
           "evidenceSentenceIds": [
             "p-farewell-card-7"
           ]
@@ -45425,7 +45425,7 @@
             }
           ],
           "correctOptionId": "q3-c",
-          "explanationVi": "Câu 3 và 2: Mai đến Nhật tháng 4 năm ngoái (去年の 四月に 来ました) và về nước tháng 2 (二月に 帰ります); tháng 11 chỉ là lúc mời Mori sang (câu 7).",
+          "explanationVi": "Mai đến Nhật 去年[きょねん]の 四月[しがつ]に (tháng 4 năm ngoái) và về nước 二月[にがつ]に (tháng 2). 十一月[じゅういちがつ] (tháng 11) chỉ là tháng mời thầy sang Việt Nam.",
           "evidenceSentenceIds": [
             "p-farewell-card-2",
             "p-farewell-card-3"
@@ -47083,7 +47083,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 4: 春は 友達と すき焼きを 食べました — ăn sukiyaki vào mùa xuân; mùa thu ăn sushi (câu 6), mùa đông ăn tempura (câu 7).",
+          "explanationVi": "Người viết kể 春[はる]は 友達[ともだち]と すき 焼[や]きを 食[た]べました (mùa xuân ăn sukiyaki với bạn). 秋[あき] (mùa thu) ăn sushi, 冬[ふゆ] (mùa đông) ăn tempura.",
           "evidenceSentenceIds": [
             "p-first-snow-4"
           ]
@@ -47106,7 +47106,7 @@
             }
           ],
           "correctOptionId": "q2-b",
-          "explanationVi": "Câu 8: 冬が いちばん 好きです — thích mùa đông nhất; mùa xuân và mùa thu chỉ là các mùa được nhắc khi kể chuyện ăn uống (câu 4, 6).",
+          "explanationVi": "Người viết nói 冬[ふゆ]が いちばん 好[す]きです (thích mùa đông nhất vì đồ ăn ngon). Mùa xuân và mùa thu chỉ được nhắc khi kể món đã ăn.",
           "evidenceSentenceIds": [
             "p-first-snow-8"
           ]
@@ -47129,7 +47129,7 @@
             }
           ],
           "correctOptionId": "q3-b",
-          "explanationVi": "Câu 8: thích mùa đông nhất; câu 7: mùa đông ăn tempura. Sukiyaki là mùa xuân (câu 4), sushi là mùa thu (câu 6).",
+          "explanationVi": "Mùa thích nhất là mùa đông (冬[ふゆ]が いちばん 好[す]きです), và 冬[ふゆ]は てんぷらを 食[た]べました (mùa đông ăn tempura). Sukiyaki ăn mùa xuân, sushi ăn mùa thu.",
           "evidenceSentenceIds": [
             "p-first-snow-7",
             "p-first-snow-8"
@@ -48694,7 +48694,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 5: 七時から 九時まで — hòa nhạc bắt đầu lúc 7 giờ và kết thúc lúc 9 giờ; 6 giờ rưỡi là giờ hẹn gặp ở trường đại học (câu 9).",
+          "explanationVi": "Người viết ghi コンサートは 七時[しちじ]から 九時[くじ]までです (từ 7 giờ đến 9 giờ), nên bắt đầu lúc 7 giờ. 9 giờ là lúc kết thúc, 6 giờ rưỡi là giờ hẹn gặp ở trường.",
           "evidenceSentenceIds": [
             "p-jazz-invitation-5"
           ]
@@ -48717,7 +48717,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 7: 一階は 千円、二階は 三千円、三階は 二千円 — với 2.500 yên không mua được tầng hai (3000 yên); trong hai tầng còn lại, tầng ba (2000 yên) đắt hơn tầng một (1000 yên).",
+          "explanationVi": "Bài ghi 三階[さんがい]は 二千円[にせんえん] (tầng ba 2.000 yên), đắt hơn tầng một (1.000 yên) mà vẫn đủ 2.500 yên. Tầng hai 3.000 yên nên không đủ tiền.",
           "evidenceSentenceIds": [
             "p-jazz-invitation-7"
           ]
@@ -48740,7 +48740,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 8: 土曜日は 用事が ありますか — câu hỏi ngay trước lời hẹn gặp (câu 9); hỏi thăm sức khỏe là câu đầu thư (câu 1), rủ đi cùng là câu 6.",
+          "explanationVi": "Ngay trước giờ hẹn 6 giờ rưỡi, người viết hỏi 土曜日[どようび]は 用事[ようじ]が ありますか (thứ bảy có việc bận không?). Hỏi khỏe và rủ đi cùng đều viết từ trước.",
           "evidenceSentenceIds": [
             "p-jazz-invitation-8"
           ]
@@ -50220,7 +50220,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 5: かばんの 中に 手紙が ありました — thư ở trong chiếc cặp đen (câu 4: cặp nằm cạnh hộp); trong hộp là chú mèo (câu 3), còn ký túc xá chỉ là nơi trước cửa có cái hộp (câu 1).",
+          "explanationVi": "Người viết kể かばんの 中[なか]に 手紙[てがみ]が ありました (trong cặp có thư), và cặp đó là 黒[くろ]い かばん (cặp màu đen). Trong hộp là chú mèo, còn ký túc xá là nơi có hộp.",
           "evidenceSentenceIds": [
             "p-kitten-box-4",
             "p-kitten-box-5"
@@ -50244,7 +50244,7 @@
             }
           ],
           "correctOptionId": "q2-b",
-          "explanationVi": "Câu 9: 友達は 九時に 来ました — bạn đến lúc 9 giờ; 7 giờ là lúc thấy cái hộp (câu 1), 8 giờ là lúc gọi điện (câu 7).",
+          "explanationVi": "Người viết kể 友達[ともだち]は 九時[くじ]に 来[き]ました (bạn đến lúc 9 giờ). 七時[しちじ] (7 giờ) là lúc thấy hộp, 八時[はちじ] (8 giờ) là lúc gọi điện cho bạn.",
           "evidenceSentenceIds": [
             "p-kitten-box-9"
           ]
@@ -50267,7 +50267,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 8: 友達の うちは 公園の 近くに あります — nhà bạn gần công viên; ký túc xá nằm cạnh nhà ga (câu 2), không phải nhà bạn.",
+          "explanationVi": "Người viết ghi 友達[ともだち]の うちは 公園[こうえん]の 近[ちか]くに あります (nhà bạn gần công viên). 駅[えき]の 隣[となり] (cạnh nhà ga) là vị trí của ký túc xá, không phải nhà bạn.",
           "evidenceSentenceIds": [
             "p-kitten-box-8"
           ]
@@ -51971,7 +51971,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 4: 夜 九時半から、ごはんを 食べては いけません — ăn cơm được làm lúc 8 giờ tối nhưng bị cấm từ 9 giờ rưỡi, tức lúc 10 giờ; nghe nhạc được phép không kèm giới hạn giờ (câu 3) nên lúc 10 giờ vẫn được; chụp ảnh bị cấm không kèm giờ nào (câu 5) nên lúc 8 giờ cũng không được.",
+          "explanationVi": "Bài ghi 夜[よる] 九時半[くじはん]から、 ごはんを 食[た]べては いけません (cấm ăn từ 9 giờ rưỡi tối), nên 8 giờ được còn 10 giờ cấm. Nhạc không giới hạn giờ, chụp ảnh bị cấm hẳn.",
           "evidenceSentenceIds": [
             "p-lobby-rules-4"
           ]
@@ -51994,7 +51994,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 1: 朝 七時から 夜 十一時までです — sảnh đóng lúc 11 giờ tối; 9 giờ rưỡi tối là mốc bắt đầu cấm ăn cơm (câu 4), 7 giờ sáng là giờ mở cửa (câu 1).",
+          "explanationVi": "Bài ghi ロビーは 朝[あさ] 七時[しちじ]から 夜[よる] 十一時[じゅういちじ]までです (từ 7 giờ sáng đến 11 giờ tối). 九時半[くじはん] (9 giờ rưỡi tối) là giờ bắt đầu cấm ăn.",
           "evidenceSentenceIds": [
             "p-lobby-rules-1"
           ]
@@ -52017,7 +52017,7 @@
             }
           ],
           "correctOptionId": "q3-b",
-          "explanationVi": "Câu 7: 電気を 消してください — người viết nhờ tắt đèn; điều hòa chỉ được phép bật (câu 6), nhạc chỉ được phép nghe (câu 3), không có lời nhờ tắt.",
+          "explanationVi": "Người viết nhờ 電気[でんき]を 消[け]してください (xin hãy tắt đèn). エアコン (điều hòa) chỉ nói được bật và 音楽[おんがく] (nhạc) chỉ nói được nghe, không có lời nhờ tắt.",
           "evidenceSentenceIds": [
             "p-lobby-rules-7"
           ]
@@ -53406,7 +53406,7 @@
             }
           ],
           "correctOptionId": "q1-a",
-          "explanationVi": "Câu 5: 野菜を 食べません — Tanaka không ăn rau; thịt và cá là món Tanaka ăn (câu 4, 6).",
+          "explanationVi": "Anh Tanaka nhắn 私[わたし]は 野菜[やさい]を 食[た]べません (anh không ăn rau). Còn 肉[にく]と 魚[さかな]を 食[た]べます (thịt và cá) là hai món anh ăn.",
           "evidenceSentenceIds": [
             "p-lunch-message-5"
           ]
@@ -53429,7 +53429,7 @@
             }
           ],
           "correctOptionId": "q2-b",
-          "explanationVi": "Câu 8: 二時に あの 店で 会いましょう — hẹn gặp lúc 2 giờ; 1 giờ là lúc Tanaka làm việc xong, 9 giờ là lúc bắt đầu làm (câu 7).",
+          "explanationVi": "Anh Tanaka hẹn 二時[にじ]に あの 店[みせ]で 会[あ]いましょう (gặp nhau ở quán lúc 2 giờ). 九時[くじ] (9 giờ) đến 一時[いちじ] (1 giờ) là giờ anh làm việc ở công ty.",
           "evidenceSentenceIds": [
             "p-lunch-message-8"
           ]
@@ -53452,7 +53452,7 @@
             }
           ],
           "correctOptionId": "q3-c",
-          "explanationVi": "Câu 8 và 9: あの 店で 会います, それから 駅へ 行きます — gặp ở quán kia trước rồi mới đến ga; quán kia cũng là nơi sẽ ăn thịt (câu 4), công ty là nơi Tanaka làm việc (câu 7) chứ không phải nơi hẹn gặp.",
+          "explanationVi": "Anh Tanaka hẹn あの 店[みせ]で 会[あ]いましょう (gặp ở quán kia) rồi それから、 駅[えき]へ 行[い]きましょう (sau đó đến ga). 会社[かいしゃ] (công ty) là chỗ anh làm việc trước đó.",
           "evidenceSentenceIds": [
             "p-lunch-message-8",
             "p-lunch-message-9"
@@ -54976,7 +54976,7 @@
             }
           ],
           "correctOptionId": "q1-a",
-          "explanationVi": "Câu 2: 友達と 電車で 山へ 行きます — đi tàu điện đến núi; xe buýt chỉ dùng để đến khách sạn (câu 6), đi bộ là cách lên phía trên núi (câu 4).",
+          "explanationVi": "Người viết ghi 友達[ともだち]と 電車[でんしゃ]で 山[やま]へ 行[い]きます (đi tàu điện đến núi). 歩[ある]いて (đi bộ) là cách leo lên núi, còn バス (xe buýt) dùng để đến khách sạn.",
           "evidenceSentenceIds": [
             "p-mountain-plan-2"
           ]
@@ -54999,7 +54999,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 6: 五時半に ホテルへ バスで 行きます — 5 giờ rưỡi là giờ họ đi đến khách sạn; 6 giờ là giờ dậy buổi sáng (câu 1), 11 giờ rưỡi là giờ ăn cơm trên núi (câu 5).",
+          "explanationVi": "Người viết ghi 五時半[ごじはん]に ホテルへ バスで 行[い]きます (5 giờ rưỡi đi xe buýt tới khách sạn). 6 giờ là giờ dậy, 11 giờ rưỡi là giờ ăn trên núi.",
           "evidenceSentenceIds": [
             "p-mountain-plan-6"
           ]
@@ -55022,7 +55022,7 @@
             }
           ],
           "correctOptionId": "q3-b",
-          "explanationVi": "Câu 1 và 5: Chủ nhật là ngày dậy sớm leo núi, ăn cơm và chụp ảnh trên núi; thứ bảy thời tiết xấu đi (câu 8), thứ hai là ngày đến trường (câu 10).",
+          "explanationVi": "Lịch leo núi và ごはんを 食[た]べたり、写真[しゃしん]を 撮[と]ったり đều của 日曜日[にちようび] (Chủ nhật). 土曜日[どようび] (thứ bảy) trời mưa nên nghỉ, 月曜日[げつようび] đi học.",
           "evidenceSentenceIds": [
             "p-mountain-plan-1",
             "p-mountain-plan-5"
@@ -56857,7 +56857,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 4: 日曜日は 五時半までです — Chủ nhật bảo tàng đóng lúc 5 giờ rưỡi; 4 giờ rưỡi là giờ đóng cửa các ngày khác (câu 4), 7 giờ rưỡi là lúc người viết đến nhà bạn (câu 9).",
+          "explanationVi": "Người viết ghi 日曜日[にちようび]は 五時半[ごじはん]までです (Chủ nhật mở đến 5 giờ rưỡi). 四時半[よじはん] (4 giờ rưỡi) là giờ ngày khác, 七時半[しちじはん] là giờ sang nhà bạn.",
           "evidenceSentenceIds": [
             "p-museum-diary-4"
           ]
@@ -56880,7 +56880,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 8: thứ ba cả hai đều nghỉ, và bảo tàng chỉ nghỉ thứ tư (câu 5) nên đi được; thứ hai cả hai đều đi học (câu 7), thứ tư bảo tàng nghỉ (câu 5).",
+          "explanationVi": "火曜日[かようび]は 友達[ともだち]も 私[わたし]も 休[やす]みです (thứ ba cả hai đều nghỉ) và bảo tàng chỉ nghỉ 水曜日[すいようび] (thứ tư). Còn 月曜日[げつようび] (thứ hai) cả hai đi học.",
           "evidenceSentenceIds": [
             "p-museum-diary-5",
             "p-museum-diary-8"
@@ -56904,7 +56904,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 9: 七時半に 友達の うちへ 行きます — đến nhà bạn lúc 7 giờ rưỡi; 4 giờ rưỡi là giờ bảo tàng đóng cửa ngày thường và 9 giờ là giờ mở cửa (câu 4).",
+          "explanationVi": "Người viết ghi 七時半[しちじはん]に 友達[ともだち]の うちへ 行[い]きます (7 giờ rưỡi đến nhà bạn). 九時[くじ] (9 giờ) và 四時半[よじはん] (4 giờ rưỡi) là giờ mở, đóng bảo tàng.",
           "evidenceSentenceIds": [
             "p-museum-diary-9"
           ]
@@ -58276,7 +58276,7 @@
             }
           ],
           "correctOptionId": "c",
-          "explanationVi": "Câu 5 nói trong tủ lạnh có trà và nước nhưng không có nước trái cây.",
+          "explanationVi": "Mai nhắn 冷蔵庫[れいぞうこ]に お 茶[ちゃ]と 水[みず]が ありますが、 ジュースは ありません (tủ lạnh có trà và nước nhưng không có nước trái cây).",
           "evidenceSentenceIds": [
             "p-party-message-5"
           ]
@@ -58299,7 +58299,7 @@
             }
           ],
           "correctOptionId": "b",
-          "explanationVi": "Câu 7 hẹn đến nhà lúc ba giờ. Hai giờ là giờ viết tin; năm giờ là giờ kết thúc buổi tiệc.",
+          "explanationVi": "Mai nhắn 三時[さんじ]に うちへ 来[き]てください (anh đến nhà em lúc 3 giờ). 二時[にじ] (2 giờ) là lúc Mai nhắn tin, 五時[ごじ] (5 giờ) là giờ tan tiệc.",
           "evidenceSentenceIds": [
             "p-party-message-7"
           ]
@@ -58322,7 +58322,7 @@
             }
           ],
           "correctOptionId": "a",
-          "explanationVi": "Câu 4 nói bánh mì kẹp ở trên bàn. Tủ lạnh chứa trà và nước; siêu thị là nơi được nhờ ghé mua nước trái cây.",
+          "explanationVi": "Mai viết テーブルの 上[うえ]に サンドイッチが あります (trên bàn có bánh mì kẹp). 冷蔵庫[れいぞうこ] (tủ lạnh) đựng trà và nước, スーパー (siêu thị) là nơi nhờ mua nước trái cây.",
           "evidenceSentenceIds": [
             "p-party-message-4"
           ]
@@ -59779,7 +59779,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 3: 七時ごろ、電車で 川へ 行きます — đi tàu đến sông khoảng 7 giờ; 6 giờ rưỡi là giờ gặp nhau ở ga (câu 2), 8 giờ là giờ bắt đầu câu cá ở sông (câu 4).",
+          "explanationVi": "Người viết ghi 七時[しちじ]ごろ、 電車[でんしゃ]で 川[かわ]へ 行[い]きます (khoảng 7 giờ đi tàu đến sông). 6 giờ rưỡi là giờ gặp ở ga, 8 giờ là giờ câu cá.",
           "evidenceSentenceIds": [
             "p-river-invite-3"
           ]
@@ -59802,7 +59802,7 @@
             }
           ],
           "correctOptionId": "q2-b",
-          "explanationVi": "Câu 5: 私は 泳ぎたいです — riêng người viết muốn bơi; câu cá là mục đích chuyến đi (câu 1), đi dạo là việc cùng làm gần ga ở cuối ngày (câu 9).",
+          "explanationVi": "Người viết nói 私[わたし]は 泳[およ]ぎたいです (mình muốn bơi). Câu cá (釣[つ]り) và đi dạo (散歩[さんぽ]) là hoạt động chung cả nhóm sẽ làm.",
           "evidenceSentenceIds": [
             "p-river-invite-5"
           ]
@@ -59825,7 +59825,7 @@
             }
           ],
           "correctOptionId": "q3-c",
-          "explanationVi": "Câu 6–9: ăn trưa gần sông (câu 6), それから 川の 近くで 紅茶を 飲みましょう (câu 7), 四時ごろ 駅へ 帰ります (câu 8), それから 駅の 近くで 少し 散歩しましょう (câu 9) — uống trà đen nằm sau bữa trưa và trước giờ về ga; đi dạo diễn ra sau khi đã về ga (câu 8–9); gặp nhau ở ga là việc buổi sáng, trước bữa trưa (câu 2).",
+          "explanationVi": "Sau bữa trưa, người viết hẹn 紅茶[こうちゃ]を 飲[の]みましょう (uống trà đen) rồi mới 駅[えき]へ 帰[かえ]ります (về ga). Gặp ở ga là buổi sáng, đi dạo diễn ra sau khi về ga.",
           "evidenceSentenceIds": [
             "p-river-invite-6",
             "p-river-invite-7",
@@ -61675,7 +61675,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 6: 二階の 部屋は エアコンが ありますが、押し入れは ありません — phòng tầng hai có điều hòa, không có tủ âm tường; phòng tầng một ngược lại (câu 5).",
+          "explanationVi": "Người viết ghi 二階[にかい]の 部屋[へや]は エアコンが ありますが、 押[お]し 入[い]れは ありません (tầng hai có điều hòa, không có tủ âm tường). Tầng một thì ngược lại.",
           "evidenceSentenceIds": [
             "p-room-listing-6"
           ]
@@ -61698,7 +61698,7 @@
             }
           ],
           "correctOptionId": "q2-b",
-          "explanationVi": "Câu 10: 土曜日の 午後に 見に 来ても いいです — chiều thứ bảy đến xem được và không trùng bạn bè của người viết; chiều Chủ nhật bạn bè của người viết đến chơi (cùng câu 10); tối thứ sáu được mời xem (câu 9) nhưng không phải buổi chiều.",
+          "explanationVi": "Người viết ghi 土曜日[どようび]の 午後[ごご]に 見[み]に 来[き]ても いい (chiều thứ bảy xem được). Chiều Chủ nhật bạn người viết tới chơi, còn thứ sáu là buổi tối.",
           "evidenceSentenceIds": [
             "p-room-listing-10"
           ]
@@ -61721,7 +61721,7 @@
             }
           ],
           "correctOptionId": "q3-b",
-          "explanationVi": "Câu 9: よかったら、金曜日の 晩に 見に 来てください — tối thứ sáu mời đến xem phòng; bạn bè người viết đến chơi vào chiều Chủ nhật (câu 10), không phải lời mời với người đọc; dùng chung bếp kiêm phòng ăn là điều được phép nói ở câu 8.",
+          "explanationVi": "Người viết mời 金曜日[きんようび]の 晩[ばん]に 見[み]に 来[き]てください (tối thứ sáu hãy đến xem phòng). Bạn đến chơi là chiều Chủ nhật, còn bếp kiêm phòng ăn là quy định chung.",
           "evidenceSentenceIds": [
             "p-room-listing-9"
           ]
@@ -63513,7 +63513,7 @@
             }
           ],
           "correctOptionId": "q1-a",
-          "explanationVi": "Câu 4: おとといから 頭も 痛いです — đau đầu từ hôm kia, sớm hơn đau họng từ tối qua (câu 3) và sốt từ sáng nay (câu 2).",
+          "explanationVi": "Mai viết おとといから 頭[あたま]も 痛[いた]いです (đau đầu từ hôm kia), sớm nhất. Đau họng (のどが 痛[いた]い) từ tối qua, còn sốt (熱[ねつ]) mới từ sáng nay.",
           "evidenceSentenceIds": [
             "p-sick-email-4"
           ]
@@ -63536,7 +63536,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 9: あさっての 試験を 休んでも いいですか — xin nghỉ bài kiểm tra ngày kia; hôm nay Mai đến bệnh viện (câu 5), ngày mai Mai sẽ đến trường (câu 10).",
+          "explanationVi": "Mai xin あさっての 試験[しけん]を 休[やす]んでも いいですか (nghỉ bài kiểm tra ngày kia). 今日[きょう] (hôm nay) Mai đi bệnh viện, あした (ngày mai) Mai vẫn đến trường.",
           "evidenceSentenceIds": [
             "p-sick-email-9"
           ]
@@ -63559,7 +63559,7 @@
             }
           ],
           "correctOptionId": "q3-c",
-          "explanationVi": "Câu 2: けさから 熱が あります — sốt từ sáng nay; đau đầu từ hôm kia (câu 4), đau họng từ tối qua (câu 3).",
+          "explanationVi": "Mai viết けさから 熱[ねつ]が あります (bị sốt từ sáng nay). おととい (hôm kia) là đau đầu, きのうの 晩[ばん] (tối qua) là đau họng.",
           "evidenceSentenceIds": [
             "p-sick-email-2"
           ]
@@ -65020,7 +65020,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 3–4: あの 本は 森先生のです, インドの 本です — sách từ Ấn Độ là của thầy Mori; cà phê là quà của bạn người Mỹ (câu 1), sô-cô-la là của bạn người Brazil (câu 2).",
+          "explanationVi": "Bài ghi あの 本[ほん]は 森[もり]先生[せんせい]のです (sách kia của thầy Mori) và インドの 本[ほん]です (sách Ấn Độ). Bạn Mỹ mang cà phê, bạn Brazil mang sô-cô-la.",
           "evidenceSentenceIds": [
             "p-souvenir-qa-3",
             "p-souvenir-qa-4"
@@ -65044,7 +65044,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 5–6: 時計は マイさんのです, お土産じゃ ありません — đồng hồ là của Mai và không phải quà lưu niệm; cà phê là quà của bạn người Mỹ (câu 1), sách là của Mori (câu 3–4).",
+          "explanationVi": "Bài ghi その 時計[とけい]は マイさんのです (đồng hồ của Mai) và お 土産[みやげ]じゃ ありません (không phải quà). Cà phê của bạn Mỹ, sách của thầy Mori.",
           "evidenceSentenceIds": [
             "p-souvenir-qa-5",
             "p-souvenir-qa-6"
@@ -65068,7 +65068,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 2: チョコレートは ブラジルの 学生の お土産です — sô-cô-la là quà của bạn người Brazil; cà phê là của bạn người Mỹ (câu 1), sách là của thầy Mori (câu 3).",
+          "explanationVi": "Bài ghi その チョコレートは ブラジルの 学生[がくせい]の お 土産[みやげ]です (sô-cô-la là quà của bạn Brazil). Cà phê của bạn Mỹ, sách của thầy Mori.",
           "evidenceSentenceIds": [
             "p-souvenir-qa-2"
           ]
@@ -66052,7 +66052,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 2 và 7: 月曜日と 金曜日は 九時から ... 勉強します; 金曜日は 試験です — chỉ thứ sáu vừa học từ 9 giờ vừa có kiểm tra; thứ hai cũng học từ 9 giờ nhưng không có kiểm tra (câu 2), thứ ba học đến 5 giờ chiều (câu 4).",
+          "explanationVi": "Mai học từ 9 giờ (九時[くじ]から) vào thứ hai, thứ sáu và có 金曜日[きんようび]は 試験[しけん]です (thứ sáu kiểm tra). Thứ hai không kiểm tra, thứ ba chỉ nêu học đến 5 giờ.",
           "evidenceSentenceIds": [
             "p-weekly-timetable-2",
             "p-weekly-timetable-7"
@@ -66076,7 +66076,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 8: 土曜日と 日曜日は 九時半に 起きます — dậy lúc 9 giờ rưỡi; 6 giờ là giờ dậy các ngày từ thứ hai đến thứ sáu (câu 1), 9 giờ là giờ bắt đầu học thứ hai và thứ sáu (câu 2).",
+          "explanationVi": "Mai viết 土曜日[どようび]と 日曜日[にちようび]は 九時半[くじはん]に 起[お]きます (cuối tuần dậy lúc 9 giờ rưỡi). 6 giờ là giờ dậy ngày thường, 9 giờ là giờ bắt đầu học.",
           "evidenceSentenceIds": [
             "p-weekly-timetable-8"
           ]
@@ -66099,7 +66099,7 @@
             }
           ],
           "correctOptionId": "q3-c",
-          "explanationVi": "Câu 4: 火曜日と 木曜日は 午後 五時まで 勉強します — học đến 5 giờ chiều; 4 rưỡi chiều là giờ học xong của thứ hai/thứ sáu (câu 2), 12 giờ là lúc bắt đầu nghỉ trưa (câu 3).",
+          "explanationVi": "Mai viết 火曜日[かようび]と 木曜日[もくようび]は 午後[ごご] 五時[ごじ]まで 勉強[べんきょう]します (học đến 5 giờ chiều). 4 giờ rưỡi là thứ hai/sáu, 12 giờ là lúc bắt đầu nghỉ trưa.",
           "evidenceSentenceIds": [
             "p-weekly-timetable-4"
           ]

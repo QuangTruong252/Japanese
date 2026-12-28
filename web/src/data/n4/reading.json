@@ -321,7 +321,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 4: 黒い いすは 古くて、 あまり 丈夫じゃ なさそうでした — ghế đen cũ nên lúc mới nhìn trông không chắc chắn lắm. \"Trông chắc chắn\" là ghế trắng lúc mới nhìn (câu 3), \"sắp hỏng\" là ghế trắng sau khi ngồi thử (câu 5).",
+          "explanationVi": "Người viết tả 黒[くろ]い いすは 古[ふる]くて、 あまり 丈夫[じょうぶ]じゃ なさそうでした (ghế đen trông không chắc lắm). Trông chắc chắn và sắp hỏng đều là ghế trắng.",
           "evidenceSentenceIds": [
             "p-chair-choice-4"
           ]
@@ -344,7 +344,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 5: 座って みたら、 白い いすから 変な 音が 聞こえて、 今にも 壊れそうでした — ngồi thử thì thấy ghế trắng phát ra tiếng lạ và sắp hỏng. \"Chắc chắn\" và \"thoải mái\" là nhận xét về ghế đen sau khi ngồi thử (câu 6).",
+          "explanationVi": "Ngồi thử ghế trắng thì 変[へん]な 音[おと]が 聞[き]こえて、 今[いま]にも 壊[こわ]れそうでした (phát tiếng lạ, sắp hỏng). 丈夫[じょうぶ] (chắc chắn) và 楽[らく] (thoải mái) là ghế đen.",
           "evidenceSentenceIds": [
             "p-chair-choice-5"
           ]
@@ -367,7 +367,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 8: Người viết mua ghế đen; câu 7: 黒い いすは 安かったです — ghế đen rẻ. \"Còn mới\" (câu 3) và \"giá cao\" (câu 7) đều là của ghế trắng.",
+          "explanationVi": "Người viết mua ghế đen (黒[くろ]い いすを 買[か]って) và ghi 黒[くろ]い いすは 安[やす]かったです (ghế đen rẻ). 新[あたら]しくて (mới) và 高[たか]くて (đắt) là ghế trắng.",
           "evidenceSentenceIds": [
             "p-chair-choice-7",
             "p-chair-choice-8"
@@ -2008,7 +2008,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 2: 肉が 大きい カレーを 作る つもりでした — lúc đầu người viết định nấu cà ri có miếng thịt to. Thịt miếng nhỏ là sau khi cắt lại (câu 4), còn vị đậm là do lỡ cho quá nhiều muối (câu 5).",
+          "explanationVi": "Người viết kể 肉[にく]が 大[おお]きい カレーを 作[つく]る つもりでした (định nấu cà ri thịt miếng to). Cắt nhỏ là việc sửa lại sau, còn vị đậm là do lỡ cho quá nhiều muối.",
           "evidenceSentenceIds": [
             "p-curry-plan-2"
           ]
@@ -2031,7 +2031,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 6: 大川さんは お湯を 入れて、 味を 薄く しました — chị Ookawa cho nước sôi vào. Cắt thịt (câu 4) và cho muối (câu 5) đều là việc của người viết.",
+          "explanationVi": "Người viết kể 大川[おおかわ]さんは お湯[ゆ]を 入[い]れて、 味[あじ]を 薄[うす]く しました (chị Ookawa cho nước sôi để vị nhạt bớt). Cắt thịt và cho muối đều do người viết làm.",
           "evidenceSentenceIds": [
             "p-curry-plan-6"
           ]
@@ -2054,7 +2054,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 9: 私は アイスクリームに しました — người viết chọn kem. Bánh ngọt là món chị Ookawa chọn, còn táo chỉ được nhắc ở câu 8.",
+          "explanationVi": "Người viết kể 私[わたし]は アイスクリームに しました (mình chọn kem). ケーキ (bánh ngọt) là chị Ookawa chọn, còn りんご (táo) chỉ mang ra chứ không thấy ai chọn.",
           "evidenceSentenceIds": [
             "p-curry-plan-9"
           ]
@@ -3875,7 +3875,7 @@
             }
           ],
           "correctOptionId": "q1-b",
-          "explanationVi": "Câu 5: 二階の 小さい 部屋の ドアに 「使用中」と 書いて ありました — cửa phòng nhỏ tầng hai ghi \"đang có người dùng\". \"Không được sử dụng\" (使用禁止) là biển trên thang máy ở tầng một (câu 2, 3), còn \"không được đi vào\" (立入禁止) là biển của phòng bên cạnh (câu 6).",
+          "explanationVi": "Cửa phòng nhỏ tầng hai ghi 「使用中[しようちゅう]」 (đang có người dùng). 「使用禁止[しようきんし]」 (cấm dùng) ở thang máy tầng một, 「立入禁止[たちいりきんし]」 (cấm vào) ở phòng bên cạnh.",
           "evidenceSentenceIds": [
             "p-library-signs-5"
           ]
@@ -3898,7 +3898,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Câu 6: 三階の 席で 本を 読みました — người viết đọc sách ở chỗ ngồi trên tầng ba. Tầng một là nơi có thang máy cấm sử dụng (câu 2), còn tầng hai có phòng đang dùng và phòng cấm vào (câu 4, 5, 6).",
+          "explanationVi": "Người viết kể 三階[さんがい]の 席[せき]で 本[ほん]を 読[よ]みました (đọc sách ở tầng ba). Tầng một thang máy bị cấm dùng, tầng hai hai phòng đều không vào được.",
           "evidenceSentenceIds": [
             "p-library-signs-6"
           ]
@@ -3921,7 +3921,7 @@
             }
           ],
           "correctOptionId": "q3-a",
-          "explanationVi": "Câu 7: 受付の 人は あした 図書館は 六時に 閉まると 言って いました — nhân viên lễ tân nói ngày mai thư viện đóng cửa lúc 6 giờ. 7 giờ là giờ đóng cửa thường ngày (câu 8) và 5 giờ là giờ người viết định ra về (câu 9).",
+          "explanationVi": "Lễ tân báo あした 図書館[としょかん]は 六時[ろくじ]に 閉[し]まる (ngày mai đóng lúc 6 giờ). 七時[しちじ] (7 giờ) là giờ đóng ngày thường, 五時[ごじ] (5 giờ) là giờ người viết định về.",
           "evidenceSentenceIds": [
             "p-library-signs-7"
           ]
@@ -6014,7 +6014,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 9: 公園の 中では 散歩は できますが、 自転車には 乗れません — trong công viên đi dạo được nhưng không đi xe đạp được. Chạy bộ được nêu ở câu 2 (朝 自由に 走れます).",
+          "explanationVi": "Bài ghi 散歩[さんぽ]は できますが、 自転車[じてんしゃ]には 乗[の]れません (đi dạo được nhưng không đi xe đạp được). Chạy bộ cũng được phép (朝[あさ] 自由[じゆう]に 走[はし]れます).",
           "evidenceSentenceIds": [
             "p-new-park-9"
           ]
@@ -6037,7 +6037,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 7: 公園の 隣には 古い 図書館が あります — ngay bên cạnh công viên có một thư viện cũ. Nhà hàng sẽ mở trước công viên vào tháng sau (câu 8), còn cửa hàng nhỏ nằm bên trong công viên (câu 5).",
+          "explanationVi": "Bài ghi 公園[こうえん]の 隣[となり]には 古[ふる]い 図書館[としょかん]が あります (cạnh công viên có thư viện cũ). Nhà hàng sẽ mở trước công viên, còn cửa hàng nhỏ ở bên trong.",
           "evidenceSentenceIds": [
             "p-new-park-7"
           ]
@@ -6060,7 +6060,7 @@
             }
           ],
           "correctOptionId": "q3-b",
-          "explanationVi": "Câu 5: 飲み物しか 買えません — chỉ mua được đồ uống. Câu 6 nói rõ bánh mì và cơm hộp đều không bán (パンや お弁当は 売って いません).",
+          "explanationVi": "Bài ghi 飲[の]み物[もの]しか 買[か]えません (chỉ mua được đồ uống) và nói rõ パンや お弁当[べんとう]は 売[う]って いません (không bán bánh mì hay cơm hộp).",
           "evidenceSentenceIds": [
             "p-new-park-5"
           ]
@@ -8314,7 +8314,7 @@
             }
           ],
           "correctOptionId": "q1-c",
-          "explanationVi": "Câu 4: 飲み物と お菓子は ありますが、 お弁当は ありません — đồ uống và bánh kẹo thì có sẵn, còn cơm hộp thì không. Đồ uống và bánh kẹo nằm trước ありますが, cơm hộp đứng sau は và đi với ありません.",
+          "explanationVi": "Chị Ookawa nói 飲[の]み 物[もの]と お 菓子[かし]は ありますが、 お 弁当[べんとう]は ありません (có đồ uống và bánh kẹo, nhưng không có cơm hộp).",
           "evidenceSentenceIds": [
             "p-park-volunteer-4"
           ]
@@ -8337,7 +8337,7 @@
             }
           ],
           "correctOptionId": "q2-a",
-          "explanationVi": "Câu 3: 何を 持って 行ったら いいですか — người viết hỏi nên mang gì đi. \"Chủ nhật có đi cùng nhau không\" là lời rủ của chị Ookawa (câu 2), còn \"hỏi giúp bạn cùng lớp\" là lời nhờ của chị Ookawa (câu 5).",
+          "explanationVi": "Người viết hỏi 何[なに]を 持[も]って 行[い]ったら いいですか (nên mang theo gì ạ?). Rủ đi Chủ nhật và nhờ hỏi bạn cùng lớp đều là lời của chị Ookawa.",
           "evidenceSentenceIds": [
             "p-park-volunteer-3"
           ]
@@ -8360,7 +8360,7 @@
             }
           ],
           "correctOptionId": "q3-b",
-          "explanationVi": "Câu 7 và 8: bạn cùng lớp phải đi làm thêm vào Chủ nhật nên không đi được, câu 8 nói người viết đi công viên cùng chị Ookawa, chỉ hai người.",
+          "explanationVi": "Bạn cùng lớp đi làm thêm (アルバイトなんだ) nên người viết ghi 大川[おおかわ]さんと 二人[ふたり]で 公園[こうえん]へ 行[い]きます (chỉ đi hai người với chị Ookawa).",
           "evidenceSentenceIds": [
             "p-park-volunteer-8"
           ]
@@ -10329,7 +10329,7 @@
             }
           ],
           "correctOptionId": "p-thank-you-letter-q1-c",
-          "explanationVi": "Câu 7: きのうは 先生の 新しい 本を 拝見しました — hôm qua Mai đọc cuốn sách mới của thầy. Đi bảo tàng là tuần trước (câu 5); đến thăm thầy là dự định vào thứ Sáu tuần sau nữa (câu 8).",
+          "explanationVi": "Mai viết きのうは 先生[せんせい]の 新[あたら]しい 本[ほん]を 拝見[はいけん]しました (hôm qua đã đọc sách mới của thầy). Đi bảo tàng là tuần trước, đến thăm thầy là tuần sau nữa.",
           "evidenceSentenceIds": [
             "p-thank-you-letter-7"
           ]
@@ -10352,7 +10352,7 @@
             }
           ],
           "correctOptionId": "p-thank-you-letter-q2-a",
-          "explanationVi": "Câu 5: 大川さんと 江戸東京博物館へ 参りました — 参りました nói về việc của chính người viết, nên người đi là Mai và chị Ookawa. Thầy Mori là người nhận thư, còn bố mẹ Mai đang ở Việt Nam (câu 4).",
+          "explanationVi": "Mai viết 大川[おおかわ]さんと 江戸東京博物館[えどとうきょうはくぶつかん]へ 参[まい]りました (em cùng chị Ookawa đã đến bảo tàng). Thầy Mori nhận thư, còn bố mẹ Mai ở Việt Nam.",
           "evidenceSentenceIds": [
             "p-thank-you-letter-5"
           ]
@@ -10375,7 +10375,7 @@
             }
           ],
           "correctOptionId": "p-thank-you-letter-q3-b",
-          "explanationVi": "Câu 9 ghi ベトナムの コーヒーを お持ちします (Em xin mang cà phê Việt Nam đến biếu thầy ạ). Bưu thiếp có hình vẽ là quà Mai mua cho bố mẹ (câu 6), còn cuốn sách mới của thầy là thứ Mai đã đọc hôm qua (câu 7).",
+          "explanationVi": "Mai viết ベトナムの コーヒーを お持[も]ちします (mang cà phê Việt Nam đến biếu). 絵[え]はがき (bưu thiếp) Mai mua cho bố mẹ, còn sách mới của thầy là thứ Mai đã đọc.",
           "evidenceSentenceIds": [
             "p-thank-you-letter-9"
           ]

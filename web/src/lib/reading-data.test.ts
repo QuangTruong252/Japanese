@@ -21,6 +21,19 @@ test('kho reading.json thật hợp lệ và nạp đúng', () => {
   assert.equal(ALL.reading.items.length, n5.passages.length + n4.passages.length);
 });
 
+test('lời giải thích đọc hiểu không gọi câu bằng số thứ tự và trích đúng lời trong bài', () => {
+  const plain = (text: string) => text.replace(/\[[^\]]*\]/g, '').replace(/[\s　]/g, '');
+  for (const passage of [...n5.passages, ...n4.passages]) {
+    const body = plain(passage.sentences.map((s) => s.jp).join(''));
+    for (const question of passage.questions) {
+      assert.doesNotMatch(question.explanationVi, /câu (số |thứ )?\d/i, `${passage.id} ${question.id}`);
+      for (const quote of plain(question.explanationVi).match(/[\u3041-\u30ff\u4e00-\u9fff々]{3,}/g) ?? []) {
+        assert.ok(body.includes(quote), `${passage.id} ${question.id}: ${quote}`);
+      }
+    }
+  }
+});
+
 test('bài hội thoại từ nguyên văn l10-heya hợp lệ, coverage tính lại đúng', () => {
   assert.deepEqual(validateReadingPassage(fixture, { vocabIds }), []);
   assert.deepEqual(fixture.coverage, {
