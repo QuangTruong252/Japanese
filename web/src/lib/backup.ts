@@ -1,7 +1,9 @@
 import { db } from './db.ts';
 import { mergeBookmarks, validateBookmarkItem } from './bookmarks.ts';
 import { validateAnswerHistoryEntry, type AnswerHistoryEntry } from './weak-points.ts';
+import { writeLastBackup } from './backup-status.ts';
 import { loadSettings, type AppSettings } from './settings.ts';
+import { localDayKey } from './stats.ts';
 import { clearAccountLink, getOwnerUserId, signOut } from './sync.ts';
 import { isUntrackedTarget } from './practice.ts';
 import type { BookmarkItem, PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
@@ -18,6 +20,7 @@ import {
   announceRoadmapReset, clearRoadmap, mergeRoadmap, readRoadmapHistories, replaceRoadmap, roadmapTables,
   validateRoadmapBackup, type RoadmapBackup,
 } from './roadmap-store.ts';
+import { clearWeek0, readWeek0, restoreWeek0, validateWeek0, type Week0State } from './week0-storage.ts';
 
 export interface ExportFile {
   schemaVersion: 1;
@@ -35,6 +38,8 @@ export interface ExportFile {
   bookmarks?: BookmarkItem[];
   // Absent in backups made before the roadmap existed; an empty list means "no roadmap at export".
   roadmap?: RoadmapBackup;
+  // Absent in older backups; an empty state means "no week 1 test at export".
+  week0?: Week0State;
 }
 
 export interface ParsedImportData {
@@ -59,6 +64,10 @@ export interface ParsedImportData {
   // Valid roadmap histories. When missing, see roadmapIssue: the local roadmap is left untouched.
   roadmap?: History[];
   roadmapIssue?: { kind: 'absent' | 'invalid'; detail?: string };
+  /** Chỉ có khi hợp lệ; thiếu thì giữ nguyên kết quả kiểm tra tuần 1 trên máy. */
+  week0?: Week0State;
+  /** 1 khi file có phần này nhưng sai hình dạng (khác với file cũ không có). */
+  skippedWeek0Count?: number;
   skippedReadingSessionsCount?: number;
   skippedWritingCardsCount: number;
   skippedReviewItemsCount: number;
@@ -313,7 +322,9 @@ export function parseAndValidateImport(
     else roadmapIssue = { kind: 'invalid', detail: checked.detail };
   }
 
-  if (validReviewItems.length === 0 && !roadmap?.length && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && validBookmarks.length === 0 && !emptyReadingOnly && !emptyBookmarksOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
+  const week0 = validateWeek0(obj.week0);
+
+  if (validReviewItems.length === 0 && !week0 && !roadmap?.length && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && validBookmarks.length === 0 && !emptyReadingOnly && !emptyBookmarksOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
     return {
       ok: false,
       code: 'NO_VALID_DATA',
@@ -343,6 +354,8 @@ export function parseAndValidateImport(
       ...(keepBookmarks ? { bookmarks: validBookmarks } : {}),
       ...(roadmap ? { roadmap } : {}),
       ...(roadmapIssue ? { roadmapIssue } : {}),
+      ...(week0 ? { week0 } : {}),
+      skippedWeek0Count: obj.week0 !== undefined && !week0 ? 1 : 0,
       skippedBookmarksCount: rawBookmarks.length - validBookmarks.length,
       skippedReadingSessionsCount: rawReading.length - reading.length,
       skippedWritingCardsCount,
@@ -437,23 +450,44 @@ export async function createExportData(): Promise<ExportFile> {
     answerHistory,
     bookmarks,
     roadmap: { version: 1, histories: roadmapHistories },
+    week0: readWeek0(),
   };
 }
 
-export function downloadExportFile(data: ExportFile): void {
-  const nowStr = new Date().toISOString().slice(0, 10);
-  const fileName = `minna-tien-do-${nowStr}.json`;
-  const jsonBlob = new Blob([JSON.stringify(data, null, 2)], {
+/**
+ * Lưu bản sao lưu: máy cảm ứng mở bảng chia sẻ để chọn nơi cất, còn lại tải file.
+ * Trả 'cancelled' khi người học đóng bảng chia sẻ; lúc đó chưa có bản sao lưu nào nên không ghi ngày.
+ */
+export async function saveBackup(): Promise<'saved' | 'cancelled'> {
+  const data = await createExportData();
+  const file = new File([JSON.stringify(data, null, 2)], `minna-tien-do-${localDayKey(new Date())}.json`, {
     type: 'application/json',
   });
-  const url = URL.createObjectURL(jsonBlob);
+  if (!window.matchMedia('(pointer: coarse)').matches || !navigator.canShare?.({ files: [file] })) {
+    downloadFile(file);
+  } else {
+    try {
+      await navigator.share({ files: [file] });
+    } catch (error) {
+      if ((error as Error).name === 'AbortError') return 'cancelled';
+      // Đọc dữ liệu lâu làm lượt bấm hết hiệu lực, hoặc trình duyệt không cho chia sẻ JSON dù canShare trả true.
+      downloadFile(file);
+    }
+  }
+  writeLastBackup(new Date());
+  return 'saved';
+}
+
+function downloadFile(file: File): void {
+  const url = URL.createObjectURL(file);
   const a = document.createElement('a');
   a.href = url;
-  a.download = fileName;
+  a.download = file.name;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  // Safari đọc blob sau khi click trả về; thu hồi ngay sẽ làm hỏng lượt tải.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 /**
@@ -467,7 +501,7 @@ export function isReplacePayload(mode: 'merge' | 'replace', ownerUserId: string 
 export async function executeImport(
   importData: ParsedImportData,
   mode: 'merge' | 'replace',
-): Promise<{ reviewCount: number; sessionCount: number; writingCount: number; dictationCount: number; translationCount: number; readingCount: number; readingDuplicates: number; roadmapCount: number; roadmapSkipped: number }> {
+): Promise<{ reviewCount: number; sessionCount: number; writingCount: number; dictationCount: number; translationCount: number; readingCount: number; readingDuplicates: number; roadmapCount: number; roadmapSkipped: number; week0Saved: boolean }> {
   let finalReviews: ReviewItem[] = [];
   let finalSessions: PracticeSession[] = [];
   let writingCount = 0;
@@ -592,6 +626,9 @@ export async function executeImport(
     });
   });
 
+  // localStorage không hoàn tác theo transaction, nên chỉ ghi khi phần IndexedDB đã chắc chắn vào máy.
+  const week0Saved = importData.week0 === undefined || restoreWeek0(importData.week0, mode);
+
   if (importData.roadmap !== undefined && (mode === 'replace' || roadmapCount > 0)) announceRoadmapReset();
 
   return {
@@ -604,6 +641,7 @@ export async function executeImport(
     readingDuplicates,
     roadmapCount,
     roadmapSkipped,
+    week0Saved,
   };
 }
 
@@ -640,6 +678,8 @@ export async function executeWipeAllData(): Promise<void> {
     window.localStorage.removeItem(TRANSLATION_CONFIG_KEY);
     window.localStorage.removeItem(READING_SCOPE_KEY);
     window.localStorage.removeItem(READING_DISPLAY_KEY);
+    clearWeek0();
+    writeLastBackup(null);
   }
   clearAccountLink();
 }

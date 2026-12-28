@@ -26,6 +26,7 @@ import {
   CloudUpload,
 } from 'lucide-react';
 import { formatNavBadgeCount, isNavActive, shouldHideAppChrome, trackPath } from '@/lib/nav';
+import { requestPersistentStorage } from '@/lib/backup-status';
 import { applySettingsToDOM, loadSettings } from '@/lib/settings';
 import { AccountButton } from '@/components/profile/AccountButton';
 import { SearchTrigger } from '@/components/search/SearchTrigger';
@@ -119,6 +120,7 @@ export function AppNav() {
 
   // AppNav có mặt trên mọi trang nên đây là nơi duy nhất gắn bộ tự đồng bộ: hàng đợi pendingSync được đẩy dù người học không mở trang nào có nút đồng bộ.
   useEffect(() => initSyncEngine(), []);
+  useEffect(() => { void requestPersistentStorage(); }, []);
   useEffect(() => trackPath(pathname), [pathname]);
 
   useEffect(() => {
