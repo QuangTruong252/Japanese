@@ -12,8 +12,9 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { StepProgress } from '@/components/ui/progress';
 import { db } from '@/lib/db';
 import { applyReview, Rating, type Grade } from '@/lib/fsrs';
+import type { HanvietGuess } from '@/lib/hanviet-guess';
 import { getVocabLearningTime, getVocabTargetId, saveVocabRecall, undoVocabRecall, type VocabRecallRecord } from '@/lib/vocab-learning';
-import { orderForPicking } from '@/lib/vocab-pick';
+import { isNewWord, orderForPicking } from '@/lib/vocab-pick';
 import { type RatingCounts, parseVocabDraft, readVocabDraftRaw, subscribeVocabDraft, writeVocabDraft } from '@/lib/vocab-draft';
 import { cardKeyAction } from '@/lib/session-keys';
 import type { Admission, RoadmapBridge } from '@/lib/roadmap-bridge';
@@ -32,6 +33,8 @@ export interface VocabLearningFlowProps {
   lessonTitle: string;
   words: VocabWord[];
   examples: ExampleSentence[];
+  /** Gợi ý đoán nghĩa và cảnh báo hiểu nhầm theo Hán Việt, khóa là id từ. */
+  guesses: Record<string, HanvietGuess>;
   /** Việc Lộ trình: chỉ học đúng các từ còn lại, mỗi lần chấm ghi nguyên tử cùng bằng chứng. */
   roadmap?: { admission: Admission; bridge: RoadmapBridge };
   /** Chọn sẵn các từ này ở bước chọn (việc ôn từ của Tuần 0); người học vẫn đổi được. */
@@ -59,6 +62,7 @@ export function VocabLearningFlow({
   lessonTitle,
   words,
   examples,
+  guesses,
   roadmap,
   initialPicked,
 }: VocabLearningFlowProps) {
@@ -154,6 +158,9 @@ export function VocabLearningFlow({
   const selectedCount = availableEntries.filter(({ targetId }) => selectedIds.has(targetId)).length;
   const activeWord = sessionWords[currentIndex];
   const activeReviewItem = activeWord ? reviewByTargetId.get(activeWord.targetId) : undefined;
+  const activeGuess = activeWord && guesses[activeWord.word.id];
+  // Việc Lộ trình vào thẳng thẻ khi lịch ôn còn đang tải: lúc đó không thấy mục ôn chưa có nghĩa là từ mới.
+  const canGuess = storedReviewItems !== undefined && isNewWord(activeReviewItem);
   const ratingIntervals = useMemo(() => {
     const intervals = new Map<Grade, string>();
     if (!activeWord || !revealed) return intervals;
@@ -416,6 +423,7 @@ export function VocabLearningFlow({
               lessonNumber={lessonNumber}
               lessonTitle={lessonTitle}
               entries={entriesWithProgress}
+              guesses={guesses}
               availableCount={availableEntries.length}
               selectedIds={selectedIds}
               suggestedIds={initialPicked}
@@ -481,6 +489,8 @@ export function VocabLearningFlow({
                     <VocabCard
                       key={activeWord.targetId}
                       entry={activeWord}
+                      clues={canGuess ? activeGuess?.clues : undefined}
+                      trap={activeGuess?.trap}
                       revealed={revealed}
                       canSwipe={revealed && !saving}
                       dragX={dragX}

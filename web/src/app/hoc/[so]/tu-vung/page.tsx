@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { VocabWorkEntry } from '@/components/roadmap/bridge/VocabWorkEntry';
+import { loadHanvietGuesses } from '@/lib/hanviet-guess';
 import { AVAILABLE_LESSONS, loadLesson, loadVocab, parseLessonNumber } from '@/lib/lessons';
 
 export function generateStaticParams() {
@@ -26,6 +27,7 @@ export default async function LessonVocabularyPage({
       lessonTitle={lesson.title.vi}
       words={words}
       examples={examples}
+      guesses={await loadHanvietGuesses(lessonNumber)}
     />
   );
 }

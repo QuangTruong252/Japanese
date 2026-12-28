@@ -6,8 +6,10 @@ import { Accent, Chip, PageTitle, SectionHeader, Ticket } from '@/components/Pap
 import { Illustration } from '@/components/Illustration';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { HanvietGuess } from '@/lib/hanviet-guess';
 import { formatOptionalBrackets, stripFurigana } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
+import { isNewWord } from '@/lib/vocab-pick';
 import type { ReviewItem } from '@/types';
 import { formatDate, getAccuracy, type VocabEntry } from './vocab-shared';
 
@@ -29,6 +31,7 @@ export function VocabSelectStep({
   lessonNumber,
   lessonTitle,
   entries,
+  guesses,
   availableCount,
   selectedIds,
   suggestedIds = [],
@@ -46,6 +49,7 @@ export function VocabSelectStep({
   lessonNumber: number;
   lessonTitle: string;
   entries: VocabEntry[];
+  guesses: Record<string, HanvietGuess>;
   availableCount: number;
   selectedIds: Set<string>;
   suggestedIds?: readonly string[];
@@ -60,8 +64,11 @@ export function VocabSelectStep({
   onResumeDraft: () => void;
   onDiscardDraft: () => void;
 }) {
-  const renderWord = ({ targetId, word }: VocabEntry) => {
+  const renderWord = ({ targetId, word, reviewItem }: VocabEntry) => {
     const hasMeaning = Boolean(word.meaning.vi.trim());
+    // Từ mới có gợi ý sẽ được đoán ở mặt trước thẻ, nên bước chọn không được lộ đáp án, kể cả qua ảnh hay nhãn đọc.
+    const guessing = Boolean(guesses[word.id]?.clues) && isNewWord(reviewItem);
+    const meaning = guessing ? 'Đoán khi học' : word.meaning.vi;
     const selected = selectedIds.has(targetId);
     return (
       <li key={targetId}>
@@ -70,14 +77,14 @@ export function VocabSelectStep({
           role="checkbox"
           aria-checked={selected}
           disabled={!hasMeaning}
-          aria-label={`${selected ? 'Bỏ chọn' : 'Chọn'} ${formatOptionalBrackets(stripFurigana(word.word))}, ${hasMeaning ? word.meaning.vi : 'chưa có bản dịch'}`}
+          aria-label={`${selected ? 'Bỏ chọn' : 'Chọn'} ${formatOptionalBrackets(stripFurigana(word.word))}, ${hasMeaning ? meaning : 'chưa có bản dịch'}`}
           onClick={() => onToggle(targetId)}
           className={cn(
             'flex min-h-[76px] w-full items-center gap-4 rounded-xl border bg-card px-4 py-3 md:h-full md:gap-3 md:px-3 text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
             selected ? 'border-primary/40 bg-accent/40' : 'border-border',
           )}
         >
-          {word.illustration && (
+          {word.illustration && !guessing && (
             <Illustration
               asset={word.illustration}
               sizes="64px"
@@ -103,7 +110,7 @@ export function VocabSelectStep({
               )}
             </span>
             <span className="block text-sm text-muted-foreground">
-              {hasMeaning ? word.meaning.vi : 'Chưa có bản dịch tiếng Việt'}
+              {hasMeaning ? meaning : 'Chưa có bản dịch tiếng Việt'}
             </span>
           </span>
         </button>
@@ -114,8 +121,8 @@ export function VocabSelectStep({
   const groups = [
     // Từ được chọn sẵn qua link ôn thường là từ đã học: tách lên đầu để không khuất dưới nhóm chưa học.
     { title: 'Cần ôn', items: entries.filter(isSuggested) },
-    { title: 'Chưa học', items: entries.filter((entry) => !isSuggested(entry) && !entry.reviewItem) },
-    { title: 'Đã học', items: entries.filter((entry) => !isSuggested(entry) && entry.reviewItem) },
+    { title: 'Chưa học', items: entries.filter((entry) => !isSuggested(entry) && isNewWord(entry.reviewItem)) },
+    { title: 'Đã học', items: entries.filter((entry) => !isSuggested(entry) && !isNewWord(entry.reviewItem)) },
   ].filter(({ items }) => items.length > 0);
 
   return (
