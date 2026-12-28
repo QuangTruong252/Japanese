@@ -2,6 +2,513 @@
   "version": 1,
   "items": [
     {
+      "id": "d26-fill-01",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "n-desu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "マイさん、 きのうは どうして 学校[がっこう]を 休[やす]んだんですか。",
+          "vi": "Mai, sao hôm qua em nghỉ học vậy?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "すみません。 {0}",
+          "vi": "Em xin lỗi thầy. Hôm qua em bị sốt ạ."
+        }
+      ],
+      "situationVi": "Hôm qua Mai bị sốt nên ở nhà. Sáng nay em đã hết sốt và đến lớp bình thường, đang giải thích với thầy Mori lý do nghỉ.",
+      "blanks": [
+        {
+          "choices": [
+            "熱[ねつ]が あったんです。",
+            "熱[ねつ]が あります。",
+            "熱[ねつ]が ありませんでしたんです。"
+          ],
+          "answer": "熱[ねつ]が あったんです。",
+          "cueVi": "Giải thích lý do của chuyện đã qua: V thể thường quá khứ + んです (あった+んです). 熱が あります là đang sốt ngay lúc này, trái với tình huống đã hết sốt; ありませんでしたんです sai vì んです phải đi với thể thường (なかった), và nghĩa cũng thành \"không sốt\"."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-02",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "n-desu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさん、 土曜日[どようび]に 映画[えいが]を 見[み]に 行[い]きませんか。",
+          "vi": "Mai ơi, thứ Bảy mình đi xem phim không em?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "すみません。 土曜日[どようび]は {0}",
+          "vi": "Em xin lỗi chị. Thứ Bảy em có kỳ thi ạ."
+        }
+      ],
+      "situationVi": "Thứ Bảy Mai có kỳ thi ở trường nên không đi xem phim với chị Ookawa được. Mai từ chối lời mời và nêu lý do.",
+      "blanks": [
+        {
+          "choices": [
+            "試験[しけん]なんです。",
+            "試験[しけん]んです。",
+            "試験[しけん]だんです。"
+          ],
+          "answer": "試験[しけん]なんです。",
+          "cueVi": "Danh từ + なんです (試験+な+んです). Bỏ な (試験んです) hoặc thêm だ (試験だんです) đều sai: trước んです, danh từ và tính từ な phải đi với な."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-03",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "n-desu-ka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "あれ、 マイさん。 {0}",
+          "vi": "Ơ, Mai. Em sao vậy?"
+        }
+      ],
+      "situationVi": "Mai đứng trước cửa phòng ký túc xá, mặt lo lắng và đang lục hết túi này đến túi khác. Chị Ookawa đi ngang qua, chưa biết chuyện gì xảy ra nên hỏi thăm ngay.",
+      "blanks": [
+        {
+          "choices": [
+            "どう したんですか。",
+            "どう しますか。",
+            "どう でしたか。"
+          ],
+          "answer": "どう したんですか。",
+          "cueVi": "Thấy dáng vẻ khác thường và muốn biết đầu đuôi: V thể thường + んですか (どう した+んですか). どう しますか hỏi \"định làm gì\" trong tương lai, nhưng Mai chưa nói gì về dự định; どう でしたか hỏi cảm nhận về chuyện đã qua như một chuyến đi, không phải hỏi thăm người đang bối rối trước mắt."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-04",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "n-desu-ka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさんは 日本語[にほんご]が じょうずですね。 どうして 日本[にほん]へ {0}",
+          "vi": "Mai nói tiếng Nhật giỏi nhỉ. Sao em lại đến Nhật vậy?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "日本[にほん]の 大学[だいがく]で 勉強[べんきょう]を したかったんです。",
+          "vi": "Là vì em muốn học ở trường đại học Nhật ạ."
+        }
+      ],
+      "situationVi": "Mai đã sang Nhật từ trước và đang học đại học ở đây. Chị Ookawa tò mò muốn biết lý do em quyết định sang Nhật.",
+      "blanks": [
+        {
+          "choices": [
+            "来[き]たんですか。",
+            "来[く]るんですか。",
+            "来[き]ましたんですか。"
+          ],
+          "answer": "来[き]たんですか。",
+          "cueVi": "Hỏi lý do của việc đã xảy ra: V thể thường quá khứ + んですか (来た+んですか). 来るんですか là hỏi lý do của chuyến đi sắp tới, nhưng Mai đã ở Nhật rồi; 来ましたんですか sai vì んですか phải đi với thể thường."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-05",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "n-desu-ga"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 あした 病院[びょういん]へ 行[い]く{0}、 学校[がっこう]を 休[やす]んでも いいですか。",
+          "vi": "Thưa thầy, ngày mai em phải đi bệnh viện, em nghỉ học có được không ạ?"
+        }
+      ],
+      "situationVi": "Mai có lịch đi khám bệnh vào ngày mai, trùng giờ học nên em đến xin phép thầy Mori nghỉ học.",
+      "blanks": [
+        {
+          "choices": [
+            "んですが",
+            "ですが",
+            "んですか"
+          ],
+          "answer": "んですが",
+          "cueVi": "Kể hoàn cảnh trước rồi mới xin phép: V thể thường + んですが、〜 (行く+んですが). 行くですが thiếu ん nên sai; 行くんですか biến vế đầu thành câu hỏi trong khi Mai đang kể về mình chứ không hỏi thầy."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-order-03",
+      "kind": "order",
+      "lesson": 26,
+      "grammarIds": [
+        "n-desu-ga"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "speaker": "mai",
+      "jp": "先生[せんせい]、 宿題[しゅくだい]の ことなんですが、 あした 持[も]って 来[き]ても いいですか。",
+      "vi": "Thưa thầy, về bài tập, ngày mai em mang đến có được không ạ?",
+      "blocks": [
+        "先生、",
+        "宿題の",
+        "ことなんですが、",
+        "あした",
+        "持って来ても",
+        "いいですか。"
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-06",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "te-itadakemasenka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "先生[せんせい]、 宿題[しゅくだい]が 終[お]わりました。 一度[いちど] {0}",
+          "vi": "Thưa thầy, em làm xong bài tập rồi. Thầy xem giúp em một lần được không ạ?"
+        }
+      ],
+      "situationVi": "Mai đã làm xong bài tập và muốn nhờ thầy Mori kiểm tra giúp trước khi nộp.",
+      "blanks": [
+        {
+          "choices": [
+            "見[み]て いただけませんか。",
+            "見[み]て あげましょうか。",
+            "見[み]て いただきませんか。"
+          ],
+          "answer": "見[み]て いただけませんか。",
+          "cueVi": "Nhờ thầy xem giúp: 見て いただけませんか. 見て あげましょうか là đề nghị mình xem giúp người khác. 見て いただきませんか không dùng để nhờ chính người nghe (chữ け, không phải き)."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-order-02",
+      "kind": "order",
+      "lesson": 26,
+      "grammarIds": [
+        "te-itadakemasenka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "speaker": "mai",
+      "jp": "すみません、 駅[えき]へ 行[い]く 道[みち]を 教[おし]えて いただけませんか。",
+      "vi": "Xin lỗi, chỉ giúp tôi đường đến ga được không ạ?",
+      "blocks": [
+        "すみません、駅へ",
+        "行く",
+        "道を",
+        "教えて",
+        "いただけませんか。"
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-07",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "tara-ii-desuka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません、 この 自転車[じてんしゃ]は どこに {0}",
+          "vi": "Chị ơi, cái xe đạp này em nên để ở đâu ạ?"
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "あそこに 置[お]き 場[ば]が ありますよ。",
+          "vi": "Bên kia có chỗ để xe đấy."
+        }
+      ],
+      "situationVi": "Chiếc xe đạp này là của Mai. Mai mới mua xe đạp nên chưa biết chỗ để xe của khu nhà, còn chị Ookawa sống ở đây lâu nên biết rõ.",
+      "blanks": [
+        {
+          "choices": [
+            "置[お]いたら いいですか。",
+            "置[お]きたいですか。",
+            "置[お]いて いますか。"
+          ],
+          "answer": "置[お]いたら いいですか。",
+          "cueVi": "Hỏi xin lời khuyên: từ để hỏi + V たら いいですか (どこに 置いたら いいですか). 置きたいですか là hỏi chị Ookawa muốn để xe ở đâu; 置いて いますか là hỏi chị đang để xe ở đâu, cả hai đều không hỏi Mai nên để ở đâu."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-order-01",
+      "kind": "order",
+      "lesson": 26,
+      "grammarIds": [
+        "tara-ii-desuka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "speaker": "mai",
+      "jp": "ごみを 出[だ]す 日[ひ]が わからないんですが、 だれに 聞[き]いたら いいですか。",
+      "vi": "Em không biết ngày đổ rác, em nên hỏi ai ạ?",
+      "blocks": [
+        "ごみを",
+        "出す日が",
+        "わからないんですが、",
+        "だれに",
+        "聞いたら",
+        "いいですか。"
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-08",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "taishou-wa"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさん、 日本語[にほんご]の 勉強[べんきょう]は どうですか。",
+          "vi": "Mai, việc học tiếng Nhật của em thế nào rồi?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "{0}",
+          "vi": "Hiragana thì em hiểu, nhưng chữ Hán thì em vẫn chưa hiểu lắm ạ."
+        }
+      ],
+      "situationVi": "Chị Ookawa hỏi thăm việc học tiếng Nhật của Mai. Mai muốn nói rõ sự khác nhau giữa hai thứ: hiragana em hiểu rồi, còn chữ Hán thì vẫn chưa hiểu lắm.",
+      "blanks": [
+        {
+          "choices": [
+            "ひらがなは わかりますが、 漢字[かんじ]は まだ あまり わかりません。",
+            "ひらがなも わかりますが、 漢字[かんじ]も まだ あまり わかりません。",
+            "ひらがなに わかりますが、 漢字[かんじ]に まだ あまり わかりません。"
+          ],
+          "answer": "ひらがなは わかりますが、 漢字[かんじ]は まだ あまり わかりません。",
+          "cueVi": "Hiragana thì hiểu, còn chữ Hán thì chưa hiểu lắm: dùng は để nói riêng từng thứ. も là \"cũng\", không hợp với hai điều trái nhau; に không đi với thứ mình hiểu trong câu này."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-fill-09",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "taishou-wa"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさん、 日曜日[にちようび]に 野球[やきゅう]を 見[み]に 行[い]きませんか。",
+          "vi": "Mai ơi, Chủ nhật mình đi xem bóng chày không em?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "すみません。 {0}",
+          "vi": "Em xin lỗi chị. Bóng chày thì em không hiểu lắm ạ."
+        }
+      ],
+      "situationVi": "Chị Ookawa rủ Mai đi xem bóng chày vào Chủ nhật, nhưng Mai không hiểu bóng chày nên từ chối lời mời.",
+      "blanks": [
+        {
+          "choices": [
+            "野球[やきゅう]は あまり わからないんです。",
+            "野球[やきゅう]に あまり わからないんです。",
+            "野球[やきゅう]で あまり わからないんです。"
+          ],
+          "answer": "野球[やきゅう]は あまり わからないんです。",
+          "cueVi": "Nhắc lại bóng chày để nói riêng về nó: 野球は あまり わからないんです. に và で đều không đi với thứ mình không hiểu."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-check-01",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "taishou-wa"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "use": "checkpoint",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさんは 日本[にほん]の 料理[りょうり]で 何[なに]が 好[す]きですか。",
+          "vi": "Trong các món Nhật, Mai thích món nào?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "{0}",
+          "vi": "Em thích sushi. Nhưng món cơm bò thì em không thích lắm ạ."
+        }
+      ],
+      "situationVi": "Chị Ookawa hỏi Mai thích món Nhật nào. Mai trả lời là sushi, rồi tự nhắc riêng món cơm bò và nói em không thích lắm. Chị Ookawa chưa hề nhắc tới cơm bò.",
+      "blanks": [
+        {
+          "choices": [
+            "すしが 好[す]きです。 でも、 牛[ぎゅう]どんは あまり 好[す]きじゃ ないんです。",
+            "すしが 好[す]きです。 でも、 牛[ぎゅう]どんも あまり 好[す]きじゃ ないんです。",
+            "すしを 好[す]きです。 でも、 牛[ぎゅう]どんを あまり 好[す]きじゃ ないんです。"
+          ],
+          "answer": "すしが 好[す]きです。 でも、 牛[ぎゅう]どんは あまり 好[す]きじゃ ないんです。",
+          "cueVi": "すしが 好きです trả lời mình thích món nào. Cơm bò thì ngược lại, không thích, nên nói riêng bằng は: 牛どんは. も là \"cũng\", không hợp khi hai món trái nhau. Bản còn lại sai vì trong câu này món mình thích không đi với を."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d26-check-02",
+      "kind": "fill",
+      "lesson": 26,
+      "grammarIds": [
+        "tara-ii-desuka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "use": "checkpoint",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "すみません、 電車[でんしゃ]の 中[なか]に 傘[かさ]を 忘[わす]れたんですが、 {0}",
+          "vi": "Xin lỗi, tôi để quên ô trên tàu, tôi nên đi đâu ạ?"
+        },
+        {
+          "speaker": "ekiin",
+          "jp": "では、 あちらの 事務所[じむしょ]へ 行[い]って ください。",
+          "vi": "Vậy chị đến văn phòng đằng kia nhé."
+        }
+      ],
+      "situationVi": "Mai vừa xuống tàu thì phát hiện để quên ô trên toa. Em đến hỏi nhân viên nhà ga xem cần tới chỗ nào để tìm đồ bỏ quên.",
+      "blanks": [
+        {
+          "choices": [
+            "どこへ 行[い]ったら いいですか。",
+            "どこへ 行[い]っても いいですか。",
+            "どこへ 行[い]きたいですか。"
+          ],
+          "answer": "どこへ 行[い]ったら いいですか。",
+          "cueVi": "Hỏi mình nên đi đâu để tìm ô: どこへ 行ったら いいですか. どこへ 行っても いいですか hỏi có được đi bất cứ đâu không. どこへ 行きたいですか hỏi nhân viên muốn đi đâu."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
       "id": "d27-fill-01",
       "kind": "fill",
       "lesson": 27,
@@ -1123,8 +1630,7 @@
       "jp": "田中[たなか]さんは とても 重[おも]そうな 荷物[にもつ]を 持[も]って います。",
       "vi": "Anh Tanaka đang xách một túi hành lý trông rất nặng.",
       "blocks": [
-        "田中さんは",
-        "とても重そうな",
+        "田中さんはとても重そうな",
         "荷物を",
         "持っています。"
       ],
@@ -1235,6 +1741,380 @@
           ],
           "answer": "買[か]って 来[く]る",
           "cueVi": "Đi mua rồi quay lại chỗ Tanaka đang đợi: V て + 来る. 買って いる là đang mua, nhưng Mai vẫn đứng cạnh Tanaka và chưa đi; 買いに 来る là đến chỗ này để mua, nhưng Mai đang đứng sẵn đây; 買って 来た là đã mua xong rồi, mâu thuẫn với 待って いて."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-fill-01",
+      "kind": "fill",
+      "lesson": 44,
+      "grammarIds": [
+        "sugimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "きのうの 夜[よる]、 日本語[にほんご]を 勉強[べんきょう]し{0}、 けさは 頭[あたま]が 痛[いた]いです。",
+          "vi": "Tối qua tôi học tiếng Nhật nhiều quá, nên sáng nay đau đầu."
+        }
+      ],
+      "situationVi": "Tối qua Mai ngồi học tiếng Nhật liền sáu tiếng, không nghỉ lần nào. Sáng nay cô thức dậy và thấy đau đầu.",
+      "blanks": [
+        {
+          "choices": [
+            "すぎて",
+            "そうで",
+            "たくて"
+          ],
+          "answer": "すぎて",
+          "cueVi": "Học nhiều hơn mức vừa phải nên giờ đau đầu: V bỏ ます + すぎて (勉強し+すぎて). 勉強しそうで là có vẻ sắp học, mà Mai đã học xong từ tối qua; 勉強したくて là muốn học, không giải thích được vì sao đau đầu."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-order-01",
+      "kind": "order",
+      "lesson": 44,
+      "grammarIds": [
+        "sugimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "speaker": "tanaka",
+      "jp": "きのうは 仕事[しごと]が 多[おお]すぎて、 うちへ 帰[かえ]れませんでした。",
+      "vi": "Hôm qua công việc nhiều quá nên không về nhà được.",
+      "blocks": [
+        "きのうは仕事が",
+        "多すぎて、",
+        "うちへ",
+        "帰れませんでした。"
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-fill-02",
+      "kind": "fill",
+      "lesson": 44,
+      "grammarIds": [
+        "yasui-nikui"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "駅[えき]から うちまで、 あの 道[みち]が 近[ちか]いですよ。",
+          "vi": "Từ ga về nhà thì con đường đó gần đấy em ạ."
+        },
+        {
+          "speaker": "mai",
+          "jp": "でも、 あの 道[みち]は 暗[くら]くて、 夜[よる]は 歩[ある]き{0}です。",
+          "vi": "Nhưng con đường đó tối, ban đêm khó đi chị ạ."
+        }
+      ],
+      "situationVi": "Chị Ookawa gợi ý cho Mai con đường tắt từ ga về nhà. Ban đêm trên đường gần như không có đèn, Mai phải đi chậm và dò từng bước.",
+      "blanks": [
+        {
+          "choices": [
+            "にくい",
+            "やすい",
+            "すぎ"
+          ],
+          "answer": "にくい",
+          "cueVi": "Đường tối, bước đi khó: V bỏ ます + にくい (歩き+にくい). 歩きやすい là dễ đi, trái với đường tối; 歩きすぎ là đi quá nhiều, không nói về độ khó khi đi."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-fill-03",
+      "kind": "fill",
+      "lesson": 44,
+      "grammarIds": [
+        "yasui-nikui"
+      ],
+      "vocabIds": [
+        "usui"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ookawa",
+          "jp": "マイさん、 その シャツ、 もう 乾[かわ]きましたか。",
+          "vi": "Mai ơi, cái áo sơ mi đó khô rồi à?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "ええ。 薄[うす]いので、 乾[かわ]き{0}です。",
+          "vi": "Vâng. Áo mỏng nên dễ khô lắm ạ."
+        }
+      ],
+      "situationVi": "Mai mới phơi chiếc áo sơ mi mỏng từ sáng, bây giờ mới khoảng mười giờ mà áo đã khô. Mai đang nói về loại áo này nói chung.",
+      "blanks": [
+        {
+          "choices": [
+            "やすい",
+            "にくい",
+            "すぎ"
+          ],
+          "answer": "やすい",
+          "cueVi": "Áo mỏng nên dễ khô: V bỏ ます + やすい (乾き+やすい). 乾きにくい là khó khô, trái với việc áo mới phơi từ sáng đã khô; 乾きすぎ là khô quá mức, không hợp ý khen \"dễ khô\"."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-fill-04",
+      "kind": "fill",
+      "lesson": 44,
+      "grammarIds": [
+        "ku-ni-shimasu"
+      ],
+      "vocabIds": [
+        "usui"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "この おかず、 ちょっと 薄[うす]いですね。",
+          "vi": "Món này hơi nhạt nhỉ."
+        },
+        {
+          "speaker": "ookawa",
+          "jp": "そうですね。 塩[しお]を 入[い]れて、 味[あじ]を 濃[こ]く {0}。",
+          "vi": "Ừ nhỉ. Chị em mình cho thêm muối, làm cho vị đậm hơn nhé."
+        }
+      ],
+      "situationVi": "Mai và chị Ookawa đang nếm món ăn vừa nấu xong, cả hai đều thấy vị nhạt. Chị Ookawa chưa cho gì thêm vào món ăn và đang nói về việc sắp làm.",
+      "blanks": [
+        {
+          "choices": [
+            "しましょう",
+            "なりましょう",
+            "しました"
+          ],
+          "answer": "しましょう",
+          "cueVi": "Chủ động làm cho vị đậm lên, việc chưa làm: 味を 濃く + しましょう. なりましょう là dạng của なる (tự biến đổi), không đi với を và không diễn đạt việc tự tay đổi vị món ăn; しました là đã làm xong, trong khi chị chưa cho gì vào món ăn."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-order-02",
+      "kind": "order",
+      "lesson": 44,
+      "grammarIds": [
+        "ku-ni-shimasu"
+      ],
+      "vocabIds": [
+        "ryou"
+      ],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "speaker": "ookawa",
+      "jp": "砂糖[さとう]の 量[りょう]を 半分[はんぶん]に して ください。",
+      "vi": "Hãy giảm lượng đường xuống còn một nửa.",
+      "blocks": [
+        "砂糖の量を",
+        "半分に",
+        "して",
+        "ください。"
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-fill-05",
+      "kind": "fill",
+      "lesson": 44,
+      "grammarIds": [
+        "n-ni-shimasu-choose"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ten-in",
+          "jp": "お飲[の]み物[もの]は どう なさいますか。",
+          "vi": "Quý khách dùng đồ uống gì ạ?"
+        },
+        {
+          "speaker": "mai",
+          "jp": "私[わたし]は {0}。",
+          "vi": "Em lấy cà phê ạ."
+        }
+      ],
+      "situationVi": "Mai đi quán cà phê cùng chị Ookawa. Chị Ookawa đã gọi trà; thực đơn còn có cà phê và nước ép. Mai muốn uống cà phê và đang nói cho nhân viên biết.",
+      "blanks": [
+        {
+          "choices": [
+            "コーヒーに します",
+            "コーヒーに なります",
+            "コーヒーを します"
+          ],
+          "answer": "コーヒーに します",
+          "cueVi": "Chọn một món trong thực đơn: N + に します (コーヒーに します). コーヒーに なります là \"sẽ trở thành cà phê\", không dùng để gọi món; コーヒーを します không có nghĩa \"lấy một ly cà phê\"."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-fill-06",
+      "kind": "fill",
+      "lesson": 44,
+      "grammarIds": [
+        "n-ni-shimasu-choose"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mai",
+          "jp": "来週[らいしゅう]の 練習[れんしゅう]は 水曜日[すいようび]と 金曜日[きんようび]と どちらが いいですか。",
+          "vi": "Buổi tập tuần sau, thứ Tư với thứ Sáu thì hôm nào được hơn ạ?"
+        },
+        {
+          "speaker": "mori",
+          "jp": "水曜日[すいようび]は 大川[おおかわ]さんが 忙[いそが]しいですから、 金曜日[きんようび]{0}。",
+          "vi": "Thứ Tư chị Ookawa bận, nên thầy trò mình chốt thứ Sáu nhé."
+        }
+      ],
+      "situationVi": "Thầy Mori và Mai cần chốt một ngày tập trong tuần sau cùng chị Ookawa. Thứ Tư chị Ookawa bận, còn thứ Sáu thì mọi người đều rảnh.",
+      "blanks": [
+        {
+          "choices": [
+            "に しましょう",
+            "に なりましょう",
+            "を しましょう"
+          ],
+          "answer": "に しましょう",
+          "cueVi": "Chốt một ngày trong hai ngày: N + に しましょう (金曜日に しましょう). 金曜日に なりましょう không nói về việc chọn, vì người ta không \"trở thành\" thứ Sáu; 金曜日を しましょう không có nghĩa \"chọn ngày thứ Sáu\"."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-check-01",
+      "kind": "fill",
+      "use": "checkpoint",
+      "lesson": 44,
+      "grammarIds": [
+        "n-ni-shimasu-choose"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "ten-in",
+          "jp": "お部屋[へや]は 静[しず]かな 部屋[へや]と 広[ひろ]い 部屋[へや]が あります。",
+          "vi": "Chúng tôi có phòng yên tĩnh và phòng rộng ạ."
+        },
+        {
+          "speaker": "mai",
+          "jp": "夜[よる]、 勉強[べんきょう]しますから、 {0}。",
+          "vi": "Em học bài vào buổi tối, nên em chọn phòng yên tĩnh ạ."
+        }
+      ],
+      "situationVi": "Mai đang đặt phòng ở khách sạn và muốn chọn một trong hai loại phòng nhân viên vừa giới thiệu.",
+      "blanks": [
+        {
+          "choices": [
+            "静[しず]かな 部屋[へや]に します",
+            "静[しず]かな 部屋[へや]に なります",
+            "静[しず]かな 部屋[へや]を します"
+          ],
+          "answer": "静[しず]かな 部屋[へや]に します",
+          "cueVi": "Chọn một trong hai phòng: N + に します (静かな 部屋に します). 静かな 部屋に なります là phòng tự \"trở thành\" phòng yên tĩnh; 静かな 部屋を します không có nghĩa chọn phòng."
+        }
+      ],
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "d44-check-02",
+      "kind": "fill",
+      "use": "checkpoint",
+      "lesson": 44,
+      "grammarIds": [
+        "ku-ni-shimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "lines": [
+        {
+          "speaker": "mori",
+          "jp": "マイさんの レポートは ちょっと 長[なが]すぎますね。",
+          "vi": "Bài báo cáo của em hơi dài quá nhỉ."
+        },
+        {
+          "speaker": "mai",
+          "jp": "はい。 では、 もう 少[すこ]し {0}。",
+          "vi": "Vâng. Vậy em sẽ làm ngắn thêm chút nữa."
+        }
+      ],
+      "situationVi": "Thầy Mori vừa đọc bài báo cáo của Mai và nhận xét là dài. Mai chưa sửa gì và đồng ý với thầy.",
+      "blanks": [
+        {
+          "choices": [
+            "短[みじか]く します",
+            "短[みじか]く なりました",
+            "短[みじか]く しすぎます",
+            "短[みじか]く しません"
+          ],
+          "answer": "短[みじか]く します",
+          "cueVi": "Mai tự tay sửa cho ngắn lại: 短く + します. 短く なりました là đã tự ngắn đi rồi, trong khi Mai chưa sửa gì; 短く しすぎます là sẽ cắt quá tay, trái với もう 少し; 短く しません là không làm, trái với việc Mai đồng ý."
         }
       ],
       "review": {

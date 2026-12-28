@@ -139,7 +139,7 @@
             }
           },
           {
-            "text": "Trước danh từ không dùng だ: tính từ đuôi な đổi thành な, danh từ đổi thành の.",
+            "text": "Ở hiện tại khẳng định, trước danh từ không dùng だ: tính từ đuôi な dùng な, danh từ dùng の.",
             "compare": {
               "right": "料理[りょうり]が 上手[じょうず]な 人[ひと]です。",
               "wrong": "料理[りょうり]が 上手[じょうず]だ 人[ひと]です。"

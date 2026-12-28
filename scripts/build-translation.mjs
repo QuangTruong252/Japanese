@@ -151,6 +151,8 @@ export function analyze(jp, vi, sourceLesson) {
   });
   const readingOf = (i, j) => { const { start, end } = spanOf(i, j); return hira(kanaOf(jp.slice(start, end))).replace(/[\s　]/gu, ''); };
 
+  tokens.forEach((token, i) => { if (token.basic_form === '行う' && readingOf(i, i).startsWith('い')) token.basic_form = '行く'; });
+
   let minimumLesson = sourceLesson;
   const names = [];
   const floors = new Array(tokens.length).fill(0);
