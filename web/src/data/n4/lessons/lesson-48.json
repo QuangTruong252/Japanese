@@ -45,7 +45,18 @@
           "translation": {
             "en": "The department manager sent Mr Tanaka on a business trip.",
             "vi": "Trưởng ban cử anh Tanaka đi công tác."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "部長[ぶちょう]"
+            },
+            {
+              "role": "o-causative",
+              "noun": "田中[たなか]さん",
+              "predicate": "出張[しゅっちょう]させました"
+            }
+          ]
         },
         {
           "jp": "母[はは]は 弟[おとうと]を 早[はや]く 寝[ね]させます。",
@@ -62,7 +73,18 @@
           "translation": {
             "en": "Mother makes my brother go to bed early.",
             "vi": "Mẹ bắt em trai tôi đi ngủ sớm."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "母[はは]"
+            },
+            {
+              "role": "o-causative",
+              "noun": "弟[おとうと]",
+              "predicate": "寝[ね]させます"
+            }
+          ]
         },
         {
           "jp": "熱[ねつ]が あるので、 娘[むすめ]を 休[やす]ませました。",
@@ -79,7 +101,19 @@
           "translation": {
             "en": "My daughter has a fever, so I let her take the day off.",
             "vi": "Con gái bị sốt nên tôi cho nghỉ học."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-exist",
+              "noun": "熱[ねつ]",
+              "predicate": "ある"
+            },
+            {
+              "role": "o-causative",
+              "noun": "娘[むすめ]",
+              "predicate": "休[やす]ませました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -227,7 +261,23 @@
           "translation": {
             "en": "The teacher had the pupils write a composition.",
             "vi": "Thầy bắt học sinh viết bài văn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "先生[せんせい]"
+            },
+            {
+              "role": "ni-agent",
+              "noun": "生徒[せいと]",
+              "predicate": "書[か]かせました"
+            },
+            {
+              "role": "o-object",
+              "noun": "作文[さくぶん]",
+              "predicate": "書[か]かせました"
+            }
+          ]
         },
         {
           "jp": "私[わたし]は 息子[むすこ]に 皿[さら]を 洗[あら]わせます。",
@@ -248,7 +298,23 @@
           "translation": {
             "en": "I make my son wash the dishes.",
             "vi": "Tôi bắt con trai rửa bát."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ni-agent",
+              "noun": "息子[むすこ]",
+              "predicate": "洗[あら]わせます"
+            },
+            {
+              "role": "o-object",
+              "noun": "皿[さら]",
+              "predicate": "洗[あら]わせます"
+            }
+          ]
         },
         {
           "jp": "両親[りょうしん]は 妹[いもうと]に 好[す]きな ことを させて います。",
@@ -269,7 +335,18 @@
           "translation": {
             "en": "My parents let my sister do what she likes.",
             "vi": "Bố mẹ để em gái tôi làm điều nó thích."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "両親[りょうしん]"
+            },
+            {
+              "role": "ni-agent",
+              "noun": "妹[いもうと]",
+              "predicate": "させて います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -365,7 +442,18 @@
           "translation": {
             "en": "Would you let me record your talk?",
             "vi": "Thầy cho em ghi âm bài nói được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "先生[せんせい]"
+            },
+            {
+              "role": "o-object",
+              "noun": "話[はなし]",
+              "predicate": "録音[ろくおん]させて"
+            }
+          ]
         },
         {
           "jp": "すみませんが、 ちょっと 電話[でんわ]を 使[つか]わせて いただけませんか。",
@@ -381,7 +469,14 @@
           "translation": {
             "en": "Excuse me, but would you let me use the phone for a moment?",
             "vi": "Xin lỗi, cho tôi dùng điện thoại một chút được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "電話[でんわ]",
+              "predicate": "使[つか]わせて"
+            }
+          ]
         },
         {
           "jp": "この 仕事[しごと]を やらせて いただけませんか。",
@@ -397,7 +492,14 @@
           "translation": {
             "en": "Would you let me do this job?",
             "vi": "Cho em làm việc này được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この 仕事[しごと]",
+              "predicate": "やらせて"
+            }
+          ]
         }
       ],
       "guide": {

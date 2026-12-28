@@ -1,14 +1,8 @@
 import type { ReactNode } from 'react';
 import { Check, X } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
-import { emphasisSegments, splitMixedText } from '@/lib/grammar';
+import { MixedText } from '@/components/MixedText';
 import type { GrammarPoint, GrammarTable } from '@/types';
-
-function MixedText({ text, className }: { text: string; className?: string }) {
-  return splitMixedText(text).map((part, i) =>
-    part.japanese ? <Furigana key={i} text={part.text} marks={emphasisSegments(part.text)} className={className} /> : part.text,
-  );
-}
 
 function Part({ title, children }: { title: string; children: ReactNode }) {
   return (

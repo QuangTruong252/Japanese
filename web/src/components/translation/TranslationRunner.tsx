@@ -8,6 +8,7 @@ import { ArrowRight, Check, Lightbulb, X } from 'lucide-react';
 import { CatalogGate } from '@/components/CatalogGate';
 import { Furigana } from '@/components/Furigana';
 import { JpInput } from '@/components/practice/JpInput';
+import { NextButton } from '@/components/practice/AnswerPanel';
 import { PauseLayer, SessionHeader, SessionShell } from '@/components/practice/SessionFrame';
 import { backHref, CONFIG_HREF } from '@/components/translation/TranslationPrompt';
 import { TranslationPrompt } from '@/components/translation/TranslationPrompt';
@@ -164,7 +165,7 @@ function TranslationQuestion({ session, sentences, paused, busy, run, save }: {
             <p className="text-sm text-muted-foreground">{direction === 'jp-vi' ? 'Nhật → Việt' : 'Việt → Nhật'}</p>
             <TranslationPrompt sentence={sentence} direction={direction} />
           </div>
-          {answer ? <TranslationReview sentence={sentence} direction={direction} answer={answer} /> : (
+          {!answer && (
             <>
               {direction === 'vi-jp'
                 ? <JpInput label="Câu của bạn" value={input} onChange={change} onSubmit={submit} disabled={busy} />
@@ -194,23 +195,26 @@ function TranslationQuestion({ session, sentences, paused, busy, run, save }: {
           )}
         </div>
       </div>
-      <div inert={paused} className="mx-auto flex w-full max-w-xl shrink-0 flex-col gap-2 bg-background pb-3 pt-2">
-        {!answer ? (
-          <>
-            <Button size="quiz" disabled={!input.trim() || busy} onClick={submit}>Kiểm tra<ArrowRight aria-hidden="true" /></Button>
-            <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'unknown' })}>Chưa biết</Button>
-          </>
-        ) : answer.status === 'reviewing' ? (
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: false })}>Cần ôn</Button>
-            <Button size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: true })}>Đúng ý<Check aria-hidden="true" /></Button>
-          </div>
-        ) : (
-          <Button ref={nextButton} size="quiz" disabled={busy} onClick={() => void run({ type: 'next' })}>
-            {last ? 'Xem kết quả' : 'Câu tiếp'}<ArrowRight aria-hidden="true" />
-          </Button>
-        )}
-      </div>
+      {!answer ? (
+        <div inert={paused} className="mx-auto flex w-full max-w-xl shrink-0 flex-col gap-2 bg-background pb-3 pt-2">
+          <Button size="quiz" disabled={!input.trim() || busy} onClick={submit}>Kiểm tra<ArrowRight aria-hidden="true" /></Button>
+          <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'unknown' })}>Chưa biết</Button>
+        </div>
+      ) : (
+        <div inert={paused} className="contents">
+          <TranslationReview
+            sentence={sentence}
+            direction={direction}
+            answer={answer}
+            footer={answer.status === 'reviewing' ? (
+              <div className="grid shrink-0 grid-cols-2 gap-3">
+                <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: false })}>Cần ôn</Button>
+                <Button size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: true })}>Đúng ý<Check aria-hidden="true" /></Button>
+              </div>
+            ) : <NextButton ref={nextButton} last={last} disabled={busy} onNext={() => void run({ type: 'next' })} />}
+          />
+        </div>
+      )}
     </>
   );
 }

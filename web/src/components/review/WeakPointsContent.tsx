@@ -16,6 +16,7 @@ import { selectWeakQuestions, summarizeWeakPoints } from '@/lib/weak-points';
 import { containsJapanese } from '@/lib/japanese';
 import { useDueClock } from '@/lib/use-due-clock';
 import { Furigana } from '@/components/Furigana';
+import { MixedText } from '@/components/MixedText';
 import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
 import { ReplaceDraftDialog, type PendingReplace } from '@/components/practice/ReplaceDraftDialog';
 import { parsePairAnswer } from '@/lib/matching-feedback';
@@ -198,6 +199,7 @@ export function WeakPointsContent() {
               <h2 id="weak-explanation-heading" className="text-sm font-medium text-muted-foreground">{mistake?.explanationVi || mistake?.explanationJp ? 'Giải thích' : 'Ví dụ'}</h2>
               {(mistake?.explanationJp ?? info?.example?.jp) && <Furigana text={mistake?.explanationJp ?? info!.example!.jp} className="jp-display text-2xl leading-loose" />}
               {(mistake?.explanationVi ?? info?.example?.vi) && <p className="leading-7 text-muted-foreground">{mistake?.explanationVi ?? info?.example?.vi}</p>}
+              {mistake?.whyVi && <p className="leading-7"><MixedText text={mistake.whyVi} /></p>}
             </section>}
             <Link href={info?.href ?? studyHref(selected.item.targetId, selected.item.lesson, new Map())} className="inline-flex min-h-11 items-center gap-1 rounded-lg text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring">Xem bài học <ChevronRight className="size-4" aria-hidden="true" /></Link>
             <details className="text-sm text-muted-foreground"><summary className="min-h-11 cursor-pointer py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring">Cách ghi nhận</summary><p className="leading-6">Đã cải thiện khi trả lời đúng, không dùng gợi ý, trên hai ngày khác nhau sau lần sai cuối. Sai lại sẽ trở về Cần luyện. Lịch sử câu trả lời được lưu trên máy và có trong bản sao lưu; chưa đồng bộ tài khoản.</p></details>

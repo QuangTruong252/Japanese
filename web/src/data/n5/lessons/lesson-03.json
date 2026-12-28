@@ -35,7 +35,13 @@
           "translation": {
             "en": "This is the meeting room.",
             "vi": "Đây là phòng họp."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ここ"
+            }
+          ]
         },
         {
           "jp": "お 手洗[てあら]いはあそこです。",
@@ -59,7 +65,13 @@
           "translation": {
             "en": "The elevator is right there.",
             "vi": "Thang máy ở ngay chỗ đó."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "エレベーター"
+            }
+          ]
         }
       ],
       "guide": {
@@ -163,7 +175,13 @@
           "translation": {
             "en": "The telephone is in the office.",
             "vi": "Điện thoại ở văn phòng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "電話[でんわ]"
+            }
+          ]
         },
         {
           "jp": "山田[やまだ]さんは 食堂[しょくどう]です。",
@@ -186,7 +204,13 @@
           "translation": {
             "en": "Mr. Yamada is in the dining room.",
             "vi": "Anh Yamada ở nhà ăn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "山田[やまだ]さん"
+            }
+          ]
         },
         {
           "jp": "受付[うけつけ]は 1 階[かい]です。",
@@ -209,7 +233,13 @@
           "translation": {
             "en": "The reception desk is on the first floor.",
             "vi": "Quầy lễ tân ở tầng 1."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "受付[うけつけ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -320,7 +350,13 @@
           "translation": {
             "en": "Which country are you from? — Vietnam.",
             "vi": "Bạn là người nước nào ạ? — Việt Nam."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "お 国[くに]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -435,7 +471,17 @@
           "translation": {
             "en": "Where is this computer from? — It's a Japanese computer.",
             "vi": "Đây là máy tính của nước nào? — Của Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "どこ"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            }
+          ]
         },
         {
           "jp": "これは ドイツの 車[くるま]です。",
@@ -455,7 +501,17 @@
           "translation": {
             "en": "This is a German car.",
             "vi": "Đây là ô tô của Đức."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            },
+            {
+              "role": "no-noun",
+              "noun": "ドイツ"
+            }
+          ]
         },
         {
           "jp": "その ネクタイは どこのですか。…フランスのです。",
@@ -474,7 +530,13 @@
           "translation": {
             "en": "Where is that tie from? — France.",
             "vi": "Cà vạt đó của nước nào? — Của Pháp."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "その ネクタイ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -556,7 +618,17 @@
           "translation": {
             "en": "This is the classroom. The cafeteria is over there.",
             "vi": "Đây là lớp học. Nhà ăn ở đằng kia."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ここ"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "食堂[しょくどう]"
+            }
+          ]
         },
         {
           "jp": "この 靴[くつ]は いくらですか。",
@@ -568,7 +640,13 @@
           "translation": {
             "en": "How much are these shoes?",
             "vi": "Đôi giày này bao nhiêu tiền?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 靴[くつ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -695,7 +773,13 @@
           "translation": {
             "en": "Are you from Vietnam? — Yes, I am.",
             "vi": "Bạn đến từ Việt Nam ạ? — Vâng, từ Việt Nam."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "お 国[くに]"
+            }
+          ]
         }
       ],
       "guide": {

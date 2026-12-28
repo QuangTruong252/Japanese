@@ -6,9 +6,9 @@ import Link from 'next/link';
 import { Check, ChevronRight, X } from 'lucide-react';
 import { loadDrills } from '@/lib/catalogs';
 import { loadLessons } from '@/lib/lessons';
-import { emphasisSegments, splitMixedText } from '@/lib/grammar';
 import { localDayKey } from '@/lib/stats';
 import { Furigana } from '@/components/Furigana';
+import { MixedText } from '@/components/MixedText';
 import { SectionHeader } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -56,10 +56,6 @@ export function useMixUpLib(enabled: boolean, attempt: number, maxLesson: number
 }
 
 const pairText = (pair: MixUp): string => pair.labels.join(' ↔ ');
-
-function MixedText({ text }: { text: string }) {
-  return splitMixedText(text).map((part, i) => part.japanese ? <Furigana key={i} text={part.text} marks={emphasisSegments(part.text)} /> : part.text);
-}
 
 function Answer({ ok, label, text }: { ok: boolean; label: string; text: string }) {
   const Icon = ok ? Check : X;
@@ -194,6 +190,7 @@ export function MixUpDetail({ pair, lib, maxLesson, headingRef }: {
               <li key={entry.id} className="space-y-2 py-4">
                 {entry.prompt.split('\n').map((line, i) => <p key={i}><Furigana text={line} zoomable={false} className="text-lg" /></p>)}
                 {entry.explanationVi && <p className="text-sm text-muted-foreground">{entry.explanationVi}</p>}
+                {entry.whyVi && <p className="text-base"><MixedText text={entry.whyVi} /></p>}
                 <div className="flex flex-wrap gap-x-6 gap-y-1">
                   <Answer ok={false} label="Bạn trả lời" text={pair.kind === 'particle' ? pair.labels[side === 0 ? 1 : 0] : entry.userAnswer ?? ''} />
                   <Answer ok label="Đáp án" text={pair.kind === 'particle' ? pair.labels[side] : entry.answer} />

@@ -189,7 +189,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Khi đếm tuổi, 9 đọc là きゅう chứ không đọc く, còn 十[じゅう] trước きゅう giữ âm dài じゅう nên đọc là 十九歳[じゅうきゅうさい]."
     },
     {
       "id": "d02-order-01",
@@ -313,7 +314,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "八[はち] ghép với 歳[さい] có âm ngắt thành はっさい, nên 十八歳[じゅうはっさい] đọc là じゅうはっさい."
     },
     {
       "id": "d02-match-01",
@@ -617,7 +619,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "二千[にせん] đọc là にせん (không đọc ふた và không biến âm ぜん như 三千[さんぜん]), nên 一万二千円[いちまんにせんえん] đọc là いちまんにせんえん."
     },
     {
       "id": "d03-read-02",
@@ -648,7 +651,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Trong 三千[さんぜん], 千 đổi từ せん thành ぜん, còn 五百[ごひゃく] giữ ひゃく, nên đọc là 三千五百円[さんぜんごひゃくえん]."
     },
     {
       "id": "d01-fill-01",
@@ -757,7 +761,8 @@
             "を",
             "に"
           ],
-          "answer": "じゃ"
+          "answer": "じゃ",
+          "cueVi": "Nói \"không phải\" sau danh từ thì dùng じゃ ありません."
         },
         {
           "choices": [
@@ -765,7 +770,8 @@
             "じゃ",
             "ます"
           ],
-          "answer": "です"
+          "answer": "です",
+          "cueVi": "Cuối câu \"là nhân viên công ty\" dùng です sau danh từ. ます chỉ đi với động từ."
         }
       ]
     },
@@ -933,7 +939,8 @@
             "を",
             "に"
           ],
-          "answer": "じゃ"
+          "answer": "じゃ",
+          "cueVi": "Nói \"không phải\" sau danh từ thì dùng じゃ ありません."
         }
       ]
     },
@@ -1002,7 +1009,8 @@
             "の",
             "も"
           ],
-          "answer": "から"
+          "answer": "から",
+          "cueVi": "から đi sau nơi mình đến từ đó: ベトナムから là \"từ Việt Nam\"."
         }
       ]
     },
@@ -4131,7 +4139,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "五百[ごひゃく] không biến âm thành びゃく, còn 円[えん] đọc là えん chứ không phải ねん, nên đọc là 千五百円[せんごひゃくえん]."
     },
     {
       "kind": "reading",
@@ -4160,7 +4169,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Đếm tiếng đồng hồ dùng 二[に] và 時間[じかん], không dùng ふた hay đọc しかん, nên 二時間[にじかん] đọc là にじかん."
     },
     {
       "kind": "reading",
@@ -4189,7 +4199,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "十[じゅう] ghép với 分[ふん] tạo âm ngắt っ và biến ふん thành ぷん, nên 十分[じゅっぷん] đọc là じゅっぷん (không giữ âm dài じゅう)."
     },
     {
       "kind": "reading",
@@ -4218,7 +4229,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Đếm từ ba người trở lên dùng にん (không đọc じん như chỉ người nước nào hay ひと), nên 三人[さんにん] đọc là さんにん."
     },
     {
       "kind": "fill",
@@ -5331,7 +5343,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "八[はち] ghép với 百[ひゃく] có âm ngắt っ và biến ひゃく thành ぴゃく, nên 八百円[はっぴゃくえん] đọc là はっぴゃくえん."
     },
     {
       "kind": "reading",
@@ -5360,7 +5373,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Trong 十二時[じゅうにじ], 二 đọc là に và 時 đọc là じ, không phải ふた hay し, nên cả cụm đọc là じゅうにじ."
     },
     {
       "id": "d04-fill-01",
@@ -6145,7 +6159,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "十[じゅう] ghép với 分[ふん] có âm ngắt っ và biến ふん thành ぷん, nên 十分[じゅっぷん] đọc là じゅっぷん (không đọc じゅうふん)."
     },
     {
       "id": "d04-read-02",
@@ -6174,7 +6189,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "九時[くじ] là cách đọc đặc biệt phải nhớ riêng: 9 giờ đọc là くじ, không đọc きゅうじ hay ここのじ."
     },
     {
       "id": "d04-read-03",
@@ -6203,7 +6219,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Bảy giờ đọc là 七時[しちじ], giữ đủ âm しち (không bỏ ち thành しじ và không dùng なの)."
     },
     {
       "id": "d05-fill-01",
@@ -6968,7 +6985,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "八日[ようか] (mùng 8) là cách đọc đặc biệt có âm dài よう phải nhớ riêng, không đọc theo quy tắc はちにち."
     },
     {
       "id": "d05-read-02",
@@ -6995,7 +7013,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Ngày mùng 1 đọc đặc biệt là 一日[ついたち], phải nhớ riêng (khác với 一日[いちにち] nghĩa là một ngày)."
     },
     {
       "id": "d05-read-03",
@@ -7022,7 +7041,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "十日[とおか] (mùng 10) là cách đọc đặc biệt phải nhớ riêng, kéo dài bằng お thành とおか chứ không viết とうか."
     },
     {
       "id": "d05-read-04",
@@ -7051,7 +7071,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "五[ご] ghép với 分[ふん] giữ nguyên ふん không biến thành ぷん, và 十[じゅう] giữ âm dài じゅう, nên 十五分[じゅうごふん] đọc là じゅうごふん."
     },
     {
       "id": "d06-fill-01",
@@ -12889,7 +12910,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "七百[ななひゃく] giữ nguyên ひゃく, không biến âm sang びゃく hay ぴゃく, nên 七百円[ななひゃくえん] đọc là ななひゃくえん."
     },
     {
       "id": "d14-read-02",
@@ -12918,7 +12940,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "三[さん] ghép với 百[ひゃく] biến âm thành びゃく (không giữ ひゃく hay đổi sang ぴゃく), nên 三百円[さんびゃくえん] đọc là さんびゃくえん."
     },
     {
       "id": "d15-fill-01",
@@ -15011,7 +15034,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Cụm 二三日[にさんにち] (vài ngày) đọc là にさんにち, chữ 日[にち] ở đây đọc là にち chứ không đọc か hay ひ."
     },
     {
       "id": "d18-fill-01",
@@ -15665,7 +15689,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Bảy giờ ghép 七[しち] (không phải しつ) với 時[じ] (không đọc とき), nên 七時[しちじ] đọc là しちじ."
     },
     {
       "id": "d18-read-02",
@@ -15692,7 +15717,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Đếm từ ba người trở lên dùng にん (không đọc じん hay ひと), nên 三人[さんにん] đọc là さんにん."
     },
     {
       "id": "d19-fill-01",
@@ -16313,7 +16339,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "Đếm số lần ghép 二[に] (không dùng ふた) với 回[かい] (không đọc まわり), nên 二回[にかい] đọc là にかい."
     },
     {
       "id": "d19-read-02",
@@ -16342,7 +16369,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "noteVi": "一[いち] trước 度[ど] giữ nguyên いち, không rút thành âm ngắt っ và không đọc ひと, nên 一度[いちど] đọc là いちど."
     },
     {
       "id": "d07-read-01",
@@ -16367,7 +16395,8 @@
         "にせんじゅうにねん",
         "にせんにじゅねん"
       ],
-      "vi": "Tôi đã đến Nhật vào năm 2020."
+      "vi": "Tôi đã đến Nhật vào năm 2020.",
+      "noteVi": "20 đọc là にじゅう có âm dài じゅう (khác じゅうに là 12 và không bỏ う), nên 二千二十年[にせんにじゅうねん] đọc là にせんにじゅうねん."
     },
     {
       "id": "d08-read-01",
@@ -16392,7 +16421,8 @@
         "いちはい",
         "いっはい"
       ],
-      "vi": "Bạn có muốn dùng thêm một ly nữa không?"
+      "vi": "Bạn có muốn dùng thêm một ly nữa không?",
+      "noteVi": "一[いち] ghép với 杯[はい] có âm ngắt っ và biến はい thành ぱい, nên 一杯[いっぱい] đọc là いっぱい."
     },
     {
       "id": "d09-read-01",
@@ -16417,7 +16447,8 @@
         "にじゅうにち",
         "にじゅうか"
       ],
-      "vi": "Hôm nay là ngày 20."
+      "vi": "Hôm nay là ngày 20.",
+      "noteVi": "Ngày 20 đọc đặc biệt là 二十日[はつか], phải nhớ riêng, không ghép にじゅう với にち hay か."
     },
     {
       "id": "d08-fill-11",

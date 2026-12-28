@@ -549,6 +549,8 @@ export async function comprehensionLines(item: ComprehensionItem): Promise<{ spe
 
 export function checkComprehensionOptions(item: ComprehensionItem, publicDir: string): void {
   assert.ok(item.questionVi.trim(), `${item.id}: thiếu questionVi`);
+  assert.ok(item.explanationVi?.trim(), `${item.id}: thiếu explanationVi`);
+  assert.ok(item.explanationVi!.length <= 200, `${item.id}: explanationVi quá dài`);
   if (item.mode === 'number') {
     assert.equal(item.options, undefined, `${item.id}: number không có options`);
     assert.equal(item.answerId, undefined, `${item.id}: number không có answerId`);

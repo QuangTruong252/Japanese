@@ -48,7 +48,14 @@
           "translation": {
             "en": "In the morning I eat while watching the news.",
             "vi": "Buổi sáng tôi vừa ăn vừa xem thời sự."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "ニュース",
+              "predicate": "見[み]ながら"
+            }
+          ]
         },
         {
           "jp": "ガムを かみながら 話[はな]さないでください。",
@@ -68,7 +75,14 @@
           "translation": {
             "en": "Please don't talk while chewing gum.",
             "vi": "Xin đừng vừa nhai kẹo cao su vừa nói chuyện."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "ガム",
+              "predicate": "かみながら"
+            }
+          ]
         },
         {
           "jp": "姉[あね]は 銀行[ぎんこう]で 働[はたら]きながら 小説[しょうせつ]を 書[か]いて います。",
@@ -88,7 +102,23 @@
           "translation": {
             "en": "My sister writes novels while working at a bank.",
             "vi": "Chị tôi vừa làm ở ngân hàng vừa viết tiểu thuyết."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "姉[あね]"
+            },
+            {
+              "role": "de-place",
+              "noun": "銀行[ぎんこう]",
+              "predicate": "働[はたら]きながら"
+            },
+            {
+              "role": "o-object",
+              "noun": "小説[しょうせつ]",
+              "predicate": "書[か]いて います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -199,7 +229,18 @@
           "translation": {
             "en": "I write in my diary every night before going to bed.",
             "vi": "Tối nào tôi cũng viết nhật ký trước khi ngủ."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "寝[ね]るまえ"
+            },
+            {
+              "role": "o-object",
+              "noun": "日記[にっき]",
+              "predicate": "書[か]いて います"
+            }
+          ]
         },
         {
           "jp": "妹[いもうと]は 毎日[まいにち] ピアノを 練習[れんしゅう]して います。",
@@ -215,7 +256,18 @@
           "translation": {
             "en": "My sister practises the piano every day.",
             "vi": "Em gái tôi ngày nào cũng luyện piano."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "妹[いもうと]"
+            },
+            {
+              "role": "o-object",
+              "noun": "ピアノ",
+              "predicate": "練習[れんしゅう]して います"
+            }
+          ]
         },
         {
           "jp": "子[こ]どもの とき、 よく 川[かわ]で 泳[およ]いで いました。",
@@ -231,7 +283,14 @@
           "translation": {
             "en": "When I was a child, I often swam in the river.",
             "vi": "Hồi nhỏ tôi hay bơi ở sông."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "川[かわ]",
+              "predicate": "泳[およ]いで いました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -333,7 +392,13 @@
           "translation": {
             "en": "The food at this restaurant is good, and the price is just right too.",
             "vi": "Nhà hàng này đồ ăn ngon, giá lại vừa phải."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この レストラン"
+            }
+          ]
         },
         {
           "jp": "この 歌手[かしゅ]は 歌[うた]がとても 上手[じょうず]だし、 ダンスもできます。",
@@ -349,7 +414,13 @@
           "translation": {
             "en": "This singer sings very well and can dance too.",
             "vi": "Ca sĩ này hát rất hay, lại còn biết nhảy."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 歌手[かしゅ]"
+            }
+          ]
         },
         {
           "jp": "新[あたら]しい 寮[りょう]は きれいだし、 静[しず]かだし、 それに 食堂[しょくどう]もあります。",
@@ -375,7 +446,13 @@
           "translation": {
             "en": "The new dormitory is clean and quiet, and it has a dining hall as well.",
             "vi": "Ký túc xá mới vừa sạch vừa yên tĩnh, lại còn có nhà ăn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "新[あたら]しい 寮[りょう]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -548,7 +625,13 @@
           "translation": {
             "en": "It's raining and cold today, so I'm staying home.",
             "vi": "Hôm nay trời mưa, lại lạnh nên tôi ở nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "きょう"
+            }
+          ]
         },
         {
           "jp": "この マンションは 静[しず]かだし、 キッチンもきれいだし、 ここに 住[す]みたいです。",
@@ -575,7 +658,18 @@
           "translation": {
             "en": "This apartment is quiet and the kitchen is nice, so I'd like to live here.",
             "vi": "Căn hộ này yên tĩnh, bếp lại đẹp nên tôi muốn sống ở đây."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この マンション"
+            },
+            {
+              "role": "ni-place",
+              "noun": "ここ",
+              "predicate": "住[す]みたいです"
+            }
+          ]
         },
         {
           "jp": "どうして その 小説[しょうせつ]を 選[えら]んだんですか。…短[みじか]いし、 漢字[かんじ]もやさしいし……。",
@@ -598,7 +692,14 @@
           "translation": {
             "en": "Why did you choose that novel? — It's short, and the kanji are easy…",
             "vi": "Sao bạn chọn cuốn tiểu thuyết đó? — Vì nó ngắn, chữ Hán lại dễ…"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "その 小説[しょうせつ]",
+              "predicate": "選[えら]んだんです"
+            }
+          ]
         }
       ],
       "guide": {

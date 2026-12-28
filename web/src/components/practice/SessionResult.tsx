@@ -7,6 +7,7 @@ import { AlertCircle, ArrowRight, Check, CheckCircle2, X } from 'lucide-react';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
 import { Furigana } from '@/components/Furigana';
+import { MixedText } from '@/components/MixedText';
 import { Accent, ListRow, SectionHeader, SoftScene, TornCard } from '@/components/PaperKit';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -438,6 +439,7 @@ export function SessionResult({
                       )}
 
                       {q.explanationVi && q.explanationVi.trim() !== q.prompt.trim() && <p className="text-sm text-muted-foreground">{q.explanationVi}</p>}
+                      {q.whyVi && <p className="text-base text-foreground"><MixedText text={q.whyVi} /></p>}
                     </div>
                   </li>
                 );

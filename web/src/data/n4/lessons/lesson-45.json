@@ -43,7 +43,19 @@
           "translation": {
             "en": "If you are going to be late for the meeting, please let us know by phone.",
             "vi": "Nếu đến họp muộn thì gọi điện báo nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-fixed",
+              "noun": "会議[かいぎ]",
+              "predicate": "遅[おく]れる"
+            },
+            {
+              "role": "de-means",
+              "noun": "電話[でんわ]",
+              "predicate": "知[し]らせて"
+            }
+          ]
         },
         {
           "jp": "領収書[りょうしゅうしょ]が 必要[ひつよう]な 場合[ばあい]は、 係員[かかりいん]に 言[い]ってください。",
@@ -59,7 +71,19 @@
           "translation": {
             "en": "If you need a receipt, please tell the attendant.",
             "vi": "Nếu cần hóa đơn, hãy nói với nhân viên."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "領収書[りょうしゅうしょ]",
+              "predicate": "必要[ひつよう]な"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "係員[かかりいん]",
+              "predicate": "言[い]って"
+            }
+          ]
         },
         {
           "jp": "雨[あめ]の 場合[ばあい]は、 試合[しあい]は 中止[ちゅうし]です。",
@@ -75,7 +99,18 @@
           "translation": {
             "en": "In case of rain, the match will be cancelled.",
             "vi": "Nếu trời mưa thì hủy trận đấu."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-link",
+              "noun": "雨[あめ]",
+              "predicate": "場合[ばあい]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "試合[しあい]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -181,7 +216,18 @@
           "translation": {
             "en": "Although we'd arranged to meet, he didn't come.",
             "vi": "Đã hẹn rồi vậy mà anh ấy không đến."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "約束[やくそく]",
+              "predicate": "した"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "彼[かれ]"
+            }
+          ]
         },
         {
           "jp": "この レストランは 高[たか]いのに、 おいしくないです。",
@@ -197,7 +243,13 @@
           "translation": {
             "en": "This restaurant is expensive, yet the food isn't good.",
             "vi": "Nhà hàng này đắt thế mà không ngon."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この レストラン"
+            }
+          ]
         },
         {
           "jp": "きょうは 休[やす]みなのに、 電話[でんわ]が 何回[なんかい]も 鳴[な]ります。",
@@ -213,7 +265,22 @@
           "translation": {
             "en": "It's my day off, yet the phone keeps ringing.",
             "vi": "Hôm nay ngày nghỉ vậy mà điện thoại cứ reo mãi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きょう"
+            },
+            {
+              "role": "ga-event",
+              "noun": "電話[でんわ]",
+              "predicate": "鳴[な]ります"
+            },
+            {
+              "role": "mo-emphasis",
+              "noun": "何回[なんかい]"
+            }
+          ]
         }
       ],
       "guide": {

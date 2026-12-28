@@ -323,7 +323,13 @@
           "translation": {
             "en": "I get up at six every morning.",
             "vi": "Mỗi sáng tôi dậy lúc 6 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "6 時[じ]"
+            }
+          ]
         },
         {
           "jp": "11 時[じ]に 寝[ね]ます。",
@@ -343,7 +349,13 @@
           "translation": {
             "en": "I go to bed at 11.",
             "vi": "Tôi đi ngủ lúc 11 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "11 時[じ]"
+            }
+          ]
         },
         {
           "jp": "何時[なんじ]に 終[お]わりますか。…5 時[じ]に 終[お]わります。",
@@ -363,7 +375,17 @@
           "translation": {
             "en": "What time does it finish? — It finishes at 5.",
             "vi": "Mấy giờ thì xong? — 5 giờ xong."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "何時[なんじ]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "5 時[じ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -458,7 +480,17 @@
           "translation": {
             "en": "The bank is open from nine to three.",
             "vi": "Ngân hàng mở cửa từ 9 giờ đến 3 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "銀行[ぎんこう]"
+            },
+            {
+              "role": "kara-start",
+              "noun": "9 時[じ]"
+            }
+          ]
         },
         {
           "jp": "昼休[ひるやす]みは12 時[じ]からです。",
@@ -497,7 +529,17 @@
           "translation": {
             "en": "I study from 9 to 12.",
             "vi": "Tôi học từ 9 giờ đến 12 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-start",
+              "noun": "9 時[じ]"
+            },
+            {
+              "role": "made-end",
+              "noun": "12 時[じ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -576,7 +618,13 @@
           "translation": {
             "en": "The days off are Saturday and Sunday.",
             "vi": "Ngày nghỉ là thứ Bảy và Chủ nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-and",
+              "noun": "土曜日[どようび]"
+            }
+          ]
         },
         {
           "jp": "月曜日[げつようび]と 火曜日[かようび]は 試験[しけん]です。",
@@ -596,7 +644,17 @@
           "translation": {
             "en": "There are exams on Monday and Tuesday.",
             "vi": "Thứ Hai và thứ Ba có thi."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-and",
+              "noun": "月曜日[げつようび]"
+            },
+            {
+              "role": "wa-setting",
+              "noun": "月曜日[げつようび]と 火曜日[かようび]"
+            }
+          ]
         },
         {
           "jp": "本[ほん]と ノートをください。",
@@ -616,7 +674,13 @@
           "translation": {
             "en": "A book and a notebook, please.",
             "vi": "Cho tôi quyển sách và quyển vở."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-and",
+              "noun": "本[ほん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -690,7 +754,13 @@
           "translation": {
             "en": "I study every day until ten. — That's tough, isn't it?",
             "vi": "Ngày nào tôi cũng học đến 10 giờ. — Vất vả quá nhỉ."
-          }
+          },
+          "particles": [
+            {
+              "role": "made-end",
+              "noun": "10 時[じ]"
+            }
+          ]
         },
         {
           "jp": "あしたは 休[やす]みですね。…はい、 そうです。",
@@ -706,7 +776,13 @@
           "translation": {
             "en": "Tomorrow is a day off, isn't it? — Yes, it is.",
             "vi": "Ngày mai được nghỉ nhỉ? — Vâng, đúng rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あした"
+            }
+          ]
         },
         {
           "jp": "会議[かいぎ]は 9 時[じ]からですね。…はい、 9 時[じ]からです。",
@@ -722,7 +798,13 @@
           "translation": {
             "en": "The meeting is from 9, right? — Yes, from 9.",
             "vi": "Cuộc họp từ 9 giờ nhỉ? — Vâng, từ 9 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "会議[かいぎ]"
+            }
+          ]
         }
       ],
       "guide": {

@@ -41,7 +41,14 @@
           "translation": {
             "en": "If you pull this lever, the chair moves.",
             "vi": "Kéo cần gạt này là ghế di chuyển."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この レバー",
+              "predicate": "引[ひ]けば"
+            }
+          ]
         },
         {
           "jp": "急[いそ]がなければ、 夜行[やこう]バスに 乗[の]れません。",
@@ -54,7 +61,14 @@
           "translation": {
             "en": "If we don't hurry, we won't be able to catch the overnight bus.",
             "vi": "Không nhanh lên thì không lên được xe buýt đêm."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-arrive",
+              "noun": "夜行[やこう]バス",
+              "predicate": "乗[の]れません"
+            }
+          ]
         },
         {
           "jp": "安[やす]ければ、 新[あたら]しい 炊飯器[すいはんき]を 買[か]いたいです。",
@@ -67,7 +81,14 @@
           "translation": {
             "en": "If it's cheap, I'd like to buy a new rice cooker.",
             "vi": "Nếu rẻ thì tôi muốn mua nồi cơm điện mới."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "新[あたら]しい 炊飯器[すいはんき]",
+              "predicate": "買[か]いたいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -232,7 +253,21 @@
           "translation": {
             "en": "Where's a good ski resort? — For skiing, Shiga Kogen is good.",
             "vi": "Khu trượt tuyết nào hay nhỉ? — Khu trượt tuyết thì Shiga Kogen hay đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "スキー場[じょう]"
+            },
+            {
+              "role": "ga-question",
+              "noun": "どこ"
+            },
+            {
+              "role": "ga-answer",
+              "noun": "志賀高原[しがこうげん]"
+            }
+          ]
         },
         {
           "jp": "日本[にほん]の 歴史[れきし]の 本[ほん]なら、 図書館[としょかん]に たくさん ありますよ。",
@@ -248,7 +283,22 @@
           "translation": {
             "en": "If it's books on Japanese history you want, the library has plenty.",
             "vi": "Sách lịch sử Nhật thì ở thư viện có nhiều đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "歴史[れきし]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "図書館[としょかん]",
+              "predicate": "あります"
+            }
+          ]
         },
         {
           "jp": "土曜日[どようび]なら、 いっしょに 買[か]い物[もの]が できます。",
@@ -264,7 +314,14 @@
           "translation": {
             "en": "If it's Saturday, I can go shopping with you.",
             "vi": "Nếu là thứ Bảy thì tôi đi mua sắm cùng bạn được."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-ability",
+              "noun": "買[か]い物[もの]",
+              "predicate": "できます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -362,7 +419,13 @@
           "translation": {
             "en": "The more I hear this song, the more I like it.",
             "vi": "Bài hát này càng nghe càng thích."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 歌[うた]"
+            }
+          ]
         },
         {
           "jp": "部屋[へや]は 広[ひろ]ければ 広[ひろ]いほど いいです。",
@@ -378,7 +441,13 @@
           "translation": {
             "en": "The bigger the room, the better.",
             "vi": "Phòng càng rộng càng tốt."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "部屋[へや]"
+            }
+          ]
         },
         {
           "jp": "日本語[にほんご]は 勉強[べんきょう]すれば するほど おもしろく なります。",
@@ -394,7 +463,13 @@
           "translation": {
             "en": "The more you study Japanese, the more interesting it gets.",
             "vi": "Tiếng Nhật càng học càng thấy hay."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "日本語[にほんご]"
+            }
+          ]
         }
       ],
       "guide": {

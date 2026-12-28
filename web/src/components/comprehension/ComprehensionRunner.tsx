@@ -4,14 +4,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, Check, Headphones, X } from 'lucide-react';
+import { ChevronDown, Headphones, X } from 'lucide-react';
 import { Accent, TornCard } from '@/components/PaperKit';
 import { CatalogGate } from '@/components/CatalogGate';
 import { ComprehensionResults } from '@/components/comprehension/ComprehensionResults';
-import { CorrectAnswerText, ListenControls, NumberAnswer, OptionChoices, TranscriptCard, useComprehensionLines } from '@/components/comprehension/ComprehensionParts';
-import { SessionShell } from '@/components/practice/SessionFrame';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { StepProgress } from '@/components/ui/progress';
+import { CorrectAnswerText, ListenControls, NumberAnswer, OptionChoices, TranscriptLines, useComprehensionLines } from '@/components/comprehension/ComprehensionParts';
+import { AnswerPanel, AnswerSection, NextButton } from '@/components/practice/AnswerPanel';
+import { SessionHeader, SessionShell } from '@/components/practice/SessionFrame';
+import { buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { comprehensionItem, isComprehensionCorrect } from '@/lib/comprehension';
 import { loadComprehension, type ComprehensionData } from '@/lib/catalogs';
@@ -20,7 +20,6 @@ import { startComprehension, updateComprehension } from '@/lib/comprehension-sto
 import { comprehensionInstruction } from '@/lib/comprehension-view';
 import { db } from '@/lib/db';
 import { stopClip } from '@/lib/audio-clip';
-import { cn } from '@/lib/utils';
 import type { ComprehensionItem } from '@/types/drills';
 
 export function ComprehensionRunner({ id }: { id: string }) {
@@ -90,20 +89,14 @@ function SessionView({ session, data }: { session: ComprehensionSession; data: C
 
   return (
     <>
-      <div role="group" aria-label="Phiên nghe hiểu" className="flex h-16 shrink-0 items-center gap-3">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="size-11 shrink-0 rounded-full border border-border bg-secondary text-muted-foreground hover:bg-muted hover:text-foreground"
-          onClick={() => router.push(backHref)}
-          aria-label="Thoát phiên nghe hiểu"
-        >
-          <X className="size-5" aria-hidden="true" />
-        </Button>
-        <StepProgress step={session.index + 1} done={session.answers.length} total={total} label="Tiến độ bài nghe" className="flex-1" />
-        <span className="shrink-0 text-sm font-semibold tabular-nums text-muted-foreground">{session.index + 1}/{total}</span>
-      </div>
+      <SessionHeader
+        regionLabel="Phiên nghe hiểu"
+        exitLabel="Thoát phiên nghe hiểu"
+        onExit={() => router.push(backHref)}
+        index={session.index}
+        total={total}
+        progress={session.answers.length / total}
+      />
       <Question key={`${session.id}:${session.index}`} session={session} data={data} busy={busy} run={run} />
       {failed && (
         <p role="alert" className="flex shrink-0 items-center gap-2 pb-3 text-sm text-destructive">
@@ -160,29 +153,29 @@ function QuestionBody({ session, item, busy, run }: { session: ComprehensionSess
           {item.mode === 'number'
             ? <NumberAnswer item={item} chosen={answer?.choice} onChoose={choose} />
             : <OptionChoices item={item} optionOrder={session.optionOrder?.[item.id]} chosen={answer?.choice} onChoose={choose} />}
-
-          {answer && (
-            <div className="flex flex-col gap-4">
-              <p role="status" className={cn('flex items-start gap-2 text-lg font-semibold', correct ? 'text-success' : 'text-destructive')}>
-                {correct ? <Check className="mt-0.5 size-6 shrink-0 stroke-[2.5]" aria-hidden="true" /> : <X className="mt-0.5 size-6 shrink-0 stroke-[2.5]" aria-hidden="true" />}
-                {correct ? 'Đúng rồi' : (
-                  <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-                    <span className="whitespace-nowrap">Chưa đúng. Đáp án:</span>
-                    <span className="min-w-0"><CorrectAnswerText item={item} /></span>
-                  </span>
-                )}
-              </p>
-              {lines && <TranscriptCard lines={lines} />}
-            </div>
-          )}
         </div>
       </div>
       {answer && (
-        <div className="mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-2 bg-background md:max-w-[760px] pb-3 pt-2">
-          <Button ref={nextButton} size="quiz" disabled={busy} onClick={() => void run({ type: 'next' })}>
-            {last ? 'Xem kết quả' : 'Câu tiếp'}<ArrowRight aria-hidden="true" />
-          </Button>
-        </div>
+        <AnswerPanel
+          status={correct ? 'correct' : 'incorrect'}
+          whyVi={item.explanationVi}
+          footer={<NextButton ref={nextButton} last={last} disabled={busy} onNext={() => void run({ type: 'next' })} />}
+        >
+          {!correct && item.mode === 'number' && (
+            <AnswerSection label="Số đúng">
+              <p className="text-lg font-semibold text-foreground"><CorrectAnswerText item={item} /></p>
+            </AnswerSection>
+          )}
+          {lines && (
+            <details className="group">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg text-base font-semibold text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                <ChevronDown className="size-5 transition-transform duration-150 group-open:rotate-180" aria-hidden="true" />
+                Xem lời thoại
+              </summary>
+              <TranscriptLines lines={lines} />
+            </details>
+          )}
+        </AnswerPanel>
       )}
     </>
   );

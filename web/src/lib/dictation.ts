@@ -15,6 +15,8 @@ export const reviewDictation = (sentences: readonly Omit<DictationSentence, 'kan
   .map(({ id, lesson, minimumLesson, jp, vi }) => ({ id, lesson, minimumLesson, jp, vi, kana: toKanaSentence(jp) }))
   .filter((sentence) => !containsKanji(sentence.kana) && !/[\[\]0-9０-９A-Za-z]/u.test(sentence.kana));
 
+export const dictationGrammarId = (sentenceId: string): string => sentenceId.replace(/^l\d+-/, '').replace(/-\d+$/, '');
+
 export function localDay(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }

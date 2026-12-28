@@ -49,7 +49,8 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
       options: shuffle(blank.choices, rng),
       answer: answers.length === 1 ? blank.answer : answers,
       explanationJp: fillWith(line.jp, -1),
-      explanationVi: [blank.cueVi, line.vi].filter(Boolean).join(' — '),
+      explanationVi: line.vi,
+      ...(blank.cueVi ? { whyVi: blank.cueVi } : {}),
       ...(d.situationVi ? { situationVi: d.situationVi } : {}),
     }];
   }
@@ -65,8 +66,7 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
   const slotsByCue = new Map<string, number[]>();
   d.blanks.forEach((b, i) => { if (b.cueVi) slotsByCue.set(b.cueVi, [...(slotsByCue.get(b.cueVi) ?? []), i + 1]); });
   const cues = [...slotsByCue].map(([cue, slots]) => (slotsByCue.size > 1 ? `Ô\u00a0${slots.join(', ')}: ${cue}` : cue));
-  const lineVis = d.lines.map((l) => l.vi).filter(Boolean);
-  const explanationVi = [cues.join(' / '), lineVis.join(' ')].filter(Boolean).join(' — ');
+  const explanationVi = d.lines.map((l) => l.vi).filter(Boolean).join(' ');
 
   return [{
     id: `drill-${d.id}`,
@@ -81,6 +81,7 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
     answer: d.blanks.map((b) => b.answer),
     explanationJp: d.lines.map((l) => fillWith(l.jp, -1)).join('\n'),
     explanationVi,
+    ...(cues.length ? { whyVi: cues.join('\n') } : {}),
     ...(d.situationVi ? { situationVi: d.situationVi } : {}),
   }];
 }
@@ -145,6 +146,7 @@ function readingQuestion(d: ReadingDrill, grammarTarget: string, rng: () => numb
     answer: d.answer,
     explanationJp: d.jp,
     explanationVi: d.vi,
+    ...(d.noteVi ? { whyVi: d.noteVi } : {}),
   };
 }
 
@@ -158,7 +160,9 @@ function questionsOf(drill: Drill, target: string, rng: () => number): QuestionI
 }
 
 export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number = Math.random): QuestionItem[] {
-  const questions = questionsOf(drill, grammarTargetId(lesson, drill.grammarIds[0]), rng);
+  const pointVi = lesson.grammar.find((g) => g.id === drill.grammarIds[0])?.explanation?.vi;
+  const questions = questionsOf(drill, grammarTargetId(lesson, drill.grammarIds[0]), rng)
+    .map((q) => ((drill.kind === 'order' || drill.kind === 'match') && pointVi ? { ...q, whyVi: pointVi } : q));
   return drill.use ? questions.map((q) => ({ ...q, use: drill.use })) : questions;
 }
 

@@ -51,7 +51,14 @@
           "translation": {
             "en": "When I'm sleepy, I drink coffee.",
             "vi": "Khi buồn ngủ, tôi uống cà phê."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "コーヒー",
+              "predicate": "飲[の]みます"
+            }
+          ]
         },
         {
           "jp": "暇[ひま]なとき、うちへ 遊[あそ]びに 来[き]ませんか。",
@@ -87,7 +94,19 @@
           "translation": {
             "en": "Watch out for cars when you cross the street.",
             "vi": "Khi qua đường hãy chú ý xe cộ."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-path",
+              "noun": "道[みち]",
+              "predicate": "渡[わた]る"
+            },
+            {
+              "role": "ni-fixed",
+              "noun": "車[くるま]",
+              "predicate": "気[き]をつけて"
+            }
+          ]
         },
         {
           "jp": "子[こ]どものとき、 京都[きょうと]に 住[す]んでいました。",
@@ -103,7 +122,14 @@
           "translation": {
             "en": "I lived in Kyoto when I was a child.",
             "vi": "Hồi nhỏ tôi sống ở Kyoto."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "京都[きょうと]",
+              "predicate": "住[す]んでいました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -201,7 +227,19 @@
           "translation": {
             "en": "When I was in Paris, I bought this painting.",
             "vi": "Lúc ở Paris, tôi đã mua bức tranh này."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "パリ",
+              "predicate": "行[い]った"
+            },
+            {
+              "role": "o-object",
+              "noun": "この 絵[え]",
+              "predicate": "買[か]いました"
+            }
+          ]
         },
         {
           "jp": "パリへ 行[い]くとき、この かばんを 買[か]いました。",
@@ -217,7 +255,14 @@
           "translation": {
             "en": "I bought this bag when I was about to go to Paris.",
             "vi": "Lúc sắp đi Paris, tôi đã mua cái túi này. (mua trước khi đến)"
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "パリ",
+              "predicate": "行[い]く"
+            }
+          ]
         },
         {
           "jp": "パリへ 行[い]ったとき、この かばんを 買[か]いました。",
@@ -233,7 +278,14 @@
           "translation": {
             "en": "I bought this bag when I was in Paris.",
             "vi": "Lúc ở Paris, tôi đã mua cái túi này. (mua sau khi đến)"
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "パリ",
+              "predicate": "行[い]った"
+            }
+          ]
         }
       ],
       "guide": {
@@ -327,7 +379,19 @@
           "translation": {
             "en": "Turn this and the volume goes up.",
             "vi": "Vặn cái này thì tiếng to lên."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "これ",
+              "predicate": "回[まわ]す"
+            },
+            {
+              "role": "ga-event",
+              "noun": "音[おと]",
+              "predicate": "大[おお]きくなります"
+            }
+          ]
         },
         {
           "jp": "この 道[みち]をまっすぐ 行[い]くと、 駅[えき]があります。",
@@ -367,7 +431,19 @@
           "translation": {
             "en": "When spring comes, the cherry blossoms are beautiful.",
             "vi": "Cứ đến mùa xuân là hoa anh đào đẹp."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-change",
+              "noun": "春[はる]",
+              "predicate": "なる"
+            },
+            {
+              "role": "ga-event",
+              "noun": "桜[さくら]",
+              "predicate": "きれいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -444,7 +520,14 @@
           "translation": {
             "en": "The size is small.",
             "vi": "Cỡ này nhỏ."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "サイズ",
+              "predicate": "小[ちい]さいです"
+            }
+          ]
         },
         {
           "jp": "音[おと]が 大[おお]きいですから、 テレビを 消[け]してください。",
@@ -460,7 +543,19 @@
           "translation": {
             "en": "The sound is loud, so please turn off the TV.",
             "vi": "Tiếng to quá, tắt tivi giúp tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "音[おと]",
+              "predicate": "大[おお]きいです"
+            },
+            {
+              "role": "o-object",
+              "noun": "テレビ",
+              "predicate": "消[け]して"
+            }
+          ]
         },
         {
           "jp": "この 部屋[へや]は 窓[まど]が 小[ちい]さいです。",
@@ -476,7 +571,17 @@
           "translation": {
             "en": "This room has a small window.",
             "vi": "Phòng này cửa sổ nhỏ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 部屋[へや]"
+            },
+            {
+              "role": "ga-part",
+              "noun": "窓[まど]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -550,7 +655,23 @@
           "translation": {
             "en": "Turn right at the second corner.",
             "vi": "Hãy rẽ phải ở góc thứ hai."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "2つ 目[め]"
+            },
+            {
+              "role": "o-path",
+              "noun": "角[かど]",
+              "predicate": "曲[ま]がって"
+            },
+            {
+              "role": "e-direction",
+              "noun": "右[みぎ]",
+              "predicate": "曲[ま]がって"
+            }
+          ]
         },
         {
           "jp": "あの 橋[はし]を 渡[わた]ると、 駅[えき]があります。",
@@ -566,7 +687,14 @@
           "translation": {
             "en": "Cross that bridge and you'll find the station.",
             "vi": "Qua cây cầu kia là có nhà ga."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-path",
+              "noun": "あの 橋[はし]",
+              "predicate": "渡[わた]る"
+            }
+          ]
         },
         {
           "jp": "毎朝[まいあさ] 公園[こうえん]を 散歩[さんぽ]します。",
@@ -582,7 +710,14 @@
           "translation": {
             "en": "I take a walk in the park every morning.",
             "vi": "Mỗi sáng tôi đi dạo trong công viên."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-path",
+              "noun": "公園[こうえん]",
+              "predicate": "散歩[さんぽ]します"
+            }
+          ]
         }
       ],
       "guide": {

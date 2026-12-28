@@ -51,7 +51,13 @@
           "translation": {
             "en": "The light in the room is on.",
             "vi": "Đèn trong phòng đang sáng."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "部屋[へや]"
+            }
+          ]
         },
         {
           "jp": "この 自動販売機[じどうはんばいき]は壊[こわ]れて います。",
@@ -74,7 +80,13 @@
           "translation": {
             "en": "This vending machine is out of order.",
             "vi": "Máy bán hàng này hỏng rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 自動販売機[じどうはんばいき]"
+            }
+          ]
         },
         {
           "jp": "道[みち]に 大[おお]きい 木[き]が倒[たお]れて います。",
@@ -97,7 +109,19 @@
           "translation": {
             "en": "There's a big tree lying across the road.",
             "vi": "Có cái cây to đổ trên đường."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "道[みち]",
+              "predicate": "倒[たお]れて います"
+            },
+            {
+              "role": "ga-event",
+              "noun": "大[おお]きい 木[き]",
+              "predicate": "倒[たお]れて います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -205,7 +229,13 @@
           "translation": {
             "en": "I've already finished writing the report.",
             "vi": "Bài báo cáo tôi viết xong rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "レポート"
+            }
+          ]
         },
         {
           "jp": "ケーキを 全部[ぜんぶ] 食[た]べて しまいました。",
@@ -221,7 +251,14 @@
           "translation": {
             "en": "I ate up all the cake.",
             "vi": "Tôi ăn hết sạch bánh rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "ケーキ",
+              "predicate": "食[た]べて しまいました"
+            }
+          ]
         },
         {
           "jp": "出[で]かけるまえに 部屋[へや]を 片[かた]づけて しまいます。",
@@ -237,7 +274,18 @@
           "translation": {
             "en": "I'll finish tidying my room before I go out.",
             "vi": "Tôi sẽ dọn xong phòng rồi mới ra ngoài."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "出[で]かけるまえ"
+            },
+            {
+              "role": "o-object",
+              "noun": "部屋[へや]",
+              "predicate": "片[かた]づけて しまいます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -330,7 +378,19 @@
           "translation": {
             "en": "I dropped my wallet at the station.",
             "vi": "Tôi lỡ đánh rơi ví ở ga mất rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "駅[えき]",
+              "predicate": "落[お]として しまいました"
+            },
+            {
+              "role": "o-object",
+              "noun": "財布[さいふ]",
+              "predicate": "落[お]として しまいました"
+            }
+          ]
         },
         {
           "jp": "電車[でんしゃ]を まちがえて しまったんです。",
@@ -346,7 +406,14 @@
           "translation": {
             "en": "I got on the wrong train.",
             "vi": "Tại tôi lên nhầm tàu mất."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "電車[でんしゃ]",
+              "predicate": "まちがえて しまったんです"
+            }
+          ]
         },
         {
           "jp": "パソコンが 壊[こわ]れて しまいました。",
@@ -362,7 +429,14 @@
           "translation": {
             "en": "My computer has broken down.",
             "vi": "Máy tính của tôi hỏng mất rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "パソコン",
+              "predicate": "壊[こわ]れて しまいました"
+            }
+          ]
         }
       ],
       "guide": {

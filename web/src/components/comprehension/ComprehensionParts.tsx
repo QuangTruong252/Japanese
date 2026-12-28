@@ -206,12 +206,6 @@ export function NumberAnswer({ item, chosen, onChoose }: { item: ComprehensionIt
         />
         <span className="jp text-2xl font-semibold text-foreground">{unit}</span>
       </div>
-      {answered && (
-        <p role="status" className={cn('flex items-center gap-2 text-base font-semibold', correct ? 'text-success' : 'text-destructive')}>
-          {correct ? <Check className="size-5 stroke-[3]" aria-hidden="true" /> : <X className="size-5 stroke-[3]" aria-hidden="true" />}
-          {correct ? 'Đúng' : 'Chưa đúng'}
-        </p>
-      )}
       {!answered && <Button type="submit" size="quiz" disabled={!valid}>Kiểm tra</Button>}
     </form>
   );
@@ -222,34 +216,40 @@ export function CorrectAnswerText({ item }: { item: ComprehensionItem }) {
   return option?.kind === 'text' ? <Furigana text={option.jp} zoomable={false} /> : <>{correctAnswerLabel(item)}</>;
 }
 
-export function TranscriptCard({ lines }: { lines: ComprehensionLine[] }) {
+export function TranscriptLines({ lines }: { lines: ComprehensionLine[] }) {
   useEffect(() => stopClip, []);
+  return (
+    <ul className="divide-y divide-border">
+      {lines.map((line, i) => (
+        <li key={i} className="flex items-start gap-3 py-3">
+          <div className="flex w-14 shrink-0 flex-col items-center gap-1">
+            <ProfileAvatar role={{ id: line.speaker, name: line.name }} size={48} />
+            <Furigana text={line.name} zoomable={false} className="text-sm font-medium text-foreground" />
+          </div>
+          <div className="min-w-0 flex-1 border-l border-border pl-3">
+            <Furigana text={line.jp} className="jp-example font-normal leading-loose text-foreground" />
+            <p className="translation text-sm italic text-muted-foreground">{line.vi}</p>
+          </div>
+          <SpeakButton
+            text={line.clip.fallbackText}
+            label={`lượt thoại ${i + 1}`}
+            clip={{ source: line.clip.source, id: line.clip.id }}
+            className="size-11 min-w-11 shrink-0 rounded-full border border-border bg-secondary text-primary hover:bg-muted"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TranscriptCard({ lines }: { lines: ComprehensionLine[] }) {
   return (
     <TornCard className="flex flex-col gap-1 p-4 sm:p-5">
       <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-foreground">
         <FileText className="size-6" aria-hidden="true" />
         Lời thoại
       </h2>
-      <ul className="divide-y divide-border">
-        {lines.map((line, i) => (
-          <li key={i} className="flex items-start gap-3 py-3">
-            <div className="flex w-14 shrink-0 flex-col items-center gap-1">
-              <ProfileAvatar role={{ id: line.speaker, name: line.name }} size={48} />
-              <Furigana text={line.name} zoomable={false} className="text-sm font-medium text-foreground" />
-            </div>
-            <div className="min-w-0 flex-1 border-l border-border pl-3">
-              <Furigana text={line.jp} className="jp-example font-normal leading-loose text-foreground" />
-              <p className="translation text-sm italic text-muted-foreground">{line.vi}</p>
-            </div>
-            <SpeakButton
-              text={line.clip.fallbackText}
-              label={`lượt thoại ${i + 1}`}
-              clip={{ source: line.clip.source, id: line.clip.id }}
-              className="size-11 min-w-11 shrink-0 rounded-full border border-border bg-secondary text-primary hover:bg-muted"
-            />
-          </li>
-        ))}
-      </ul>
+      <TranscriptLines lines={lines} />
     </TornCard>
   );
 }

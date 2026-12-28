@@ -1,20 +1,21 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { ArrowRight, Check, Lightbulb, Pause, Play, X } from 'lucide-react';
+import { Pause, Play, X } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
-import { SpeakButton } from '@/components/SpeakButton';
 import { Kbd, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PromptDialogue, type DialogueBlankState } from '@/components/practice/PromptDialogue';
-import { FadeScroll } from '@/components/practice/FadeScroll';
+import { AnswerPanel, NextButton } from '@/components/practice/AnswerPanel';
 import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
 import { reviewMatchingPairs } from '@/lib/matching-feedback';
-import { answerText } from '@/lib/practice';
+import { answerFeedback, feedbackSpeech } from '@/lib/answer-feedback';
 import { particleHint } from '@/lib/practice-draft';
 import { containsJapanese, stripFurigana } from '@/lib/japanese';
+import { emphasisSegments } from '@/lib/grammar';
+import { BLANK } from '@/lib/prompt-lines';
 import { cn } from '@/lib/utils';
 import type { AnswerResult, QuestionItem } from '@/types';
 
@@ -76,11 +77,11 @@ export function SessionHeader({
   index: number;
   total: number;
   progress: number;
-  duration: number;
-  isPaused: boolean;
-  pauseLabel: string;
+  duration?: number;
+  isPaused?: boolean;
+  pauseLabel?: string;
   pauseDisabled?: boolean;
-  onTogglePause: () => void;
+  onTogglePause?: () => void;
 }) {
   return (
     <div role="group" aria-label={regionLabel} className="flex h-16 shrink-0 items-center gap-2">
@@ -97,19 +98,23 @@ export function SessionHeader({
 
       <StepProgress step={index + 1} done={progress * total} total={total} label="Tiến độ phiên" className="mx-1 flex-1" />
 
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        className="size-11 shrink-0 rounded-full border border-border bg-secondary text-foreground hover:bg-muted"
-        onClick={onTogglePause}
-        disabled={pauseDisabled}
-        aria-label={pauseLabel}
-      >
-        {isPaused ? <Play className="size-5" aria-hidden="true" /> : <Pause className="size-5" aria-hidden="true" />}
-      </Button>
-      <span className="w-9 shrink-0 text-sm tabular-nums text-muted-foreground">{formatDuration(duration)}</span>
-      <span className="h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+      {onTogglePause && (
+        <>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-11 shrink-0 rounded-full border border-border bg-secondary text-foreground hover:bg-muted"
+            onClick={onTogglePause}
+            disabled={pauseDisabled}
+            aria-label={pauseLabel}
+          >
+            {isPaused ? <Play className="size-5" aria-hidden="true" /> : <Pause className="size-5" aria-hidden="true" />}
+          </Button>
+          <span className="w-9 shrink-0 text-sm tabular-nums text-muted-foreground">{formatDuration(duration ?? 0)}</span>
+          <span className="h-5 w-px shrink-0 bg-border" aria-hidden="true" />
+        </>
+      )}
       <span className="shrink-0 text-sm font-semibold tabular-nums text-muted-foreground">
         {index + 1}/{total}
       </span>
@@ -157,6 +162,12 @@ function questionInstruction(question: QuestionItem): string {
     default:
       return 'Chọn đáp án đúng';
   }
+}
+
+function FilledLine({ line, filled, className }: { line: string; filled?: string; className: string }) {
+  if (!filled || !line.includes(BLANK)) return <Furigana text={line} className={className} />;
+  const text = line.replace(BLANK, `*${filled}*`);
+  return <Furigana text={text} marks={emphasisSegments(text)} className={className} />;
 }
 
 export function QuestionPrompt({
@@ -213,7 +224,7 @@ export function QuestionPrompt({
         (isJp ? (
           <div className="mt-3 flex max-w-full flex-col items-center gap-2">
             {lines.map((line, i) => (
-              <Furigana key={i} text={line} className={cn(jpClass, 'justify-center')} />
+              <FilledLine key={i} line={line} filled={filled} className={cn(jpClass, 'justify-center')} />
             ))}
           </div>
         ) : (
@@ -237,105 +248,23 @@ export function FeedbackPanel({
   onNext: () => void;
 }) {
   const correct = result.isCorrect;
-  const userAnswer = result.userAnswer?.trim() ?? '';
-  const isMultiBlank = Boolean(question.blanks && question.blanks.length > 1);
-  const hint = !correct && !isMultiBlank && result.userAnswer ? particleHint(result.userAnswer, question.answer) : null;
-  const matching = question.type === 'matching' && question.pairs ? question.pairs : null;
-  const wrongPairs = matching && !correct ? reviewMatchingPairs(matching, result.userAnswer, result.mistakes).wrong.length : 0;
-  const correctAnswerText = answerText(question.answer);
-  const hasDetail = !!(question.explanationJp || question.explanationVi || (!correct && question.type !== 'mc') || hint);
+  const { wrongNote, ...feedback } = answerFeedback(question, result);
+  const isMultiBlank = (question.blanks?.length ?? 0) > 1;
+  const spelling = !correct && !isMultiBlank && result.userAnswer ? particleHint(result.userAnswer, question.answer) : null;
+  const pairs = question.type === 'matching' && question.pairs ? question.pairs : null;
+  const wrongPairs = pairs && !correct ? reviewMatchingPairs(pairs, result.userAnswer, result.mistakes).wrong.length : 0;
 
   return (
-    <div className="shrink-0 pt-2">
-      <div
-        role="region"
-        aria-label="Phản hồi kết quả"
-        aria-live="polite"
-        className="px-1 pb-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4 motion-safe:duration-250 motion-safe:ease-smooth-out"
-      >
-        <TornCard className="flex max-h-[min(72dvh,36rem)] flex-col gap-3 p-4 sm:p-5">
-          <div className="flex shrink-0 items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <span
-                className={cn(
-                  'flex size-10 shrink-0 items-center justify-center rounded-full',
-                  correct ? 'bg-success/15 text-success' : 'bg-destructive/15 text-destructive',
-                )}
-              >
-                {correct ? (
-                  <Check className="size-6 stroke-[2.5]" aria-hidden="true" />
-                ) : (
-                  <X className="size-6 stroke-[2.5]" aria-hidden="true" />
-                )}
-              </span>
-              <span className={cn('text-lg font-semibold', correct ? 'text-success' : 'text-destructive')}>
-                {correct ? 'Đúng rồi' : wrongPairs > 0 ? `Chưa đúng · ${wrongPairs} cặp ghép sai` : 'Chưa đúng'}
-              </span>
-            </div>
-
-            {containsJapanese(question.prompt) && question.type !== 'listening' && (
-              <SpeakButton
-                text={stripFurigana(question.prompt)}
-                label="câu hỏi"
-                className="size-11 min-w-11 rounded-full border border-border bg-secondary text-primary hover:bg-muted"
-              />
-            )}
-          </div>
-
-          {hasDetail && (
-            <FadeScroll>
-              <div className="space-y-3">
-                {(question.explanationJp || question.explanationVi) && (
-                  <div className="space-y-1 rounded-lg bg-muted/40 p-3">
-                    {question.explanationJp && (
-                      <Furigana
-                        text={question.explanationJp}
-                        className="jp-example font-medium leading-loose text-foreground"
-                      />
-                    )}
-                    {question.explanationVi && (
-                      <p className="text-sm text-muted-foreground">{question.explanationVi}</p>
-                    )}
-                  </div>
-                )}
-
-                {!correct && matching && <MatchingMistakes pairs={matching} userAnswer={result.userAnswer} mistakes={result.mistakes} expandable />}
-
-                {!correct && !matching && question.type !== 'mc' && (
-                  <div className="space-y-1 text-sm">
-                    {userAnswer.length > 0 && (
-                      <div>
-                        <span className="text-muted-foreground">Bạn trả lời: </span>
-                        <Furigana text={userAnswer} zoomable={false} className="jp font-medium text-destructive line-through" />
-                      </div>
-                    )}
-                    <div>
-                      <span className="text-muted-foreground">Đáp án đúng: </span>
-                      <Furigana text={correctAnswerText} zoomable={false} className="jp font-medium text-success" />
-                    </div>
-                  </div>
-                )}
-
-                {hint && (
-                  <p className="flex items-start gap-2 rounded-lg border border-info/30 bg-info/10 p-2 text-xs text-foreground">
-                    <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-info" aria-hidden="true" />
-                    <span>
-                      <span className="font-semibold">Gợi ý:</span> {hint}
-                    </span>
-                  </p>
-                )}
-              </div>
-            </FadeScroll>
-          )}
-
-          <Button size="quiz" className="w-full shrink-0 font-semibold" onClick={onNext}>
-            {isLast ? 'Xem kết quả' : 'Tiếp tục'}
-            <ArrowRight aria-hidden="true" />
-            <Kbd className="max-md:hidden bg-primary-foreground/15 text-primary-foreground border-transparent">Enter</Kbd>
-          </Button>
-        </TornCard>
-      </div>
-    </div>
+    <AnswerPanel
+      status={correct ? 'correct' : 'incorrect'}
+      title={wrongPairs > 0 ? `Chưa đúng · ${wrongPairs} cặp ghép sai` : undefined}
+      speech={feedbackSpeech(question)}
+      wrongNote={[wrongNote, spelling].filter(Boolean).join('\n') || undefined}
+      {...feedback}
+      footer={<NextButton last={isLast} onNext={onNext} />}
+    >
+      {!correct && pairs && <MatchingMistakes pairs={pairs} userAnswer={result.userAnswer} mistakes={result.mistakes} expandable />}
+    </AnswerPanel>
   );
 }
 

@@ -41,7 +41,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa nói 瓶[びん]と 缶[かん]は 水曜日[すいようび]ですよ (chai và lon đổ thứ Tư). きょう là rác cháy được, 火曜日[かようび]の 夜[よる] chị từ chối."
     },
     {
       "id": "c26-02",
@@ -84,7 +85,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai giải thích 朝[あさ]から ずっと 気分[きぶん]が 悪[わる]かったんです (từ sáng cứ khó chịu trong người) nên em vào lớp muộn."
     },
     {
       "id": "c26-03",
@@ -126,7 +128,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai khuyên 駅[えき]の 人[ひと]に 直接[ちょくせつ] 聞[き]いたら いいよ (hỏi trực tiếp nhân viên nhà ga). 部屋[へや]を 捜[さが]す là việc anh Tanaka đã làm."
     },
     {
       "id": "c26-04",
@@ -164,7 +167,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nói きょうは 七千円[ななせんえん]ですよ (7.000 yên, đọc ななせんえん). 一万円[いちまんえん] là giá ngày thường."
     },
     {
       "id": "c26-05",
@@ -214,7 +218,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 熱[ねつ]が あったんです (em bị sốt) và đã đi bệnh viện nên hôm qua không đến họp."
     },
     {
       "id": "c26-06",
@@ -264,7 +269,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori khuyên 日本語[にほんご]の 本[ほん]を 読[よ]んだら いいですよ (nên đọc sách tiếng Nhật). 辞書[じしょ] thầy bảo không cần mua."
     },
     {
       "id": "c26-07",
@@ -314,7 +320,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nhờ この 荷物[にもつ]を 二階[にかい]まで 持[も]って 行[い]って いただけませんか (mang hành lý lên tầng 2)."
     },
     {
       "id": "c26-08",
@@ -364,7 +371,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai từ chối カラオケは ちょっと…… rồi nói 映画[えいが]は 好[す]きですよ (thích xem phim) nên Mai muốn đi xem phim hơn."
     },
     {
       "id": "c27-01",
@@ -413,7 +421,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa nói 二十分[にじゅっぷん]しか 見[み]られませんよ (chỉ xem được 20 phút). 五分[ごふん] là 5 phút nữa hai người gặp nhau."
     },
     {
       "id": "c27-02",
@@ -458,7 +467,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai bận 土曜日[どようび] nên lễ tân gợi ý 水曜日[すいようび]の 夜[よる] (tối thứ Tư) và Mai đồng ý はい、 行[い]けます."
     },
     {
       "id": "c27-03",
@@ -509,7 +519,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 朝[あさ] 鳥[とり]の 声[こえ]は 聞[き]こえるよ (nghe thấy tiếng chim). 波[なみ]の 音[おと] thì không nghe thấy, còn 犬[いぬ] chỉ là chuyện được nuôi."
     },
     {
       "id": "c27-04",
@@ -555,7 +566,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 財布[さいふ]に 五百円[ごひゃくえん]しか ありません (500 yên, đọc ごひゃくえん). 三百円[さんびゃくえん] là giá bánh mì."
     },
     {
       "id": "c27-05",
@@ -616,7 +628,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa nói 来月[らいげつ]は その 隣[となり]に 喫茶店[きっさてん]も できますよ (tháng sau bên cạnh sẽ mở thêm quán cà phê)."
     },
     {
       "id": "c27-06",
@@ -676,7 +689,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nói 辞書[じしょ]は ここでしか 使[つか]えません (chỉ dùng được ở thư viện). 二週間[にしゅうかん] là sách khác, 一週間[いっしゅうかん] là sách Mai mượn."
     },
     {
       "id": "c27-07",
@@ -741,7 +755,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai xin đến 二時[にじ]に 行[い]っても いいですか (2 giờ chiều) và thầy đồng ý. Mai không đến được lúc 10 giờ sáng; thầy ở phòng đến 3 giờ."
     },
     {
       "id": "c27-08",
@@ -806,7 +821,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói テニスは できないけど (không chơi quần vợt được). Anh bảo vẫn 走[はし]れる (chạy bộ) và 自転車[じてんしゃ]には 乗[の]れる (đi xe đạp)."
     },
     {
       "id": "c33-01",
@@ -853,7 +869,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa giải thích 「駐車違反[ちゅうしゃいはん]」 nghĩa là ここに 車[くるま]を 止[と]めるな (cấm đỗ xe ở đây)."
     },
     {
       "id": "c33-02",
@@ -897,7 +914,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hô 走[はし]れ！ 負[ま]けるな！ (chạy đi, đừng thua). 行[い]け và 投[な]げろ là lời bạn của Mai hô."
     },
     {
       "id": "c33-03",
@@ -942,7 +960,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nhờ nhắn あしたの 授業[じゅぎょう]を 休[やす]む (mai nghỉ học). 三時[さんじ]ごろ 戻[もど]る là thầy về, còn レポート Mai gửi hôm nay."
     },
     {
       "id": "c33-04",
@@ -1001,7 +1020,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa giải thích 「立入禁止[たちいりきんし]」 có nghĩa 入[はい]るなという 意味[いみ]です (cấm vào)."
     },
     {
       "id": "c33-05",
@@ -1064,7 +1084,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nhờ nhắn 少[すこ]し 遅[おく]れる (sẽ đến muộn một chút). 二時[にじ] là giờ họp bắt đầu do lễ tân báo lại."
     },
     {
       "id": "c33-06",
@@ -1109,7 +1130,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai đọc trên giấy 「飲[の]み放題[ほうだい] 三千円[さんぜんえん]」 (3.000 yên, đọc さんぜんえん). 二千五百円[にせんごひゃくえん] là giá giảm cho sinh viên."
     },
     {
       "id": "c33-07",
@@ -1168,7 +1190,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori giải thích chữ đó nghĩa là お金[かね]が 要[い]らない (không mất tiền)."
     },
     {
       "id": "c33-08",
@@ -1230,7 +1253,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Bạn của Mai nói thầy đổi hạn sang 金曜日[きんようび] (thứ Sáu). 木曜日[もくようび] là hạn cũ, còn 水曜日[すいようび] là lúc Mai bắt đầu vội."
     },
     {
       "id": "c43-01",
@@ -1275,7 +1299,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói ガソリンも なくなりそうだ (xăng cũng sắp hết) nên rủ dừng ở kia."
     },
     {
       "id": "c43-02",
@@ -1318,7 +1343,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa nhắc 袋[ふくろ]が 破[やぶ]れそうですから (túi sắp rách) nên Mai đi lấy cái hộp."
     },
     {
       "id": "c43-03",
@@ -1360,7 +1386,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 課長[かちょう]、 忙[いそが]しそうだったから (trông trưởng phòng có vẻ bận) nên anh chưa xin lỗi."
     },
     {
       "id": "c43-04",
@@ -1412,7 +1439,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa mở lời その 荷物[にもつ]、 重[おも]そうですね (túi trông nặng nhỉ). 軽[かる]い là Mai đính chính lại sau đó."
     },
     {
       "id": "c43-05",
@@ -1462,7 +1490,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói この 店[みせ]、 席[せき]が なさそうだね (quán này trông hết chỗ) nên anh Tanaka rủ sang quán khác."
     },
     {
       "id": "c43-06",
@@ -1503,7 +1532,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên báo giá 四千円[よんせんえん]ですよ (4.000 yên, đọc よんせんえん)."
     },
     {
       "id": "c43-07",
@@ -1553,7 +1583,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]が 買[か]って 来[く]るね (để em đi mua rồi quay lại) và bảo anh Tanaka đứng đợi."
     },
     {
       "id": "c43-08",
@@ -1610,7 +1641,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori nói 今[いま]にも 雨[あめ]が 降[ふ]りそうですよ (trời sắp mưa đến nơi) mà Mai không mang ô nên thầy cho mượn."
     },
     {
       "id": "c44-01",
@@ -1652,7 +1684,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nhờ 前[まえ]の 髪[かみ]を もう 少[すこ]し 短[みじか]く して ください (cắt phần tóc mái ngắn thêm chút nữa)."
     },
     {
       "id": "c44-02",
@@ -1696,7 +1729,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nếm thử và nói ちょっと 濃[こ]すぎるね (vị hơi đậm quá)."
     },
     {
       "id": "c44-03",
@@ -1738,7 +1772,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói この 肉[にく]、 厚[あつ]くて 食[た]べにくい (miếng thịt này dày nên khó ăn)."
     },
     {
       "id": "c44-04",
@@ -1780,7 +1815,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nói 短[みじか]い 髪[かみ]は 洗[あら]いやすくて、 楽[らく]ですよ (tóc ngắn dễ gội và thoải mái)."
     },
     {
       "id": "c44-05",
@@ -1817,7 +1853,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên giới thiệu đôi lớn hơn: こちらは 五千円[ごせんえん]です (5.000 yên, đọc ごせんえん). 三千円[さんぜんえん] là đôi đang thử."
     },
     {
       "id": "c44-06",
@@ -1872,7 +1909,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]は お茶[ちゃ]に します (em chọn trà). コーヒー là anh Tanaka gọi, còn ジュース chỉ có trong thực đơn."
     },
     {
       "id": "c44-07",
@@ -1923,7 +1961,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói ちょっと 大[おお]きすぎますが、 着[き]やすいですよ (hơi to quá nhưng dễ mặc)."
     },
     {
       "id": "c44-08",
@@ -1979,7 +2018,8 @@
         "by": "gemini-4-neon",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 七時[しちじ]は 早[はや]すぎます rồi đề nghị 八時[はちじ] (8 giờ), và chị Ookawa đồng ý 八時[はちじ]に しましょう."
     },
     {
       "id": "c50-01",
@@ -2031,7 +2071,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 日本[にほん]へ 呼[よ]びたいです (muốn mời bố mẹ sang Nhật). Thầy và bạn bè được Mai nhắc đến để cảm ơn vì đã cổ vũ."
     },
     {
       "id": "c50-02",
@@ -2082,7 +2123,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hẹn thứ Sáu sẽ mang ベトナムの コーヒーを お持[も]ちします (cà phê Việt Nam) đến nhà thầy Mori."
     },
     {
       "id": "c50-03",
@@ -2134,7 +2176,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa nói 詳[くわ]しい ことは こちらの 紙[かみ]で ご説明[せつめい]します (giải thích chi tiết bằng tờ giấy này)."
     },
     {
       "id": "c50-04",
@@ -2186,7 +2229,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Người đàn ông là 学生[がくせい] (sinh viên) nên vé giá 三百円[さんびゃくえん] (300 yên, đọc さんびゃくえん). 六百円[ろっぴゃくえん] là vé người lớn."
     },
     {
       "id": "c50-05",
@@ -2252,7 +2296,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 今[いま]から メールで お送[おく]りします (gửi qua email). Tài liệu anh đã 用意[ようい] xong rồi, còn 会議室[かいぎしつ]で 読[よ]む là trưởng phòng."
     },
     {
       "id": "c50-06",
@@ -2316,7 +2361,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hẹn 四時[よじ]半[はん]に また 伺[うかが]います (4 rưỡi sẽ quay lại). 四時[よじ] là lúc thầy Mori về phòng nghiên cứu."
     },
     {
       "id": "c50-07",
@@ -2380,7 +2426,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 大阪[おおさか]から 参[まい]りました (đến từ Osaka) và コンピューターの 会社[かいしゃ]で 働[はたら]いて おります (làm ở công ty máy tính)."
     },
     {
       "id": "c50-08",
@@ -2449,7 +2496,8 @@
         "by": "claude-sonnet-5-5",
         "at": "2026-12-28",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 山[やま]の 写真[しゃしん]を 拝見[はいけん]したいんですが (muốn xem ảnh núi thầy chụp). 辞書[じしょ] là thứ Mai đem trả."
     }
   ]
 }

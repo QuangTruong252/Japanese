@@ -22,6 +22,7 @@ export interface AnswerHistoryEntry {
   userAnswer?: string;
   explanationVi?: string;
   explanationJp?: string;
+  whyVi?: string;
 }
 
 export function buildAnswerHistory(sessionId: string, questions: QuestionItem[], results: AnswerResult[], now: Date): AnswerHistoryEntry[] {
@@ -39,6 +40,7 @@ export function buildAnswerHistory(sessionId: string, questions: QuestionItem[],
       questionId: question.id, prompt: pair?.jp ?? question.prompt,
       context: question.context, answer: pair ? `${pair.jp} ↔ ${pair.vi}` : answerText(question.answer),
       userAnswer: result.userAnswer, explanationVi: question.explanationVi, explanationJp: question.explanationJp,
+      ...(question.whyVi ? { whyVi: question.whyVi } : {}),
     }];
   });
 }
@@ -109,7 +111,7 @@ export function validateAnswerHistoryEntry(raw: unknown): AnswerHistoryEntry | n
   if (typeof e.isCorrect !== 'boolean' || typeof e.usedHint !== 'boolean') return null;
   if (!Number.isFinite(Date.parse(e.occurredAt as string)) || !Number.isFinite(Date.parse(`${e.day}T12:00:00Z`)) || !/^\d{4}-\d{2}-\d{2}$/.test(e.day as string)
     || new Date(`${e.day}T12:00:00Z`).toISOString().slice(0, 10) !== e.day) return null;
-  const optional = ['context', 'userAnswer', 'explanationVi', 'explanationJp'] as const;
+  const optional = ['context', 'userAnswer', 'explanationVi', 'explanationJp', 'whyVi'] as const;
   if (optional.some((key) => e[key] !== undefined && typeof e[key] !== 'string')) return null;
   return {
     id: e.id as string, sessionId: e.sessionId as string, position: e.position as number,

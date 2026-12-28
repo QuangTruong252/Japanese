@@ -55,7 +55,7 @@ test('fill 1 chỗ trống: giữ nguyên id -0, options và accept tương đư
   assert.deepEqual(q.promptLines, [{ speaker: 'mai', jp: 'はい、＿＿＿です。' }]);
   assert.deepEqual([...q.options!].sort(), ['先生', '学生']);
   assert.equal(q.targetId, 'grammar-01-04');
-  assert.match(q.explanationVi!, /^sinh viên — /);
+  assert.equal(q.whyVi, 'sinh viên');
   assert.ok(checkOptionAnswer('学生', q) && checkOptionAnswer('学生[がくせい]', q));
   assert.ok(!checkOptionAnswer('先生', q));
 });
@@ -94,10 +94,10 @@ test('fill nhiều chỗ trống: gộp thành 1 câu duy nhất có blanks, gi�
 
   assert.deepEqual(q.answer, ['も', '学生']);
   assert.equal(q.explanationJp, '田中[たなか]さんも 学生[がくせい]ですか。\nはい、学生です。');
-  assert.match(q.explanationVi!, /^cũng — /);
+  assert.equal(q.whyVi, 'cũng');
   const [first, ...rest] = (fill as FillDrill).blanks;
   const [two] = drillToQuestions({ ...fill, blanks: [{ ...first!, cueVi: 'lý do A' }, ...rest.map((b) => ({ ...b, cueVi: 'lý do B' }))] } as Drill, lessons[0]!);
-  assert.match(two!.explanationVi!, /^Ô\u00a01: lý do A \/ Ô\u00a02(, \d)*: lý do B — /);
+  assert.match(two!.whyVi!, /^Ô\u00a01: lý do A\nÔ\u00a02(, \d)*: lý do B$/);
 });
 
 test('situationVi đi tới QuestionItem ở cả dạng một ô và nhiều ô, mục không có thì không có trường', () => {

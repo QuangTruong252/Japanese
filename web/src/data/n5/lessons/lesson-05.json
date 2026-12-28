@@ -46,7 +46,14 @@
           "translation": {
             "en": "I'm going to Kyoto.",
             "vi": "Tôi đi Kyoto."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "京都[きょうと]",
+              "predicate": "行[い]きます"
+            }
+          ]
         },
         {
           "jp": "うちへ 帰[かえ]ります。",
@@ -81,7 +88,14 @@
           "translation": {
             "en": "I'm going back to my country next month.",
             "vi": "Tháng sau tôi về nước."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "国[くに]",
+              "predicate": "帰[かえ]ります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -176,7 +190,13 @@
           "translation": {
             "en": "I didn't go anywhere yesterday.",
             "vi": "Hôm qua tôi không đi đâu cả."
-          }
+          },
+          "particles": [
+            {
+              "role": "mo-none",
+              "noun": "どこ[へ]"
+            }
+          ]
         },
         {
           "jp": "日曜日[にちようび]は どこも 行[い]きません。",
@@ -195,7 +215,17 @@
           "translation": {
             "en": "I'm not going anywhere on Sunday.",
             "vi": "Chủ nhật tôi không đi đâu cả."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "日曜日[にちようび]"
+            },
+            {
+              "role": "mo-none",
+              "noun": "どこ"
+            }
+          ]
         },
         {
           "jp": "きのうは 誰[だれ]も 来[き]ませんでした。",
@@ -214,7 +244,17 @@
           "translation": {
             "en": "Nobody came yesterday.",
             "vi": "Hôm qua không ai đến cả."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "きのう"
+            },
+            {
+              "role": "mo-none",
+              "noun": "誰[だれ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -286,7 +326,19 @@
           "translation": {
             "en": "I go to the company by train.",
             "vi": "Tôi đi đến công ty bằng tàu điện."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "電車[でんしゃ]",
+              "predicate": "行[い]きます"
+            },
+            {
+              "role": "e-direction",
+              "noun": "会社[かいしゃ]",
+              "predicate": "行[い]きます"
+            }
+          ]
         },
         {
           "jp": "駅[えき]から 歩[ある]いて 帰[かえ]ります。",
@@ -301,7 +353,13 @@
           "translation": {
             "en": "I walk home from the station.",
             "vi": "Tôi đi bộ từ nhà ga về nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-start",
+              "noun": "駅[えき]"
+            }
+          ]
         },
         {
           "jp": "自転車[じてんしゃ]で 学校[がっこう]へ 行[い]きます。",
@@ -317,7 +375,19 @@
           "translation": {
             "en": "I go to school by bicycle.",
             "vi": "Tôi đi học bằng xe đạp."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "自転車[じてんしゃ]",
+              "predicate": "行[い]きます"
+            },
+            {
+              "role": "e-direction",
+              "noun": "学校[がっこう]",
+              "predicate": "行[い]きます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -394,7 +464,19 @@
           "translation": {
             "en": "I came to Japan with my family.",
             "vi": "Tôi đã đến Nhật Bản cùng với gia đình."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-with",
+              "noun": "家族[かぞく]",
+              "predicate": "来[き]ました"
+            },
+            {
+              "role": "e-direction",
+              "noun": "日本[にほん]",
+              "predicate": "来[き]ました"
+            }
+          ]
         },
         {
           "jp": "一人[ひとり]で 東京[とうきょう]へ 行[い]きます。",
@@ -410,7 +492,19 @@
           "translation": {
             "en": "I'm going to Tokyo alone.",
             "vi": "Tôi đi Tokyo một mình."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-amount",
+              "noun": "一人[ひとり]",
+              "predicate": "行[い]きます"
+            },
+            {
+              "role": "e-direction",
+              "noun": "東京[とうきょう]",
+              "predicate": "行[い]きます"
+            }
+          ]
         },
         {
           "jp": "友達[ともだち]と 美術館[びじゅつかん]へ 行[い]きます。",
@@ -430,7 +524,19 @@
           "translation": {
             "en": "I'm going to the art museum with a friend.",
             "vi": "Tôi đi bảo tàng mỹ thuật cùng bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-with",
+              "noun": "友達[ともだち]",
+              "predicate": "行[い]きます"
+            },
+            {
+              "role": "e-direction",
+              "noun": "美術館[びじゅつかん]",
+              "predicate": "行[い]きます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -507,7 +613,18 @@
           "translation": {
             "en": "When did you come to Japan? — I came on 25 March.",
             "vi": "Bạn đến Nhật Bản khi nào? — Tôi đến vào ngày 25 tháng 3."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "日本[にほん]",
+              "predicate": "来[き]ました"
+            },
+            {
+              "role": "ni-time",
+              "noun": "3 月[がつ]25 日[にち]"
+            }
+          ]
         },
         {
           "jp": "誕生日[たんじょうび]は いつですか。…6 月[がつ] 13 日[にち]です。",
@@ -519,7 +636,13 @@
           "translation": {
             "en": "When is your birthday? — June 13th.",
             "vi": "Sinh nhật bạn khi nào? — Ngày 13 tháng 6."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "誕生日[たんじょうび]"
+            }
+          ]
         },
         {
           "jp": "いつ 国[くに]へ 帰[かえ]りますか。…来月[らいげつ] 帰[かえ]ります。",
@@ -535,7 +658,14 @@
           "translation": {
             "en": "When are you going home? — Next month.",
             "vi": "Khi nào bạn về nước? — Tháng sau tôi về."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "国[くに]",
+              "predicate": "帰[かえ]ります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -607,7 +737,18 @@
           "translation": {
             "en": "This train doesn't go to Koshien, you know.",
             "vi": "Tàu này không đi Koshien đâu nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 電車[でんしゃ]"
+            },
+            {
+              "role": "e-direction",
+              "noun": "甲子園[こうしえん]",
+              "predicate": "行[い]きません"
+            }
+          ]
         },
         {
           "jp": "次[つぎ]の バスは 9 時[じ]ですよ。",
@@ -623,7 +764,17 @@
           "translation": {
             "en": "The next bus is at 9, you know.",
             "vi": "Chuyến xe buýt tiếp theo là 9 giờ đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "次[つぎ]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "バス"
+            }
+          ]
         },
         {
           "jp": "あしたは 休[やす]みですよ。…そうですか。",
@@ -639,7 +790,13 @@
           "translation": {
             "en": "Tomorrow is a holiday. — Oh, is it?",
             "vi": "Mai được nghỉ đấy. — Vậy à."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あした"
+            }
+          ]
         }
       ],
       "guide": {
@@ -715,7 +872,13 @@
           "translation": {
             "en": "It's Sunday today, isn't it? — Yes, it is.",
             "vi": "Hôm nay là Chủ nhật nhỉ. — Đúng vậy nhỉ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きょう"
+            }
+          ]
         },
         {
           "jp": "あしたは 試験[しけん]ですね。…そうですね。",
@@ -727,7 +890,13 @@
           "translation": {
             "en": "We have an exam tomorrow, don't we? — Yes, we do.",
             "vi": "Mai thi rồi nhỉ. — Đúng vậy nhỉ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あした"
+            }
+          ]
         },
         {
           "jp": "来週[らいしゅう]は 田中[たなか]さんの 誕生日[たんじょうび]ですね。…そうですね。",
@@ -739,7 +908,17 @@
           "translation": {
             "en": "Next week is Mr. Tanaka's birthday, isn't it? — Yes, it is.",
             "vi": "Tuần sau là sinh nhật anh Tanaka nhỉ. — Đúng vậy nhỉ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "来週[らいしゅう]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "田中[たなか]さん"
+            }
+          ]
         }
       ],
       "guide": {

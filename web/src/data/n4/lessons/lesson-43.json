@@ -43,7 +43,14 @@
           "translation": {
             "en": "The tree looks as if it'll fall any moment.",
             "vi": "Cái cây sắp đổ đến nơi rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "木[き]",
+              "predicate": "倒[たお]れそうです"
+            }
+          ]
         },
         {
           "jp": "もうすぐ 桜[さくら]が 咲[さ]きそうです。",
@@ -59,7 +66,14 @@
           "translation": {
             "en": "The cherry blossoms look as if they'll bloom soon.",
             "vi": "Hoa anh đào có vẻ sắp nở."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "桜[さくら]",
+              "predicate": "咲[さ]きそうです"
+            }
+          ]
         },
         {
           "jp": "この 道[みち]は 込[こ]んで いるので、 一時間[いちじかん]以上[いじょう] かかりそうです。",
@@ -75,7 +89,13 @@
           "translation": {
             "en": "This road is crowded, so it looks like it'll take over an hour.",
             "vi": "Đường này đông nên có vẻ mất hơn một tiếng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 道[みち]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -210,7 +230,13 @@
           "translation": {
             "en": "This book looks boring.",
             "vi": "Cuốn sách này có vẻ chán."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 本[ほん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -334,7 +360,14 @@
           "translation": {
             "en": "I'll just go and buy the tickets.",
             "vi": "Tôi đi mua vé rồi quay lại ngay."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "切符[きっぷ]",
+              "predicate": "買[か]って 来[き]ます"
+            }
+          ]
         },
         {
           "jp": "台所[だいどころ]から コップを 取[と]って 来[き]ます。",
@@ -350,7 +383,18 @@
           "translation": {
             "en": "I'll go and get a glass from the kitchen.",
             "vi": "Tôi vào bếp lấy cái cốc ra."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-source",
+              "noun": "台所[だいどころ]"
+            },
+            {
+              "role": "o-object",
+              "noun": "コップ",
+              "predicate": "取[と]って 来[き]ます"
+            }
+          ]
         },
         {
           "jp": "パンフレットを もらって 来[き]ました。",
@@ -366,7 +410,14 @@
           "translation": {
             "en": "I went and got a pamphlet.",
             "vi": "Tôi đã đi lấy tờ giới thiệu về đây."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "パンフレット",
+              "predicate": "もらって 来[き]ました"
+            }
+          ]
         }
       ],
       "guide": {

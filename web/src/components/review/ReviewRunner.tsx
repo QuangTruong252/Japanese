@@ -1,6 +1,6 @@
 'use client';
 
-import { filledAnswer } from '@/lib/prompt-lines';
+import { promptWithAnswer } from '@/lib/answer-feedback';
 import { representativeResult } from '@/lib/matching-feedback';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -571,7 +571,7 @@ export function ReviewRunner({
             inert={isPaused}
             className="my-auto lg:my-0 lg:mt-[12vh] w-full space-y-6 py-2"
           >
-            <QuestionPrompt question={currentQuestion} filled={answered ? filledAnswer(currentQuestion.answer) : undefined} />
+            <QuestionPrompt question={currentQuestion} filled={answered && lastResult ? promptWithAnswer(currentQuestion, lastResult) : undefined} />
             {renderQuestionComponent()}
           </section>
         </div>

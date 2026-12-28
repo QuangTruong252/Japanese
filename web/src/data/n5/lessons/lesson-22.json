@@ -45,7 +45,18 @@
           "translation": {
             "en": "This is the cake my mother made.",
             "vi": "Đây là bánh kem mẹ tôi làm."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            },
+            {
+              "role": "ga-clause",
+              "noun": "母[はは]",
+              "predicate": "作[つく]った"
+            }
+          ]
         },
         {
           "jp": "眼鏡[めがね]をかけている 人[ひと]は 誰[だれ]ですか。",
@@ -62,7 +73,13 @@
           "translation": {
             "en": "Who is the person wearing glasses?",
             "vi": "Người đang đeo kính là ai vậy?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "眼鏡[めがね]をかけている 人[ひと]"
+            }
+          ]
         },
         {
           "jp": "パリで 買[か]った 帽子[ぼうし]をなくしました。",
@@ -79,7 +96,14 @@
           "translation": {
             "en": "I lost the hat I bought in Paris.",
             "vi": "Tôi làm mất cái mũ mua ở Paris."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "パリ",
+              "predicate": "買[か]った"
+            }
+          ]
         }
       ],
       "guide": {
@@ -202,7 +226,18 @@
           "translation": {
             "en": "I have no time to read the newspaper.",
             "vi": "Tôi không có thời gian đọc báo."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "o-object",
+              "noun": "新聞[しんぶん]",
+              "predicate": "読[よ]む"
+            }
+          ]
         },
         {
           "jp": "朝[あさ]ごはんを 食[た]べる 時間[じかん]がありませんでした。",
@@ -234,7 +269,19 @@
           "translation": {
             "en": "I have plans to see a movie with a friend tomorrow.",
             "vi": "Mai tôi có hẹn đi xem phim với bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-with",
+              "noun": "友達[ともだち]",
+              "predicate": "見[み]る"
+            },
+            {
+              "role": "o-object",
+              "noun": "映画[えいが]",
+              "predicate": "見[み]る"
+            }
+          ]
         }
       ],
       "guide": {
@@ -325,7 +372,19 @@
           "translation": {
             "en": "Where shall we meet? — Let's meet at the station.",
             "vi": "Mình gặp nhau ở đâu nhỉ? — Gặp ở ga nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "どこ",
+              "predicate": "会[あ]いましょう"
+            },
+            {
+              "role": "de-place",
+              "noun": "駅[えき]",
+              "predicate": "会[あ]いましょう"
+            }
+          ]
         },
         {
           "jp": "何時[なんじ]に 出[で]かけましょうか。…9 時[じ]に 出[で]かけましょう。",
@@ -341,7 +400,17 @@
           "translation": {
             "en": "What time shall we leave? — Let's leave at 9.",
             "vi": "Mấy giờ mình đi nhỉ? — 9 giờ đi nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "何時[なんじ]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "9 時[じ]"
+            }
+          ]
         },
         {
           "jp": "そろそろ 帰[かえ]りましょうか。…ええ、 帰[かえ]りましょう。",

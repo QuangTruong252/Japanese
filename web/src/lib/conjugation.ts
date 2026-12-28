@@ -1,3 +1,4 @@
+import { adjectiveWhy, verbWhy } from './conjugation-why.ts';
 import type { ConjugationMeta, Lesson, QuestionItem, VocabWord } from '../types/index.ts';
 import verbsN5 from '../data/n5/verbs/verbs.json' with { type: 'json' };
 import verbsN4 from '../data/n4/verbs/verbs.json' with { type: 'json' };
@@ -30,6 +31,8 @@ interface ConjugationSpec {
   kind: FormKind;
   answer: string;
   distractors: string[];
+  whyVi: string;
+  otherForms: Record<string, string>;
 }
 
 const VERBS = [...verbsN5.verbs, ...verbsN4.verbs] as RawVerb[];
@@ -608,8 +611,18 @@ function selectAdjsForLesson(
   return picked;
 }
 
+function otherForms<F extends string>(labels: Record<F, string>, form: F, distractors: readonly string[], conjugate: (form: F) => string): Record<string, string> {
+  const notes: Record<string, string> = {};
+  for (const other of Object.keys(labels) as F[]) {
+    const text = conjugate(other);
+    if (other !== form && distractors.includes(text) && !notes[text]) notes[text] = `${text} là dạng khác: ${labels[other].charAt(0).toLowerCase()}${labels[other].slice(1)}.`;
+  }
+  return notes;
+}
+
 function makeVerbSpec(v: RawVerb, form: VerbFormId): ConjugationSpec {
   const answer = verbAnswer(v, form);
+  const distractors = verbDistractors(v, form, answer);
   return {
     itemKey: v.id,
     formId: form,
@@ -621,7 +634,9 @@ function makeVerbSpec(v: RawVerb, form: VerbFormId): ConjugationSpec {
     sourceLesson: v.lesson,
     kind: 'verb',
     answer,
-    distractors: verbDistractors(v, form, answer),
+    distractors,
+    whyVi: verbWhy(v, form, answer),
+    otherForms: otherForms(VERB_FORM_LABEL, form, distractors, (f) => verbAnswer(v, f)),
   };
 }
 
@@ -640,6 +655,8 @@ function makeAdjSpec(w: VocabWord, sourceLesson: number, form: AdjFormId): Conju
     kind: isI ? 'adj-i' : 'adj-na',
     answer,
     distractors,
+    whyVi: adjectiveWhy(isI ? 'adj-i' : 'adj-na', w.kana, answer),
+    otherForms: otherForms(isI ? ADJ_I_FORM_LABEL : ADJ_NA_FORM_LABEL, form, distractors, (f) => adjConjugate(w, f).answer),
   };
 }
 
@@ -789,6 +806,8 @@ function buildQuestion(
     explanationJp: `${spec.baseDisplay} → ${spec.answer}`,
     explanationVi: `${spec.meaningVi} · ${spec.formLabel}`,
     conjugationMeta: meta,
+    whyVi: spec.whyVi,
+    optionNotes: spec.otherForms,
   };
 
   if (mode === 'mc') {

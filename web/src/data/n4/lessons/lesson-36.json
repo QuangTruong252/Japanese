@@ -40,7 +40,14 @@
           "translation": {
             "en": "Please write in big letters so that we can see well.",
             "vi": "Hãy viết chữ to để nhìn cho rõ."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "大[おお]きい 字[じ]",
+              "predicate": "書[か]いて"
+            }
+          ]
         },
         {
           "jp": "約束[やくそく]を 忘[わす]れないように、 手帳[てちょう]に メモします。",
@@ -53,7 +60,19 @@
           "translation": {
             "en": "I note it in my diary so I don't forget the appointment.",
             "vi": "Tôi ghi vào sổ để khỏi quên hẹn."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "約束[やくそく]",
+              "predicate": "忘[わす]れない"
+            },
+            {
+              "role": "ni-put",
+              "noun": "手帳[てちょう]",
+              "predicate": "メモします"
+            }
+          ]
         },
         {
           "jp": "食[た]べ物[もの]が 腐[くさ]らないように、 冷蔵庫[れいぞうこ]に 入[い]れて おきます。",
@@ -66,7 +85,19 @@
           "translation": {
             "en": "I put the food in the fridge so it doesn't go bad.",
             "vi": "Tôi cho đồ ăn vào tủ lạnh để khỏi thiu."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "食[た]べ物[もの]",
+              "predicate": "腐[くさ]らない"
+            },
+            {
+              "role": "ni-put",
+              "noun": "冷蔵庫[れいぞうこ]",
+              "predicate": "入[い]れて おきます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -164,7 +195,14 @@
           "translation": {
             "en": "I've finally come to be able to eat sashimi.",
             "vi": "Mãi rồi tôi cũng ăn được sashimi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-ability",
+              "noun": "刺身[さしみ]",
+              "predicate": "食[た]べられる"
+            }
+          ]
         },
         {
           "jp": "ピアノで 好[す]きな 曲[きょく]が 弾[ひ]けるように なりました。",
@@ -180,7 +218,19 @@
           "translation": {
             "en": "I've become able to play pieces I like on the piano.",
             "vi": "Tôi đã chơi được những bản nhạc mình thích bằng piano."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "ピアノ",
+              "predicate": "弾[ひ]ける"
+            },
+            {
+              "role": "ga-ability",
+              "noun": "好[す]きな 曲[きょく]",
+              "predicate": "弾[ひ]ける"
+            }
+          ]
         },
         {
           "jp": "このごろ かなり 速[はや]く 走[はし]れるように なりました。",
@@ -298,7 +348,14 @@
           "translation": {
             "en": "I make a point of speaking Japanese as much as possible.",
             "vi": "Tôi cố nói tiếng Nhật nhiều nhất có thể."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "日本語[にほんご]",
+              "predicate": "話[はな]す"
+            }
+          ]
         },
         {
           "jp": "夜[よる] 遅[おそ]く 食[た]べないように して います。",
@@ -330,7 +387,18 @@
           "translation": {
             "en": "Please try to take the train after rush hour.",
             "vi": "Bạn cố đi tàu sau giờ cao điểm nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "ラッシュ"
+            },
+            {
+              "role": "o-pass",
+              "noun": "時間[じかん]",
+              "predicate": "過[す]ぎて"
+            }
+          ]
         }
       ],
       "guide": {

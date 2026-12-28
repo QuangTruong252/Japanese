@@ -46,7 +46,18 @@
           "translation": {
             "en": "There is a photo on the desk.",
             "vi": "Trên bàn có một bức ảnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-place",
+              "noun": "机[つくえ]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "机[つくえ]の 上[うえ]",
+              "predicate": "あります"
+            }
+          ]
         },
         {
           "jp": "庭[にわ]に 犬[いぬ]がいます。",
@@ -65,7 +76,14 @@
           "translation": {
             "en": "There is a dog in the garden.",
             "vi": "Trong sân có một con chó."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "庭[にわ]",
+              "predicate": "います"
+            }
+          ]
         },
         {
           "jp": "あそこに 子[こ]どもが います。",
@@ -81,7 +99,14 @@
           "translation": {
             "en": "There is a child over there.",
             "vi": "Ở đằng kia có một đứa bé."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "あそこ",
+              "predicate": "います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -196,7 +221,14 @@
           "translation": {
             "en": "Mr. Miller is in the meeting room.",
             "vi": "Trong phòng họp có anh Miller."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "会議室[かいぎしつ]",
+              "predicate": "います"
+            }
+          ]
         },
         {
           "jp": "駅[えき]の 近[ちか]くに コンビニが あります。",
@@ -219,7 +251,18 @@
           "translation": {
             "en": "There is a convenience store near the station.",
             "vi": "Gần nhà ga có cửa hàng tiện lợi."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "駅[えき]"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "コンビニ",
+              "predicate": "あります"
+            }
+          ]
         },
         {
           "jp": "いすの 下[した]に 猫[ねこ]が います。",
@@ -242,7 +285,19 @@
           "translation": {
             "en": "There is a cat under the chair.",
             "vi": "Dưới ghế có con mèo."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "いすの 下[した]",
+              "predicate": "います"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "猫[ねこ]",
+              "predicate": "います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -321,7 +376,13 @@
           "translation": {
             "en": "Tokyo Disneyland is in Chiba prefecture.",
             "vi": "Tokyo Disneyland nằm ở tỉnh Chiba."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "東京[とうきょう]ディズニーランド"
+            }
+          ]
         },
         {
           "jp": "トイレは 階段[かいだん]の 後[うし]ろに あります。",
@@ -344,7 +405,17 @@
           "translation": {
             "en": "The restroom is behind the stairs.",
             "vi": "Nhà vệ sinh ở phía sau cầu thang."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "トイレ"
+            },
+            {
+              "role": "no-place",
+              "noun": "階段[かいだん]"
+            }
+          ]
         },
         {
           "jp": "マイさんは どこに いますか。…教室[きょうしつ]に います。",
@@ -367,7 +438,23 @@
           "translation": {
             "en": "Where is Mai? — In the classroom.",
             "vi": "Mai ở đâu? — Ở trong lớp."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            },
+            {
+              "role": "ni-place",
+              "noun": "どこ",
+              "predicate": "います"
+            },
+            {
+              "role": "ni-place",
+              "noun": "教室[きょうしつ]",
+              "predicate": "います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -457,7 +544,17 @@
           "translation": {
             "en": "The post office is next to the bank.",
             "vi": "Bưu điện ở bên cạnh ngân hàng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "郵便局[ゆうびんきょく]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "銀行[ぎんこう]"
+            }
+          ]
         },
         {
           "jp": "箱[はこ]の 中[なか]に 古[ふる]い 手紙[てがみ]があります。",
@@ -476,7 +573,18 @@
           "translation": {
             "en": "There are old letters inside the box.",
             "vi": "Trong hộp có những lá thư cũ."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-place",
+              "noun": "箱[はこ]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "箱[はこ]の 中[なか]",
+              "predicate": "あります"
+            }
+          ]
         },
         {
           "jp": "テーブルの 下[した]に 犬[いぬ]がいます。",
@@ -492,7 +600,18 @@
           "translation": {
             "en": "There is a dog under the table.",
             "vi": "Dưới bàn có con chó."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-place",
+              "noun": "テーブル"
+            },
+            {
+              "role": "ni-place",
+              "noun": "テーブルの 下[した]",
+              "predicate": "います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -607,7 +726,22 @@
           "translation": {
             "en": "There are letters, photos and other things in the box.",
             "vi": "Trong hộp có thư, ảnh…"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-place",
+              "noun": "箱[はこ]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "箱[はこ]の 中[なか]",
+              "predicate": "あります"
+            },
+            {
+              "role": "ya-list",
+              "noun": "手紙[てがみ]"
+            }
+          ]
         },
         {
           "jp": "かばんの 中[なか]に 本[ほん]や ノートがあります。",
@@ -627,7 +761,18 @@
           "translation": {
             "en": "There are books, notebooks and so on in the bag.",
             "vi": "Trong cặp có sách, vở…"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "かばんの 中[なか]",
+              "predicate": "あります"
+            },
+            {
+              "role": "ya-list",
+              "noun": "本[ほん]"
+            }
+          ]
         },
         {
           "jp": "スーパーで 肉[にく]や 野菜[やさい]などを 買[か]いました。",
@@ -650,7 +795,18 @@
           "translation": {
             "en": "I bought meat, vegetables and so on at the supermarket.",
             "vi": "Tôi đã mua thịt, rau… ở siêu thị."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "スーパー",
+              "predicate": "買[か]いました"
+            },
+            {
+              "role": "ya-list",
+              "noun": "肉[にく]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -749,7 +905,17 @@
           "translation": {
             "en": "Where are the batteries? — Batteries? Under that shelf.",
             "vi": "Pin ở đâu ạ? — Pin à? Ở dưới cái kệ kia."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "電池[でんち]"
+            },
+            {
+              "role": "no-place",
+              "noun": "あの 棚[たな]"
+            }
+          ]
         },
         {
           "jp": "すみません、 バス 乗[の]り場[ば]は どこですか。…バス 乗[の]り場[ば]ですか。 駅[えき]の 前[まえ]です。",
@@ -765,7 +931,17 @@
           "translation": {
             "en": "Excuse me, where is the bus stop? — The bus stop? In front of the station.",
             "vi": "Xin lỗi, bến xe buýt ở đâu ạ? — Bến xe buýt à? Ở trước nhà ga."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "バス 乗[の]り場[ば]"
+            },
+            {
+              "role": "no-place",
+              "noun": "駅[えき]"
+            }
+          ]
         }
       ],
       "guide": {

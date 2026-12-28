@@ -5,6 +5,7 @@ import type { Drill } from '../types/drills.ts';
 import { drillQuestions } from './drills.ts';
 import { cleanDisplayWord, conjugationQuestions } from './conjugation.ts';
 import { BLANK } from './prompt-lines.ts';
+import { particleWhy } from './particle-roles.ts';
 import { splitReorderBlocks } from './reorder-blocks.ts';
 import { resolveListening } from './listening-readings.ts';
 
@@ -73,6 +74,13 @@ export const PARTICLE_PATTERN = new RegExp(
   'g'
 );
 
+const INSIDE_WORD = /いつも$|それに$/;
+
+export const particleBlanks = (jp: string): { match: RegExpExecArray; matchIdx: number }[] =>
+  [...jp.matchAll(PARTICLE_PATTERN)]
+    .map((match, matchIdx) => ({ match, matchIdx }))
+    .filter(({ match }) => !INSIDE_WORD.test(jp.slice(0, match.index + match[1]!.length)));
+
 const PARTICLE_BANK_ORDER = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで', 'の', 'や'] as const;
 
 export const particleChoices = (
@@ -90,6 +98,9 @@ export const particleChoices = (
   const bank = [particle, ...wrong.slice(0, 5)];
   return { alsoCorrect, wrong, bank: PARTICLE_BANK_ORDER.filter((p) => bank.includes(p)) };
 };
+
+const notesFor = (options: readonly string[], notes: ReadonlyMap<string, string>): Record<string, string> =>
+  Object.fromEntries(options.flatMap((option) => (notes.has(option) ? [[option, notes.get(option)!]] : [])));
 
 const wordTypeGroup = (type: VocabWord['type']): string =>
   type.startsWith('verb-') ? 'verb' : type;
@@ -159,6 +170,9 @@ export const generateQuestions = (
 
   const allVocabCandidates: DistractorCandidate[] = [];
   const allWordEntries: { word: string; stripped: string; meaning: string; group: string }[] = [];
+  const noteByKana = new Map<string, string>();
+  const noteByMeaning = new Map<string, string>();
+  const noteByWord = new Map<string, string>();
 
   for (const words of vocabByLesson.values()) {
     for (const w of words) {
@@ -169,6 +183,10 @@ export const generateQuestions = (
         stripped,
       });
       if (w.meaning.vi) {
+        const shown = cleanDisplayWord(w.word);
+        noteByKana.set(w.kana, `${w.kana} là cách đọc của ${shown}, nghĩa là “${w.meaning.vi}”.`);
+        noteByMeaning.set(w.meaning.vi, `“${w.meaning.vi}” là nghĩa của ${shown}.`);
+        noteByWord.set(w.word, `${shown} nghĩa là “${w.meaning.vi}”.`);
         allWordEntries.push({
           word: w.word,
           stripped,
@@ -183,6 +201,7 @@ export const generateQuestions = (
     words.forEach((word, idx) => {
       const targetId = `vocab-${pad2(lessonNum)}-${pad2(idx + 1)}`;
       const strippedWord = stripFurigana(word.word);
+      const example = word.example ? { example: { jp: word.example.jp, vi: word.example.translation.vi } } : {};
 
       if (containsKanji(stripFurigana(cleanDisplayWord(word.word)))) {
         const readingDistractors = pickDistractors(
@@ -200,6 +219,8 @@ export const generateQuestions = (
           context: 'Chọn cách đọc đúng của từ',
           options: [word.kana, ...readingDistractors].sort(),
           answer: word.kana,
+          optionNotes: notesFor(readingDistractors, noteByKana),
+          ...example,
           explanationJp: word.word,
           explanationVi: `${word.kana} · ${word.meaning.vi}`,
         });
@@ -237,6 +258,8 @@ export const generateQuestions = (
         context: 'Chọn nghĩa tiếng Việt chính xác',
         options: [word.meaning.vi, ...meaningDistractors].sort(),
         answer: word.meaning.vi,
+        optionNotes: notesFor(meaningDistractors, noteByMeaning),
+        ...example,
       });
 
       if (word.meaning.vi) {
@@ -270,6 +293,8 @@ export const generateQuestions = (
             context: 'Chọn từ tiếng Nhật đúng',
             options: [word.word, ...viJpDistractors].sort(),
             answer: word.word,
+            optionNotes: notesFor(viJpDistractors, noteByWord),
+            ...example,
             explanationJp: word.word,
             explanationVi: `${word.kana} · ${word.meaning.vi}`,
           });
@@ -313,10 +338,9 @@ export const generateQuestions = (
           auxLessons.sort((a, b) => a - b);
         }
 
-        const matches = [...example.jp.matchAll(PARTICLE_PATTERN)];
-        matches.forEach((match, matchIdx) => {
+        particleBlanks(example.jp).forEach(({ match, matchIdx }, blankIdx) => {
           const particle = match[1]!;
-          if (particle === 'も' && example.jp.slice(Math.max(0, match.index! - 2), match.index!) === 'いつ') return;
+          const use = example.particles?.[blankIdx];
           const romaji = PARTICLE_ROMAJI[particle] ?? particle;
           const targetId = `particle-${romaji}`;
           const before = example.jp.slice(0, match.index);
@@ -339,6 +363,7 @@ export const generateQuestions = (
             particleBank: bank,
             explanationVi: example.translation.vi,
             explanationJp: example.jp,
+            ...(use ? { whyVi: particleWhy(use) } : {}),
           });
         });
 
@@ -356,6 +381,7 @@ export const generateQuestions = (
             answer: blocks,
             explanationVi: example.translation.vi,
             explanationJp: example.jp,
+            whyVi: point.explanation.vi,
           });
         }
 
@@ -371,6 +397,7 @@ export const generateQuestions = (
           acceptedVariants: [toKanaSentence(example.jp), stripFurigana(example.jp)],
           explanationVi: example.translation.vi,
           explanationJp: example.jp,
+          whyVi: point.explanation.vi,
         });
         if (listening) questions.push(listening);
       });

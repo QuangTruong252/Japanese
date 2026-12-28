@@ -43,7 +43,18 @@
           "translation": {
             "en": "The match is just about to start.",
             "vi": "Trận đấu sắp bắt đầu ngay đây."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-start",
+              "noun": "今[いま]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "試合[しあい]",
+              "predicate": "始[はじ]まる"
+            }
+          ]
         },
         {
           "jp": "今[いま] 故障[こしょう]の 原因[げんいん]を 調[しら]べて いる ところです。",
@@ -59,7 +70,18 @@
           "translation": {
             "en": "We're looking into the cause of the breakdown now.",
             "vi": "Bây giờ chúng tôi đang tìm nguyên nhân hỏng."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "故障[こしょう]"
+            },
+            {
+              "role": "o-object",
+              "noun": "原因[げんいん]",
+              "predicate": "調[しら]べて いる"
+            }
+          ]
         },
         {
           "jp": "たった今[いま] パンが 焼[や]けた ところです。",
@@ -75,7 +97,14 @@
           "translation": {
             "en": "The bread has just this minute finished baking.",
             "vi": "Bánh mì vừa mới nướng xong."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "パン",
+              "predicate": "焼[や]けた"
+            }
+          ]
         }
       ],
       "guide": {
@@ -180,7 +209,18 @@
           "translation": {
             "en": "My brother only entered university last month.",
             "vi": "Em trai tôi mới vào đại học tháng trước."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "弟[おとうと]"
+            },
+            {
+              "role": "ni-arrive",
+              "noun": "大学[だいがく]",
+              "predicate": "入学[にゅうがく]した"
+            }
+          ]
         },
         {
           "jp": "昼[ひる]ごはんを 食[た]べた ばかりなのに、 もう おなかが すきました。",
@@ -196,7 +236,13 @@
           "translation": {
             "en": "I've only just had lunch, but I'm already hungry.",
             "vi": "Mới ăn trưa xong vậy mà tôi đã đói rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-part",
+              "noun": "おなか"
+            }
+          ]
         },
         {
           "jp": "この ガスレンジは 先週[せんしゅう] 買[か]った ばかりです。",
@@ -212,7 +258,13 @@
           "translation": {
             "en": "I bought this gas cooker only last week.",
             "vi": "Bếp ga này tôi mới mua tuần trước."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "この ガスレンジ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -317,7 +369,13 @@
           "translation": {
             "en": "The documents should arrive this week.",
             "vi": "Giấy tờ chắc chắn tuần này sẽ đến."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "書類[しょるい]"
+            }
+          ]
         },
         {
           "jp": "彼[かれ]は 五年[ごねん] 日本[にほん]で 働[はたら]いて いたので、 日本語[にほんご]が 上手[じょうず]な はずです。",
@@ -333,7 +391,23 @@
           "translation": {
             "en": "He worked in Japan for five years, so his Japanese should be good.",
             "vi": "Anh ấy làm việc ở Nhật 5 năm nên chắc chắn giỏi tiếng Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "彼[かれ]"
+            },
+            {
+              "role": "de-place",
+              "noun": "日本[にほん]",
+              "predicate": "働[はたら]いて いた"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "日本語[にほんご]",
+              "predicate": "上手[じょうず]な"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんは 今[いま] 留守[るす]の はずです。",
@@ -349,7 +423,18 @@
           "translation": {
             "en": "Ms Okawa should be out now.",
             "vi": "Chị Ookawa giờ chắc chắn vắng nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "大川[おおかわ]さん"
+            },
+            {
+              "role": "no-link",
+              "noun": "留守[るす]",
+              "predicate": "はずです"
+            }
+          ]
         }
       ],
       "guide": {

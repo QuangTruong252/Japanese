@@ -53,7 +53,14 @@
           "translation": {
             "en": "Danger! Don't touch that stone!",
             "vi": "Nguy hiểm! Đừng chạm vào hòn đá đó!"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-fixed",
+              "noun": "その 石[いし]",
+              "predicate": "触[さわ]るな"
+            }
+          ]
         },
         {
           "jp": "あと 五分[ごふん]だ。 あきらめるな！",
@@ -215,7 +222,13 @@
           "translation": {
             "en": "This kanji is read \"mamoru\".",
             "vi": "Chữ Hán này đọc là \"mamoru\"."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 漢字[かんじ]"
+            }
+          ]
         },
         {
           "jp": "ドアに 「使用中[しようちゅう]」と 書[か]いて あります。",
@@ -231,7 +244,14 @@
           "translation": {
             "en": "It says \"In use\" on the door.",
             "vi": "Trên cửa có ghi \"đang có người dùng\"."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-put",
+              "noun": "ドア",
+              "predicate": "書[か]いて あります"
+            }
+          ]
         },
         {
           "jp": "この マークの 下[した]に 何[なん]と 書[か]いて ありますか。",
@@ -247,7 +267,23 @@
           "translation": {
             "en": "What does it say under this mark?",
             "vi": "Dưới ký hiệu này ghi gì vậy?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-place",
+              "noun": "この マーク"
+            },
+            {
+              "role": "ni-put",
+              "noun": "この マークの 下[した]",
+              "predicate": "書[か]いて あります"
+            },
+            {
+              "role": "to-quote",
+              "noun": "何[なん]",
+              "predicate": "書[か]いて あります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -352,7 +388,14 @@
           "translation": {
             "en": "\"Emergency exit\" means an exit for escaping outside in danger.",
             "vi": "\"非常口\" nghĩa là lối ra để thoát ra ngoài khi nguy hiểm."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "外[そと]",
+              "predicate": "逃[に]げる"
+            }
+          ]
         },
         {
           "jp": "この マークはリサイクルできるという 意味[いみ]です。",
@@ -375,7 +418,13 @@
           "translation": {
             "en": "This mark means it can be recycled.",
             "vi": "Ký hiệu này nghĩa là tái chế được."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この マーク"
+            }
+          ]
         },
         {
           "jp": "「締[し]め切[き]り」はどういう 意味[いみ]ですか。",
@@ -501,7 +550,17 @@
           "translation": {
             "en": "The section chief said he'd be back at three.",
             "vi": "Trưởng phòng nói 3 giờ sẽ quay lại."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "課長[かちょう]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "三時[さんじ]"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんは 旅行[りょこう]は とても 楽[たの]しかったと 言[い]って いました。",
@@ -523,7 +582,17 @@
           "translation": {
             "en": "Ms Okawa said the trip was great fun.",
             "vi": "Chị Ookawa nói chuyến đi rất vui."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "大川[おおかわ]さん"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "旅行[りょこう]"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんに 会議[かいぎ]は あしたに なったと 伝[つた]えて いただけませんか。",
@@ -542,7 +611,23 @@
           "translation": {
             "en": "Could you tell Mr Tanaka that the meeting is now tomorrow?",
             "vi": "Anh nhắn giúp anh Tanaka là cuộc họp chuyển sang ngày mai được không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-receiver",
+              "noun": "田中[たなか]さん",
+              "predicate": "伝[つた]えて"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "会議[かいぎ]"
+            },
+            {
+              "role": "ni-change",
+              "noun": "あした",
+              "predicate": "なった"
+            }
+          ]
         }
       ],
       "guide": {

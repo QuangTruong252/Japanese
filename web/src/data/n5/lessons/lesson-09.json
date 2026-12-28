@@ -45,7 +45,18 @@
           "translation": {
             "en": "I like Italian food.",
             "vi": "Tôi thích món ăn Ý."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "イタリア 料理[りょうり]",
+              "predicate": "好[す]きです"
+            }
+          ]
         },
         {
           "jp": "日本語[にほんご]がわかります。",
@@ -80,7 +91,18 @@
           "translation": {
             "en": "Mr. Tanaka is not good at baseball.",
             "vi": "Anh Tanaka chơi bóng chày không giỏi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "野球[やきゅう]",
+              "predicate": "上手[じょうず]じゃありません"
+            }
+          ]
         }
       ],
       "guide": {
@@ -200,7 +222,19 @@
           "translation": {
             "en": "What music do you like? — I like classical music.",
             "vi": "Bạn thích nhạc gì? — Tôi thích nhạc cổ điển."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "どんな 音楽[おんがく]",
+              "predicate": "好[す]きです"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "クラシック",
+              "predicate": "好[す]きです"
+            }
+          ]
         },
         {
           "jp": "どんな スポーツが 好[す]きですか。…サッカーが 好[す]きです。",
@@ -219,7 +253,19 @@
           "translation": {
             "en": "What sports do you like? — I like soccer.",
             "vi": "Bạn thích môn thể thao nào? — Tôi thích bóng đá."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "どんな スポーツ",
+              "predicate": "好[す]きです"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "サッカー",
+              "predicate": "好[す]きです"
+            }
+          ]
         },
         {
           "jp": "どんな 料理[りょうり]が 好[す]きですか。…日本[にほん]の 料理[りょうり]が 好[す]きです。",
@@ -238,7 +284,23 @@
           "translation": {
             "en": "What kind of food do you like? — I like Japanese food.",
             "vi": "Bạn thích món ăn nào? — Tôi thích món Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "どんな 料理[りょうり]",
+              "predicate": "好[す]きです"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "料理[りょうり]",
+              "predicate": "好[す]きです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -340,7 +402,13 @@
           "translation": {
             "en": "I don't drink alcohol at all.",
             "vi": "Tôi hoàn toàn không uống rượu."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "お 酒[さけ]"
+            }
+          ]
         },
         {
           "jp": "ひらがなは だいたい わかります。",
@@ -474,7 +542,14 @@
           "translation": {
             "en": "Since I have no time, I don't watch television.",
             "vi": "Vì không có thời gian nên tôi không xem tivi."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "テレビ",
+              "predicate": "見[み]ません"
+            }
+          ]
         },
         {
           "jp": "きょうは 子[こ]どもの 誕生日[たんじょうび]ですから、 早[はや]く 帰[かえ]ります。",
@@ -494,7 +569,13 @@
           "translation": {
             "en": "It's my child's birthday today, so I'm going home early.",
             "vi": "Hôm nay là sinh nhật con tôi nên tôi về sớm."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きょう"
+            }
+          ]
         },
         {
           "jp": "日本[にほん]の 歌[うた]が 好[す]きですから、 日本語[にほんご]を 勉強[べんきょう]します。",
@@ -514,7 +595,23 @@
           "translation": {
             "en": "I like Japanese songs, so I study Japanese.",
             "vi": "Vì tôi thích các bài hát Nhật nên tôi học tiếng Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "歌[うた]",
+              "predicate": "好[す]きです"
+            },
+            {
+              "role": "o-object",
+              "noun": "日本語[にほんご]",
+              "predicate": "勉強[べんきょう]します"
+            }
+          ]
         }
       ],
       "guide": {
@@ -580,7 +677,14 @@
           "translation": {
             "en": "Why aren't you drinking? — Because I have work tomorrow.",
             "vi": "Sao bạn không uống rượu? — Vì mai tôi phải đi làm."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "お 酒[さけ]",
+              "predicate": "飲[の]みませんか"
+            }
+          ]
         },
         {
           "jp": "どうして けさ 新聞[しんぶん]を 読[よ]みませんでしたか。…時間[じかん]がありませんでしたから。",
@@ -598,7 +702,14 @@
           "translation": {
             "en": "Why didn't you read the paper this morning? — Because I had no time.",
             "vi": "Sao sáng nay bạn không đọc báo? — Vì tôi không có thời gian."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "新聞[しんぶん]",
+              "predicate": "読[よ]みませんでした"
+            }
+          ]
         },
         {
           "jp": "どうして 日本語[にほんご]を 勉強[べんきょう]しますか。…日本[にほん]が 好[す]きですから。",
@@ -616,7 +727,19 @@
           "translation": {
             "en": "Why do you study Japanese? — Because I like Japan.",
             "vi": "Sao bạn học tiếng Nhật? — Vì tôi thích Nhật Bản."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "日本語[にほんご]",
+              "predicate": "勉強[べんきょう]します"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "日本[にほん]",
+              "predicate": "好[す]きです"
+            }
+          ]
         }
       ],
       "guide": {

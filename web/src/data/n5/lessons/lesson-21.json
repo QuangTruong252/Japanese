@@ -46,7 +46,17 @@
           "translation": {
             "en": "I think the cost of living in Japan is high.",
             "vi": "Tôi nghĩ vật giá ở Nhật cao."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "ga-part",
+              "noun": "物価[ぶっか]"
+            }
+          ]
         },
         {
           "jp": "ミラーさんはもう 帰[かえ]ったと 思[おも]います。",
@@ -81,7 +91,14 @@
           "translation": {
             "en": "I think it will probably rain tomorrow.",
             "vi": "Tôi nghĩ có lẽ ngày mai trời mưa."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "雨[あめ]",
+              "predicate": "降[ふ]る"
+            }
+          ]
         }
       ],
       "guide": {
@@ -211,7 +228,18 @@
           "translation": {
             "en": "Mai said there is an exam next week.",
             "vi": "Mai nói là tuần sau có thi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "試験[しけん]",
+              "predicate": "ある"
+            }
+          ]
         },
         {
           "jp": "ごはんを 食[た]べるまえに、 「いただきます」と 言[い]います。",
@@ -319,7 +347,13 @@
           "translation": {
             "en": "Hokkaido must have been cold, right? — No, it wasn't that cold.",
             "vi": "Hokkaido lạnh lắm đúng không? — Không, không lạnh đến thế."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "北海道[ほっかいどう]"
+            }
+          ]
         },
         {
           "jp": "きのう サッカーの 試合[しあい]が あったでしょう？…ええ、 ありました。",
@@ -335,7 +369,18 @@
           "translation": {
             "en": "There was a soccer match yesterday, wasn't there? — Yes, there was.",
             "vi": "Hôm qua có trận bóng đá đúng không? — Vâng, có."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "サッカー"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "試合[しあい]",
+              "predicate": "あった"
+            }
+          ]
         },
         {
           "jp": "この カレー、 おいしいでしょう？…ええ、とても おいしいです。",
@@ -461,7 +506,26 @@
           "translation": {
             "en": "There's a Japan–Brazil football match in Tokyo.",
             "vi": "Ở Tokyo có trận bóng đá giữa Nhật Bản và Brazil."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "東京[とうきょう]",
+              "predicate": "あります"
+            },
+            {
+              "role": "to-and",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]とブラジル"
+            },
+            {
+              "role": "no-noun",
+              "noun": "サッカー"
+            }
+          ]
         },
         {
           "jp": "あした 大学[だいがく]で コンサートが あります。",
@@ -484,7 +548,19 @@
           "translation": {
             "en": "There will be a concert at the university tomorrow.",
             "vi": "Ngày mai ở trường có buổi hòa nhạc."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "大学[だいがく]",
+              "predicate": "あります"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "コンサート",
+              "predicate": "あります"
+            }
+          ]
         },
         {
           "jp": "日曜日[にちようび]に 神社[じんじゃ]で お 祭[まつ]りが あります。",
@@ -507,7 +583,18 @@
           "translation": {
             "en": "There is a festival at the shrine on Sunday.",
             "vi": "Chủ nhật có lễ hội ở đền."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "日曜日[にちようび]"
+            },
+            {
+              "role": "de-place",
+              "noun": "神社[じんじゃ]",
+              "predicate": "あります"
+            }
+          ]
         }
       ],
       "guide": {

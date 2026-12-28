@@ -1,4 +1,5 @@
 import type { Card } from 'ts-fsrs';
+import type { ParticleRoleId } from '../lib/particle-roles.ts';
 
 export type TargetType = 'vocab' | 'grammar' | 'kanji' | 'particle' | 'listening';
 
@@ -21,6 +22,12 @@ export interface GrammarMark {
   slot?: string;
 }
 
+export interface ParticleUse {
+  role: ParticleRoleId;
+  noun: string;
+  predicate?: string;
+}
+
 export interface ExampleSentence {
   jp: string;
   kana?: string;
@@ -28,6 +35,7 @@ export interface ExampleSentence {
   note?: LocalizedText;
   audioKey?: string;
   marks?: GrammarMark[];
+  particles?: ParticleUse[];
 }
 
 export interface GrammarTable {
@@ -163,6 +171,9 @@ export interface QuestionItem {
   acceptedVariants?: string[];
   explanationVi?: string;
   explanationJp?: string;
+  whyVi?: string;
+  optionNotes?: Record<string, string>;
+  example?: { jp: string; vi: string };
   pairs?: MatchingPair[];
   blanks?: FillBlankSlot[];
   particleBank?: string[];

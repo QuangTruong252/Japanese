@@ -49,7 +49,23 @@
           "translation": {
             "en": "I was asked by my section chief to do some work.",
             "vi": "Tôi được trưởng phòng giao việc."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ni-agent",
+              "noun": "課長[かちょう]",
+              "predicate": "頼[たの]まれました"
+            },
+            {
+              "role": "o-object",
+              "noun": "仕事[しごと]",
+              "predicate": "頼[たの]まれました"
+            }
+          ]
         },
         {
           "jp": "弟[おとうと]は 姉[あね]に よく しかられます。",
@@ -69,7 +85,18 @@
           "translation": {
             "en": "My little brother is often scolded by our big sister.",
             "vi": "Em trai tôi hay bị chị mắng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "弟[おとうと]"
+            },
+            {
+              "role": "ni-agent",
+              "noun": "姉[あね]",
+              "predicate": "しかられます"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんに パーティーに 招待[しょうたい]されました。",
@@ -89,7 +116,19 @@
           "translation": {
             "en": "I was invited to a party by Ms Okawa.",
             "vi": "Tôi được chị Ookawa mời dự tiệc."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-agent",
+              "noun": "大川[おおかわ]さん",
+              "predicate": "招待[しょうたい]されました"
+            },
+            {
+              "role": "ni-fixed",
+              "noun": "パーティー",
+              "predicate": "招待[しょうたい]されました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -251,7 +290,23 @@
           "translation": {
             "en": "I was bitten on the hand by a dog.",
             "vi": "Tôi bị chó cắn vào tay."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ni-agent",
+              "noun": "犬[いぬ]",
+              "predicate": "かまれました"
+            },
+            {
+              "role": "o-object",
+              "noun": "手[て]",
+              "predicate": "かまれました"
+            }
+          ]
         },
         {
           "jp": "妹[いもうと]に ケーキを 全部[ぜんぶ] 食[た]べられました。",
@@ -275,7 +330,19 @@
           "translation": {
             "en": "My little sister ate all my cake.",
             "vi": "Tôi bị em gái ăn hết sạch bánh."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-agent",
+              "noun": "妹[いもうと]",
+              "predicate": "食[た]べられました"
+            },
+            {
+              "role": "o-object",
+              "noun": "ケーキ",
+              "predicate": "食[た]べられました"
+            }
+          ]
         },
         {
           "jp": "子[こ]どもに 新[あたら]しい 服[ふく]を 汚[よご]されました。",
@@ -299,7 +366,14 @@
           "translation": {
             "en": "My new clothes were made dirty by a child.",
             "vi": "Tôi bị đứa bé làm bẩn quần áo mới."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "新[あたら]しい 服[ふく]",
+              "predicate": "汚[よご]されました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -400,7 +474,22 @@
           "translation": {
             "en": "The next meeting will be held in Tokyo.",
             "vi": "Cuộc họp tới được tổ chức ở Tokyo."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "次[つぎ]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "会議[かいぎ]"
+            },
+            {
+              "role": "de-place",
+              "noun": "東京[とうきょう]",
+              "predicate": "行[おこな]われます"
+            }
+          ]
         },
         {
           "jp": "この 小説[しょうせつ]は いろいろな ことばに 翻訳[ほんやく]されました。",
@@ -420,7 +509,13 @@
           "translation": {
             "en": "This novel has been translated into various languages.",
             "vi": "Tiểu thuyết này đã được dịch ra nhiều thứ tiếng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 小説[しょうせつ]"
+            }
+          ]
         },
         {
           "jp": "日本[にほん]の 車[くるま]は 世界中[せかいじゅう]で 使[つか]われて います。",
@@ -440,7 +535,22 @@
           "translation": {
             "en": "Japanese cars are used all over the world.",
             "vi": "Ô tô Nhật được dùng trên khắp thế giới."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "車[くるま]"
+            },
+            {
+              "role": "de-place",
+              "noun": "世界中[せかいじゅう]",
+              "predicate": "使[つか]われて います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -550,7 +660,13 @@
           "translation": {
             "en": "This picture was painted by Picasso.",
             "vi": "Bức tranh này do Picasso vẽ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 絵[え]"
+            }
+          ]
         },
         {
           "jp": "この 小説[しょうせつ]は 有名[ゆうめい]な 小説家[しょうせつか]によって 書[か]かれました。",
@@ -577,7 +693,13 @@
           "translation": {
             "en": "This novel was written by a famous novelist.",
             "vi": "Tiểu thuyết này do một nhà văn nổi tiếng viết."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 小説[しょうせつ]"
+            }
+          ]
         },
         {
           "jp": "この 星[ほし]は 高校[こうこう]の 学生[がくせい]によって 発見[はっけん]されました。",
@@ -604,7 +726,17 @@
           "translation": {
             "en": "This star was discovered by a high-school student.",
             "vi": "Ngôi sao này do một học sinh cấp ba phát hiện ra."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 星[ほし]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "高校[こうこう]"
+            }
+          ]
         }
       ],
       "guide": {

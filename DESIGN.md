@@ -236,6 +236,7 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | Trợ từ & câu kiểu sách (điền chỗ trống, ghép cặp trong phiên Bài tập) | **v3** — G2 đã duyệt. Đề hội thoại vẽ từng dòng theo người nói | `design/bai-tap/mockup-v2-fill.png`, `mockup-v2-fill-wrong.png`, `mockup-v2-match.png` |
 | `/luyen-tap/nghe-hieu` (chọn bài, số câu) | **v3** — theo khuôn Dịch phản xạ (`/luyen-tap/dich-cau`), không có mockup riêng | — |
 | `/luyen-tap/nghe-hieu/phien` | **v3** — G2 đã duyệt | `design/bai-tap/mockup-v2-nghe-hieu.png`, `mockup-v2-nghe-hieu-dung.png` |
+| Phản hồi sau khi trả lời (mọi phiên luyện, ôn, nghe, dịch, đọc) | **v3** — dùng chung `AnswerPanel`: trạng thái, câu hoàn chỉnh khi màn hình chưa hiện, **Vì sao**, **Lựa chọn của bạn**, nút `Tiếp tục` / `Xem kết quả`. Không lặp câu, bản dịch hay đáp án đã thấy ở đề và phương án. Kiểm tra chốt bài chỉ hiện ở màn kết quả | Yêu cầu của người dùng 28/12/2026 |
 | Phản hồi ghép cặp (khối cặp sai trong phản hồi, kết quả phiên, Điểm yếu) | **v3** — G2 đã duyệt | `design/luyen-tap/mockup-matching-feedback-{A,B}.png` |
 | `/luyen-tap`, `/luyen-tap/bai-tap`, `/luyen-tap/hoi-thoai` | **v3** — nav và tách màn mobile G1 đã duyệt 2026-10-27, chờ review G2 | `design/navigation/` |
 | `/on-tap`, `/on-tap/diem-yeu` | **v3** — G2 đã duyệt. Khối "Hay nhầm" và chi tiết cặp (`?pair=`) ở Điểm yếu: đã code 24/12/2026, không có mockup ảnh, chờ G2 | `design/on-tap/` |

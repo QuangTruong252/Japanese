@@ -40,7 +40,13 @@
           "translation": {
             "en": "The president walks every morning.",
             "vi": "Sáng nào giám đốc cũng đi bộ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "社長[しゃちょう]"
+            }
+          ]
         },
         {
           "jp": "先生[せんせい]、 この ニュースを 聞[き]かれましたか。",
@@ -53,7 +59,14 @@
           "translation": {
             "en": "Sir, have you heard this news?",
             "vi": "Thưa thầy, thầy đã nghe tin này chưa ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この ニュース",
+              "predicate": "聞[き]かれました"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんの お父[とう]さんは 昔[むかし] 銀行[ぎんこう]に 勤[つと]められて いました。",
@@ -66,7 +79,22 @@
           "translation": {
             "en": "Ms Okawa's father used to work for a bank.",
             "vi": "Bố chị Ookawa trước đây làm ở ngân hàng."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "大川[おおかわ]さん"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "お父[とう]さん"
+            },
+            {
+              "role": "ni-fixed",
+              "noun": "銀行[ぎんこう]",
+              "predicate": "勤[つと]められて いました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -176,7 +204,18 @@
           "translation": {
             "en": "My teacher wrote this book.",
             "vi": "Cuốn sách này do thầy tôi viết."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "この 本[ほん]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "先生[せんせい]",
+              "predicate": "お書[か]きに なりました"
+            }
+          ]
         },
         {
           "jp": "新聞[しんぶん]を お読[よ]みに なりますか。",
@@ -189,7 +228,14 @@
           "translation": {
             "en": "Would you like to read a newspaper?",
             "vi": "Quý khách có đọc báo không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "新聞[しんぶん]",
+              "predicate": "お読[よ]みに なります"
+            }
+          ]
         },
         {
           "jp": "部長[ぶちょう]は あした 九時[くじ]に お着[つ]きに なります。",
@@ -202,7 +248,17 @@
           "translation": {
             "en": "The department manager will arrive at nine tomorrow.",
             "vi": "Chín giờ sáng mai trưởng ban sẽ đến ạ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "部長[ぶちょう]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "九時[くじ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -299,7 +355,22 @@
           "translation": {
             "en": "Until what time will you be in your office, sir?",
             "vi": "Thầy ở phòng nghiên cứu đến mấy giờ ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "先生[せんせい]"
+            },
+            {
+              "role": "made-end",
+              "noun": "何時[なんじ]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "研究室[けんきゅうしつ]",
+              "predicate": "いらっしゃいます"
+            }
+          ]
         },
         {
           "jp": "どうぞ、 温[あたた]かい お茶[ちゃ]を 召[め]し上[あ]がってください。",
@@ -311,7 +382,14 @@
           "translation": {
             "en": "Please have some hot tea.",
             "vi": "Mời anh chị uống trà nóng."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "温[あたた]かい お茶[ちゃ]",
+              "predicate": "召[め]し上[あ]がって"
+            }
+          ]
         },
         {
           "jp": "お花見[はなみ]の ニュースを ご覧[らん]に なりましたか。",
@@ -323,7 +401,23 @@
           "translation": {
             "en": "Did you see the news about cherry-blossom viewing?",
             "vi": "Anh chị đã xem tin về ngắm hoa chưa ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "お花見[はなみ]"
+            },
+            {
+              "role": "o-object",
+              "noun": "ニュース",
+              "predicate": "ご覧[らん]に なりました"
+            },
+            {
+              "role": "ni-set",
+              "noun": "ご覧[らん]",
+              "predicate": "なりました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -442,7 +536,14 @@
           "translation": {
             "en": "Please wait here a moment.",
             "vi": "Xin quý khách đợi ở đây một chút."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "こちら",
+              "predicate": "お待[ま]ち"
+            }
+          ]
         },
         {
           "jp": "この ボールペンを お使[つか]い ください。",
@@ -458,7 +559,14 @@
           "translation": {
             "en": "Please use this pen.",
             "vi": "Mời anh chị dùng cây bút này."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この ボールペン",
+              "predicate": "お使[つか]い"
+            }
+          ]
         },
         {
           "jp": "階段[かいだん]が 滑[すべ]りやすいので、 ご注意[ちゅうい] ください。",
@@ -474,7 +582,14 @@
           "translation": {
             "en": "The stairs are slippery, so please be careful.",
             "vi": "Cầu thang dễ trơn, xin quý khách chú ý."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "階段[かいだん]",
+              "predicate": "滑[すべ]りやすい"
+            }
+          ]
         }
       ],
       "guide": {

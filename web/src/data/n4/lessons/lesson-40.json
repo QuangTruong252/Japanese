@@ -43,7 +43,18 @@
           "translation": {
             "en": "I'll check what time the plane arrives.",
             "vi": "Tôi tra xem mấy giờ máy bay đến."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "飛行機[ひこうき]",
+              "predicate": "到着[とうちゃく]する"
+            },
+            {
+              "role": "ni-time",
+              "noun": "何時[なんじ]"
+            }
+          ]
         },
         {
           "jp": "どの 漢字[かんじ]が 正[ただ]しいか、 教[おし]えてください。",
@@ -59,7 +70,13 @@
           "translation": {
             "en": "Please tell me which kanji is correct.",
             "vi": "Hãy chỉ cho tôi chữ Hán nào đúng."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-question",
+              "noun": "どの 漢字[かんじ]"
+            }
+          ]
         },
         {
           "jp": "犯人[はんにん]は だれか、 まだ わかりません。",
@@ -75,7 +92,13 @@
           "translation": {
             "en": "It's still not known who the culprit is.",
             "vi": "Vẫn chưa biết thủ phạm là ai."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "犯人[はんにん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -176,7 +199,14 @@
           "translation": {
             "en": "Please reply by tomorrow whether you can attend the year-end party.",
             "vi": "Trước ngày mai hãy trả lời xem có dự tiệc tất niên được không."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-fixed",
+              "noun": "忘年会[ぼうねんかい]",
+              "predicate": "出席[しゅっせき]できる"
+            }
+          ]
         },
         {
           "jp": "車[くるま]に 傷[きず]が ないか どうか、 確[たし]かめます。",
@@ -192,7 +222,19 @@
           "translation": {
             "en": "I'll check that there are no scratches on the car.",
             "vi": "Tôi kiểm tra xem xe có vết xước nào không."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "車[くるま]",
+              "predicate": "ない"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "傷[きず]",
+              "predicate": "ない"
+            }
+          ]
         },
         {
           "jp": "この 絵[え]は 本物[ほんもの]か どうか、 だれも 知[し]りません。",
@@ -208,7 +250,17 @@
           "translation": {
             "en": "Nobody knows whether this picture is genuine.",
             "vi": "Không ai biết bức tranh này có phải đồ thật không."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 絵[え]"
+            },
+            {
+              "role": "mo-none",
+              "noun": "だれ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -305,7 +357,14 @@
           "translation": {
             "en": "I tried using the new rice cooker.",
             "vi": "Tôi đã dùng thử nồi cơm điện mới."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "新[あたら]しい 炊飯器[すいはんき]",
+              "predicate": "使[つか]って みました"
+            }
+          ]
         },
         {
           "jp": "わからないので、 先生[せんせい]に 相談[そうだん]して みます。",
@@ -321,7 +380,14 @@
           "translation": {
             "en": "I don't know, so I'll try asking my teacher.",
             "vi": "Tôi không rõ nên sẽ thử hỏi ý kiến thầy."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-receiver",
+              "noun": "先生[せんせい]",
+              "predicate": "相談[そうだん]して みます"
+            }
+          ]
         },
         {
           "jp": "いつか 仙台[せんだい]の 七夕祭[たなばたまつ]りを 見[み]て みたいです。",
@@ -337,7 +403,13 @@
           "translation": {
             "en": "I'd like to see the Tanabata Festival in Sendai someday.",
             "vi": "Một lúc nào đó tôi muốn xem thử lễ hội Tanabata ở Sendai."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "仙台[せんだい]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -433,7 +505,13 @@
           "translation": {
             "en": "This luggage weighs 20 kilos or more.",
             "vi": "Hành lý này nặng từ 20 cân trở lên."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "この 荷物[にもつ]"
+            }
+          ]
         },
         {
           "jp": "いちばん 高[たか]い 山[やま]の 高[たか]さを 調[しら]べました。",
@@ -449,7 +527,13 @@
           "translation": {
             "en": "I looked up the height of the highest mountain.",
             "vi": "Tôi đã tra chiều cao của ngọn núi cao nhất."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "いちばん 高[たか]い 山[やま]"
+            }
+          ]
         },
         {
           "jp": "病気[びょうき]に なって、 健康[けんこう]の 大切[たいせつ]さが わかりました。",
@@ -465,7 +549,18 @@
           "translation": {
             "en": "When I fell ill I realized the importance of health.",
             "vi": "Ốm rồi tôi mới hiểu sức khỏe quan trọng thế nào."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-change",
+              "noun": "病気[びょうき]",
+              "predicate": "なって"
+            },
+            {
+              "role": "no-noun",
+              "noun": "健康[けんこう]"
+            }
+          ]
         }
       ],
       "guide": {

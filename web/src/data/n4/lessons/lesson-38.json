@@ -68,7 +68,19 @@
           "translation": {
             "en": "It's hard to bring up a baby on your own.",
             "vi": "Một mình nuôi con nhỏ rất vất vả."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-amount",
+              "noun": "一人[ひとり]",
+              "predicate": "育[そだ]てる"
+            },
+            {
+              "role": "o-object",
+              "noun": "赤[あか]ちゃん",
+              "predicate": "育[そだ]てる"
+            }
+          ]
         },
         {
           "jp": "道[みち]で ボールを 投[な]げるのは 危[あぶ]ないです。",
@@ -88,7 +100,19 @@
           "translation": {
             "en": "It's dangerous to throw balls in the street.",
             "vi": "Ném bóng ngoài đường thì nguy hiểm."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "道[みち]",
+              "predicate": "投[な]げる"
+            },
+            {
+              "role": "o-object",
+              "noun": "ボール",
+              "predicate": "投[な]げる"
+            }
+          ]
         }
       ],
       "guide": {
@@ -189,7 +213,18 @@
           "translation": {
             "en": "I like looking at the stars.",
             "vi": "Tôi thích ngắm sao."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "o-object",
+              "noun": "星[ほし]",
+              "predicate": "見[み]る"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは ごはんを 食[た]べるのが とても 速[はや]いです。",
@@ -209,7 +244,13 @@
           "translation": {
             "en": "Mr Tanaka eats very fast.",
             "vi": "Anh Tanaka ăn cơm rất nhanh."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            }
+          ]
         },
         {
           "jp": "弟[おとうと]は 部屋[へや]を 片[かた]づけるのが 嫌[きら]いです。",
@@ -229,7 +270,18 @@
           "translation": {
             "en": "My brother hates tidying his room.",
             "vi": "Em trai tôi ghét dọn phòng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "弟[おとうと]"
+            },
+            {
+              "role": "o-object",
+              "noun": "部屋[へや]",
+              "predicate": "片[かた]づける"
+            }
+          ]
         }
       ],
       "guide": {
@@ -325,7 +377,14 @@
           "translation": {
             "en": "I forgot to buy milk.",
             "vi": "Tôi quên mua sữa."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "牛乳[ぎゅうにゅう]",
+              "predicate": "買[か]う"
+            }
+          ]
         },
         {
           "jp": "友達[ともだち]の 誕生日[たんじょうび]に 電話[でんわ]するのを 忘[わす]れました。",
@@ -341,7 +400,17 @@
           "translation": {
             "en": "I forgot to call my friend on their birthday.",
             "vi": "Tôi quên gọi điện vào ngày sinh nhật bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "友達[ともだち]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "誕生日[たんじょうび]"
+            }
+          ]
         },
         {
           "jp": "出[で]かけるとき、 窓[まど]を 閉[し]めるのを 忘[わす]れて しまいました。",
@@ -357,7 +426,14 @@
           "translation": {
             "en": "I forgot to close the window when I went out.",
             "vi": "Lúc ra ngoài tôi quên mất không đóng cửa sổ."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "窓[まど]",
+              "predicate": "閉[し]める"
+            }
+          ]
         }
       ],
       "guide": {
@@ -460,7 +536,19 @@
           "translation": {
             "en": "Did you know that a big supermarket has opened in front of the station?",
             "vi": "Bạn có biết trước ga mới mở siêu thị lớn không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "駅前[えきまえ]",
+              "predicate": "できた"
+            },
+            {
+              "role": "ga-clause",
+              "noun": "大[おお]きな スーパー",
+              "predicate": "できた"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんが 入院[にゅういん]したのを 知[し]って いますか。",
@@ -476,7 +564,14 @@
           "translation": {
             "en": "Did you know that Ms Okawa is in hospital?",
             "vi": "Bạn có biết chị Ookawa nhập viện không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "大川[おおかわ]さん",
+              "predicate": "入院[にゅういん]した"
+            }
+          ]
         },
         {
           "jp": "あの 二人[ふたり]が 双子[ふたご]なのを 知[し]って いますか。",
@@ -492,7 +587,14 @@
           "translation": {
             "en": "Did you know that those two are twins?",
             "vi": "Bạn có biết hai người đó là sinh đôi không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "あの 二人[ふたり]",
+              "predicate": "双子[ふたご]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -592,7 +694,23 @@
           "translation": {
             "en": "It was the year before last that I started studying Japanese.",
             "vi": "Tôi bắt đầu học tiếng Nhật là từ năm kia."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "私[わたし]",
+              "predicate": "始[はじ]めた"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本語[にほんご]"
+            },
+            {
+              "role": "o-object",
+              "noun": "勉強[べんきょう]",
+              "predicate": "始[はじ]めた"
+            }
+          ]
         },
         {
           "jp": "この 花瓶[かびん]を 壊[こわ]したのは 弟[おとうと]です。",
@@ -611,7 +729,14 @@
           "translation": {
             "en": "It was my little brother who broke this vase.",
             "vi": "Người làm vỡ lọ hoa này là em trai tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この 花瓶[かびん]",
+              "predicate": "壊[こわ]した"
+            }
+          ]
         },
         {
           "jp": "今[いま] いちばん 欲[ほ]しいのは 休[やす]みです。",

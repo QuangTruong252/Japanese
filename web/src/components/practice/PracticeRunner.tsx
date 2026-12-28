@@ -1,6 +1,6 @@
 'use client';
 
-import { filledAnswer } from '@/lib/prompt-lines';
+import { promptWithAnswer } from '@/lib/answer-feedback';
 import { representativeResult } from '@/lib/matching-feedback';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -595,7 +595,7 @@ export function PracticeRunner({
           >
             <QuestionPrompt
               question={currentQuestion}
-              filled={!isCheckpoint && answered ? filledAnswer(currentQuestion.answer) : undefined}
+              filled={!isCheckpoint && answered && lastResult ? promptWithAnswer(currentQuestion, lastResult) : undefined}
               multiBlank={multiBlank}
             />
             {renderQuestionComponent()}

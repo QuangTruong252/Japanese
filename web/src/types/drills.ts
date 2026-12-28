@@ -53,6 +53,7 @@ export interface ReadingDrill extends DrillBase {
   answer: string;
   distractors: string[];
   vi: string;
+  noteVi?: string;
 }
 
 export type Drill = FillDrill | MatchDrill | OrderDrill | ReadingDrill;
@@ -69,6 +70,7 @@ export interface ComprehensionItem extends DataBase {
   mode: 'text' | 'picture' | 'number';
   source: ComprehensionSource;
   questionVi: string;
+  explanationVi?: string;
   options?: ComprehensionOption[];
   answerId?: string;
   answerNumber?: { value: number; unit: '歳' | '円' };

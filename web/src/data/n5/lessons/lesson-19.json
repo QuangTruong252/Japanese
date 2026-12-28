@@ -181,7 +181,14 @@
           "translation": {
             "en": "Have you ever been to Hokkaido? — No, never.",
             "vi": "Bạn đã từng đi Hokkaido chưa? — Chưa, chưa lần nào."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "北海道[ほっかいどう]",
+              "predicate": "行[い]った"
+            }
+          ]
         },
         {
           "jp": "馬[うま]に 乗[の]ったことがあります。",
@@ -197,7 +204,14 @@
           "translation": {
             "en": "I have ridden a horse.",
             "vi": "Tôi đã từng cưỡi ngựa."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-arrive",
+              "noun": "馬[うま]",
+              "predicate": "乗[の]った"
+            }
+          ]
         },
         {
           "jp": "私[わたし]は 一度[いちど]も 山[やま]に 登[のぼ]ったことがありません。",
@@ -213,7 +227,22 @@
           "translation": {
             "en": "I have never climbed a mountain.",
             "vi": "Tôi chưa leo núi lần nào."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "mo-none",
+              "noun": "一度[いちど]"
+            },
+            {
+              "role": "ni-arrive",
+              "noun": "山[やま]",
+              "predicate": "登[のぼ]った"
+            }
+          ]
         }
       ],
       "guide": {
@@ -307,7 +336,13 @@
           "translation": {
             "en": "On my days off I clean, do the laundry and so on.",
             "vi": "Ngày nghỉ tôi dọn nhà, giặt đồ…"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "休[やす]みの 日[ひ]"
+            }
+          ]
         },
         {
           "jp": "日曜日[にちようび]は テニスを したり、 映画[えいが]を 見[み]たりします。",
@@ -330,7 +365,23 @@
           "translation": {
             "en": "On Sundays I play tennis, watch movies and so on.",
             "vi": "Chủ nhật tôi chơi quần vợt, xem phim…"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "日曜日[にちようび]"
+            },
+            {
+              "role": "o-object",
+              "noun": "テニス",
+              "predicate": "したり"
+            },
+            {
+              "role": "o-object",
+              "noun": "映画[えいが]",
+              "predicate": "見[み]たり"
+            }
+          ]
         },
         {
           "jp": "きのうは 本[ほん]を 読[よ]んだり、 音楽[おんがく]を 聞[き]いたりしました。",
@@ -353,7 +404,23 @@
           "translation": {
             "en": "Yesterday I read books, listened to music and so on.",
             "vi": "Hôm qua tôi đọc sách, nghe nhạc…"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "きのう"
+            },
+            {
+              "role": "o-object",
+              "noun": "本[ほん]",
+              "predicate": "読[よ]んだり"
+            },
+            {
+              "role": "o-object",
+              "noun": "音楽[おんがく]",
+              "predicate": "聞[き]いたり"
+            }
+          ]
         }
       ],
       "guide": {
@@ -442,7 +509,14 @@
           "translation": {
             "en": "Your Japanese has got much better!",
             "vi": "Tiếng Nhật của bạn giỏi lên rồi nhỉ."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "日本語[にほんご]",
+              "predicate": "上手[じょうず]になりました"
+            }
+          ]
         },
         {
           "jp": "もうすぐ 暖[あたた]かくなります。",
@@ -474,7 +548,18 @@
           "translation": {
             "en": "Do you want to become a teacher, Mai?",
             "vi": "Mai có muốn trở thành giáo viên không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            },
+            {
+              "role": "ni-change",
+              "noun": "先生[せんせい]",
+              "predicate": "なりたいです"
+            }
+          ]
         }
       ],
       "guide": {

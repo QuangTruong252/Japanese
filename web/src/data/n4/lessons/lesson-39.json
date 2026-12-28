@@ -41,7 +41,18 @@
           "translation": {
             "en": "I was shocked to hear the news of the earthquake.",
             "vi": "Nghe tin động đất, tôi giật mình."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "地震[じしん]"
+            },
+            {
+              "role": "o-object",
+              "noun": "ニュース",
+              "predicate": "聞[き]いて"
+            }
+          ]
         },
         {
           "jp": "発表[はっぴょう]の まえは 心配[しんぱい]で、 何[なに]も 食[た]べられませんでした。",
@@ -54,7 +65,22 @@
           "translation": {
             "en": "I was so worried before the presentation that I couldn't eat anything.",
             "vi": "Trước buổi thuyết trình tôi lo quá, không ăn được gì."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-link",
+              "noun": "発表[はっぴょう]",
+              "predicate": "まえ"
+            },
+            {
+              "role": "wa-setting",
+              "noun": "発表[はっぴょう]の まえ"
+            },
+            {
+              "role": "mo-none",
+              "noun": "何[なに]"
+            }
+          ]
         },
         {
           "jp": "いい 席[せき]が なくて、 がっかりしました。",
@@ -67,7 +93,14 @@
           "translation": {
             "en": "I was disappointed that there were no good seats.",
             "vi": "Không có chỗ ngồi tốt nên tôi thất vọng."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-exist",
+              "noun": "いい 席[せき]",
+              "predicate": "なくて"
+            }
+          ]
         }
       ],
       "guide": {
@@ -170,7 +203,19 @@
           "translation": {
             "en": "A big tree fell down because of the typhoon.",
             "vi": "Cây to đổ vì bão."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-reason",
+              "noun": "台風[たいふう]",
+              "predicate": "倒[たお]れました"
+            },
+            {
+              "role": "ga-event",
+              "noun": "大[おお]きな 木[き]",
+              "predicate": "倒[たお]れました"
+            }
+          ]
         },
         {
           "jp": "病気[びょうき]で 旅行[りょこう]を あきらめました。",
@@ -186,7 +231,19 @@
           "translation": {
             "en": "I gave up on the trip because of illness.",
             "vi": "Vì ốm nên tôi đành bỏ chuyến du lịch."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-reason",
+              "noun": "病気[びょうき]",
+              "predicate": "あきらめました"
+            },
+            {
+              "role": "o-object",
+              "noun": "旅行[りょこう]",
+              "predicate": "あきらめました"
+            }
+          ]
         },
         {
           "jp": "火事[かじ]で 工場[こうじょう]が 焼[や]けました。",
@@ -202,7 +259,19 @@
           "translation": {
             "en": "The factory burned down in a fire.",
             "vi": "Nhà máy bị thiêu rụi vì hỏa hoạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-reason",
+              "noun": "火事[かじ]",
+              "predicate": "焼[や]けました"
+            },
+            {
+              "role": "ga-event",
+              "noun": "工場[こうじょう]",
+              "predicate": "焼[や]けました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -298,7 +367,19 @@
           "translation": {
             "en": "I don't understand Japanese, so could you speak in English?",
             "vi": "Tôi không hiểu tiếng Nhật, anh nói tiếng Anh giúp được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "日本語[にほんご]",
+              "predicate": "わからない"
+            },
+            {
+              "role": "de-means",
+              "noun": "英語[えいご]",
+              "predicate": "話[はな]して"
+            }
+          ]
         },
         {
           "jp": "この 部屋[へや]は 狭[せま]いので、 引[ひ]っ越[こ]したいです。",
@@ -314,7 +395,13 @@
           "translation": {
             "en": "This room is small, so I'd like to move.",
             "vi": "Phòng này chật nên tôi muốn chuyển nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 部屋[へや]"
+            }
+          ]
         },
         {
           "jp": "きょうは 誕生日[たんじょうび]なので、 ワインを 買[か]いました。",
@@ -330,7 +417,18 @@
           "translation": {
             "en": "It's my birthday today, so I bought some wine.",
             "vi": "Hôm nay là sinh nhật nên tôi mua rượu vang."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きょう"
+            },
+            {
+              "role": "o-object",
+              "noun": "ワイン",
+              "predicate": "買[か]いました"
+            }
+          ]
         }
       ],
       "guide": {

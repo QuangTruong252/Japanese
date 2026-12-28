@@ -204,7 +204,18 @@
           "translation": {
             "en": "Can Mr. Miller speak Japanese? — Yes, he can.",
             "vi": "Anh Miller có nói được tiếng Nhật không? — Có, anh ấy nói được."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ミラーさん"
+            },
+            {
+              "role": "o-object",
+              "noun": "日本語[にほんご]",
+              "predicate": "話[はな]す"
+            }
+          ]
         },
         {
           "jp": "カードで 払[はら]うことができます。",
@@ -220,7 +231,14 @@
           "translation": {
             "en": "You can pay by card.",
             "vi": "Bạn có thể thanh toán bằng thẻ."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "カード",
+              "predicate": "払[はら]う"
+            }
+          ]
         },
         {
           "jp": "マイさんは 運転[うんてん]ができますか。…いいえ、できません。",
@@ -236,7 +254,13 @@
           "translation": {
             "en": "Can Mai drive? — No, she can't.",
             "vi": "Mai có biết lái xe không? — Không, Mai không biết."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            }
+          ]
         }
       ],
       "guide": {
@@ -333,7 +357,22 @@
           "translation": {
             "en": "My hobby is taking photos.",
             "vi": "Sở thích của tôi là chụp ảnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "趣味[しゅみ]"
+            },
+            {
+              "role": "o-object",
+              "noun": "写真[しゃしん]",
+              "predicate": "撮[と]る"
+            }
+          ]
         },
         {
           "jp": "趣味[しゅみ]は 何[なん]ですか。…音楽[おんがく]です。",
@@ -352,7 +391,13 @@
           "translation": {
             "en": "What is your hobby? — Music.",
             "vi": "Sở thích của bạn là gì? — Là âm nhạc."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "趣味[しゅみ]"
+            }
+          ]
         },
         {
           "jp": "マイさんの 趣味[しゅみ]は 歌[うた]を 聞[き]くことです。",
@@ -371,7 +416,22 @@
           "translation": {
             "en": "Mai's hobby is listening to songs.",
             "vi": "Sở thích của Mai là nghe các bài hát."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "マイさん"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "趣味[しゅみ]"
+            },
+            {
+              "role": "o-object",
+              "noun": "歌[うた]",
+              "predicate": "聞[き]く"
+            }
+          ]
         }
       ],
       "guide": {
@@ -447,7 +507,19 @@
           "translation": {
             "en": "I studied Japanese before coming to Japan.",
             "vi": "Trước khi sang Nhật, tôi đã học tiếng Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "日本[にほん]",
+              "predicate": "来[く]る"
+            },
+            {
+              "role": "o-object",
+              "noun": "日本語[にほんご]",
+              "predicate": "勉強[べんきょう]しました"
+            }
+          ]
         },
         {
           "jp": "会議[かいぎ]のまえに、 資料[しりょう]を コピーします。",
@@ -463,7 +535,14 @@
           "translation": {
             "en": "I copy the materials before the meeting.",
             "vi": "Trước cuộc họp tôi photo tài liệu."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "資料[しりょう]",
+              "predicate": "コピーします"
+            }
+          ]
         },
         {
           "jp": "2 年[ねん]まえに 結婚[けっこん]しました。",
@@ -479,7 +558,13 @@
           "translation": {
             "en": "I got married two years ago.",
             "vi": "Tôi kết hôn cách đây hai năm."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "2 年[ねん]まえ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -569,7 +654,14 @@
           "translation": {
             "en": "In Japan you don't often get to see horses.",
             "vi": "Ở Nhật khó mà nhìn thấy ngựa."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "馬[うま]",
+              "predicate": "見[み]る"
+            }
+          ]
         },
         {
           "jp": "バスがなかなか 来[き]ません。",
@@ -599,7 +691,14 @@
           "translation": {
             "en": "I'm busy, so I can hardly ever see my friends.",
             "vi": "Vì bận nên mãi tôi không gặp được bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-fixed",
+              "noun": "友達[ともだち]",
+              "predicate": "会[あ]う"
+            }
+          ]
         }
       ],
       "guide": {
@@ -660,7 +759,14 @@
           "translation": {
             "en": "I really want to go to Hokkaido.",
             "vi": "Tôi rất muốn đi Hokkaido."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "北海道[ほっかいどう]",
+              "predicate": "行[い]きたいです"
+            }
+          ]
         },
         {
           "jp": "ぜひ 馬[うま]に 乗[の]りたいです。",
@@ -675,7 +781,14 @@
           "translation": {
             "en": "I really want to ride a horse.",
             "vi": "Tôi rất muốn cưỡi ngựa."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-arrive",
+              "noun": "馬[うま]",
+              "predicate": "乗[の]りたいです"
+            }
+          ]
         },
         {
           "jp": "ぜひ この 本[ほん]を 読[よ]んでください。",
@@ -690,7 +803,14 @@
           "translation": {
             "en": "Please do read this book.",
             "vi": "Nhất định hãy đọc quyển sách này nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この 本[ほん]",
+              "predicate": "読[よ]んで"
+            }
+          ]
         }
       ],
       "guide": {

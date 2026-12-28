@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ALargeSmall, ArrowRight, ChevronDown, ChevronLeft, ChevronUp, X } from 'lucide-react';
+import { ALargeSmall, ArrowRight, Check, ChevronDown, ChevronLeft, ChevronUp, X } from 'lucide-react';
 import { CatalogGate } from '@/components/CatalogGate';
+import { AnswerDetail, NextButton } from '@/components/practice/AnswerPanel';
 import { SessionShell } from '@/components/practice/SessionFrame';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { StepProgress } from '@/components/ui/progress';
@@ -21,7 +22,8 @@ import { cn } from '@/lib/utils';
 import type { ReadingQuestion, ReadingSession } from '@/types/reading';
 import { surfaceClass } from './display';
 import { GlossaryHost } from './GlossaryHost';
-import { ReadingBody, readingSpeakText } from './ReadingBody';
+import { ReadingBody, readingSpeakText, sentenceDomId } from './ReadingBody';
+import { scrollBehavior } from './scroll';
 import { ReadingDisplaySheet } from './ReadingDisplaySheet';
 import { ReadingResults } from './ReadingResults';
 import { ReadingToolbar } from './ReadingToolbar';
@@ -32,6 +34,7 @@ const readingBackHref = (session: ReadingSession): string => session.lessonSet ?
 const PANEL_ID = 'reading-question-panel';
 
 export function ReadingRunner({ id }: { id: string }) {
+  const [openedUnfinished, setOpenedUnfinished] = useState('');
   const result = useLiveQuery(async () => {
     try { return { id, session: await getReadingSession(id), error: '' }; }
     catch { return { id, session: undefined, error: 'Không đọc được phiên đọc. Hãy tải lại trang.' }; }
@@ -44,14 +47,14 @@ export function ReadingRunner({ id }: { id: string }) {
           <p role="alert">{problem}</p>
           <Link href={READING_LIST_HREF} className={buttonVariants({ size: 'quiz' })}>Về Luyện đọc</Link>
         </div>
-      ) : result.session!.completedAt ? (
+      ) : result.session!.completedAt && openedUnfinished !== id ? (
         <CatalogGate load={loadReading} scope={result.session!.scope}>{(data) => <ReadingResults session={result.session!} data={data} />}</CatalogGate>
-      ) : <ReadingSessionView key={id} session={result.session!} />}
+      ) : <ReadingSessionView key={id} session={result.session!} onStart={() => setOpenedUnfinished(id)} onFinish={() => setOpenedUnfinished('')} />}
     </SessionShell>
   );
 }
 
-function ReadingSessionView({ session }: { session: ReadingSession }) {
+function ReadingSessionView({ session, onStart, onFinish }: { session: ReadingSession; onStart: () => void; onFinish: () => void }) {
   const router = useRouter();
   const { passage } = session;
   const total = passage.questions.length;
@@ -84,7 +87,13 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     shownIndex.current = current.questionIndex;
     panelBody.current?.firstElementChild?.scrollTo({ top: 0 });
   }, [current.questionIndex]);
-  useEffect(() => { if (answered) nextButton.current?.focus(); }, [answered]);
+  useEffect(() => {
+    if (!answered) return;
+    nextButton.current?.focus({ preventScroll: true });
+    nextButton.current?.scrollIntoView({ block: 'nearest' });
+    question.evidenceSentenceIds.map((sentenceId) => document.getElementById(sentenceDomId(sentenceId))).find(Boolean)
+      ?.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
+  }, [answered, question]);
 
   const send = useCallback(async (action: ReadingAction) => {
     if (busy) return;
@@ -98,25 +107,10 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
     finally { setBusy(false); }
   }, [busy, current.id, current.revision, current.questionIndex]);
 
-  const submitAndAdvance = useCallback(async () => {
-    if (busy || !current.selectedOptionId) return;
-    setBusy(true);
-    setFailed(null);
-    try {
-      const submitRes = await updateReading(current.id, { type: 'submit' }, { revision: current.revision, questionIndex: current.questionIndex });
-      if (!('session' in submitRes)) {
-        setBroken(submitRes.status === 'missing' ? 'Phiên đọc không còn trên máy' : 'Phiên đọc này bị lỗi, không ghi tiếp được');
-        return;
-      }
-      const submitted = submitRes.session;
-      setWritten(submitted);
-      if (!submitted.completedAt && submitted.answers.length > submitted.questionIndex) {
-        const nextRes = await updateReading(submitted.id, { type: 'next' }, { revision: submitted.revision, questionIndex: submitted.questionIndex });
-        if ('session' in nextRes) setWritten(nextRes.session);
-      }
-    } catch { setFailed({ type: 'submit' }); }
-    finally { setBusy(false); }
-  }, [busy, current.id, current.revision, current.questionIndex, current.selectedOptionId]);
+  const submit = () => {
+    onStart();
+    void send({ type: 'submit' });
+  };
 
   const changeDisplay = (next: ReadingDisplay) => {
     if (next.speed !== display.speed || next.passageVoice !== display.passageVoice) stopClip();
@@ -161,7 +155,7 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
         <GlossaryHost glossary={passage.glossary} rate={display.speed}>
           {({ pick, activeEntryId }) => (
             <div className={cn('rounded-2xl', surfaceClass(display), dialogue && 'p-3 sm:p-4')}>
-              <ReadingBody passage={passage} display={display} showVi={showVi} lookup={lookup} activeEntryId={activeEntryId} onPick={pick} />
+              <ReadingBody passage={passage} display={display} showVi={showVi} lookup={lookup} evidenceIds={answered ? question.evidenceSentenceIds : undefined} activeEntryId={activeEntryId} onPick={pick} />
             </div>
           )}
         </GlossaryHost>
@@ -212,14 +206,22 @@ function ReadingSessionView({ session }: { session: ReadingSession }) {
                           <Button variant="outline" size="quiz" disabled={busy} onClick={() => void send(failed)}>Thử lại</Button>
                         </div>
                       )}
-                      {!failed && (answered ? (
-                        <Button ref={nextButton} size="quiz" disabled={busy} onClick={() => void send({ type: 'next' })}>Tiếp theo<ArrowRight aria-hidden="true" /></Button>
-                      ) : (
-                        <Button size="quiz" disabled={!current.selectedOptionId || busy} onClick={() => void submitAndAdvance()}>
-                          {current.questionIndex < total - 1 ? 'Tiếp theo' : 'Xem kết quả'}
-                          <ArrowRight aria-hidden="true" />
+                      {!failed && !answered && (
+                        <Button size="quiz" disabled={!current.selectedOptionId || busy} onClick={submit}>
+                          Kiểm tra<ArrowRight aria-hidden="true" />
                         </Button>
-                      ))}
+                      )}
+                      {!failed && answered && (
+                        <>
+                          <AnswerDetail status={chosen === question.correctOptionId ? 'correct' : 'incorrect'} whyVi={question.explanationVi} />
+                          <NextButton
+                            ref={nextButton}
+                            last={current.questionIndex === total - 1}
+                            disabled={busy}
+                            onNext={() => { if (current.completedAt) onFinish(); else void send({ type: 'next' }); }}
+                          />
+                        </>
+                      )}
                     </div>
                   )}
                 </div>
@@ -249,21 +251,27 @@ function QuestionCard({ question, index, total, chosen, locked, busy, onSelect }
       <p aria-hidden="true" className="text-sm text-muted-foreground">Câu {index + 1}/{total}</p>
       <p aria-hidden="true" className="mb-3 font-serif text-xl font-semibold">{question.promptVi}</p>
       <div className="flex flex-col gap-2">
-        {question.options.map((option, i) => (
-          <label
-            key={option.id}
-            className="group relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-border bg-background px-3 py-2 transition-colors has-[:checked]:border-primary has-[:checked]:bg-accent has-[:disabled]:cursor-default has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring"
-          >
-            <input type="radio" name={`reading-${question.id}`} className="sr-only" checked={chosen === option.id} disabled={locked || busy} onChange={() => onSelect(option.id)} />
-            <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-muted-foreground group-has-[:checked]:border-primary">
-              <span className="size-3 rounded-full bg-primary opacity-0 group-has-[:checked]:opacity-100" />
-            </span>
-            <span aria-hidden="true" className="w-4 shrink-0 text-sm text-muted-foreground">{i + 1}</span>
-            <span className="min-w-0 flex-1 text-base">{option.textVi}</span>
-          </label>
-        ))}
+        {question.options.map((option, i) => {
+          const right = locked && option.id === question.correctOptionId;
+          const wrong = locked && !right && option.id === chosen;
+          return (
+            <label
+              key={option.id}
+              className={cn(
+                'group relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2 transition-colors has-[:disabled]:cursor-default has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring',
+                right ? 'border-success bg-success/10 ring-1 ring-success' : wrong ? 'border-destructive bg-destructive/10 ring-1 ring-destructive' : 'border-border bg-background has-[:checked]:border-primary has-[:checked]:bg-accent',
+                locked && !right && !wrong && 'opacity-50',
+              )}
+            >
+              <input type="radio" name={`reading-${question.id}`} className="sr-only" checked={chosen === option.id} disabled={locked || busy} onChange={() => onSelect(option.id)} />
+              <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-medium tabular-nums text-muted-foreground group-has-[:checked]:bg-primary/10 group-has-[:checked]:text-primary">{i + 1}</span>
+              <span className="min-w-0 flex-1 text-base">{option.textVi}</span>
+              {right && <><Check className="size-6 shrink-0 stroke-[2.5] text-success" aria-hidden="true" /><span className="sr-only">Đáp án đúng</span></>}
+              {wrong && <><X className="size-6 shrink-0 stroke-[2.5] text-destructive" aria-hidden="true" /><span className="sr-only">Chưa đúng</span></>}
+            </label>
+          );
+        })}
       </div>
-      {(busy || locked) && <p className="mt-3 text-sm text-muted-foreground">{busy ? 'Đang lưu…' : 'Đã trả lời'}</p>}
     </fieldset>
   );
 }

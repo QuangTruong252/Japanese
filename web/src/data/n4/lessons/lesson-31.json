@@ -53,7 +53,14 @@
           "translation": {
             "en": "Let's play football together.",
             "vi": "Cùng đá bóng đi."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "サッカー",
+              "predicate": "しよう"
+            }
+          ]
         },
         {
           "jp": "重[おも]い 荷物[にもつ]だね。 手伝[てつだ]おうか。…うん、 ありがとう。",
@@ -212,7 +219,18 @@
           "translation": {
             "en": "I'm thinking of bathing in a hot spring over the holidays.",
             "vi": "Kỳ nghỉ dài này tôi định đi tắm suối nước nóng."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "連休[れんきゅう]"
+            },
+            {
+              "role": "ni-arrive",
+              "noun": "温泉[おんせん]",
+              "predicate": "入[はい]ろう"
+            }
+          ]
         },
         {
           "jp": "将来[しょうらい]、 自分[じぶん]の 店[みせ]を 持[も]とうと 思[おも]って います。",
@@ -228,7 +246,18 @@
           "translation": {
             "en": "I intend to have my own shop someday.",
             "vi": "Sau này tôi định mở một cửa hàng của riêng mình."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "自分[じぶん]"
+            },
+            {
+              "role": "o-object",
+              "noun": "店[みせ]",
+              "predicate": "持[も]とう"
+            }
+          ]
         },
         {
           "jp": "今晩[こんばん]は 早[はや]く 寝[ね]ようと 思[おも]います。",
@@ -244,7 +273,13 @@
           "translation": {
             "en": "I think I'll go to bed early tonight.",
             "vi": "Tối nay tôi sẽ đi ngủ sớm."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "今晩[こんばん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -337,7 +372,23 @@
           "translation": {
             "en": "I intend to keep studying Japanese even after I start work.",
             "vi": "Dù đi làm rồi tôi vẫn sẽ học tiếp tiếng Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "仕事[しごと]",
+              "predicate": "始[はじ]めても"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本語[にほんご]"
+            },
+            {
+              "role": "o-object",
+              "noun": "勉強[べんきょう]",
+              "predicate": "続[つづ]ける"
+            }
+          ]
         },
         {
           "jp": "あしたからは だれにも お金[かね]を 借[か]りない つもりです。",
@@ -353,7 +404,14 @@
           "translation": {
             "en": "From tomorrow I don't intend to borrow money from anyone.",
             "vi": "Từ mai tôi quyết không vay tiền ai nữa."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "お金[かね]",
+              "predicate": "借[か]りない"
+            }
+          ]
         },
         {
           "jp": "ことしの 夏[なつ]は どこへも 行[い]かない つもりです。",
@@ -369,7 +427,13 @@
           "translation": {
             "en": "I don't plan to go anywhere this summer.",
             "vi": "Hè năm nay tôi định không đi đâu cả."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "ことしの 夏[なつ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -467,7 +531,19 @@
           "translation": {
             "en": "We're scheduled to hold a meeting at head office next month.",
             "vi": "Theo lịch thì tháng sau chúng tôi họp ở trụ sở chính."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "本社[ほんしゃ]",
+              "predicate": "する"
+            },
+            {
+              "role": "o-object",
+              "noun": "会議[かいぎ]",
+              "predicate": "する"
+            }
+          ]
         },
         {
           "jp": "旅行[りょこう]は 一週間[いっしゅうかん]の 予定[よてい]です。",
@@ -483,7 +559,17 @@
           "translation": {
             "en": "The trip is scheduled to last a week.",
             "vi": "Chuyến đi dự kiến kéo dài một tuần."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "旅行[りょこう]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "一週間[いっしゅうかん]"
+            }
+          ]
         },
         {
           "jp": "展覧会[てんらんかい]は 来週[らいしゅう]の 金曜日[きんようび]に 終[お]わる 予定[よてい]です。",
@@ -499,7 +585,21 @@
           "translation": {
             "en": "The exhibition is due to end next Friday.",
             "vi": "Triển lãm dự kiến kết thúc vào thứ Sáu tuần sau."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "展覧会[てんらんかい]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "来週[らいしゅう]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "金曜日[きんようび]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -595,7 +695,17 @@
           "translation": {
             "en": "I haven't prepared for the presentation yet.",
             "vi": "Tôi vẫn chưa chuẩn bị bài thuyết trình."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "発表[はっぴょう]"
+            },
+            {
+              "role": "wa-object",
+              "noun": "準備[じゅんび]"
+            }
+          ]
         },
         {
           "jp": "あの 映画[えいが]は もう 見[み]ましたか。…いいえ、 まだ見[み]て いません。",
@@ -614,7 +724,13 @@
           "translation": {
             "en": "Have you seen that film yet? — No, not yet.",
             "vi": "Bạn xem phim đó chưa? — Chưa, tôi chưa xem."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "あの 映画[えいが]"
+            }
+          ]
         },
         {
           "jp": "友達[ともだち]から 返事[へんじ]が まだ来[き]て いません。",
@@ -633,7 +749,18 @@
           "translation": {
             "en": "My friend hasn't replied yet.",
             "vi": "Bạn tôi vẫn chưa trả lời."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-source",
+              "noun": "友達[ともだち]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "返事[へんじ]",
+              "predicate": "来[き]て いません"
+            }
+          ]
         }
       ],
       "guide": {
