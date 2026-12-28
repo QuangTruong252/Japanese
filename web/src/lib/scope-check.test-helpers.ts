@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import kuromoji from 'kuromoji';
 import type { IpadicFeatures, Tokenizer } from 'kuromoji';
-import { stripFurigana, toKanaSentence } from './japanese.ts';
+import { containsKanji, parseFurigana, stripFurigana, toKanaSentence } from './japanese.ts';
 import { loadLesson, loadVocab } from './lessons.ts';
 import { DICTATION_SENTENCES } from './dictation.ts';
 import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import charactersData from '../data/n5/characters.json' with { type: 'json' };
 import type { Lesson, VocabWord } from '../types/index.ts';
-import type { DataBase } from '../types/drills.ts';
+import type { ComprehensionItem, DataBase, Drill, FillDrill, Line, MatchDrill, OrderDrill, ReadingDrill } from '../types/drills.ts';
+import { validateIllustrationAsset } from './illustrations.ts';
+import { PARTICLE_ROMAJI } from './questions.ts';
 import { isLessonNumber, LAST_LESSON } from './lesson-range.ts';
 
 const dicPath = path.join(path.dirname(createRequire(import.meta.url).resolve('kuromoji/package.json')), 'dict');
@@ -292,7 +296,7 @@ export async function checkItem(
   item: DataBase,
   prefix: 'c' | 'd',
   sentences: string[],
-  { matchSource = true, vocabIn = sentences }: { matchSource?: boolean; vocabIn?: string[] } = {},
+  { matchSource = true, vocabIn = sentences, reviewed = true }: { matchSource?: boolean; vocabIn?: string[]; reviewed?: boolean } = {},
 ): Promise<void> {
   const at = item.id;
   const m = new RegExp(`^${prefix}(\\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$`, 'u').exec(item.id);
@@ -340,7 +344,7 @@ export async function checkItem(
     assert.ok(item.origin === 'new' || item.from, `${at}: adapted cần from (khung câu gốc)`);
     if (item.from) await sourceSentences(item.from);
   }
-  if (needsReview(item)) {
+  if (reviewed && needsReview(item)) {
     assert.ok(item.author, `${at}: thiếu author`);
     assert.equal(item.review?.verdict, 'pass', `${at}: thiếu review pass`);
     assert.ok(item.review?.by?.trim(), `${at}: review thiếu by`);
@@ -349,3 +353,314 @@ export async function checkItem(
 }
 
 export const needsReview = (item: DataBase & { kind?: string }): boolean => item.origin !== 'reuse' || item.kind === 'reading';
+
+export const compact = (text: string) => stripFurigana(text).replace(/[ 　]/gu, '');
+
+export const fingerprint = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+export async function problemsOf(...checks: (() => void | Promise<void>)[]): Promise<string[]> {
+  const found: string[] = [];
+  for (const check of checks) {
+    try {
+      await check();
+    } catch (error) {
+      found.push((error instanceof Error ? error.message : String(error)).split('\n')[0]!);
+    }
+  }
+  return found;
+}
+
+export const fillLines = (drill: FillDrill, blank?: number, choice?: string, only = false): string[] =>
+  drill.lines
+    .filter((line) => !only || line.jp.includes(`{${blank}}`))
+    .map((line) => line.jp.replace(/\{(\d+)\}/gu, (_, n: string) => (Number(n) === blank ? choice! : drill.blanks[Number(n)]!.answer)));
+
+export const drillLines = (drill: Drill): Line[] =>
+  drill.kind === 'fill' ? drill.lines : drill.kind === 'match' ? drill.pairs.flatMap((p) => [p.q, p.a]) : [];
+
+export const drillSentences = (drill: Drill): string[] =>
+  drill.kind === 'fill' ? fillLines(drill)
+  : drill.kind === 'match' ? drill.pairs.flatMap((p) => [p.q.jp, p.a.jp])
+  : [drill.jp];
+
+export function readingOf(jp: string, target: string): string | null {
+  const start = stripFurigana(jp).indexOf(target);
+  if (start < 0) return null;
+  let pos = 0;
+  let kana = '';
+  let covered = 0;
+  for (const { base, ruby } of parseFurigana(jp)) {
+    const end = pos + base.length;
+    if (pos >= start && end <= start + target.length) {
+      kana += ruby ?? base;
+      covered += base.length;
+    }
+    pos = end;
+  }
+  return covered === target.length ? kana : null;
+}
+
+const CONFUSABLE = [['は', 'も'], ['は', 'が'], ['の', 'は']];
+
+export const realSentencesFrom = (drill: FillDrill, i: number, choice: string, known: Set<string>): string[] =>
+  fillLines(drill, i, choice, true).filter((text) => known.has(compact(text)));
+
+export async function knownSentences(
+  extra: readonly { jp: string }[] = [...TRANSLATION_SENTENCES, ...DICTATION_SENTENCES],
+): Promise<Set<string>> {
+  const known = new Set<string>(extra.map((s) => compact(s.jp)));
+  for (let n = 1; n <= LAST_LESSON; n++) {
+    const lesson = await lessonOf(n);
+    for (const d of lesson.dialogues ?? []) d.lines.forEach((l) => known.add(compact(l.jp)));
+    for (const g of lesson.grammar) g.examples.forEach((e) => known.add(compact(e.jp)));
+  }
+  return known;
+}
+
+export function checkFill(drill: FillDrill, known: Set<string>): void {
+  const used = new Set([...drill.lines.map((l) => l.jp).join('').matchAll(/\{(\d+)\}/gu)].map((m) => Number(m[1])));
+  assert.equal(used.size, drill.blanks.length, `${drill.id}: số {n} khác số blanks`);
+  assert.ok(drill.lines.length >= 1 && drill.lines.length <= 4, `${drill.id}: cần 1–4 dòng`);
+  drill.blanks.forEach((blank, i) => {
+    const at = `${drill.id} blank ${i}`;
+    assert.ok(used.has(i), `${at}: không có {${i}} trong lines`);
+    assert.ok(blank.choices.length >= 2 && blank.choices.length <= 4, `${at}: cần 2–4 lựa chọn`);
+    assert.equal(new Set(blank.choices).size, blank.choices.length, `${at}: lựa chọn trùng`);
+    assert.ok(blank.choices.includes(blank.answer), `${at}: answer không nằm trong choices`);
+    for (const a of blank.accept ?? []) assert.ok(blank.choices.includes(a), `${at}: accept "${a}" không nằm trong choices`);
+    const accepted = new Set([blank.answer, ...(blank.accept ?? [])]);
+    if (CONFUSABLE.some((pair) => pair.every((p) => blank.choices.includes(p)))) assert.ok(blank.cueVi?.trim(), `${at}: cặp dễ nhầm cần cueVi`);
+    for (const choice of blank.choices.filter((c) => !accepted.has(c))) {
+      assert.deepEqual(realSentencesFrom(drill, i, choice, known), [], `${at}: lựa chọn sai "${choice}" tạo ra câu thật`);
+    }
+  });
+}
+
+export function checkSituation(drill: FillDrill): void {
+  if (drill.situationVi === undefined) return;
+  assert.ok(drill.situationVi.trim(), `${drill.id}: situationVi rỗng`);
+  assert.doesNotMatch(drill.situationVi, /[\u3040-\u30ff\u4e00-\u9fff]/, `${drill.id}: situationVi có chữ Nhật`);
+  for (const blank of drill.blanks) {
+    for (const text of [blank.answer, ...(blank.accept ?? []), ...blank.choices].map(stripFurigana)) {
+      assert.ok(!drill.situationVi.includes(text), `${drill.id}: situationVi chứa lựa chọn "${text}"`);
+    }
+  }
+}
+
+export function checkMatch(drill: MatchDrill): void {
+  assert.ok(drill.pairs.length >= 3 && drill.pairs.length <= 5, `${drill.id}: cần 3–5 cặp`);
+  for (const side of ['q', 'a'] as const) {
+    const jps = drill.pairs.map((p) => compact(p[side].jp));
+    assert.equal(new Set(jps).size, jps.length, `${drill.id}: vế ${side} trùng`);
+  }
+}
+
+export function checkOrder(drill: OrderDrill): void {
+  assert.equal(drill.blocks.join(''), compact(drill.jp), `${drill.id}: blocks nối lại khác jp`);
+  assert.ok(drill.blocks.length >= 3 && drill.blocks.length <= 6, `${drill.id}: cần 3–6 khối`);
+  assert.equal(new Set(drill.blocks).size, drill.blocks.length, `${drill.id}: khối trùng`);
+}
+
+export function checkReadingDrill(drill: ReadingDrill): void {
+  assert.equal(readingOf(drill.jp, drill.target), drill.answer, `${drill.id}: answer lệch furigana của target`);
+  assert.ok(drill.distractors.length >= 2 && drill.distractors.length <= 3, `${drill.id}: cần 2–3 đáp án sai`);
+  const all = [drill.answer, ...drill.distractors];
+  assert.equal(new Set(all).size, all.length, `${drill.id}: đáp án trùng`);
+  for (const kana of all) assert.match(kana, /^[ぁ-ゟー]+$/u, `${drill.id}: "${kana}" phải là hiragana`);
+}
+
+export function checkDrillSpeakers(drill: Drill): void {
+  for (const line of drillLines(drill)) checkSpeaker(line.speaker, drill.id);
+  if ('speaker' in drill && drill.speaker) checkSpeaker(drill.speaker, drill.id);
+}
+
+export async function checkDrill(drill: Drill, known: Set<string>, reviewed = true): Promise<string[]> {
+  return problemsOf(
+    () => checkDrillSpeakers(drill),
+    () => checkItem(drill, 'd', drillSentences(drill), { reviewed }),
+    () => {
+      if (drill.kind === 'fill') {
+        checkFill(drill, known);
+        checkSituation(drill);
+      }
+      if (drill.kind === 'match') checkMatch(drill);
+      if (drill.kind === 'order') checkOrder(drill);
+      if (drill.kind === 'reading') checkReadingDrill(drill);
+    },
+  );
+}
+
+export function checkCheckpointDrill(drill: Drill): void {
+  if (drill.use !== 'checkpoint') return;
+  assert.ok(drill.kind === 'order' || (drill.kind === 'fill' && drill.blanks.length === 1), `${drill.id}: câu chốt chỉ một ô hoặc xếp câu`);
+}
+
+export function checkNotParticleAnswer(drill: Drill): void {
+  if (drill.kind !== 'fill') return;
+  for (const blank of drill.blanks) assert.ok(!PARTICLE_ROMAJI[blank.answer], `${drill.id}: đáp án "${blank.answer}" là trợ từ đơn, mục tiêu bị chuyển sang particle-*`);
+}
+
+const DIGITS = '〇一二三四五六七八九';
+const UNITS: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };
+
+export function kanjiToNumber(text: string): number {
+  if (!/^[〇一二三四五六七八九十百千万]+$/u.test(text)) return NaN;
+  const section = (s: string) => {
+    let sum = 0;
+    let digit = 0;
+    for (const ch of s) {
+      if (DIGITS.includes(ch)) digit = digit * 10 + DIGITS.indexOf(ch);
+      else {
+        sum += (digit || 1) * UNITS[ch]!;
+        digit = 0;
+      }
+    }
+    return sum + digit;
+  };
+  const [high, low] = text.includes('万') ? text.split('万') as [string, string] : [null, text];
+  return (high === null ? 0 : (high === '' ? 1 : section(high)) * 10000) + section(low);
+}
+
+export function numbersIn(jps: string[]): { value: number; unit: string }[] {
+  return jps.flatMap((jp) => [...stripFurigana(jp).matchAll(/([〇一二三四五六七八九十百千万]+)(歳|円)/gu)]
+    .map((m) => ({ value: kanjiToNumber(m[1]!), unit: m[2]! })));
+}
+
+export async function comprehensionLines(item: ComprehensionItem): Promise<{ speaker: string; jp: string }[]> {
+  const { source } = item;
+  if (source.kind === 'lines') return source.lines;
+  const lesson = Number(/^l(\d{2})-/u.exec(source.dialogueId)?.[1]);
+  const dialogue = ((await lessonOf(lesson)).dialogues ?? []).find((d) => d.id === source.dialogueId);
+  assert.ok(dialogue, `${item.id}: không có hội thoại ${source.dialogueId}`);
+  assert.ok(source.from >= 1 && source.from <= source.to && source.to <= dialogue.lines.length, `${item.id}: dòng ${source.from}-${source.to} ngoài hội thoại`);
+  return dialogue.lines.slice(source.from - 1, source.to);
+}
+
+export function checkComprehensionOptions(item: ComprehensionItem, publicDir: string): void {
+  assert.ok(item.questionVi.trim(), `${item.id}: thiếu questionVi`);
+  if (item.mode === 'number') {
+    assert.equal(item.options, undefined, `${item.id}: number không có options`);
+    assert.equal(item.answerId, undefined, `${item.id}: number không có answerId`);
+    assert.ok(item.answerNumber, `${item.id}: thiếu answerNumber`);
+    assert.ok(Number.isInteger(item.answerNumber.value) && item.answerNumber.value > 0 && item.answerNumber.value <= 99_999_999, `${item.id}: value không hợp lệ`);
+    return;
+  }
+  assert.equal(item.answerNumber, undefined, `${item.id}: ${item.mode} không có answerNumber`);
+  const options = item.options ?? [];
+  assert.ok(options.length >= 2 && options.length <= 4, `${item.id}: cần 2–4 lựa chọn`);
+  assert.equal(new Set(options.map((o) => o.id)).size, options.length, `${item.id}: id lựa chọn trùng`);
+  assert.ok(options.some((o) => o.id === item.answerId), `${item.id}: answerId không thuộc options`);
+  for (const option of options) {
+    assert.equal(option.kind, item.mode, `${item.id}: lựa chọn ${option.id} khác mode`);
+    if (option.kind !== 'picture') continue;
+    assert.doesNotThrow(() => validateIllustrationAsset(option.image), `${item.id}: tranh ${option.id} không hợp lệ`);
+    assert.ok(option.image.alt.vi.trim(), `${item.id}: tranh ${option.id} thiếu alt`);
+    assert.ok(existsSync(path.join(publicDir, option.image.src)), `${item.id}: thiếu file ${option.image.src}`);
+  }
+}
+
+export async function checkComprehensionNumber(item: ComprehensionItem): Promise<void> {
+  if (item.mode !== 'number') return;
+  const { value, unit } = item.answerNumber!;
+  const heard = numbersIn((await comprehensionLines(item)).map((l) => l.jp));
+  assert.ok(heard.some((n) => n.value === value && n.unit === unit), `${item.id}: không nghe được ${value}${unit} trong câu thoại`);
+}
+
+export async function checkComprehensionContent(item: ComprehensionItem, reviewed = true): Promise<void> {
+  const lines = await comprehensionLines(item);
+  for (const line of lines) checkSpeaker(line.speaker, item.id);
+  const optionTexts = (item.options ?? []).flatMap((o) => (o.kind === 'text' ? [o.jp] : []));
+  const own = item.source.kind === 'lines' ? [...lines.map((l) => l.jp), ...optionTexts] : optionTexts;
+  await checkItem(item, 'c', own, { matchSource: false, vocabIn: [...lines.map((l) => l.jp), ...optionTexts], reviewed });
+}
+
+export async function checkComprehension(item: ComprehensionItem, publicDir: string, reviewed = true): Promise<string[]> {
+  return problemsOf(
+    () => checkComprehensionContent(item, reviewed),
+    () => checkComprehensionOptions(item, publicDir),
+    () => checkComprehensionNumber(item),
+  );
+}
+
+export interface DictationDraftSentence {
+  id: string;
+  lesson: number;
+  minimumLesson: number;
+  jp: string;
+  vi: string;
+  vocabId?: string;
+  grammarId?: string;
+  exampleIndex?: number;
+  grammarSnapshot?: string;
+  vocabulary: string[];
+}
+
+export interface DictationEvidence {
+  lesson: number;
+  id: string;
+  word: string;
+  kana: string;
+  verbForms: unknown;
+}
+
+export async function checkDictation(
+  s: DictationDraftSentence,
+  evidence: Record<string, DictationEvidence>,
+): Promise<string[]> {
+  return problemsOf(
+    async () => {
+      const m = /^l(\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*$/u.exec(s.id);
+      assert.ok(m, `${s.id}: id phải dạng lNN-…`);
+      assert.ok(isLessonNumber(s.lesson), `${s.id}: lesson không có trong app`);
+      assert.equal(Number(m[1]), s.lesson, `${s.id}: tiền tố id không khớp lesson`);
+      assert.ok(s.vi?.trim(), `${s.id}: thiếu vi`);
+      const lessons = s.vocabulary.map((ref) => Number(ref.split(':')[0]));
+      assert.equal(s.minimumLesson, Math.max(s.lesson, ...lessons), `${s.id}: minimumLesson phải là max(lesson, bài của từ)`);
+      const length = [...compact(s.jp)].length;
+      assert.ok(length >= 6 && length <= 25, `${s.id}: dài ${length} ký tự, cần 6–25`);
+    },
+    async () => {
+      if (s.vocabId !== undefined) {
+        const word = (await loadVocab(s.lesson)).find((w) => w.id === s.vocabId);
+        assert.ok(word?.example, `${s.id}: không có ví dụ từ ${s.vocabId}`);
+        assert.equal(s.jp, word.example.jp, `${s.id}: câu khác ví dụ từ nguồn`);
+        assert.equal(s.vi, word.example.translation.vi, `${s.id}: nghĩa khác ví dụ từ nguồn`);
+        return;
+      }
+      const grammar = (await lessonOf(s.lesson)).grammar.find((g) => g.id === s.grammarId);
+      assert.ok(grammar, `${s.id}: cần vocabId hoặc grammarId thuộc bài ${s.lesson}`);
+      const example = grammar.examples[s.exampleIndex ?? -1];
+      assert.ok(example, `${s.id}: không có exampleIndex ${s.exampleIndex}`);
+      assert.equal(s.jp, example.jp, `${s.id}: câu khác ví dụ ngữ pháp nguồn`);
+      assert.equal(s.vi, example.translation.vi, `${s.id}: nghĩa khác ví dụ ngữ pháp nguồn`);
+      assert.equal(s.grammarSnapshot, fingerprint({ pattern: grammar.pattern, explanation: grammar.explanation }), `${s.id}: grammarSnapshot không khớp mẫu ngữ pháp`);
+    },
+    async () => {
+      for (const ref of s.vocabulary) {
+        const reference = evidence[ref];
+        assert.ok(reference, `${s.id}: thiếu bằng chứng từ vựng ${ref}`);
+        const word = (await loadVocab(reference.lesson)).find((w) => w.id === reference.id);
+        assert.ok(word, `${s.id}: ${ref} không có trong bài ${reference.lesson}`);
+        assert.deepEqual(
+          { word: word.word, kana: word.kana, verbForms: word.verbForms ?? null },
+          { word: reference.word, kana: reference.kana, verbForms: reference.verbForms ?? null },
+          `${s.id}: ${ref} khác từ nguồn`,
+        );
+      }
+    },
+    () => {
+      const kana = toKanaSentence(s.jp);
+      assert.ok(!containsKanji(kana), `${s.id}: thiếu cách đọc`);
+      assert.doesNotMatch(kana, /[\[\]0-9０-９A-Za-z]/u, `${s.id}: notation hoặc số chưa kiểm đọc`);
+      assertDialogueSpacing(s.jp, kana, s.id);
+    },
+    async () => {
+      const scope = buildScope(await wordsUpTo(s.minimumLesson), ALLOWED.filter((a) => a.from <= s.minimumLesson).map((a) => a.token), s.minimumLesson);
+      const text = compact(s.jp);
+      assert.deepEqual(outOfScope(text, scope), [], `${s.id}: từ ngoài phạm vi bài 1–${s.minimumLesson}`);
+      for (const { form, surface } of verbForms(text, scope.phrases)) {
+        assert.ok(FORM_LESSON[form] <= s.minimumLesson, `${s.id}: ${surface} dùng thể ${form}, học từ bài ${FORM_LESSON[form]}`);
+      }
+    },
+  );
+}

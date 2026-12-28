@@ -15,25 +15,29 @@ export interface DataBase extends Provenance {
   vocabIds: string[];
 }
 
+export interface DrillBase extends DataBase {
+  use?: 'checkpoint';
+}
+
 export interface Line {
   speaker: string;
   jp: string;
   vi: string;
 }
 
-export interface FillDrill extends DataBase {
+export interface FillDrill extends DrillBase {
   kind: 'fill';
   lines: Line[];
   situationVi?: string;
   blanks: { choices: string[]; answer: string; accept?: string[]; cueVi?: string }[];
 }
 
-export interface MatchDrill extends DataBase {
+export interface MatchDrill extends DrillBase {
   kind: 'match';
   pairs: { q: Line; a: Line }[];
 }
 
-export interface OrderDrill extends DataBase {
+export interface OrderDrill extends DrillBase {
   kind: 'order';
   jp: string;
   vi: string;
@@ -41,7 +45,7 @@ export interface OrderDrill extends DataBase {
   blocks: string[];
 }
 
-export interface ReadingDrill extends DataBase {
+export interface ReadingDrill extends DrillBase {
   kind: 'reading';
   speaker?: string;
   jp: string;

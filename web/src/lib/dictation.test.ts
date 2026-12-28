@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import kuromoji from 'kuromoji';
@@ -10,12 +9,12 @@ import { DICTATION_SENTENCES, isDictationAnswer, localDay, selectDailyDictation 
 import { loadLesson, loadVocab } from './lessons.ts';
 import { containsKanji, parseFurigana, stripFurigana, toKanaSentence } from './japanese.ts';
 import { LAST_LESSON } from './lesson-range.ts';
+import { fingerprint } from './scope-check.test-helpers.ts';
 
 const dicPath = path.join(path.dirname(createRequire(import.meta.url).resolve('kuromoji/package.json')), 'dict');
 const tokenizer = await new Promise<Tokenizer<IpadicFeatures>>((resolve, reject) => {
   kuromoji.builder({ dicPath }).build((error, built) => error ? reject(error) : resolve(built));
 });
-const fingerprint = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const compact = (text: string) => stripFurigana(text).replace(/[\s　]/gu, '');
 const lexicalTokens = (text: string) => tokenizer.tokenize(text)
   .filter((token) => !['助詞', '助動詞', '記号', '接頭詞'].includes(token.pos));

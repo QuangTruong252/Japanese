@@ -1,4 +1,5 @@
 import { addDays, daysBetween } from './roadmap-main.ts';
+import { isCheckpointOnly } from './drill-kind.ts';
 import { shuffle } from './practice.ts';
 import type { Day, Evidence, EvidenceRequest, Work } from './roadmap-contract.ts';
 import { WEEK1_TEST_ID } from './roadmap-n5.ts';
@@ -19,8 +20,8 @@ export function verifyCount(known: number): number {
   return Math.min(known, Math.max(10, Math.min(40, Math.round(known * 0.2))));
 }
 
-const isReadingDrill = (q: QuestionItem) => /^drill-d\d+-read-/.test(q.id);
-const isGrammarDrill = (q: QuestionItem) => q.id.startsWith('drill-') && !isReadingDrill(q) && q.type !== 'matching';
+const isReadingDrill = (q: QuestionItem) => /^drill-d\d+-read-/.test(q.id) && !isCheckpointOnly(q);
+const isGrammarDrill = (q: QuestionItem) => q.id.startsWith('drill-') && !isCheckpointOnly(q) && !isReadingDrill(q) && q.type !== 'matching';
 const isListeningQuestion = (q: QuestionItem) => q.type === 'listening';
 
 export type TestCounts = { grammar: number; listening: number; reading: number };

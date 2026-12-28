@@ -149,14 +149,18 @@ function readingQuestion(d: ReadingDrill, grammarTarget: string, rng: () => numb
   };
 }
 
-export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number = Math.random): QuestionItem[] {
-  const target = grammarTargetId(lesson, drill.grammarIds[0]);
+function questionsOf(drill: Drill, target: string, rng: () => number): QuestionItem[] {
   switch (drill.kind) {
     case 'fill': return fillQuestions(drill, target, rng);
     case 'match': return [matchQuestion(drill, target)];
     case 'order': return [orderQuestion(drill, target, rng)];
     case 'reading': return [readingQuestion(drill, target, rng)];
   }
+}
+
+export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number = Math.random): QuestionItem[] {
+  const questions = questionsOf(drill, grammarTargetId(lesson, drill.grammarIds[0]), rng);
+  return drill.use ? questions.map((q) => ({ ...q, use: drill.use })) : questions;
 }
 
 export function drillQuestions(lessons: Lesson[], drills: Drill[] = DRILLS): QuestionItem[] {

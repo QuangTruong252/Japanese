@@ -45,6 +45,20 @@ function prioritizeUnseen<T extends { id: string }>(
   return [...shuffle(unseen, rng), ...shuffle(seen, rng)];
 }
 
+function preferNewTargets<T extends { targetId: string }>(items: readonly T[], covered: ReadonlySet<string>): T[] {
+  const seen = new Set(covered);
+  const fresh: T[] = [];
+  const repeated: T[] = [];
+  for (const item of items) {
+    if (seen.has(item.targetId)) repeated.push(item);
+    else {
+      seen.add(item.targetId);
+      fresh.push(item);
+    }
+  }
+  return [...fresh, ...repeated];
+}
+
 export function selectPracticeQuestions(
   pool: QuestionItem[],
   lesson: number,
@@ -70,6 +84,8 @@ export function selectPracticeQuestions(
     ),
   );
   const drillTake = Math.min(drills.length, Math.max(MIN_DRILL_QUESTIONS, PRACTICE_PART_QUESTIONS - generated.length));
-  const chosen = [...drills.slice(0, drillTake), ...generated.slice(0, PRACTICE_PART_QUESTIONS - drillTake)];
+  const chosenDrills = preferNewTargets(drills, new Set()).slice(0, drillTake);
+  const covered = new Set(chosenDrills.map((q) => q.targetId));
+  const chosen = [...chosenDrills, ...preferNewTargets(generated, covered).slice(0, PRACTICE_PART_QUESTIONS - drillTake)];
   return shuffle(chosen, rng);
 }

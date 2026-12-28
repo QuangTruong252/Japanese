@@ -1,5 +1,5 @@
 import type { QuestionItem, PracticeConfig } from '../types/index.ts';
-import { isDrill, isKanjiReading } from './drill-kind.ts';
+import { isCheckpointOnly, isDrill, isKanjiReading } from './drill-kind.ts';
 import { getSettingsSnapshot } from './settings.ts';
 
 export const isConjugation = (q: { id: string }): boolean => q.id.startsWith('conj-');
@@ -18,10 +18,11 @@ export const filterExercises = (
   availableAudioKeys: Set<string>,
   dueTargetIds?: Set<string>
 ): FilterResult => {
+  const practiceQuestions = allQuestions.filter((q) => !isCheckpointOnly(q));
   let pool =
     config.mode === 'due' && dueTargetIds
-      ? allQuestions.filter((q) => dueTargetIds.has(q.targetId))
-      : allQuestions.filter((q) => config.lessons.includes(q.lesson));
+      ? practiceQuestions.filter((q) => dueTargetIds.has(q.targetId))
+      : practiceQuestions.filter((q) => config.lessons.includes(q.lesson));
 
   pool = pool.filter((q) => q.auxiliaryLessons.every((l) => l <= config.maxLearnedLesson));
 

@@ -167,6 +167,7 @@ export interface QuestionItem {
   blanks?: FillBlankSlot[];
   particleBank?: string[];
   conjugationMeta?: ConjugationMeta;
+  use?: 'checkpoint';
 }
 
 export interface AnswerResult {

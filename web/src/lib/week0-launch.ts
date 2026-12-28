@@ -1,4 +1,4 @@
-import { isKanjiReading } from './drill-kind.ts';
+import { isCheckpointOnly, isKanjiReading } from './drill-kind.ts';
 import { selectPracticeQuestions } from './lesson-set-practice.ts';
 import { loadLessons, loadVocabMap } from './lessons.ts';
 import { shuffle } from './practice.ts';
@@ -24,7 +24,7 @@ export function taskQuestions(task: Week0Task, pool: readonly QuestionItem[]): Q
   const mine = pool.filter(q => q.lesson === task.lesson);
   if (task.kind === 'reading') return shuffle(mine.filter(isKanjiReading)).slice(0, PRACTICE_SIZE);
   const weak = new Set(task.targetIds);
-  const hits = shuffle(mine.filter(q => q.id.startsWith('drill-') && !isKanjiReading(q) &&
+  const hits = shuffle(mine.filter(q => q.id.startsWith('drill-') && !isCheckpointOnly(q) && !isKanjiReading(q) &&
     (weak.has(q.targetId) || q.blanks?.some(b => weak.has(b.targetId)))));
   const fill = selectPracticeQuestions([...mine], task.lesson, 'grammar');
   const out: QuestionItem[] = [];

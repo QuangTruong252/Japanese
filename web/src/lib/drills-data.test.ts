@@ -1,102 +1,31 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DRILLS } from './drills-data.ts';
-import { AVAILABLE_LESSONS } from './lessons.ts';
-import { parseFurigana, stripFurigana } from './japanese.ts';
-import { TRANSLATION_SENTENCES } from './translation-data.ts';
-import { DICTATION_SENTENCES } from './dictation.ts';
 import { drillToQuestions, isKanjiReading } from './drills.ts';
-import { checkItem, checkSpeaker, lessonOf } from './scope-check.test-helpers.ts';
+import {
+  checkDrill, checkFill, checkMatch, checkOrder, checkReadingDrill, checkSituation, knownSentences, lessonOf, readingOf, realSentencesFrom,
+} from './scope-check.test-helpers.ts';
 import type { Lesson } from '../types/index.ts';
-import type { Drill, FillDrill, Line, ReadingDrill } from '../types/drills.ts';
-
-const compact = (text: string) => stripFurigana(text).replace(/[ 　]/gu, '');
-
-const fillLines = (drill: FillDrill, blank?: number, choice?: string, only = false): string[] =>
-  drill.lines.filter((line) => !only || line.jp.includes(`{${blank}}`)).map((line) => line.jp.replace(/\{(\d+)\}/gu, (_, n: string) => (Number(n) === blank ? choice! : drill.blanks[Number(n)]!.answer)));
-
-const linesOf = (drill: Drill): Line[] =>
-  drill.kind === 'fill' ? drill.lines : drill.kind === 'match' ? drill.pairs.flatMap((p) => [p.q, p.a]) : [];
-
-const sentencesOf = (drill: Drill): string[] =>
-  drill.kind === 'fill' ? fillLines(drill)
-  : drill.kind === 'match' ? drill.pairs.flatMap((p) => [p.q.jp, p.a.jp])
-  : [drill.jp];
-
-function readingOf(jp: string, target: string): string | null {
-  const start = stripFurigana(jp).indexOf(target);
-  if (start < 0) return null;
-  let pos = 0;
-  let kana = '';
-  let covered = 0;
-  for (const { base, ruby } of parseFurigana(jp)) {
-    const end = pos + base.length;
-    if (pos >= start && end <= start + target.length) {
-      kana += ruby ?? base;
-      covered += base.length;
-    }
-    pos = end;
-  }
-  return covered === target.length ? kana : null;
-}
-
-const CONFUSABLE = [['は', 'も'], ['は', 'が'], ['の', 'は']];
-
-const realSentencesFrom = (drill: FillDrill, i: number, choice: string, known: Set<string>): string[] =>
-  fillLines(drill, i, choice, true).filter((text) => known.has(compact(text)));
+import type { Drill, FillDrill, Line } from '../types/drills.ts';
 
 test('id duy nhất; id, bài, nhân vật, câu tiếng Nhật và nguồn gốc của mọi mục hợp lệ', async () => {
   assert.equal(new Set(DRILLS.map((d) => d.id)).size, DRILLS.length, 'id trùng');
+  const known = await knownSentences();
   for (const drill of DRILLS) {
-    assert.ok(AVAILABLE_LESSONS.includes(drill.lesson), `${drill.id}: lesson không có trong app`);
-    for (const line of linesOf(drill)) checkSpeaker(line.speaker, drill.id);
-    if ('speaker' in drill && drill.speaker) checkSpeaker(drill.speaker, drill.id);
-    await checkItem(drill, 'd', sentencesOf(drill));
+    assert.deepEqual(await checkDrill(drill, known), []);
   }
 });
 
 test('fill: lựa chọn, chỗ trống và đáp án không mơ hồ', async () => {
-  const known = new Set<string>([...TRANSLATION_SENTENCES, ...DICTATION_SENTENCES].map((s) => compact(s.jp)));
-  for (const n of AVAILABLE_LESSONS) {
-    const lesson = await lessonOf(n);
-    for (const d of lesson.dialogues ?? []) d.lines.forEach((l) => known.add(compact(l.jp)));
-    for (const g of lesson.grammar) g.examples.forEach((e) => known.add(compact(e.jp)));
-  }
-  for (const drill of DRILLS.filter((d): d is FillDrill => d.kind === 'fill')) {
-    const used = new Set([...drill.lines.map((l) => l.jp).join('').matchAll(/\{(\d+)\}/gu)].map((m) => Number(m[1])));
-    assert.equal(used.size, drill.blanks.length, `${drill.id}: số {n} khác số blanks`);
-    assert.ok(drill.lines.length >= 1 && drill.lines.length <= 4, `${drill.id}: cần 1–4 dòng`);
-    drill.blanks.forEach((blank, i) => {
-      const at = `${drill.id} blank ${i}`;
-      assert.ok(used.has(i), `${at}: không có {${i}} trong lines`);
-      assert.ok(blank.choices.length >= 2 && blank.choices.length <= 4, `${at}: cần 2–4 lựa chọn`);
-      assert.equal(new Set(blank.choices).size, blank.choices.length, `${at}: lựa chọn trùng`);
-      assert.ok(blank.choices.includes(blank.answer), `${at}: answer không nằm trong choices`);
-      for (const a of blank.accept ?? []) assert.ok(blank.choices.includes(a), `${at}: accept "${a}" không nằm trong choices`);
-      const accepted = new Set([blank.answer, ...(blank.accept ?? [])]);
-      if (CONFUSABLE.some((pair) => pair.every((p) => blank.choices.includes(p)))) assert.ok(blank.cueVi?.trim(), `${at}: cặp dễ nhầm cần cueVi`);
-      for (const choice of blank.choices.filter((c) => !accepted.has(c))) {
-        const real = realSentencesFrom(drill, i, choice, known);
-        assert.deepEqual(real, [], `${at}: lựa chọn sai "${choice}" tạo ra câu thật`);
-      }
-    });
-  }
+  const known = await knownSentences();
+  for (const drill of DRILLS.filter((d): d is FillDrill => d.kind === 'fill')) checkFill(drill, known);
 });
 
 const NEED_SITUATION = ['d02-fill-01', 'd03-fill-02', 'd03-fill-04', 'd03-fill-05', 'd03-fill-09'];
 
 test('situationVi: không rỗng, không chứa đáp án hay lựa chọn; năm ca cần dữ kiện đều có', () => {
   for (const id of NEED_SITUATION) assert.ok((DRILLS.find((d) => d.id === id) as FillDrill | undefined)?.situationVi, `${id}: thiếu situationVi`);
-  for (const drill of DRILLS.filter((d): d is FillDrill => d.kind === 'fill')) {
-    if (drill.situationVi === undefined) continue;
-    assert.ok(drill.situationVi.trim(), `${drill.id}: situationVi rỗng`);
-    assert.doesNotMatch(drill.situationVi, /[\u3040-\u30ff\u4e00-\u9fff]/, `${drill.id}: situationVi có chữ Nhật`);
-    for (const blank of drill.blanks) {
-      for (const text of [blank.answer, ...(blank.accept ?? []), ...blank.choices].map(stripFurigana)) {
-        assert.ok(!drill.situationVi.includes(text), `${drill.id}: situationVi chứa lựa chọn "${text}"`);
-      }
-    }
-  }
+  for (const drill of DRILLS.filter((d): d is FillDrill => d.kind === 'fill')) checkSituation(drill);
 });
 
 test('mỗi bài 7, 8, 9 có ít nhất một câu đọc số', () => {
@@ -118,33 +47,15 @@ test('fill hai dòng: chỉ dòng chứa chỗ trống đang xét bị đối ch
 });
 
 test('match: 3–5 cặp, hai vế không trùng', () => {
-  for (const drill of DRILLS) {
-    if (drill.kind !== 'match') continue;
-    assert.ok(drill.pairs.length >= 3 && drill.pairs.length <= 5, `${drill.id}: cần 3–5 cặp`);
-    for (const side of ['q', 'a'] as const) {
-      const jps: string[] = drill.pairs.map((p) => compact(p[side].jp));
-      assert.equal(new Set(jps).size, jps.length, `${drill.id}: vế ${side} trùng`);
-    }
-  }
+  for (const drill of DRILLS) if (drill.kind === 'match') checkMatch(drill);
 });
 
 test('order: nối khối lại đúng câu, 3–6 khối không trùng', () => {
-  for (const drill of DRILLS) {
-    if (drill.kind !== 'order') continue;
-    assert.equal(drill.blocks.join(''), compact(drill.jp), `${drill.id}: blocks nối lại khác jp`);
-    assert.ok(drill.blocks.length >= 3 && drill.blocks.length <= 6, `${drill.id}: cần 3–6 khối`);
-    assert.equal(new Set(drill.blocks).size, drill.blocks.length, `${drill.id}: khối trùng`);
-  }
+  for (const drill of DRILLS) if (drill.kind === 'order') checkOrder(drill);
 });
 
 test('reading: target nằm trong câu, answer đúng cách đọc furigana, đáp án sai khác nhau', () => {
-  for (const drill of DRILLS.filter((d): d is ReadingDrill => d.kind === 'reading')) {
-    assert.equal(readingOf(drill.jp, drill.target), drill.answer, `${drill.id}: answer lệch furigana của target`);
-    assert.ok(drill.distractors.length >= 2 && drill.distractors.length <= 3, `${drill.id}: cần 2–3 đáp án sai`);
-    const all = [drill.answer, ...drill.distractors];
-    assert.equal(new Set(all).size, all.length, `${drill.id}: đáp án trùng`);
-    for (const kana of all) assert.match(kana, /^[ぁ-ゟー]+$/u, `${drill.id}: "${kana}" phải là hiragana`);
-  }
+  for (const drill of DRILLS) if (drill.kind === 'reading') checkReadingDrill(drill);
 });
 
 test('readingOf: chỉ nhận target nằm trọn trong cụm furigana', () => {
