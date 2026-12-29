@@ -86,7 +86,7 @@ test('mỗi mục một câu; fill nhiều chỗ trống gộp thành 1 câu man
   assert.equal(drillToQuestions(fill, lesson1)[0]?.blanks?.length, 2);
 });
 
-const N5_LESSONS_WITH_CHECKPOINTS = new Set([8, 9, 10, 11, 12, 13, 14]);
+const N5_LESSONS_WITH_CHECKPOINTS = new Set(Array.from({ length: 18 }, (_, i) => i + 8));
 
 test('số lượng: bài N5 có đề luyện đủ ≥ 12 câu, bài N4 đủ ≥ 7 câu luyện; bài đã có câu chốt thì đúng 2 câu', { skip: ALL.drills.items.length === 0 && 'drills.json chưa có nội dung' }, async () => {
   const present = [...new Set(ALL.drills.items.map((d) => d.lesson))];
