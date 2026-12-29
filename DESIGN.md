@@ -156,6 +156,7 @@ Thành phần dùng chung khác:
 - Nút chính: `buttonVariants({ size: 'quiz' })` (cao 48 px, `rounded-xl`, đỏ son), chữ + `ArrowRight`.
   Nút phụ: `outline` hoặc `ghost`; xóa dữ liệu: `destructive`. Các cỡ khác của `Button` thấp hơn 44 px, dùng trên màn
   chạm phải thêm `min-h-11`. Không tạo button mới.
+- `VocabNote`: ghi chú của từ. Mỗi câu một dòng; câu mẫu gồm nhãn nhỏ và câu Nhật đủ động từ ở dòng riêng, không dùng `〜` thay động từ.
 - `VerbGroupBadge`: nhóm động từ = viên thuốc nền `secondary`, chấm màu `verb-N`, chữ màu chữ chính (màu verb-N không đủ tương phản làm chữ).
 - `SpeakButton`: tròn 44 px, nền `secondary`, viền, icon `primary` (truyền qua `className`).
 - `SearchTrigger variant="bar"`: ô tìm; nút "Bảng tra" nằm trong ô, mép phải.
@@ -231,7 +232,8 @@ hover chỉ cho chuột (`(hover: hover) and (pointer: fine)`), chỉ `transform
 | `/hoc` | **v3** — G2 đã duyệt 2026-10-20 (lộ trình thẻ tranh so le, không có mockup ảnh) | `design/hoc/sketch-lo-trinh.png`, `as-built-*` |
 | `/hoc/[so]` | **v3** — G2 đã duyệt 2026-10-19 (tab Từ vựng · Ngữ pháp, lưới/danh sách) | `design/bai/mockup-v2-*` |
 | `/hoc/[so]/tu-vung` | **v3** — G2 trước đã duyệt; cập nhật mặt sau flashcard 2026-11-04 theo G1: ảnh lớn, câu kana riêng hàng, bản dịch nền nhẹ không nhãn, ẩn thanh cuộn nhưng vẫn cuộn được; chờ G2 cho thay đổi này | `design/tu-vung/` |
-| Tab Ngữ pháp (mục lục), `/hoc/[so]/ngu-phap/[id]` | **v3** — G2 đã duyệt 2026-10-22 (giải thích mở sẵn dưới mẫu câu, mẫu câu chia ô màu `chart-1/3/4/5`, ví dụ gạch chân cùng màu) | `design/ngu-phap/` |
+| Tab Ngữ pháp ở `/hoc/[so]` | **v3** — đã code 29/12/2026 theo yêu cầu người dùng, chờ G2. Danh sách mở/thu (`GrammarAccordion`): mẫu đầu mở sẵn, mở được nhiều mẫu cùng lúc; mở ra có tranh, nút lưu, giải thích, ví dụ, câu trong hội thoại; tiêu đề mẫu đang đọc dính dưới thanh tab, bấm để thu | — |
+| `/hoc/[so]/ngu-phap/[id]` | **v3** — G2 đã duyệt 2026-10-22 (giải thích mở sẵn dưới mẫu câu, mẫu câu chia ô màu `chart-1/3/4/5`, ví dụ gạch chân cùng màu). Đích của tìm kiếm, sổ tay, điểm yếu, lộ trình | `design/ngu-phap/` |
 | `/hoc/[so]/bai-tap` (Bài tập bài N, 6 phần) | **v3** — G2 đã duyệt. Lệch mockup có chủ ý: thẻ "Tiếp theo" không có câu mẫu (lộ đáp án nghe chép), trạng thái chữ + ✓ không nền màu, icon `FeatureIcon` | `design/bai-tap/mockup-v2-hub.png` |
 | Trợ từ & câu kiểu sách (điền chỗ trống, ghép cặp trong phiên Bài tập) | **v3** — G2 đã duyệt. Đề hội thoại vẽ từng dòng theo người nói | `design/bai-tap/mockup-v2-fill.png`, `mockup-v2-fill-wrong.png`, `mockup-v2-match.png` |
 | `/luyen-tap/nghe-hieu` (chọn bài, số câu) | **v3** — theo khuôn Dịch phản xạ (`/luyen-tap/dich-cau`), không có mockup riêng | — |

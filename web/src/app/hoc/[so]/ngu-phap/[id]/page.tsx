@@ -4,18 +4,14 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BookmarkButton } from '@/components/BookmarkButton';
 import { Furigana } from '@/components/Furigana';
-import { GrammarExample } from '@/components/grammar/GrammarExample';
-import { GrammarGuide } from '@/components/grammar/GrammarGuide';
 import { GrammarMeaning } from '@/components/grammar/GrammarMeaning';
+import { GrammarDialogueLines, GrammarExamples, GrammarExplanation } from '@/components/grammar/GrammarPointBody';
 import { BackLink, BookSpread, PaperCloud, Ribbon, SectionHeader, SoftScene } from '@/components/PaperKit';
 import { buttonVariants } from '@/components/ui/button';
-import { grammarDialogueLines, patternMarks, type GrammarDialogueLine } from '@/lib/grammar';
+import { grammarDialogueLines, patternMarks } from '@/lib/grammar';
 import { formatOptionalBrackets, stripFurigana } from '@/lib/japanese';
-import { dialogueAnchorId } from '@/lib/kaiwa';
 import { AVAILABLE_LESSONS, loadLesson, parseLessonNumber } from '@/lib/lessons';
 import { cn } from '@/lib/utils';
-
-const DIALOGUE_PREVIEW = 3;
 
 type Params = { so: string; id: string };
 
@@ -46,22 +42,6 @@ export default async function GrammarPointPage({ params }: { params: Promise<Par
   const scene = point.illustration ?? lesson.cover;
   const dialogueLines = grammarDialogueLines(lesson, point.id);
   const pointHref = (id: string) => `/hoc/${lessonNum}/ngu-phap/${id}`;
-
-  const dialogueItem = ({ dialogue, lineIndex, line }: GrammarDialogueLine) => (
-    <li key={`${dialogue.id}-${lineIndex}`}>
-      <Link
-        href={`/hoc/${lessonNum}#${dialogueAnchorId(dialogue.id, lineIndex)}`}
-        className="flex min-h-14 items-center gap-3 rounded-xl border border-border bg-card p-3 outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="mb-2 block text-xs font-medium text-muted-foreground">{dialogue.title.vi}</span>
-          <Furigana text={line.jp} className="text-base" />
-          <span className="translation block text-sm text-muted-foreground">{line.translation.vi}</span>
-        </span>
-        <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      </Link>
-    </li>
-  );
 
   const patternText = (p: (typeof lesson.grammar)[number]) => (
     <Furigana
@@ -179,46 +159,34 @@ export default async function GrammarPointPage({ params }: { params: Promise<Par
 
         <details open className="group mt-6 rounded-xl border border-border bg-card">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-            Giải thích
+            <h2>Giải thích</h2>
             <ChevronRight
               className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-90 motion-reduce:transition-none"
               aria-hidden="true"
             />
           </summary>
-          <div className="space-y-3 px-4 pb-4">
-            {point.guide ? (
-              <GrammarGuide point={point} guide={point.guide} />
-            ) : (
-              <p className="text-base leading-relaxed text-foreground/90">{point.explanation.vi}</p>
-            )}
-            {point.sourceRef && <p className="text-xs text-muted-foreground/80">Nguồn: {point.sourceRef}</p>}
+          <div className="px-4 pb-4">
+            <GrammarExplanation point={point} />
           </div>
         </details>
 
         {point.examples.length > 0 && (
           <section aria-label="Ví dụ" className="mt-6">
-            <ul className="divide-y divide-border">
-              {point.examples.map((example, i) => (
-                <li key={i}>
-                  <GrammarExample example={example} slots={point.slots} lead={i === 0} />
-                </li>
-              ))}
-            </ul>
+            <GrammarExamples point={point} />
           </section>
         )}
 
         {dialogueLines.length > 0 && (
           <section aria-labelledby="gap-trong-hoi-thoai" className="mt-8">
             <SectionHeader id="gap-trong-hoi-thoai" title="Gặp trong hội thoại" />
-            <ul className="space-y-2">{dialogueLines.slice(0, DIALOGUE_PREVIEW).map(dialogueItem)}</ul>
-            {dialogueLines.length > DIALOGUE_PREVIEW && (
-              <details className="group mt-2">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 rounded-xl border border-border bg-card px-4 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring group-open:hidden [&::-webkit-details-marker]:hidden">
-                  Xem thêm {dialogueLines.length - DIALOGUE_PREVIEW} câu
-                </summary>
-                <ul className="space-y-2">{dialogueLines.slice(DIALOGUE_PREVIEW).map(dialogueItem)}</ul>
-              </details>
-            )}
+            <GrammarDialogueLines
+              lines={dialogueLines}
+              renderLink={(anchor, className, children) => (
+                <Link href={`/hoc/${lessonNum}#${anchor}`} className={className}>
+                  {children}
+                </Link>
+              )}
+            />
           </section>
         )}
 

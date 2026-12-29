@@ -7,7 +7,7 @@ import type { GrammarPoint, GrammarTable } from '@/types';
 function Part({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{title}</h2>
+      <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{title}</h3>
       {children}
     </section>
   );
