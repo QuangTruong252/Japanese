@@ -15,9 +15,9 @@ MaiPace giữ lịch nguồn 48 tuần để đối chiếu. Khi nạp lịch, `
 | 05–08/01 (T3–T6) | Ôn thẻ đến hạn 15 phút. Phần ôn theo kết quả kiểm tra là hàng đợi trên Hôm nay (tối đa 45 phút mỗi ngày), làm tới đâu hay tới đó, không thành việc chờ xếp và không tính vào tiến độ tuần. |
 | 09–10/01 | Thứ Bảy: bài tập tổng hợp bài 1–14 (20 câu, tự bấm giờ) và chữa lỗi là việc bắt buộc; đóng vai bài 13–14 và Nghe mỗi ngày là tùy chọn; hàng đợi kết thúc bằng kiểm tra lại từ yếu. Chủ nhật nghỉ hoặc bù. |
 | 11/01–27/03 | Học bài 15–25, mỗi tuần một bài, theo khung tuần bên dưới. Thứ Bảy 27/03 là mốc làm quen định dạng: thi thử rút gọn 40 phút. |
-| 29/03–04/04 | Tổng ôn N5 và thi thử ngày 04/04. Thứ Hai đến thứ Sáu mỗi ngày có một phần thi tự bấm giờ 15 phút: từ vựng, ngữ pháp, đọc, nghe, chữa lỗi. Giữ nguyên lịch từ tuần 14 đến kỳ thi N4 dự kiến. |
+| 29/03–04/04 | Tổng ôn N5 và thi thử ngày 04/04. Thứ Hai đến thứ Sáu mỗi ngày có một phần thi tự bấm giờ 15 phút: từ vựng, ngữ pháp, đọc, nghe, chữa lỗi. Từ tuần 14, bài 26–50 học theo khung tuần bên dưới. Tuần tổng ôn, thi thử và kỳ thi N4 dự kiến giữ theo lịch nguồn. |
 
-### Khung tuần 2–12 (bài 15–25)
+### Khung tuần 2–12 (bài 15–25) và 14–38 (bài 26–50)
 
 Ngân sách giữ 60 phút từ thứ Hai đến thứ Sáu và 90 phút thứ Bảy; ôn thẻ 75 phút mỗi tuần. Kỹ năng đọc, nghe, nói và tốc độ có chỗ riêng thay cho ôn bài trước, ôn tổng hợp và bớt tự chấm, ghi sổ:
 
@@ -60,6 +60,6 @@ Bản runtime chỉ chứa metadata và mô tả tiếng Việt đã duyệt. B�
 | catch-up | Lối mở việc tồn, không tạo việc bắt buộc 0 phút |
 | mock, analysis | R1 ghi nhận ngoài app, R2 dùng [07](07-exams.md) |
 
-Thiếu nội dung có chủ đích như N4 hiển thị “Học ngoài app” kèm số bài, hướng dẫn và nút xác nhận. Nếu catalog đã hỗ trợ nhưng bị lỗi tải, hiển thị thử lại, không tự chuyển thành đã học.
+Bài chưa có trong catalog hiển thị “Học ngoài app” kèm số bài, hướng dẫn và nút xác nhận. Nếu catalog đã hỗ trợ nhưng bị lỗi tải, hiển thị thử lại, không tự chuyển thành đã học.
 
 **Nghiệm thu** — Hủy ở màn xác nhận không ghi DB. Vào tuần 14 không gọi loader N5 bài 26. Tuần 13 chủ nhật là thi thử. Sửa fixture trùng ID, sai tổng, thiếu tuần hoặc lệch bản gộp đều bị phát hiện. Ngày nghỉ không bị tính là bỏ học.

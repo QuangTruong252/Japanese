@@ -193,7 +193,7 @@ test('December finishes lesson 13 without new vocabulary and links to shipped co
   }
 });
 
-test('January review replaces new lessons, keeps the N5 mock and the entire N4 calendar', async () => {
+test('January review replaces new lessons, keeps the N5 mock, N4 week dates, Sundays and exam weeks', async () => {
   const original = await loadRoadmapSources('original');
   const current = await loadRoadmapSources();
   assert.ok(current.ok && original.ok);
@@ -211,7 +211,13 @@ test('January review replaces new lessons, keeps the N5 mock and the entire N4 c
   assert.equal(find(plan, 'w02-fri-prev-listening').reviewLesson, 14);
   const mock = original.value.plan.weeks[12].days[6];
   assert.deepEqual(weeks[12].days[6], { ...mock, tasks: mock.tasks.map(t => ({ ...t, lesson: null })) });
-  assert.deepEqual(weeks.slice(13), original.value.plan.weeks.slice(13));
+  const sourceN4 = original.value.plan.weeks.slice(13);
+  const outline = (list: typeof weeks) => list.map(w => [w.lesson, w.start, w.days.length, w.days[6]]);
+  assert.deepEqual(outline(weeks.slice(13)), outline(sourceN4));
+  assert.deepEqual(weeks.slice(38), sourceN4.slice(25));
+  assert.equal(find(plan, 'w14-fri-prev-listening').reviewLesson, 25);
+  assert.equal(find(plan, 'w14-fri-checkpoint').lesson, 26);
+  assert.ok(weeks.slice(13, 38).every(w => w.days.every(d => d.tasks.every(t => !t.external))));
   assert.deepEqual(plan.milestones, original.value.plan.milestones);
 });
 

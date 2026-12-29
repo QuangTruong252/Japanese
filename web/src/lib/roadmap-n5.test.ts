@@ -3,6 +3,8 @@ import test from 'node:test';
 import { checkBundle } from './roadmap-plan.ts';
 import { loadPlanBundle } from './roadmap-plan-data.ts';
 import { WEEK1_TEST_ID, januaryPlan } from './roadmap-n5.ts';
+import { indexedPartCounts } from './lesson-parts.ts';
+import { ALL } from './catalogs-all.ts';
 
 async function january() {
   const base = checkBundle(await loadPlanBundle());
@@ -42,4 +44,19 @@ test('January plan: lesson 15 still starts on 11 January', async () => {
 test('January plan: the Monday test task has the id Today uses to confirm it', async () => {
   const [week1] = (await january()).weeks;
   assert.equal(week1.days[0].tasks[0].id, WEEK1_TEST_ID);
+});
+
+test('January plan: every lesson week from 26 to 50 uses the app exercises that lesson has', async () => {
+  const weeks = (await january()).weeks.filter(w => w.phase !== 'n5' && w.type === 'lesson');
+  assert.deepEqual(weeks.map(w => w.lesson?.number), Array.from({ length: 25 }, (_, i) => 26 + i));
+  for (const week of weeks) {
+    const number = week.lesson!.number;
+    const ids = new Set(week.days.flatMap(d => d.tasks.map(t => t.id.replace(/^w\d+-/, ''))));
+    for (const id of ['wed-translation', 'wed-reading', 'thu-comprehension', 'fri-exercise', 'fri-checkpoint', 'fri-prev-listening']) assert.ok(ids.has(id), number + ' ' + id);
+    const counts = indexedPartCounts(number);
+    for (const part of ['dictation', 'comprehension', 'translation', 'reading'] as const) assert.ok(counts[part] > 0, number + ' ' + part);
+    const drills = ALL.drills.items.filter(d => d.lesson === number);
+    assert.equal(drills.filter(d => d.use === 'checkpoint').length, 2, number + ' checkpoint');
+    assert.ok(drills.some(d => d.use !== 'checkpoint'), number + ' drills');
+  }
 });

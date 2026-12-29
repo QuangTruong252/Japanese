@@ -73,7 +73,7 @@ export function januaryPlan(base: Bundle): Bundle {
   const texts = [...base.texts];
   const summary = 'Ôn bài 1–14, học bài 15–25';
   const weeks = base.weeks.map(w => {
-    if (w.phase !== 'n5') return w;
+    if (w.phase !== 'n5') return w.type === 'lesson' ? { ...w, days: lessonWeekDays(w, w, texts) } : w;
     if (w.week === 1) return { ...w, lesson: null, type: 'review' as const, days: firstWeekDays(w.days, texts) };
     if (w.week === 13) return { ...w, lesson: null, type: 'review' as const, days: marchDays(w.week, w.days, texts) };
     const next = base.weeks[w.week];
