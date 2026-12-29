@@ -86,17 +86,14 @@ test('mỗi mục một câu; fill nhiều chỗ trống gộp thành 1 câu man
   assert.equal(drillToQuestions(fill, lesson1)[0]?.blanks?.length, 2);
 });
 
-const N5_LESSONS_WITH_CHECKPOINTS = new Set(Array.from({ length: 18 }, (_, i) => i + 8));
-
-test('số lượng: bài N5 có đề luyện đủ ≥ 12 câu, bài N4 đủ ≥ 7 câu luyện; bài đã có câu chốt thì đúng 2 câu', { skip: ALL.drills.items.length === 0 && 'drills.json chưa có nội dung' }, async () => {
+test('số lượng: bài N5 có đề luyện đủ ≥ 12 câu, bài N4 đủ ≥ 7 câu luyện; mỗi bài đúng 2 câu chốt', { skip: ALL.drills.items.length === 0 && 'drills.json chưa có nội dung' }, async () => {
   const present = [...new Set(ALL.drills.items.map((d) => d.lesson))];
   const counts = questionCount(ALL.drills.items, await Promise.all(present.map(lessonOf)));
   for (const lesson of present) {
     const checkpoints = ALL.drills.items.filter((d) => d.lesson === lesson && d.use === 'checkpoint').length;
     const practice = (counts[lesson] ?? 0) - checkpoints;
-    const n4 = lesson > LAST_N5_LESSON;
-    assert.ok(practice >= (n4 ? 7 : 12), `bài ${lesson}: chỉ có ${practice} câu`);
-    assert.equal(checkpoints, n4 || N5_LESSONS_WITH_CHECKPOINTS.has(lesson) ? 2 : 0, `bài ${lesson}: số câu chốt`);
+    assert.ok(practice >= (lesson > LAST_N5_LESSON ? 7 : 12), `bài ${lesson}: chỉ có ${practice} câu`);
+    assert.equal(checkpoints, 2, `bài ${lesson}: số câu chốt`);
   }
 });
 

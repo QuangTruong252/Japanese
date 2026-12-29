@@ -30,7 +30,7 @@ test('số câu từng phần của bài 1 và bài 25 khớp dữ liệu', () =
     assert.equal(counts.reading, readingsForLesson(lesson, ALL.reading.items).length);
     assert.equal(readingsForLesson(lesson, ALL.reading.items)[0]?.source.kind, 'minna-dialogue');
   }
-  assert.equal(readingsForLesson(1, ALL.reading.items).length, 1);
+  assert.equal(readingsForLesson(1, ALL.reading.items).length, 2);
   assert.equal(readingsForLesson(13, ALL.reading.items).length, 2);
   assert.equal(readingsForLesson(25, ALL.reading.items).length, 3);
 });
