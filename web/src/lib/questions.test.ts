@@ -381,11 +381,14 @@ test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn
   assert.equal(cloze('誰[だれ]が 来[き]ましたか。', 'が').particleBank!.includes('は'), true);
 });
 
-test('meanings overlap when a gloss repeats, unless both say a different qualifier', () => {
+test('meanings overlap when a gloss repeats, unless one is my family and the other is someone else\'s', () => {
   assert.equal(meaningsOverlap('tôi', 'tôi (trang trọng)'), true);
   assert.equal(meaningsOverlap('ấn, bấm [nút]', 'bấm'), true);
   assert.equal(meaningsOverlap('bố (của mình)', 'bố, bác trai (của người khác)'), false);
   assert.equal(meaningsOverlap('trà, trà xanh', 'trà đạo'), false);
+  assert.equal(meaningsOverlap('chỗ này, ở đây (gần người nói)', 'phía này, chỗ này (lịch sự)'), true);
+  assert.equal(meaningsOverlap('làm, chơi [thể thao, trò chơi]', 'làm (thân mật hơn する)'), true);
+  assert.equal(meaningsOverlap('chú, bác, cậu (của tôi)', 'chú (của mình)'), true);
 });
 
 test('vocabulary choices never offer a second right answer when all 50 lessons are in play', () => {

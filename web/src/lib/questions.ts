@@ -117,10 +117,11 @@ const meaningGlosses = (meaning: string): string[] =>
     .map((gloss) => gloss.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
 
-const qualifierOf = (meaning: string): string => (meaning.match(QUALIFIER) ?? []).join(' ');
+const familySide = (meaning: string): 'other' | 'own' | null =>
+  /của người khác/.test(meaning) ? 'other' : /của (mình|tôi)/.test(meaning) ? 'own' : null;
 
 export const meaningsOverlap = (a: string, b: string): boolean => {
-  const [left, right] = [qualifierOf(a), qualifierOf(b)];
+  const [left, right] = [familySide(a), familySide(b)];
   if (left && right && left !== right) return false;
   const glosses = meaningGlosses(b);
   return meaningGlosses(a).some((gloss) => glosses.includes(gloss));
