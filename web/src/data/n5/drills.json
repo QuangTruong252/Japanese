@@ -22465,10 +22465,10 @@
             "いいえ、 ここは 会議室[かいぎしつ]です。 事務所[じむしょ]は あそこです。",
             "いいえ、 そこは 会議室[かいぎしつ]です。 事務所[じむしょ]は あそこです。",
             "いいえ、 ここは 会議室[かいぎしつ]です。 事務所[じむしょ]は そこです。",
-            "いいえ、 これは 会議室[かいぎしつ]です。 事務所[じむしょ]は あそこです。"
+            "いいえ、 ここは 会議室[かいぎしつ]じゃ ありません。 事務所[じむしょ]は あそこです。"
           ],
           "answer": "いいえ、 ここは 会議室[かいぎしつ]です。 事務所[じむしょ]は あそこです。",
-          "cueVi": "Phòng họp ngay chỗ thầy Mori đứng nên thầy đổi từ そこ sang ここ, còn văn phòng xa cả hai nên dùng あそこ: ここは 会議室[かいぎしつ]です。 事務所[じむしょ]は あそこです. そこは 会議室[かいぎしつ]です sai góc nhìn; 事務所[じむしょ]は そこです sai vì văn phòng không gần Mai; これは dùng cho đồ vật, không dùng cho nơi chốn."
+          "cueVi": "Phòng họp ngay chỗ thầy đứng nên thầy dùng ここ; văn phòng xa cả hai nên dùng あそこ. そこは 会議室[かいぎしつ]です chỉ nhầm chỗ Mai. 事務所[じむしょ]は そこです chỉ nhầm văn phòng. 会議室[かいぎしつ]じゃ ありません phủ nhận đây là phòng họp, trái tình huống."
         }
       ],
       "review": {
@@ -22987,10 +22987,10 @@
           "choices": [
             "休[やす]みですよ。",
             "休[やす]みですか。",
-            "休[やす]みですね。"
+            "休[やす]みじゃ ありません。"
           ],
           "answer": "休[やす]みですよ。",
-          "cueVi": "Anh Tanaka báo điều Mai chưa biết nên thêm よ ở cuối: 休[やす]みですよ. 休[やす]みですか là câu hỏi; 休[やす]みですね dùng khi nghĩ người nghe cũng đã biết."
+          "cueVi": "Anh Tanaka báo lịch nghỉ cho Mai nên nói 休[やす]みですよ. 休[やす]みですか là hỏi lại, không phải báo lịch. 休[やす]みじゃ ありません nói thứ Hai không nghỉ, trái với lịch của bảo tàng."
         }
       ],
       "review": {
@@ -23172,12 +23172,12 @@
         {
           "choices": [
             "いいえ、 森[もり]先生[せんせい]は ドイツへ 行[い]きますよ。",
-            "いいえ、 森[もり]先生[せんせい]は ドイツへ 行[い]きますね。",
+            "いいえ、 森[もり]先生[せんせい]は ドイツへ 行[い]きませんよ。",
             "いいえ、 森[もり]先生[せんせい]は ドイツで 行[い]きますよ。",
             "いいえ、 森[もり]先生[せんせい]は ドイツへ 来[き]ますよ。"
           ],
           "answer": "いいえ、 森[もり]先生[せんせい]は ドイツへ 行[い]きますよ。",
-          "cueVi": "Báo điều anh Tanaka chưa biết thì dùng よ, đi tới nơi khác rời khỏi Nhật dùng へ 行[い]きます: ドイツへ 行[い]きますよ. 行[い]きますね sai vì anh Tanaka chưa biết chuyện này; ドイツで sai trợ từ nơi đến; ドイツへ 来[き]ますよ ngược hướng vì hai người đang ở Nhật, không phải ở Đức."
+          "cueVi": "Mai báo tin thầy sẽ đi Đức nên nói ドイツへ 行[い]きますよ. 行[い]きませんよ nói thầy không đi, trái tình huống. ドイツで không chỉ nơi đến của 行[い]きます. 来[き]ます không hợp hướng đi vì cả hai đang ở Nhật, còn thầy sẽ sang Đức."
         }
       ],
       "review": {
@@ -23939,11 +23939,11 @@
           "choices": [
             "はい、 もう 母[はは]に ケータイで かけました。",
             "はい、 まだ 母[はは]に ケータイで かけました。",
-            "はい、 もう 母[はは]に ケータイを かけました。",
+            "はい、 もう 母[はは]に ケータイで かけませんでした。",
             "はい、 もう 母[はは]から ケータイで かけました。"
           ],
           "answer": "はい、 もう 母[はは]に ケータイで かけました。",
-          "cueVi": "Đã gọi xong dùng もう, người nhận cuộc gọi đi với に (母[はは]に), dụng cụ gọi điện đi với で (ケータイで). まだ nghĩa là «chưa», trái với việc đã gọi xong; ケータイを dùng sai trợ từ với dụng cụ (を đi với 電話[でんわ]を かけます); 母[はは]から nghĩa là «từ mẹ», ngược hướng vì Mai gọi cho mẹ."
+          "cueVi": "Mai đã gọi xong nên nói もう 母[はは]に ケータイで かけました. 母[はは]に là gọi cho mẹ; ケータイで là bằng điện thoại di động. まだ không hợp việc đã gọi xong. かけませんでした nói đã không gọi. 母[はは]から chỉ hướng từ mẹ, trái với việc Mai gọi cho mẹ."
         }
       ],
       "review": {
