@@ -13725,7 +13725,7 @@
         {
           "id": "p-fresh-bread-3",
           "jp": "九時[くじ]に 開[あ]く はずなので、 九時[くじ] 五分[ごふん]まえに 着[つ]きました。",
-          "vi": "Tiệm chắc chắn 9 giờ mở cửa nên tôi đến lúc 9 giờ kém 5."
+          "vi": "Tiệm hẳn là mở cửa lúc 9 giờ nên tôi đến lúc 9 giờ kém 5."
         },
         {
           "id": "p-fresh-bread-4",
@@ -15448,8 +15448,8 @@
               "text": "うち"
             }
           ],
-          "exampleJp": "田中[たなか]さんの うちは どこですか。",
-          "exampleVi": "Nhà anh Tanaka ở đâu?",
+          "exampleJp": "うちは どこですか。",
+          "exampleVi": "Nhà ở đâu?",
           "illustration": {
             "src": "/assets/illustrations/vocab/house-v1.webp",
             "width": 512,
@@ -15650,7 +15650,7 @@
           "kind": "grammar",
           "labelJp": "S はずです",
           "meaningsVi": [
-            "〜はずです — Chắc chắn là (có lý do)"
+            "〜はずです — Hẳn là (có căn cứ)"
           ],
           "anchors": [
             {
@@ -16295,6 +16295,7 @@
         "models": [
           "gemini-4-neon (soạn)",
           "claude-sonnet-5-6 (duyệt lớp 2–5)",
+          "gpt-6.1-sol (kiểm chéo)",
           "claude-opus-5-6 (điều phối)",
           "scripts/build-reading.mjs check (lớp 1)"
         ],
@@ -36470,7 +36471,7 @@
         {
           "id": "p-tea-shop-dream-6",
           "jp": "店[みせ]の 人[ひと]は 重[おも]くて 丈夫[じょうぶ]な やかんで お湯[ゆ]を 沸[わ]かして、 お茶[ちゃ]を 静[しず]かに 注[そそ]いで くれました。",
-          "vi": "Người chủ quán đun nước bằng một chiếc ấm nặng và bền, rồi nhẹ nhàng rót trà cho tôi."
+          "vi": "Người ở quán đun nước bằng một chiếc ấm nặng và chắc, rồi nhẹ nhàng rót trà cho tôi."
         },
         {
           "id": "p-tea-shop-dream-7",
@@ -36948,7 +36949,7 @@
             },
             {
               "id": "q2-b",
-              "textVi": "Xem chủ quán đun nước và rót vào cốc"
+              "textVi": "Xem người ở quán đun nước và rót vào cốc"
             },
             {
               "id": "q2-c",
@@ -36956,7 +36957,7 @@
             }
           ],
           "correctOptionId": "q2-c",
-          "explanationVi": "Bài viết ghi 先週[せんしゅう]、 店[みせ]を 開[ひら]くのに いくら かかるか、 ノートに 書[か]いて 計算[けいさん]して みました (tuần trước viết ra sổ tính thử chi phí). Ghé quán và xem chủ quán đun nước là chuyện きのう (hôm qua).",
+          "explanationVi": "Bài viết ghi 先週[せんしゅう]、 店[みせ]を 開[ひら]くのに いくら かかるか、 ノートに 書[か]いて 計算[けいさん]して みました (tuần trước viết ra sổ tính thử chi phí). Ghé quán và xem người ở quán đun nước là chuyện きのう (hôm qua).",
           "evidenceSentenceIds": [
             "p-tea-shop-dream-2"
           ]
@@ -37279,7 +37280,7 @@
           "labelJp": "開[ひら]く[教室[きょうしつ]を〜]",
           "reading": "ひらく",
           "meaningsVi": [
-            "mở (quán, cửa hàng)"
+            "mở [lớp học]"
           ],
           "exampleJp": "母[はは]は うちで 料理教室[りょうりきょうしつ]を 開[ひら]いて います。",
           "exampleVi": "Mẹ tôi mở lớp dạy nấu ăn tại nhà.",
@@ -38332,7 +38333,7 @@
           "labelJp": "静[しず]か[な]",
           "reading": "しずか",
           "meaningsVi": [
-            "khẽ, nhẹ nhàng"
+            "yên tĩnh"
           ],
           "exampleJp": "ここは 静[しず]かです。",
           "exampleVi": "Chỗ này yên tĩnh.",
@@ -39220,6 +39221,7 @@
         "models": [
           "gemini-4-neon (soạn)",
           "claude-sonnet-5-6 (duyệt lớp 2–5)",
+          "gpt-6.1-sol (kiểm chéo)",
           "claude-opus-5-6 (điều phối)",
           "scripts/build-reading.mjs check (lớp 1)"
         ],
@@ -41863,12 +41865,6 @@
           "glossaryId": "gw-47-suru-sense"
         },
         {
-          "id": "8:oishii",
-          "ref": "8:oishii",
-          "lesson": 8,
-          "glossaryId": "gw-8-oishii"
-        },
-        {
           "id": "47:nioi",
           "ref": "47:nioi",
           "lesson": 47,
@@ -42256,7 +42252,7 @@
       "coverage": {
         "version": 2,
         "vocab": {
-          "totalTypes": 52,
+          "totalTypes": 51,
           "byLesson": {
             "1": 1,
             "2": 2,
@@ -42264,7 +42260,7 @@
             "4": 2,
             "5": 5,
             "6": 2,
-            "8": 7,
+            "8": 6,
             "9": 1,
             "10": 5,
             "11": 1,
@@ -42634,37 +42630,6 @@
           ],
           "exampleJp": "台所[だいどころ]から いい においが します。",
           "exampleVi": "Từ bếp có mùi thơm."
-        },
-        {
-          "id": "gw-8-oishii",
-          "kind": "word",
-          "labelJp": "おいしい",
-          "reading": "おいしい",
-          "meaningsVi": [
-            "ngon"
-          ],
-          "vocabRef": {
-            "lesson": 8,
-            "wordId": "oishii"
-          },
-          "anchors": [
-            {
-              "sentenceId": "p-town-festival-2",
-              "start": 0,
-              "end": 2,
-              "text": "いい"
-            }
-          ],
-          "exampleJp": "日本[にほん]の 食[た]べ 物[もの]は おいしいです。",
-          "exampleVi": "Đồ ăn Nhật Bản ngon.",
-          "illustration": {
-            "src": "/assets/illustrations/vocab/delicious-food-v1.webp",
-            "width": 512,
-            "height": 512,
-            "alt": {
-              "vi": "Một người mỉm cười khi thưởng thức bát thức ăn."
-            }
-          }
         },
         {
           "id": "gw-47-nioi",
@@ -43068,7 +43033,7 @@
             }
           ],
           "exampleJp": "部長[ぶちょう]の 話[はなし]は 長[なが]いと 思[おも]います。",
-          "exampleVi": "Tôi nghĩ bài nói của trưởng ban thì dài.",
+          "exampleVi": "Tôi nghĩ bài nói của trưởng phòng thì dài.",
           "illustration": {
             "src": "/assets/illustrations/vocab/speech-podium-talk-v1.webp",
             "width": 512,
@@ -44775,6 +44740,7 @@
         "models": [
           "gemini-4-neon (soạn)",
           "claude-sonnet-5-6 (duyệt lớp 2–5)",
+          "gpt-6.1-sol (kiểm chéo)",
           "claude-opus-5-6 (điều phối)",
           "scripts/build-reading.mjs check (lớp 1)"
         ],
@@ -49754,8 +49720,8 @@
         },
         {
           "id": "p-warranty-repair-2",
-          "jp": "毎日[まいにち] 使[つか]って いるのに、 きのうの 朝[あさ] 急[きゅう]に 動[うご]かなく なりました。",
-          "vi": "Ngày nào tôi cũng dùng, vậy mà sáng hôm qua nó đột nhiên không chạy nữa."
+          "jp": "新[あたら]しい 時計[とけい]なのに、 きのうの 朝[あさ] 急[きゅう]に 動[うご]かなく なりました。",
+          "vi": "Đồng hồ mới, vậy mà sáng hôm qua nó đột nhiên không chạy nữa."
         },
         {
           "id": "p-warranty-repair-3",
@@ -49892,22 +49858,10 @@
           "glossaryId": "gw-8-atarashii"
         },
         {
-          "id": "45:mezamashidokei",
-          "ref": "45:mezamashidokei",
-          "lesson": 45,
-          "glossaryId": "gw-45-mezamashidokei"
-        },
-        {
           "id": "6:kaimasu",
           "ref": "6:kaimasu",
           "lesson": 6,
           "glossaryId": "gw-6-kaimasu"
-        },
-        {
-          "id": "45:settosuru",
-          "ref": "45:settosuru",
-          "lesson": 45,
-          "glossaryId": "gw-45-settosuru"
         },
         {
           "id": "4:kinou",
@@ -50120,18 +50074,6 @@
           "glossaryId": "gw-2-tokei"
         },
         {
-          "id": "4:mainichi",
-          "ref": "4:mainichi",
-          "lesson": 4,
-          "glossaryId": "gw-4-mainichi"
-        },
-        {
-          "id": "14:tsukaimasu",
-          "ref": "14:tsukaimasu",
-          "lesson": 14,
-          "glossaryId": "gw-14-tsukaimasu"
-        },
-        {
           "id": "40:kyuuni",
           "ref": "40:kyuuni",
           "lesson": 40,
@@ -50160,10 +50102,6 @@
         {
           "id": "30:te-okimasu",
           "glossaryId": "gg-30-te-okimasu"
-        },
-        {
-          "id": "28:te-imasu-shuukan",
-          "glossaryId": "gg-28-te-imasu-shuukan"
         },
         {
           "id": "27:kanoukei",
@@ -50257,17 +50195,17 @@
       "coverage": {
         "version": 2,
         "vocab": {
-          "totalTypes": 46,
+          "totalTypes": 42,
           "byLesson": {
             "2": 2,
             "3": 4,
-            "4": 4,
+            "4": 3,
             "5": 5,
             "6": 2,
             "8": 1,
             "9": 2,
             "10": 1,
-            "14": 2,
+            "14": 1,
             "19": 2,
             "21": 2,
             "24": 1,
@@ -50278,12 +50216,12 @@
             "34": 1,
             "35": 1,
             "40": 2,
-            "45": 7
+            "45": 5
           },
           "unknownTypes": 0
         },
         "grammar": {
-          "totalTypes": 27,
+          "totalTypes": 26,
           "byLesson": {
             "2": 1,
             "3": 1,
@@ -50303,7 +50241,6 @@
             "24": 1,
             "25": 2,
             "27": 1,
-            "28": 1,
             "30": 1,
             "40": 1,
             "45": 2
@@ -50510,37 +50447,12 @@
               "start": 13,
               "end": 16,
               "text": "新しい"
-            }
-          ]
-        },
-        {
-          "id": "gw-45-mezamashidokei",
-          "kind": "word",
-          "labelJp": "目覚[めざ]まし[時計[どけい]]",
-          "reading": "めざまし[どけい]",
-          "meaningsVi": [
-            "đồng hồ báo thức"
-          ],
-          "exampleJp": "目覚[めざ]ましを 六時[ろくじ]に セットしました。",
-          "exampleVi": "Tôi đặt báo thức lúc 6 giờ.",
-          "vocabRef": {
-            "lesson": 45,
-            "wordId": "mezamashidokei"
-          },
-          "illustration": {
-            "src": "/assets/illustrations/vocab/alarm-clock-v1.webp",
-            "width": 512,
-            "height": 512,
-            "alt": {
-              "vi": "đồng hồ báo thức"
-            }
-          },
-          "anchors": [
+            },
             {
-              "sentenceId": "p-warranty-repair-1",
-              "start": 17,
-              "end": 19,
-              "text": "時計"
+              "sentenceId": "p-warranty-repair-2",
+              "start": 0,
+              "end": 3,
+              "text": "新しい"
             }
           ]
         },
@@ -50582,37 +50494,6 @@
           ]
         },
         {
-          "id": "gw-45-settosuru",
-          "kind": "word",
-          "labelJp": "セットする",
-          "reading": "セットする",
-          "meaningsVi": [
-            "cài, đặt (giờ)"
-          ],
-          "exampleJp": "エアコンの 温度[おんど]を セットしました。",
-          "exampleVi": "Tôi đã đặt nhiệt độ điều hòa.",
-          "vocabRef": {
-            "lesson": 45,
-            "wordId": "settosuru"
-          },
-          "illustration": {
-            "src": "/assets/illustrations/vocab/set-v1.webp",
-            "width": 512,
-            "height": 512,
-            "alt": {
-              "vi": "Tôi đã đặt nhiệt độ điều hòa."
-            }
-          },
-          "anchors": [
-            {
-              "sentenceId": "p-warranty-repair-2",
-              "start": 3,
-              "end": 6,
-              "text": "使って"
-            }
-          ]
-        },
-        {
           "id": "gw-4-kinou",
           "kind": "word",
           "labelJp": "きのう",
@@ -50637,8 +50518,8 @@
           "anchors": [
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 13,
-              "end": 16,
+              "start": 11,
+              "end": 14,
               "text": "きのう"
             }
           ]
@@ -50668,8 +50549,8 @@
           "anchors": [
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 18,
-              "end": 19,
+              "start": 16,
+              "end": 17,
               "text": "朝"
             }
           ]
@@ -50790,8 +50671,8 @@
             },
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 23,
-              "end": 27,
+              "start": 21,
+              "end": 25,
               "text": "動かなく"
             }
           ]
@@ -51097,7 +50978,7 @@
           "labelJp": "いくら",
           "reading": "いくら",
           "meaningsVi": [
-            "dù ... đến mấy (đi với ても)"
+            "bao nhiêu tiền"
           ],
           "exampleJp": "この ワインは いくらですか。",
           "exampleVi": "Chai rượu vang này giá bao nhiêu?",
@@ -51690,9 +51571,9 @@
             },
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 3,
-              "end": 11,
-              "text": "使って いるのに"
+              "start": 4,
+              "end": 9,
+              "text": "時計なのに"
             }
           ]
         },
@@ -51725,22 +51606,6 @@
               "start": 9,
               "end": 17,
               "text": "しまって おいた"
-            }
-          ]
-        },
-        {
-          "id": "gg-28-te-imasu-shuukan",
-          "kind": "grammar",
-          "labelJp": "V て います",
-          "meaningsVi": [
-            "V て います — Thói quen, việc làm đều đặn"
-          ],
-          "anchors": [
-            {
-              "sentenceId": "p-warranty-repair-2",
-              "start": 3,
-              "end": 9,
-              "text": "使って いる"
             }
           ]
         },
@@ -51931,12 +51796,6 @@
               "start": 47,
               "end": 51,
               "text": "知らせて"
-            },
-            {
-              "sentenceId": "p-warranty-repair-2",
-              "start": 3,
-              "end": 6,
-              "text": "使って"
             }
           ]
         },
@@ -51969,6 +51828,12 @@
               "start": 13,
               "end": 16,
               "text": "新しい"
+            },
+            {
+              "sentenceId": "p-warranty-repair-2",
+              "start": 0,
+              "end": 6,
+              "text": "新しい 時計"
             }
           ]
         },
@@ -52110,8 +51975,8 @@
             },
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 13,
-              "end": 19,
+              "start": 11,
+              "end": 17,
               "text": "きのうの 朝"
             }
           ]
@@ -52208,68 +52073,12 @@
               "start": 17,
               "end": 19,
               "text": "時計"
-            }
-          ]
-        },
-        {
-          "id": "gw-4-mainichi",
-          "kind": "word",
-          "labelJp": "毎日[まいにち]",
-          "reading": "まいにち",
-          "meaningsVi": [
-            "mỗi ngày, hàng ngày"
-          ],
-          "exampleJp": "毎日[まいにち] 働[はたら]きます。",
-          "exampleVi": "Mỗi ngày tôi đều làm việc.",
-          "vocabRef": {
-            "lesson": 4,
-            "wordId": "mainichi"
-          },
-          "illustration": {
-            "src": "/assets/illustrations/vocab/every-day-calendar-v1.webp",
-            "width": 512,
-            "height": 512,
-            "alt": {
-              "vi": "Dãy bảy ô ngày liên tiếp đều được đóng dấu đỏ tròn biểu thị thói quen mỗi ngày."
-            }
-          },
-          "anchors": [
+            },
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 0,
-              "end": 2,
-              "text": "毎日"
-            }
-          ]
-        },
-        {
-          "id": "gw-14-tsukaimasu",
-          "kind": "word",
-          "labelJp": "使[つか]う",
-          "reading": "つかう",
-          "meaningsVi": [
-            "dùng, sử dụng"
-          ],
-          "exampleJp": "この パソコンを 使[つか]ってください。",
-          "exampleVi": "Xin hãy dùng máy tính này.",
-          "vocabRef": {
-            "lesson": 14,
-            "wordId": "tsukaimasu"
-          },
-          "illustration": {
-            "src": "/assets/illustrations/vocab/using-scissors-v1.webp",
-            "width": 512,
-            "height": 512,
-            "alt": {
-              "vi": "Chàng trai ngồi bên bàn cẩn thận dùng kéo cắt giấy màu thủ công."
-            }
-          },
-          "anchors": [
-            {
-              "sentenceId": "p-warranty-repair-2",
-              "start": 3,
+              "start": 4,
               "end": 6,
-              "text": "使って"
+              "text": "時計"
             }
           ]
         },
@@ -52290,8 +52099,8 @@
           "anchors": [
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 20,
-              "end": 22,
+              "start": 18,
+              "end": 20,
               "text": "急に"
             }
           ]
@@ -52321,8 +52130,8 @@
           "anchors": [
             {
               "sentenceId": "p-warranty-repair-2",
-              "start": 28,
-              "end": 33,
+              "start": 26,
+              "end": 31,
               "text": "なりました"
             }
           ]
@@ -52357,6 +52166,7 @@
         "models": [
           "gemini-4-neon (soạn)",
           "claude-sonnet-5-6 (duyệt lớp 2–5)",
+          "gpt-6.1-sol (kiểm chéo)",
           "claude-opus-5-6 (điều phối)",
           "scripts/build-reading.mjs check (lớp 1)"
         ],

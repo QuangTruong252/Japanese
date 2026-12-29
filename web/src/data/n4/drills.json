@@ -7733,7 +7733,7 @@
         {
           "speaker": "ookawa",
           "jp": "ああ、 きのうから 旅行[りょこう]に 行[い]って いますから、 {0}",
-          "vi": "À, họ đi du lịch từ hôm qua rồi nên giờ chắc chắn vắng nhà đấy em."
+          "vi": "À, họ đi du lịch từ hôm qua rồi nên giờ hẳn là vắng nhà đấy em."
         }
       ],
       "situationVi": "Mai muốn sang gửi bánh cho hàng xóm phòng bên. Chị Ookawa biết chắc người đó đã đi du lịch từ hôm qua nên báo với Mai là lúc này họ không có ở nhà.",
@@ -7745,7 +7745,7 @@
             "今[いま]は うちに いる はずですよ。"
           ],
           "answer": "今[いま]は 留守[るす]の はずですよ。",
-          "cueVi": "Có lý do rõ ràng để tin chắc (đang đi du lịch): danh từ + の + はずです (留守[るす]の はずです). 留守[るす]だ はずです sai vì danh từ trước はず phải đổi thành の, không giữ だ. うちに いる はずです là \"chắc chắn đang ở nhà\", trái với việc đi du lịch."
+          "cueVi": "Có căn cứ rõ ràng để suy ra (đang đi du lịch): danh từ + の + はずです (留守[るす]の はずです). 留守[るす]だ はずです sai vì danh từ trước はず phải đổi thành の, không giữ だ. うちに いる はずです là \"hẳn là đang ở nhà\", trái với việc đi du lịch."
         }
       ],
       "review": {
@@ -7769,7 +7769,7 @@
       "author": "claude-sonnet-5-6",
       "speaker": "ookawa",
       "jp": "宅配便[たくはいびん]で 送[おく]ったので、 あした 届[とど]く はずです。",
-      "vi": "Vì đã gửi bằng dịch vụ chuyển phát nên ngày mai chắc chắn sẽ đến.",
+      "vi": "Vì đã gửi bằng dịch vụ chuyển phát nên ngày mai hẳn là sẽ đến.",
       "blocks": [
         "宅配便で",
         "送ったので、",
@@ -7848,7 +7848,7 @@
         {
           "speaker": "mai",
           "jp": "九時[くじ]の 新幹線[しんかんせん]に 乗[の]ると 言[い]って いました。 {0}",
-          "vi": "Anh ấy bảo đi Shinkansen lúc 9 giờ. Đi khoảng 3 tiếng là tới nên chắc chắn anh ấy đến rồi ạ."
+          "vi": "Anh ấy bảo đi Shinkansen lúc 9 giờ. Đi khoảng 3 tiếng là tới nên hẳn là anh ấy đến rồi ạ."
         }
       ],
       "situationVi": "Chị Ookawa hỏi anh Tanaka đã tới Tokyo chưa. Anh đi chuyến Shinkansen 9 giờ sáng, đi mất khoảng 3 tiếng, còn bây giờ đã 1 giờ chiều. Mai chưa nhận tin gì từ anh.",
@@ -7945,7 +7945,7 @@
             "料理[りょうり]が とても おいしいそうだったよ。"
           ],
           "answer": "料理[りょうり]が とても おいしいそうだよ。",
-          "cueVi": "Kể lại lời người khác về tính từ い: giữ nguyên い rồi thêm そうです (おいしいそうだよ). おいしそうだよ (bài 43) là nhìn món ăn thấy \"trông ngon\", còn anh Tanaka chưa hề nhìn thấy. そうです kể tin không đổi thành quá khứ そうだった."
+          "cueVi": "Kể lại lời người khác về tính từ い: giữ nguyên い rồi thêm そうです (おいしいそうだよ). おいしそうだよ (bài 43) là \"có vẻ ngon\", ấn tượng của chính người nói, còn ở đây anh Tanaka chỉ kể lại lời bạn. そうです kể tin không đổi thành quá khứ そうだった."
         }
       ],
       "review": {

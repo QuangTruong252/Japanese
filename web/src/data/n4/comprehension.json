@@ -6334,12 +6334,12 @@
         "futago"
       ],
       "origin": "reuse",
-      "from": "dialogue:l38-futago#2-6",
+      "from": "dialogue:l38-futago#1-6",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l38-futago",
-        "from": 2,
+        "from": 1,
         "to": 6
       },
       "questionVi": "Trong ba người sau, ai là người hay nói lớn tiếng?",
@@ -7880,7 +7880,7 @@
           {
             "speaker": "mai",
             "jp": "はい、 おかげさまで。 きのう 森[もり]先生[せんせい]が お見舞[みま]いに 来[き]て くださいました。",
-            "vi": "Vâng, nhờ trời em khỏi rồi ạ. Hôm qua thầy Mori đến thăm em."
+            "vi": "Vâng, em khỏi rồi ạ, cảm ơn chị. Hôm qua thầy Mori đến thăm em."
           },
           {
             "speaker": "ookawa",
@@ -8151,12 +8151,12 @@
         "kappumen"
       ],
       "origin": "reuse",
-      "from": "dialogue:l42-oyu#5-6",
+      "from": "dialogue:l42-oyu#1-6",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l42-oyu",
-        "from": 5,
+        "from": 1,
         "to": 6
       },
       "questionVi": "Chị Ookawa đang đun nước sôi để làm gì?",
@@ -9196,7 +9196,7 @@
           {
             "speaker": "mai",
             "jp": "はい、 係員[かかりいん]に 聞[き]きました。 今[いま] ほかの 人[ひと]が 借[か]りて いますが、 あした 返[かえ]す はずだと 言[い]って いました。",
-            "vi": "Có ạ, em đã hỏi nhân viên phụ trách. Hiện người khác đang mượn, nhưng họ nói chắc chắn ngày mai sẽ trả."
+            "vi": "Có ạ, em đã hỏi nhân viên phụ trách. Hiện người khác đang mượn, nhưng nhân viên nói hẳn là ngày mai người đó sẽ trả."
           },
           {
             "speaker": "mori",
@@ -9392,12 +9392,12 @@
       ],
       "vocabIds": [],
       "origin": "reuse",
-      "from": "dialogue:l47-nagaiki#4-6",
+      "from": "dialogue:l47-nagaiki#1-6",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l47-nagaiki",
-        "from": 4,
+        "from": 1,
         "to": 6
       },
       "questionVi": "Bà của Mai hiện nay bao nhiêu tuổi?",
@@ -9771,7 +9771,7 @@
         "from": 1,
         "to": 6
       },
-      "questionVi": "Chị gái của chị Ookawa KHÔNG cho hai đứa trẻ làm việc nào?",
+      "questionVi": "Hai đứa con của chị gái chị Ookawa hiện KHÔNG làm việc nào?",
       "options": [
         {
           "id": "a",
@@ -9790,7 +9790,7 @@
         }
       ],
       "answerId": "b",
-      "explanationVi": "塾[じゅく]には 行[い]かせて いません: không cho đi học thêm. Học bơi và dọn phòng thì hai bé vẫn làm.",
+      "explanationVi": "塾[じゅく]には 行[い]かせて いません: chị ấy không cho con đi học thêm. Học bơi và dọn phòng thì hai bé vẫn làm.",
       "review": {
         "by": "claude-opus-5-6",
         "at": "2026-12-29",

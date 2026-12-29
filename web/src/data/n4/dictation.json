@@ -7437,8 +7437,8 @@
       "grammarId": "hazu-desu",
       "exampleIndex": 0,
       "jp": "書類[しょるい]は 今週[こんしゅう] 届[とど]く はずです。",
-      "vi": "Giấy tờ chắc chắn tuần này sẽ đến.",
-      "grammarSnapshot": "7a19d5308d84c2e879690a418f8582d1bc4b1b86abb4391687977d14e5d63d27",
+      "vi": "Giấy tờ hẳn là tuần này sẽ đến.",
+      "grammarSnapshot": "ccc0b4ac4d082904fe8304edb137e04e1cdff6a2b1d5768f583eb8514eb5c8b5",
       "vocabulary": [
         "29:shorui",
         "5:konshuu",
