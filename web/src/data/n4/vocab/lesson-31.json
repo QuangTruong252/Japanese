@@ -574,6 +574,14 @@
         "translation": {
           "vi": "Con anh chị mấy tuổi rồi ạ?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parent-with-child-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ và con nhỏ."
+        }
       }
     },
     {

@@ -216,6 +216,14 @@
         "translation": {
           "vi": "Cái cặp này nhẹ mà bền."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sturdy-suitcase-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai đứng lên chiếc va li chắc chắn."
+        }
       }
     },
     {
@@ -232,6 +240,14 @@
         "kana": "えきの ちかくの アパートに すんで います。",
         "translation": {
           "vi": "Tôi sống ở căn hộ nhỏ gần ga."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/apartment-flat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Khu căn hộ."
         }
       }
     },
@@ -329,6 +345,14 @@
         "translation": {
           "vi": "Việc học của con cái tốn kém."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/teaching-children-education-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô giáo dạy hai em nhỏ học bài."
+        }
       }
     },
     {
@@ -401,6 +425,14 @@
         "translation": {
           "vi": "Tôi học luật ở đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/law-gavel-scales-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Búa tòa án, cán cân và sách luật."
+        }
       }
     },
     {
@@ -437,6 +469,14 @@
         "translation": {
           "vi": "Hòa bình là quan trọng nhất."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/peace-dove-children-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chim bồ câu trắng bay trên các em nhỏ nắm tay nhau."
+        }
       }
     },
     {
@@ -472,6 +512,14 @@
         "kana": "あねは だいがくいんの ろんぶんを かいて います。",
         "translation": {
           "vi": "Chị tôi đang viết luận văn cao học."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bound-thesis-writing-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai viết luận văn bên chồng sách tham khảo."
         }
       }
     },
@@ -738,6 +786,14 @@
         "translation": {
           "vi": "Đo nhiệt độ bằng nhiệt kế."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/clinical-thermometer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái cầm nhiệt kế đo cho em nhỏ bị sốt."
+        }
       }
     },
     {
@@ -757,6 +813,14 @@
         "kana": "なぜ べんごしに なりたいんですか。",
         "translation": {
           "vi": "Tại sao bạn muốn làm luật sư?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/asking-why-rainbow-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hỏi tại sao."
         }
       }
     },
@@ -824,6 +888,14 @@
         "kana": "ケーキを はんぶん たべました。",
         "translation": {
           "vi": "Tôi ăn nửa cái bánh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/half-of-apple-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Quả táo bổ đôi thành hai nửa."
         }
       }
     },
@@ -976,6 +1048,14 @@
         "translation": {
           "vi": "Chúng tôi đã khảo sát thị trường ở Mỹ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/street-survey-clipboard-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhân viên cầm bảng hỏi khảo sát người đi mua sắm."
+        }
       }
     },
     {
@@ -1009,6 +1089,14 @@
         "kana": "たまごを わって、 まぜてください。",
         "translation": {
           "vi": "Hãy đập trứng rồi trộn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/breaking-plate-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái làm vỡ chiếc đĩa."
         }
       }
     },

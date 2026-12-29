@@ -443,6 +443,14 @@
         "translation": {
           "vi": "Tôi nghe thủ tướng phát biểu trên thời sự."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/prime-minister-press-podium-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thủ tướng phát biểu trước các phóng viên."
+        }
       }
     },
     {
@@ -642,6 +650,14 @@
         "translation": {
           "vi": "Nơi tổ chức ở trước nhà ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/event-hall-rows-of-chairs-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hội trường với nhiều hàng ghế và sân khấu."
+        }
       }
     },
     {
@@ -823,6 +839,14 @@
         "translation": {
           "vi": "Ngày mai tôi sẽ đến chỗ thầy ạ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/visiting-teacher-home-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai mang quà đến thăm nhà người lớn tuổi."
+        }
       }
     },
     {
@@ -921,6 +945,14 @@
         "kana": "おとなは せんえんです。",
         "translation": {
           "vi": "Người lớn 1.000 yên."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/adult-beside-child-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái trưởng thành đứng cạnh một em nhỏ."
         }
       }
     },
@@ -1079,6 +1111,14 @@
         "kana": "これは でんとうてきな おまつりです。",
         "translation": {
           "vi": "Đây là lễ hội truyền thống."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/traditional-craft-kimono-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Kimono, ô giấy, quạt và bát sơn mài truyền thống."
         }
       }
     }

@@ -70,6 +70,14 @@
         "translation": {
           "vi": "7 giờ bố tôi về."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/arriving-home-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Về đến nhà."
+        }
       }
     },
     {
@@ -278,6 +286,14 @@
         "translation": {
           "vi": "Người hàng xóm đang vắng nhà."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/nobody-home-doorbell-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người giao hàng bấm chuông nhưng không ai ở nhà."
+        }
       }
     },
     {
@@ -321,6 +337,14 @@
         "kana": "かじの げんいんは たばこでした。",
         "translation": {
           "vi": "Nguyên nhân vụ cháy là thuốc lá."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cause-and-effect-fever-clinic-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nguyên nhân và kết quả."
         }
       }
     },
@@ -521,6 +545,14 @@
         "translation": {
           "vi": "Tôi đang trên đường đến chỗ bạn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/staff-on-the-way-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thợ sửa đang trên đường tới nhà khách."
+        }
       }
     },
     {
@@ -537,6 +569,14 @@
         "kana": "たからくじが あたりました。 きょうは ついて います。",
         "translation": {
           "vi": "Tôi trúng xổ số. Hôm nay may thật."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lucky-four-leaf-clover-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai gặp may, tìm thấy cỏ bốn lá."
         }
       }
     },
@@ -555,6 +595,14 @@
         "kana": "ゆかに ほんが おちました。",
         "translation": {
           "vi": "Quyển sách rơi xuống sàn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wooden-floor-mop-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sàn nhà bằng gỗ sáng bóng."
         }
       }
     },
@@ -663,6 +711,14 @@
         "kana": "なまえを じゅんばんに よびます。",
         "translation": {
           "vi": "Tôi sẽ gọi tên lần lượt."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/taking-turns-slide-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Các em nhỏ xếp hàng lần lượt chơi cầu trượt."
         }
       }
     },

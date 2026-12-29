@@ -945,6 +945,14 @@
       },
       "notes": {
         "vi": "Cùng nghĩa với 今晩[こんばん] (bài 4), hai từ thường thay nhau được. Lời chào buổi tối là こんばんは."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/night-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Trời đêm."
+        }
       }
     },
     {
@@ -1151,6 +1159,14 @@
         "kana": "ははは おうしざです。",
         "translation": {
           "vi": "Mẹ tôi cung Kim Ngưu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/taurus-constellation-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người ngắm chòm sao Kim Ngưu trên trời đêm."
         }
       }
     },

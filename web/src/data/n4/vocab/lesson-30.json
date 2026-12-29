@@ -1028,6 +1028,14 @@
         "translation": {
           "vi": "Chị tôi đang sống ở nước ngoài."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/daily-life-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Căn phòng sinh hoạt hằng ngày."
+        }
       }
     },
     {

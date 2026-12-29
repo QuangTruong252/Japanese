@@ -251,6 +251,14 @@
         "translation": {
           "vi": "Thị trấn này ban đêm cũng an toàn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/child-safe-car-seat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em bé thắt dây an toàn trên ghế ô tô."
+        }
       }
     },
     {
@@ -268,6 +276,14 @@
         "kana": "この コーヒーは こいです。",
         "translation": {
           "vi": "Cà phê này đậm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/strong-dark-tea-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cốc trà đậm màu."
         }
       }
     },
@@ -287,6 +303,14 @@
         "translation": {
           "vi": "Vị nhạt nên tôi cho thêm muối."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/weak-pale-tea-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cốc trà loãng, màu nhạt."
+        }
       }
     },
     {
@@ -304,6 +328,14 @@
         "kana": "あつい じしょは おもいです。",
         "translation": {
           "vi": "Từ điển dày thì nặng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/very-thick-book-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cuốn sách rất dày bên cuốn sổ mỏng."
         }
       }
     },
@@ -323,6 +355,14 @@
         "translation": {
           "vi": "Tôi viết tên bằng bút nét to."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thick-tree-trunk-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người ôm không hết thân cây to."
+        }
       }
     },
     {
@@ -340,6 +380,14 @@
         "kana": "この はこに ほそい ひもを かけてください。",
         "translation": {
           "vi": "Hãy buộc sợi dây mảnh vào cái hộp này."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thin-slender-branch-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cành cây nhỏ mảnh kẹp giữa hai ngón tay."
         }
       }
     },
@@ -702,6 +750,14 @@
         "kana": "なつなので、 ショートに しました。",
         "translation": {
           "vi": "Mùa hè nên tôi cắt tóc ngắn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/short-hair-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Kiểu tóc ngắn."
         }
       }
     },

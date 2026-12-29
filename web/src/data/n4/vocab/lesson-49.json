@@ -370,6 +370,14 @@
         "translation": {
           "vi": "Nghe nói vợ giám đốc là cô giáo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wife-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người vợ."
+        }
       }
     },
     {
@@ -555,6 +563,14 @@
         "kana": "あねは いがくぶの がくせいです。",
         "translation": {
           "vi": "Chị tôi là sinh viên khoa Y."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/medical-study-anatomy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sinh viên y học bài với mô hình cơ thể người."
         }
       }
     },

@@ -112,6 +112,14 @@
         "translation": {
           "vi": "Tôi xem lại giờ một lần nữa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/double-checking-list-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái kiểm tra lại hành lý theo danh sách."
+        }
       }
     },
     {
@@ -566,6 +574,14 @@
         "translation": {
           "vi": "Tôi đã dự cuộc thi hùng biện."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/speech-contest-stage-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thí sinh trên sân khấu trước ba giám khảo."
+        }
       }
     },
     {
@@ -584,6 +600,14 @@
         "translation": {
           "vi": "Ghi địa chỉ ở mặt trước phong bì."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/front-of-tshirt-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mặt trước chiếc áo có hình quả táo."
+        }
       }
     },
     {
@@ -601,6 +625,14 @@
         "kana": "かみの うらにも かいてください。",
         "translation": {
           "vi": "Hãy viết cả vào mặt sau tờ giấy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/back-side-of-card-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bàn tay lật tấm thẻ, thấy mặt sau."
         }
       }
     },
@@ -714,6 +746,14 @@
         "translation": {
           "vi": "Tôi đã đo độ dài cây cầu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/measuring-length-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đo chiều dài tấm gỗ bằng thước dây."
+        }
       }
     },
     {
@@ -731,6 +771,14 @@
         "kana": "にもつの おもさは ごキロです。",
         "translation": {
           "vi": "Hành lý nặng 5 cân."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/weighing-parcel-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cân trọng lượng của gói hàng."
         }
       }
     },
@@ -750,6 +798,14 @@
         "translation": {
           "vi": "Bạn có biết ngọn núi này cao bao nhiêu không?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/measuring-height-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đo chiều cao."
+        }
       }
     },
     {
@@ -767,6 +823,14 @@
         "kana": "はこの おおきさは このくらいです。",
         "translation": {
           "vi": "Cái hộp cỡ chừng này."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/boxes-three-sizes-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ba chiếc hộp giống nhau có ba kích cỡ."
         }
       }
     },
@@ -807,6 +871,14 @@
       },
       "notes": {
         "vi": "Âm đổi theo số: 一本[いっぽん], 三本[さんぼん], 六本[ろっぽん], 八本[はっぽん], 十本[じゅっぽん]; hỏi là 何本[なんぼん]."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/three-long-pencils-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bút chì, chai và ô, những vật dài."
+        }
       }
     },
     {
@@ -828,6 +900,14 @@
       },
       "notes": {
         "vi": "Âm đổi theo số: 一杯[いっぱい], 三杯[さんばい], 六杯[ろっぱい], 八杯[はっぱい], 十杯[じゅっぱい]; hỏi là 何杯[なんばい]."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/three-cups-of-tea-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ba cốc trà đầy trên khay."
+        }
       }
     },
     {
@@ -916,6 +996,14 @@
         "translation": {
           "vi": "Cảng Nagasaki rất đẹp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/nagasaki-harbor-hill-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ngôi nhà trên đồi nhìn xuống cảng Nagasaki."
+        }
       }
     },
     {
@@ -933,6 +1021,14 @@
         "kana": "せんだいは みどりが おおい まちです。",
         "translation": {
           "vi": "Sendai là thành phố nhiều cây xanh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/sendai-tanabata-streamers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Dải giấy màu lễ Tanabata ở Sendai."
         }
       }
     },
@@ -993,6 +1089,14 @@
         "kana": "あした かんじの テストが あります。",
         "translation": {
           "vi": "Mai có bài kiểm tra chữ Hán."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/taking-a-test-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Học sinh làm bài kiểm tra trong lớp."
         }
       }
     },
@@ -1064,6 +1168,14 @@
         "kana": "むかし、 この まちで おおきな じけんが ありました。",
         "translation": {
           "vi": "Ngày xưa thị trấn này xảy ra vụ án lớn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/detective-at-scene-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thám tử soi dấu chân ở hiện trường."
         }
       }
     },
@@ -1204,6 +1316,14 @@
         "translation": {
           "vi": "Tôi sống ở nơi cách xa nhà ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/boat-leaving-shore-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con thuyền rời xa bến, hai người vẫy tay."
+        }
       }
     },
     {
@@ -1299,6 +1419,14 @@
         "kana": "しらない おとこが たって いました。",
         "translation": {
           "vi": "Có người đàn ông lạ đứng ở đó."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/man-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông."
         }
       }
     },

@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Sinh viên nước ngoài đã tăng lên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/increasing-rabbits-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Số thỏ tăng dần từ một con lên rất nhiều con."
+        }
       }
     },
     {
@@ -61,6 +69,14 @@
         "kana": "むらの ひとが へって います。",
         "translation": {
           "vi": "Người trong làng đang ít đi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/decreasing-fish-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Số cá giảm dần từ nhiều con còn một con."
         }
       }
     },
@@ -96,6 +112,14 @@
         "translation": {
           "vi": "Giá ga đã tăng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/price-going-up-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Giá rau tăng, chồng xu cao dần."
+        }
       }
     },
     {
@@ -129,6 +153,14 @@
         "kana": "やさいの ねだんが さがりました。",
         "translation": {
           "vi": "Giá rau đã giảm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/price-going-down-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Giá rau giảm, chồng xu thấp dần."
         }
       }
     },
@@ -348,6 +380,14 @@
         "kana": "この いすは らくです。",
         "translation": {
           "vi": "Cái ghế này ngồi thoải mái."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/relaxed-easy-armchair-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai thảnh thơi ngồi ghế, máy tự hút bụi."
         }
       }
     },
@@ -572,6 +612,14 @@
         "translation": {
           "vi": "Tôi đã giải thích lý do đến muộn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/reason-cause-arrow-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lý do dẫn tới kết quả."
+        }
       }
     },
     {
@@ -641,6 +689,14 @@
         "kana": "ふたりは りょこうで しりあいました。",
         "translation": {
           "vi": "Hai người quen nhau trong chuyến du lịch."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/getting-acquainted-party-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người mới quen bắt tay nhau ở bữa tiệc."
         }
       }
     }

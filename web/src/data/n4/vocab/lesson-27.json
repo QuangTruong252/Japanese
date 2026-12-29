@@ -346,6 +346,14 @@
         "translation": {
           "vi": "Xin hãy nói to hơn một chút."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/calling-voice-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái khum tay gọi to, tiếng phát ra từ miệng."
+        }
       }
     },
     {
@@ -440,6 +448,14 @@
         "kana": "スーツを クリーニングに だしました。",
         "translation": {
           "vi": "Tôi đã đem bộ vest đi giặt là."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dry-cleaning-shop-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Áo sơ mi và bộ vest đã giặt là, treo trong bao nhựa ở tiệm."
         }
       }
     },
@@ -864,6 +880,14 @@
         "translation": {
           "vi": "Cái bánh này có hình bông hoa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/basic-shapes-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bốn khối gỗ hình tròn, tam giác, vuông và ngôi sao."
+        }
       }
     },
     {
@@ -1067,6 +1091,14 @@
         "kana": "むかし、 ここに おおきい てらが ありました。",
         "translation": {
           "vi": "Ngày xưa ở đây có một ngôi chùa lớn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/long-ago-village-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ông bà mặc kimono xưa trước ngôi nhà mái tranh."
         }
       }
     },

@@ -154,6 +154,14 @@
         "translation": {
           "vi": "Tôi uống thuốc và khỏi cảm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/recovered-from-illness-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái đã khỏi bệnh, vui vẻ vươn vai bên giường."
+        }
       }
     },
     {
@@ -267,6 +275,14 @@
         "translation": {
           "vi": "Bên kia sông có công viên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/island-on-far-side-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái chỉ sang hòn đảo phía bên kia mặt nước."
+        }
       }
     },
     {
@@ -336,6 +352,14 @@
         "kana": "きんじょの ひとは みんな しんせつです。",
         "translation": {
           "vi": "Người trong xóm ai cũng tốt bụng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/neighbors-greeting-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người hàng xóm chào nhau qua hàng rào."
         }
       }
     },
@@ -446,6 +470,14 @@
         "translation": {
           "vi": "Tôi có ít dịp nói chuyện với người Nhật."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/open-door-opportunity-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cánh cửa mở ra cơ hội."
+        }
       }
     },
     {
@@ -481,6 +513,14 @@
         "kana": "カレンダーの たんじょうびに まるを つけました。",
         "translation": {
           "vi": "Tôi khoanh tròn ngày sinh nhật trên lịch."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mark-with-circle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Dấu khoanh tròn."
         }
       }
     },

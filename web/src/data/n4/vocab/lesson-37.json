@@ -499,6 +499,14 @@
         "translation": {
           "vi": "Họ đã phát hiện ra một ngôi sao mới."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/discovering-dinosaur-bone-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai bạn trẻ phát hiện hộp sọ khủng long."
+        }
       }
     },
     {
@@ -598,6 +606,14 @@
         "translation": {
           "vi": "Nguyên liệu của bánh mì là lúa mì."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wheat-into-bread-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lúa mì và bột là nguyên liệu làm bánh mì."
+        }
       }
     },
     {
@@ -639,6 +655,14 @@
         "kana": "にちようびは デートの やくそくが あります。",
         "translation": {
           "vi": "Chủ nhật tôi có hẹn đi chơi với người yêu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cafe-date-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đôi bạn trẻ hẹn hò ở quán cà phê."
         }
       }
     },
@@ -712,6 +736,14 @@
         "kana": "えいごは せかいじゅうで つかわれて います。",
         "translation": {
           "vi": "Tiếng Anh được dùng khắp thế giới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/people-around-the-globe-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người nhiều nước đứng quanh quả địa cầu."
         }
       }
     },
@@ -803,6 +835,14 @@
         "translation": {
           "vi": "Tôi muốn dự Olympic."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/athletes-medal-podium-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ba vận động viên đeo huy chương trên bục, sau là ngọn đuốc."
+        }
       }
     },
     {
@@ -819,6 +859,14 @@
         "kana": "ワールドカップは なんねんに ありますか。",
         "translation": {
           "vi": "World Cup tổ chức vào năm nào?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/football-gold-trophy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đội bóng nâng cúp vàng trên sân."
         }
       }
     },
@@ -890,6 +938,14 @@
         "translation": {
           "vi": "Tôi đã xem kimono thời Edo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/edo-period-street-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đường phố thời Edo có samurai và người gánh hàng."
+        }
       }
     },
     {
@@ -906,6 +962,14 @@
         "kana": "ロシアの ふゆは とても さむいです。",
         "translation": {
           "vi": "Mùa đông ở Nga rất lạnh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/onion-dome-cathedral-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhà thờ mái vòm củ hành ở Nga trong tuyết."
         }
       }
     },
@@ -1038,6 +1102,14 @@
         "translation": {
           "vi": "Tôi được tặng chiếc đồng hồ màu vàng kim."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gold-colored-paint-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai vẽ một nét sơn màu vàng kim."
+        }
       }
     },
     {
@@ -1117,6 +1189,14 @@
         "translation": {
           "vi": "Từ trên núi nhìn thấy cảnh đẹp."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/beautiful-lake-view-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đứng ngắm hồ nước và núi rất đẹp."
+        }
       }
     },
     {
@@ -1134,6 +1214,14 @@
         "kana": "ごうかな ホテルに とまりました。",
         "translation": {
           "vi": "Tôi đã ở một khách sạn sang trọng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/luxurious-banquet-hall-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sảnh tiệc sang trọng có đèn chùm pha lê."
         }
       }
     },
@@ -1278,6 +1366,14 @@
         "translation": {
           "vi": "Tôi đi du lịch với các bạn cùng làm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/teammates-huddle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bốn người cùng nhóm chồng tay lên nhau."
+        }
       }
     },
     {
@@ -1329,6 +1425,14 @@
         "kana": "いもうとは いっしょうけんめい べんきょうして います。",
         "translation": {
           "vi": "Em gái tôi đang học hết sức mình."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/studying-very-hard-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai học hết sức đến khuya."
         }
       }
     },
@@ -1391,6 +1495,14 @@
         "translation": {
           "vi": "Đền Toshogu ở Nikko có từ thời Edo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/ornate-shrine-gate-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cổng đền Toshogu chạm khắc lộng lẫy."
+        }
       }
     },
     {
@@ -1408,6 +1520,14 @@
         "kana": "ひだりじんごろうは えどじだいの ゆうめいな ひとです。",
         "translation": {
           "vi": "Hidari Jingorou là người nổi tiếng thời Edo."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/wood-carver-sleeping-cat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người thợ xưa chạm khắc con mèo đang ngủ."
         }
       }
     },

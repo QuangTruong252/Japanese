@@ -255,6 +255,14 @@
         "translation": {
           "vi": "Mai là một sinh viên chăm chỉ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/diligent-student-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng sinh viên ngồi ngay ngắn, chăm chú ghi bài."
+        }
       }
     },
     {
@@ -428,6 +436,14 @@
         "translation": {
           "vi": "Anh tôi rất khỏe."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/physical-strength-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai khỏe nâng tạ nặng qua đầu."
+        }
       }
     },
     {
@@ -467,6 +483,14 @@
         "translation": {
           "vi": "Bạn thích màu nào?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/paint-colors-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bảng màu vẽ có nhiều màu khác nhau."
+        }
       }
     },
     {
@@ -484,6 +508,14 @@
         "kana": "ははの りょうりの あじが いちばん すきです。",
         "translation": {
           "vi": "Tôi thích nhất hương vị món mẹ nấu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tasting-flavor-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái nếm thử vị món đang nấu."
         }
       }
     },
@@ -528,6 +560,14 @@
         "translation": {
           "vi": "Cửa hàng này có nhiều hàng tốt."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/goods-on-shelf-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Kệ cửa hàng bày nhiều món hàng."
+        }
       }
     },
     {
@@ -546,6 +586,14 @@
         "translation": {
           "vi": "Giá của máy ảnh này là bao nhiêu?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/blank-price-tag-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ấm trà để bán có buộc thẻ giá, bên cạnh là vài đồng xu."
+        }
       }
     },
     {
@@ -563,6 +611,14 @@
         "kana": "こんげつの きゅうりょうで くつを かいます。",
         "translation": {
           "vi": "Tôi sẽ mua giày bằng tiền lương tháng này."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/salary-payday-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhân viên vui vẻ nhận phong bì lương."
         }
       }
     },
@@ -648,6 +704,14 @@
         "kana": "にほんの ドラマを みて、 ことばを おぼえました。",
         "translation": {
           "vi": "Tôi học từ mới nhờ xem phim truyền hình Nhật."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/watching-tv-drama-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái xem phim truyền hình trên ti vi."
         }
       }
     },
@@ -787,6 +851,14 @@
         "translation": {
           "vi": "Con trai tôi học kinh tế ở đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parents-and-son-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ đứng sau cậu con trai."
+        }
       }
     },
     {
@@ -804,6 +876,14 @@
         "kana": "むすこさんは おげんきですか。",
         "translation": {
           "vi": "Con trai chị có khỏe không?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parents-and-son-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ đứng sau cậu con trai."
         }
       }
     },
@@ -823,6 +903,14 @@
         "translation": {
           "vi": "Con gái tôi đang học piano."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parents-and-daughter-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ đứng sau cô con gái."
+        }
       }
     },
     {
@@ -840,6 +928,14 @@
         "kana": "ぶちょうの むすめさんは いしゃです。",
         "translation": {
           "vi": "Con gái của trưởng ban là bác sĩ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parents-and-daughter-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ đứng sau cô con gái."
         }
       }
     },
@@ -966,6 +1062,14 @@
         "translation": {
           "vi": "Tôi muốn luyện hội thoại tiếng Nhật."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/two-people-conversation-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người đang trò chuyện với nhau."
+        }
       }
     },
     {
@@ -1003,6 +1107,14 @@
         "kana": "うけつけの まえに おしらせが あります。",
         "translation": {
           "vi": "Trước quầy lễ tân có thông báo."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/notice-board-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đi đường dừng xem bảng thông báo."
         }
       }
     },
@@ -1181,6 +1293,14 @@
         "kana": "らいげつ だいがくで おおきい イベントが あります。",
         "translation": {
           "vi": "Tháng sau ở trường đại học có một sự kiện lớn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/outdoor-event-stage-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sự kiện ngoài trời có sân khấu và khán giả."
         }
       }
     }

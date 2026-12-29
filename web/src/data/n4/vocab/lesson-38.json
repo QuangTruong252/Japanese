@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Mẹ tôi trồng rau trong vườn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/raising-seedling-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái tưới cây, cây lớn dần từ mầm đến lúc ra hoa."
+        }
       }
     },
     {
@@ -277,6 +285,14 @@
         "translation": {
           "vi": "Sáng sớm đi dạo thật dễ chịu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/refreshing-breeze-stretch-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái vươn vai trên đồi cỏ, thấy thật dễ chịu."
+        }
       }
     },
     {
@@ -294,6 +310,14 @@
         "kana": "くつに みずが はいりました。 きもちが わるいです。",
         "translation": {
           "vi": "Nước vào giày, khó chịu quá."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/feeling-nauseous-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai mặt tái xanh, ôm bụng buồn nôn."
         }
       }
     },
@@ -316,6 +340,14 @@
         "translation": {
           "vi": "Xin đừng nói to."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/large-bag-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chiếc túi to."
+        }
       }
     },
     {
@@ -333,6 +365,14 @@
         "kana": "こうえんに ちいさな いけが あります。",
         "translation": {
           "vi": "Trong công viên có cái ao nhỏ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/small-bag-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chiếc túi nhỏ."
         }
       }
     },
@@ -550,6 +590,14 @@
         "kana": "まいあさ あるくのが わたしの しゅうかんです。",
         "translation": {
           "vi": "Đi bộ mỗi sáng là thói quen của tôi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/morning-habit-toothbrush-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cậu bé đánh răng mỗi sáng."
         }
       }
     },
@@ -997,6 +1045,14 @@
         "translation": {
           "vi": "Thầy Mori là người thầy hiền."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kind-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người tốt bụng giúp người khác."
+        }
       }
     },
     {
@@ -1127,6 +1183,14 @@
         "kana": "ここに ねんれいを かいてください。",
         "translation": {
           "vi": "Hãy ghi tuổi vào đây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/age-candles-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nến sinh nhật chỉ tuổi."
         }
       }
     },

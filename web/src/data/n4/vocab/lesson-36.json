@@ -531,6 +531,14 @@
         "translation": {
           "vi": "Mời quý khách đi lối này."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/shop-clerk-assisting-customer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhân viên tiếp khách ở cửa hàng."
+        }
       }
     },
     {
@@ -678,6 +686,14 @@
         "kana": "とおくに やまが みえます。",
         "translation": {
           "vi": "Đằng xa nhìn thấy núi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/distance-far-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nơi ở đằng xa."
         }
       }
     },

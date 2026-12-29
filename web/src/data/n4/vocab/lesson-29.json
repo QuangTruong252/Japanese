@@ -506,6 +506,14 @@
         "translation": {
           "vi": "Tôi đã gọi nhầm số điện thoại."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mismatched-shoes-mistake-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai giật mình vì đi nhầm hai chiếc giày khác nhau."
+        }
       }
     },
     {
@@ -979,6 +987,14 @@
         "kana": "きのう ともだちから メールの へんじが きました。",
         "translation": {
           "vi": "Hôm qua bạn tôi đã trả lời thư."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/writing-reply-letter-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái đọc thư và viết thư trả lời."
         }
       }
     },

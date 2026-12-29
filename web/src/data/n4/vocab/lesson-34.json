@@ -408,6 +408,14 @@
         "translation": {
           "vi": "Tôi vẽ sơ đồ để chỉ đường ra ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/assembly-diagram-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tờ sơ đồ lắp ghế."
+        }
       }
     },
     {
@@ -425,6 +433,14 @@
         "kana": "かみに ながい せんを かきました。",
         "translation": {
           "vi": "Tôi vẽ một đường dài lên giấy."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/drawing-line-with-ruler-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai kẻ một đường thẳng bằng thước."
         }
       }
     },
@@ -980,6 +996,14 @@
         "translation": {
           "vi": "Tôi đã mua 200 gam thịt."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/weighing-flour-scale-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cân nhà bếp đang cân bột."
+        }
       }
     },
     {
@@ -1041,6 +1065,14 @@
         "translation": {
           "vi": "Tôi ăn một phần tư quả táo."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/quarter-of-cake-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chiếc bánh chia bốn phần, một phần được tách ra."
+        }
       }
     },
     {
@@ -1059,6 +1091,14 @@
         "translation": {
           "vi": "Xì dầu và đường đều là gia vị."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/seasoning-bottles-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Các lọ gia vị: nước tương, muối, đường, giấm."
+        }
       }
     },
     {
@@ -1076,6 +1116,14 @@
         "kana": "にくを てきとうな おおきさに きってください。",
         "translation": {
           "vi": "Hãy cắt thịt thành miếng vừa ăn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cutting-into-pieces-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người cắt rau củ thành miếng vừa ăn."
         }
       }
     },
