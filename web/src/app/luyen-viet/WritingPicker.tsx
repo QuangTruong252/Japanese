@@ -355,7 +355,7 @@ export function WritingPicker({ kanjiGroups }: { kanjiGroups: KanjiGroup[] }) {
                               </span>
                               <span
                                 className={cn(
-                                  'mt-1 max-w-full truncate text-xs font-medium uppercase leading-tight',
+                                  'mt-1 max-w-full text-center text-xs font-medium uppercase leading-tight',
                                   !on && 'text-muted-foreground',
                                 )}
                               >

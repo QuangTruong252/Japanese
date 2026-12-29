@@ -11,7 +11,7 @@ câu **có sẵn** trong dữ liệu. Không câu nào được tạo, sửa hay
 | Đã học đến | Câu đủ điều kiện |
 |---|---:|
 | Bài 1 | 39 |
-| Bài 5 | 288 |
+| Bài 5 | 289 |
 | Bài 10 | 593 |
 | Bài 15 | 859 |
 | Bài 25 | 1266 |
