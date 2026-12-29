@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { KanjiData } from '../types/lookup.ts';
-import { matchKanjiQuery, filterKanjiWithQuery } from './kanji-filter.ts';
+import { matchKanjiQuery, filterKanjiWithQuery, kanjiQueryRank } from './kanji-filter.ts';
 
 const mockKanjiList: KanjiData[] = [
   {
@@ -122,4 +122,12 @@ test('Dữ liệu thật: tìm theo âm Hán Việt, khớp đúng âm được 
   assert.equal(noAccent[0]?.character, '人');
   assert.ok(noAccent.some((k) => k.character === '早'), 'khớp một phần (nhanh) vẫn còn, chỉ xếp sau');
   assert.equal(filterKanjiWithQuery(ALL_KANJI, { query: 'NHẬT' })[0]?.character, '日');
+});
+
+test('kanjiQueryRank puts a kanji with two Hán Việt readings first for either reading', () => {
+  const long = { ...mockKanjiList[0]!, character: '長', hanviet: 'TRƯỜNG, TRƯỞNG', meanings: { vi: ['dài'], en: ['long'] } };
+  assert.equal(kanjiQueryRank(long, 'trưởng'), 0);
+  assert.equal(kanjiQueryRank(long, 'trường'), 0);
+  assert.equal(kanjiQueryRank(long, 'truong'), 1);
+  assert.equal(kanjiQueryRank(long, 'dai'), 2);
 });

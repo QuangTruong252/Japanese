@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Info } from 'lucide-react';
 import type { ReferenceDocument, TableCell } from '@/types/lookup';
 import { Furigana } from '@/components/Furigana';
+import { MixedText } from '@/components/MixedText';
 import { BackLink, BookSpread, Ribbon, SectionHeader } from '@/components/PaperKit';
 import { cn } from '@/lib/utils';
 
@@ -22,7 +23,7 @@ function RenderCellContent({ cell }: { cell: TableCell }) {
     const text = cell.vi || cell.en || '';
     if (!text) return null;
     if (text.includes('[') && text.includes(']')) {
-      return <Furigana text={text} className="text-foreground" />;
+      return <MixedText text={text} />;
     }
     const isJp = JAPANESE_CHAR_REGEX.test(text);
     return <span className={cn(isJp && 'font-jp font-medium whitespace-nowrap md:text-lg')}>{text}</span>;
@@ -37,7 +38,7 @@ function ReferenceSections({ doc }: { doc: ReferenceDocument }) {
       {doc.sections.map((section, sIdx) => (
         <section key={section.id || sIdx} className="space-y-3">
           {doc.sections.length > 1 && section.title.vi && (
-            <SectionHeader id={`section-${section.id || sIdx}`} title={section.title.vi} />
+            <SectionHeader id={`section-${section.id || sIdx}`} title={<MixedText text={section.title.vi} />} />
           )}
 
           {section.tables.map((table, tIdx) => (
@@ -60,7 +61,7 @@ function ReferenceSections({ doc }: { doc: ReferenceDocument }) {
                       }
                       return (
                         <th key={hIdx} scope="col" className={cn('whitespace-nowrap px-3.5 py-3', hIdx === 0 && 'min-w-30')}>
-                          {h.vi}
+                          <MixedText text={h.vi} />
                         </th>
                       );
                     })}
@@ -90,7 +91,7 @@ function ReferenceSections({ doc }: { doc: ReferenceDocument }) {
           {section.note?.vi && (
             <p className="flex items-start gap-2 text-sm text-muted-foreground">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              <span>{section.note.vi}</span>
+              <span><MixedText text={section.note.vi} /></span>
             </p>
           )}
         </section>

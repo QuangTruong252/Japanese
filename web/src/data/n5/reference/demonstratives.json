@@ -84,7 +84,7 @@
             [
               {
                 "en": "Place / direction (informal)",
-                "vi": "Người (thân mật)"
+                "vi": "Hướng / Nơi chốn (thân mật)"
               },
               "こっち",
               "そっち",
@@ -94,7 +94,7 @@
             [
               {
                 "en": "Person",
-                "vi": "Người (lịch sự)"
+                "vi": "Người"
               },
               "この 人[ひと]",
               "その 人[ひと]",
@@ -104,7 +104,7 @@
             [
               {
                 "en": "Person (polite)",
-                "vi": "Tính chất (+ danh từ)"
+                "vi": "Người (lịch sự)"
               },
               "この 方[かた]",
               "その 方[かた]",
@@ -116,7 +116,7 @@
       ],
       "note": {
         "en": "これ・それ・あれ stand alone, like a noun. この・その・あの never stand alone: they always accompany a noun.",
-        "vi": "こ (gần người nói), そ (gần người nghe), あ (xa cả hai), ど (nghi vấn / từ để hỏi)."
+        "vi": "これ, それ, あれ đứng một mình như danh từ. この, その, あの, どの không đứng một mình mà luôn đi kèm danh từ."
       }
     }
   ]

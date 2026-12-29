@@ -144,7 +144,7 @@ export function SectionHeader({
   linkLabel = 'Xem tất cả',
 }: {
   id: string;
-  title: string;
+  title: ReactNode;
   href?: string;
   linkLabel?: string;
 }) {

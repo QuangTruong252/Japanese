@@ -79,10 +79,11 @@ export function kanjiQueryRank(kanji: KanjiData, rawQuery: string): number {
   const query = rawQuery.trim();
   const lower = query.toLocaleLowerCase('vi');
   if (kanji.character === query) return 0;
-  if (kanji.hanviet?.toLocaleLowerCase('vi') === lower) return 0;
+  const readings = kanji.hanviet?.split(', ') ?? [];
+  if (readings.some((r) => r.toLocaleLowerCase('vi') === lower)) return 0;
   if (kanji.meanings.vi.some((m) => m.toLocaleLowerCase('vi') === lower)) return 0;
   const norm = normalizeSearchText(query);
-  if (kanji.hanviet && normalizeSearchText(kanji.hanviet) === norm) return 1;
+  if (readings.some((r) => normalizeSearchText(r) === norm)) return 1;
   return 2;
 }
 
