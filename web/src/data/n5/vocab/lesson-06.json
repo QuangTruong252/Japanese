@@ -78,7 +78,7 @@
         1
       ],
       "notes": {
-        "vi": "Uống đồ uống hoặc thuốc: 水[みず]を〜 / 薬[くすり]を〜."
+        "vi": "Uống đồ uống hoặc thuốc: 水[みず]を 飲[の]む / 薬[くすり]を 飲[の]む."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/drinking-v1.webp",
@@ -123,7 +123,7 @@
         0
       ],
       "notes": {
-        "vi": "Hút thuốc lá: たばこを〜."
+        "vi": "Hút thuốc lá: たばこを 吸[す]う."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/smoking-cigarette-v1.webp",
@@ -210,7 +210,7 @@
         0
       ],
       "notes": {
-        "vi": "Nghe nhạc/tin tức: 音楽[おんがく]を〜 / ラジオを〜 (khác với 先生[せんせい]に〜 = hỏi)."
+        "vi": "Nghe nhạc/tin tức: 音楽[おんがく]を 聞[き]く / ラジオを 聞[き]く. Hỏi ai thì dùng に: 先生[せんせい]に 聞[き]く."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/listening-v1.webp",
@@ -381,7 +381,7 @@
         1
       ],
       "notes": {
-        "vi": "Chụp ảnh: 写真[しゃしん]を〜 (đồng âm với 取[と]る = lấy)."
+        "vi": "Chụp ảnh: 写真[しゃしん]を 撮[と]る. Đọc giống 取[と]る (lấy)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-photo-v1.webp",
@@ -467,7 +467,7 @@
         1
       ],
       "notes": {
-        "vi": "Gặp ai: 友達[ともだち]に〜 (dùng trợ từ に, không dùng を)."
+        "vi": "Gặp ai: 友達[ともだち]に 会[あ]う. Dùng trợ từ に, không dùng を."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/meeting-v1.webp",
@@ -1302,7 +1302,7 @@
         }
       },
       "notes": {
-        "vi": "何 đọc là なに trước を (何[なに]を); đọc là なん trước です, の và trước từ đếm (何[なん]ですか, 何[なん]の, 何歳[なんさい])."
+        "vi": "Trước を đọc là なに: 何[なに]を. Trước です, の và từ đếm đọc là なん: 何[なん]ですか, 何[なん]の, 何歳[なんさい]."
       }
     },
     {

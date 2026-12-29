@@ -36,7 +36,7 @@
         0
       ],
       "notes": {
-        "vi": "Mặc quần áo (ví dụ áo sơ mi hoặc áo khoác): シャツを〜."
+        "vi": "Mặc quần áo (ví dụ áo sơ mi hoặc áo khoác): シャツを 着[き]る."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-jacket-v1.webp",
@@ -80,7 +80,7 @@
         0
       ],
       "notes": {
-        "vi": "Mặc/mang phần thân dưới (quần, váy, giày, tất): ズボンを〜 / 靴[くつ]を〜."
+        "vi": "Mặc/mang phần thân dưới (quần, váy, giày, tất): ズボンを はく / 靴[くつ]を はく."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-shoes-v1.webp",
@@ -124,7 +124,7 @@
         2
       ],
       "notes": {
-        "vi": "Đội lên đầu: 帽子[ぼうし]を〜."
+        "vi": "Đội lên đầu: 帽子[ぼうし]を かぶる."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-hat-v1.webp",
@@ -168,7 +168,7 @@
         2
       ],
       "notes": {
-        "vi": "Đeo kính: 眼鏡[めがね]を〜."
+        "vi": "Đeo kính: 眼鏡[めがね]を かける."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/putting-on-glasses-v1.webp",

@@ -17,6 +17,7 @@ import { Chip } from '@/components/PaperKit';
 import { SettingsGroup } from '@/components/settings/SettingRow';
 import { SettingSwitch } from '@/components/settings/SettingSwitch';
 import { Button } from '@/components/ui/button';
+import { VocabNote } from '@/components/vocab/VocabNote';
 import { Dialog, DialogContent, DialogTitleBar, DialogTrigger } from '@/components/ui/dialog';
 import { db } from '@/lib/db';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
@@ -190,11 +191,7 @@ function VocabItem({
             </p>
           )}
           <p className="text-base font-medium leading-relaxed text-foreground">{meaning}</p>
-          {w.notes?.vi && (
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              <InlineRuby text={w.notes.vi} />
-            </p>
-          )}
+          {w.notes?.vi && <VocabNote note={w.notes.vi} className="mt-2 border-l-0 border-t pl-0 pt-2" />}
           {dialogueLink}
         </div>
       </div>
@@ -266,12 +263,8 @@ function VocabItem({
       </div>
 
       {hasNotesOrDialogue && (
-        <div className="mt-2.5 space-y-1 border-t border-border/60 pt-2 text-sm text-muted-foreground">
-          {w.notes?.vi && (
-            <p className="leading-relaxed">
-              <InlineRuby text={w.notes.vi} />
-            </p>
-          )}
+        <div className="mt-3 space-y-1">
+          {w.notes?.vi && <VocabNote note={w.notes.vi} />}
           {dialogueLink}
         </div>
       )}
@@ -586,11 +579,7 @@ export function LessonTabs({
                           </td>
                           <td className="px-4 py-3 align-top text-base text-foreground">
                             <span className="translation font-medium">{w.meaning.vi || 'Chưa có bản dịch'}</span>
-                            {w.notes?.vi && (
-                              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                                <InlineRuby text={w.notes.vi} />
-                              </p>
-                            )}
+                            {w.notes?.vi && <VocabNote note={w.notes.vi} className="mt-2" />}
                           </td>
                           <td className="px-3 py-2 text-right align-top">
                             <div className="inline-flex items-center gap-1">

@@ -170,7 +170,7 @@
         }
       },
       "notes": {
-        "vi": "Hỏi: 知[し]って いますか。Trả lời: はい、知[し]って います。/ いいえ、知[し]りません。(Không nói 知って いません.)"
+        "vi": "Hỏi: 知[し]って いますか. Trả lời: はい、知[し]って います / いいえ、知[し]りません. Không nói 知[し]って いません."
       }
     },
     {
@@ -207,7 +207,7 @@
         1
       ],
       "notes": {
-        "vi": "Sống ở đâu: 東京[とうきょう]に〜 (dùng に, thường chia thể ～ています)."
+        "vi": "Sống ở đâu: 東京[とうきょう]に 住[す]む. Dùng trợ từ に. Khi nói mình đang sống ở đâu: 東京[とうきょう]に 住[す]んで います."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/living-at-home-v1.webp",

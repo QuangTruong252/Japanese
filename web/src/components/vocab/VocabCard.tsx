@@ -16,6 +16,7 @@ import type { HanvietClue } from '@/lib/hanviet-guess';
 import { formatOptionalBrackets, parseFurigana, stripFurigana, toKanaSentence } from '@/lib/japanese';
 import { defaultMasuPitch } from '@/lib/pitch';
 import { cn } from '@/lib/utils';
+import { VocabNote } from './VocabNote';
 import type { VocabEntry } from './vocab-shared';
 
 const FACE =
@@ -251,11 +252,7 @@ export function VocabCard({
                 {word.meaning.vi}
               </p>
               {trap && <p className="text-sm font-medium leading-relaxed text-foreground">{`Bẫy: không phải "${trap}".`}</p>}
-              {word.notes?.vi && (
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  <InlineRuby text={word.notes.vi} />
-                </p>
-              )}
+              {word.notes?.vi && <VocabNote note={word.notes.vi} className="my-2" />}
               <span aria-hidden="true" className="h-0.5 w-12 rounded-full bg-primary" />
             </div>
 
