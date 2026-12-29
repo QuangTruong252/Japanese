@@ -868,6 +868,9 @@
           "speaker": "mai",
           "jp": "どうも。 あのう、会議室[かいぎしつ]は 何階[なんがい]ですか。",
           "kana": "どうも。 あのう、かいぎしつは なんがいですか。",
+          "grammarIds": [
+            "wa-lugar-desu"
+          ],
           "translation": {
             "vi": "Cảm ơn ạ. À, phòng họp ở tầng mấy ạ?"
           },

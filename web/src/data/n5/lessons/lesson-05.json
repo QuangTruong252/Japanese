@@ -1214,6 +1214,9 @@
           "speaker": "tanaka",
           "jp": "マイさん、誕生日[たんじょうび]は いつですか。",
           "kana": "マイさん、たんじょうびは いつですか。",
+          "grammarIds": [
+            "itsu"
+          ],
           "translation": {
             "vi": "Mai này, sinh nhật em là ngày nào?"
           },

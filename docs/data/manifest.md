@@ -6,6 +6,8 @@
 - Ngôn ngữ: `vi / en`.
 - Câu luyện, nghe hiểu, nghe chép và bài đọc thêm từ 2026-12-28: người soạn, người duyệt và người giải không xem đáp án là ba bên khác nhau.
 - Ngữ pháp 231 điểm: đối chiếu với tài liệu công khai trên mạng.
+- Ngữ pháp N5 không có `guide.table`: 51 điểm chỉ có một dạng câu, hoặc bảng đã nằm ở điểm cùng nhóm trong bài.
+- Ngữ pháp N5 không gắn dòng thoại: 6 điểm phân loại hoặc cách chia thể (`8:adjetivos`, `14:grupos-verbos`, `14:forma-te`, `17:forma-nai`, `18:forma-diccionario`, `19:forma-ta`) và 6 mẫu chưa xuất hiện trong hội thoại (`6:ka-tema`, `7:wa-nan-desu-ka`, `8:sou-desu-ne-8`, `12:yori`, `12:no-sustituto-12`, `23:ga-adjetivo`). Không thêm thoại chỉ để đủ mã.
 - Từ vựng 2005 thẻ, chữ Hán 235 chữ và 10 bảng tra cứu: soát từng mục ngày 2026-12-29.
 - Đối chiếu bản in giáo trình: `unverified` cho cả 50 bài.
 - Người bản ngữ duyệt: chưa có.

@@ -911,7 +911,8 @@
           "speaker": "mai",
           "jp": "失礼[しつれい]します。 これ、ベトナムの お 茶[ちゃ]です。 母[はは]に もらいました。 どうぞ。",
           "grammarIds": [
-            "moraimasu"
+            "moraimasu",
+            "omision-particulas"
           ],
           "kana": "しつれいします。 これ、ベトナムの お ちゃです。 ははに もらいました。 どうぞ。",
           "translation": {
@@ -936,6 +937,9 @@
           "speaker": "mai",
           "jp": "ええ、いただきます。 この 花[はな]、すてきですね。",
           "kana": "ええ、いただきます。 この はな、すてきですね。",
+          "grammarIds": [
+            "omision-particulas"
+          ],
           "translation": {
             "vi": "Vâng, em xin ạ. Hoa này đẹp quá anh nhỉ."
           },
@@ -1129,7 +1133,8 @@
           "speaker": "mori",
           "jp": "私[わたし]に メールで 送[おく]りましたか。",
           "grammarIds": [
-            "de-instrumento"
+            "de-instrumento",
+            "agemasu"
           ],
           "kana": "わたしに メールで おくりましたか。",
           "translation": {
