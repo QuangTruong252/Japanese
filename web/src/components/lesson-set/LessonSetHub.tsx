@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight, AudioLines, Check, Puzzle } from 'lucide-react';
 import { ReplaceDraftDialog, type PendingReplace } from '@/components/practice/ReplaceDraftDialog';
 import { FeatureIcon, type FeatureIconName } from '@/components/FeatureIcon';
@@ -15,11 +15,12 @@ import { createLessonComprehensionSession, findResumableComprehension } from '@/
 import { startComprehension } from '@/lib/comprehension-store';
 import { createLessonDictationSession } from '@/lib/dictation-session';
 import { startDictation } from '@/lib/dictation-store';
-import { CHECKPOINT_PART, LESSON_SET_PARTS, partScore, practiceConfig, readingsForLesson, selectPracticeQuestions, type PartScore, type PracticePart } from '@/lib/lesson-set';
+import { CHECKPOINT_PART, LESSON_SET_PARTS, partScore, practiceConfig, readingsForLesson, selectPracticeQuestions, workParts, type PartScore, type PracticePart } from '@/lib/lesson-set';
 import { loadPracticeDraft, loadSeenLessonIds, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
 import { DEFAULT_READING_FILTER } from '@/lib/reading';
 import { readingScore } from '@/lib/reading-session';
 import { openReadingSession } from '@/lib/reading-store';
+import { workQuery } from '@/lib/roadmap-bridge-session';
 import { createLessonTranslationSession } from '@/lib/translation-session';
 import { startTranslation } from '@/lib/translation-store';
 import { useCatalog } from '@/lib/use-catalog';
@@ -81,6 +82,7 @@ function ScoreMark({
 
 export function LessonSetHub({ lesson }: { lesson: number }) {
   const router = useRouter();
+  const assigned = workParts(workQuery(useSearchParams()) ?? '')?.[0];
   const set = useLessonSet(lesson);
   const reading = useCatalog(loadReading, lesson);
   const [busy, setBusy] = useState(false);
@@ -214,14 +216,16 @@ export function LessonSetHub({ lesson }: { lesson: number }) {
     }
   }
 
-  const { counts, poolSizes, parts, scores, attempts, next, weakest, done } = set;
+  const { counts, poolSizes, parts, scores, attempts, weakest, done } = set;
+  const assignedPart = parts.find((part) => part === assigned);
+  const next = assignedPart ?? set.next;
   const checkpointScore = set.records ? partScore(lesson, CHECKPOINT_PART, set.records) : undefined;
   const checkpointPassed = isCheckpointPassed(checkpointScore);
   const checkpointCount = useMemo(
     () => (set.counts ? selectCheckpointQuestions(set.pool.questions, lesson).length : 0),
     [set.counts, set.pool.questions, lesson],
   );
-  const recommendCheckpoint = next === null && !checkpointPassed && checkpointCount > 0;
+  const recommendCheckpoint = checkpointCount > 0 && (assigned === CHECKPOINT_PART || (next === null && !checkpointPassed));
   const focus = next ?? weakest;
   const focusScore = focus ? scores[focus] : undefined;
 
