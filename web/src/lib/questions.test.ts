@@ -1,14 +1,18 @@
 import { test } from 'node:test';
 import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   buildAuxiliaryIndex,
   clearQuestionsCache,
   extractAuxiliaryLessons,
   generateQuestions,
+  meaningsOverlap,
   PARTICLE_PATTERN,
 } from './questions.ts';
 import { checkTextAnswer } from './practice.ts';
+import { cleanDisplayWord } from './conjugation.ts';
+import { stripFurigana } from './japanese.ts';
 import type { Lesson, VocabWord } from '../types/index.ts';
 
 test('buildAuxiliaryIndex & extractAuxiliaryLessons: quét từ dài trước ngắn', () => {
@@ -375,4 +379,43 @@ test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn
   }
   assert.equal(cloze('この 本[ほん]は 私[わたし]のです。', 'は').particleBank!.includes('が'), false);
   assert.equal(cloze('誰[だれ]が 来[き]ましたか。', 'が').particleBank!.includes('は'), true);
+});
+
+test('meanings overlap when a gloss repeats, unless both say a different qualifier', () => {
+  assert.equal(meaningsOverlap('tôi', 'tôi (trang trọng)'), true);
+  assert.equal(meaningsOverlap('ấn, bấm [nút]', 'bấm'), true);
+  assert.equal(meaningsOverlap('bố (của mình)', 'bố, bác trai (của người khác)'), false);
+  assert.equal(meaningsOverlap('trà, trà xanh', 'trà đạo'), false);
+});
+
+test('vocabulary choices never offer a second right answer when all 50 lessons are in play', () => {
+  const vocab = new Map(Array.from({ length: 50 }, (_, i) => {
+    const number = i + 1;
+    const file = `../data/${number <= 25 ? 'n5' : 'n4'}/vocab/lesson-${String(number).padStart(2, '0')}.json`;
+    return [number, (JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')) as { words: VocabWord[] }).words] as const;
+  }));
+  clearQuestionsCache();
+  const questions = generateQuestions([], vocab, []);
+  clearQuestionsCache();
+  const surface = (word: string) => stripFurigana(cleanDisplayWord(word)).replace(/\s/g, '');
+  const words = [...vocab.values()].flat();
+  const bySurface = Map.groupBy(words, (w) => surface(w.word));
+  let checked = 0;
+  for (const q of questions) {
+    const wrong = (q.options ?? []).filter((option) => option !== q.answer);
+    if (q.id.startsWith('mc-read-')) {
+      const readings = bySurface.get(surface(q.explanationJp!))!.map((w) => w.kana);
+      assert.deepEqual(wrong.filter((option) => readings.includes(option)), [], q.id);
+    } else if (q.id.startsWith('mc-mean-')) {
+      const meanings = [q.answer as string, ...bySurface.get(surface(q.prompt))!.map((w) => w.meaning.vi)];
+      const conflicts = wrong.filter((option) => meanings.includes(option) || meaningsOverlap(option, q.answer as string));
+      assert.deepEqual(conflicts, [], q.id);
+    } else if (q.id.startsWith('mc-vi-jp-')) {
+      const conflicts = wrong.filter((option) => bySurface.get(surface(option))!.some((w) => w.word === option && meaningsOverlap(w.meaning.vi, q.prompt)));
+      assert.deepEqual(conflicts, [], q.id);
+    } else continue;
+    assert.equal(wrong.length, 3, q.id);
+    checked += 1;
+  }
+  assert.ok(checked > 5000);
 });

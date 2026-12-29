@@ -105,6 +105,27 @@ const notesFor = (options: readonly string[], notes: ReadonlyMap<string, string>
 const wordTypeGroup = (type: VocabWord['type']): string =>
   type.startsWith('verb-') ? 'verb' : type;
 
+const wordKey = (word: string): string => stripFurigana(cleanDisplayWord(word)).replace(/[\s　]/g, '');
+
+const QUALIFIER = /\([^)]*\)|\[[^\]]*\]/g;
+
+const meaningGlosses = (meaning: string): string[] =>
+  meaning
+    .toLowerCase()
+    .replace(QUALIFIER, '')
+    .split(/[,;/]/)
+    .map((gloss) => gloss.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
+const qualifierOf = (meaning: string): string => (meaning.match(QUALIFIER) ?? []).join(' ');
+
+export const meaningsOverlap = (a: string, b: string): boolean => {
+  const [left, right] = [qualifierOf(a), qualifierOf(b)];
+  if (left && right && left !== right) return false;
+  const glosses = meaningGlosses(b);
+  return meaningGlosses(a).some((gloss) => glosses.includes(gloss));
+};
+
 const pickRandom = <T>(items: readonly T[], count: number): T[] =>
   [...items].sort(() => Math.random() - 0.5).slice(0, count);
 
@@ -168,8 +189,9 @@ export const generateQuestions = (
   const questions: QuestionItem[] = [];
   const auxIndex = buildAuxiliaryIndex(vocabByLesson);
 
-  const allVocabCandidates: DistractorCandidate[] = [];
-  const allWordEntries: { word: string; stripped: string; meaning: string; group: string }[] = [];
+  const allVocabCandidates: (DistractorCandidate & { key: string })[] = [];
+  const entriesByGloss = new Map<string, { key: string; meaning: string }[]>();
+  const allWordEntries: { word: string; key: string; stripped: string; meaning: string; group: string }[] = [];
   const noteByKana = new Map<string, string>();
   const noteByMeaning = new Map<string, string>();
   const noteByWord = new Map<string, string>();
@@ -181,7 +203,11 @@ export const generateQuestions = (
         kana: w.kana,
         type: w.type,
         stripped,
+        key: wordKey(w.word),
       });
+      for (const gloss of meaningGlosses(w.meaning.vi)) {
+        entriesByGloss.set(gloss, [...(entriesByGloss.get(gloss) ?? []), { key: wordKey(w.word), meaning: w.meaning.vi }]);
+      }
       if (w.meaning.vi) {
         const shown = cleanDisplayWord(w.word);
         noteByKana.set(w.kana, `${w.kana} là cách đọc của ${shown}, nghĩa là “${w.meaning.vi}”.`);
@@ -189,6 +215,7 @@ export const generateQuestions = (
         noteByWord.set(w.word, `${shown} nghĩa là “${w.meaning.vi}”.`);
         allWordEntries.push({
           word: w.word,
+          key: wordKey(w.word),
           stripped,
           meaning: w.meaning.vi,
           group: wordTypeGroup(w.type),
@@ -201,12 +228,21 @@ export const generateQuestions = (
     words.forEach((word, idx) => {
       const targetId = `vocab-${pad2(lessonNum)}-${pad2(idx + 1)}`;
       const strippedWord = stripFurigana(word.word);
+      const key = wordKey(word.word);
+      const alsoRight = new Set([
+        key,
+        ...meaningGlosses(word.meaning.vi)
+          .flatMap((gloss) => entriesByGloss.get(gloss)!)
+          .filter((entry) => meaningsOverlap(entry.meaning, word.meaning.vi))
+          .map((entry) => entry.key),
+      ]);
+      const otherEntries = allWordEntries.filter((c) => c.meaning !== word.meaning.vi && !alsoRight.has(c.key));
       const example = word.example ? { example: { jp: word.example.jp, vi: word.example.translation.vi } } : {};
 
       if (containsKanji(stripFurigana(cleanDisplayWord(word.word)))) {
         const readingDistractors = pickDistractors(
           { kana: word.kana, type: word.type, stripped: strippedWord },
-          allVocabCandidates,
+          allVocabCandidates.filter((c) => c.key !== key),
           3
         );
         questions.push({
@@ -230,8 +266,8 @@ export const generateQuestions = (
 
       const sameGroupMeanings = [
         ...new Set(
-          allWordEntries
-            .filter((c) => c.meaning !== word.meaning.vi && c.group === group)
+          otherEntries
+            .filter((c) => c.group === group)
             .map((c) => c.meaning)
         ),
       ];
@@ -240,8 +276,8 @@ export const generateQuestions = (
         const picked = new Set(meaningDistractors);
         const otherGroupMeanings = [
           ...new Set(
-            allWordEntries
-              .filter((c) => c.meaning !== word.meaning.vi && c.group !== group && !picked.has(c.meaning))
+            otherEntries
+              .filter((c) => c.group !== group && !picked.has(c.meaning))
               .map((c) => c.meaning)
           ),
         ];
@@ -264,8 +300,8 @@ export const generateQuestions = (
 
       if (word.meaning.vi) {
         const sameGroupWords = new Map<string, string>();
-        for (const c of allWordEntries) {
-          if (c.stripped !== strippedWord && c.meaning !== word.meaning.vi && c.group === group && !sameGroupWords.has(c.stripped)) {
+        for (const c of otherEntries) {
+          if (c.group === group && !sameGroupWords.has(c.stripped)) {
             sameGroupWords.set(c.stripped, c.word);
           }
         }
@@ -274,8 +310,8 @@ export const generateQuestions = (
         if (viJpDistractors.length < 3) {
           const seenStripped = new Set<string>([strippedWord, ...pickedSame.map(([s]) => s)]);
           const otherGroupWords = new Map<string, string>();
-          for (const c of allWordEntries) {
-            if (!seenStripped.has(c.stripped) && c.meaning !== word.meaning.vi && c.group !== group && !otherGroupWords.has(c.stripped)) {
+          for (const c of otherEntries) {
+            if (!seenStripped.has(c.stripped) && c.group !== group && !otherGroupWords.has(c.stripped)) {
               otherGroupWords.set(c.stripped, c.word);
             }
           }
