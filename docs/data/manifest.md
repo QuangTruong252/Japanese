@@ -4,7 +4,9 @@
 
 - `web/src/data/n5/` và `web/src/data/n4/` là nguồn duy nhất, sửa trực tiếp.
 - Ngôn ngữ: `vi / en`.
-- Đã duyệt nội bộ: người soạn, người duyệt và người giải không xem đáp án là ba bên khác nhau; mẫu ngữ pháp đối chiếu thêm với tài liệu công khai trên mạng.
+- Câu luyện, nghe hiểu, nghe chép và bài đọc thêm từ 2026-12-28: người soạn, người duyệt và người giải không xem đáp án là ba bên khác nhau.
+- Ngữ pháp 231 điểm: đối chiếu với tài liệu công khai trên mạng.
+- Từ vựng 2005 thẻ, chữ Hán 235 chữ và 10 bảng tra cứu: soát từng mục ngày 2026-12-29.
 - Đối chiếu bản in giáo trình: `unverified` cho cả 50 bài.
 - Người bản ngữ duyệt: chưa có.
 
