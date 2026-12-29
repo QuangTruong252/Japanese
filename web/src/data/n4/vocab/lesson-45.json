@@ -312,7 +312,7 @@
       "kana": "スタート",
       "meaning": {
         "en": "start",
-        "vi": "xuất phát"
+        "vi": "xuất phát, bắt đầu (cuộc đua, sự kiện)"
       },
       "type": "noun",
       "example": {
@@ -321,6 +321,9 @@
         "translation": {
           "vi": "Xuất phát lúc 9 giờ."
         }
+      },
+      "notes": {
+        "vi": "Dùng cho cuộc đua, sự kiện. Người, xe rời đi thì dùng 出発[しゅっぱつ]します (bài 40)."
       }
     },
     {
@@ -331,7 +334,7 @@
         "en": "~th place (ranking)",
         "vi": "hạng ~"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "VỊ",
       "example": {
         "jp": "兄[あに]は マラソンで 三位[さんい]に なりました。",

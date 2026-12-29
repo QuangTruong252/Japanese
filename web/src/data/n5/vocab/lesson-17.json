@@ -8,14 +8,14 @@
       "kana": "おぼえる",
       "meaning": {
         "en": "to memorise",
-        "vi": "nhớ, ghi nhớ"
+        "vi": "ghi nhớ, học thuộc"
       },
       "type": "verb-ichidan",
       "example": {
         "jp": "漢字[かんじ]を 覚[おぼ]えなければ なりません。",
         "kana": "かんじを おぼえなければ なりません。",
         "translation": {
-          "vi": "Tôi phải nhớ chữ Hán."
+          "vi": "Tôi phải học thuộc chữ Hán."
         }
       },
       "verbGroup": 2,
@@ -1134,14 +1134,14 @@
       "kana": "それから",
       "meaning": {
         "en": "and, besides",
-        "vi": "sau đó, hơn nữa"
+        "vi": "còn nữa, ngoài ra"
       },
       "type": "conjunction",
       "example": {
         "jp": "「それから、今日[きょう]は おふろに 入[はい]らないで ください。」",
         "kana": "「それから、きょうは おふろに はいらないで ください。」",
         "translation": {
-          "vi": "\"Hơn nữa, hôm nay bạn đừng tắm bồn nhé.\""
+          "vi": "\"Còn nữa, hôm nay bạn đừng tắm bồn nhé.\""
         }
       },
       "illustration": {

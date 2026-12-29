@@ -292,7 +292,7 @@
       "kana": "ノート",
       "meaning": {
         "en": "notebook",
-        "vi": "vở ghi, sổ tay"
+        "vi": "vở, vở ghi chép"
       },
       "type": "noun",
       "example": {
@@ -770,7 +770,7 @@
     },
     {
       "id": "tsukue",
-      "hanviet": "CƠ",
+      "hanviet": "KỶ",
       "pitch": [
         0
       ],

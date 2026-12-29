@@ -197,10 +197,10 @@
         "vi": "Khiêm nhường ngữ của 知[し]る. \"Tôi biết\" nói là 存[ぞん]じて おります."
       },
       "example": {
-        "jp": "その 方[かた]は 存[ぞん]じません。",
-        "kana": "その かたは ぞんじません。",
+        "jp": "いいえ、 その ことは 存[ぞん]じません。",
+        "kana": "いいえ、 その ことは ぞんじません。",
         "translation": {
-          "vi": "Tôi không biết vị đó ạ."
+          "vi": "Không ạ, tôi không biết việc đó."
         }
       }
     },
@@ -349,7 +349,7 @@
         "en": "I (formal, humble)",
         "vi": "tôi (trang trọng)"
       },
-      "type": "noun",
+      "type": "pronoun",
       "hanviet": "TƯ",
       "notes": {
         "vi": "Trang trọng hơn わたし."
@@ -486,10 +486,10 @@
       "type": "adverb",
       "hanviet": "SƠ",
       "example": {
-        "jp": "初[はじ]めに 社長[しゃちょう]が お話[はな]しします。",
-        "kana": "はじめに しゃちょうが おはなしします。",
+        "jp": "初[はじ]めに 私[わたくし]が お話[はな]しします。",
+        "kana": "はじめに わたくしが おはなしします。",
         "translation": {
-          "vi": "Mở đầu, giám đốc sẽ phát biểu."
+          "vi": "Mở đầu, tôi xin được phát biểu."
         }
       }
     },

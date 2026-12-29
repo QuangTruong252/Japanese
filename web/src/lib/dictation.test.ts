@@ -59,6 +59,7 @@ test('từ vựng có bằng chứng đúng bản nguồn, dùng lần xuất hi
     assert.deepEqual({ word: word.word, kana: word.kana, verbForms: word.verbForms ?? null }, {
       word: reference.word, kana: reference.kana, verbForms: 'verbForms' in reference ? reference.verbForms : null,
     }, `${key}: từ hoặc thể nguồn đổi, cần rà lại`);
+    if (LATER_HOMONYMS.has(key)) continue;
     const earliest = Math.min(...allWords.filter((item) => item.word === word.word && item.kana === word.kana).map((item) => item.lesson));
     assert.equal(reference.lesson, earliest, `${key}: phải lấy lần xuất hiện sớm nhất`);
   }
@@ -70,34 +71,51 @@ test('từ vựng có bằng chứng đúng bản nguồn, dùng lần xuất hi
 const POTENTIAL_ENDING: Record<string, string> = { う: 'え', く: 'け', ぐ: 'げ', す: 'せ', つ: 'て', ぬ: 'ね', ぶ: 'べ', む: 'め', る: 'れ' };
 const POTENTIAL_LESSON = 27;
 const EXPLANATORY_N_LESSON = 26;
+const HONORIFIC_LESSON = 49;
+const GRAMMAR_VERB_LESSONS: Record<string, number> = { しれる: 32, れる: 37, られる: 37, せる: 48, させる: 48 };
 const EASE_SUFFIX_LESSON = 44;
+const LATER_HOMONYMS = new Set(['41:yaru-give', '47:doumo-seems']);
+const kanjiDigits = (text: string) => text.replace(/\d/gu, (digit) => '〇一二三四五六七八九'[Number(digit)]);
 const godanPotential = (basicForm: string) => {
   const ending = POTENTIAL_ENDING[basicForm.at(-1)!];
   return ending ? `${basicForm.slice(0, -1)}${ending}る` : null;
 };
 
 test('kiểm lại từng token nội dung theo danh sách từ đã duyệt của câu, cùng thể động từ', () => {
-  const vocabulary = audit.vocabulary as Record<string, { word: string; kana: string }>;
+  const vocabulary = audit.vocabulary as Record<string, { word: string; kana: string; verbForms?: { masu: string } | null }>;
   const homographs: Record<string, string> = { 降りる: '降る' };
-  const grammarNouns: Record<string, string[]> = { 'l18-dekimasu-1': ['こと'], 'l23-toki-0': ['とき'] };
+  const grammarNouns: Record<string, number> = { こと: 18, とき: 23, つもり: 31, ほう: 32, の: 38, ため: 42, ところ: 46, はず: 46 };
   for (const sentence of audit.sentences) {
     const basics = new Set(sentence.vocabulary.flatMap((reference) => {
       const word = vocabulary[reference];
       assert.ok(word, `${sentence.id}: thiếu bằng chứng ${reference}`);
       return lexicalTokens(compact(word.word).replace(/\[[^\]]*\]/gu, '')).map((token) => token.basic_form);
     }));
-    for (const noun of grammarNouns[sentence.id] ?? []) basics.add(noun);
+    for (const [noun, lesson] of Object.entries(grammarNouns)) if (sentence.minimumLesson >= lesson) basics.add(noun);
+    for (const reference of sentence.vocabulary) basics.add(compact(vocabulary[reference].kana));
+    if (sentence.minimumLesson >= HONORIFIC_LESSON) {
+      basics.add('なる');
+      for (const reference of sentence.vocabulary) {
+        const masu = vocabulary[reference].verbForms?.masu;
+        if (masu) basics.add(compact(masu).replace(/ます$/u, ''));
+      }
+    }
     const potentials = new Set([...basics].map(godanPotential).filter((form) => form !== null));
     const tokens = tokenizer.tokenize(compact(sentence.jp));
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i];
       if (['助詞', '助動詞', '記号', '接頭詞'].includes(token.pos) || token.pos_detail_1 === '数' || token.pos_detail_2 === '助動詞語幹' || (token.pos === '動詞' && token.pos_detail_1 === '非自立')) continue;
       if (token.basic_form === 'ある' && tokens[i - 1]?.surface_form === 'じゃ') continue;
+      const grammarVerbLesson = GRAMMAR_VERB_LESSONS[token.basic_form];
+      if (grammarVerbLesson && sentence.minimumLesson >= grammarVerbLesson) continue;
+      if (token.surface_form === 'が' && token.pos === '接続詞') continue;
+      if (/^[一二三四五六七八九十百]+分$/u.test(token.surface_form)) continue;
       if (token.surface_form === 'ん' && token.pos_detail_1 === '非自立' && sentence.minimumLesson >= EXPLANATORY_N_LESSON) continue;
       if (['やすい', 'にくい'].includes(token.basic_form) && token.pos_detail_1 === '非自立' && sentence.minimumLesson >= EASE_SUFFIX_LESSON) continue;
       const inCompound = sentence.vocabulary.some((reference) => compact(vocabulary[reference].word).includes(token.surface_form));
       const isPotential = token.pos === '動詞' && !basics.has(token.basic_form) && sentence.minimumLesson >= POTENTIAL_LESSON && potentials.has(token.basic_form);
-      assert.ok(basics.has(token.basic_form) || basics.has(homographs[token.basic_form]) || inCompound || isPotential, `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã duyệt`);
+      const withoutHonorific = token.basic_form.replace(/^お/u, '');
+      assert.ok(basics.has(token.basic_form) || basics.has(withoutHonorific) || basics.has(homographs[token.basic_form]) || inCompound || isPotential, `${sentence.id}: ${token.surface_form} (${token.basic_form}) thiếu từ vựng đã duyệt`);
       if (token.pos !== '動詞') continue;
       const next = tokens[i + 1];
       const minimumFormLesson = next?.basic_form === 'ます' ? 4
@@ -189,7 +207,7 @@ test('tham chiếu từ vựng theo đúng đơn vị học và nghĩa, không c
       const plain = compact(word.word);
       if (word.verbForms || /[〜（）()／・？、]/u.test(plain) || /\[/u.test(word.word.replace(/[一-鿿々]+\[[^\]]+\]/gu, '')) || plain.length < 2) continue;
       if (/[いう]$/u.test(plain) || /[ぁ-ん]$/u.test(plain) && /[一-鿿]/u.test(plain) && /い$/u.test(plain)) continue;
-      assert.ok(text.includes(plain), `${sentence.id}: ${ref} (${plain}) không xuất hiện nguyên vẹn`);
+      assert.ok(text.includes(plain) || text.includes(kanjiDigits(plain)), `${sentence.id}: ${ref} (${plain}) không xuất hiện nguyên vẹn`);
     }
   }
 });

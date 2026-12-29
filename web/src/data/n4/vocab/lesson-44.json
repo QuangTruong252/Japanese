@@ -102,7 +102,7 @@
         "ta": "乾[かわ]いた[シャツが〜]",
         "taKana": "かわいた"
       },
-      "hanviet": "CÀN",
+      "hanviet": "CAN",
       "example": {
         "jp": "天気[てんき]が いいので、 シャツが すぐ 乾[かわ]きます。",
         "kana": "てんきが いいので、 シャツが すぐ かわきます。",
@@ -490,7 +490,7 @@
         "en": "~ times",
         "vi": "gấp ~ lần"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "BỘI",
       "example": {
         "jp": "値段[ねだん]が 二倍[にばい]に なりました。",
@@ -842,7 +842,7 @@
         "jp": "安心[あんしん]な 野菜[やさい]を 買[か]いたいです。",
         "kana": "あんしんな やさいを かいたいです。",
         "translation": {
-          "vi": "Tôi muốn mua rau yên tâm về chất lượng."
+          "vi": "Tôi muốn mua loại rau ăn vào thấy yên tâm."
         }
       }
     },
@@ -903,7 +903,7 @@
         "en": "these",
         "vi": "những cái này"
       },
-      "type": "expression",
+      "type": "pronoun",
       "example": {
         "jp": "これらの 漢字[かんじ]は 全部[ぜんぶ] 習[なら]いました。",
         "kana": "これらの かんじは ぜんぶ ならいました。",

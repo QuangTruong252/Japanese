@@ -258,7 +258,7 @@ export function buildTranslation(level = 'n5', released = releasedN4()) {
         const result = analyze(example.jp, example.translation.vi, lesson.number);
         if (result.reject) { rejected.push({ id, jp: example.jp, reason: result.reject }); return; }
         seenKeys.set(key, id);
-        if (inLevel(lesson.number)) sentences.push({
+        if (inLevel(lesson.number) && inLevel(result.minimumLesson)) sentences.push({
           id,
           source: { kind: 'grammar', lesson: lesson.number, grammarId: point.id, exampleIndex },
           jp: example.jp,
@@ -282,7 +282,7 @@ export function buildTranslation(level = 'n5', released = releasedN4()) {
       const result = analyze(jp, translation.vi, i + 1);
       if (result.reject) { rejected.push({ id, jp, reason: result.reject }); continue; }
       seenKeys.set(key, id);
-      if (inLevel(i + 1)) sentences.push({
+      if (inLevel(i + 1) && inLevel(result.minimumLesson)) sentences.push({
         id,
         source: { kind: 'vocab', lesson: i + 1, wordId: word.id },
         jp,

@@ -775,10 +775,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "今月[こんげつ]は 忙[いそが]しいです。",
-        "kana": "こんげつは いそがしいです。",
+        "jp": "今月[こんげつ] 日本[にほん]へ 来[き]ました。",
+        "kana": "こんげつ にほんへ きました。",
         "translation": {
-          "vi": "Tháng này thì bận rộn."
+          "vi": "Tháng này tôi đã đến Nhật."
         }
       },
       "hanviet": "KIM NGUYỆT",
@@ -1509,7 +1509,7 @@
         "jp": "そうですね。",
         "kana": "そうですね。",
         "translation": {
-          "vi": "À nhỉ... (thể hiện sự đồng tình)."
+          "vi": "Đúng vậy nhỉ."
         }
       },
       "illustration": {

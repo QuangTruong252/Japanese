@@ -253,7 +253,7 @@
         0
       ],
       "notes": {
-        "vi": "Mượn từ ai: 図書館[としょかん]で 本[ほん]を〜 / 友達[ともだち]に お 金[かね]を〜."
+        "vi": "Mượn của ai: 友達[ともだち]に お 金[かね]を〜 (hoặc ～から). Mượn ở đâu: 図書館[としょかん]で 本[ほん]を〜."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/borrowing-book-v1.webp",
@@ -1103,6 +1103,9 @@
         "alt": {
           "vi": "Một người bố trung niên mặc áo len."
         }
+      },
+      "notes": {
+        "vi": "Cũng dùng để gọi bố mình. Khi kể về bố mình với người ngoài thì dùng 父[ちち]."
       }
     },
     {
@@ -1132,6 +1135,9 @@
         "alt": {
           "vi": "Một người mẹ trung niên đeo tạp dề."
         }
+      },
+      "notes": {
+        "vi": "Cũng dùng để gọi mẹ mình. Khi kể về mẹ mình với người ngoài thì dùng 母[はは]."
       }
     },
     {
@@ -1305,7 +1311,7 @@
       "kana": "しつれいします",
       "meaning": {
         "en": "excuse me (on leaving)",
-        "vi": "xin thất lễ"
+        "vi": "xin phép (khi vào phòng, vào nhà hoặc khi ra về)"
       },
       "type": "expression",
       "example": {
@@ -1356,7 +1362,7 @@
       "kana": "いただきます",
       "meaning": {
         "en": "thank you (before eating)",
-        "vi": "xin mời (nói trước khi ăn/uống)"
+        "vi": "xin phép dùng bữa (tự nói trước khi ăn, uống)"
       },
       "type": "expression",
       "example": {
@@ -1373,6 +1379,9 @@
         "alt": {
           "vi": "Chàng trai chắp hai tay kẹp đũa trước ngực cảm ơn trước bữa ăn."
         }
+      },
+      "notes": {
+        "vi": "Người sắp ăn uống tự nói, không dùng để mời người khác. Mời khách thì nói どうぞ."
       }
     },
     {

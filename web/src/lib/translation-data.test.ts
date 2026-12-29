@@ -94,7 +94,12 @@ test('kiểm lại từng token nội dung bằng kuromoji: thuộc từ đã h�
       if (SKIPPED_POS.includes(token.pos) || (token.pos === '動詞' && token.pos_detail_1 === '非自立')) return;
       if (token.pos === '名詞' && token.pos_detail_1 === '数') return;
       if (names.has(token.surface_form)) return;
-      if (token.pos_detail_2 === '助動詞語幹') { assert.ok(sentence.minimumLesson >= (token.pos_detail_1 === '接尾' ? 43 : 47), sentence.id); return; }
+      if (token.pos_detail_2 === '助動詞語幹') {
+        const isPurposeYouNi = token.surface_form === 'よう' && tokens[i + 1]?.surface_form === 'に';
+        const stemLesson = isPurposeYouNi ? 36 : token.pos_detail_1 === '接尾' ? 43 : 47;
+        assert.ok(sentence.minimumLesson >= stemLesson, `${sentence.id}: ${token.surface_form} cần bài ${stemLesson}`);
+        return;
+      }
       if (token.pos === '名詞' && grammarNouns[token.surface_form] && !inKeyword) {
         assert.ok(sentence.minimumLesson >= grammarNouns[token.surface_form], `${sentence.id}: ${token.surface_form} cần bài ${grammarNouns[token.surface_form]}`);
         return;
@@ -136,6 +141,6 @@ test('kho N4 chỉ có câu của bài đã có đề luyện, không câu nào 
 test('số câu theo mốc bài', () => {
   const counts = [1, 5, 10, 15, 25].map((scope) => ALL.translation.items.filter((sentence) => sentence.minimumLesson <= scope).length);
   console.log('translation: số câu theo mốc 1/5/10/15/25 =', counts.join(' / '));
-  assert.deepEqual(counts, [39, 288, 593, 859, 1266]);
+  assert.deepEqual(counts, [39, 289, 593, 859, 1266]);
   assert.ok(LEVELS.translation.n5.items.every((sentence) => sentence.minimumLesson >= 1 && sentence.minimumLesson <= LAST_N5_LESSON));
 });

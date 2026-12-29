@@ -809,7 +809,7 @@
       "kana": "おじさん",
       "meaning": {
         "en": "uncle; middle-aged man",
-        "vi": "chú, bác (của người khác); ông chú"
+        "vi": "chú, bác, cậu (của người khác); ông chú (đàn ông trung niên)"
       },
       "type": "noun",
       "example": {
@@ -843,7 +843,7 @@
       "kana": "おばさん",
       "meaning": {
         "en": "aunt; middle-aged woman",
-        "vi": "cô, dì (của người khác); bà cô"
+        "vi": "cô, dì, bác gái (của người khác); cô, bác (phụ nữ trung niên)"
       },
       "type": "noun",
       "example": {
@@ -938,7 +938,7 @@
       "kana": "ふたり",
       "meaning": {
         "en": "the two of them, couple",
-        "vi": "hai người (cặp vợ chồng)"
+        "vi": "hai người (một đôi, cặp vợ chồng)"
       },
       "type": "noun",
       "hanviet": "NHỊ NHÂN",

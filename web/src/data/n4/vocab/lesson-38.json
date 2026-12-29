@@ -226,6 +226,9 @@
         "alt": {
           "vi": "Khi ra ngoài tôi khóa cửa."
         }
+      },
+      "notes": {
+        "vi": "Mình khóa thì dùng かぎを 掛[か]けます. Cửa đang ở trạng thái khóa thì dùng かぎが 掛[か]かって います (bài 29)."
       }
     },
     {
@@ -781,7 +784,7 @@
         "en": "(counter for books)",
         "vi": "~ quyển, ~ cuốn"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "SÁCH",
       "example": {
         "jp": "本[ほん]を 五冊[ごさつ] 借[か]りました。",
@@ -804,7 +807,7 @@
         "jp": "書類[しょるい]に はんこが 要[い]ります。",
         "kana": "しょるいに はんこが いります。",
         "translation": {
-          "vi": "Giấy tờ này cần đóng dấu."
+          "vi": "Giấy tờ thì cần phải có con dấu."
         }
       },
       "illustration": {
@@ -869,7 +872,7 @@
         "jp": "あの 二人[ふたり]は 双子[ふたご]です。",
         "kana": "あの ふたりは ふたごです。",
         "translation": {
-          "vi": "Hai người kia là chị em sinh đôi."
+          "vi": "Hai người kia là một cặp sinh đôi."
         }
       },
       "illustration": {
@@ -1043,7 +1046,7 @@
         "en": "~ points",
         "vi": "~ điểm"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "ĐIỂM",
       "example": {
         "jp": "試験[しけん]は 八十点[はちじゅってん]でした。",

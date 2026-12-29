@@ -58,6 +58,9 @@
         "alt": {
           "vi": "Cô gái hướng lòng bàn tay mở về phía chàng trai đối diện để xưng hô lịch sự."
         }
+      },
+      "notes": {
+        "vi": "Ít dùng để gọi người đối diện: biết tên thì gọi tên + さん; dùng あなた với người trên dễ bị coi là bất lịch sự. Vợ có thể gọi chồng là あなた."
       }
     },
     {
@@ -143,6 +146,9 @@
         "alt": {
           "vi": "Cô gái hướng tay mỉm cười chào gọi đồng nghiệp một cách lịch sự."
         }
+      },
+      "notes": {
+        "vi": "Không gắn さん vào tên của chính mình."
       }
     },
     {
@@ -212,10 +218,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "私[わたし]は 先生[せんせい]じゃありません。",
-        "kana": "わたしは せんせいじゃありません。",
+        "jp": "あの 方[かた]は 先生[せんせい]です。",
+        "kana": "あのかたは せんせいです。",
         "translation": {
-          "vi": "Tôi không phải là giáo viên."
+          "vi": "Vị kia là giáo viên."
         }
       },
       "hanviet": "TIÊN SINH",
@@ -331,7 +337,7 @@
         "jp": "IMCの 社員[しゃいん]です。",
         "kana": "IMCの しゃいんです。",
         "translation": {
-          "vi": "Là nhân viên của IMC."
+          "vi": "Tôi là nhân viên của IMC."
         }
       },
       "hanviet": "XÃ VIÊN",
@@ -398,10 +404,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "先生[せんせい]は 医者[いしゃ]ですか。",
-        "kana": "せんせいは いしゃですか。",
+        "jp": "あの 人[ひと]は 医者[いしゃ]ですか。",
+        "kana": "あのひとは いしゃですか。",
         "translation": {
-          "vi": "Giáo viên là bác sĩ phải không?"
+          "vi": "Người kia là bác sĩ phải không?"
         }
       }
     },
@@ -444,10 +450,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "さくら大学[だいがく]の 先生[せんせい]です。",
-        "kana": "さくらだいがくの せんせいです。",
+        "jp": "さくら大学[だいがく]の 学生[がくせい]です。",
+        "kana": "さくらだいがくの がくせいです。",
         "translation": {
-          "vi": "Là giáo viên của đại học Sakura."
+          "vi": "Tôi là sinh viên của Đại học Sakura."
         }
       },
       "hanviet": "ĐẠI HỌC",
@@ -476,7 +482,7 @@
         "jp": "こうべ病院[びょういん]の 医者[いしゃ]です。",
         "kana": "こうべびょういんの いしゃです。",
         "translation": {
-          "vi": "Là bác sĩ của bệnh viện Kobe."
+          "vi": "Tôi là bác sĩ của Bệnh viện Kobe."
         }
       },
       "hanviet": "BỆNH VIỆN",
@@ -534,7 +540,7 @@
         "jp": "あの 方[かた]は どなたですか。",
         "kana": "あの かたは どなたですか。",
         "translation": {
-          "vi": "Vị kia là vị nào?"
+          "vi": "Vị kia là ai ạ?"
         }
       },
       "pitch": [
@@ -614,7 +620,7 @@
         "jp": "先生[せんせい]は おいくつですか。",
         "kana": "せんせいは おいくつですか。",
         "translation": {
-          "vi": "Giáo viên bao nhiêu tuổi?"
+          "vi": "Thầy (cô) bao nhiêu tuổi ạ?"
         }
       },
       "illustration": {
@@ -664,10 +670,10 @@
       },
       "type": "expression",
       "example": {
-        "jp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-        "kana": "いいえ、わたしは せんせいじゃありません。",
+        "jp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+        "kana": "いいえ、わたしは がくせいじゃありません。",
         "translation": {
-          "vi": "Không, tôi không phải là giáo viên."
+          "vi": "Không, tôi không phải là học sinh."
         }
       },
       "illustration": {
@@ -692,7 +698,7 @@
         "jp": "失礼[しつれい]ですが、お 名前[なまえ]は？",
         "kana": "しつれいですが、お なまえは？",
         "translation": {
-          "vi": "Xin lỗi, tên của bạn là gì?"
+          "vi": "Xin lỗi, anh (chị) tên là gì ạ?"
         }
       },
       "hanviet": "THẤT LỄ",
@@ -710,7 +716,7 @@
       "word": "お 名前[なまえ]は？",
       "kana": "おなまえは",
       "meaning": {
-        "en": "what is it called?",
+        "en": "what is your name?",
         "vi": "tên của bạn là gì?"
       },
       "type": "expression",
@@ -718,7 +724,7 @@
         "jp": "失礼[しつれい]ですが、お 名前[なまえ]は？",
         "kana": "しつれいですが、お なまえは？",
         "translation": {
-          "vi": "Xin lỗi, tên của bạn là gì?"
+          "vi": "Xin lỗi, anh (chị) tên là gì ạ?"
         }
       },
       "hanviet": "DANH TIỀN",

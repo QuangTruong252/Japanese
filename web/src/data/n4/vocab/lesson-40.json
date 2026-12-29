@@ -796,7 +796,7 @@
         "en": "(counter for long things)",
         "vi": "~ cây, ~ chai, ~ chiếc (vật dài)"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "BẢN",
       "example": {
         "jp": "鉛筆[えんぴつ]を 五本[ごほん] 買[か]いました。",
@@ -804,6 +804,9 @@
         "translation": {
           "vi": "Tôi mua 5 cây bút chì."
         }
+      },
+      "notes": {
+        "vi": "Âm đổi theo số: 一本[いっぽん], 三本[さんぼん], 六本[ろっぽん], 八本[はっぽん], 十本[じゅっぽん]; hỏi là 何本[なんぼん]."
       }
     },
     {
@@ -814,7 +817,7 @@
         "en": "~ glasses, cups",
         "vi": "~ cốc, ~ bát"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "BÔI",
       "example": {
         "jp": "水[みず]を 二杯[にはい] 飲[の]みました。",
@@ -822,6 +825,9 @@
         "translation": {
           "vi": "Tôi uống 2 cốc nước."
         }
+      },
+      "notes": {
+        "vi": "Âm đổi theo số: 一杯[いっぱい], 三杯[さんばい], 六杯[ろっぱい], 八杯[はっぱい], 十杯[じゅっぱい]; hỏi là 何杯[なんばい]."
       }
     },
     {
@@ -832,7 +838,7 @@
         "en": "~ centimetres",
         "vi": "~ xăng-ti-mét"
       },
-      "type": "noun",
+      "type": "counter",
       "example": {
         "jp": "この 箱[はこ]の 長[なが]さは 三十[さんじゅっ]センチです。",
         "kana": "この はこの ながさは さんじゅっセンチです。",
@@ -849,7 +855,7 @@
         "en": "~ millimetres",
         "vi": "~ mi-li-mét"
       },
-      "type": "noun",
+      "type": "counter",
       "example": {
         "jp": "きのう 雨[あめ]が 五十[ごじゅう]ミリ 降[ふ]りました。",
         "kana": "きのう あめが ごじゅうミリ ふりました。",

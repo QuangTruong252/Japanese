@@ -2396,20 +2396,6 @@
       "kana": "デパート",
       "verbForms": null
     },
-    "10:iroiro": {
-      "lesson": 10,
-      "id": "iroiro",
-      "word": "いろいろ[な]",
-      "kana": "いろいろ",
-      "verbForms": null
-    },
-    "10:mono": {
-      "lesson": 10,
-      "id": "mono",
-      "word": "物[もの]",
-      "kana": "もの",
-      "verbForms": null
-    },
     "20:onaka-ippai": {
       "lesson": 20,
       "id": "onaka-ippai",
@@ -3052,6 +3038,13 @@
       "id": "boku",
       "word": "僕[ぼく]",
       "kana": "ぼく",
+      "verbForms": null
+    },
+    "20:iroiro": {
+      "lesson": 20,
+      "id": "iroiro",
+      "word": "いろいろ",
+      "kana": "いろいろ",
       "verbForms": null
     }
   },
@@ -3736,7 +3729,7 @@
       "minimumLesson": 1,
       "vocabId": "oikutsu",
       "jp": "先生[せんせい]は おいくつですか。",
-      "vi": "Giáo viên bao nhiêu tuổi?",
+      "vi": "Thầy (cô) bao nhiêu tuổi ạ?",
       "vocabulary": [
         "1:sensei",
         "1:oikutsu"
@@ -4519,7 +4512,7 @@
       "minimumLesson": 10,
       "vocabId": "teeburu",
       "jp": "テーブルの 上[うえ]に 本[ほん]が あります。",
-      "vi": "Trên bàn ăn có cuốn sách.",
+      "vi": "Trên bàn có cuốn sách.",
       "vocabulary": [
         "10:teeburu",
         "10:ue",
@@ -4547,7 +4540,7 @@
       "minimumLesson": 10,
       "vocabId": "tana",
       "jp": "棚[たな]の 上[うえ]に 写真[しゃしん]が あります。",
-      "vi": "Trên giá sách có bức ảnh.",
+      "vi": "Trên kệ có bức ảnh.",
       "vocabulary": [
         "10:tana",
         "10:ue",
@@ -4960,7 +4953,7 @@
       "minimumLesson": 15,
       "vocabId": "urimasu",
       "jp": "スーパーで パンを 売[う]っています。",
-      "vi": "Người ta đang bán bánh mì ở siêu thị.",
+      "vi": "Siêu thị có bán bánh mì.",
       "vocabulary": [
         "5:suupaa",
         "6:pan",
@@ -5013,7 +5006,7 @@
       "minimumLesson": 15,
       "vocabId": "omoidashimasu",
       "jp": "家族[かぞく]を 思[おも]い 出[だ]します。",
-      "vi": "Tôi nhớ về gia đình.",
+      "vi": "Tôi chợt nhớ đến gia đình.",
       "vocabulary": [
         "5:kazoku",
         "15:omoidashimasu"
@@ -5170,7 +5163,7 @@
       "minimumLesson": 17,
       "vocabId": "oboemasu",
       "jp": "漢字[かんじ]を 覚[おぼ]えなければ なりません。",
-      "vi": "Tôi phải nhớ chữ Hán.",
+      "vi": "Tôi phải học thuộc chữ Hán.",
       "vocabulary": [
         "9:kanji",
         "17:oboemasu"
@@ -5460,12 +5453,11 @@
       "lesson": 20,
       "minimumLesson": 20,
       "vocabId": "iroiro",
-      "jp": "デパートで いろいろな 物[もの]を 買[か]いました。",
+      "jp": "デパートで いろいろ 買[か]いました。",
       "vi": "Tôi đã mua nhiều thứ ở cửa hàng bách hóa.",
       "vocabulary": [
         "4:depaato",
-        "10:iroiro",
-        "10:mono",
+        "20:iroiro",
         "6:kaimasu"
       ]
     },
@@ -5516,7 +5508,7 @@
       "minimumLesson": 21,
       "vocabId": "hanashi",
       "jp": "部長[ぶちょう]の 話[はなし]は 長[なが]いと 思[おも]います。",
-      "vi": "Tôi nghĩ bài nói của trưởng phòng thì dài.",
+      "vi": "Tôi nghĩ bài nói của trưởng ban thì dài.",
       "vocabulary": [
         "18:buchou",
         "21:hanashi",
@@ -5744,7 +5736,7 @@
       "minimumLesson": 23,
       "vocabId": "demasu-cambio",
       "jp": "ボタンを 押[お]すと、お 釣[つ]りが 出[で]ます。",
-      "vi": "Hễ bấm nút thì tiền thừa sẽ chạy ra.",
+      "vi": "Hễ bấm nút thì tiền thừa sẽ ra.",
       "vocabulary": [
         "16:botan",
         "16:oshimasu",
@@ -5883,7 +5875,7 @@
       "minimumLesson": 25,
       "vocabId": "moshi",
       "jp": "もし 暇[ひま]だったら、手伝[てつだ]って ください。",
-      "vi": "Giả sử nếu rảnh rỗi thì xin hãy giúp tôi.",
+      "vi": "Nếu bạn rảnh thì hãy giúp tôi nhé.",
       "vocabulary": [
         "25:moshi",
         "8:hima",
@@ -5922,7 +5914,7 @@
       "minimumLesson": 25,
       "vocabId": "tarimasu",
       "jp": "お金[かね]が 足[た]りなかったら、銀行[ぎんこう]で 借[か]ります。",
-      "vi": "Nếu không đủ tiền thì tôi sẽ mượn ở ngân hàng.",
+      "vi": "Nếu không đủ tiền thì tôi sẽ vay ngân hàng.",
       "vocabulary": [
         "7:okane",
         "25:tarimasu",

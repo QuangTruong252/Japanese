@@ -171,6 +171,9 @@
         "alt": {
           "vi": "Bàn tay vặn núm xoay chuyển sang chế độ thiết lập mới."
         }
+      },
+      "notes": {
+        "vi": "変[か]える là làm cho khác đi (đổi giờ hẹn). 換[か]える (bài 18) là đổi lấy cái khác (đổi tiền)."
       }
     },
     {
@@ -178,8 +181,8 @@
       "word": "触[さわ]る[ドアに〜]",
       "kana": "さわる",
       "meaning": {
-        "en": "to knock [on a door]",
-        "vi": "chạm vào, sờ vào [nút bấm]"
+        "en": "to touch [a door]",
+        "vi": "chạm vào, sờ vào [cửa]"
       },
       "type": "verb-godan",
       "example": {
@@ -224,14 +227,14 @@
       "kana": "でる",
       "meaning": {
         "en": "for change to come out",
-        "vi": "chảy ra, chạy ra [tiền thừa]"
+        "vi": "ra, rơi ra [tiền thừa]"
       },
       "type": "verb-ichidan",
       "example": {
         "jp": "ボタンを 押[お]すと、お 釣[つ]りが 出[で]ます。",
         "kana": "ボタンを おすと、お つりが でます。",
         "translation": {
-          "vi": "Hễ bấm nút thì tiền thừa sẽ chạy ra."
+          "vi": "Hễ bấm nút thì tiền thừa sẽ ra."
         }
       },
       "verbGroup": 2,
@@ -300,6 +303,9 @@
         "alt": {
           "vi": "Một sinh viên đang đi bộ trên vỉa hè."
         }
+      },
+      "notes": {
+        "vi": "歩[ある]く là động từ \"đi bộ\". Muốn nói đi đâu bằng cách đi bộ: 歩[ある]いて 帰[かえ]ります (bài 5)."
       }
     },
     {

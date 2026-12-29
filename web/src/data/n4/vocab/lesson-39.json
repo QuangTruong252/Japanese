@@ -303,6 +303,9 @@
         "translation": {
           "vi": "Ngày nào tôi cũng chạy, giảm được 3 cân."
         }
+      },
+      "notes": {
+        "vi": "Nói người đang gầy thì dùng やせて います."
       }
     },
     {
@@ -375,6 +378,9 @@
         "translation": {
           "vi": "Bánh mì này mềm."
         }
+      },
+      "notes": {
+        "vi": "Cũng viết 柔[やわ]らかい, cách viết này gặp rất nhiều (ví dụ 柔[やわ]らかい パン)."
       }
     },
     {
@@ -812,10 +818,10 @@
         "vi": "Cách nói khiêm nhường của 行[い]く khi đến chỗ người mình kính trọng. Học kỹ ở bài 50."
       },
       "example": {
-        "jp": "あした 先生[せんせい]の うちへ 伺[うかが]います。",
-        "kana": "あした せんせいの うちへ うかがいます。",
+        "jp": "あした 先生[せんせい]の ところへ 伺[うかが]います。",
+        "kana": "あした せんせいの ところへ うかがいます。",
         "translation": {
-          "vi": "Ngày mai tôi sẽ đến thăm nhà thầy."
+          "vi": "Ngày mai tôi sẽ đến chỗ thầy ạ."
         }
       }
     },

@@ -301,7 +301,7 @@
         "jp": "田舎[いなか]は 自然[しぜん]が 多[おお]いです。",
         "kana": "いなかは しぜんが おおいです。",
         "translation": {
-          "vi": "Ở quê có nhiều thiên nhiên."
+          "vi": "Ở quê có nhiều cảnh thiên nhiên."
         }
       },
       "illustration": {
@@ -728,7 +728,7 @@
       "kana": "たいおんけい",
       "meaning": {
         "en": "(clinical) thermometer",
-        "vi": "nhiệt kế"
+        "vi": "nhiệt kế đo thân nhiệt, cặp nhiệt độ"
       },
       "type": "noun",
       "hanviet": "THỂ ÔN KẾ",
@@ -748,7 +748,7 @@
         "en": "why",
         "vi": "tại sao"
       },
-      "type": "expression",
+      "type": "interrogative",
       "notes": {
         "vi": "Trang trọng hơn どうして một chút."
       },

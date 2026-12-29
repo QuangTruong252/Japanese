@@ -601,7 +601,7 @@
       "kana": "おしえる",
       "meaning": {
         "en": "to give [an address]",
-        "vi": "cho biết, chỉ bảo [địa chỉ]"
+        "vi": "cho biết [địa chỉ, số điện thoại]"
       },
       "type": "verb-ichidan",
       "example": {
@@ -1440,6 +1440,9 @@
         "alt": {
           "vi": "Bàn tay đặt thêm một quả táo vào cạnh đĩa hoa quả có sẵn."
         }
+      },
+      "notes": {
+        "vi": "Khác もう của bài 7 (đã, rồi): もう đứng trước số lượng nghĩa là \"thêm ... nữa\", ví dụ もう 一[ひと]つ."
       }
     },
     {

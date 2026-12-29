@@ -71,7 +71,7 @@
       "nai": "ない",
       "ta": "あった",
       "meaning": {
-        "en": "to be, there is (inanimate things)",
+        "en": "to be, there is (things)",
         "vi": "ở, có (dành cho đồ vật vô tri)"
       },
       "lesson": 10
@@ -161,7 +161,7 @@
       "nai": "いらない",
       "ta": "いった",
       "meaning": {
-        "en": "to need, to require [a visa]",
+        "en": "to need [a visa]",
         "vi": "cần [thị thực, visa]"
       },
       "lesson": 20
@@ -176,7 +176,7 @@
       "nai": "うごかない",
       "ta": "うごいた",
       "meaning": {
-        "en": "to work, to function",
+        "en": "to work, to move",
         "vi": "hoạt động, chuyển động [máy móc]"
       },
       "lesson": 21
@@ -251,7 +251,7 @@
       "nai": "おくらない",
       "ta": "おくった",
       "meaning": {
-        "en": "to accompany, to take [someone]",
+        "en": "to accompany [someone]",
         "vi": "tiễn, đưa [ai đó] về"
       },
       "lesson": 24
@@ -296,7 +296,7 @@
       "nai": "おもわない",
       "ta": "おもった",
       "meaning": {
-        "en": "to believe",
+        "en": "to believe, to think",
         "vi": "nghĩ, cho rằng"
       },
       "lesson": 21
@@ -326,7 +326,7 @@
       "nai": "おろさない",
       "ta": "おろした",
       "meaning": {
-        "en": "to withdraw, to take out [money from the bank]",
+        "en": "to withdraw [money from the bank]",
         "vi": "rút [tiền từ ngân hàng]"
       },
       "lesson": 16
@@ -386,7 +386,7 @@
       "nai": "かえらない",
       "ta": "かえった",
       "meaning": {
-        "en": "to return, to go home",
+        "en": "to go home",
         "vi": "về, trở về"
       },
       "lesson": 5
@@ -416,7 +416,7 @@
       "nai": "かかない",
       "ta": "かいた",
       "meaning": {
-        "en": "to write, to draw",
+        "en": "to write",
         "vi": "viết, vẽ"
       },
       "lesson": 6
@@ -461,7 +461,7 @@
       "nai": "かぶらない",
       "ta": "かぶった",
       "meaning": {
-        "en": "to put on (a hat, etc.)",
+        "en": "to put on (a hat)",
         "vi": "đội [mũ]"
       },
       "lesson": 22
@@ -477,7 +477,7 @@
       "ta": "がんばった",
       "meaning": {
         "en": "to do one's best",
-        "vi": "tôi sẽ cố gắng hết sức!"
+        "vi": "cố gắng, nỗ lực hết sức"
       },
       "lesson": 25
     },
@@ -551,8 +551,8 @@
       "nai": "さわらない",
       "ta": "さわった",
       "meaning": {
-        "en": "to knock [on a door]",
-        "vi": "chạm vào, sờ vào [nút bấm]"
+        "en": "to touch [a door]",
+        "vi": "chạm vào, sờ vào [cửa]"
       },
       "lesson": 23
     },
@@ -581,7 +581,7 @@
       "nai": "すわない",
       "ta": "すった",
       "meaning": {
-        "en": "to smoke",
+        "en": "to smoke [a cigarette]",
         "vi": "hút [thuốc lá]"
       },
       "lesson": 6
@@ -626,8 +626,8 @@
       "nai": "ださない",
       "ta": "だした",
       "meaning": {
-        "en": "to take out (of a bag), to hand in (a report), to send",
-        "vi": "rút [tiền], lấy ra, nộp"
+        "en": "to take out, to hand in, to send",
+        "vi": "lấy ra, rút ra, nộp, gửi [thư]"
       },
       "lesson": 16
     },
@@ -731,7 +731,7 @@
       "nai": "とまらない",
       "ta": "とまった",
       "meaning": {
-        "en": "to stay, to lodge [at a hotel]",
+        "en": "to stay [at a hotel]",
         "vi": "trọ lại, nghỉ lại [khách sạn]"
       },
       "lesson": 19
@@ -746,7 +746,7 @@
       "nai": "とらない",
       "ta": "とった",
       "meaning": {
-        "en": "to take (in the hand), to pass (something to someone)",
+        "en": "to take, to pass (something to someone)",
         "vi": "lấy [đồ vật]"
       },
       "lesson": 14
@@ -791,8 +791,8 @@
       "nai": "なおさない",
       "ta": "なおした",
       "meaning": {
-        "en": "to repair, to fix, to correct",
-        "vi": "sửa chữa"
+        "en": "to repair, to correct",
+        "vi": "sửa, chữa [đồ hỏng, lỗi sai]"
       },
       "lesson": 24
     },
@@ -836,7 +836,7 @@
       "nai": "ならない",
       "ta": "なった",
       "meaning": {
-        "en": "to become, to come (spring, etc.)",
+        "en": "to become",
         "vi": "trở thành, trở nên"
       },
       "lesson": 19
@@ -851,7 +851,7 @@
       "nai": "ぬがない",
       "ta": "ぬいだ",
       "meaning": {
-        "en": "to take off (clothes, footwear, etc.)",
+        "en": "to take off (clothes, shoes)",
         "vi": "cởi [quần áo, giày]"
       },
       "lesson": 17
@@ -956,7 +956,7 @@
       "nai": "はいらない",
       "ta": "はいった",
       "meaning": {
-        "en": "to enter [a university]",
+        "en": "to enter [university]",
         "vi": "nhập học, vào [đại học]"
       },
       "lesson": 16
@@ -986,7 +986,7 @@
       "nai": "はかない",
       "ta": "はいた",
       "meaning": {
-        "en": "to put on (shoes, trousers, etc.)",
+        "en": "to put on (shoes, trousers)",
         "vi": "đi, mang, mặc [giày, tất, quần]"
       },
       "lesson": 22
@@ -1046,7 +1046,7 @@
       "nai": "ひかない",
       "ta": "ひいた",
       "meaning": {
-        "en": "to play (string instruments, piano, etc.)",
+        "en": "to play (piano, strings)",
         "vi": "chơi [nhạc cụ phím/dây]"
       },
       "lesson": 18
@@ -1136,7 +1136,7 @@
       "nai": "もたない",
       "ta": "もった",
       "meaning": {
-        "en": "to hold something",
+        "en": "to hold, to carry",
         "vi": "cầm, mang"
       },
       "lesson": 14
@@ -1166,7 +1166,7 @@
       "nai": "もらわない",
       "ta": "もらった",
       "meaning": {
-        "en": "to receive (gifts, etc.)",
+        "en": "to receive",
         "vi": "nhận"
       },
       "lesson": 7
@@ -1211,7 +1211,7 @@
       "nai": "やすまない",
       "ta": "やすんだ",
       "meaning": {
-        "en": "to be absent, to miss [work]",
+        "en": "to be absent [from work]",
         "vi": "nghỉ [làm việc ở công ty]"
       },
       "lesson": 11
@@ -1257,7 +1257,7 @@
       "ta": "わかった",
       "meaning": {
         "en": "to understand",
-        "vi": "hiểu, biết"
+        "vi": "hiểu, nắm được"
       },
       "lesson": 9
     },
@@ -1346,7 +1346,7 @@
       "nai": "いない",
       "ta": "いた",
       "meaning": {
-        "en": "to be, to exist (living things)",
+        "en": "to be, there is (living things)",
         "vi": "ở, có (dành cho người và động vật)"
       },
       "lesson": 10
@@ -1451,8 +1451,8 @@
       "nai": "おしえない",
       "ta": "おしえた",
       "meaning": {
-        "en": "to teach, to tell [an address]",
-        "vi": "cho biết, chỉ bảo [địa chỉ]"
+        "en": "to give [an address]",
+        "vi": "cho biết [địa chỉ, số điện thoại]"
       },
       "lesson": 14
     },
@@ -1467,7 +1467,7 @@
       "ta": "おぼえた",
       "meaning": {
         "en": "to memorise",
-        "vi": "nhớ, ghi nhớ"
+        "vi": "ghi nhớ, học thuộc"
       },
       "lesson": 17
     },
@@ -1497,7 +1497,7 @@
       "ta": "かえた",
       "meaning": {
         "en": "to change, to replace",
-        "vi": "đổi, trao đổi, thay đổi"
+        "vi": "đổi, trao đổi, thay [cái khác]"
       },
       "lesson": 18
     },
@@ -1526,7 +1526,7 @@
       "nai": "かけない",
       "ta": "かけた",
       "meaning": {
-        "en": "to make [a phone call]",
+        "en": "to make [a call]",
         "vi": "gọi [điện thoại]"
       },
       "lesson": 7
@@ -1767,7 +1767,7 @@
       "ta": "でた",
       "meaning": {
         "en": "for change to come out",
-        "vi": "chảy ra, chạy ra [tiền thừa]"
+        "vi": "ra, rơi ra [tiền thừa]"
       },
       "lesson": 23
     },
@@ -1796,7 +1796,7 @@
       "nai": "でない",
       "ta": "でた",
       "meaning": {
-        "en": "to graduate [from a university]",
+        "en": "to graduate [from university]",
         "vi": "tốt nghiệp, ra khỏi [đại học]"
       },
       "lesson": 16
@@ -1841,7 +1841,7 @@
       "nai": "のりかえない",
       "ta": "のりかえた",
       "meaning": {
-        "en": "to change (trains, etc.)",
+        "en": "to change (trains)",
         "vi": "đổi, chuyển [tàu, xe]"
       },
       "lesson": 16
@@ -1871,7 +1871,7 @@
       "nai": "まけない",
       "ta": "まけた",
       "meaning": {
-        "en": "to lose (a match, etc.), to be beaten",
+        "en": "to lose, to be beaten",
         "vi": "thua, thất bại"
       },
       "lesson": 21
@@ -1916,7 +1916,7 @@
       "nai": "むかえない",
       "ta": "むかえた",
       "meaning": {
-        "en": "to pick up, to meet (people)",
+        "en": "to pick up, to meet (someone)",
         "vi": "đón (ai đó)"
       },
       "lesson": 13
@@ -1931,7 +1931,7 @@
       "nai": "やめない",
       "ta": "やめた",
       "meaning": {
-        "en": "to resign, to leave [a company]",
+        "en": "to quit, to leave [the company]",
         "vi": "bỏ việc, nghỉ việc ở [công ty]"
       },
       "lesson": 21
@@ -1961,7 +1961,7 @@
       "nai": "あんないしない",
       "ta": "あんないした",
       "meaning": {
-        "en": "to show around (a city), to give directions",
+        "en": "to guide, to give directions",
         "vi": "hướng dẫn, chỉ đường"
       },
       "lesson": 24
@@ -1976,7 +1976,7 @@
       "nai": "うんてんしない",
       "ta": "うんてんした",
       "meaning": {
-        "en": "to drive (a vehicle)",
+        "en": "to drive",
         "vi": "lái xe"
       },
       "lesson": 18
@@ -2036,7 +2036,7 @@
       "nai": "けんがくしない",
       "ta": "けんがくした",
       "meaning": {
-        "en": "to visit a place (mainly to study it)",
+        "en": "to visit (to learn)",
         "vi": "tham quan học hỏi, kiến tập"
       },
       "lesson": 16
@@ -2142,7 +2142,7 @@
       "ta": "しゅうりした",
       "meaning": {
         "en": "to repair",
-        "vi": "sửa chữa, bảo trì"
+        "vi": "sửa chữa [đồ bị hỏng]"
       },
       "lesson": 20
     },
@@ -2156,7 +2156,7 @@
       "nai": "しゅっちょうしない",
       "ta": "しゅっちょうした",
       "meaning": {
-        "en": "to travel for work",
+        "en": "to go on a business trip",
         "vi": "đi công tác"
       },
       "lesson": 17
@@ -2276,7 +2276,7 @@
       "nai": "でんわしない",
       "ta": "でんわした",
       "meaning": {
-        "en": "to phone, to call",
+        "en": "to phone",
         "vi": "gọi điện thoại"
       },
       "lesson": 16

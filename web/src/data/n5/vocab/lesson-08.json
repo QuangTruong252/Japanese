@@ -465,7 +465,7 @@
       "kana": "あつい",
       "meaning": {
         "en": "hot, warm",
-        "vi": "nóng (thời tiết)"
+        "vi": "nóng (thời tiết, đồ vật, đồ uống)"
       },
       "type": "adjective-i",
       "example": {
@@ -483,6 +483,9 @@
         "alt": {
           "vi": "Một người đang quạt và lau mồ hôi dưới nắng nóng."
         }
+      },
+      "notes": {
+        "vi": "暑[あつ]い dùng cho thời tiết. 熱[あつ]い dùng cho đồ vật, đồ ăn, đồ uống, nước."
       }
     },
     {

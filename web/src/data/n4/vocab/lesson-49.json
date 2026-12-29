@@ -78,6 +78,9 @@
         "alt": {
           "vi": "Chàng trai ngồi xuống ghế."
         }
+      },
+      "notes": {
+        "vi": "Cách nói lịch sự khi mời ngồi: お掛[か]けください. Bình thường dùng 座[すわ]ります (bài 14)."
       }
     },
     {
@@ -375,7 +378,7 @@
       "kana": "たまに",
       "meaning": {
         "en": "occasionally",
-        "vi": "thỉnh thoảng, đôi khi"
+        "vi": "lâu lâu, thi thoảng"
       },
       "type": "adverb",
       "example": {
@@ -384,6 +387,9 @@
         "translation": {
           "vi": "Đôi khi tôi đi rạp xem phim."
         }
+      },
+      "notes": {
+        "vi": "たまに thưa hơn 時々[ときどき] (bài 6)."
       }
     },
     {

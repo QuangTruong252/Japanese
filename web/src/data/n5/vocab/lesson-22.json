@@ -192,7 +192,7 @@
         "jp": "ネクタイを して いる 人[ひと]は 誰[だれ]ですか。",
         "kana": "ネクタイを して いる ひとは だれですか。",
         "translation": {
-          "vi": "Người đang thắt cà vạt là ai vậy?"
+          "vi": "Người đeo cà vạt là ai vậy?"
         }
       },
       "verbGroup": 3,
@@ -296,7 +296,7 @@
       "kana": "コート",
       "meaning": {
         "en": "coat",
-        "vi": "áo khoác ngoài, áo choàng"
+        "vi": "áo khoác dài, áo măng tô"
       },
       "type": "noun",
       "example": {
@@ -316,6 +316,9 @@
         "alt": {
           "vi": "Chiếc áo khoác dài treo trên mắc."
         }
+      },
+      "notes": {
+        "vi": "コート là áo khoác dài mặc khi lạnh. 上着[うわぎ] (bài 17) là áo mặc ngoài như áo vest, áo jacket."
       }
     },
     {
@@ -390,7 +393,7 @@
           "vi": "Người đang đội mũ là chị Karina."
         }
       },
-      "hanviet": "MÃO TỬ",
+      "hanviet": "MẠO TỬ",
       "pitch": [
         0
       ],
@@ -523,7 +526,7 @@
       "word": "ユーモア",
       "kana": "ユーモア",
       "meaning": {
-        "en": "mood",
+        "en": "humour",
         "vi": "sự hài hước, khiếu khôi hài"
       },
       "type": "noun",
@@ -664,7 +667,7 @@
         "jp": "何[なに]か お 探[さが]しですか。",
         "kana": "なにか お さがしですか。",
         "translation": {
-          "vi": "Quý khách đang tìm kiếm món gì ạ?"
+          "vi": "Quý khách đang tìm gì phải không ạ?"
         }
       },
       "hanviet": "THÁM",
@@ -703,6 +706,9 @@
         "alt": {
           "vi": "Khách hàng mỉm cười đưa tay hướng về món đồ quyết định xem tiếp."
         }
+      },
+      "notes": {
+        "vi": "では là cách nói lịch sự của じゃ (bài 3)."
       }
     },
     {

@@ -656,6 +656,9 @@
         "translation": {
           "vi": "Ở đây nguy hiểm, xin đừng vào."
         }
+      },
+      "notes": {
+        "vi": "危[あぶ]ない (bài 17) dùng trong lời nói thường ngày, cũng để kêu lên khi sắp gặp nạn. 危険[きけん] trang trọng hơn, hay gặp trên biển báo."
       }
     },
     {
@@ -899,7 +902,7 @@
     {
       "id": "douiu",
       "word": "どういう 〜",
-      "kana": "どういう ",
+      "kana": "どういう",
       "meaning": {
         "en": "what kind of ~",
         "vi": "~ như thế nào, ~ gì"
@@ -916,7 +919,7 @@
     {
       "id": "ikura",
       "word": "いくら [〜ても]",
-      "kana": "いくら ",
+      "kana": "いくら",
       "meaning": {
         "en": "however ~, no matter how ~",
         "vi": "dù ~ đến mấy"
@@ -953,7 +956,7 @@
     {
       "id": "ato",
       "word": "あと 〜",
-      "kana": "あと ",
+      "kana": "あと",
       "meaning": {
         "en": "~ left",
         "vi": "còn ~ nữa"
@@ -1147,7 +1150,7 @@
       "kana": "もっと",
       "meaning": {
         "en": "more",
-        "vi": "hơn nữa"
+        "vi": "hơn (nữa), thêm nữa (về mức độ)"
       },
       "type": "adverb",
       "example": {
@@ -1156,6 +1159,9 @@
         "translation": {
           "vi": "Hãy nói to hơn nữa."
         }
+      },
+      "notes": {
+        "vi": "もっと chỉ mức độ cao hơn: もっと 大[おお]きい. Muốn nối ý \"hơn nữa, lại còn\" thì dùng それに (bài 28)."
       }
     },
     {

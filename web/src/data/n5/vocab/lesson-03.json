@@ -607,7 +607,7 @@
         "jp": "お 国[くに]は どちらですか。",
         "kana": "お くには どちらですか。",
         "translation": {
-          "vi": "Đất nước của bạn là ở đâu?"
+          "vi": "Anh (chị) là người nước nào?"
         }
       },
       "hanviet": "QUỐC",
@@ -662,10 +662,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "うちは どこですか。",
-        "kana": "うちは どこですか。",
+        "jp": "田中[たなか]さんの うちは どこですか。",
+        "kana": "たなかさんの うちは どこですか。",
         "translation": {
-          "vi": "Nhà ở đâu?"
+          "vi": "Nhà anh Tanaka ở đâu?"
         }
       },
       "pitch": [

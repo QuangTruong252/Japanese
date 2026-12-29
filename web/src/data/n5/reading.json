@@ -423,8 +423,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -551,8 +551,8 @@
           "meaningsVi": [
             "trường đại học"
           ],
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura.",
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "daigaku"
@@ -1295,8 +1295,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -1417,8 +1417,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -3576,8 +3576,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -4576,8 +4576,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -5894,8 +5894,8 @@
           "meaningsVi": [
             "trường đại học"
           ],
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura.",
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "daigaku"
@@ -6253,8 +6253,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -7353,7 +7353,7 @@
           "labelJp": "いただきます",
           "reading": "いただきます",
           "meaningsVi": [
-            "xin mời (nói trước khi ăn/uống)"
+            "xin phép dùng bữa (tự nói trước khi ăn, uống)"
           ],
           "exampleJp": "じゃ、いただきます。",
           "exampleVi": "Vậy thì, tôi xin phép ăn.",
@@ -8708,8 +8708,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -10531,7 +10531,7 @@
           "labelJp": "わかる",
           "reading": "わかる",
           "meaningsVi": [
-            "hiểu, biết"
+            "hiểu, nắm được"
           ],
           "exampleJp": "日本語[にほんご]が わかります。",
           "exampleVi": "Tôi hiểu tiếng Nhật.",
@@ -11437,10 +11437,10 @@
           "labelJp": "ポスト",
           "reading": "ポスト",
           "meaningsVi": [
-            "hộp thư bưu điện"
+            "thùng thư, hòm thư (nơi bỏ thư để gửi)"
           ],
           "exampleJp": "駅[えき]の 前[まえ]に ポストが あります。",
-          "exampleVi": "Trước nhà ga có hộp thư bưu điện.",
+          "exampleVi": "Trước nhà ga có thùng thư.",
           "vocabRef": {
             "lesson": 10,
             "wordId": "posuto"
@@ -11885,8 +11885,8 @@
             "không có gì (đáp lại lời cảm ơn)",
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -13946,8 +13946,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -14954,7 +14954,7 @@
           "labelJp": "暑[あつ]い・熱[あつ]い",
           "reading": "あつい",
           "meaningsVi": [
-            "nóng (thời tiết)"
+            "nóng (thời tiết, đồ vật, đồ uống)"
           ],
           "exampleJp": "今日[きょう]は 暑[あつ]いです。",
           "exampleVi": "Hôm nay trời nóng.",
@@ -16597,8 +16597,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -16628,8 +16628,8 @@
           "meaningsVi": [
             "trường đại học"
           ],
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura.",
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "daigaku"
@@ -18426,8 +18426,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -20600,8 +20600,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -20697,7 +20697,7 @@
           "labelJp": "出[だ]す",
           "reading": "だす",
           "meaningsVi": [
-            "rút [tiền], lấy ra, nộp"
+            "lấy ra, rút ra, nộp, gửi [thư]"
           ],
           "exampleJp": "手紙[てがみ]を 出[だ]してから、家[うち]へ 帰[かえ]ります。",
           "exampleVi": "Sau khi gửi thư, tôi sẽ về nhà.",
@@ -20907,7 +20907,7 @@
           "labelJp": "ノート",
           "reading": "ノート",
           "meaningsVi": [
-            "vở ghi, sổ tay"
+            "vở, vở ghi chép"
           ],
           "exampleJp": "これは 私[わたし]の ノートです。",
           "exampleVi": "Đây là vở của tôi.",
@@ -20946,8 +20946,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -23801,8 +23801,8 @@
           "meaningsVi": [
             "không, không phải"
           ],
-          "exampleJp": "いいえ、私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Không, tôi không phải là giáo viên.",
+          "exampleJp": "いいえ、私[わたし]は 学生[がくせい]じゃありません。",
+          "exampleVi": "Không, tôi không phải là học sinh.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "iie"
@@ -23863,8 +23863,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -28469,7 +28469,7 @@
             "quý khách đang tìm kiếm món gì ạ?"
           ],
           "exampleJp": "何[なに]か お 探[さが]しですか。",
-          "exampleVi": "Quý khách đang tìm kiếm món gì ạ?",
+          "exampleVi": "Quý khách đang tìm gì phải không ạ?",
           "vocabRef": {
             "lesson": 22,
             "wordId": "osagashi"
@@ -28530,8 +28530,8 @@
           "meaningsVi": [
             "trường đại học"
           ],
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura.",
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "daigaku"
@@ -33554,7 +33554,7 @@
             "nếu (đi kèm ~tara)"
           ],
           "exampleJp": "もし 暇[ひま]だったら、手伝[てつだ]って ください。",
-          "exampleVi": "Giả sử nếu rảnh rỗi thì xin hãy giúp tôi.",
+          "exampleVi": "Nếu bạn rảnh thì hãy giúp tôi nhé.",
           "vocabRef": {
             "lesson": 25,
             "wordId": "moshi"
@@ -36400,10 +36400,10 @@
           "labelJp": "テーブル",
           "reading": "テーブル",
           "meaningsVi": [
-            "bàn ăn, bàn tròn"
+            "bàn (bàn ăn, bàn tiếp khách)"
           ],
           "exampleJp": "テーブルの 上[うえ]に 本[ほん]が あります。",
-          "exampleVi": "Trên bàn ăn có cuốn sách.",
+          "exampleVi": "Trên bàn có cuốn sách.",
           "vocabRef": {
             "lesson": 10,
             "wordId": "teeburu"
@@ -37631,8 +37631,8 @@
           "meaningsVi": [
             "trường đại học"
           ],
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura.",
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "daigaku"
@@ -41321,7 +41321,7 @@
             }
           },
           "exampleJp": "お 国[くに]は どちらですか。",
-          "exampleVi": "Đất nước của bạn là ở đâu?"
+          "exampleVi": "Anh (chị) là người nước nào?"
         },
         {
           "id": "w:7:nimotsu",
@@ -43948,8 +43948,8 @@
           "meaningsVi": [
             "nhà, tổ ấm"
           ],
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?",
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?",
           "vocabRef": {
             "lesson": 3,
             "wordId": "uchi"
@@ -47210,8 +47210,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -47996,8 +47996,8 @@
           "meaningsVi": [
             "hướng dẫn, chỉ đường"
           ],
-          "exampleJp": "京都[きょうと]を 案内[あんない]して あげます。",
-          "exampleVi": "Tôi sẽ hướng dẫn tham quan Kyoto cho bạn.",
+          "exampleJp": "友達[ともだち]に 京都[きょうと]を 案内[あんない]して あげました。",
+          "exampleVi": "Tôi đã dẫn bạn đi tham quan Kyoto.",
           "vocabRef": {
             "lesson": 24,
             "wordId": "annai-shimasu"
@@ -51228,8 +51228,8 @@
           "meaningsVi": [
             "trường đại học"
           ],
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura.",
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "daigaku"
@@ -52846,8 +52846,8 @@
           "meaningsVi": [
             "nhà, tổ ấm"
           ],
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?",
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?",
           "vocabRef": {
             "lesson": 3,
             "wordId": "uchi"
@@ -59269,7 +59269,7 @@
             "đất nước của bạn (lịch sự)"
           ],
           "exampleJp": "お 国[くに]は どちらですか。",
-          "exampleVi": "Đất nước của bạn là ở đâu?",
+          "exampleVi": "Anh (chị) là người nước nào?",
           "vocabRef": {
             "lesson": 3,
             "wordId": "okuni"
@@ -59361,8 +59361,8 @@
           "meaningsVi": [
             "nhà, tổ ấm"
           ],
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?",
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?",
           "vocabRef": {
             "lesson": 3,
             "wordId": "uchi"
@@ -60323,8 +60323,8 @@
               "vi": "Tòa nhà trường đại học với bậc thềm đá và bãi cỏ."
             }
           },
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura."
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura."
         },
         {
           "id": "w:1:kenkyuusha",
@@ -61417,7 +61417,7 @@
           "labelJp": "コート",
           "reading": "コート",
           "meaningsVi": [
-            "áo khoác ngoài, áo choàng"
+            "áo khoác dài, áo măng tô"
           ],
           "vocabRef": {
             "lesson": 22,
@@ -61643,8 +61643,8 @@
               "vi": "Tòa nhà trường đại học với bậc thềm đá và bãi cỏ."
             }
           },
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura."
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura."
         },
         {
           "id": "w:8:kuroi",
@@ -61776,7 +61776,7 @@
           "labelJp": "テーブル",
           "reading": "テーブル",
           "meaningsVi": [
-            "bàn ăn, bàn tròn"
+            "bàn (bàn ăn, bàn tiếp khách)"
           ],
           "vocabRef": {
             "lesson": 10,
@@ -61799,7 +61799,7 @@
             }
           },
           "exampleJp": "テーブルの 上[うえ]に 本[ほん]が あります。",
-          "exampleVi": "Trên bàn ăn có cuốn sách."
+          "exampleVi": "Trên bàn có cuốn sách."
         },
         {
           "id": "w:10:ue",
@@ -62114,8 +62114,8 @@
               "vi": "Một ngôi nhà kiểu Nhật có cổng và vườn nhỏ."
             }
           },
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?"
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?"
         },
         {
           "id": "w:14:mochimasu",
@@ -63353,8 +63353,8 @@
               "vi": "Một ngôi nhà kiểu Nhật có cổng và vườn nhỏ."
             }
           },
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?"
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?"
         },
         {
           "id": "w:5:tomodachi",
@@ -63455,7 +63455,7 @@
           "labelJp": "テーブル",
           "reading": "テーブル",
           "meaningsVi": [
-            "bàn ăn, bàn tròn"
+            "bàn (bàn ăn, bàn tiếp khách)"
           ],
           "vocabRef": {
             "lesson": 10,
@@ -63478,7 +63478,7 @@
             }
           },
           "exampleJp": "テーブルの 上[うえ]に 本[ほん]が あります。",
-          "exampleVi": "Trên bàn ăn có cuốn sách."
+          "exampleVi": "Trên bàn có cuốn sách."
         },
         {
           "id": "w:10:ue",
@@ -66729,8 +66729,8 @@
           "meaningsVi": [
             "nhà, tổ ấm"
           ],
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?",
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?",
           "vocabRef": {
             "lesson": 3,
             "wordId": "uchi"
@@ -68430,8 +68430,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -68679,7 +68679,7 @@
             "đầu"
           ],
           "exampleJp": "マリアさんは 頭[あたま]が いいです。",
-          "exampleVi": "Chị Maria rất thông minh.",
+          "exampleVi": "Chị Maria thông minh.",
           "vocabRef": {
             "lesson": 16,
             "wordId": "atama"
@@ -68778,7 +68778,7 @@
             "bệnh viện"
           ],
           "exampleJp": "こうべ病院[びょういん]の 医者[いしゃ]です。",
-          "exampleVi": "Là bác sĩ của bệnh viện Kobe.",
+          "exampleVi": "Tôi là bác sĩ của Bệnh viện Kobe.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "byouin"
@@ -70200,8 +70200,8 @@
           "meaningsVi": [
             "thầy, cô giáo, bác sĩ (dùng để xưng hô người khác)"
           ],
-          "exampleJp": "私[わたし]は 先生[せんせい]じゃありません。",
-          "exampleVi": "Tôi không phải là giáo viên.",
+          "exampleJp": "あの 方[かた]は 先生[せんせい]です。",
+          "exampleVi": "Vị kia là giáo viên.",
           "vocabRef": {
             "lesson": 1,
             "wordId": "sensei"
@@ -71472,8 +71472,8 @@
               "vi": "Một ngôi nhà kiểu Nhật có cổng và vườn nhỏ."
             }
           },
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?"
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?"
         },
         {
           "id": "w:14:demasu",
@@ -71574,7 +71574,7 @@
           "labelJp": "修理[しゅうり]する",
           "reading": "しゅうりする",
           "meaningsVi": [
-            "sửa chữa, bảo trì"
+            "sửa chữa [đồ bị hỏng]"
           ],
           "vocabRef": {
             "lesson": 20,
@@ -72008,7 +72008,7 @@
           "labelJp": "いろいろ",
           "reading": "いろいろ",
           "meaningsVi": [
-            "nhiều điều, nhiều thứ"
+            "đủ thứ, nhiều thứ"
           ],
           "vocabRef": {
             "lesson": 20,
@@ -72030,7 +72030,7 @@
               "vi": "Hàng chai lọ nhiều màu sắc hình dáng khác nhau xếp trên kệ, biểu thị nhiều loại đa dạng."
             }
           },
-          "exampleJp": "デパートで いろいろな 物[もの]を 買[か]いました。",
+          "exampleJp": "デパートで いろいろ 買[か]いました。",
           "exampleVi": "Tôi đã mua nhiều thứ ở cửa hàng bách hóa."
         },
         {
@@ -73356,8 +73356,8 @@
               "vi": "Cô gái dẫn khách du lịch tham quan phố cổ Kyoto."
             }
           },
-          "exampleJp": "京都[きょうと]を 案内[あんない]して あげます。",
-          "exampleVi": "Tôi sẽ hướng dẫn tham quan Kyoto cho bạn."
+          "exampleJp": "友達[ともだち]に 京都[きょうと]を 案内[あんない]して あげました。",
+          "exampleVi": "Tôi đã dẫn bạn đi tham quan Kyoto."
         },
         {
           "id": "w:24:kuremasu",
@@ -73864,8 +73864,8 @@
               "vi": "Tòa nhà trường đại học với bậc thềm đá và bãi cỏ."
             }
           },
-          "exampleJp": "さくら大学[だいがく]の 先生[せんせい]です。",
-          "exampleVi": "Là giáo viên của đại học Sakura."
+          "exampleJp": "さくら大学[だいがく]の 学生[がくせい]です。",
+          "exampleVi": "Tôi là sinh viên của Đại học Sakura."
         },
         {
           "id": "w:3:shokudou",
@@ -74057,7 +74057,7 @@
             }
           },
           "exampleJp": "お 国[くに]は どちらですか。",
-          "exampleVi": "Đất nước của bạn là ở đâu?"
+          "exampleVi": "Anh (chị) là người nước nào?"
         },
         {
           "id": "w:15:tsukurimasu",
@@ -74149,8 +74149,8 @@
               "vi": "Một ngôi nhà kiểu Nhật có cổng và vườn nhỏ."
             }
           },
-          "exampleJp": "うちは どこですか。",
-          "exampleVi": "Nhà ở đâu?"
+          "exampleJp": "田中[たなか]さんの うちは どこですか。",
+          "exampleVi": "Nhà anh Tanaka ở đâu?"
         },
         {
           "id": "w:6:tabemasu",

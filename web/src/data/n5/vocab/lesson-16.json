@@ -228,7 +228,7 @@
       "kana": "だす",
       "meaning": {
         "en": "to take out, to hand in, to send",
-        "vi": "rút [tiền], lấy ra, nộp"
+        "vi": "lấy ra, rút ra, nộp, gửi [thư]"
       },
       "type": "verb-godan",
       "example": {
@@ -478,6 +478,9 @@
         "alt": {
           "vi": "Hai người bạn cụng ly bia ở quán nhậu."
         }
+      },
+      "notes": {
+        "vi": "Nói 飲[の]む mà không nêu đồ uống thường là uống rượu bia. Ở bài 6, 水[みず]を 飲[の]む là uống nói chung."
       }
     },
     {
@@ -797,7 +800,7 @@
         "jp": "マリアさんは 頭[あたま]が いいです。",
         "kana": "マリアさんは あたまが いいです。",
         "translation": {
-          "vi": "Chị Maria rất thông minh."
+          "vi": "Chị Maria thông minh."
         }
       },
       "hanviet": "ĐẦU",
@@ -1030,7 +1033,7 @@
         "jp": "おなかが すきました。",
         "kana": "おなかが すきました。",
         "translation": {
-          "vi": "Tôi đã đói bụng rồi."
+          "vi": "Tôi đói bụng rồi."
         }
       },
       "pitch": [

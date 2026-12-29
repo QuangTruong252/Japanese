@@ -262,7 +262,7 @@
       "kana": "かえる",
       "meaning": {
         "en": "to change, to replace",
-        "vi": "đổi, trao đổi, thay đổi"
+        "vi": "đổi, trao đổi, thay [cái khác]"
       },
       "type": "verb-ichidan",
       "example": {
@@ -296,6 +296,9 @@
         "alt": {
           "vi": "Khách đổi tiền ở quầy ngân hàng."
         }
+      },
+      "notes": {
+        "vi": "換[か]える là đổi lấy cái khác (đổi tiền). 変[か]える (bài 23) là làm cho khác đi (đổi giờ hẹn)."
       }
     },
     {
@@ -644,7 +647,7 @@
       "kana": "どうぶつ",
       "meaning": {
         "en": "animal",
-        "vi": "động vật, thú nuôi"
+        "vi": "động vật, con vật"
       },
       "type": "noun",
       "example": {
@@ -812,14 +815,14 @@
       "kana": "なかなか",
       "meaning": {
         "en": "not that easily (with a negative)",
-        "vi": "mãi mà không... (đi với phủ định)"
+        "vi": "khó mà..., mãi mà không... (đi với phủ định)"
       },
       "type": "adverb",
       "example": {
-        "jp": "日本[にほん]で なかなか 馬[うま]を 見[み]る ことが できません。",
-        "kana": "にほんで なかなか うまを みる ことが できません。",
+        "jp": "日本[にほん]では なかなか 馬[うま]を 見[み]る ことが できません。",
+        "kana": "にほんでは なかなか うまを みる ことが できません。",
         "translation": {
-          "vi": "Ở Nhật Bản mãi mà không thể nhìn thấy ngựa."
+          "vi": "Ở Nhật Bản khó mà được nhìn thấy ngựa."
         }
       },
       "pitch": [
@@ -885,6 +888,9 @@
         "alt": {
           "vi": "Cô gái nắm chặt tay đầy quyết tâm và háo hức hướng về ước mơ đi Nhật."
         }
+      },
+      "notes": {
+        "vi": "ぜひ dùng với mong muốn, lời mời, lời nhờ. Khi đoán chắc thì dùng きっと (bài 21)."
       }
     },
     {
