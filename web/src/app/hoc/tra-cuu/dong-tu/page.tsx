@@ -17,7 +17,6 @@ export default function VerbsLookupPage() {
     <main className="mx-auto w-full max-w-5xl space-y-6 px-4 pb-24 sm:px-6 md:pb-12 lg:max-w-[1200px] lg:px-8">
       <BackLink href="/hoc/tra-cuu" label="Tra cứu" />
 
-      {/* Suspense vì VerbTable đọc useSearchParams */}
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl border border-border bg-card" />}>
         <VerbTable verbs={verbs} header={<LookupHeader title="Động từ" meta={`${verbs.length} động từ · 5 thể`} />} />
       </Suspense>

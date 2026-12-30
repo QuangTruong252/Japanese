@@ -8,10 +8,11 @@ import { JpInput } from './JpInput';
 import type { QuestionProps } from './types';
 import { checkTextAnswer, targetTypeFromId } from '@/lib/practice';
 import { toKanaSentence } from '@/lib/japanese';
+import { resolveListening } from '@/lib/listening-readings';
 import { speak } from '@/lib/tts';
 
 export function QuestionListening({
-  question,
+  question: stored,
   answered,
   onAnswer,
   paused = false,
@@ -19,22 +20,20 @@ export function QuestionListening({
   const [value, setValue] = useState('');
   const [rate, setRate] = useState<number>(1.0);
 
-  // prompt của dạng nghe là notation furigana (sinh từ example.jp), không phải kana.
-  // Đưa thẳng vào speechSynthesis thì máy đọc cả chữ Hán lẫn phần đọc trong ngoặc.
-  const spoken = useMemo(() => toKanaSentence(question.prompt), [question.prompt]);
+  const question = useMemo(() => resolveListening(stored), [stored]);
+
+  const spoken = useMemo(() => (question ? toKanaSentence(question.prompt) : ''), [question]);
 
   const play = useCallback(() => {
     speak(spoken, rate);
   }, [spoken, rate]);
 
-  // Tự phát một lần khi câu hiện lên
   useEffect(() => {
-    speak(spoken, 1.0);
+    if (spoken) speak(spoken, 1.0);
   }, [spoken]);
 
-  // Phím Space để phát lại khi không focus trong input
   useEffect(() => {
-    if (answered || paused) return;
+    if (answered || paused || !question) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const isInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA';
@@ -48,10 +47,10 @@ export function QuestionListening({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [answered, paused, play]);
+  }, [answered, paused, play, question]);
 
   const handleSubmit = () => {
-    if (answered || value.trim().length === 0) return;
+    if (!question || answered || value.trim().length === 0) return;
     const isCorrect = checkTextAnswer(value, question);
     onAnswer([
       {
@@ -69,8 +68,8 @@ export function QuestionListening({
     if (answered) return;
     onAnswer([
       {
-        targetId: question.targetId,
-        targetType: targetTypeFromId(question.targetId),
+        targetId: stored.targetId,
+        targetType: targetTypeFromId(stored.targetId),
         isCorrect: false,
         elapsedMs: 0,
         usedHint: false,
@@ -84,6 +83,19 @@ export function QuestionListening({
     speak(spoken, newRate);
   };
 
+  if (!question) {
+    return (
+      <div className="flex flex-col items-center gap-4 text-center">
+        <p className="text-sm text-muted-foreground">Câu nghe này không còn trong bài. Bỏ qua để làm câu tiếp theo.</p>
+        {!answered && (
+          <Button type="button" size="quiz" className="w-full font-semibold" onClick={() => onAnswer([])}>
+            Bỏ qua
+          </Button>
+        )}
+      </div>
+    );
+  }
+
   const state: 'idle' | 'correct' | 'incorrect' = !answered
     ? 'idle'
     : checkTextAnswer(value, question)
@@ -92,7 +104,6 @@ export function QuestionListening({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Vùng phát audio: nút tròn 56px (không đỏ đặc: màn chỉ có một nút son) và hai chip tốc độ */}
       <div className="flex flex-col items-center justify-center gap-3">
         <Button
           type="button"
@@ -114,7 +125,6 @@ export function QuestionListening({
         </div>
       </div>
 
-      {/* Vùng nhập câu trả lời */}
       <div className="flex flex-col gap-4">
         <JpInput
           value={value}

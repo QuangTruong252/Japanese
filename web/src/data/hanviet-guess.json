@@ -1,0 +1,435 @@
+{
+  "clues": {
+    "26:undoukai": {
+      "運": "18:unten-shimasu",
+      "動": "21:ugokimasu",
+      "会": "4:kaigi"
+    },
+    "26:kokkai-gijidou": {
+      "国": "3:okuni",
+      "会議": "4:kaigi",
+      "事": "9:youji",
+      "堂": "3:shokudou"
+    },
+    "26:okiba": {
+      "置": "15:okimasu-poner",
+      "場": "3:uriba"
+    },
+    "27:hondana": {
+      "本": "2:hon",
+      "棚": "10:tana"
+    },
+    "27:daisuki": {
+      "大": "8:ookii",
+      "好": "9:suki"
+    },
+    "28:nesshin": {
+      "熱": "17:netsu",
+      "心": "17:shinpai-shimasu"
+    },
+    "28:keiken": {
+      "経": "15:keizai",
+      "験": "4:shiken"
+    },
+    "28:shinamono": {
+      "品": "15:seihin",
+      "物": "10:mono"
+    },
+    "28:kashu": {
+      "歌": "9:uta",
+      "手": "7:te"
+    },
+    "28:shousetsu": {
+      "小": "8:chiisai",
+      "説": "24:setsumei-shimasu"
+    },
+    "28:shousetsuka": {
+      "小": "8:chiisai",
+      "説": "24:setsumei-shimasu",
+      "家": "27:ie"
+    },
+    "28:kaiwa": {
+      "会": "6:aimasu",
+      "話": "14:hanashimasu"
+    },
+    "29:ekiin": {
+      "駅": "5:eki",
+      "員": "1:ginkouin"
+    },
+    "29:wasuremono": {
+      "忘": "17:wasuremasu",
+      "物": "10:mono"
+    },
+    "29:ekimae": {
+      "駅": "5:eki",
+      "前": "10:mae"
+    },
+    "30:yoshuusuru": {
+      "予": "18:yoyaku-shimasu",
+      "習": "7:naraimasu"
+    },
+    "30:yotei": {
+      "予": "18:yoyaku-shimasu",
+      "定": "13:teishoku"
+    },
+    "30:yoteihyou": {
+      "予": "18:yoyaku-shimasu",
+      "定": "13:teishoku",
+      "表": "15:jikokuhyou"
+    },
+    "30:kabin": {
+      "花": "7:hana",
+      "瓶": "26:bin"
+    },
+    "30:yumewo-miru": {
+      "夢": "21:yume",
+      "見": "6:mimasu"
+    },
+    "31:renkyuu": {
+      "連": "26:renraku-shimasu",
+      "休": "4:yasumi"
+    },
+    "31:doubutsuen": {
+      "動物": "18:doubutsu",
+      "園": "10:kouen"
+    },
+    "31:nyuugakushiken": {
+      "入": "16:hairimasu-uni",
+      "学": "5:gakkou",
+      "試験": "4:shiken"
+    },
+    "31:eigakan": {
+      "映画": "4:eiga",
+      "館": "4:toshokan"
+    },
+    "32:undousuru": {
+      "運": "18:unten-shimasu",
+      "動": "21:ugokimasu"
+    },
+    "32:kon-ya": {
+      "今": "5:konshuu",
+      "夜": "4:ban"
+    },
+    "33:chuuisuru": {
+      "注": "13:gochuumon",
+      "意": "21:iken"
+    },
+    "33:kiken": {
+      "危": "17:abunai",
+      "険": "17:hokenshou"
+    },
+    "33:shiyoukinshi": {
+      "使": "14:tsukaimasu",
+      "用": "9:youji",
+      "禁": "17:kinen",
+      "止": "14:tomemasu"
+    },
+    "33:tachiirikinshi": {
+      "立": "14:tachimasu",
+      "入": "14:hairimasu",
+      "禁": "17:kinen",
+      "止": "14:tomemasu"
+    },
+    "33:hijouguchi": {
+      "非常": "30:hijouji",
+      "口": "16:kuchi"
+    },
+    "33:shiyouchuu": {
+      "使": "14:tsukaimasu",
+      "用": "9:youji",
+      "中": "10:naka"
+    },
+    "34:setsumeisho": {
+      "説明": "24:setsumei-shimasu",
+      "書": "2:jisho"
+    },
+    "34:sadou": {
+      "茶": "6:ocha",
+      "道": "23:michi"
+    },
+    "35:kinjo": {
+      "近": "12:chikai",
+      "所": "8:tokoro"
+    },
+    "35:okujou": {
+      "屋": "3:heya",
+      "上": "10:ue"
+    },
+    "35:kaigai": {
+      "海": "12:umi",
+      "外": "10:soto"
+    },
+    "35:yamanobori": {
+      "山": "8:yama",
+      "登": "19:noborimasu"
+    },
+    "35:kikai": {
+      "機": "28:ki-suffix",
+      "会": "6:aimasu"
+    },
+    "35:yakoubasu": {
+      "夜": "4:ban",
+      "行": "5:ikimasu"
+    },
+    "35:ryokousha": {
+      "旅行": "9:ryokou",
+      "社": "3:kaisha"
+    },
+    "36:jiko": {
+      "事": "9:youji",
+      "故": "23:koshou"
+    },
+    "36:maishuu": {
+      "毎": "4:mainichi",
+      "週": "11:shuukan"
+    },
+    "36:maitsuki": {
+      "毎": "4:mainichi",
+      "月": "5:gatsu"
+    },
+    "36:maitoshi": {
+      "毎": "4:mainichi",
+      "年": "5:nen"
+    },
+    "36:tokubetsu": {
+      "特": "18:tokuni",
+      "別": "13:betsubetsuni"
+    },
+    "36:suiei": {
+      "水": "6:mizu",
+      "泳": "13:oyogimasu"
+    },
+    "36:norimono": {
+      "乗": "16:norimasu",
+      "物": "10:mono"
+    },
+    "37:hatsumeisuru": {
+      "発": "31:happyou",
+      "明": "16:akarui"
+    },
+    "37:hakkensuru": {
+      "発": "31:happyou",
+      "見": "31:mitsukeru"
+    },
+    "37:sekaijuu": {
+      "世界": "12:sekai",
+      "中": "10:naka"
+    },
+    "37:nanigo": {
+      "何": "2:nan",
+      "語": "2:go"
+    },
+    "37:minasama": {
+      "皆": "15:minasan-15",
+      "様": "26:sama"
+    },
+    "38:nyuuinsuru": {
+      "入": "14:hairimasu",
+      "院": "1:byouin"
+    },
+    "38:shougakkou": {
+      "小": "8:chiisai",
+      "学校": "5:gakkou"
+    },
+    "38:chuugakkou": {
+      "中": "30:mannaka",
+      "学校": "5:gakkou"
+    },
+    "38:kenkyuushitsu": {
+      "研究": "15:kenkyuu-shimasu",
+      "室": "3:kyoushitsu"
+    },
+    "38:shimai": {
+      "姉": "11:ane",
+      "妹": "11:imouto"
+    },
+    "38:nensei": {
+      "年": "5:nen",
+      "生": "1:gakusei"
+    },
+    "39:kaji": {
+      "火": "34:hi",
+      "事": "36:jiko"
+    },
+    "39:kaijou": {
+      "会": "4:kaigi",
+      "場": "26:basho"
+    },
+    "39:goushitsu": {
+      "号": "31:gou",
+      "室": "3:kyoushitsu"
+    },
+    "39:otona": {
+      "大": "8:ookii",
+      "人": "5:hito"
+    },
+    "39:seijinshiki": {
+      "成": "32:seikousuru",
+      "人": "5:hito",
+      "式": "31:shiki"
+    },
+    "40:shuppatsusuru": {
+      "出": "14:demasu",
+      "発": "37:hakkensuru"
+    },
+    "40:shinnenkai": {
+      "新": "8:atarashii",
+      "年": "5:nen",
+      "会": "26:undoukai"
+    },
+    "40:happyoukai": {
+      "発表": "31:happyou",
+      "会": "26:undoukai"
+    },
+    "40:untenshu": {
+      "運転": "18:unten-shimasu",
+      "手": "28:kashu"
+    },
+    "41:bunpou": {
+      "文": "31:sakubun",
+      "法": "38:houhou"
+    },
+    "41:hatsuon": {
+      "発": "31:happyou",
+      "音": "23:oto"
+    },
+    "41:ehon": {
+      "絵": "9:e",
+      "本": "2:hon"
+    },
+    "41:mukashibanashi": {
+      "昔": "27:mukashi",
+      "話": "21:hanashi"
+    },
+    "42:ongakuka": {
+      "音楽": "9:ongaku",
+      "家": "28:ka-suffix"
+    },
+    "42:kyouiku": {
+      "教": "7:oshiemasu",
+      "育": "38:sodateru"
+    },
+    "42:bunka": {
+      "文": "31:sakubun",
+      "化": "39:seiyoukasuru"
+    },
+    "42:kankiri": {
+      "缶": "26:kan",
+      "切": "7:kirimasu"
+    },
+    "42:taionkei": {
+      "体": "16:karada",
+      "温": "41:ondo",
+      "計": "2:tokei"
+    },
+    "42:hanbun": {
+      "半": "4:han",
+      "分": "34:bun"
+    },
+    "42:sekaihatsu": {
+      "世界": "12:sekai",
+      "初": "12:hajimete"
+    },
+    "43:shiriau": {
+      "知": "15:shirimasu",
+      "合": "33:tasukeau"
+    },
+    "44:anzen": {
+      "安": "39:anshinsuru",
+      "全": "24:zenbu"
+    },
+    "44:kuuki": {
+      "空": "27:sora",
+      "気": "12:tenki"
+    },
+    "44:washoku": {
+      "和": "22:washitsu",
+      "食": "8:tabemono"
+    },
+    "44:youshoku": {
+      "洋": "39:youfuku",
+      "食": "8:tabemono"
+    },
+    "44:sentakumono": {
+      "洗濯": "19:sentaku-shimasu",
+      "物": "10:mono"
+    },
+    "45:daigakusei": {
+      "大学": "1:daigaku",
+      "生": "1:gakusei"
+    },
+    "46:nyuugakusuru": {
+      "入": "14:hairimasu",
+      "学": "5:gakkou"
+    },
+    "46:hantoshi": {
+      "半": "4:han",
+      "年": "11:nen-counter"
+    },
+    "47:jikken": {
+      "実": "28:jitsuwa",
+      "験": "4:shiken"
+    },
+    "47:jinkou": {
+      "人": "5:hito",
+      "口": "16:kuchi"
+    },
+    "47:igaku": {
+      "医": "1:isha",
+      "学": "1:gakusei"
+    },
+    "47:bungaku": {
+      "文": "31:sakubun",
+      "学": "1:gakusei"
+    },
+    "47:kon-yakusuru": {
+      "婚": "13:kekkon-shimasu",
+      "約": "9:yakusoku"
+    },
+    "47:nagaikisuru": {
+      "長": "16:nagai",
+      "生": "8:seikatsu"
+    },
+    "48:shougakusei": {
+      "小": "38:shougakkou",
+      "学生": "1:gakusei"
+    },
+    "48:shuuji": {
+      "習": "7:naraimasu",
+      "字": "9:ji"
+    },
+    "49:ryokan": {
+      "旅": "9:ryokou",
+      "館": "28:taiikukan"
+    },
+    "50:shoukin": {
+      "賞": "49:nooberushou",
+      "金": "7:okane"
+    }
+  },
+  "traps": {
+    "1:kyoushi": "giáo sư đại học",
+    "3:kaidan": "thời kỳ",
+    "4:benkyou-shimasu": "gượng ép",
+    "17:daijoubu": "đàn ông chí lớn",
+    "18:shumi": "thú vị",
+    "30:hijoubukuro": "phi thường",
+    "30:hijouji": "phi thường",
+    "32:juubun": "số thập phân",
+    "33:hijouguchi": "phi thường",
+    "33:iriguchi": "nhập khẩu",
+    "33:deguchi": "xuất khẩu",
+    "34:zairyou": "giấy tờ",
+    "35:hitsuyou": "chắc chắn xảy ra",
+    "38:koujou": "nơi xây dựng",
+    "39:jama": "hồn ma",
+    "40:jiken": "sự kiện giải trí",
+    "41:jouhou": "gián điệp",
+    "42:joubu": "người chồng",
+    "42:keisansuru": "nghề kế toán",
+    "48:eigyou": "công ty",
+    "50:kinchousuru": "nhanh gấp",
+    "50:meiwakuwo-kakeru": "quyến rũ",
+    "50:youisuru": "ý đồ"
+  }
+}

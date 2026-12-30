@@ -22,7 +22,6 @@ import {
 } from './stats.ts';
 import type { PracticeSession, ReviewItem } from '../types/index.ts';
 
-/** Phiên học lúc `local` (giờ địa phương của máy chạy test) */
 const session = (
   local: string,
   overrides: Partial<PracticeSession> = {}
@@ -46,7 +45,6 @@ test('startOfLocalDay: nửa đêm giờ địa phương, không phải UTC', ()
 });
 
 test('phiên lúc 23:30 giờ địa phương tính vào HÔM NAY', () => {
-  // Ca hồi quy: toISOString().slice(0,10) đẩy phiên này sang ngày khác ở mọi múi giờ > 0
   const now = new Date(2026, 8, 17, 23, 45);
   const late = session('2026-09-17T23:30:00');
 
@@ -61,7 +59,6 @@ test('currentStreak: đếm ngày liên tiếp, đứt quãng thì dừng', () =
     session('2026-09-17T08:00:00'),
     session('2026-09-16T08:00:00'),
     session('2026-09-15T08:00:00'),
-    // nghỉ ngày 14
     session('2026-09-13T08:00:00'),
   ];
 
@@ -81,7 +78,6 @@ test('currentStreak: rỗng trả 0, không truncated', () => {
 
 test('currentStreak: đánh dấu truncated khi ngày cũ nhất cũng nằm trong chuỗi', () => {
   const now = new Date(2026, 8, 17, 9, 0);
-  // Dữ liệu chỉ còn 3 ngày và cả 3 đều liên tiếp -> chuỗi thật có thể dài hơn
   const sessions = [
     session('2026-09-17T08:00:00'),
     session('2026-09-16T08:00:00'),
@@ -100,7 +96,6 @@ test('accuracyOverDays: tính theo tổng câu, không phải trung bình cộng
     session('2026-09-16T08:00:00', { totalQuestions: 30, correctCount: 30, accuracyRate: 100 }),
   ];
 
-  // 31/32 = 96.875 -> 97, KHÔNG phải trung bình cộng (50 + 100) / 2 = 75
   assert.equal(accuracyOverDays(sessions, 7, now), 97);
 });
 
@@ -126,10 +121,10 @@ test('minutesOnDay: cộng đúng thời lượng trong ngày, làm tròn phút'
 test('countLearnedByLesson gom targetId từ vựng theo bài', () => {
   const counts = countLearnedByLesson([
     'vocab-01-01', 'vocab-01-02', 'vocab-03-07',
-    'grammar-01-01',      // không phải từ vựng
-    'particle-wa',        // không phải từ vựng
-    'vocab-watashi',      // neo trang chi tiết, không phải targetId ôn tập
-    'vocab-1-1',          // thiếu pad 2 chữ số
+    'grammar-01-01',
+    'particle-wa',
+    'vocab-watashi',
+    'vocab-1-1',
   ]);
   assert.equal(counts.get(1), 2);
   assert.equal(counts.get(3), 1);
@@ -144,8 +139,8 @@ test('countLearnedByLesson trả Map rỗng khi chưa ôn gì', () => {
 test('dailyMinutes sinh đúng số ngày và tính đúng số phút từng ngày', () => {
   const now = new Date(2026, 8, 17, 12, 0);
   const sessions = [
-    session('2026-09-17T08:00:00', { durationSeconds: 600 }), // 10p
-    session('2026-09-15T10:00:00', { durationSeconds: 1200 }), // 20p
+    session('2026-09-17T08:00:00', { durationSeconds: 600 }),
+    session('2026-09-15T10:00:00', { durationSeconds: 1200 }),
   ];
 
   const results = dailyMinutes(sessions, 3, now);
@@ -166,7 +161,7 @@ test('dailyMinutes sinh đúng số ngày và tính đúng số phút từng ng�
 test('dailyAccuracy đánh dấu ngày không có phiên là hasData = false', () => {
   const now = new Date(2026, 8, 17, 12, 0);
   const sessions = [
-    session('2026-09-17T08:00:00', { totalQuestions: 10, correctCount: 8 }), // 80%
+    session('2026-09-17T08:00:00', { totalQuestions: 10, correctCount: 8 }),
   ];
 
   const results = dailyAccuracy(sessions, 2, now);
@@ -198,22 +193,20 @@ test('targetsByType đếm đúng số mục theo từng loại mục tiêu', ()
 });
 
 test('activityHeatmap tạo đủ 12 tuần và tô đúng level (kể cả 0 phút vẫn level 1 nếu có phiên)', () => {
-  const now = new Date(2026, 8, 17, 12, 0); // Thứ 5
+  const now = new Date(2026, 8, 17, 12, 0);
   const sessions = [
-    session('2026-09-17T08:00:00', { durationSeconds: 0 }), // 0 giây nhưng có học -> level 1
-    session('2026-09-16T08:00:00', { durationSeconds: 900 }), // 15 phút -> level 2
-    session('2026-09-15T08:00:00', { durationSeconds: 1800 }), // 30 phút -> level 3
-    session('2026-09-14T08:00:00', { durationSeconds: 3000 }), // 50 phút -> level 4
+    session('2026-09-17T08:00:00', { durationSeconds: 0 }),
+    session('2026-09-16T08:00:00', { durationSeconds: 900 }),
+    session('2026-09-15T08:00:00', { durationSeconds: 1800 }),
+    session('2026-09-14T08:00:00', { durationSeconds: 3000 }),
   ];
 
   const weeks = activityHeatmap(sessions, 12, now);
   assert.equal(weeks.length, 12);
-  // Mỗi tuần 7 ngày
   for (const w of weeks) {
     assert.equal(w.days.length, 7);
   }
 
-  // Tuần cuối cùng chứa ngày hiện tại
   const lastWeek = weeks[weeks.length - 1];
   const t2 = lastWeek.days.find((d) => d.dayKey === '2026-09-14');
   const t3 = lastWeek.days.find((d) => d.dayKey === '2026-09-15');
@@ -236,7 +229,6 @@ test('pickActiveLesson: bài nhỏ nhất đang học dở, rồi bài đầu ch
 
 test('pickActiveLesson: bài đã khai báo không bao giờ là bài đang học', () => {
   const summaries = [1, 2, 3, 4].map((number) => ({ number, vocabCount: 10 }));
-  // Nhỏ giọt từ vựng bài 1 không kéo "bài đang học" lùi về bài 1.
   assert.equal(pickActiveLesson(summaries, new Map([[1, 3]]), 2), 3);
 });
 
@@ -286,7 +278,6 @@ test('phiên 90 giây hôm nay -> đã học, 2 phút theo Math.round(90/60)', (
 });
 
 test('resolveSyncBadgeState khi CHƯA đăng nhập luôn là "Chỉ lưu trên máy"', () => {
-  // Có bản ghi chờ đồng bộ nhưng chưa đăng nhập -> không dùng "Chờ đồng bộ (3)"
   const withPending = resolveSyncBadgeState({
     pendingCount: 3,
     isLoggedIn: false,
@@ -295,7 +286,6 @@ test('resolveSyncBadgeState khi CHƯA đăng nhập luôn là "Chỉ lưu trên 
   assert.equal(withPending.state, 'offline');
   assert.equal(withPending.label, 'Chỉ lưu trên máy');
 
-  // Không có bản ghi chờ, chưa đăng nhập
   const empty = resolveSyncBadgeState({
     pendingCount: 0,
     isLoggedIn: false,
@@ -306,7 +296,6 @@ test('resolveSyncBadgeState khi CHƯA đăng nhập luôn là "Chỉ lưu trên 
 });
 
 test('resolveSyncBadgeState khi ĐÃ đăng nhập giữ nguyên ngữ nghĩa', () => {
-  // Có bản ghi chờ đồng bộ
   const pending = resolveSyncBadgeState({
     pendingCount: 5,
     isLoggedIn: true,
@@ -315,7 +304,6 @@ test('resolveSyncBadgeState khi ĐÃ đăng nhập giữ nguyên ngữ nghĩa', 
   assert.equal(pending.state, 'pending');
   assert.equal(pending.label, 'Chờ đồng bộ (5)');
 
-  // Đang đồng bộ
   const syncing = resolveSyncBadgeState({
     pendingCount: 2,
     isLoggedIn: true,
@@ -324,7 +312,6 @@ test('resolveSyncBadgeState khi ĐÃ đăng nhập giữ nguyên ngữ nghĩa', 
   assert.equal(syncing.state, 'syncing');
   assert.equal(syncing.label, 'Đang đồng bộ…');
 
-  // Đã đồng bộ xong
   const synced = resolveSyncBadgeState({
     pendingCount: 0,
     isLoggedIn: true,
@@ -333,7 +320,6 @@ test('resolveSyncBadgeState khi ĐÃ đăng nhập giữ nguyên ngữ nghĩa', 
   assert.equal(synced.state, 'synced');
   assert.equal(synced.label, 'Đã đồng bộ');
 
-  // Ngoại tuyến
   const offline = resolveSyncBadgeState({
     pendingCount: 0,
     isLoggedIn: true,
@@ -344,7 +330,6 @@ test('resolveSyncBadgeState khi ĐÃ đăng nhập giữ nguyên ngữ nghĩa', 
 });
 
 test('resolveStatsEmptyState: phân biệt trạng thái rỗng Thống kê', () => {
-  // Ca không rỗng: đã có phiên
   const notEmpty = resolveStatsEmptyState({
     sessionCount: 2,
     reviewItemCount: 10,
@@ -355,7 +340,6 @@ test('resolveStatsEmptyState: phân biệt trạng thái rỗng Thống kê', ()
   assert.equal(notEmpty.type, 'none');
   assert.equal(notEmpty.cta, null);
 
-  // Ca rỗng hoàn toàn (0 phiên, 0 reviewItems, learnedThroughLesson = 0)
   const brandNew = resolveStatsEmptyState({
     sessionCount: 0,
     reviewItemCount: 0,
@@ -367,7 +351,6 @@ test('resolveStatsEmptyState: phân biệt trạng thái rỗng Thống kê', ()
   assert.equal(brandNew.cta?.href, '/hoc/1');
   assert.equal(brandNew.cta?.action, 'start_lesson_1');
 
-  // Ca đã có reviewItems nhưng 0 phiên, CÓ mục đến hạn -> CTA Ôn tập
   const withDue = resolveStatsEmptyState({
     sessionCount: 0,
     reviewItemCount: 15,
@@ -382,7 +365,6 @@ test('resolveStatsEmptyState: phân biệt trạng thái rỗng Thống kê', ()
   assert.equal(withDue.cta?.href, '/on-tap');
   assert.equal(withDue.cta?.action, 'review');
 
-  // Ca đã có reviewItems nhưng 0 phiên, KHÔNG có mục đến hạn -> CTA Luyện bài N
   const noDue = resolveStatsEmptyState({
     sessionCount: 0,
     reviewItemCount: 15,
@@ -397,7 +379,6 @@ test('resolveStatsEmptyState: phân biệt trạng thái rỗng Thống kê', ()
   assert.equal(noDue.cta?.href, '/luyen-tap/bai-tap?lessons=3');
   assert.equal(noDue.cta?.action, 'practice');
 
-  // Ca chỉ khai báo learnedThroughLesson (0 reviewItems, learnedThroughLesson = 2) -> CTA Luyện bài N
   const declaredLesson = resolveStatsEmptyState({
     sessionCount: 0,
     reviewItemCount: 0,
@@ -411,7 +392,6 @@ test('resolveStatsEmptyState: phân biệt trạng thái rỗng Thống kê', ()
   assert.equal(declaredLesson.cta?.href, '/luyen-tap/bai-tap?lessons=3');
   assert.equal(declaredLesson.cta?.action, 'practice');
 
-  // Ca fallback activeLessonNum thiếu hoặc không hợp lệ -> mặc định bài 1
   const fallbackLesson = resolveStatsEmptyState({
     sessionCount: 0,
     reviewItemCount: 10,

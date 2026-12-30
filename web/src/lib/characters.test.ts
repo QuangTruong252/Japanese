@@ -36,7 +36,6 @@ test('nhân vật chính có hồ sơ đầy đủ; vai phụ có mô tả vai',
   }
 });
 
-// Hai vai cùng một giọng thì người học không phân biệt được ai đang nói khi nghe hội thoại.
 test('mỗi nhân vật có một giọng riêng, không trùng người đọc', () => {
   const owner = new Map<string, string>();
   for (const [id, c] of Object.entries(cast)) {
@@ -48,8 +47,6 @@ test('mỗi nhân vật có một giọng riêng, không trùng người đọc'
   }
 });
 
-// Danh sách nhân vật là nguồn chung cho hồ sơ hiển thị và cho người soạn bài mới, nên mọi vai
-// xuất hiện trong nội dung phải được đăng ký và giữ đúng một cách viết tên.
 test('mọi vai trong hội thoại bài học và Luyện đọc đều có trong characters.json, cùng tên', async () => {
   const roles: { where: string; id: string; name: string }[] = [];
   for (const lesson of AVAILABLE_LESSONS) {

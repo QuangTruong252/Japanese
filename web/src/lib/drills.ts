@@ -1,6 +1,5 @@
 import type { FillBlankSlot, Lesson, MatchingPair, QuestionItem } from '../types/index.ts';
 import type { Drill, FillDrill, MatchDrill, OrderDrill, ReadingDrill } from '../types/drills.ts';
-import { DRILLS } from './drills-data.ts';
 import { parseFurigana } from './japanese.ts';
 import { shuffle } from './practice.ts';
 import { BLANK } from './prompt-lines.ts';
@@ -10,14 +9,12 @@ export { isDrill, isKanjiReading } from './drill-kind.ts';
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 
-/** Số thứ tự điểm ngữ pháp trong bài quyết định targetId `grammar-LL-NN` (cùng khuôn với câu tự sinh). */
 function grammarTargetId(lesson: Lesson, grammarId: string | undefined): string {
   const idx = lesson.grammar.findIndex((g) => g.id === grammarId);
   if (idx < 0) throw new Error(`Bài tập thuộc bài ${lesson.number} trỏ tới điểm ngữ pháp không có: ${grammarId}`);
   return `grammar-${pad2(lesson.number)}-${pad2(idx + 1)}`;
 }
 
-/** Xáo khối/lựa chọn nhưng không để trùng thứ tự đáp án (trừ khi chỉ có một cách xếp). */
 function shuffleAwayFrom(items: string[], rng: () => number): string[] {
   for (let i = 0; i < 10; i++) {
     const out = shuffle(items, rng);
@@ -26,7 +23,6 @@ function shuffleAwayFrom(items: string[], rng: () => number): string[] {
   return shuffle(items, rng);
 }
 
-// Chỗ trống là trợ từ thì tính cho đúng trợ từ đó, cùng nhóm với câu cloze tự sinh.
 function blankTargetId(answer: string, grammarTarget: string): string {
   return PARTICLE_ROMAJI[answer] ? `particle-${PARTICLE_ROMAJI[answer]}` : grammarTarget;
 }
@@ -53,23 +49,24 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
       options: shuffle(blank.choices, rng),
       answer: answers.length === 1 ? blank.answer : answers,
       explanationJp: fillWith(line.jp, -1),
-      explanationVi: [blank.cueVi, line.vi].filter(Boolean).join(' — '),
+      explanationVi: line.vi,
+      ...(blank.cueVi ? { whyVi: blank.cueVi } : {}),
+      ...(d.situationVi ? { situationVi: d.situationVi } : {}),
     }];
   }
 
-  // Nhiều chỗ trống gộp thành 1 thẻ liền mạch để chỗ trống khác không lộ sẵn đáp án.
   const blanks: FillBlankSlot[] = d.blanks.map((blank, i) => ({
     index: i,
     targetId: blankTargetId(blank.answer, grammarTarget),
     choices: shuffle(blank.choices, rng),
     answer: blank.answer,
     ...(blank.accept ? { accept: blank.accept } : {}),
-    ...(blank.cueVi ? { cueVi: blank.cueVi } : {}),
   }));
   const promptLines = d.lines.map((l) => ({ speaker: l.speaker, jp: l.jp }));
-  const cues = [...new Set(d.blanks.map((b) => b.cueVi).filter((v): v is string => Boolean(v)))];
-  const lineVis = d.lines.map((l) => l.vi).filter(Boolean);
-  const explanationVi = [cues.join(' / '), lineVis.join(' ')].filter(Boolean).join(' — ');
+  const slotsByCue = new Map<string, number[]>();
+  d.blanks.forEach((b, i) => { if (b.cueVi) slotsByCue.set(b.cueVi, [...(slotsByCue.get(b.cueVi) ?? []), i + 1]); });
+  const cues = [...slotsByCue].map(([cue, slots]) => (slotsByCue.size > 1 ? `Ô\u00a0${slots.join(', ')}: ${cue}` : cue));
+  const explanationVi = d.lines.map((l) => l.vi).filter(Boolean).join(' ');
 
   return [{
     id: `drill-${d.id}`,
@@ -84,6 +81,8 @@ function fillQuestions(d: FillDrill, grammarTarget: string, rng: () => number): 
     answer: d.blanks.map((b) => b.answer),
     explanationJp: d.lines.map((l) => fillWith(l.jp, -1)).join('\n'),
     explanationVi,
+    ...(cues.length ? { whyVi: cues.join('\n') } : {}),
+    ...(d.situationVi ? { situationVi: d.situationVi } : {}),
   }];
 }
 
@@ -119,7 +118,6 @@ function orderQuestion(d: OrderDrill, grammarTarget: string, rng: () => number):
   };
 }
 
-/** Bỏ furigana của đoạn số cần đọc để đề không lộ đáp án; furigana ở phần khác giữ nguyên. */
 function hideTargetReading(jp: string, target: string): string {
   const segments = parseFurigana(jp);
   const plain = segments.map((s) => s.base).join('');
@@ -148,12 +146,11 @@ function readingQuestion(d: ReadingDrill, grammarTarget: string, rng: () => numb
     answer: d.answer,
     explanationJp: d.jp,
     explanationVi: d.vi,
+    ...(d.noteVi ? { whyVi: d.noteVi } : {}),
   };
 }
 
-/** Đổi từng mục thành câu luyện tập; `fill` nhiều chỗ trống gộp thành một câu duy nhất. */
-export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number = Math.random): QuestionItem[] {
-  const target = grammarTargetId(lesson, drill.grammarIds[0]);
+function questionsOf(drill: Drill, target: string, rng: () => number): QuestionItem[] {
   switch (drill.kind) {
     case 'fill': return fillQuestions(drill, target, rng);
     case 'match': return [matchQuestion(drill, target)];
@@ -162,10 +159,15 @@ export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number
   }
 }
 
-/** Câu drill của các bài đang nạp; bài chưa nạp thì bỏ qua vì không có bảng ngữ pháp để gán targetId. */
-export function drillQuestions(lessons: Lesson[], drills: Drill[] = DRILLS): QuestionItem[] {
+export function drillToQuestions(drill: Drill, lesson: Lesson, rng: () => number = Math.random): QuestionItem[] {
+  const pointVi = lesson.grammar.find((g) => g.id === drill.grammarIds[0])?.explanation?.vi;
+  const questions = questionsOf(drill, grammarTargetId(lesson, drill.grammarIds[0]), rng)
+    .map((q) => ((drill.kind === 'order' || drill.kind === 'match') && pointVi ? { ...q, whyVi: pointVi } : q));
+  return drill.use ? questions.map((q) => ({ ...q, use: drill.use })) : questions;
+}
+
+export function drillQuestions(lessons: Lesson[], drills: readonly Drill[]): QuestionItem[] {
   const byNumber = new Map(lessons.map((l) => [l.number, l]));
-  // Điểm ngữ pháp lạ bị bỏ ở đây thay vì ném lỗi làm hỏng cả bể câu hỏi; drills-data.test chặn dữ liệu sai.
   return drills.flatMap((d) => {
     const lesson = byNumber.get(d.lesson);
     if (!lesson) return [];

@@ -1,13 +1,9 @@
-// Sinh web/src/data/strokes/kana.json và kanji.json từ KanjiVG (https://kanjivg.tagaini.net, CC BY-SA 3.0).
-// Chạy ở root repo: node scripts/build-strokes.mjs <thư-mục-kanji-của-kanjivg>
-// Thư mục chỉ cần file của chữ mới: chữ không có file thì giữ nét đã sinh lần trước.
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const attr = (tag, name) => tag.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
 
-// Đọc một file SVG KanjiVG: path nét theo thứ tự nét, vị trí số thứ tự theo số trong <text>.
 export function parseKanjiSvg(svg) {
   const paths = [];
   for (const [tag] of svg.matchAll(/<path\b[^>]*>/g)) {
@@ -29,7 +25,6 @@ export function parseKanjiSvg(svg) {
   };
 }
 
-// CLI chỉ chạy khi gọi trực tiếp, để test import được parseKanjiSvg.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
   const dir = process.argv[2];
@@ -48,7 +43,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ),
   ];
 
-  // Kanji: số nét KanjiVG phải khớp trường strokes của dữ liệu học, lệch là một trong hai bên sai.
   const kanji = ['n5', 'n4'].flatMap((level) => {
     const kanjiDir = join(root, `web/src/data/${level}/kanji`);
     return readdirSync(kanjiDir)
@@ -90,7 +84,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (got !== k.strokes) fail(k.character, `KanjiVG ${got} nét, dữ liệu học ghi ${k.strokes}`);
   }
 
-  // Ghi sau khi mọi chữ đều hợp lệ, để lỗi không để lại file nửa vời.
   for (const [name, out] of [['kana', kanaOut], ['kanji', kanjiOut]]) {
     const lines = Object.entries(out).map(([ch, v]) => `${JSON.stringify(ch)}:${JSON.stringify(v)}`);
     const file = outFile(name);

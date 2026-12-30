@@ -59,7 +59,14 @@
           "translation": {
             "en": "If you get hurt, you'd better wash it with water at once.",
             "vi": "Bị thương thì nên rửa ngay bằng nước."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "水[みず]",
+              "predicate": "洗[あら]った"
+            }
+          ]
         },
         {
           "jp": "疲[つか]れて いるでしょう。 きょうは 無理[むり]を しない ほうが いいですよ。",
@@ -75,7 +82,18 @@
           "translation": {
             "en": "You must be tired. You'd better not overdo it today.",
             "vi": "Chắc bạn mệt rồi. Hôm nay đừng cố quá thì hơn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "きょう"
+            },
+            {
+              "role": "o-object",
+              "noun": "無理[むり]",
+              "predicate": "しない"
+            }
+          ]
         }
       ],
       "guide": {
@@ -172,7 +190,18 @@
           "translation": {
             "en": "The stars will probably be clearly visible tonight.",
             "vi": "Tối nay chắc sẽ nhìn rõ sao."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "今夜[こんや]"
+            },
+            {
+              "role": "ga-ability",
+              "noun": "星[ほし]",
+              "predicate": "見[み]える"
+            }
+          ]
         },
         {
           "jp": "土曜日[どようび]ですから、 道[みち]は すいて いる でしょう。",
@@ -188,7 +217,13 @@
           "translation": {
             "en": "It's Saturday, so the roads are probably empty.",
             "vi": "Thứ Bảy nên chắc đường vắng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "道[みち]"
+            }
+          ]
         },
         {
           "jp": "新[あたら]しい 仕事[しごと]は 大変[たいへん]でしょう。 でも、 きっと おもしろいですよ。",
@@ -204,13 +239,19 @@
           "translation": {
             "en": "The new job will probably be hard, but it'll surely be interesting.",
             "vi": "Việc mới chắc vất vả đấy. Nhưng nhất định sẽ thú vị."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "新[あたら]しい 仕事[しごと]"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "V, A い thể thông thường + *でしょう*",
-          "A な, N (bỏ だ) + *でしょう*"
+          "A な, N (bỏ だ; だった thì giữ) + *でしょう*"
         ],
         "usage": [
           {
@@ -312,7 +353,18 @@
           "translation": {
             "en": "I might be late for the appointment.",
             "vi": "Có thể tôi sẽ trễ giờ hẹn."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "約束[やくそく]"
+            },
+            {
+              "role": "ni-fixed",
+              "noun": "時間[じかん]",
+              "predicate": "遅[おく]れる"
+            }
+          ]
         },
         {
           "jp": "あの 音[おと]は エンジンの 故障[こしょう] かもしれません。",
@@ -328,7 +380,17 @@
           "translation": {
             "en": "That noise might be an engine fault.",
             "vi": "Tiếng đó có thể là do hỏng động cơ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あの 音[おと]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "エンジン"
+            }
+          ]
         },
         {
           "jp": "来年[らいねん]は 今[いま]より 忙[いそが]しい かもしれません。",
@@ -344,13 +406,19 @@
           "translation": {
             "en": "Next year may be busier than now.",
             "vi": "Sang năm có thể còn bận hơn bây giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "来年[らいねん]"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "V, A い thể thông thường + *かもしれません*",
-          "A な, N (bỏ だ) + *かもしれません*"
+          "A な, N (bỏ だ; だった thì giữ) + *かもしれません*"
         ],
         "usage": [
           {
@@ -361,10 +429,10 @@
             }
           },
           {
-            "text": "Không đi với きっと, vì きっと là \"nhất định\".",
-            "compare": {
-              "right": "きっと 合格[ごうかく]するでしょう。",
-              "wrong": "きっと 合格[ごうかく]する かもしれません。"
+            "text": "Khá tin là sẽ như vậy thì dùng でしょう. かもしれません là còn chưa chắc.",
+            "example": {
+              "jp": "きっと 合格[ごうかく]するでしょう。",
+              "vi": "Nhất định bạn sẽ đỗ thôi."
             }
           },
           {
@@ -441,7 +509,14 @@
           "translation": {
             "en": "I was able to buy these shoes for 5,000 yen.",
             "vi": "Đôi giày này tôi mua được với giá 5.000 yên."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-amount",
+              "noun": "五千円[ごせんえん]",
+              "predicate": "買[か]えました"
+            }
+          ]
         },
         {
           "jp": "この 仕事[しごと]は 十分[じゅっぷん]で できますか。",
@@ -457,7 +532,18 @@
           "translation": {
             "en": "Can this job be done in ten minutes?",
             "vi": "Việc này làm trong 10 phút được không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 仕事[しごと]"
+            },
+            {
+              "role": "de-amount",
+              "noun": "十分[じゅっぷん]",
+              "predicate": "できます"
+            }
+          ]
         },
         {
           "jp": "宿題[しゅくだい]は 一時間[いちじかん]で 終[お]わるでしょう。",
@@ -473,7 +559,18 @@
           "translation": {
             "en": "The homework will probably be done in an hour.",
             "vi": "Bài tập chắc 1 tiếng là xong."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "宿題[しゅくだい]"
+            },
+            {
+              "role": "de-amount",
+              "noun": "一時間[いちじかん]",
+              "predicate": "終[お]わる"
+            }
+          ]
         }
       ],
       "guide": {

@@ -4,10 +4,8 @@ import type {
 } from './roadmap-contract.ts';
 
 export const PLAN_ID = 'jlpt-n4-2027-full';
-/** Bumps when the kind/lesson/mode mapping below changes, so the plan revision changes with it. */
 export const MAPPING_REVISION = 3;
 export const BUNDLE_SCHEMA = 1;
-/** This plan ID is the 48-week N4 schedule; a shorter or longer calendar is a different plan. */
 export const PLAN_WEEKS = 48;
 
 export const KINDS = [
@@ -19,12 +17,9 @@ export type Kind = (typeof KINDS)[number];
 const DAY_TYPES = ['study', 'review', 'selfcheck', 'rest', 'mock', 'practice', 'light', 'prepare', 'exam'];
 const WEEK_TYPES = ['lesson', 'review', 'practice', 'exam'] as const;
 const PHASE_IDS: readonly PhaseId[] = ['n5', 'n4a', 'n4b', 'practice'];
-// Same order as the six self-check criteria in the source checklist.
 const CRITERIA: readonly Criterion[] = ['dialogue', 'grammar', 'recall', 'kanji', 'listening', 'speaking'];
 
-/** Compact runtime form of the schedule: no reminders, no Japanese examples, details deduplicated. */
 export type BundleTask = { id: string; kind: Kind; title: string; text: number; minutes: number; optional?: true;
-  /** Bài tập của bài học tuần trước, chạy ở ngày ôn (khác bài tập của bài tuần này). */
   previous?: true };
 export type BundleMilestone = { id: string; name: string; level: 'N5' | 'N4'; scope: string; date: string };
 export type BundleDay = {
@@ -63,7 +58,6 @@ export const int = (v: unknown, at: string, min = 0): number =>
 const oneOf = <T extends string>(v: unknown, set: readonly T[], at: string): T =>
   set.includes(v as T) ? (v as T) : bad(at + ': giá trị không hợp lệ ' + JSON.stringify(v));
 
-/** Calendar day number (days since epoch) from YYYY-MM-DD, rejecting impossible dates. */
 export function dayIndex(day: unknown, at: string): number {
   const m = typeof day === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(day) : null;
   if (!m) return bad(at + ': ngày phải dạng YYYY-MM-DD');
@@ -72,7 +66,6 @@ export function dayIndex(day: unknown, at: string): number {
   return ms / 86400000;
 }
 export const dayString = (index: number): string => new Date(index * 86400000).toISOString().slice(0, 10);
-/** 0 = Monday. */
 export const weekdayOf = (index: number): number => (((index + 3) % 7) + 7) % 7;
 
 function milestone(v: unknown, at: string): BundleMilestone {
@@ -84,7 +77,6 @@ function milestone(v: unknown, at: string): BundleMilestone {
   };
 }
 
-/** Structural and cross-field checks of the runtime bundle. Throws on the first problem. */
 export function parseBundle(raw: unknown): Bundle {
   const b = rec(raw, 'plan');
   if (b.schemaVersion !== BUNDLE_SCHEMA) bad('plan: schemaVersion không được hỗ trợ ' + String(b.schemaVersion));
@@ -210,7 +202,6 @@ function canonical(v: unknown): string {
   }
   return JSON.stringify(v) ?? 'null';
 }
-/** 53-bit string hash (cyrb53); stable across runtimes and not for security. */
 export function contentHash(value: unknown): string {
   const s = canonical(value);
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -224,8 +215,6 @@ export function contentHash(value: unknown): string {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, '0');
 }
 
-// Study text owned by the app for work it opens itself. The authoring files describe the same
-// activities as outside-app tasks (Anki cards), which would contradict what the session does.
 const DUE_TEXT = {
   title: 'Ôn thẻ đến hạn',
   details: 'Ôn các thẻ đến hạn ngay trong app: che tiếng Nhật, nhìn nghĩa và tự nói ra trước khi lật thẻ. App tự lên lịch ôn tiếp.',
@@ -233,9 +222,7 @@ const DUE_TEXT = {
 const VOCAB_TEXT =
   'Học lô từ mới của hôm nay trong app: đọc to từng từ, đoán nghĩa qua âm Hán Việt nếu có kanji. Từ đã học tự vào lịch ôn, không cần tạo thẻ riêng ngoài app.';
 
-// Kinds whose content comes from the app catalog when the lesson is supported.
 const CONTENT_KINDS: readonly Kind[] = ['vocab', 'kanji', 'grammar', 'listening', 'exercise'];
-// Kinds that are not about the week's lesson.
 const NO_LESSON: readonly Kind[] = ['anki', 'mock', 'analysis', 'exam'];
 
 function lessonState(catalog: Catalog, lesson: number): 'ok' | 'unavailable' | 'unsupported' {
@@ -258,15 +245,12 @@ function mapDay(
   bundle: Bundle, week: BundleWeek, day: BundleDay, catalog: Catalog, lastExam: string | undefined,
 ): { template: DayTemplate; exam: string | undefined } {
   const weekLesson = week.lesson?.number ?? null;
-  // Weekend mocks carry the milestone ID; ordinary mocks use the ID of their first mock task.
   const firstMock = day.tasks.find(t => t.kind === 'mock');
   const dayExam = day.milestone ?? firstMock?.id;
   const hasExam = day.tasks.some(t => t.kind === 'mock' || t.kind === 'exam');
   const tasks: TaskTemplate[] = [];
   for (const t of day.tasks) {
-    // Review of the previous lesson is the Friday review of a lesson week, identified by day type.
     const reviewLesson = (t.kind === 'review' || t.kind === 'exercise' && t.previous) && week.type === 'lesson' && day.type === 'review' ? week.lesson?.review : undefined;
-    // Its scope is the reviewed lesson, not the lesson being studied this week.
     const lesson = reviewLesson ?? (NO_LESSON.includes(t.kind) ? null : weekLesson);
     const state = lesson === null ? null : lessonState(catalog, lesson);
     const links = lesson === null ? undefined : catalog.lessons[lesson]?.links;
@@ -301,10 +285,6 @@ function mapDay(
   };
 }
 
-/**
- * Turns the runtime bundle into the Plan. Lesson content, links and external-study decisions
- * come from the catalog, never from titles or Japanese strings in the schedule.
- */
 export function normalizePlan(raw: unknown, catalog: Catalog): Result<Plan> {
   try {
     const bundle = parseBundle(raw);

@@ -50,7 +50,6 @@ const CATEGORIES: LookupCategory[] = [
   },
 ];
 
-/** Ô kẻ chữ thập mờ giống ô luyện viết, chứa một chữ Mincho lớn. */
 function RuledChar({ char, note, className }: { char: string; note?: string; className?: string }) {
   return (
     <span
@@ -75,7 +74,6 @@ export default function TraCuuHubPage() {
   const docs = getAllReferenceDocs();
   const kanaCount = getKanaGroups('hiragana')[0].rows.flatMap((row) => row.cells).filter(Boolean).length;
 
-  // Mẫu chữ lấy từ dữ liệu thật: 人, 行きます → いって, hàng đầu bảng đại từ chỉ thị
   const sampleKanji = getKanjiByChar('人');
   const sampleVerb = verbs.find((v) => v.dictionary === 'いく');
   const demonstratives = docs.find((d) => d.slug === 'demonstratives')?.sections[0]?.tables[0]?.rows[0];

@@ -80,7 +80,6 @@ const core: CoreWord[] = Array.from({ length: 40 }, (_, i) => ({
 }));
 
 test('week0 score: only the core decides, rare-word misses do not make a gap', () => {
-  // 50/50 tổng thể: 36/40 từ cốt lõi "Biết" và kiểm chứng đúng cả, nhưng sai hết các câu đọc tham khảo.
   const ratings: Record<string, Rating> = Object.fromEntries(core.map((w, i) => [w.targetId, i < 36 ? 'know' : 'unknown']));
   const groups: Record<string, Group> = { v1: 'verify', v2: 'verify', g1: 'grammar', r1: 'reading', r2: 'reading' };
   const answers: Answer[] = [
@@ -104,7 +103,6 @@ test('week0 score: verification scales claimed words and failed checks become we
   const answers: Answer[] = [
     ...['a', 'b', 'c'].map((id, i) => ({ questionId: id, targetId: core[i]!.targetId, lesson: 1, isCorrect: true })),
     { questionId: 'd', targetId: core[3]!.targetId, lesson: 1, isCorrect: false },
-    // Câu ghép cặp: một cặp sai là cả câu sai.
     { questionId: 'm', targetId: 'grammar-02-01', lesson: 2, isCorrect: true },
     { questionId: 'm', targetId: 'grammar-02-01', lesson: 2, isCorrect: false },
   ];
@@ -123,7 +121,6 @@ test('week0 plan: even daily share, missed days roll forward, recheck on the las
   const eleven = buildTasks({ ...r, weakWords: r.weakWords.slice(0, 11) }, [], {});
   assert.deepEqual(eleven.filter(t => t.kind === 'vocab').map(t => t.targetIds.length), [6, 5]);
   const start = '2027-01-04';
-  // Tuần 1: thứ Hai 04/01 đến thứ Bảy 09/01. Kiểm tra làm sớm (trước 04/01) vẫn dùng được, việc chờ đến thứ Hai.
   assert.deepEqual(todayPlan({ tasks, doneOn: new Map(), today: '2027-01-02', start, testedOn: '2026-12-18' }), { status: 'upcoming', from: start });
   const vocab = Array.from({ length: 6 }, (_, i) => ({ id: 'a' + (i + 1), kind: 'vocab' as const, lesson: 1, targetIds: [], minutes: 10 }));
   const sixDays = [...vocab, { id: 'x', kind: 'recheck' as const, lesson: 0, targetIds: [], minutes: 10 }];
@@ -131,19 +128,15 @@ test('week0 plan: even daily share, missed days roll forward, recheck on the las
   const first = todayPlan({ tasks: sixDays, doneOn: new Map(), today: '2027-01-04', start, testedOn: '2026-12-18' });
   assert.equal(ids(first), 'a1');
   assert.equal(first.status === 'active' && `${first.day}/${first.days}`, '1/6');
-  // Làm xong việc hôm nay: danh sách hôm nay giữ nguyên.
   const doneToday = new Map([['a1', '2027-01-04']]);
   assert.equal(ids(todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-04', start, testedOn: '2026-12-18' })), 'a1');
   assert.equal(ids(todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-05', start, testedOn: '2026-12-18' })), 'a2');
-  // Kiểm tra lại từ yếu chỉ vào thứ Bảy, và không bị việc khác lấp mất trần ngày.
   const last = todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-09', start, testedOn: '2026-12-18' });
   assert.equal(ids(last), 'a2,a3,a4,x');
   assert.equal(todayPlan({ tasks: sixDays, doneOn: doneToday, today: '2027-01-10', start, testedOn: '2026-12-18' }).status, 'over');
-  // Trần 45 phút/ngày: bỏ cả tuần cũng không dồn quá trần vào ngày cuối.
   const heavy = Array.from({ length: 12 }, (_, i) => ({ id: 'h' + i, kind: 'vocab' as const, lesson: 1, targetIds: [], minutes: 10 }));
   const heavyDay = todayPlan({ tasks: heavy, doneOn: new Map(), today: '2027-01-09', start, testedOn: '2026-12-18' });
   assert.ok(heavyDay.status === 'active' && heavyDay.tasks.reduce((n, t) => n + t.minutes, 0) <= WEEK0_DAILY_CAP);
-  // Kiểm tra muộn giữa tuần: tuần ngắn lại, bắt đầu từ ngày kiểm tra.
   const short = todayPlan({ tasks: sixDays, doneOn: new Map(), today: '2027-01-07', start, testedOn: '2027-01-07' });
   assert.equal(short.status === 'active' && `${short.day}/${short.days}`, '1/3');
 });
@@ -171,7 +164,6 @@ test('week0 storage: corrupt or foreign data falls back to empty', () => {
   assert.deepEqual(parseWeek0(JSON.stringify({ ...emptyWeek0(), vocabDone: 123 })), emptyWeek0());
   const kept = { ...emptyWeek0(), ratings: { 'vocab-01-01': 'know' }, vocabDone: { 'v-1-1': '2026-12-28' } };
   assert.deepEqual(parseWeek0(JSON.stringify(kept)), kept);
-  // Bản lưu version 1 cũ trước khi có vocabDone vẫn đọc được bình thường.
   const prior = { version: 1, ratings: { 'vocab-01-01': 'know' }, test: null, result: null, tasks: [], launches: {}, manual: {} };
   assert.deepEqual(parseWeek0(JSON.stringify(prior)), { ...emptyWeek0(), ratings: { 'vocab-01-01': 'know' } });
 });
@@ -184,7 +176,6 @@ test('week0 test: excludes immediate-feedback matching and availableTestCounts m
     })),
     ...Array.from({ length: 14 }, (_, i) => q({ id: `drill-d${i + 1}-fill-1`, lesson: i + 1, targetId: `grammar-${i + 1}-01` })),
     ...Array.from({ length: 14 }, (_, i) => q({ id: `drill-d${i + 1}-fill-2`, lesson: i + 1, targetId: `grammar-${i + 1}-02` })),
-    // Chỉ 4 cụm có đọc kanji (thiếu cụm 7–9), 5 cụm có nghe.
     q({ id: 'drill-d01-read-01', lesson: 1 }),
     q({ id: 'drill-d04-read-01', lesson: 4 }),
     q({ id: 'drill-d11-read-01', lesson: 11 }),
@@ -207,7 +198,6 @@ test('week0 test: excludes immediate-feedback matching and availableTestCounts m
     assert.ok(built.questions.every(x => x.type !== 'matching'));
   }
 
-  // Bài chỉ có câu ghép cặp thì availableTestCounts không đếm vào ngữ pháp.
   const onlyMatching = [q({ id: 'drill-d01-match-01', type: 'matching', lesson: 1, pairs: [{ targetId: 'g', jp: 'a', vi: 'b' }] })];
   assert.deepEqual(availableTestCounts({ pool: onlyMatching, hasVoice: false }), { grammar: 0, listening: 0, reading: 0 });
 });
@@ -221,7 +211,6 @@ test('week0 done: vocab preserves initial completion day across later reviews an
   const completedAt = '2026-12-26T02:00:00.000Z';
   const dayOf = (iso: string) => iso.slice(0, 10);
 
-  // Ngày 1 hoàn thành v-1-1, bỏ ngày 1 cho v-2-1, hoàn thành v-2-1 vào ngày 3.
   const day1Done = doneDays({
     tasks, completedAt,
     reviewedAt: new Map([['vocab-01-01', '2026-12-28T02:00:00.000Z'], ['vocab-01-02', '2026-12-28T02:01:00.000Z']]),
@@ -231,7 +220,6 @@ test('week0 done: vocab preserves initial completion day across later reviews an
   assert.deepEqual(saved1, { 'v-1-1': '2026-12-28' });
   assert.equal(recordVocabDone(tasks, day1Done, saved1!), null);
 
-  // Ngày 3 hoàn thành v-2-1 và ôn lại từ của v-1-1 trên /on-tap.
   const day3Done = doneDays({
     tasks, completedAt,
     reviewedAt: new Map([
@@ -245,7 +233,6 @@ test('week0 done: vocab preserves initial completion day across later reviews an
   const saved3 = recordVocabDone(tasks, day3Done, saved1!)!;
   assert.deepEqual(saved3, { 'v-1-1': '2026-12-28', 'v-2-1': '2026-12-30' });
 
-  // Ngày 7 hoàn thành recheck chạm lại toàn bộ 3 từ -> updatedAt chuyển sang 2027-01-09.
   const day7Done = doneDays({
     tasks, completedAt,
     reviewedAt: new Map([
@@ -260,13 +247,11 @@ test('week0 done: vocab preserves initial completion day across later reviews an
   assert.equal(day7Done.get('x'), '2027-01-09');
   assert.equal(recordVocabDone(tasks, day7Done, saved3), null);
 
-  // Danh sách ngày 7 chỉ giữ đúng việc x, không trồi lại v-1-1 hay v-2-1.
   const plan7 = todayPlan({ tasks, doneOn: day7Done, today: '2027-01-09', start: '2027-01-04', testedOn: '2026-12-26' });
   assert.equal(plan7.status, 'active');
   assert.deepEqual(plan7.tasks.map(t => t.id), ['x']);
   assert.equal(plan7.left, 0);
 
-  // Dữ liệu thật chưa đủ điều kiện sau mốc nộp bài -> không tin vocabDone cũ (vd sau Làm lại).
   const ungraded = doneDays({
     tasks, completedAt: '2027-01-03T05:00:00.000Z',
     reviewedAt: new Map([['vocab-01-01', '2027-01-03T02:00:00.000Z'], ['vocab-01-02', '2027-01-03T02:00:00.000Z']]),
@@ -283,6 +268,5 @@ test('week0 test work: done by the real result, once, never over a learner undo'
   assert.equal(testDoneEvidence({ works: [work], evidence: [], result: null, enrollmentId: 'e' }), null);
   assert.equal(testDoneEvidence({ works: [{ ...(work as object), templateId: 'w01-due-1' } as never], evidence: [], result, enrollmentId: 'e' }), null);
   assert.equal(testDoneEvidence({ works: [{ ...(work as object), status: 'done' } as never], evidence: [], result, enrollmentId: 'e' }), null);
-  // Đã có bằng chứng (kể cả hoàn tác) thì không ghi lại.
   assert.equal(testDoneEvidence({ works: [work], evidence: [{ id: 'u', workId: 'wk1', at: 'x', source: 'undo', targetIds: [] }], result, enrollmentId: 'e' }), null);
 });

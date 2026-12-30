@@ -48,7 +48,13 @@
           "translation": {
             "en": "I can't read Japanese newspapers yet.",
             "vi": "Tôi vẫn chưa đọc được báo tiếng Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本語[にほんご]"
+            }
+          ]
         },
         {
           "jp": "どんな スポーツができますか。…テニスができます。",
@@ -92,7 +98,18 @@
           "translation": {
             "en": "The waves are high today, so you can't swim here.",
             "vi": "Hôm nay sóng cao nên ở đây không bơi được."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "きょう"
+            },
+            {
+              "role": "ga-event",
+              "noun": "波[なみ]",
+              "predicate": "高[たか]いです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -228,10 +245,10 @@
             }
           },
           {
-            "text": "Nhóm 2 khi nói nhanh hay bị bỏ ら. Khi viết và đi thi thì phải giữ ら.",
-            "compare": {
-              "right": "朝[あさ] 早[はや]く 起[お]きられます。",
-              "wrong": "朝[あさ] 早[はや]く 起[お]きれます。"
+            "text": "Nhóm 2 khi nói chuyện nhiều người bỏ ら, như 起[お]きれます. Khi viết và đi thi thì giữ ら.",
+            "example": {
+              "jp": "朝[あさ] 早[はや]く 起[お]きられます。",
+              "vi": "Tôi dậy sớm được."
             }
           }
         ]
@@ -277,7 +294,23 @@
           "translation": {
             "en": "On fine days you can see the sea from here.",
             "vi": "Hôm nào trời đẹp thì từ đây nhìn thấy biển."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "天気[てんき]",
+              "predicate": "いい"
+            },
+            {
+              "role": "kara-start",
+              "noun": "ここ"
+            },
+            {
+              "role": "ga-ability",
+              "noun": "海[うみ]",
+              "predicate": "見[み]えます"
+            }
+          ]
         },
         {
           "jp": "外[そと]から 子[こ]どもたちの 声[こえ]が 聞[き]こえました。",
@@ -293,7 +326,18 @@
           "translation": {
             "en": "I heard children's voices from outside.",
             "vi": "Tôi nghe thấy tiếng bọn trẻ từ ngoài vọng vào."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-source",
+              "noun": "外[そと]"
+            },
+            {
+              "role": "ga-ability",
+              "noun": "声[こえ]",
+              "predicate": "聞[き]こえました"
+            }
+          ]
         },
         {
           "jp": "すみません、 字[じ]がよく 見[み]えません。",
@@ -413,7 +457,18 @@
           "translation": {
             "en": "A new apartment building has gone up in front of the station.",
             "vi": "Trước ga mới có một tòa chung cư mới."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-place",
+              "noun": "駅[えき]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "駅[えき]の 前[まえ]",
+              "predicate": "できました"
+            }
+          ]
         },
         {
           "jp": "大学[だいがく]の 近[ちか]くに おいしい パン屋[や]ができたんです。",
@@ -436,7 +491,13 @@
           "translation": {
             "en": "A good bakery has opened near the university.",
             "vi": "Gần trường mới mở một tiệm bánh mì ngon lắm."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "大学[だいがく]"
+            }
+          ]
         },
         {
           "jp": "この 町[まち]に いつ 図書館[としょかん]ができますか。",
@@ -459,7 +520,14 @@
           "translation": {
             "en": "When will this town get a library?",
             "vi": "Bao giờ thì khu này có thư viện?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "この 町[まち]",
+              "predicate": "できます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -539,7 +607,7 @@
       ],
       "explanation": {
         "en": "しか with a negative verb means \"only\" and suggests that the speaker feels the amount is small. だけ simply states the limit.",
-        "vi": "Chỉ có chừng đó thôi, và mình thấy như vậy là ít."
+        "vi": "Chỉ có chừng đó, hoặc chỉ một thứ, một nơi; ngoài ra thì không."
       },
       "examples": [
         {
@@ -580,7 +648,14 @@
           "translation": {
             "en": "There's only 500 yen in my wallet.",
             "vi": "Trong ví tôi chỉ có 500 yên."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "財布[さいふ]",
+              "predicate": "ありません"
+            }
+          ]
         },
         {
           "jp": "来週[らいしゅう]は 日曜日[にちようび]しか 休[やす]めません。",
@@ -600,7 +675,13 @@
           "translation": {
             "en": "Next week I can only take Sunday off.",
             "vi": "Tuần sau tôi chỉ nghỉ được Chủ nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "来週[らいしゅう]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -609,8 +690,8 @@
         ],
         "table": {
           "headers": [
-            "だけ: chỉ nói số lượng",
-            "しか: thấy ít"
+            "だけ: chỉ",
+            "しか: ngoài ra không"
           ],
           "groups": [
             {
@@ -707,7 +788,17 @@
           "translation": {
             "en": "I could see the mountains clearly yesterday, but I can't today.",
             "vi": "Hôm qua thì nhìn rõ núi, còn hôm nay thì không thấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-contrast",
+              "noun": "きのう"
+            },
+            {
+              "role": "wa-contrast",
+              "noun": "きょう"
+            }
+          ]
         },
         {
           "jp": "うちでは 犬[いぬ]を 飼[か]って いますが、 寮[りょう]では 飼[か]えません。",
@@ -733,7 +824,14 @@
           "translation": {
             "en": "We have a dog at home, but I can't keep one in the dormitory.",
             "vi": "Ở nhà thì tôi nuôi chó, còn ở ký túc xá thì không nuôi được."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "犬[いぬ]",
+              "predicate": "飼[か]って います"
+            }
+          ]
         },
         {
           "jp": "ひらがなはもう 全部[ぜんぶ] 読[よ]めますが、 漢字[かんじ]はまだ 読[よ]めません。",

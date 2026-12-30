@@ -14,7 +14,6 @@ function Read({ render }: { render: Render }) {
   return render(originBack(tu) ? tu : null);
 }
 
-/** Trang chữ dựng tĩnh: fallback là bản không có `tu` để HTML vẫn đủ link. */
 function FromOrigin({ render }: { render: Render }) {
   return (
     <Suspense fallback={render(null)}>

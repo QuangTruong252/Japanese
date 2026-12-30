@@ -119,7 +119,7 @@
         0
       ],
       "notes": {
-        "vi": "Tặng/cho ai (từ phía mình ra): 友達[ともだち]に 花[はな]を〜."
+        "vi": "Tặng/cho ai (từ phía mình ra): 友達[ともだち]に 花[はな]を あげる."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/giving-v1.webp",
@@ -163,7 +163,7 @@
         0
       ],
       "notes": {
-        "vi": "Nhận từ ai: 先生[せんせい]に 本[ほん]を〜 (hoặc ～から〜)."
+        "vi": "Nhận từ ai: 先生[せんせい]に 本[ほん]を もらう. Có thể thay に bằng から."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/receiving-gift-v1.webp",
@@ -208,7 +208,7 @@
         0
       ],
       "notes": {
-        "vi": "Cho ai mượn gì: 友達[ともだち]に 傘[かさ]を〜."
+        "vi": "Cho ai mượn gì: 友達[ともだち]に 傘[かさ]を 貸[か]す."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/lending-book-v1.webp",
@@ -253,7 +253,7 @@
         0
       ],
       "notes": {
-        "vi": "Mượn từ ai: 図書館[としょかん]で 本[ほん]を〜 / 友達[ともだち]に お 金[かね]を〜."
+        "vi": "Mượn của ai: 友達[ともだち]に お 金[かね]を 借[か]りる. Có thể thay に bằng から. Mượn ở đâu: 図書館[としょかん]で 本[ほん]を 借[か]りる."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/borrowing-book-v1.webp",
@@ -298,7 +298,7 @@
         0
       ],
       "notes": {
-        "vi": "Dạy/chỉ cho ai: 学生[がくせい]に 日本語[にほんご]を〜."
+        "vi": "Dạy/chỉ cho ai: 学生[がくせい]に 日本語[にほんご]を 教[おし]える."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/teaching-v1.webp",
@@ -343,7 +343,7 @@
         2
       ],
       "notes": {
-        "vi": "Học từ ai: 先生[せんせい]に 日本語[にほんご]を〜 (hoặc ～から〜)."
+        "vi": "Học từ ai: 先生[せんせい]に 日本語[にほんご]を 習[なら]う. Có thể thay に bằng から."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/learning-v1.webp",
@@ -387,7 +387,7 @@
         2
       ],
       "notes": {
-        "vi": "Gọi điện thoại: 友達[ともだち]に 電話[でんわ]を〜."
+        "vi": "Gọi điện thoại: 友達[ともだち]に 電話[でんわ]を かける."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/phone-call-v1.webp",
@@ -1103,6 +1103,9 @@
         "alt": {
           "vi": "Một người bố trung niên mặc áo len."
         }
+      },
+      "notes": {
+        "vi": "Cũng dùng để gọi bố mình. Khi kể về bố mình với người ngoài thì dùng 父[ちち]."
       }
     },
     {
@@ -1132,6 +1135,9 @@
         "alt": {
           "vi": "Một người mẹ trung niên đeo tạp dề."
         }
+      },
+      "notes": {
+        "vi": "Cũng dùng để gọi mẹ mình. Khi kể về mẹ mình với người ngoài thì dùng 母[はは]."
       }
     },
     {
@@ -1305,7 +1311,7 @@
       "kana": "しつれいします",
       "meaning": {
         "en": "excuse me (on leaving)",
-        "vi": "xin thất lễ"
+        "vi": "xin phép (khi vào phòng, vào nhà hoặc khi ra về)"
       },
       "type": "expression",
       "example": {
@@ -1356,7 +1362,7 @@
       "kana": "いただきます",
       "meaning": {
         "en": "thank you (before eating)",
-        "vi": "xin mời (nói trước khi ăn/uống)"
+        "vi": "xin phép dùng bữa (tự nói trước khi ăn, uống)"
       },
       "type": "expression",
       "example": {
@@ -1373,6 +1379,9 @@
         "alt": {
           "vi": "Chàng trai chắp hai tay kẹp đũa trước ngực cảm ơn trước bữa ăn."
         }
+      },
+      "notes": {
+        "vi": "Người sắp ăn uống tự nói, không dùng để mời người khác. Mời khách thì nói どうぞ."
       }
     },
     {

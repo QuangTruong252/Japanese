@@ -1,8 +1,3 @@
-// Chụp một route theo trạng thái dữ liệu × theme × độ rộng bằng agent-browser (dev server phải đang chạy).
-// node scripts/ui-qa/shoot.mjs [--route hoc/tra-cuu] [--states normal,many] [--themes light,dark] [--widths 390,1280]
-//   [--base http://localhost:3000] [--name home] [--scale 1] [--max-height 6000]
-// Route viết không có "/" đầu (bỏ trống = Bảng tin), vì Git Bash trên Windows đổi "/" thành đường dẫn ổ đĩa.
-// Ảnh: .ui-qa/<name>/<state>-<theme>-<width>.png (git bỏ qua). Seed chỉ ghi vào profile của agent-browser.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -17,7 +12,6 @@ const { values: o } = parseArgs({
     base: { type: 'string', default: 'http://localhost:3000' },
     name: { type: 'string' },
     scale: { type: 'string', default: '1' },
-    // Trang rất dài (Động từ ~43 000 px ở 390) làm agent-browser chụp lỗi, nên cắt chiều cao viewport.
     'max-height': { type: 'string', default: '20000' },
   },
 });
@@ -30,9 +24,6 @@ const outDir = path.join(root, '.ui-qa', name);
 mkdirSync(outDir, { recursive: true });
 const seed = readFileSync(path.join(import.meta.dirname, 'seed.js'), 'utf8');
 
-// Windows: agent-browser là shim .cmd nên gọi qua cmd.exe. JS luôn đi qua stdin để tránh lỗi quoting.
-// Lệnh đầu của agent-browser hay treo, nên mọi lệnh có timeout (AB_TIMEOUT_MS, mặc định 60 s); treo thì kill daemon,
-// thử lại đúng một lần, vẫn lỗi thì ném lỗi rõ để script thoát mã khác 0.
 const timeout = Number(process.env.AB_TIMEOUT_MS) || 60_000;
 const run = (args, input) =>
   (process.platform === 'win32'
@@ -48,7 +39,7 @@ const ab = (args, input) => {
     try {
       if (process.platform === 'win32') execFileSync('taskkill', ['/F', '/IM', 'agent-browser-win32-x64.exe'], { stdio: 'ignore' });
       else execFileSync('pkill', ['-f', 'agent-browser'], { stdio: 'ignore' });
-    } catch { /* không có tiến trình để kill */ }
+    } catch {  }
     try {
       return run(args, input);
     } catch (second) {
@@ -69,7 +60,6 @@ for (const width of list(o.widths)) {
       evalJs(`window.__STATE=${JSON.stringify(state)};window.__THEME=${JSON.stringify(theme)};\n${seed}`);
       ab(['open', o.base + route]);
       ab(['wait', '3500']);
-      // Trang cuộn trong #app-scroll-container (layout), nên chụp hết trang bằng cách kéo viewport cao bằng nội dung.
       const height = Number(
         evalJs(`(() => {
           document.querySelectorAll('nextjs-portal').forEach((e) => e.remove());

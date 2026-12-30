@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-/** Một khối giấy chia dòng bằng đường kẻ mảnh; các dòng con không có viền riêng. */
 export function SettingsGroup({
   className,
   children,
@@ -17,7 +16,6 @@ export function SettingsGroup({
   );
 }
 
-/** Dòng cài đặt: nhãn bên trái, điều khiển bên phải; chữ dài xuống dòng, hint nằm dưới cả dòng. */
 export function SettingRow({
   id,
   label,
@@ -30,11 +28,9 @@ export function SettingRow({
 }: {
   id?: string;
   label: string;
-  /** Có điều khiển nhập liệu thật thì liên kết nhãn bằng `htmlFor`; nhóm nút dùng `labelId` + `aria-labelledby`. */
   labelFor?: string;
   labelId?: string;
   hint?: ReactNode;
-  /** Giữ điều khiển cùng hàng với nhãn (nhãn tự xuống dòng) thay vì đẩy xuống dòng dưới. */
   nowrap?: boolean;
   className?: string;
   children: ReactNode;

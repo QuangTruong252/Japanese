@@ -1,5 +1,4 @@
-// Đo thời gian sinh câu hỏi, chạy riêng tuần tự: `pnpm bench`. Không nằm trong `pnpm test` vì thời gian đo theo tải máy
-// và lịch CPU của cả bộ test, nên một lần đo đơn lẻ đỏ chập chờn mà không chứng minh hồi quy.
+import { ALL } from './catalogs-all.ts';
 import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import { clearQuestionsCache, generateQuestions } from './questions.ts';
 
@@ -10,11 +9,10 @@ const LESSONS = [1, 2, 3, 4, 5].filter((n) => AVAILABLE_LESSONS.includes(n));
 const lessons = await loadLessons(LESSONS);
 const vocab = await loadVocabMap(LESSONS);
 
-// Mỗi lượt xóa cache để thật sự chạy nhánh sinh; lượt đầu là khởi động (JIT, regex) nên bỏ khỏi thống kê.
 const run = () => {
   clearQuestionsCache();
   const start = performance.now();
-  const count = generateQuestions(lessons, vocab).length;
+  const count = generateQuestions(lessons, vocab, ALL.drills.items).length;
   return { ms: performance.now() - start, count };
 };
 run();

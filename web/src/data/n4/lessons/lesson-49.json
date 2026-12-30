@@ -40,7 +40,13 @@
           "translation": {
             "en": "The president walks every morning.",
             "vi": "Sáng nào giám đốc cũng đi bộ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "社長[しゃちょう]"
+            }
+          ]
         },
         {
           "jp": "先生[せんせい]、 この ニュースを 聞[き]かれましたか。",
@@ -53,7 +59,14 @@
           "translation": {
             "en": "Sir, have you heard this news?",
             "vi": "Thưa thầy, thầy đã nghe tin này chưa ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この ニュース",
+              "predicate": "聞[き]かれました"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんの お父[とう]さんは 昔[むかし] 銀行[ぎんこう]に 勤[つと]められて いました。",
@@ -66,7 +79,22 @@
           "translation": {
             "en": "Ms Okawa's father used to work for a bank.",
             "vi": "Bố chị Ookawa trước đây làm ở ngân hàng."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "大川[おおかわ]さん"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "お父[とう]さん"
+            },
+            {
+              "role": "ni-fixed",
+              "noun": "銀行[ぎんこう]",
+              "predicate": "勤[つと]められて いました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -84,7 +112,7 @@
             }
           },
           {
-            "text": "Không bao giờ dùng để nói về việc của chính mình hay người nhà mình.",
+            "text": "Không dùng cho việc của chính mình. Khi nói với người ngoài thì cũng không dùng cho người nhà mình.",
             "compare": {
               "right": "私[わたし]は 毎朝[まいあさ] 歩[ある]きます。",
               "wrong": "私[わたし]は 毎朝[まいあさ] 歩[ある]かれます。"
@@ -95,6 +123,13 @@
             "example": {
               "jp": "先生[せんせい]は 毎朝[まいあさ] 何時[なんじ]に 起[お]きられますか。",
               "vi": "Sáng nào thầy cũng dậy lúc mấy giờ ạ?"
+            }
+          },
+          {
+            "text": "わかります, できます không đổi sang dạng này. わかります thì nói おわかりに なります.",
+            "example": {
+              "jp": "この 漢字[かんじ]が おわかりに なりますか。",
+              "vi": "Thầy có hiểu chữ Hán này không ạ?"
             }
           }
         ],
@@ -169,7 +204,18 @@
           "translation": {
             "en": "My teacher wrote this book.",
             "vi": "Cuốn sách này do thầy tôi viết."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "この 本[ほん]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "先生[せんせい]",
+              "predicate": "お書[か]きに なりました"
+            }
+          ]
         },
         {
           "jp": "新聞[しんぶん]を お読[よ]みに なりますか。",
@@ -182,7 +228,14 @@
           "translation": {
             "en": "Would you like to read a newspaper?",
             "vi": "Quý khách có đọc báo không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "新聞[しんぶん]",
+              "predicate": "お読[よ]みに なります"
+            }
+          ]
         },
         {
           "jp": "部長[ぶちょう]は あした 九時[くじ]に お着[つ]きに なります。",
@@ -195,7 +248,17 @@
           "translation": {
             "en": "The department manager will arrive at nine tomorrow.",
             "vi": "Chín giờ sáng mai trưởng ban sẽ đến ạ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "部長[ぶちょう]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "九時[くじ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -204,7 +267,7 @@
         ],
         "usage": [
           {
-            "text": "Không dùng với động từ mà bỏ ます chỉ còn một âm, như 見[み]ます, 寝[ね]ます. Khi ấy dùng từ đặc biệt hoặc 〜(ら)れます.",
+            "text": "Bỏ ます mà chỉ còn một âm, như 寝[ね]ます, thì không dùng mẫu này.",
             "compare": {
               "right": "先生[せんせい]は もう お休[やす]みに なりましたか。",
               "wrong": "先生[せんせい]は もう お寝[ね]に なりましたか。"
@@ -223,6 +286,9 @@
               "jp": "社長[しゃちょう]は もう お帰[かえ]りに なりました。",
               "vi": "Giám đốc đã về rồi ạ."
             }
+          },
+          {
+            "text": "食[た]べます, 言[い]います… thường dùng từ kính trọng riêng ở mục sau."
           }
         ],
         "table": {
@@ -289,7 +355,22 @@
           "translation": {
             "en": "Until what time will you be in your office, sir?",
             "vi": "Thầy ở phòng nghiên cứu đến mấy giờ ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "先生[せんせい]"
+            },
+            {
+              "role": "made-end",
+              "noun": "何時[なんじ]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "研究室[けんきゅうしつ]",
+              "predicate": "いらっしゃいます"
+            }
+          ]
         },
         {
           "jp": "どうぞ、 温[あたた]かい お茶[ちゃ]を 召[め]し上[あ]がってください。",
@@ -301,7 +382,14 @@
           "translation": {
             "en": "Please have some hot tea.",
             "vi": "Mời anh chị uống trà nóng."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "温[あたた]かい お茶[ちゃ]",
+              "predicate": "召[め]し上[あ]がって"
+            }
+          ]
         },
         {
           "jp": "お花見[はなみ]の ニュースを ご覧[らん]に なりましたか。",
@@ -313,7 +401,23 @@
           "translation": {
             "en": "Did you see the news about cherry-blossom viewing?",
             "vi": "Anh chị đã xem tin về ngắm hoa chưa ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "お花見[はなみ]"
+            },
+            {
+              "role": "o-object",
+              "noun": "ニュース",
+              "predicate": "ご覧[らん]に なりました"
+            },
+            {
+              "role": "ni-set",
+              "noun": "ご覧[らん]",
+              "predicate": "なりました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -322,7 +426,7 @@
         ],
         "usage": [
           {
-            "text": "Đã có từ riêng thì dùng từ riêng, không thêm (ら)れます vào nữa.",
+            "text": "Từ riêng đã là kính trọng, không thêm (ら)れます vào nó. 来[こ]られます (từ 来[き]ます) vẫn dùng được.",
             "compare": {
               "right": "先生[せんせい]は 何[なに]を 召[め]し上[あ]がりますか。",
               "wrong": "先生[せんせい]は 何[なに]を 召[め]し上[あ]がられますか。"
@@ -432,7 +536,14 @@
           "translation": {
             "en": "Please wait here a moment.",
             "vi": "Xin quý khách đợi ở đây một chút."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "こちら",
+              "predicate": "お待[ま]ち"
+            }
+          ]
         },
         {
           "jp": "この ボールペンを お使[つか]い ください。",
@@ -448,7 +559,14 @@
           "translation": {
             "en": "Please use this pen.",
             "vi": "Mời anh chị dùng cây bút này."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この ボールペン",
+              "predicate": "お使[つか]い"
+            }
+          ]
         },
         {
           "jp": "階段[かいだん]が 滑[すべ]りやすいので、 ご注意[ちゅうい] ください。",
@@ -464,13 +582,20 @@
           "translation": {
             "en": "The stairs are slippery, so please be careful.",
             "vi": "Cầu thang dễ trơn, xin quý khách chú ý."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "階段[かいだん]",
+              "predicate": "滑[すべ]りやすい"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "*お* + V thể ます (bỏ ます) + *ください*",
-          "*ご* + danh từ của động từ する + *ください*"
+          "*ご* + danh từ của động từ する + *ください* (một số từ như 電話[でんわ], 返事[へんじ]: *お*電話[でんわ] *ください*)"
         ],
         "usage": [
           {

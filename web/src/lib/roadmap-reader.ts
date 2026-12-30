@@ -9,8 +9,6 @@ export type RoadmapState =
 const loading: RoadmapState = { status: 'loading' };
 export const serverSnapshot = () => loading;
 
-// Each day/store pair owns its read generation. Discard even a successful read
-// if a commit, retry or unmount overtook it.
 export function dayReader(store: RoadmapStore, day: Day) {
   let state: RoadmapState = loading;
   let generation = 0;

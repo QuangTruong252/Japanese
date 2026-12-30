@@ -99,7 +99,7 @@
         "jp": "スーパーで パンを 売[う]っています。",
         "kana": "スーパーで パンを うっています。",
         "translation": {
-          "vi": "Người ta đang bán bánh mì ở siêu thị."
+          "vi": "Siêu thị có bán bánh mì."
         }
       },
       "verbGroup": 1,
@@ -168,6 +168,9 @@
         "alt": {
           "vi": "Chàng trai mỉm cười chỉ tay lên đầu cạnh bóng đèn bật sáng biểu thị đã biết rõ."
         }
+      },
+      "notes": {
+        "vi": "Hỏi: 知[し]って いますか. Trả lời: はい、知[し]って います / いいえ、知[し]りません. Không nói 知[し]って いません."
       }
     },
     {
@@ -204,7 +207,7 @@
         1
       ],
       "notes": {
-        "vi": "Sống ở đâu: 東京[とうきょう]に〜 (dùng に, thường chia thể ～ています)."
+        "vi": "Sống ở đâu: 東京[とうきょう]に 住[す]む. Dùng trợ từ に. Khi nói mình đang sống ở đâu: 東京[とうきょう]に 住[す]んで います."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/living-at-home-v1.webp",
@@ -581,10 +584,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "サントスさんは 独身[どくしん]です。",
-        "kana": "サントスさんは どくしんです。",
+        "jp": "田中[たなか]さんは 独身[どくしん]です。",
+        "kana": "たなかさんは どくしんです。",
         "translation": {
-          "vi": "Anh Santos vẫn còn độc thân."
+          "vi": "Anh Tanaka còn độc thân."
         }
       },
       "hanviet": "ĐỘC THÂN",
@@ -670,7 +673,7 @@
         "jp": "家族[かぞく]を 思[おも]い 出[だ]します。",
         "kana": "かぞくを おもいだします。",
         "translation": {
-          "vi": "Tôi nhớ về gia đình."
+          "vi": "Tôi chợt nhớ đến gia đình."
         }
       },
       "verbGroup": 1,
@@ -713,7 +716,7 @@
         "jp": "「木村[きむら]さんは いらっしゃいますか。」",
         "kana": "「きむらさんは いらっしゃいますか。」",
         "translation": {
-          "vi": "\"Anh Kimura có ở đó không ạ?\""
+          "vi": "\"Chị Kimura có ở đó không ạ?\""
         }
       },
       "verbGroup": 1,

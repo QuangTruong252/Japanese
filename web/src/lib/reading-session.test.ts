@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { fakeCatalog } from './catalog.test-helpers.ts';
 import assert from 'node:assert/strict';
 import type { ReadingPassage, ReadingSession } from '../types/reading.ts';
 import {
@@ -18,12 +19,12 @@ import {
 import { makeDialogueFixture } from './reading.test-helpers.ts';
 
 const fixture = await makeDialogueFixture();
+const data = fakeCatalog([fixture], 1);
 const scope = { lesson: 10, minCoverage: 85, maxNewGrammar: 2 };
 const t0 = new Date('2026-10-29T01:00:00.000Z');
 const at = (min: number) => new Date(t0.getTime() + min * 60_000);
 
-const fresh = () => createReadingSession(fixture, scope, t0);
-/** Áp một action từ đúng trạng thái màn hình đang thấy. */
+const fresh = () => createReadingSession(fixture, scope, data, t0);
 function act(s: ReadingSession, action: ReadingAction, min = 1) {
   return applyReadingAction(s, action, { revision: s.revision, questionIndex: s.questionIndex }, at(min));
 }
@@ -32,7 +33,6 @@ const applied = (s: ReadingSession, action: ReadingAction, min = 1) => {
   assert.equal(r.status, 'applied', JSON.stringify(action));
   return r.session;
 };
-/** Làm đủ ba câu; `picks` là ID lựa chọn từng câu. */
 function finish(picks: string[]): ReadingSession {
   let s = fresh();
   picks.forEach((optionId, i) => {
@@ -58,14 +58,14 @@ test('tạo phiên: snapshot độc lập với catalog, scope/filter lưu theo 
 test('bài không hợp lệ không tạo được phiên', () => {
   const broken = structuredClone(fixture);
   broken.questions.pop();
-  assert.throws(() => createReadingSession(broken, scope), /không hợp lệ/);
+  assert.throws(() => createReadingSession(broken, scope, data), /không hợp lệ/);
 });
 
 test('luồng chọn → nộp → tiếp theo → hoàn tất, revision tăng sau mỗi mutation', () => {
   let s = fresh();
   s = applied(s, { type: 'select', optionId: 'b' });
   assert.deepEqual([s.selectedOptionId, s.revision], ['b', 1]);
-  s = applied(s, { type: 'select', optionId: 'a' }); // đổi lựa chọn trước khi nộp
+  s = applied(s, { type: 'select', optionId: 'a' });
   assert.equal(s.selectedOptionId, 'a');
   s = applied(s, { type: 'submit' });
   assert.deepEqual([s.answers, s.selectedOptionId, s.questionIndex, s.completedAt], [[{ questionId: 'q1', selectedOptionId: 'a' }], null, 0, undefined]);
@@ -97,7 +97,6 @@ test('chọn ID không thuộc câu hiện tại hoặc chọn lại cùng đáp
 test('nộp lặp không thay đáp án đầu; sau khi nộp khóa lựa chọn', () => {
   let s = applied(applied(fresh(), { type: 'select', optionId: 'a' }), { type: 'submit' });
   const before = s;
-  // Bấm đúp: lần hai mang revision cũ nhưng vẫn là no-op, không phải stale.
   const dup = applyReadingAction(s, { type: 'submit' }, { revision: before.revision - 1, questionIndex: 0 }, at(5));
   assert.equal(dup.status, 'noop');
   assert.equal(dup.session, before);
@@ -135,18 +134,18 @@ test('chấm theo ID: đúng, sai và điểm tính từ đáp án', () => {
 
 test('làm lại: bài đã bị xóa khỏi catalog thì null, kết quả cũ vẫn đọc được', () => {
   const old = finish(['a', 'b', 'b']);
-  assert.equal(restartReadingSession(old), null);
-  assert.equal(restartReadingSession(old, t0, () => undefined), null);
+  assert.equal(restartReadingSession(old, fakeCatalog([], 1)), null);
+  assert.equal(restartReadingSession(old, fakeCatalog([], 1), t0), null);
   assert.equal(readingScore(old).correct, 3);
-  assert.equal(isReadingSessionOutdated(old), false);
-  assert.equal(isReadingSessionOutdated({ ...old, dataVersion: old.dataVersion + 1 }), true);
+  assert.equal(isReadingSessionOutdated(old, data), false);
+  assert.equal(isReadingSessionOutdated({ ...old, dataVersion: old.dataVersion + 1 }, data), true);
 });
 
 test('làm lại: ID mới, đáp án reset, snapshot lấy từ catalog hiện tại, giữ scope/filter, phiên cũ nguyên vẹn', () => {
   const old = finish(['a', 'b', 'b']);
   const oldCopy = structuredClone(old);
   const updated: ReadingPassage = { ...structuredClone(fixture), titleVi: 'Bản đã sửa' };
-  const restarted = restartReadingSession(old, at(30), (id) => (id === fixture.id ? updated : undefined))!;
+  const restarted = restartReadingSession(old, fakeCatalog([updated], 1), at(30))!;
   assert.notEqual(restarted.id, old.id);
   assert.equal(restarted.passage.titleVi, 'Bản đã sửa');
   assert.notEqual(restarted.passage, updated, 'snapshot là bản sao, không dùng chung tham chiếu catalog');
@@ -158,7 +157,7 @@ test('làm lại: ID mới, đáp án reset, snapshot lấy từ catalog hiện 
 
 test('làm lại: catalog hiện tại không còn hợp lệ thì ném lỗi thay vì chụp bản hỏng', () => {
   const broken = { ...structuredClone(fixture), questions: fixture.questions.slice(0, 2) };
-  assert.throws(() => restartReadingSession(finish(['a', 'b', 'b']), t0, () => broken), /không hợp lệ/);
+  assert.throws(() => restartReadingSession(finish(['a', 'b', 'b']), fakeCatalog([broken], 1), t0), /không hợp lệ/);
 });
 
 test('validate: bản ghi sai trạng thái bị từ chối, bản hợp lệ giữ nguyên', () => {

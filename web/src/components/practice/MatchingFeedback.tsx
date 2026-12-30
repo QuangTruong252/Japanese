@@ -8,7 +8,6 @@ import { reviewMatchingPairs, type PairReview } from '@/lib/matching-feedback';
 import { cn } from '@/lib/utils';
 import type { MatchingMistake, MatchingPair } from '@/types';
 
-/** Vế phải của cặp là nghĩa tiếng Việt hoặc câu đáp tiếng Nhật (có furigana). */
 function PairText({ text, className }: { text: string; className?: string }) {
   return containsJapanese(text) ? <Furigana text={text} zoomable={false} className={className} /> : <span className={className}>{text}</span>;
 }
@@ -27,7 +26,6 @@ function WrongList({ label, texts }: { label: string; texts: string[] }) {
   );
 }
 
-/** Một cặp sai: từ bên trái, bên phải "Bạn ghép" (gạch ngang) và "Đúng". Icon luôn kèm chữ. */
 function WrongPairBlock({ review }: { review: PairReview }) {
   return (
     <li className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-3 rounded-xl border border-border bg-background/40 p-3">
@@ -48,7 +46,6 @@ function WrongPairBlock({ review }: { review: PairReview }) {
   );
 }
 
-/** Bảng mọi cặp: ba cột thẳng hàng; hàng sai có viền và ✕, hàng đúng có ✓ và mờ hơn. */
 function AllPairsTable({ rows }: { rows: PairReview[] }) {
   return (
     <ul className="flex flex-col gap-1.5">
@@ -79,10 +76,6 @@ function AllPairsTable({ rows }: { rows: PairReview[] }) {
   );
 }
 
-/**
- * Các cặp ghép sai của một câu (và, khi `expandable`, nút mở bảng mọi cặp). Dùng chung cho phản hồi, màn kết quả và Điểm yếu.
- * Mở bảng thì tự cuộn tới bảng vừa mở, vì vùng cha thường là vùng cuộn có chiều cao giới hạn.
- */
 export function MatchingMistakes({
   pairs,
   userAnswer,
@@ -91,7 +84,6 @@ export function MatchingMistakes({
 }: {
   pairs: readonly MatchingPair[];
   userAnswer: string | undefined;
-  /** Cặp sai có cấu trúc của lượt vừa làm; bỏ trống thì suy từ chuỗi (lịch sử cũ). */
   mistakes?: readonly MatchingMistake[];
   expandable?: boolean;
 }) {

@@ -4,7 +4,6 @@ import type {
 } from './roadmap-contract.ts';
 import { sameContent } from './roadmap-contract.ts';
 
-// R1 estimate: 15 new words take 35 minutes.
 const WORDS_PER_BLOCK = 15;
 const MINUTES_PER_BLOCK = 35;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -26,7 +25,6 @@ function validate(inputs: Inputs): Failure | null {
   if (!DAY.test(today) || template.day !== today) return fail('invalid', 'day');
   if (today < e.start || today > e.exam) return fail('invalid', 'day-range');
   if (e.state !== 'active') return fail('unavailable', 'state');
-  // A pause ends on the day the learner resumed, so that day is active.
   if (e.pauses?.some(p => today >= p.start && (!p.end || today < p.end))) return fail('unavailable', 'paused');
   if (!Number.isFinite(inputs.budget) || inputs.budget < 0) return fail('invalid', 'budget');
   if (!Number.isInteger(e.dailyWordCap) || e.dailyWordCap < 1) return fail('invalid', 'dailyWordCap');
@@ -43,7 +41,6 @@ function validate(inputs: Inputs): Failure | null {
   for (const t of template.tasks) {
     if (t.dependsOn.some(d => !ids.has(d))) return fail('invalid', 'templateId:' + t.id);
   }
-  // Kahn: whatever cannot be removed sits on or behind a cycle.
   const left = new Map(template.tasks.map(t => [t.id, new Set(t.dependsOn)]));
   for (let moved = true; moved && left.size;) {
     moved = false;
@@ -70,7 +67,6 @@ function validate(inputs: Inputs): Failure | null {
 function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<ComposedDay> {
   const bad = validate(raw);
   if (bad) return bad;
-  // Never alias caller data: everything below reads this private copy.
   const inputs = structuredClone(raw);
   const { enrollment, template, today, catalog, now } = inputs;
   const workId = (templateId: string) => enrollment.id + ':' + templateId;
@@ -101,8 +97,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
   if (!everything) return fail('invalid', 'selectDue');
 
   const drafts = new Map<string, SessionDraft>(inputs.drafts.map(d => [d.workId, d]));
-  // A draft only counts for work already delivered with the same resumeKey. Anything
-  // else (no stored work, other key, a task about to be created) cannot reshape targets.
   const delivered = new Map(inputs.incoming.map(w => [w.id, w]));
   const matched = new Set([...drafts.values()]
     .filter(d => delivered.get(d.workId)?.resumeKey === d.resumeKey).map(d => d.workId));
@@ -111,8 +105,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
   }
   const remainingOf = (w: Work) => w.targetIds.filter(t => !w.completedIds.includes(t) && !w.exemptIds.includes(t));
 
-  // Review cards already promised to carried work or reserved elsewhere are off limits
-  // to the new batch, so one card never lands in two sessions.
   const used = new Set<string>(inputs.reservedIds);
   for (const w of inputs.incoming) if (w.mode === 'due') remainingOf(w).forEach(t => used.add(t));
 
@@ -120,7 +112,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
   const isExternal = (t: TaskTemplate) => t.mode !== 'due' && (t.external === true ||
     (lessonOf(t) !== null && catalog.unsupportedLessons.includes(lessonOf(t)!)));
 
-  // Entries: carried work wins over a template task with the same ID.
   const entries: Entry[] = [];
   if (!template.rest) {
     template.tasks.forEach((task, pos) => {
@@ -129,7 +120,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
       const rank = isFixed(task) ? 1 : task.mode === 'due' ? 2 : task.required ? 4 : 5;
       entries.push({ id, rank, pos, deps: task.dependsOn.map(workId), task });
       const lesson = lessonOf(task);
-      // A load failure is retryable, so no day is saved until the lesson data is back.
       if ((task.mode === 'vocab' || task.mode === 'linked') && lesson !== null && !isExternal(task) &&
         (!catalog.lessons[lesson] || catalog.unavailableLessons.includes(lesson))) {
         failure ??= fail('unavailable', 'lesson:' + lesson);
@@ -176,7 +166,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
         warnings.push('Việc “' + work.title + '” dùng bản học liệu cũ.');
       }
       forced(work, 'Việc đã nhận');
-      // Delivered words still define the kanji set of dependants on a same-ID merge.
       if (work.mode === 'vocab') words.set(work.id, work.targetIds);
       titles.set(work.id, work.title);
       outcome.set(work.id, 'placed');
@@ -211,8 +200,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
       continue;
     }
 
-    // Kanji follow the words they depend on, and are fixed here so that moving the
-    // task later (parked or carried) keeps the exact set.
     if (task.kind === 'kanji' && entry.deps.length) {
       const known = new Map<string, string[]>();
       let anyKanji = false;
@@ -291,7 +278,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
       const byTime = Math.floor((minutesRoom * WORDS_PER_BLOCK) / MINUTES_PER_BLOCK);
       const quotaBefore = quota;
       const allowed = Math.max(0, Math.min(aim, quotaBefore, byTime));
-      // Name the binding limit now: quota shrinks once words are handed out.
       const cause = allowed >= share ? '' :
         aim < share && aim <= Math.min(quotaBefore, byTime) ? 'Tồn ôn quá lớn, tạm giảm từ mới' :
           quotaBefore <= byTime ? 'Hết quota từ mới hôm nay' : 'Không đủ thời gian hôm nay';
@@ -326,7 +312,6 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
     }
 
     if (!task.required) {
-      // Optional work rides along outside the day budget; the learner opts in.
       placed.push(work);
       optionalMinutes += work.minutes;
       done('placed');
@@ -356,11 +341,4 @@ function compose(selectDue: RoadmapEngines['selectDue'], raw: Inputs): Result<Co
   return { ok: true, value: day };
 }
 
-/**
- * Builds one day from already-loaded inputs. Pure: no clock, storage or React.
- * New backlog (work that did not fit) comes back as `unplaced`; carried work and
- * fixed exam work are kept even when they exceed the budget. Optional work is listed
- * outside the budget. A lesson that failed to load makes the whole call `unavailable`
- * so the day is not saved with empty targets. Review targets come only from the injected selectDue.
- */
 export const createComposeDay: CreateComposeDay = selectDue => inputs => compose(selectDue, inputs);

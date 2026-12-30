@@ -44,7 +44,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka tự giới thiệu 田中[たなか]です (Tôi là Tanaka)."
     },
     {
       "id": "c01-02",
@@ -94,7 +95,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói ベトナムから 来[き]ました (Tôi đến từ Việt Nam)."
     },
     {
       "id": "c01-03",
@@ -181,7 +183,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 会社員[かいしゃいん]です (nhân viên công ty). Anh phủ định 学生[がくせい]じゃ ありません, Mai mới là sinh viên."
     },
     {
       "id": "c01-04",
@@ -232,7 +235,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori tự giới thiệu 大学[だいがく]の 教師[きょうし]です (giảng viên đại học)."
     },
     {
       "id": "c01-05",
@@ -273,7 +277,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka hỏi Mai có phải sinh viên của thầy Mori không, và thầy Mori xác nhận マイさんは 私[わたし]の 学生[がくせい]です."
     },
     {
       "id": "c01-06",
@@ -314,7 +319,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời ベトナム人[じん]です (người Việt Nam), và phủ định 中国人[ちゅうごくじん]じゃ ありません."
     },
     {
       "id": "c01-08",
@@ -346,7 +352,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 十九歳[じゅうきゅうさい]です (19 tuổi, đọc じゅうきゅうさい)."
     },
     {
       "id": "c02-01",
@@ -433,7 +440,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Chị Ookawa hỏi これは コーヒーですか và Mai xác nhận はい、ベトナムの コーヒーです (cà phê Việt Nam)."
     },
     {
       "id": "c02-02",
@@ -520,7 +528,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka hỏi cái đó là gì, Mai đáp 辞書[じしょ]です (từ điển)."
     },
     {
       "id": "c02-03",
@@ -561,7 +570,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 日本語[にほんご]の 辞書[じしょ]です (từ điển tiếng Nhật), không phải 英語[えいご]の 辞書[じしょ]."
     },
     {
       "id": "c02-04",
@@ -602,7 +612,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai phủ định 日本語[にほんご]の 本[ほん] (いいえ、そうじゃ ありません) rồi nói この 本[ほん]は ベトナム語[ご]の 本[ほん]です (sách tiếng Việt)."
     },
     {
       "id": "c02-05",
@@ -675,7 +686,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai và anh Tanaka đều phủ định; anh Tanaka nói 先生[せんせい]のです (của thầy Mori) và Mai xác nhận はい、そうです."
     },
     {
       "id": "c02-06",
@@ -753,7 +765,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka dùng これ (cái này) nên chiếc cặp ở gần người nói là anh Tanaka."
     },
     {
       "id": "c02-07",
@@ -832,7 +845,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka dùng それ (cái đó) nên chiếc cặp ở gần người nghe là Mai."
     },
     {
       "id": "c02-08",
@@ -911,7 +925,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka dùng あれ (cái kia) nên chiếc cặp ở xa cả hai người."
     },
     {
       "id": "c03-01",
@@ -957,7 +972,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên bán hàng trả lời フランスのです (hàng của Pháp)."
     },
     {
       "id": "c03-02",
@@ -989,7 +1005,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên báo giá 一万二千円[いちまんにせんえん]です (12.000 yên, đọc いちまんにせんえん)."
     },
     {
       "id": "c03-03",
@@ -1021,7 +1038,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên báo chiếc kia giá 三千五百円[さんぜんごひゃくえん]です (3.500 yên, đọc さんぜんごひゃくえん). 一万二千円[いちまんにせんえん] là chiếc đầu."
     },
     {
       "id": "c03-04",
@@ -1062,7 +1080,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên giới thiệu chiếc kia là 日本[にほん]の ネクタイ (cà vạt Nhật) và Mai chốt じゃ、あれを ください (lấy chiếc kia)."
     },
     {
       "id": "c03-05",
@@ -1149,7 +1168,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi lễ tân エレベーターは どちらですか (thang máy ở phía nào)."
     },
     {
       "id": "c03-06",
@@ -1236,7 +1256,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi lễ tân トイレは どこですか (nhà vệ sinh ở đâu)."
     },
     {
       "id": "c03-07",
@@ -1282,7 +1303,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Lễ tân trả lời 三階[さんがい]です (ở tầng 3)."
     },
     {
       "id": "c03-08",
@@ -1328,7 +1350,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-09",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka trả lời thầy Mori là インドです (người Ấn Độ)."
     },
     {
       "id": "c09-01",
@@ -1374,7 +1397,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 私[わたし]は クラシックが 好[す]きです (thích nhạc cổ điển). ジャズ là nhạc Mai hay nghe."
     },
     {
       "id": "c09-02",
@@ -1420,7 +1444,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói ジャズを よく 聞[き]きます (hay nghe nhạc jazz)."
     },
     {
       "id": "c09-03",
@@ -1467,7 +1492,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai từ chối vì 友達[ともだち]と 約束[やくそく]が あります (có hẹn với bạn). チケット thì anh Tanaka đã có sẵn."
     },
     {
       "id": "c09-04",
@@ -1482,12 +1508,12 @@
       ],
       "pattern": "聴解タスク25 第9課",
       "origin": "reuse",
-      "from": "dialogue:l09-konsaato#6-8",
+      "from": "dialogue:l09-konsaato#5-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l09-konsaato",
-        "from": 6,
+        "from": 5,
         "to": 8
       },
       "questionVi": "Cuối cùng Mai nói gì với anh Tanaka?",
@@ -1513,7 +1539,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Cuối đoạn thoại, Mai nói また 今度[こんど] お 願[ねが]いします (hẹn anh lần sau nhé)."
     },
     {
       "id": "c09-05",
@@ -1559,7 +1586,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói この 辞書[じしょ]は 小[ちい]さいですから、よく わかりません (từ điển nhỏ nên không hiểu rõ), không phải vì không có từ điển."
     },
     {
       "id": "c09-06",
@@ -1574,12 +1602,12 @@
       ],
       "pattern": "聴解タスク25 第9課",
       "origin": "reuse",
-      "from": "dialogue:l09-kanji#3-6",
+      "from": "dialogue:l09-kanji#2-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l09-kanji",
-        "from": 3,
+        "from": 2,
         "to": 6
       },
       "questionVi": "Từ điển của thầy Mori thế nào?",
@@ -1600,7 +1628,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori nói 私[わたし]の 辞書[じしょ]は 大[おお]きいですよ (từ điển của thầy to). 小[ちい]さい là từ điển của Mai."
     },
     {
       "id": "c09-07",
@@ -1647,7 +1676,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 日本[にほん]の 歌[うた]が 好[す]きですから (vì thích các bài hát Nhật)."
     },
     {
       "id": "c09-08",
@@ -1663,12 +1693,12 @@
       ],
       "pattern": "聴解タスク25 第9課",
       "origin": "reuse",
-      "from": "dialogue:l09-doushite#4-8",
+      "from": "dialogue:l09-doushite#3-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l09-doushite",
-        "from": 4,
+        "from": 3,
         "to": 8
       },
       "questionVi": "Anh Tanaka thích môn thể thao nào?",
@@ -1721,7 +1751,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 野球[やきゅう]が 好[す]きですが、 下手[へた]です (thích bóng chày nhưng chơi dở)."
     },
     {
       "id": "c10-01",
@@ -1773,7 +1804,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Cuối cùng Mai reo lên かばんの 中[なか]に ありました (ở trong cặp). テーブルの 上[うえ] anh Tanaka đoán nhưng Mai bảo không có."
     },
     {
       "id": "c10-02",
@@ -1819,7 +1851,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka đoán đầu tiên: テーブルの 上[うえ]に ありませんか (có ở trên bàn không)."
     },
     {
       "id": "c10-03",
@@ -1907,7 +1940,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi người đàn ông この 近[ちか]くに ポストが ありますか (gần đây có hòm thư không)."
     },
     {
       "id": "c10-04",
@@ -1922,12 +1956,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-michi#2-4",
+      "from": "dialogue:l10-michi#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-michi",
-        "from": 2,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Hòm thư nằm ở đâu so với cửa hàng tiện lợi?",
@@ -1953,7 +1987,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Người đàn ông nói あの コンビニの 前[まえ]に ありますよ (trước cửa hàng tiện lợi). Hòm thư ở sau bé gái, không phải sau cửa hàng."
     },
     {
       "id": "c10-05",
@@ -1969,12 +2004,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-michi#4-5",
+      "from": "dialogue:l10-michi#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-michi",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Hòm thư nằm ở phía sau ai?",
@@ -2026,7 +2061,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Người đàn ông chỉ ポストは その 女[おんな]の 子[こ]の 後[うし]ろです (hòm thư ở sau bé gái đó)."
     },
     {
       "id": "c10-06",
@@ -2074,7 +2110,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka liệt kê 卵[たまご]や 牛乳[ぎゅうにゅう]や 野菜[やさい]などが あります (có trứng, sữa, rau). 肉[にく] và パン anh bảo ありません."
     },
     {
       "id": "c10-07",
@@ -2089,12 +2126,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-reizouko#2",
+      "from": "dialogue:l10-reizouko#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-reizouko",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Rau được để ở đâu trong tủ lạnh?",
@@ -2115,7 +2152,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 野菜[やさい]は いちばん 下[した]です (rau ở ngăn dưới cùng)."
     },
     {
       "id": "c10-08",
@@ -2131,12 +2169,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-reizouko#4-5",
+      "from": "dialogue:l10-reizouko#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-reizouko",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Tiệm bánh mì nằm cạnh nơi nào?",
@@ -2203,7 +2241,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói パン屋[や]は 駅[えき]の 隣[となり]に あります (tiệm bánh mì ở cạnh nhà ga)."
     },
     {
       "id": "c11-01",
@@ -2230,7 +2269,8 @@
       "answerNumber": {
         "value": 1500,
         "unit": "円"
-      }
+      },
+      "explanationVi": "Nhân viên báo tổng tiền 千五百円[せんごひゃくえん]です (1.500 yên, đọc せんごひゃくえん)."
     },
     {
       "id": "c11-02",
@@ -2277,7 +2317,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai gọi ジュースを みっつ ください (ba phần nước trái cây) và nhân viên xác nhận はい、みっつですね."
     },
     {
       "id": "c11-03",
@@ -2351,7 +2392,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai gọi thêm はがきを 二枚[にまい] ください (hai tấm bưu thiếp)."
     },
     {
       "id": "c11-04",
@@ -2438,7 +2480,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời chị Ookawa là ちょっと 図書館[としょかん]まで (ra thư viện một chút)."
     },
     {
       "id": "c11-05",
@@ -2524,7 +2567,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 自転車[じてんしゃ]で 十分[じゅっぷん]ぐらいです (đi bằng xe đạp khoảng 10 phút)."
     },
     {
       "id": "c11-06",
@@ -2570,7 +2614,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 自転車[じてんしゃ]で 十分[じゅっぷん]ぐらいです (đi xe đạp mất khoảng 10 phút)."
     },
     {
       "id": "c11-07",
@@ -2616,7 +2661,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 三人[さんにん] います (có ba du học sinh)."
     },
     {
       "id": "c11-08",
@@ -2662,7 +2708,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 二時間[にじかん]ぐらい 勉強[べんきょう]します (học khoảng hai tiếng)."
     },
     {
       "id": "c12-01",
@@ -2748,7 +2795,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói với mẹ 友達[ともだち]と 山[やま]へ 行[い]きました (con đi núi với bạn)."
     },
     {
       "id": "c12-02",
@@ -2788,7 +2836,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka trả lời いいえ、あまり 寒[さむ]くなかったです (không lạnh lắm)."
     },
     {
       "id": "c12-03",
@@ -2875,7 +2924,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 曇[くも]りでした (trời nhiều mây)."
     },
     {
       "id": "c12-04",
@@ -2917,7 +2967,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói きのうは あまり にぎやかでは ありませんでした (hôm qua không náo nhiệt lắm), hôm nay mới náo nhiệt hơn hẳn."
     },
     {
       "id": "c12-05",
@@ -3003,7 +3054,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói アイスクリームの 店[みせ]です (là quán kem)."
     },
     {
       "id": "c12-06",
@@ -3090,7 +3142,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 秋[あき]が いちばん 好[す]きです (thích mùa thu nhất vì trời mát)."
     },
     {
       "id": "c12-07",
@@ -3141,7 +3194,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori nói 私[わたし]は 春[はる]が いちばん 好[す]きです (thích mùa xuân nhất). 秋[あき] là mùa Mai thích."
     },
     {
       "id": "c12-08",
@@ -3187,7 +3241,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori nói 冬[ふゆ]は 雪[ゆき]が きれいですから (mùa đông vì tuyết đẹp). 海[うみ]へ 行[い]きます là chuyện mùa hè."
     },
     {
       "id": "c13-01",
@@ -3275,7 +3330,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]は プールへ 行[い]きたいです (em muốn đến bể bơi)."
     },
     {
       "id": "c13-02",
@@ -3320,7 +3376,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka rủ 土曜日[どようび]に いっしょに 行[い]きませんか (thứ Bảy đi cùng nhé) và Mai đồng ý."
     },
     {
       "id": "c13-03",
@@ -3406,7 +3463,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói プールの 近[ちか]くに レストランが ありますよ (gần bể bơi có nhà hàng)."
     },
     {
       "id": "c13-04",
@@ -3452,7 +3510,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka hẹn 十二時[じゅうにじ]ごろ そこへ 食事[しょくじ]に 行[い]きましょう (khoảng 12 giờ đến đó ăn)."
     },
     {
       "id": "c13-05",
@@ -3538,7 +3597,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]は カレーを 食[た]べたいです (em muốn ăn cơm cà ri)."
     },
     {
       "id": "c13-06",
@@ -3625,7 +3685,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 冷[つめ]たい 水[みず]が 欲[ほ]しいです (muốn uống nước lạnh)."
     },
     {
       "id": "c13-07",
@@ -3640,19 +3701,20 @@
       ],
       "pattern": "聴解タスク25 第13課",
       "origin": "reuse",
-      "from": "dialogue:l13-chuumon#4-5",
+      "from": "dialogue:l13-chuumon#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l13-chuumon",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Suất cơm tempura giá bao nhiêu yên?",
       "answerNumber": {
         "value": 800,
         "unit": "円"
-      }
+      },
+      "explanationVi": "Nhân viên báo giá 八百円[はっぴゃくえん]でございます (800 yên, đọc はっぴゃくえん)."
     },
     {
       "id": "c13-08",
@@ -3667,12 +3729,12 @@
       ],
       "pattern": "聴解タスク25 第13課",
       "origin": "reuse",
-      "from": "dialogue:l13-chuumon#4-6",
+      "from": "dialogue:l13-chuumon#3-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l13-chuumon",
-        "from": 4,
+        "from": 3,
         "to": 6
       },
       "questionVi": "Cuối cùng Mai gọi món gì?",
@@ -3698,7 +3760,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi てんぷら 定食[ていしょく] rồi chốt それを お願[ねが]いします。 コーヒーも お願[ねが]いします (suất tempura và cà phê)."
     },
     {
       "id": "c04-01",
@@ -3749,7 +3812,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka trả lời 三時[さんじ] 十分[じゅっぷん]です (3 giờ 10 phút)."
     },
     {
       "id": "c04-02",
@@ -3801,7 +3865,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 九時[くじ]から 三時[さんじ]までです (từ 9 giờ đến 3 giờ)."
     },
     {
       "id": "c04-03",
@@ -3887,7 +3952,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói あしたは 土曜日[どようび]ですね (ngày mai là thứ Bảy). 日曜日[にちようび] chỉ nhắc kèm lúc nói ngày nghỉ."
     },
     {
       "id": "c04-04",
@@ -3937,7 +4003,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên thư viện trả lời 夜[よる] 八時[はちじ]までです (mở đến 8 giờ tối)."
     },
     {
       "id": "c04-05",
@@ -3989,7 +4056,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nói 土曜日[どようび]と 日曜日[にちようび]は 五時[ごじ]までです (mở đến 5 giờ). 八時[はちじ] là giờ đóng cửa ngày thường."
     },
     {
       "id": "c04-06",
@@ -4040,7 +4108,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên thư viện trả lời 月曜日[げつようび]です (nghỉ thứ Hai)."
     },
     {
       "id": "c04-07",
@@ -4091,7 +4160,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 六時[ろくじ]から 七時[しちじ]半[はん]まで 勉強[べんきょう]します (học từ 6 giờ đến 7 rưỡi). 五時[ごじ]半[はん] là giờ Mai dậy."
     },
     {
       "id": "c04-08",
@@ -4103,12 +4173,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第4課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l04-mainichi#9-10",
+      "from": "dialogue:l04-mainichi#8-10",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l04-mainichi",
-        "from": 9,
+        "from": 8,
         "to": 10
       },
       "questionVi": "Tối qua Mai làm gì?",
@@ -4161,7 +4231,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 勉強[べんきょう]しませんでした (không học), 九時[くじ]に 寝[ね]ました (đi ngủ lúc 9 giờ)."
     },
     {
       "id": "c05-01",
@@ -4201,7 +4272,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nhà ga đáp いいえ、行[い]きません (không đi Koshien), phải đi chuyến tàu thường kế tiếp."
     },
     {
       "id": "c05-02",
@@ -4252,7 +4324,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nhà ga trả lời 十時[じゅうじ] 十五分[じゅうごふん]です (10 giờ 15 phút)."
     },
     {
       "id": "c05-03",
@@ -4302,7 +4375,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nhà ga nói 三番線[さんばんせん]です (đường ray số 3)."
     },
     {
       "id": "c05-04",
@@ -4388,7 +4462,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai phủ định đi tàu (電車[でんしゃ]) rồi nói 自転車[じてんしゃ]で 行[い]きました (đi bằng xe đạp)."
     },
     {
       "id": "c05-05",
@@ -4461,7 +4536,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 友達[ともだち]と デパートへ 行[い]きました (đi trung tâm thương mại với bạn)."
     },
     {
       "id": "c05-06",
@@ -4500,11 +4576,6 @@
           "id": "c",
           "kind": "text",
           "jp": "会社[かいしゃ]の 人[ひと]"
-        },
-        {
-          "id": "d",
-          "kind": "text",
-          "jp": "マイさん"
         }
       ],
       "answerId": "c",
@@ -4512,7 +4583,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 会社[かいしゃ]の 人[ひと]と 甲子園[こうしえん]へ 行[い]きます (đi với người ở công ty). 友達[ともだち] là người Mai đi cùng chủ nhật vừa rồi."
     },
     {
       "id": "c05-07",
@@ -4563,7 +4635,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 来月[らいげつ]の 八日[ようか]です (mùng 8 tháng sau)."
     },
     {
       "id": "c05-08",
@@ -4613,7 +4686,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 来月[らいげつ]の 一日[ついたち]に 来[き]ます (mùng 1 tháng sau sang Nhật). 十日[とおか] là ngày gia đình về."
     },
     {
       "id": "c06-01",
@@ -4700,7 +4774,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 私[わたし]は 魚[さかな]を 食[た]べます (anh ăn cá)."
     },
     {
       "id": "c06-02",
@@ -4715,12 +4790,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-hirugohan#6-6",
+      "from": "dialogue:l06-hirugohan#4-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-hirugohan",
-        "from": 6,
+        "from": 4,
         "to": 6
       },
       "questionVi": "Sau bữa trưa, Mai định uống gì?",
@@ -4787,7 +4862,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói それから、お 茶[ちゃ]を 飲[の]みます (sau đó em uống trà)."
     },
     {
       "id": "c06-03",
@@ -4801,12 +4877,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-hirugohan#3-7",
+      "from": "dialogue:l06-hirugohan#1-7",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-hirugohan",
-        "from": 3,
+        "from": 1,
         "to": 7
       },
       "questionVi": "Hai người hẹn gặp nhau ở đâu?",
@@ -4837,7 +4913,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka chốt 駅[えき]で 会[あ]いましょう (gặp nhau ở nhà ga). 店[みせ] là chỗ hai người định vào ăn."
     },
     {
       "id": "c06-04",
@@ -4887,7 +4964,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka hẹn 十二時[じゅうにじ]に 駅[えき]で 会[あ]いましょう (gặp nhau lúc 12 giờ)."
     },
     {
       "id": "c06-05",
@@ -4903,12 +4981,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-ohanami#2-2",
+      "from": "dialogue:l06-ohanami#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-ohanami",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai và bạn đi ngắm hoa anh đào ở đâu?",
@@ -4961,7 +5039,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 大学[だいがく]の 庭[にわ]で します (ngắm hoa ở khu vườn trong trường đại học)."
     },
     {
       "id": "c06-06",
@@ -5012,7 +5091,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói パンと 果物[くだもの]を 食[た]べます (ăn bánh mì và trái cây). ジュース là đồ uống chứ không phải đồ ăn."
     },
     {
       "id": "c06-07",
@@ -5026,12 +5106,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-ohanami#7-8",
+      "from": "dialogue:l06-ohanami#5-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-ohanami",
-        "from": 7,
+        "from": 5,
         "to": 8
       },
       "questionVi": "Mai và thầy Mori hẹn gặp nhau lúc mấy giờ?",
@@ -5062,7 +5142,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hẹn 午後[ごご] 一時[いちじ]に 庭[にわ]で 会[あ]いましょう (gặp lúc 1 giờ chiều)."
     },
     {
       "id": "c06-08",
@@ -5077,12 +5158,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-tenisu#3-4",
+      "from": "dialogue:l06-tenisu#2-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-tenisu",
-        "from": 3,
+        "from": 2,
         "to": 4
       },
       "questionVi": "Ngày mai anh Tanaka rủ Mai chơi môn gì?",
@@ -5135,7 +5216,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka rủ あした、テニスを しませんか (ngày mai chơi tennis nhé)."
     },
     {
       "id": "c07-01",
@@ -5208,7 +5290,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói これ、ベトナムの お 茶[ちゃ]です (đây là trà Việt Nam). コーヒー là anh Tanaka mời, 花[はな] là hoa có sẵn ở nhà anh."
     },
     {
       "id": "c07-02",
@@ -5259,7 +5342,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 母[はは]に もらいました (mẹ em cho). 会社[かいしゃ]の 人[ひと] là người tặng hoa cho anh Tanaka."
     },
     {
       "id": "c07-03",
@@ -5273,12 +5357,12 @@
       ],
       "pattern": "聴解タスク25 第7課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l07-otaku#5-6",
+      "from": "dialogue:l07-otaku#4-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l07-otaku",
-        "from": 5,
+        "from": 4,
         "to": 6
       },
       "questionVi": "Anh Tanaka nhận được hoa từ ai?",
@@ -5309,7 +5393,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 会社[かいしゃ]の 人[ひと]に もらいました (được người ở công ty tặng)."
     },
     {
       "id": "c07-04",
@@ -5395,7 +5480,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời はしで 食[た]べます (ăn bằng đũa), không phải フォーク (nĩa) như anh Tanaka hỏi."
     },
     {
       "id": "c07-05",
@@ -5410,12 +5496,12 @@
       ],
       "pattern": "聴解タスク25 第7課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l07-bangohan#4-5",
+      "from": "dialogue:l07-bangohan#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l07-bangohan",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Anh Tanaka ăn thịt bằng gì?",
@@ -5446,7 +5532,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 肉[にく]は ナイフと フォークで 食[た]べます (ăn thịt bằng dao và nĩa). はし là anh dùng ăn cá."
     },
     {
       "id": "c07-06",
@@ -5486,7 +5573,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời はい、もう 食[た]べました (vâng, em ăn xong rồi)."
     },
     {
       "id": "c07-07",
@@ -5573,7 +5661,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói きのう パソコンで 書[か]きました (hôm qua em viết bằng máy tính)."
     },
     {
       "id": "c07-08",
@@ -5613,7 +5702,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời いいえ、まだです (dạ chưa), bây giờ mới chuẩn bị gửi."
     },
     {
       "id": "c08-01",
@@ -5628,12 +5718,12 @@
       ],
       "pattern": "聴解タスク25 第8課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l08-ogenki#3-4",
+      "from": "dialogue:l08-ogenki#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l08-ogenki",
-        "from": 3,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Mai thấy cuộc sống ở Nhật thế nào?",
@@ -5664,7 +5754,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời thầy Mori là とても 楽[たの]しいです (rất vui)."
     },
     {
       "id": "c08-02",
@@ -5711,7 +5802,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 難[むずか]しいですが、 おもしろいです (khó nhưng thú vị)."
     },
     {
       "id": "c08-03",
@@ -5726,12 +5818,12 @@
       ],
       "pattern": "聴解タスク25 第8課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l08-ryou#2-4",
+      "from": "dialogue:l08-ryou#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l08-ryou",
-        "from": 2,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Ký túc xá của Mai là ký túc xá như thế nào?",
@@ -5798,7 +5890,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 新[あたら]しい 寮[りょう]です (ký túc xá mới). 小[ちい]さい là mô tả căn phòng (部屋[へや]), không phải ký túc xá."
     },
     {
       "id": "c08-04",
@@ -5845,7 +5938,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 小[ちい]さいですが、 とても 便利[べんり]です (nhỏ nhưng rất tiện)."
     },
     {
       "id": "c08-05",
@@ -5915,7 +6009,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 静[しず]かな 町[まち]です (khu yên tĩnh), phủ định にぎやか và bảo あまり 有名[ゆうめい]じゃ ありません."
     },
     {
       "id": "c08-06",
@@ -5966,7 +6061,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nhận xét 安[やす]いです。 そして おいしいです (rẻ và ngon)."
     },
     {
       "id": "c08-07",
@@ -6017,7 +6113,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói とても おいしいです (rất ngon)."
     },
     {
       "id": "c08-08",
@@ -6069,7 +6166,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 私[わたし]は 冷[つめ]たい お 茶[ちゃ]を 飲[の]みます (em uống trà lạnh)."
     },
     {
       "id": "c20-01",
@@ -6083,12 +6181,12 @@
       ],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-tomodachi#3-4",
+      "from": "dialogue:l20-tomodachi#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-tomodachi",
-        "from": 3,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Mai chọn ăn món gì?",
@@ -6141,7 +6239,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai chọn すしが いい (chọn sushi). カレー là món Mai đã ăn hôm qua rồi."
     },
     {
       "id": "c20-02",
@@ -6157,12 +6256,12 @@
       ],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-tomodachi#6-8",
+      "from": "dialogue:l20-tomodachi#5-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-tomodachi",
-        "from": 6,
+        "from": 5,
         "to": 8
       },
       "questionVi": "Quán sushi mà Mai muốn đến có màu gì?",
@@ -6183,7 +6282,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Bạn đoán 赤[あか]い 店[みせ] nhưng Mai phủ định và chỉ あの 白[しろ]い 店[みせ] (quán màu trắng kia)."
     },
     {
       "id": "c20-03",
@@ -6195,12 +6295,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-tomodachi#4",
+      "from": "dialogue:l20-tomodachi#3-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-tomodachi",
-        "from": 4,
+        "from": 3,
         "to": 4
       },
       "questionVi": "Mai đã ăn cà ri khi nào?",
@@ -6226,7 +6326,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói カレーは きのう 食[た]べた (cà ri đã ăn hôm qua rồi)."
     },
     {
       "id": "c20-04",
@@ -6313,7 +6414,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka đưa Mai và nói これ、 アイスクリーム (kem này)."
     },
     {
       "id": "c20-05",
@@ -6387,7 +6489,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nhìn quán bên kia và nói 着物[きもの]が たくさん あるね (nhiều kimono quá)."
     },
     {
       "id": "c20-06",
@@ -6403,12 +6506,12 @@
       ],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-matsuri#6-7",
+      "from": "dialogue:l20-matsuri#5-7",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-matsuri",
-        "from": 6,
+        "from": 5,
         "to": 7
       },
       "questionVi": "Tanaka nhận xét thế nào về giá hàng ở đó?",
@@ -6434,7 +6537,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nhận xét ちょっと 高[たか]いよ (hơi đắt đấy)."
     },
     {
       "id": "c20-07",
@@ -6472,7 +6576,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Trưởng phòng trả lời ここは 写真[しゃしん]を 撮[と]っては いけません (ở đây không được chụp ảnh)."
     },
     {
       "id": "c20-08",
@@ -6558,7 +6663,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka gọi 課長[かちょう]、 こちらは 友達[ともだち]の マイさんです (giới thiệu Mai với trưởng phòng)."
     },
     {
       "id": "c21-01",
@@ -6572,12 +6678,12 @@
       ],
       "pattern": "聴解タスク25 第21課",
       "origin": "reuse",
-      "from": "dialogue:l21-iken#2",
+      "from": "dialogue:l21-iken#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l21-iken",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai thấy việc học tiếng Nhật thế nào?",
@@ -6603,7 +6709,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 難[むずか]しいですが、 おもしろいと 思[おも]います (khó nhưng thú vị)."
     },
     {
       "id": "c21-02",
@@ -6649,7 +6756,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori nói 日本語[にほんご]は 仕事[しごと]にも 役[やく]に 立[た]つと 思[おも]いますよ (có ích cho công việc)."
     },
     {
       "id": "c21-03",
@@ -6692,7 +6800,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 田中[たなか]さんも 会社[かいしゃ]で 日本語[にほんご]を 使[つか]うと 言[い]っていました (anh Tanaka nói dùng tiếng Nhật ở công ty)."
     },
     {
       "id": "c21-04",
@@ -6765,7 +6874,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói あした 学校[がっこう]で サッカーの 試合[しあい]が あるよ (ngày mai ở trường có trận bóng đá)."
     },
     {
       "id": "c21-05",
@@ -6777,12 +6887,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第21課",
       "origin": "reuse",
-      "from": "dialogue:l21-shiai#2",
+      "from": "dialogue:l21-shiai#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l21-shiai",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Ngày mai Tanaka có rảnh không?",
@@ -6803,7 +6913,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka trả lời あしたは 暇[ひま]だから (ngày mai anh rảnh)."
     },
     {
       "id": "c21-06",
@@ -6848,7 +6959,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hẹn あした 学校[がっこう]の 前[まえ]で 会[あ]わない？ (gặp nhau trước trường) và anh Tanaka đồng ý うん."
     },
     {
       "id": "c21-07",
@@ -6862,12 +6974,12 @@
       ],
       "pattern": "聴解タスク25 第21課",
       "origin": "reuse",
-      "from": "dialogue:l21-kissa#3",
+      "from": "dialogue:l21-kissa#2-3",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l21-kissa",
-        "from": 3,
+        "from": 2,
         "to": 3
       },
       "questionVi": "Mai rủ chị Ookawa uống gì?",
@@ -6920,7 +7032,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai rủ chị Ookawa コーヒーでも 飲[の]みませんか (đi uống chút cà phê nhé)."
     },
     {
       "id": "c21-08",
@@ -6965,7 +7078,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói あそこの コーヒーは おいしいと 思[おも]います (em thấy cà phê ở đó ngon)."
     },
     {
       "id": "c22-01",
@@ -6980,12 +7094,12 @@
       ],
       "pattern": "聴解タスク25 第22課",
       "origin": "reuse",
-      "from": "dialogue:l22-shashin#3",
+      "from": "dialogue:l22-shashin#1-3",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l22-shashin",
-        "from": 3,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Mai hỏi về người đang mặc loại áo nào?",
@@ -7038,7 +7152,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai miêu tả 赤[あか]い セーターを 着[き]ている 人[ひと] (người đang mặc áo len đỏ)."
     },
     {
       "id": "c22-02",
@@ -7053,12 +7168,12 @@
       ],
       "pattern": "聴解タスク25 第22課",
       "origin": "reuse",
-      "from": "dialogue:l22-shashin#3-4",
+      "from": "dialogue:l22-shashin#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l22-shashin",
-        "from": 3,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Người mặc áo len đỏ là ai?",
@@ -7084,7 +7199,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka trả lời ああ、 姉[あね]だよ (chị gái anh đấy)."
     },
     {
       "id": "c22-03",
@@ -7127,7 +7243,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói きょうは 誕生日[たんじょうび]だから (vì hôm nay là sinh nhật anh)."
     },
     {
       "id": "c22-04",
@@ -7214,7 +7331,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka phủ định không phải anh làm, mà là 母[はは]が 作[つく]った ケーキだよ (bánh mẹ anh làm)."
     },
     {
       "id": "c22-05",
@@ -7260,7 +7378,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 友達[ともだち]は 大学[だいがく]に 近[ちか]い 部屋[へや]が いいと 言[い]っています (muốn phòng gần trường đại học)."
     },
     {
       "id": "c22-06",
@@ -7306,7 +7425,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên giới thiệu 台所[だいどころ]が 広[ひろ]い 部屋[へや]です (phòng có bếp rộng)."
     },
     {
       "id": "c22-07",
@@ -7351,7 +7471,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên đề nghị 今[いま]から いっしょに 見[み]に 行[い]きましょうか (cùng đi xem phòng ngay nhé)."
     },
     {
       "id": "c23-01",
@@ -7397,7 +7518,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên thư viện trả lời 押[お]すと、 コピーが できます (bấm vào thì máy sao chụp)."
     },
     {
       "id": "c23-02",
@@ -7442,7 +7564,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên thư viện chỉ この 赤[あか]い ボタンを 押[お]してください (bấm nút màu đỏ này)."
     },
     {
       "id": "c23-03",
@@ -7485,7 +7608,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi わからないときは、 聞[き]いても いいですか (khi không hiểu có hỏi được không)."
     },
     {
       "id": "c23-04",
@@ -7555,7 +7679,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi 美術館[びじゅつかん]へ 行[い]くとき、 どこで 電車[でんしゃ]を 降[お]りますか (muốn đến bảo tàng mỹ thuật)."
     },
     {
       "id": "c23-05",
@@ -7567,12 +7692,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第23課",
       "origin": "reuse",
-      "from": "dialogue:l23-michi#2",
+      "from": "dialogue:l23-michi#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l23-michi",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai xuống tàu ở ga nào?",
@@ -7598,7 +7723,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nhà ga dặn 次[つぎ]の 駅[えき]で 降[お]りてください (xuống ở ga tiếp theo)."
     },
     {
       "id": "c23-06",
@@ -7668,7 +7794,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nhà ga chỉ 駅[えき]の 前[まえ]の 橋[はし]を 渡[わた]って (đi qua cây cầu trước ga)."
     },
     {
       "id": "c23-07",
@@ -7680,12 +7807,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第23課",
       "origin": "reuse",
-      "from": "dialogue:l23-michi#4-5",
+      "from": "dialogue:l23-michi#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l23-michi",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Qua cầu xong, Mai phải rẽ về phía nào?",
@@ -7706,7 +7833,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nhà ga dặn 右[みぎ]へ 曲[ま]がってください (rẽ phải) và Mai nhắc lại 右[みぎ]ですね."
     },
     {
       "id": "c23-08",
@@ -7747,7 +7875,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nhà ga chỉ 左[ひだり]に 大[おお]きい 建物[たてもの]が あります (tòa nhà lớn ở bên trái)."
     },
     {
       "id": "c24-01",
@@ -7790,7 +7919,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 友達[ともだち]に 直[なお]して もらったよ (em nhờ bạn sửa giúp)."
     },
     {
       "id": "c24-02",
@@ -7833,7 +7963,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai kể パソコンについて 説明[せつめい]して くれた (bạn còn giải thích về máy tính cho em)."
     },
     {
       "id": "c24-03",
@@ -7903,7 +8034,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói パソコンの 本[ほん]も くれたよ (bạn còn cho cuốn sách về máy tính)."
     },
     {
       "id": "c24-04",
@@ -7915,12 +8047,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第24課",
       "origin": "reuse",
-      "from": "dialogue:l24-junbi#2",
+      "from": "dialogue:l24-junbi#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l24-junbi",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Ai làm đồ ăn cho bữa tiệc?",
@@ -7946,7 +8078,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 料理[りょうり]は 大川[おおかわ]さんが 作[つく]って くれたよ (đồ ăn là chị Ookawa làm giúp)."
     },
     {
       "id": "c24-05",
@@ -7989,7 +8122,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Khi anh Tanaka hỏi về đồ uống, Mai đáp 友達[ともだち]に 買[か]って もらった (nhờ bạn mua giúp)."
     },
     {
       "id": "c24-06",
@@ -8001,12 +8135,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第24課",
       "origin": "reuse",
-      "from": "dialogue:l24-junbi#4",
+      "from": "dialogue:l24-junbi#3-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l24-junbi",
-        "from": 4,
+        "from": 3,
         "to": 4
       },
       "questionVi": "Mai tự mình làm việc gì cho bữa tiệc?",
@@ -8032,7 +8166,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]は 部屋[へや]を 掃除[そうじ]したよ (tự dọn phòng). Đồ uống thì Mai nhờ bạn mua giúp."
     },
     {
       "id": "c24-07",
@@ -8075,7 +8210,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai kể 荷物[にもつ]が 多[おお]かったから、 部屋[へや]まで 持[も]って いって あげた (mang đồ giúp về tận phòng chị Ookawa)."
     },
     {
       "id": "c25-01",
@@ -8121,7 +8257,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka trả lời 電車[でんしゃ]の 中[なか]だよ (đang trên tàu). 駅[えき] là nơi anh sắp tới rồi mới gọi."
     },
     {
       "id": "c25-02",
@@ -8166,7 +8303,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai dặn もし 雨[あめ]が 降[ふ]ったら、 駅[えき]の 中[なか]で 待[ま]っていてね (nếu mưa thì đợi trong ga)."
     },
     {
       "id": "c25-03",
@@ -8238,7 +8376,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai phủ định việc ra 公園[こうえん] và rủ 雨[あめ]だったら、 映画[えいが]を 見[み]に 行[い]かない？ (nếu mưa thì đi xem phim)."
     },
     {
       "id": "c25-04",
@@ -8284,7 +8423,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori dặn 辞書[じしょ]で 調[しら]べてください (hãy tra từ điển)."
     },
     {
       "id": "c25-05",
@@ -8329,7 +8469,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori đáp もちろんです (tất nhiên rồi) và bảo sẽ cùng suy nghĩ với Mai."
     },
     {
       "id": "c25-06",
@@ -8374,7 +8515,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói うちに 帰[かえ]ったら、 きょう 勉強[べんきょう]した 漢字[かんじ]を もう 一度[いちど] 調[しら]べます (tra lại chữ Hán vừa học)."
     },
     {
       "id": "c25-07",
@@ -8419,7 +8561,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka báo với thầy Mori: 来月[らいげつ] 大阪[おおさか]へ 転勤[てんきん]します (tháng sau chuyển công tác đến Osaka)."
     },
     {
       "id": "c25-08",
@@ -8464,7 +8607,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori dặn 大阪[おおさか]に 着[つ]いたら、 電話[でんわ]して ください (đến Osaka rồi thì gọi điện)."
     },
     {
       "id": "c14-01",
@@ -8524,7 +8668,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Tài xế hỏi có phải thư viện 駅[えき]の 前[まえ] không, Mai phủ định và nói 大学[だいがく]の 図書館[としょかん]です (thư viện trường đại học)."
     },
     {
       "id": "c14-02",
@@ -8585,7 +8730,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai chỉ đường あの 信号[しんごう]を 右[みぎ]へ 曲[ま]がってください (rẽ phải ở đèn tín hiệu kia)."
     },
     {
       "id": "c14-03",
@@ -8628,7 +8774,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói ここで 止[と]めてください (dừng xe ở đây). あそこ là tài xế chỉ chỗ sinh viên đang đợi phía trước."
     },
     {
       "id": "c14-04",
@@ -8657,7 +8804,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Tài xế báo tiền xe 七百円[ななひゃくえん]です (700 yên, đọc ななひゃくえん)."
     },
     {
       "id": "c14-05",
@@ -8688,7 +8836,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Tài xế nói 三百円[さんびゃくえん]の お 釣[つ]りです (tiền thừa 300 yên, đọc さんびゃくえん)."
     },
     {
       "id": "c14-06",
@@ -8747,7 +8896,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori nói 今[いま]、外[そと]は 雨[あめ]が 降[ふ]っていますね (bây giờ ngoài trời đang mưa)."
     },
     {
       "id": "c14-07",
@@ -8793,7 +8943,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai xin thầy もう 少[すこ]し ゆっくり 話[はな]してください (nói chậm hơn một chút)."
     },
     {
       "id": "c14-08",
@@ -8838,7 +8989,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori đề nghị ノートに 書[か]きましょうか (viết vào vở cho em nhé) và Mai đồng ý."
     },
     {
       "id": "c15-01",
@@ -8883,7 +9035,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi この 資料[しりょう]を コピーしても いいですか (muốn sao chụp tài liệu này)."
     },
     {
       "id": "c15-02",
@@ -8928,7 +9081,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên thư viện nói その 辞書[じしょ]は ここで 使[つか]ってください (dùng quyển từ điển tại đây)."
     },
     {
       "id": "c15-03",
@@ -8969,7 +9123,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên thư viện trả lời いいえ、ここで 飲[の]んでは いけません (không được uống ở đây)."
     },
     {
       "id": "c15-04",
@@ -8985,11 +9140,11 @@
       "pattern": "聴解タスク25 第15課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l15-toshokan#6",
+      "from": "dialogue:l15-toshokan#5-6",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l15-toshokan",
-        "from": 6,
+        "from": 5,
         "to": 6
       },
       "questionVi": "Nhân viên thư viện bảo uống đồ uống ở đâu?",
@@ -9042,7 +9197,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên thư viện dặn 飲[の]み 物[もの]は ロビーで お願[ねが]いします (đồ uống vui lòng dùng ở đại sảnh)."
     },
     {
       "id": "c15-05",
@@ -9114,7 +9270,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka trả lời 駅[えき]の 近[ちか]くに 住[す]んでいます (sống gần nhà ga)."
     },
     {
       "id": "c15-06",
@@ -9129,11 +9286,11 @@
       "pattern": "聴解タスク25 第15課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l15-shigoto#2-3",
+      "from": "dialogue:l15-shigoto#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l15-shigoto",
-        "from": 2,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Mai có biết siêu thị mà anh Tanaka nói không?",
@@ -9154,7 +9311,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời はい、知[し]っています (có biết) và bảo thường mua sắm ở siêu thị đó."
     },
     {
       "id": "c15-07",
@@ -9200,7 +9358,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói コンピューターの ソフトを 作[つく]っています (làm phần mềm máy tính)."
     },
     {
       "id": "c15-08",
@@ -9272,7 +9431,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]も 毎日[まいにち] コンピューターを 使[つか]っています (mỗi ngày đều dùng máy vi tính)."
     },
     {
       "id": "c16-01",
@@ -9287,11 +9447,11 @@
       "pattern": "聴解タスク25 第16課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l16-atm#2-3",
+      "from": "dialogue:l16-atm#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l16-atm",
-        "from": 2,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Bước đầu tiên khi rút tiền là gì?",
@@ -9344,7 +9504,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên ngân hàng hướng dẫn まず、 キャッシュカードを 入[い]れてください (trước hết cho thẻ ATM vào)."
     },
     {
       "id": "c16-02",
@@ -9390,7 +9551,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nói 暗証番号[あんしょうばんごう]を 押[お]して、 金額[きんがく]を 押[お]してください (sau mã số bí mật thì bấm số tiền)."
     },
     {
       "id": "c16-03",
@@ -9431,7 +9593,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hỏi có bấm 確認[かくにん]ボタン không và nhân viên xác nhận はい… ボタンを 押[お]してください (có bấm)."
     },
     {
       "id": "c16-04",
@@ -9446,11 +9609,11 @@
       "pattern": "聴解タスク25 第16課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l16-asa#2",
+      "from": "dialogue:l16-asa#1-2",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l16-asa",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai thức dậy lúc mấy giờ?",
@@ -9476,7 +9639,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 五時半[ごじはん]に 起[お]きて (dậy lúc 5 rưỡi). 六時[ろくじ] là giờ Mai bắt đầu học bài."
     },
     {
       "id": "c16-05",
@@ -9519,7 +9683,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 大学[だいがく]に 入[はい]ってから 始[はじ]めました (bắt đầu chạy bộ sau khi vào đại học)."
     },
     {
       "id": "c16-06",
@@ -9606,7 +9771,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 電車[でんしゃ]に 乗[の]って (đi tàu điện), xuống ga rồi đi bộ đến trường."
     },
     {
       "id": "c16-07",
@@ -9647,7 +9813,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai miêu tả chị gái là 髪[かみ]が 長[なが]くて、 背[せ]が 高[たか]いです (tóc dài và dáng cao)."
     },
     {
       "id": "c16-08",
@@ -9689,7 +9856,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai miêu tả mẹ là 髪[かみ]が 短[みじか]くて、 若[わか]いです (tóc ngắn và trẻ)."
     },
     {
       "id": "c17-01",
@@ -9761,7 +9929,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói với bác sĩ のどが 痛[いた]いです (bị đau cổ họng) và có thêm triệu chứng sốt."
     },
     {
       "id": "c17-02",
@@ -9801,7 +9970,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời bác sĩ là はい、 持[も]って 来[き]ました (có mang thẻ bảo hiểm đến)."
     },
     {
       "id": "c17-03",
@@ -9874,7 +10044,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Bác sĩ dặn 二三日[にさんにち]、 おふろに 入[はい]らないでください (vài ngày đừng tắm bồn). 薬[くすり] bác sĩ dặn uống."
     },
     {
       "id": "c17-04",
@@ -9919,7 +10090,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Bác sĩ dặn お 酒[さけ]を 飲[の]まないでください (đừng uống rượu bia)."
     },
     {
       "id": "c17-05",
@@ -9965,7 +10137,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori dặn 金曜日[きんようび]までに 出[だ]してください (nộp chậm nhất vào thứ Sáu)."
     },
     {
       "id": "c17-06",
@@ -10006,7 +10179,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori đáp いいえ、 ノートは 出[だ]さなくても いいです (không cần nộp vở ghi)."
     },
     {
       "id": "c17-07",
@@ -10049,7 +10223,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka từ chối vì 今晩[こんばん]は 残業[ざんぎょう]しなければ なりません (tối nay phải tăng ca)."
     },
     {
       "id": "c17-08",
@@ -10122,7 +10297,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói タクシーで 行[い]きますから (đi bằng xe taxi nên không cần mang ô)."
     },
     {
       "id": "c18-01",
@@ -10173,7 +10349,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời 日本[にほん]の 歌[うた]を 聞[き]く ことです (sở thích là nghe các bài hát Nhật)."
     },
     {
       "id": "c18-02",
@@ -10188,11 +10365,11 @@
       "pattern": "聴解タスク25 第18課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l18-shumi#3",
+      "from": "dialogue:l18-shumi#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l18-shumi",
-        "from": 3,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Sở thích của anh Tanaka là gì?",
@@ -10245,7 +10422,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 私[わたし]の 趣味[しゅみ]は 馬[うま]に 乗[の]る ことです (sở thích là cưỡi ngựa)."
     },
     {
       "id": "c18-03",
@@ -10285,7 +10463,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]は 馬[うま]に 乗[の]る ことが できませんが (em chưa biết cưỡi ngựa)."
     },
     {
       "id": "c18-04",
@@ -10298,11 +10477,11 @@
       "pattern": "聴解タスク25 第18課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l18-yoyaku#3-4",
+      "from": "dialogue:l18-yoyaku#2-4",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l18-yoyaku",
-        "from": 3,
+        "from": 2,
         "to": 4
       },
       "questionVi": "Mai đặt bàn cho mấy người?",
@@ -10328,7 +10507,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 三人[さんにん]です (đặt bàn cho 3 người)."
     },
     {
       "id": "c18-05",
@@ -10341,11 +10521,11 @@
       "pattern": "聴解タスク25 第18課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l18-yoyaku#4",
+      "from": "dialogue:l18-yoyaku#2-4",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l18-yoyaku",
-        "from": 4,
+        "from": 2,
         "to": 4
       },
       "questionVi": "Mai muốn đến nhà hàng khoảng mấy giờ?",
@@ -10371,7 +10551,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai hẹn 七時[しちじ]ごろ お 願[ねが]いします (đến khoảng 7 giờ)."
     },
     {
       "id": "c18-06",
@@ -10443,7 +10624,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Nhân viên nói カードも 使[つか]う ことが できますよ (cũng có thể thanh toán bằng thẻ)."
     },
     {
       "id": "c18-07",
@@ -10515,7 +10697,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời thầy Mori là 日本語[にほんご]で 日記[にっき]を 書[か]きます (viết nhật ký bằng tiếng Nhật)."
     },
     {
       "id": "c18-08",
@@ -10587,7 +10770,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 朝[あさ]ごはんの まえに、 家族[かぞく]の 写真[しゃしん]も 見[み]ます (xem ảnh gia đình trước bữa sáng)."
     },
     {
       "id": "c19-01",
@@ -10627,7 +10811,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai trả lời いいえ、 一度[いちど]も ありません (chưa leo núi lần nào)."
     },
     {
       "id": "c19-02",
@@ -10640,11 +10825,11 @@
       "pattern": "聴解タスク25 第19課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l19-yama#3",
+      "from": "dialogue:l19-yama#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l19-yama",
-        "from": 3,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Thầy Mori đã leo núi mấy lần?",
@@ -10670,7 +10855,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori nói 私[わたし]は 二回[にかい] あります (thầy đã leo núi 2 lần)."
     },
     {
       "id": "c19-03",
@@ -10685,11 +10871,11 @@
       "pattern": "聴解タスク25 第19課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l19-yama#5",
+      "from": "dialogue:l19-yama#4-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l19-yama",
-        "from": 5,
+        "from": 4,
         "to": 5
       },
       "questionVi": "Trên núi thầy Mori đã uống gì?",
@@ -10742,7 +10928,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori kể お 茶[ちゃ]を 飲[の]んだり しました (uống trà và chụp ảnh trên núi)."
     },
     {
       "id": "c19-04",
@@ -10787,7 +10974,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Thầy Mori bảo Mai chạy bộ nên 体[からだ]が 強[つよ]く なりましたね (cơ thể đã khỏe lên) nên leo núi được."
     },
     {
       "id": "c19-05",
@@ -10859,7 +11047,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka nói 時々[ときどき] ゴルフも します (thỉnh thoảng cũng chơi golf)."
     },
     {
       "id": "c19-06",
@@ -10904,7 +11093,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Anh Tanaka kể 練習[れんしゅう]して、 だんだん 上手[じょうず]に なりました (tập luyện nên dần giỏi lên)."
     },
     {
       "id": "c19-07",
@@ -10945,7 +11135,8 @@
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
         "verdict": "pass"
-      }
+      },
+      "explanationVi": "Mai nói 私[わたし]は まだ ゴルフを した ことが ありません (chưa từng chơi golf)."
     },
     {
       "id": "c19-08",
@@ -10989,6 +11180,2734 @@
       "review": {
         "by": "gpt-6.1-sol",
         "at": "2026-11-10",
+        "verdict": "pass"
+      },
+      "explanationVi": "Anh Tanaka giải thích 私[わたし]は ダイエットを して いますから (vì anh đang ăn kiêng nên không uống nhiều được)."
+    },
+    {
+      "id": "c08-09",
+      "mode": "number",
+      "lesson": 8,
+      "grammarIds": [
+        "totemo-amari",
+        "predicado-adjetivo"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません、 この 時計[とけい]は いくらですか。",
+            "vi": "Xin lỗi, cái đồng hồ này giá bao nhiêu ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "それですか。 それは 三万円[さんまんえん]です。 こちらの 時計[とけい]は あまり 新[あたら]しくないですが、 一万円[いちまんえん]です。",
+            "vi": "Cái đó ạ? Cái đó ba mươi nghìn yên. Cái đồng hồ bên này không mới lắm, nhưng giá mười nghìn yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 こちらを ください。",
+            "vi": "Vậy cho tôi cái này."
+          }
+        ]
+      },
+      "questionVi": "Chiếc đồng hồ không mới lắm giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 10000,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Nhân viên nói あまり 新[あたら]しくないですが、 一万円[いちまんえん]です (10.000 yên, đọc いちまんえん). 三万円[さんまんえん] là chiếc kia."
+    },
+    {
+      "id": "c08-10",
+      "mode": "text",
+      "lesson": 8,
+      "grammarIds": [
+        "ga-pero",
+        "totemo-amari",
+        "predicado-adjetivo"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、 あの 新[あたら]しい スーパーは どうですか。",
+            "vi": "Mai, siêu thị mới đằng kia thế nào?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "とても きれいですが、 あまり 安[やす]くないです。",
+            "vi": "Rất sạch đẹp, nhưng không rẻ lắm ạ."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "小[ちい]さいですか。",
+            "vi": "Có nhỏ không?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "いいえ、 大[おお]きいですよ。",
+            "vi": "Không ạ, to lắm anh."
+          }
+        ]
+      },
+      "questionVi": "Mai chưa hài lòng về điều gì ở siêu thị mới?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "安[やす]くないです"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "小[ちい]さいです"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "きれいじゃ ありません"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Mai nhận xét あまり 安[やす]くないです (không rẻ lắm). Mai khen きれい (sạch đẹp) và bảo 大[おお]きい (to), không nhỏ."
+    },
+    {
+      "id": "c09-09",
+      "mode": "number",
+      "lesson": 9,
+      "grammarIds": [
+        "kara-causa",
+        "ga-objeto"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "ookawa",
+            "jp": "マイさん、 歌舞伎[かぶき]の チケットが ありますよ。 いっしょに いかがですか。",
+            "vi": "Mai ơi, chị có vé xem kabuki đấy. Em đi cùng nhé?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "ありがとう ございます。 いくらですか。",
+            "vi": "Em cảm ơn chị. Vé giá bao nhiêu ạ?"
+          },
+          {
+            "speaker": "ookawa",
+            "jp": "私[わたし]は 六千円[ろくせんえん]ですが、 マイさんは 学生[がくせい]ですから、 四千円[よんせんえん]ですよ。",
+            "vi": "Của chị là sáu nghìn yên, nhưng em là sinh viên nên bốn nghìn yên thôi."
+          }
+        ]
+      },
+      "questionVi": "Mai phải trả bao nhiêu yên cho vé?",
+      "answerNumber": {
+        "value": 4000,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Chị Ookawa bảo Mai là sinh viên nên 四千円[よんせんえん]ですよ (4.000 yên, đọc よんせんえん). 六千円[ろくせんえん] là giá của chị."
+    },
+    {
+      "id": "c09-10",
+      "mode": "text",
+      "lesson": 9,
+      "grammarIds": [
+        "doushite",
+        "kara-causa"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さん、 きょうの 晩[ばん]ごはんは いっしょに いかがですか。",
+            "vi": "Anh Tanaka, bữa tối hôm nay mình ăn cùng nhau nhé?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "すみません。 きょうは 早[はや]く うちへ 帰[かえ]ります。",
+            "vi": "Xin lỗi em. Hôm nay anh về nhà sớm."
+          },
+          {
+            "speaker": "mai",
+            "jp": "どうしてですか。 仕事[しごと]ですか。",
+            "vi": "Sao vậy anh? Anh có việc ở công ty à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、 仕事[しごと]じゃ ありません。 母[はは]が 来[き]ますから。",
+            "vi": "Không, không phải chuyện công việc. Vì mẹ anh sẽ đến."
+          }
+        ]
+      },
+      "questionVi": "Vì sao anh Tanaka về nhà sớm?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "母[はは]が 来[き]ますから"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "仕事[しごと]が ありますから"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "友達[ともだち]と 約束[やくそく]が ありますから"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Anh Tanaka nói 母[はは]が 来[き]ますから (vì mẹ sẽ đến), và phủ định 仕事[しごと]じゃ ありません (không phải chuyện công việc)."
+    },
+    {
+      "id": "c10-09",
+      "mode": "text",
+      "lesson": 10,
+      "grammarIds": [
+        "wa-ni-arimasu",
+        "posiciones",
+        "desu-ka-confirmacion"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さん、 コーヒーは どこに ありますか。",
+            "vi": "Anh Tanaka, cà phê ở đâu vậy anh?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "コーヒーですか。 冷蔵庫[れいぞうこ]の 上[うえ]に ありますよ。 ジュースは 冷蔵庫[れいぞうこ]の 中[なか]です。 お 茶[ちゃ]は 棚[たな]の 中[なか]です。",
+            "vi": "Cà phê hả? Ở trên tủ lạnh đấy. Nước trái cây ở trong tủ lạnh. Trà thì ở trong kệ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ありがとう ございます。",
+            "vi": "Em cảm ơn anh."
+          }
+        ]
+      },
+      "questionVi": "Cà phê để ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "冷蔵庫[れいぞうこ]の 上[うえ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "冷蔵庫[れいぞうこ]の 中[なか]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "棚[たな]の 中[なか]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Anh Tanaka chỉ 冷蔵庫[れいぞうこ]の 上[うえ]に ありますよ (trên tủ lạnh). 冷蔵庫[れいぞうこ]の 中[なか] là ジュース, 棚[たな]の 中[なか] là お 茶[ちゃ]."
+    },
+    {
+      "id": "c10-10",
+      "mode": "text",
+      "lesson": 10,
+      "grammarIds": [
+        "arimasu-imasu",
+        "ni-lugar",
+        "posiciones"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-sonnet-5-5",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "マイさん、 この 写真[しゃしん]は どこですか。",
+            "vi": "Mai, tấm ảnh này chụp ở đâu vậy?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "ベトナムの うちの 庭[にわ]です。 庭[にわ]に 犬[いぬ]と 猫[ねこ]が います。",
+            "vi": "Là khu vườn nhà em ở Việt Nam ạ. Trong vườn có chó và mèo."
+          },
+          {
+            "speaker": "mori",
+            "jp": "木[き]の 下[した]に 何[なに]が いますか。",
+            "vi": "Dưới gốc cây có con gì vậy?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "猫[ねこ]が います。 犬[いぬ]は うちの 前[まえ]です。",
+            "vi": "Có con mèo ạ. Còn con chó thì ở trước nhà."
+          }
+        ]
+      },
+      "questionVi": "Con chó ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "うちの 前[まえ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "木[き]の 下[した]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "うちの 後[うし]ろ"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Mai nói 犬[いぬ]は うちの 前[まえ]です (chó ở trước nhà). 木[き]の 下[した] (dưới gốc cây) là chỗ con mèo."
+    },
+    {
+      "id": "c11-09",
+      "mode": "number",
+      "lesson": 11,
+      "grammarIds": [
+        "uso-cuantificador"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "何[なに]を 買[か]いましたか。",
+            "vi": "Anh đã mua gì vậy?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "切手[きって]を 三枚[さんまい]と はがきを 二枚[にまい] 買[か]いました。",
+            "vi": "Anh mua ba con tem và hai tấm bưu thiếp."
+          },
+          {
+            "speaker": "mai",
+            "jp": "全部[ぜんぶ]で いくらですか。",
+            "vi": "Tất cả hết bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "切手[きって]は 三百円[さんびゃくえん]、はがきは 二百円[にひゃくえん]です。 全部[ぜんぶ]で 五百円[ごひゃくえん]です。",
+            "vi": "Tem hết ba trăm yên, bưu thiếp hai trăm yên. Tổng cộng năm trăm yên."
+          }
+        ]
+      },
+      "questionVi": "Riêng các tấm bưu thiếp anh Tanaka mua hết bao nhiêu yên?",
+      "answerNumber": {
+        "value": 200,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Anh Tanaka nói はがきは 二百円[にひゃくえん]です (200 yên, đọc にひゃくえん). 三百円[さんびゃくえん] là tem, 五百円[ごひゃくえん] là tổng cộng."
+    },
+    {
+      "id": "c11-10",
+      "mode": "text",
+      "lesson": 11,
+      "grammarIds": [
+        "duracion-kai"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tomodachi",
+            "jp": "一週間[いっしゅうかん]に 図書館[としょかん]へ 二回[にかい] 行[い]きます。",
+            "vi": "Mỗi tuần mình đến thư viện hai lần."
+          },
+          {
+            "speaker": "mai",
+            "jp": "スーパーも 二回[にかい]ですか。",
+            "vi": "Siêu thị cũng hai lần à?"
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "いいえ、スーパーは 一回[いっかい]です。 銀行[ぎんこう]は 三回[さんかい]です。",
+            "vi": "Không, siêu thị một lần. Ngân hàng ba lần."
+          }
+        ]
+      },
+      "questionVi": "Mỗi tuần người bạn đến siêu thị mấy lần?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "一回[いっかい]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "二回[にかい]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "三回[さんかい]"
+        }
+      ],
+      "answerId": "a",
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Bạn của Mai nói スーパーは 一回[いっかい]です (siêu thị 1 lần). 二回[にかい] là thư viện, 三回[さんかい] là ngân hàng."
+    },
+    {
+      "id": "c12-09",
+      "mode": "number",
+      "lesson": 12,
+      "grammarIds": [
+        "pasado-nominal"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "きのうの 昼[ひる]ごはんは いくらでしたか。",
+            "vi": "Bữa trưa hôm qua bao nhiêu tiền?"
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "カレーは 六百円[ろっぴゃくえん]でした。 コーヒーは 二百円[にひゃくえん]でした。",
+            "vi": "Cà ri sáu trăm yên. Cà phê hai trăm yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "全部[ぜんぶ]で 八百円[はっぴゃくえん]ですね。",
+            "vi": "Tất cả tám trăm yên nhỉ."
+          }
+        ]
+      },
+      "questionVi": "Riêng món cà ri hôm qua giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 600,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Bạn của Mai nói カレーは 六百円[ろっぴゃくえん]でした (600 yên, đọc ろっぴゃくえん). 二百円[にひゃくえん] là cà phê, 八百円[はっぴゃくえん] là tổng."
+    },
+    {
+      "id": "c12-10",
+      "mode": "text",
+      "lesson": 12,
+      "grammarIds": [
+        "yori"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tomodachi",
+            "jp": "この かばんは 三千円[さんぜんえん]です。 あの かばんは 五千円[ごせんえん]です。",
+            "vi": "Cặp này ba nghìn yên. Cặp kia năm nghìn yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、この かばんは あの かばんより 安[やす]いですね。",
+            "vi": "Vậy cặp này rẻ hơn cặp kia nhỉ."
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "ええ、 安[やす]いですが、 あの かばんの ほうが 軽[かる]いです。",
+            "vi": "Ừ, rẻ hơn nhưng cặp kia nhẹ hơn."
+          }
+        ]
+      },
+      "questionVi": "So với cái cặp ở gần, cái cặp ở xa có đặc điểm nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "安[やす]いです。 軽[かる]いです"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "高[たか]いです。 軽[かる]いです"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "安[やす]いです。 重[おも]いです"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Cái ở xa giá 五千円[ごせんえん] nên đắt hơn cái ở gần (三千円[さんぜんえん]), và bạn Mai nói あの かばんの ほうが 軽[かる]いです (nhẹ hơn)."
+    },
+    {
+      "id": "c13-09",
+      "mode": "text",
+      "lesson": 13,
+      "grammarIds": [
+        "ni-ikimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tomodachi",
+            "jp": "今日[きょう]は 郵便局[ゆうびんきょく]へ 切手[きって]を 買[か]いに 行[い]きます。",
+            "vi": "Hôm nay mình đến bưu điện mua tem."
+          },
+          {
+            "speaker": "mai",
+            "jp": "それから、デパートへ 行[い]きますか。",
+            "vi": "Sau đó cậu đến trung tâm bách hóa à?"
+          },
+          {
+            "speaker": "tomodachi",
+            "jp": "いいえ、銀行[ぎんこう]へ 行[い]きます。 デパートは あしたです。",
+            "vi": "Không, mình đến ngân hàng. Trung tâm bách hóa thì ngày mai."
+          }
+        ]
+      },
+      "questionVi": "Địa điểm thứ hai người bạn đến trong hôm nay là đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "郵便局[ゆうびんきょく]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "銀行[ぎんこう]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "デパート"
+        }
+      ],
+      "answerId": "b",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Bạn Mai đi 郵便局[ゆうびんきょく] trước rồi 銀行[ぎんこう]へ 行[い]きます (ngân hàng là nơi thứ hai). デパート là ngày mai."
+    },
+    {
+      "id": "c13-10",
+      "mode": "number",
+      "lesson": 13,
+      "grammarIds": [
+        "go-cortesia"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gpt-6.1-sol",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "ten-in",
+            "jp": "ご 家族[かぞく]に あげますか。",
+            "vi": "Chị tặng cho gia đình ạ?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "はい、国[くに]の 家族[かぞく]に あげます。",
+            "vi": "Vâng, tôi tặng gia đình ở quê."
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "この 紅茶[こうちゃ]は 五百円[ごひゃくえん]です。 あの 紅茶[こうちゃ]は 千円[せんえん]です。",
+            "vi": "Hồng trà này năm trăm yên ạ. Hồng trà kia một nghìn yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、この 紅茶[こうちゃ]を ふたつ ください。",
+            "vi": "Vậy cho tôi hai hộp hồng trà này."
+          }
+        ]
+      },
+      "questionVi": "Một hộp hồng trà Mai chọn giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 500,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Mai chọn この 紅茶[こうちゃ], giá 五百円[ごひゃくえん] (500 yên, đọc ごひゃくえん). 千円[せんえん] là loại hồng trà kia."
+    },
+    {
+      "id": "c14-09",
+      "mode": "text",
+      "lesson": 14,
+      "grammarIds": [
+        "te-kudasai"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "すみませんが、その 本[ほん]を 取[と]ってください。",
+            "vi": "Em lấy giúp anh cuốn sách cạnh em với."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ここに 辞書[じしょ]と 雑誌[ざっし]が ありますが……。",
+            "vi": "Ở đây có từ điển và tạp chí ạ..."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、その 隣[となり]の 英語[えいご]の 本[ほん]を お願[ねが]いします。",
+            "vi": "Không, cho anh cuốn sách tiếng Anh ở bên cạnh ấy."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka nhờ Mai lấy gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "辞書[じしょ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "雑誌[ざっし]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "英語[えいご]の 本[ほん]"
+        }
+      ],
+      "answerId": "c",
+      "review": {
+        "by": "gpt-6.1-sol",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Anh Tanaka từ chối 辞書[じしょ] và 雑誌[ざっし] (いいえ), mà nhờ lấy 英語[えいご]の 本[ほん] (cuốn sách tiếng Anh bên cạnh)."
+    },
+    {
+      "id": "c14-10",
+      "mode": "number",
+      "lesson": 14,
+      "grammarIds": [
+        "mashou-ka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-opus-5-6",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "タクシーを 呼[よ]びましょうか。",
+            "vi": "Anh gọi taxi nhé?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "駅[えき]まで いくらですか。",
+            "vi": "Đến ga hết bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "タクシーは 二千円[にせんえん]です。 バスは 二百円[にひゃくえん]です。",
+            "vi": "Taxi hai nghìn yên. Xe buýt hai trăm yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、バスで 行[い]きます。",
+            "vi": "Vậy em đi xe buýt ạ."
+          }
+        ]
+      },
+      "questionVi": "Mai đi đến ga hết bao nhiêu yên?",
+      "answerNumber": {
+        "value": 200,
+        "unit": "円"
+      },
+      "review": {
+        "by": "gemini-4-neon",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      },
+      "explanationVi": "Mai chọn バスで 行[い]きます, giá 二百円[にひゃくえん] (200 yên, đọc にひゃくえん). 二千円[にせんえん] là tiền taxi."
+    },
+    {
+      "id": "c15-09",
+      "mode": "text",
+      "lesson": 15,
+      "grammarIds": [
+        "te-imasu-habitual"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "駅[えき]の 前[まえ]に 新[あたら]しい 店[みせ]が ありますね。 あそこで 何[なに]を 売[う]って いますか。",
+            "vi": "Trước ga có cửa hàng mới anh nhỉ. Ở đó bán gì vậy ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "服[ふく]と 靴[くつ]を 売[う]って いますよ。 きのうは 靴[くつ]を 買[か]いました。",
+            "vi": "Họ bán quần áo và giày đấy. Hôm qua anh vừa mua giày ở đó."
+          },
+          {
+            "speaker": "mai",
+            "jp": "そうですか。 かばんは 売[う]って いませんか。",
+            "vi": "Vậy ạ. Ở đó không bán túi xách ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "ええ、 かばんは 売[う]って いません。",
+            "vi": "Ừ, không bán túi xách đâu."
+          }
+        ]
+      },
+      "questionVi": "Cửa hàng mới trước ga không bán món nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "服[ふく]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "靴[くつ]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "かばん"
+        }
+      ],
+      "answerId": "c",
+      "explanationVi": "Anh Tanaka nói かばんは 売[う]って いません (không bán túi xách). 服[ふく] (quần áo) và 靴[くつ] (giày) đều có bán.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c15-10",
+      "mode": "number",
+      "lesson": 15,
+      "grammarIds": [
+        "temo-ii"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません、 この 服[ふく]は いくらですか。",
+            "vi": "Xin lỗi, chiếc áo này bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "三千円[さんぜんえん]です。 あの 白[しろ]い 服[ふく]は 五千円[ごせんえん]です。",
+            "vi": "Ba nghìn yên ạ. Chiếc áo trắng kia là năm nghìn yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "あの 白[しろ]い 服[ふく]を 見[み]ても いいですか。",
+            "vi": "Tôi xem chiếc áo trắng kia được không ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "はい、 どうぞ。",
+            "vi": "Vâng, mời chị xem ạ."
+          }
+        ]
+      },
+      "questionVi": "Chiếc áo mà Mai xin xem có giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 5000,
+        "unit": "円"
+      },
+      "explanationVi": "Mai xin xem あの 白[しろ]い 服[ふく], giá 五千円[ごせんえん] (5.000 yên, đọc ごせんえん). 三千円[さんぜんえん] là chiếc áo ở gần.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c16-09",
+      "mode": "text",
+      "lesson": 16,
+      "grammarIds": [
+        "te-encadenar",
+        "o-salir"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません。 神社[じんじゃ]へ 行[い]きます。 二番[にばん]の バスに 乗[の]りますか。",
+            "vi": "Xin lỗi, tôi đi đền thần. Tôi lên xe buýt số hai phải không ạ?"
+          },
+          {
+            "speaker": "ekiin",
+            "jp": "いいえ、 二番[にばん]は 美術館[びじゅつかん]へ 行[い]きます。 神社[じんじゃ]は 三番[さんばん]の バスに 乗[の]ってください。",
+            "vi": "Không ạ, xe số hai đi bảo tàng mỹ thuật. Đến đền thần chị lên xe buýt số ba ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "わかりました。 お 寺[てら]の 前[まえ]で 降[お]りますか。",
+            "vi": "Tôi hiểu rồi ạ. Tôi xuống ở trước chùa phải không ạ?"
+          },
+          {
+            "speaker": "ekiin",
+            "jp": "いいえ、 公園[こうえん]の 前[まえ]で 降[お]りて、 歩[ある]いて 行[い]ってください。",
+            "vi": "Không ạ, chị xuống ở trước công viên rồi đi bộ vào ạ."
+          }
+        ]
+      },
+      "questionVi": "Để đến đền thần, Mai phải xuống xe buýt ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "公園[こうえん]の 前[まえ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "お 寺[てら]の 前[まえ]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "美術館[びじゅつかん]の 前[まえ]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Nhân viên bảo 公園[こうえん]の 前[まえ]で 降[お]りて (xuống trước công viên). お 寺[てら]の 前[まえ] bị bác, 美術館[びじゅつかん] thuộc tuyến khác.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c16-10",
+      "mode": "number",
+      "lesson": 16,
+      "grammarIds": [
+        "te-encadenar"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "すみません、 お 金[かね]を 下[お]ろします。",
+            "vi": "Xin lỗi, tôi muốn rút tiền ạ."
+          },
+          {
+            "speaker": "ginkouin",
+            "jp": "はい。 いくら 下[お]ろしますか。",
+            "vi": "Vâng. Anh rút bao nhiêu ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "一万円[いちまんえん]……、 二万円[にまんえん]……、 じゃ、 三万円[さんまんえん] 下[お]ろします。",
+            "vi": "Mười nghìn yên… hai mươi nghìn yên… thôi, tôi rút ba mươi nghìn yên."
+          },
+          {
+            "speaker": "ginkouin",
+            "jp": "金額[きんがく]を 確認[かくにん]して、 あの ボタンを 押[お]してください。",
+            "vi": "Anh kiểm tra lại số tiền rồi bấm nút kia ạ."
+          }
+        ]
+      },
+      "questionVi": "Cuối cùng anh Tanaka rút bao nhiêu yên?",
+      "answerNumber": {
+        "value": 30000,
+        "unit": "円"
+      },
+      "explanationVi": "Anh Tanaka chốt じゃ、 三万円[さんまんえん] 下[お]ろします (rút 30.000 yên, đọc さんまんえん). 一万円[いちまんえん] và 二万円[にまんえん] chỉ là lúc phân vân.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c17-09",
+      "mode": "text",
+      "lesson": 17,
+      "grammarIds": [
+        "objeto-tema",
+        "nakutemo-ii"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "先生[せんせい]、 あしたの 見学[けんがく]に カメラを 持[も]って 行[い]きますか。",
+            "vi": "Thưa thầy, buổi tham quan ngày mai em có mang máy ảnh đi không ạ?"
+          },
+          {
+            "speaker": "mori",
+            "jp": "いいえ、 カメラは 持[も]って 行[い]かなくても いいですが、 ノートは 忘[わす]れないでください。",
+            "vi": "Không, máy ảnh thì không cần mang đi đâu. Nhưng vở ghi thì em đừng quên nhé."
+          },
+          {
+            "speaker": "mai",
+            "jp": "わかりました。 電子辞書[でんしじしょ]も 持[も]って 行[い]きますか。",
+            "vi": "Vâng ạ. Em có mang cả từ điển điện tử đi không ạ?"
+          },
+          {
+            "speaker": "mori",
+            "jp": "ええ、 持[も]って 行[い]ってください。",
+            "vi": "Ừ, em nhớ mang đi nhé."
+          }
+        ]
+      },
+      "questionVi": "Ngày mai Mai không cần mang theo món đồ nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "カメラ"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "ノート"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "電子辞書[でんしじしょ]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Thầy nói カメラは 持[も]って 行[い]かなくても いいです (máy ảnh không cần mang). ノート và 電子辞書[でんしじしょ] đều phải mang.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c17-10",
+      "mode": "number",
+      "lesson": 17,
+      "grammarIds": [
+        "objeto-tema"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "uketsuke",
+            "jp": "田中[たなか]さん、 きょうは 三千円[さんぜんえん]です。",
+            "vi": "Anh Tanaka, hôm nay là ba nghìn yên ạ."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "保険証[ほけんしょう]は 持[も]って 来[き]ました。",
+            "vi": "Thẻ bảo hiểm y tế thì tôi có mang theo ạ."
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "ああ、 保険証[ほけんしょう]が ありますね。 じゃ、 九百円[きゅうひゃくえん] 払[はら]ってください。",
+            "vi": "À, anh có thẻ bảo hiểm rồi. Vậy anh trả chín trăm yên ạ."
+          }
+        ]
+      },
+      "questionVi": "Cuối cùng anh Tanaka phải trả bao nhiêu yên?",
+      "answerNumber": {
+        "value": 900,
+        "unit": "円"
+      },
+      "explanationVi": "Vì có thẻ bảo hiểm nên nhân viên bảo 九百円[きゅうひゃくえん] 払[はら]ってください (trả 900 yên, đọc きゅうひゃくえん). 三千円[さんぜんえん] là giá chưa giảm.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c18-09",
+      "mode": "text",
+      "lesson": 18,
+      "grammarIds": [
+        "shumi",
+        "dekimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さんの 課長[かちょう]は どんな 人[ひと]ですか。",
+            "vi": "Trưởng phòng của anh Tanaka là người thế nào ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "とても 親切[しんせつ]な 人[ひと]ですよ。 音楽[おんがく]が 好[す]きで、 ピアノを 弾[ひ]く ことが できます。",
+            "vi": "Ông ấy là người rất tốt bụng. Ông thích âm nhạc và biết chơi piano."
+          },
+          {
+            "speaker": "mai",
+            "jp": "すごいですね。 課長[かちょう]の 趣味[しゅみ]は ピアノですか。",
+            "vi": "Giỏi quá anh nhỉ. Sở thích của trưởng phòng là đàn piano ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、 趣味[しゅみ]は 動物[どうぶつ]の 写真[しゃしん]を 撮[と]る ことですよ。",
+            "vi": "Không, sở thích của ông ấy là chụp ảnh động vật cơ."
+          }
+        ]
+      },
+      "questionVi": "Sở thích của trưởng phòng là gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "ピアノを 弾[ひ]く こと"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "動物[どうぶつ]の 写真[しゃしん]を 撮[と]る こと"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "音楽[おんがく]を 聞[き]く こと"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Anh Tanaka nói 趣味[しゅみ]は 動物[どうぶつ]の 写真[しゃしん]を 撮[と]る こと (chụp ảnh động vật). ピアノ là điều ông biết chơi, 音楽[おんがく] là thứ ông thích.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c18-10",
+      "mode": "number",
+      "lesson": 18,
+      "grammarIds": [
+        "dekimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません。 あの 大[おお]きい ノートは いくらですか。",
+            "vi": "Xin lỗi, quyển sổ to kia bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "千二百円[せんにひゃくえん]です。 この 小[ちい]さい ノートは 八百円[はっぴゃくえん]です。",
+            "vi": "Một nghìn hai trăm yên ạ. Quyển sổ nhỏ này tám trăm yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 小[ちい]さい ノートを ください。 カードで 払[はら]う ことが できますか。",
+            "vi": "Vậy cho tôi quyển sổ nhỏ. Tôi trả bằng thẻ được không ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "すみません、 現金[げんきん]だけです。",
+            "vi": "Xin lỗi chị, ở đây chỉ nhận tiền mặt ạ."
+          }
+        ]
+      },
+      "questionVi": "Mai mua quyển sổ hết bao nhiêu yên?",
+      "answerNumber": {
+        "value": 800,
+        "unit": "円"
+      },
+      "explanationVi": "Mai chọn 小[ちい]さい ノート (sổ nhỏ), giá 八百円[はっぴゃくえん] (800 yên, đọc はっぴゃくえん). 千二百円[せんにひゃくえん] là giá quyển sổ to.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c19-09",
+      "mode": "text",
+      "lesson": 19,
+      "grammarIds": [
+        "tari-tari"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "先生[せんせい]、 きのうは どこへ 行[い]きましたか。",
+            "vi": "Thưa thầy, hôm qua thầy đi đâu vậy ạ?"
+          },
+          {
+            "speaker": "mori",
+            "jp": "隣[となり]の 町[まち]へ 行[い]って、 お 寺[てら]を 見[み]たり、 お 茶[ちゃ]を 飲[の]んだり しました。",
+            "vi": "Tôi đi thị trấn bên cạnh, ngắm chùa, uống trà, đại loại thế."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいですね。 ホテルに 泊[と]まりましたか。",
+            "vi": "Thích quá ạ. Thầy có nghỉ lại ở khách sạn không ạ?"
+          },
+          {
+            "speaker": "mori",
+            "jp": "いいえ、 泊[と]まりませんでした。 晩[ばん]ごはんの まえに うちへ 帰[かえ]りました。",
+            "vi": "Không, tôi không nghỉ lại. Tôi về nhà trước bữa tối."
+          }
+        ]
+      },
+      "questionVi": "Hôm qua ở thị trấn bên cạnh thầy Mori không làm việc nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "お 寺[てら]を 見[み]ました"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "お 茶[ちゃ]を 飲[の]みました"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "ホテルに 泊[と]まりました"
+        }
+      ],
+      "answerId": "c",
+      "explanationVi": "Thầy nói いいえ、 泊[と]まりませんでした (không nghỉ lại khách sạn). お 寺[てら]を 見[み]たり và お 茶[ちゃ]を 飲[の]んだり là hai việc thầy đã làm.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c19-10",
+      "mode": "number",
+      "lesson": 19,
+      "grammarIds": [
+        "narimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません。 この 靴[くつ]は 五千円[ごせんえん]ですか。",
+            "vi": "Xin lỗi, đôi giày này năm nghìn yên ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "きのうまで 五千円[ごせんえん]でしたが、 きょうから 安[やす]く なりました。 三千五百円[さんぜんごひゃくえん]ですよ。",
+            "vi": "Đến hôm qua là năm nghìn yên, nhưng từ hôm nay đã giảm giá rồi ạ. Ba nghìn năm trăm yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ほんとうですか。 じゃ、 これを ください。",
+            "vi": "Thật ạ? Vậy cho tôi đôi này ạ."
+          }
+        ]
+      },
+      "questionVi": "Hôm nay đôi giày đó có giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 3500,
+        "unit": "円"
+      },
+      "explanationVi": "Nhân viên nói hôm nay giảm còn 三千五百円[さんぜんごひゃくえん] (3.500 yên, đọc さんぜんごひゃくえん). 五千円[ごせんえん] là giá đến hôm qua.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c20-09",
+      "mode": "text",
+      "lesson": 20,
+      "grammarIds": [
+        "estilos",
+        "conversacion-informal"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さん、 コンピューターの 調子[ちょうし]が 悪[わる]い？",
+            "vi": "Anh Tanaka, máy tính bị trục trặc à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "うん、 きのうから インターネットを 使[つか]う ことが できないよ。",
+            "vi": "Ừ, từ hôm qua anh không vào mạng được."
+          },
+          {
+            "speaker": "mai",
+            "jp": "店[みせ]で 修理[しゅうり]する？",
+            "vi": "Anh mang ra tiệm sửa à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "ううん、 会社[かいしゃ]の 友達[ともだち]に 聞[き]くよ。 新[あたら]しい コンピューターは まだ 買[か]わない。",
+            "vi": "Không, anh hỏi bạn ở công ty đã. Máy tính mới thì anh chưa mua đâu."
+          }
+        ]
+      },
+      "questionVi": "Anh Tanaka định làm gì với chiếc máy tính bị trục trặc?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "店[みせ]で 修理[しゅうり]する"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "会社[かいしゃ]の 友達[ともだち]に 聞[き]く"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "新[あたら]しい コンピューターを 買[か]う"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Anh Tanaka nói 会社[かいしゃ]の 友達[ともだち]に 聞[き]くよ (hỏi bạn ở công ty). Anh đáp ううん với 修理[しゅうり] và nói chưa mua máy mới.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c20-10",
+      "mode": "number",
+      "lesson": 20,
+      "grammarIds": [
+        "conversacion-informal"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、 その 時計[とけい]、 修理[しゅうり]した？ いくらだった？",
+            "vi": "Mai này, chiếc đồng hồ đó em sửa chưa? Hết bao nhiêu tiền?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "うん。 あっちの 店[みせ]は 四千円[よんせんえん]だったけど、 こっちの 店[みせ]は 二千五百円[にせんごひゃくえん]だったよ。",
+            "vi": "Em sửa rồi. Tiệm đằng kia lấy bốn nghìn yên, còn tiệm bên này lấy hai nghìn năm trăm yên."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "そう。 どっちで 修理[しゅうり]した？",
+            "vi": "Vậy à. Em sửa ở tiệm nào?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "こっちで 修理[しゅうり]した。",
+            "vi": "Em sửa ở bên này."
+          }
+        ]
+      },
+      "questionVi": "Mai đã trả bao nhiêu yên để sửa đồng hồ?",
+      "answerNumber": {
+        "value": 2500,
+        "unit": "円"
+      },
+      "explanationVi": "Mai nói こっちで 修理[しゅうり]した (sửa ở tiệm bên này), giá 二千五百円[にせんごひゃくえん] (2.500 yên, đọc にせんごひゃくえん). 四千円[よんせんえん] là giá tiệm đằng kia.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c21-09",
+      "mode": "text",
+      "lesson": 21,
+      "grammarIds": [
+        "to-omoimasu",
+        "to-iimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "マイさん、 この 新[あたら]しい 辞書[じしょ]は どうですか。",
+            "vi": "Mai này, cuốn từ điển mới này thế nào?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さんは とても 便利[べんり]だと 言[い]いました。 でも、 私[わたし]は 少[すこ]し 高[たか]いと 思[おも]います。",
+            "vi": "Anh Tanaka bảo là rất tiện. Nhưng em nghĩ là hơi đắt ạ."
+          },
+          {
+            "speaker": "mori",
+            "jp": "そうですか。 私[わたし]は 少[すこ]し 難[むずか]しいと 思[おも]いますよ。",
+            "vi": "Vậy à. Thầy thì nghĩ là hơi khó đấy."
+          }
+        ]
+      },
+      "questionVi": "Thầy Mori nghĩ cuốn từ điển mới này thế nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "少[すこ]し 難[むずか]しいです"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "とても 便利[べんり]です"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "少[すこ]し 高[たか]いです"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Thầy Mori nói 少[すこ]し 難[むずか]しいと 思[おも]いますよ (nghĩ hơi khó). とても 便利[べんり] là lời anh Tanaka nói; 少[すこ]し 高[たか]い là ý kiến của Mai.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c21-10",
+      "mode": "number",
+      "lesson": 21,
+      "grammarIds": [
+        "deshou",
+        "demo-nomimasen-ka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "駅[えき]の 前[まえ]の 喫茶店[きっさてん]、 行[い]ったでしょう？ コーヒーは いくらだった？",
+            "vi": "Anh đi quán cà phê trước ga rồi đúng không? Cà phê bao nhiêu tiền vậy?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "コーヒーは 四百円[よんひゃくえん]だったよ。 紅茶[こうちゃ]は 三百五十円[さんびゃくごじゅうえん]だった。",
+            "vi": "Cà phê bốn trăm yên. Trà đen thì ba trăm năm mươi yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "そう。 じゃ、 午後[ごご]、 紅茶[こうちゃ]でも 飲[の]みに 行[い]かない？",
+            "vi": "Vậy à. Thế chiều mình đi uống trà đen hay gì đó nhé?"
+          }
+        ]
+      },
+      "questionVi": "Một ly trà đen ở quán cà phê đó giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 350,
+        "unit": "円"
+      },
+      "explanationVi": "Anh Tanaka nói 紅茶[こうちゃ]は 三百五十円[さんびゃくごじゅうえん]だった (trà đen giá 350 yên). Bốn trăm yên là giá cà phê.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c22-08",
+      "mode": "text",
+      "lesson": 22,
+      "grammarIds": [
+        "oracion-modificadora"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "あそこに 課長[かちょう]が いるよ。",
+            "vi": "Ở đằng kia có trưởng phòng anh kìa."
+          },
+          {
+            "speaker": "mai",
+            "jp": "黒[くろ]い コートを 着[き]ている 人[ひと]？",
+            "vi": "Người đang mặc áo khoác đen à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "ううん、 あれは 会社[かいしゃ]の 友達[ともだち]だよ。 課長[かちょう]は 眼鏡[めがね]を かけている 人[ひと]だよ。",
+            "vi": "Không, đó là bạn cùng công ty anh. Trưởng phòng là người đang đeo kính cơ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ああ、 帽子[ぼうし]を かぶっている 人[ひと]の 隣[となり]の 人[ひと]ね。",
+            "vi": "À, người đứng cạnh người đang đội mũ đúng không."
+          }
+        ]
+      },
+      "questionVi": "Trưởng phòng của anh Tanaka là người nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "眼鏡[めがね]を かけている 人[ひと]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "黒[くろ]い コートを 着[き]ている 人[ひと]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "帽子[ぼうし]を かぶっている 人[ひと]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Anh Tanaka nói 課長[かちょう]は 眼鏡[めがね]を かけている 人[ひと]だよ (người đeo kính). Người áo khoác đen là bạn cùng công ty; người đội mũ chỉ đứng cạnh trưởng phòng.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c22-09",
+      "mode": "number",
+      "lesson": 22,
+      "grammarIds": [
+        "oracion-modificadora",
+        "mashou-ka-22"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "ookawa",
+            "jp": "どれを 買[か]いましょうか。 白[しろ]い セーターは 四千円[よんせんえん]です。",
+            "vi": "Mình mua cái nào nhỉ? Áo len trắng giá bốn nghìn yên."
+          },
+          {
+            "speaker": "mai",
+            "jp": "あの 店[みせ]の 人[ひと]が 持[も]っている 赤[あか]い セーターは いくらですか。",
+            "vi": "Chiếc áo len đỏ mà nhân viên cửa hàng kia đang cầm thì bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "ookawa",
+            "jp": "あれは 三千五百円[さんぜんごひゃくえん]ですよ。",
+            "vi": "Cái đó giá ba nghìn năm trăm yên đấy em."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 赤[あか]い セーターを 買[か]いましょう。",
+            "vi": "Vậy em mua chiếc áo len đỏ ạ."
+          }
+        ]
+      },
+      "questionVi": "Chiếc áo len đỏ mà nhân viên đang cầm giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 3500,
+        "unit": "円"
+      },
+      "explanationVi": "Chị Ookawa trả lời chiếc áo len đỏ đó giá 三千五百円[さんぜんごひゃくえん] (3500 yên). Bốn nghìn yên là giá chiếc áo len trắng.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c23-09",
+      "mode": "text",
+      "lesson": 23,
+      "grammarIds": [
+        "o-movimiento",
+        "to-condicional"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません。 郵便局[ゆうびんきょく]へ どうやって 行[い]きますか。",
+            "vi": "Xin lỗi, đi đến bưu điện bằng đường nào ạ?"
+          },
+          {
+            "speaker": "otoko",
+            "jp": "銀行[ぎんこう]の 前[まえ]の 信号[しんごう]を 左[ひだり]へ 曲[ま]がってください。",
+            "vi": "Chị hãy rẽ trái ở đèn giao thông trước ngân hàng nhé."
+          },
+          {
+            "speaker": "mai",
+            "jp": "左[ひだり]ですね。",
+            "vi": "Rẽ trái đúng không ạ?"
+          },
+          {
+            "speaker": "otoko",
+            "jp": "ええ。 まっすぐ 行[い]くと、 右[みぎ]に 病院[びょういん]が あります。 郵便局[ゆうびんきょく]は 左[ひだり]です。",
+            "vi": "Vâng. Đi thẳng sẽ thấy bệnh viện bên phải. Bưu điện ở bên trái."
+          }
+        ]
+      },
+      "questionVi": "Sau khi rẽ trái và đi thẳng, ở bên phải có tòa nhà nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "銀行[ぎんこう]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "郵便局[ゆうびんきょく]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "病院[びょういん]"
+        }
+      ],
+      "answerId": "c",
+      "explanationVi": "Người đàn ông chỉ đường nói đi thẳng sẽ có bệnh viện bên phải (右[みぎ]に 病院[びょういん]が あります). Bưu điện ở bên trái; ngân hàng nằm ở chỗ đèn giao thông lúc rẽ.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c23-10",
+      "mode": "number",
+      "lesson": 23,
+      "grammarIds": [
+        "to-condicional"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "これ、 故障[こしょう]？ お 金[かね]が 出[で]ないよ。",
+            "vi": "Cái này hỏng rồi à anh? Tiền không ra."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "五百円[ごひゃくえん]を 入[い]れたの？",
+            "vi": "Em cho năm trăm yên vào à?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "うん。 コーヒーは 百五十円[ひゃくごじゅうえん]だから、 三百五十円[さんびゃくごじゅうえん] 出[で]るでしょう？",
+            "vi": "Ừ. Cà phê một trăm năm mươi yên nên sẽ ra ba trăm năm mươi yên đúng không?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "この 赤[あか]い ボタンを 押[お]すと、 出[で]るよ。",
+            "vi": "Ấn cái nút đỏ này là nó ra đấy."
+          }
+        ]
+      },
+      "questionVi": "Mai sẽ nhận lại bao nhiêu yên tiền thừa sau khi bấm nút đỏ?",
+      "answerNumber": {
+        "value": 350,
+        "unit": "円"
+      },
+      "explanationVi": "Mai bỏ năm trăm yên mua cà phê giá một trăm năm mươi yên nên tiền thừa ra là 三百五十円[さんびゃくごじゅうえん] (350 yên) khi bấm nút đỏ.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c24-08",
+      "mode": "text",
+      "lesson": 24,
+      "grammarIds": [
+        "te-kuremasu",
+        "te-moraimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "マイさん、 ホームステイは どうでしたか。",
+            "vi": "Mai này, đợt ở nhà gia đình bản xứ thế nào?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "とても 楽[たの]しかったです。 おじいさんが 町[まち]を 案内[あんない]して くれました。",
+            "vi": "Rất vui ạ. Ông cụ đã dẫn em đi tham quan thị trấn."
+          },
+          {
+            "speaker": "mori",
+            "jp": "それは よかったですね。",
+            "vi": "Thế thì tốt quá nhỉ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "はい。 おばあさんは お 菓子[かし]を 作[つく]って くれました。 それから、 お 母[かあ]さんに 駅[えき]まで 送[おく]って もらいました。",
+            "vi": "Vâng ạ. Bà cụ làm bánh kẹo cho em. Còn mẹ chủ nhà thì đưa em ra tận ga ạ."
+          }
+        ]
+      },
+      "questionVi": "Ai đã đưa Mai ra nhà ga?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "おじいさん"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "おばあさん"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "お 母[かあ]さん"
+        }
+      ],
+      "answerId": "c",
+      "explanationVi": "Mai kể お母[かあ]さんに 駅[えき]まで 送[おく]って もらいました (được mẹ chủ nhà đưa ra ga). Ông cụ dẫn Mai đi tham quan thị trấn; bà cụ làm bánh kẹo cho Mai.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c24-09",
+      "mode": "text",
+      "lesson": 24,
+      "grammarIds": [
+        "kuremasu",
+        "te-agemasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "その かばん、 いいね。 自分[じぶん]で 買[か]ったの？",
+            "vi": "Cái túi đó đẹp nhỉ. Em tự mua à?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "ううん、 大川[おおかわ]さんが くれたよ。",
+            "vi": "Không, chị Ookawa tặng em đấy."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "そう。 じゃ、 その 時計[とけい]は？",
+            "vi": "Thế à. Còn chiếc đồng hồ kia?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "これは 友達[ともだち]に 借[か]りたよ。 私[わたし]は 友達[ともだち]に 日本語[にほんご]の 本[ほん]を 貸[か]して あげたよ。",
+            "vi": "Cái này em mượn của bạn. Còn em thì cho bạn mượn sách tiếng Nhật."
+          }
+        ]
+      },
+      "questionVi": "Chị Ookawa đã tặng Mai món đồ nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "かばん"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "時計[とけい]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "日本語[にほんご]の 本[ほん]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Mai nói về chiếc túi: 大川[おおかわ]さんが くれたよ (chị Ookawa tặng). Đồng hồ là Mai mượn của bạn; sách tiếng Nhật là Mai cho bạn mượn.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c25-09",
+      "mode": "text",
+      "lesson": 25,
+      "grammarIds": [
+        "tara",
+        "temo",
+        "moshi"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "日曜日[にちようび]、 いい 天気[てんき]だったら、 海[うみ]へ 行[い]かない？",
+            "vi": "Chủ nhật nếu trời đẹp mình đi biển nhé?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "いいね。 もし 雨[あめ]だったら、 どう する？",
+            "vi": "Hay đấy. Nếu trời mưa thì làm gì anh?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "雨[あめ]でも 図書館[としょかん]へ 行[い]くよ。 調[しら]べたい 本[ほん]が あるから。",
+            "vi": "Dù mưa anh vẫn đi thư viện. Vì có cuốn sách anh muốn tra cứu."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 私[わたし]は 雨[あめ]だったら、 寮[りょう]で 勉強[べんきょう]するよ。",
+            "vi": "Vậy nếu mưa thì em ở ký túc xá học bài."
+          }
+        ]
+      },
+      "questionVi": "Nếu Chủ nhật trời mưa, Mai sẽ ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "寮[りょう]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "図書館[としょかん]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "海[うみ]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Mai nói nếu mưa thì em ở ký túc xá học bài (寮[りょう]で 勉強[べんきょう]するよ). Thư viện là nơi anh Tanaka sẽ đi; biển là nơi đi nếu trời đẹp.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c25-10",
+      "mode": "number",
+      "lesson": 25,
+      "grammarIds": [
+        "tara"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "あの かばん、 いいですね。 五千円[ごせんえん]だったら、 買[か]いたいです。",
+            "vi": "Chiếc túi kia đẹp quá ạ. Nếu năm nghìn yên thì em muốn mua."
+          },
+          {
+            "speaker": "ookawa",
+            "jp": "見[み]ましょう。 あれは 七千円[ななせんえん]ですよ。",
+            "vi": "Mình lại xem đi. Chiếc đó giá bảy nghìn yên đấy em."
+          },
+          {
+            "speaker": "mai",
+            "jp": "ちょっと 高[たか]いですね。 今[いま]、 六千円[ろくせんえん]だけ 持[も]っていますから、 足[た]りません。",
+            "vi": "Hơi đắt ạ. Bây giờ em chỉ mang theo sáu nghìn yên nên không đủ."
+          },
+          {
+            "speaker": "ookawa",
+            "jp": "じゃ、 また 来週[らいしゅう] 来[き]ましょう。",
+            "vi": "Vậy tuần sau mình lại đến nhé."
+          }
+        ]
+      },
+      "questionVi": "Chiếc túi mà Mai muốn mua có giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 7000,
+        "unit": "円"
+      },
+      "explanationVi": "Chị Ookawa báo chiếc túi giá bảy nghìn yên (七千円[ななせんえん]ですよ). Năm nghìn yên là giá Mai mong muốn; sáu nghìn yên là tiền Mai đang mang theo.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-09",
+      "mode": "number",
+      "lesson": 1,
+      "grammarIds": [
+        "ja-arimasen",
+        "desu-ka"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "uketsuke",
+            "jp": "失礼[しつれい]ですが、 会社員[かいしゃいん]ですか。",
+            "vi": "Xin lỗi, anh là nhân viên công ty phải không ạ?"
+          },
+          {
+            "speaker": "otoko",
+            "jp": "はい、 会社員[かいしゃいん]です。",
+            "vi": "Vâng, tôi là nhân viên công ty."
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "二十三歳[にじゅうさんさい]ですか。",
+            "vi": "Anh hai mươi ba tuổi phải không ạ?"
+          },
+          {
+            "speaker": "otoko",
+            "jp": "いいえ、 二十三歳[にじゅうさんさい]じゃ ありません。 二十六歳[にじゅうろくさい]です。",
+            "vi": "Không, tôi không phải hai mươi ba tuổi. Tôi hai mươi sáu tuổi."
+          }
+        ]
+      },
+      "questionVi": "Người đàn ông bao nhiêu tuổi?",
+      "answerNumber": {
+        "value": 26,
+        "unit": "歳"
+      },
+      "explanationVi": "Người đàn ông phủ định 二十三歳[にじゅうさんさい]じゃ ありません rồi nói 二十六歳[にじゅうろくさい]です (26 tuổi).",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c01-10",
+      "mode": "text",
+      "lesson": 1,
+      "grammarIds": [
+        "ja-arimasen",
+        "no"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "森[もり]先生[せんせい]、 あの 人[ひと]は 病院[びょういん]の 医者[いしゃ]ですか。",
+            "vi": "Thưa thầy Mori, người kia là bác sĩ của bệnh viện ạ?"
+          },
+          {
+            "speaker": "mori",
+            "jp": "いいえ、 大学[だいがく]の 研究者[けんきゅうしゃ]です。",
+            "vi": "Không, là nhà nghiên cứu của trường đại học."
+          },
+          {
+            "speaker": "mai",
+            "jp": "イギリス人[じん]ですか。",
+            "vi": "Là người Anh ạ?"
+          },
+          {
+            "speaker": "mori",
+            "jp": "いいえ、 イギリス人[じん]じゃ ありません。 ドイツ人[じん]です。",
+            "vi": "Không, không phải người Anh. Là người Đức."
+          }
+        ]
+      },
+      "questionVi": "Người mà Mai và thầy Mori nói tới là người nước nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "イギリス人[じん]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "ドイツ人[じん]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "フランス人[じん]"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Thầy Mori phủ định イギリス人[じん]じゃ ありません rồi nói ドイツ人[じん]です (người Đức).",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-09",
+      "mode": "text",
+      "lesson": 2,
+      "grammarIds": [
+        "ka-ka",
+        "no-posesion"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、 それは 英語[えいご]の 雑誌[ざっし]ですか、 日本語[にほんご]の 雑誌[ざっし]ですか。",
+            "vi": "Mai ơi, đó là tạp chí tiếng Anh hay tạp chí tiếng Nhật vậy?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "日本語[にほんご]の 雑誌[ざっし]です。",
+            "vi": "Tạp chí tiếng Nhật ạ."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "何[なん]の 雑誌[ざっし]ですか。 車[くるま]の 雑誌[ざっし]ですか。",
+            "vi": "Tạp chí về gì vậy? Tạp chí về ô tô à?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "いいえ、 違[ちが]います。 カメラの 雑誌[ざっし]です。",
+            "vi": "Không phải đâu anh. Tạp chí về máy ảnh ạ."
+          }
+        ]
+      },
+      "questionVi": "Cuốn tạp chí Mai đang cầm viết về cái gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "車[くるま]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "カメラ"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "コンピューター"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Mai phủ định 車[くるま] bằng いいえ、 違[ちが]います rồi nói カメラの 雑誌[ざっし]です (tạp chí về máy ảnh).",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c02-10",
+      "mode": "text",
+      "lesson": 2,
+      "grammarIds": [
+        "no-sustituto",
+        "sou-desu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "マイさん、 その 手帳[てちょう]は 田中[たなか]さんのですか。",
+            "vi": "Mai, cuốn sổ tay đó là của anh Tanaka à?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "いいえ、 そうじゃ ありません。 私[わたし]のです。",
+            "vi": "Dạ không phải ạ. Là của em ạ."
+          },
+          {
+            "speaker": "mori",
+            "jp": "そうですか。 あの 名刺[めいし]は？",
+            "vi": "Vậy à. Còn tấm danh thiếp kia?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "あれは 田中[たなか]さんのです。",
+            "vi": "Cái kia là của anh Tanaka ạ."
+          }
+        ]
+      },
+      "questionVi": "Cuốn sổ tay là của ai?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "マイさん"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "田中[たなか]さん"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "森[もり]先生[せんせい]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Mai phủ định 田中[たなか]さん rồi nói 私[わたし]のです (của Mai). 名刺[めいし] (danh thiếp) mới là của anh Tanaka.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-09",
+      "mode": "number",
+      "lesson": 3,
+      "grammarIds": [
+        "ko-so-a-do"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "claude-opus-5-6",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "すみません。 この ワインは 千六百円[せんろっぴゃくえん]ですか。",
+            "vi": "Xin lỗi, chai rượu vang này một nghìn sáu trăm yên phải không ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "いいえ、 そちらは 二千六百円[にせんろっぴゃくえん]です。",
+            "vi": "Dạ không, chai đó hai nghìn sáu trăm yên ạ."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "そうですか。 じゃ、 これを ください。",
+            "vi": "Vậy à. Thế thì cho tôi chai này."
+          }
+        ]
+      },
+      "questionVi": "Chai rượu vang anh Tanaka mua giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 2600,
+        "unit": "円"
+      },
+      "explanationVi": "Nhân viên đáp いいえ rồi nói lại giá đúng: 二千六百円[にせんろっぴゃくえん] (2.600 yên). 千六百円[せんろっぴゃくえん] (1.600 yên) chỉ là giá anh Tanaka đoán nhầm lúc hỏi.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c03-10",
+      "mode": "text",
+      "lesson": 3,
+      "grammarIds": [
+        "wa-lugar-desu",
+        "doko-dochira"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "すみません。 事務所[じむしょ]は 何階[なんがい]ですか。",
+            "vi": "Xin lỗi, văn phòng ở tầng mấy ạ?"
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "事務所[じむしょ]は 二階[にかい]です。",
+            "vi": "Văn phòng ở tầng hai ạ."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "食堂[しょくどう]も 二階[にかい]ですか。",
+            "vi": "Nhà ăn cũng ở tầng hai ạ?"
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "いいえ、 食堂[しょくどう]は 地下[ちか]です。 ロビーは 一階[いっかい]です。",
+            "vi": "Không, nhà ăn ở tầng hầm ạ. Còn sảnh ở tầng một ạ."
+          }
+        ]
+      },
+      "questionVi": "Nhà ăn ở tầng nào?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "一階[いっかい]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "二階[にかい]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "地下[ちか]"
+        }
+      ],
+      "answerId": "c",
+      "explanationVi": "Nhân viên lễ tân đáp いいえ、 食堂[しょくどう]は 地下[ちか]です (tầng hầm). 二階[にかい] là văn phòng, 一階[いっかい] là sảnh.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c04-09",
+      "mode": "text",
+      "lesson": 4,
+      "grammarIds": [
+        "kara-made",
+        "to"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません。 美術館[びじゅつかん]は 何時[なんじ]から 何時[なんじ]までですか。",
+            "vi": "Xin lỗi, bảo tàng mỹ thuật mở cửa từ mấy giờ đến mấy giờ ạ?"
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "午前[ごぜん] 九時[くじ]半[はん]から 午後[ごご] 五時[ごじ]までです。",
+            "vi": "Từ chín giờ rưỡi sáng đến năm giờ chiều ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "火曜日[かようび]と 水曜日[すいようび]も 九時[くじ]半[はん]からですか。",
+            "vi": "Thứ Ba và thứ Tư cũng mở từ chín giờ rưỡi ạ?"
+          },
+          {
+            "speaker": "uketsuke",
+            "jp": "いいえ、 水曜日[すいようび]は 休[やす]みです。 火曜日[かようび]は 十時[じゅうじ]からです。",
+            "vi": "Không, thứ Tư nghỉ ạ. Thứ Ba mở từ mười giờ ạ."
+          }
+        ]
+      },
+      "questionVi": "Thứ Ba, bảo tàng mỹ thuật mở cửa từ mấy giờ?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "九時[くじ]半[はん]から"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "十時[じゅうじ]から"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "五時[ごじ]から"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Nhân viên lễ tân nói 火曜日[かようび]は 十時[じゅうじ]からです (thứ Ba mở từ 10 giờ). 九時[くじ]半[はん] là các ngày khác, 五時[ごじ] là giờ đóng cửa.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c04-10",
+      "mode": "text",
+      "lesson": 4,
+      "grammarIds": [
+        "verbos-masu",
+        "ni-tiempo"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "田中[たなか]さん、 きのうの 会議[かいぎ]は 何時[なんじ]に 終[お]わりましたか。",
+            "vi": "Anh Tanaka, cuộc họp hôm qua kết thúc lúc mấy giờ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "午後[ごご] 四時[よじ]に 終[お]わりました。",
+            "vi": "Kết thúc lúc bốn giờ chiều ạ."
+          },
+          {
+            "speaker": "mori",
+            "jp": "そうですか。 きのうの 晩[ばん]も 働[はたら]きましたか。",
+            "vi": "Vậy à. Tối hôm qua anh cũng làm việc à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、 働[はたら]きませんでした。 休[やす]みました。",
+            "vi": "Dạ không, tôi không làm việc. Tôi nghỉ ngơi ạ."
+          }
+        ]
+      },
+      "questionVi": "Tối hôm qua anh Tanaka đã làm gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "働[はたら]きました"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "勉強[べんきょう]しました"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "休[やす]みました"
+        }
+      ],
+      "answerId": "c",
+      "explanationVi": "Anh Tanaka phủ định いいえ、 働[はたら]きませんでした rồi nói 休[やす]みました (đã nghỉ ngơi).",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c05-09",
+      "mode": "text",
+      "lesson": 5,
+      "grammarIds": [
+        "de-vehiculo",
+        "e-ikimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "田中[たなか]さん、 あした 電車[でんしゃ]で デパートへ 行[い]きますか。",
+            "vi": "Anh Tanaka, ngày mai anh đi trung tâm thương mại bằng tàu điện à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、 あしたは 地下鉄[ちかてつ]で 行[い]きます。",
+            "vi": "Không, ngày mai anh đi bằng tàu điện ngầm."
+          },
+          {
+            "speaker": "mai",
+            "jp": "きのうも 地下鉄[ちかてつ]で 行[い]きましたか。",
+            "vi": "Hôm qua anh cũng đi bằng tàu điện ngầm ạ?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "いいえ、 きのうは タクシーで 行[い]きました。",
+            "vi": "Không, hôm qua anh đi bằng taxi."
+          }
+        ]
+      },
+      "questionVi": "Ngày mai anh Tanaka sẽ đi trung tâm thương mại bằng phương tiện gì?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "電車[でんしゃ]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "地下鉄[ちかてつ]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "タクシー"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Anh Tanaka nói あしたは 地下鉄[ちかてつ]で 行[い]きます (ngày mai đi tàu điện ngầm). 電車[でんしゃ] bị phủ định, タクシー là hôm qua.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c05-10",
+      "mode": "text",
+      "lesson": 5,
+      "grammarIds": [
+        "itsu",
+        "e-ikimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mori",
+            "jp": "マイさん、 いつ 国[くに]へ 帰[かえ]りますか。",
+            "vi": "Mai, khi nào em về nước?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "来年[らいねん]の 二月[にがつ]に 帰[かえ]ります。",
+            "vi": "Tháng Hai năm sau em về ạ."
+          },
+          {
+            "speaker": "mori",
+            "jp": "二月[にがつ]の 何日[なんにち]ですか。",
+            "vi": "Ngày mấy tháng Hai vậy?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "二月[にがつ]の 六日[むいか]です。 友達[ともだち]は 九日[ここのか]に 帰[かえ]ります。",
+            "vi": "Mùng sáu tháng Hai ạ. Bạn em thì mùng chín mới về."
+          }
+        ]
+      },
+      "questionVi": "Mai sẽ về nước vào ngày mấy tháng Hai?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "六日[むいか]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "九日[ここのか]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "八日[ようか]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Mai trả lời 二月[にがつ]の 六日[むいか]です (mùng 6 tháng 2). 九日[ここのか] là ngày bạn của Mai về nước.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c06-09",
+      "mode": "number",
+      "lesson": 6,
+      "grammarIds": [
+        "o-transitivo"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません、 この 果物[くだもの]は いくらですか。",
+            "vi": "Xin lỗi, trái cây này bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "それは 四百円[よんひゃくえん]です。 その パンは 二百円[にひゃくえん]ですよ。",
+            "vi": "Cái đó 400 yên. Bánh mì đó thì 200 yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 果物[くだもの]を ください。",
+            "vi": "Vậy cho tôi mua trái cây."
+          }
+        ]
+      },
+      "questionVi": "Món Mai chọn mua giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 400,
+        "unit": "円"
+      },
+      "explanationVi": "Mai chọn mua trái cây (果物[くだもの]を ください), giá là 四百円[よんひゃくえん]です (400 yên). 二百円[にひゃくえん] là giá bánh mì.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c06-10",
+      "mode": "text",
+      "lesson": 6,
+      "grammarIds": [
+        "masen-ka",
+        "mashou",
+        "de-lugar"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、 あした いっしょに サッカーを 見[み]ませんか。",
+            "vi": "Mai này, ngày mai đi xem bóng đá cùng anh không?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "ええ、いいですね。 どこで 会[あ]いますか。 大学[だいがく]ですか。",
+            "vi": "Vâng, hay quá ạ. Mình gặp nhau ở đâu ạ? Ở trường đại học à?"
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "大学[だいがく]じゃ ありません。 駅[えき]で 会[あ]いましょう。",
+            "vi": "Không phải trường đại học. Mình gặp nhau ở nhà ga nhé."
+          },
+          {
+            "speaker": "mai",
+            "jp": "わかりました。 それから、 食堂[しょくどう]で 昼[ひる]ごはんを 食[た]べましょう。",
+            "vi": "Em biết rồi ạ. Sau đó mình cùng ăn trưa ở nhà ăn nhé."
+          }
+        ]
+      },
+      "questionVi": "Mai và anh Tanaka hẹn gặp nhau ở đâu?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "大学[だいがく]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "駅[えき]"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "食堂[しょくどう]"
+        }
+      ],
+      "answerId": "b",
+      "explanationVi": "Anh Tanaka chốt 駅[えき]で 会[あ]いましょう (gặp nhau ở nhà ga). 大学[だいがく] bị phủ định, còn 食堂[しょくどう] là nơi ăn trưa sau đó.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c07-09",
+      "mode": "number",
+      "lesson": 7,
+      "grammarIds": [
+        "agemasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "mai",
+            "jp": "すみません、 あの シャツは いくらですか。",
+            "vi": "Xin lỗi, chiếc áo sơ mi kia bao nhiêu tiền ạ?"
+          },
+          {
+            "speaker": "ten-in",
+            "jp": "あちらは 五千円[ごせんえん]です。 こちらの シャツは 三千円[さんぜんえん]ですよ。",
+            "vi": "Chiếc đằng kia 5.000 yên. Chiếc áo sơ mi bên này là 3.000 yên ạ."
+          },
+          {
+            "speaker": "mai",
+            "jp": "じゃ、 こちらを ください。 クリスマスに 父[ちち]に あげます。",
+            "vi": "Vậy cho tôi chiếc này. Giáng sinh tôi sẽ tặng bố."
+          }
+        ]
+      },
+      "questionVi": "Chiếc áo sơ mi Mai mua tặng bố giá bao nhiêu yên?",
+      "answerNumber": {
+        "value": 3000,
+        "unit": "円"
+      },
+      "explanationVi": "Mai chọn chiếc bên này (こちらを ください), giá là 三千円[さんぜんえん]ですよ (3.000 yên). 五千円[ごせんえん] là chiếc kia.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
+        "verdict": "pass"
+      }
+    },
+    {
+      "id": "c07-10",
+      "mode": "text",
+      "lesson": 7,
+      "grammarIds": [
+        "moraimasu"
+      ],
+      "vocabIds": [],
+      "origin": "new",
+      "author": "gemini-4-neon",
+      "source": {
+        "kind": "lines",
+        "lines": [
+          {
+            "speaker": "tanaka",
+            "jp": "マイさん、 その 辞書[じしょ]は 買[か]いましたか。",
+            "vi": "Mai, cuốn từ điển đó em mua à?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "いいえ、 森[もり]先生[せんせい]に 借[か]りました。 この 手帳[てちょう]は 母[はは]に もらいました。",
+            "vi": "Không ạ, em mượn của thầy Mori. Còn cuốn sổ tay này em được mẹ tặng."
+          },
+          {
+            "speaker": "tanaka",
+            "jp": "そうですか。 その ボールペンは？",
+            "vi": "Vậy à. Thế còn cây bút bi đó?"
+          },
+          {
+            "speaker": "mai",
+            "jp": "これは 友達[ともだち]に もらいました。",
+            "vi": "Cây này em được bạn tặng ạ."
+          }
+        ]
+      },
+      "questionVi": "Mai đã mượn cuốn từ điển từ ai?",
+      "options": [
+        {
+          "id": "a",
+          "kind": "text",
+          "jp": "森[もり]先生[せんせい]"
+        },
+        {
+          "id": "b",
+          "kind": "text",
+          "jp": "マイさんの お 母[かあ]さん"
+        },
+        {
+          "id": "c",
+          "kind": "text",
+          "jp": "友達[ともだち]"
+        }
+      ],
+      "answerId": "a",
+      "explanationVi": "Mai nói 森[もり]先生[せんせい]に 借[か]りました (mượn của thầy Mori). Mẹ (母[はは]) tặng sổ tay, còn 友達[ともだち] tặng bút bi.",
+      "review": {
+        "by": "claude-sonnet-5-5",
+        "at": "2026-12-28",
         "verdict": "pass"
       }
     }

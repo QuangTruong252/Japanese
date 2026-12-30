@@ -50,7 +50,13 @@
           "translation": {
             "en": "I am Mike Miller.",
             "vi": "Tôi là Mike Miller."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            }
+          ]
         },
         {
           "jp": "私[わたし]は 会社員[かいしゃいん]です。",
@@ -73,7 +79,13 @@
           "translation": {
             "en": "I am a company employee.",
             "vi": "Tôi là nhân viên công ty."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            }
+          ]
         },
         {
           "jp": "マイさんは 学生[がくせい]です。",
@@ -96,7 +108,13 @@
           "translation": {
             "en": "Mai is a student.",
             "vi": "Mai là sinh viên."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            }
+          ]
         }
       ],
       "guide": {
@@ -174,7 +192,13 @@
           "translation": {
             "en": "Mr. Santos is not a student.",
             "vi": "Anh Santos không phải là sinh viên."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "サントスさん"
+            }
+          ]
         },
         {
           "jp": "私[わたし]は 医者[いしゃ]じゃありません。",
@@ -197,7 +221,13 @@
           "translation": {
             "en": "I am not a doctor.",
             "vi": "Tôi không phải là bác sĩ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは 先生[せんせい]じゃありません。 会社員[かいしゃいん]です。",
@@ -224,7 +254,13 @@
           "translation": {
             "en": "Mr. Tanaka is not a teacher. He is a company employee.",
             "vi": "Anh Tanaka không phải là giáo viên. Anh ấy là nhân viên công ty."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            }
+          ]
         }
       ],
       "guide": {
@@ -319,7 +355,13 @@
           "translation": {
             "en": "Is Mr. Miller American?",
             "vi": "Anh Miller có phải là người Mỹ không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ミラーさん"
+            }
+          ]
         },
         {
           "jp": "はい、アメリカ 人[じん]です。",
@@ -358,7 +400,13 @@
           "translation": {
             "en": "Who is that person? — That's Professor Mori.",
             "vi": "Vị kia là ai ạ? — Là thầy Mori."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あの 方[かた]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -457,7 +505,13 @@
           "translation": {
             "en": "Mr. Gupta is a company employee too.",
             "vi": "Anh Gupta cũng là nhân viên công ty."
-          }
+          },
+          "particles": [
+            {
+              "role": "mo-also",
+              "noun": "グプタさん"
+            }
+          ]
         },
         {
           "jp": "マイさんは 学生[がくせい]です。 私[わたし]も 学生[がくせい]です。",
@@ -477,7 +531,17 @@
           "translation": {
             "en": "Mai is a student. I am a student too.",
             "vi": "Mai là sinh viên. Tôi cũng là sinh viên."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            },
+            {
+              "role": "mo-also",
+              "noun": "私[わたし]"
+            }
+          ]
         },
         {
           "jp": "あの 人[ひと]も 先生[せんせい]ですか。…はい、 先生[せんせい]です。",
@@ -497,7 +561,13 @@
           "translation": {
             "en": "Is that person a teacher too? — Yes, a teacher.",
             "vi": "Người kia cũng là giáo viên à? — Vâng, là giáo viên."
-          }
+          },
+          "particles": [
+            {
+              "role": "mo-also",
+              "noun": "あの 人[ひと]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -593,7 +663,17 @@
           "translation": {
             "en": "Professor Mori is a university teacher.",
             "vi": "Thầy Mori là giáo viên đại học."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "森[もり]先生[せんせい]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "大学[だいがく]"
+            }
+          ]
         },
         {
           "jp": "あの 人[ひと]は 病院[びょういん]の 医者[いしゃ]です。",
@@ -613,7 +693,17 @@
           "translation": {
             "en": "That person is a doctor at the hospital.",
             "vi": "Người kia là bác sĩ của bệnh viện."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あの 人[ひと]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "病院[びょういん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -681,7 +771,13 @@
           "translation": {
             "en": "This is Mr. Santos.",
             "vi": "Đây là anh Santos."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "こちら"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは 会社員[かいしゃいん]です。",
@@ -697,7 +793,13 @@
           "translation": {
             "en": "Mr. Tanaka is a company employee.",
             "vi": "Anh Tanaka là nhân viên công ty."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            }
+          ]
         },
         {
           "jp": "あの 人[ひと]は マイさんです。",
@@ -713,7 +815,13 @@
           "translation": {
             "en": "That person is Mai.",
             "vi": "Người kia là Mai."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あの 人[ひと]"
+            }
+          ]
         }
       ],
       "guide": {

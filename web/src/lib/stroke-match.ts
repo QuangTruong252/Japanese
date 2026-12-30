@@ -1,6 +1,3 @@
-// ponytail: so tọa độ tuyệt đối trong khung 109×109; nếu thực tế chữ viết lệch/nhỏ bị chấm
-// trượt nhiều thì thêm chuẩn hóa vị trí và cỡ theo cả chữ.
-
 export interface Point {
   x: number;
   y: number;
@@ -8,8 +5,6 @@ export interface Point {
 
 export type MatchResult = { ok: true } | { ok: false; reason: 'start' | 'end' | 'direction' | 'shape' };
 
-/** Ngưỡng theo đơn vị khung 109×109; nới cho ngón tay, chỉnh sau khi thử trên máy thật. */
-// orderMargin/orderRatio: nét chưa viết phải gần hơn cả theo khoảng tuyệt đối lẫn tỉ lệ mới bị coi là vẽ nhầm thứ tự.
 export const STROKE_TOLERANCE = { start: 20, end: 22, mean: 15, shortLength: 10, orderMargin: 8, orderRatio: 0.5 };
 
 const SAMPLES = 24;
@@ -22,7 +17,6 @@ function pathLength(points: Point[]): number {
   return total;
 }
 
-/** `n` điểm cách đều theo độ dài đường gấp khúc; điểm đầu và cuối giữ nguyên. */
 export function resample(points: Point[], n: number): Point[] {
   if (points.length === 0 || n <= 0) return [];
   const total = pathLength(points);
@@ -32,7 +26,7 @@ export function resample(points: Point[], n: number): Point[] {
   const step = total / (n - 1);
   const out: Point[] = [{ ...points[0] }];
   let seg = 1;
-  let segStart = 0; // độ dài tích lũy tại points[seg - 1]
+  let segStart = 0;
   for (let k = 1; k < n - 1; k++) {
     const target = k * step;
     while (seg < points.length - 1 && segStart + dist(points[seg - 1], points[seg]) < target) {
@@ -64,12 +58,10 @@ export function matchStroke(drawn: Point[], expected: Point[], remaining: Point[
   if (drawn.length === 0 || expected.length === 0) return { ok: false, reason: 'shape' };
   const tol = STROKE_TOLERANCE;
 
-  // Lấy mẫu đều trước: trọng tâm trên điểm thô lệch theo mật độ sự kiện pointermove.
   const d = resample(drawn, SAMPLES);
   const e = resample(expected, SAMPLES);
   const dForward = meanPairDistance(d, e);
 
-  // Chỉ bắt nhầm thứ tự khi nét chưa viết gần hơn rõ rệt; chừa sai số cho ngón tay lệch.
   const closerToLater = remaining.some((stroke) => {
     if (stroke.length === 0) return false;
     const other = meanPairDistance(d, resample(stroke, SAMPLES));

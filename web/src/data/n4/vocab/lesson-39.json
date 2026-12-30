@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Tôi đã trả lời câu hỏi của thầy."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/student-answering-question-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Học sinh đứng lên trả lời câu hỏi của cô giáo."
+        }
       }
     },
     {
@@ -62,6 +70,14 @@
         "translation": {
           "vi": "Đường này có xe buýt chạy qua."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/walking-through-street-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai đi qua con đường nhỏ."
+        }
       }
     },
     {
@@ -92,6 +108,14 @@
         "kana": "きょねん いぬが しんで、 かなしかったです。",
         "translation": {
           "vi": "Năm ngoái con chó chết, tôi buồn lắm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dead-goldfish-grave-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai em nhỏ buồn bã đặt hoa lên mộ thú cưng."
         }
       }
     },
@@ -239,6 +263,14 @@
         "translation": {
           "vi": "Ca sĩ đó ly hôn năm ngoái."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/divorced-couple-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai vợ chồng quay lưng rời nhau, nhẫn cưới để lại."
+        }
       }
     },
     {
@@ -273,6 +305,14 @@
         "translation": {
           "vi": "Tôi ăn nhiều bánh kẹo nên tăng cân."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gained-weight-tight-trousers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông béo lên, không cài được quần."
+        }
       }
     },
     {
@@ -303,6 +343,17 @@
         "translation": {
           "vi": "Ngày nào tôi cũng chạy, giảm được 3 cân."
         }
+      },
+      "notes": {
+        "vi": "Nói người đang gầy thì dùng やせて います."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lost-weight-loose-trousers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông gầy đi, quần rộng thùng thình."
+        }
       }
     },
     {
@@ -320,6 +371,14 @@
         "kana": "この カメラの せつめいは ふくざつです。",
         "translation": {
           "vi": "Phần giải thích của máy ảnh này phức tạp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/complicated-maze-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người gãi đầu trước mê cung rắc rối."
         }
       }
     },
@@ -339,6 +398,14 @@
         "translation": {
           "vi": "Cái hộp này vướng quá, dọn đi nhé."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/boxes-blocking-hallway-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đống thùng chắn hết lối đi."
+        }
       }
     },
     {
@@ -356,6 +423,14 @@
         "kana": "この にくは かたくて、 たべられません。",
         "translation": {
           "vi": "Thịt này cứng quá, không ăn được."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/hard-cracker-bite-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông cắn miếng bánh quá cứng."
         }
       }
     },
@@ -375,6 +450,17 @@
         "translation": {
           "vi": "Bánh mì này mềm."
         }
+      },
+      "notes": {
+        "vi": "Cũng viết 柔[やわ]らかい, cách viết này gặp rất nhiều (ví dụ 柔[やわ]らかい パン)."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/soft-fluffy-pillow-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bàn tay ấn lún vào chiếc gối mềm."
+        }
       }
     },
     {
@@ -392,6 +478,14 @@
         "kana": "てが きたないですから、 あらってください。",
         "translation": {
           "vi": "Tay bẩn rồi, rửa đi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dirty-muddy-shirt-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chiếc áo trắng bẩn dính đầy bùn."
         }
       }
     },
@@ -436,6 +530,14 @@
         "kana": "ニュースで しゅしょうの はなしを ききました。",
         "translation": {
           "vi": "Tôi nghe thủ tướng phát biểu trên thời sự."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/prime-minister-press-podium-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thủ tướng phát biểu trước các phóng viên."
         }
       }
     },
@@ -636,6 +738,14 @@
         "translation": {
           "vi": "Nơi tổ chức ở trước nhà ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/event-hall-rows-of-chairs-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hội trường với nhiều hàng ghế và sân khấu."
+        }
       }
     },
     {
@@ -765,6 +875,14 @@
         "translation": {
           "vi": "Có đông người ở hội trường."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/large-crowd-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Rất đông người đứng chen nhau."
+        }
       }
     },
     {
@@ -812,10 +930,18 @@
         "vi": "Cách nói khiêm nhường của 行[い]く khi đến chỗ người mình kính trọng. Học kỹ ở bài 50."
       },
       "example": {
-        "jp": "あした 先生[せんせい]の うちへ 伺[うかが]います。",
-        "kana": "あした せんせいの うちへ うかがいます。",
+        "jp": "あした 先生[せんせい]の ところへ 伺[うかが]います。",
+        "kana": "あした せんせいの ところへ うかがいます。",
         "translation": {
-          "vi": "Ngày mai tôi sẽ đến thăm nhà thầy."
+          "vi": "Ngày mai tôi sẽ đến chỗ thầy ạ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/visiting-teacher-home-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai mang quà đến thăm nhà người lớn tuổi."
         }
       }
     },
@@ -915,6 +1041,14 @@
         "kana": "おとなは せんえんです。",
         "translation": {
           "vi": "Người lớn 1.000 yên."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/adult-beside-child-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái trưởng thành đứng cạnh một em nhỏ."
         }
       }
     },
@@ -1073,6 +1207,14 @@
         "kana": "これは でんとうてきな おまつりです。",
         "translation": {
           "vi": "Đây là lễ hội truyền thống."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/traditional-craft-kimono-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Kimono, ô giấy, quạt và bát sơn mài truyền thống."
         }
       }
     }

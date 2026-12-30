@@ -22,15 +22,15 @@
           "headers": [
             {
               "en": "Month",
-              "vi": "Từ vựng"
+              "vi": "Tháng"
             },
             {
               "en": "Reading",
-              "vi": "Ý nghĩa"
+              "vi": "Cách đọc"
             },
             {
               "en": "Meaning",
-              "vi": "Ghi chú"
+              "vi": "Nghĩa"
             }
           ],
           "rows": [
@@ -157,11 +157,11 @@
           "headers": [
             {
               "en": "Day",
-              "vi": "Từ vựng"
+              "vi": "Ngày"
             },
             {
               "en": "Reading",
-              "vi": "Ý nghĩa"
+              "vi": "Cách đọc"
             }
           ],
           "rows": [
@@ -312,15 +312,15 @@
           "headers": [
             {
               "en": "Reading",
-              "vi": "Từ vựng"
+              "vi": "Cách đọc"
             },
             {
-              "en": "Writing",
-              "vi": "Ý nghĩa"
+              "en": "Kanji",
+              "vi": "Chữ Hán"
             },
             {
               "en": "Meaning",
-              "vi": "Ghi chú"
+              "vi": "Nghĩa"
             }
           ],
           "rows": [
@@ -403,24 +403,27 @@
           "headers": [
             {
               "en": "Day",
-              "vi": "Hôm kia"
+              "vi": "Ngày"
             },
             {
-              "vi": ""
+              "en": "Meaning",
+              "vi": "Nghĩa"
             },
             {
               "en": "Morning",
-              "vi": "Hôm qua"
+              "vi": "Buổi sáng"
             },
             {
-              "vi": ""
+              "en": "Meaning",
+              "vi": "Nghĩa"
             },
             {
-              "en": "Night",
-              "vi": "Hôm nay"
+              "en": "Evening",
+              "vi": "Buổi tối"
             },
             {
-              "vi": ""
+              "en": "Meaning",
+              "vi": "Nghĩa"
             }
           ],
           "rows": [
@@ -541,24 +544,27 @@
           "headers": [
             {
               "en": "Week",
-              "vi": "Tuần trước"
+              "vi": "Tuần"
             },
             {
-              "vi": ""
+              "en": "Meaning",
+              "vi": "Nghĩa"
             },
             {
               "en": "Month",
-              "vi": "Tuần này"
+              "vi": "Tháng"
             },
             {
-              "vi": ""
+              "en": "Meaning",
+              "vi": "Nghĩa"
             },
             {
               "en": "Year",
-              "vi": "Tuần sau"
+              "vi": "Năm"
             },
             {
-              "vi": ""
+              "en": "Meaning",
+              "vi": "Nghĩa"
             }
           ],
           "rows": [
@@ -566,17 +572,17 @@
               "せんせんしゅう",
               {
                 "en": "two weeks ago",
-                "vi": "hai tuần trước"
+                "vi": "tuần trước nữa"
               },
               "せんせんげつ",
               {
                 "en": "two months ago",
-                "vi": "hai tháng trước"
+                "vi": "tháng trước nữa"
               },
               "おととし",
               {
                 "en": "two years ago",
-                "vi": "hai năm trước"
+                "vi": "năm kia"
               }
             ],
             [
@@ -634,17 +640,17 @@
               "さらいしゅう",
               {
                 "en": "in two weeks",
-                "vi": "hai tuần nữa"
+                "vi": "tuần sau nữa"
               },
               "さらいげつ",
               {
                 "en": "in two months",
-                "vi": "hai tháng nữa"
+                "vi": "tháng sau nữa"
               },
               "さらいねん",
               {
                 "en": "in two years",
-                "vi": "hai năm nữa"
+                "vi": "năm sau nữa"
               }
             ],
             [

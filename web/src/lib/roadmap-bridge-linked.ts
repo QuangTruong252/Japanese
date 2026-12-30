@@ -3,16 +3,13 @@ import { db, type AppDatabase } from './db.ts';
 import type { DexieRoadmapStore } from './roadmap-store.ts';
 import { resolveLaunch } from './roadmap-study.ts';
 
-/** Trang đang mở việc: đường dẫn thật của trang, không lấy từ URL người dùng nhập. */
 export type LinkedExpect = { lesson: number; path: string };
 
 export type LinkedAdmission = {
   enrollment: Enrollment;
   work: Work;
   launch: Launch;
-  /** Phần còn phải xác nhận; rỗng khi việc không có tập đích riêng. */
   remaining: string[];
-  /** Số lần xác nhận đã dùng, để mã bằng chứng không trùng sau hoàn tác. */
   attempts: number;
 };
 
@@ -27,7 +24,6 @@ export type LinkedBridgeOptions = {
 
 const fail = (code: Failure['code'], detail?: string): Failure => ({ ok: false, code, detail });
 
-// Ngày địa phương theo múi giờ của lần tham gia, không cắt từ toISOString.
 function dayIn(zone: string, at: Date): string | null {
   try {
     return new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
@@ -38,7 +34,6 @@ function dayIn(zone: string, at: Date): string | null {
 
 const pathOf = (href: string) => href.split('#')[0].split('?')[0];
 
-/** Chữ Kanji được giao: mã đích dạng `kanji-<chữ>`; mã lạ giữ nguyên để người học vẫn thấy. */
 export function assignedKanji(targetIds: readonly string[]): string[] {
   return targetIds.map(id => (id.startsWith('kanji-') ? id.slice('kanji-'.length) : id));
 }
@@ -48,7 +43,6 @@ export function createLinkedBridge(options: LinkedBridgeOptions) {
   const clock = options.now ?? (() => new Date());
   const loadCatalog = options.catalog ?? (async () => (await import('./roadmap-plan-data.ts')).loadCatalog());
 
-  // Thử lại phải gửi đúng payload cũ (cùng at), nếu không store báo invalid.
   const stamps = new Map<string, string>();
   const stamp = (key: string) => {
     let at = stamps.get(key);
@@ -56,11 +50,10 @@ export function createLinkedBridge(options: LinkedBridgeOptions) {
     return at;
   };
   const database = options.database ?? db;
-  // Cùng requestId đã ghi nhưng payload khác: tab khác đã ghi trước, đó là xung đột cần tải lại chứ không phải lỗi lưu tạm.
   async function overtaken<T>(res: Result<T>, id: string): Promise<Result<T>> {
     if (res.ok || res.code !== 'invalid') return res;
     let seen = false;
-    try { seen = !!(await database.roadmapRequests.get(id)); } catch { /* giữ lỗi gốc */ }
+    try { seen = !!(await database.roadmapRequests.get(id)); } catch {  }
     if (!seen) return res;
     stamps.delete(id);
     return fail('conflict', 'elsewhere');
@@ -88,19 +81,16 @@ export function createLinkedBridge(options: LinkedBridgeOptions) {
     if (work.enrollmentId !== enrollment.id) return fail('invalid', 'work');
     const today = dayIn(enrollment.zone, clock());
     if (!today) return fail('invalid', 'zone');
-    // Việc của ngày đã qua học muộn được (bằng chứng ghi vào đúng việc gốc); ngày tương lai thì chưa.
     if (work.day > today) return fail('conflict', 'day');
 
     let catalog: Catalog;
     try { catalog = await loadCatalog(); } catch { return fail('unavailable', 'catalog'); }
     const resolved = resolveLaunch(work, catalog);
     if (!resolved.ok) return resolved;
-    // Việc tự xác nhận trong chi tiết công việc (mode manual) không thuộc trang học này.
     if (resolved.value.mode !== 'linked') return fail('invalid', 'mode');
     if (work.lesson !== expect.lesson) return fail('invalid', 'lesson');
     if (pathOf(resolved.value.href) !== expect.path) return fail('invalid', 'link');
 
-    // Catalog có thể tải qua nửa đêm: việc vẫn không được thuộc ngày tương lai tại lúc bắt đầu.
     if (work.status === 'pending' && work.day > (dayIn(enrollment.zone, clock()) ?? today)) return fail('conflict', 'day');
     let current = work;
     if (current.status === 'pending') {
@@ -131,12 +121,10 @@ export function createLinkedBridge(options: LinkedBridgeOptions) {
   }
 
   return {
-    /** Kiểm quyền, bài, trang, ngày, catalog và trạng thái. Chỉ bắt đầu việc, không bao giờ đánh dấu đã xong. */
     async open(workId: string, expect: LinkedExpect): Promise<Result<LinkedAdmission>> {
       try { return await openUnsafe(workId, expect, true); } catch { return fail('storage'); }
     },
 
-    /** Người học tự xác nhận đã làm xong toàn bộ phần còn lại. Không chạm FSRS; nhấn hai lần chỉ ghi một. */
     confirm(a: LinkedAdmission, work: Work = a.work): Promise<Result<LinkedConfirmation>> {
       const id = 'man:' + a.work.id + ':' + (a.attempts + 1);
       return once(id, async () => {
@@ -155,7 +143,6 @@ export function createLinkedBridge(options: LinkedBridgeOptions) {
       });
     },
 
-    /** Hoàn tác lần xác nhận cuối; store từ chối nếu đã có kết quả mới hơn trên việc này. */
     undo(a: LinkedAdmission, work: Work, last: LinkedConfirmation): Promise<Result<Work>> {
       const id = 'undo:' + last.evidenceId;
       return once(id, async () => {

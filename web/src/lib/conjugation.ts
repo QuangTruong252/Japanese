@@ -1,7 +1,10 @@
+import { adjectiveWhy, verbWhy } from './conjugation-why.ts';
 import type { ConjugationMeta, Lesson, QuestionItem, VocabWord } from '../types/index.ts';
 import verbsN5 from '../data/n5/verbs/verbs.json' with { type: 'json' };
 import verbsN4 from '../data/n4/verbs/verbs.json' with { type: 'json' };
+import { normalizeJapaneseInput } from './japanese.ts';
 import { shuffle } from './practice.ts';
+import { conjTargetId, type AdjFormId, type FormKind, type VerbFormId } from './conjugation-targets.ts';
 
 interface RawVerb {
   id: string;
@@ -16,36 +19,6 @@ interface RawVerb {
   lesson: number;
 }
 
-type VerbFormId =
-  | 'masen'
-  | 'mashita'
-  | 'masendeshita'
-  | 'tai'
-  | 'takunai'
-  | 'te'
-  | 'nai'
-  | 'dictionary'
-  | 'ta'
-  | 'nakatta'
-  | 'potential'
-  | 'nagara'
-  | 'volitional'
-  | 'imperative'
-  | 'prohibitive'
-  | 'ba'
-  | 'passive'
-  | 'causative'
-  | 'sonkei'
-  | 'kenjou';
-
-type AdjFormId =
-  | 'adj-neg'
-  | 'adj-past'
-  | 'adj-past-neg'
-  | 'adj-plain-neg'
-  | 'adj-plain-past'
-  | 'adj-plain-past-neg';
-
 interface ConjugationSpec {
   itemKey: string;
   formId: string;
@@ -55,8 +28,11 @@ interface ConjugationSpec {
   groupLabel: string;
   meaningVi: string;
   sourceLesson: number;
+  kind: FormKind;
   answer: string;
   distractors: string[];
+  whyVi: string;
+  otherForms: Record<string, string>;
 }
 
 const VERBS = [...verbsN5.verbs, ...verbsN4.verbs] as RawVerb[];
@@ -111,10 +87,6 @@ const ADJ_NA_FORM_LABEL: Record<AdjFormId, string> = {
   'adj-plain-past-neg': 'Quá khứ phủ định thường tính từ な',
 };
 
-/**
- * Làm sạch chuỗi hiển thị cho đề bài: lấy vế đầu trước `・` và bỏ ghi chú kết hợp `[...〜...]`
- * (hỗ trợ ngoặc lồng furigana như `多[おお]い[人[ひと]が〜]`), giữ nguyên furigana `漢字[かな]`.
- */
 export function cleanDisplayWord(raw: string): string {
   const head = raw.trim();
   let out = '';
@@ -150,7 +122,6 @@ export function cleanDisplayWord(raw: string): string {
     }
   }
 
-  // Cắt `・` sau khi đã bỏ ngoặc, vì trong ngoặc cũng có `・` (`焼[や]けます[パンが〜・肉[にく]が〜]`).
   return out.split('・')[0]!.trim();
 }
 
@@ -159,17 +130,13 @@ function verbStem(v: RawVerb): string {
 }
 
 function verbNai(v: RawVerb): string {
-  // 3 mục `あります` trong verbs.json không ghi trường `nai` vì dạng phủ định ngắn là `ない`.
   return v.nai ?? 'ない';
 }
 
-/** Đuôi thể ます của nhóm 1 (hàng い) sang hàng え: かき → かける. */
 const E_ROW: Record<string, string> = { い: 'え', き: 'け', ぎ: 'げ', し: 'せ', ち: 'て', び: 'べ', み: 'め', り: 'れ', に: 'ね' };
 
-/** Đuôi thể ます của nhóm 1 (hàng い) sang hàng お: かき → かこう. */
 const O_ROW: Record<string, string> = { い: 'お', き: 'こ', ぎ: 'ご', し: 'そ', ち: 'と', び: 'ぼ', み: 'も', り: 'ろ', に: 'の' };
 
-/** Động từ tự nó đã chỉ khả năng, chỉ trạng thái, hoặc hầu như không ai dùng ở thể khả năng (ひらける). */
 const NO_POTENTIAL = new Set(['みえます', 'きこえます', 'できます', 'わかります', 'あります', 'かかります', 'うれます', 'ひらきます']);
 
 const isKuru = (v: RawVerb): boolean => v.group === 3 && v.dictionary.endsWith('くる');
@@ -377,6 +344,46 @@ function verbDistractors(v: RawVerb, form: VerbFormId, answer: string): string[]
   return uniqueDistractors(answer, candidates);
 }
 
+const AS_GROUP_2: Partial<Record<string, string>> = {
+  te: 'て', ta: 'た', nai: 'ない', nakatta: 'なかった', dictionary: 'る', potential: 'られる', volitional: 'よう',
+  imperative: 'ろ', ba: 'れば', passive: 'られる', causative: 'させる', sonkei: 'られます',
+};
+
+const AS_GROUP_1: Partial<Record<string, string>> = {
+  te: 'って', ta: 'った', nai: 'らない', nakatta: 'らなかった', volitional: 'ろう', imperative: 'れ', causative: 'らせる',
+};
+
+export interface ConjugationGroupCheck {
+  kind: 'verb' | 'adjective';
+  side: 0 | 1;
+  mixedUp: boolean;
+}
+
+export function checkConjugationGroup(questionId: string, answer: string, given: string): ConjugationGroupCheck | null {
+  const right = normalizeJapaneseInput(answer);
+  const typed = normalizeJapaneseInput(given);
+  if (/^conj-l\d+-adj-/.test(questionId)) {
+    const na = /^(.+?)(?:じゃ(?:ない|なかった|ありません(?:でした)?)|でした|だった)$/.exec(right)?.[1];
+    const stem = na ?? /^(.+?)(?:くない|くなかった|かった)(?:です)?$/.exec(right)?.[1];
+    if (!stem) return null;
+    const side = na ? 1 : 0;
+    if (typed === right) return { kind: 'adjective', side, mixedUp: false };
+    const bases = na ? [stem, ...(stem.endsWith('い') ? [stem.slice(0, -1)] : [])] : [`${stem}い`, ...(stem === 'よ' ? ['いい'] : [])];
+    const otherEnding = na ? /^(?:く|かった)/ : /^(?:じゃ|でした|だった)/;
+    const mixedUp = bases.some((base) => typed.startsWith(base) && otherEnding.test(typed.slice(base.length)));
+    return mixedUp ? { kind: 'adjective', side, mixedUp } : null;
+  }
+
+  const [, id, form] = /^conj-l\d+-(.+)-([a-z]+)-(?:mc|cloze)$/.exec(questionId) ?? [];
+  const verb = VERBS.find((v) => v.id === id);
+  if (!verb || !form || verb.group === 3) return null;
+  const ending = (verb.group === 1 ? AS_GROUP_2 : AS_GROUP_1)[form];
+  if (!ending || normalizeJapaneseInput(verbAnswer(verb, form as VerbFormId)) !== right) return null;
+  const wrong = normalizeJapaneseInput(`${verbStem(verb)}${ending}`);
+  if (wrong === right || (typed !== right && typed !== wrong)) return null;
+  return { kind: 'verb', side: verb.group === 1 ? 0 : 1, mixedUp: typed === wrong };
+}
+
 function isEligibleAdj(w: VocabWord): boolean {
   if (w.type !== 'adjective-i' && w.type !== 'adjective-na') return false;
   if (/[\s　]/.test(w.kana)) return false;
@@ -466,7 +473,6 @@ function adjConjugate(w: VocabWord, form: AdjFormId): { answer: string; distract
     return { answer, distractors: uniqueDistractors(answer, candidates) };
   }
 
-  // Tính từ な (`kana` đã sạch, không kèm `な`)
   switch (form) {
     case 'adj-neg': {
       const answer = `${kana}じゃありません`;
@@ -529,10 +535,6 @@ function uniqueDistractors(answer: string, candidates: string[]): string[] {
   return out;
 }
 
-/**
- * Chọn động từ cho bài `lessonNumber`: ưu tiên động từ đúng bài, kẹp thêm động từ bất quy tắc
- * trọng tâm ở bài mở khóa thể mới, và bổ sung động từ các bài trước khi bài có ít hơn 6 động từ.
- */
 function selectVerbsForLesson(
   lessonNumber: number,
   priorityIds: string[],
@@ -554,7 +556,6 @@ function selectVerbsForLesson(
     if (v.lesson === lessonNumber) pushVerb(v);
   }
 
-  // Bảo đảm các ngoại lệ cốt lõi đã học trước đó xuất hiện ngay bài giới thiệu thể mới.
   for (const id of priorityIds) {
     const found = VERBS.find((v) => v.id === id && v.lesson <= lessonNumber);
     if (found) pushVerb(found, true);
@@ -610,8 +611,18 @@ function selectAdjsForLesson(
   return picked;
 }
 
+function otherForms<F extends string>(labels: Record<F, string>, form: F, distractors: readonly string[], conjugate: (form: F) => string): Record<string, string> {
+  const notes: Record<string, string> = {};
+  for (const other of Object.keys(labels) as F[]) {
+    const text = conjugate(other);
+    if (other !== form && distractors.includes(text) && !notes[text]) notes[text] = `${text} là dạng khác: ${labels[other].charAt(0).toLowerCase()}${labels[other].slice(1)}.`;
+  }
+  return notes;
+}
+
 function makeVerbSpec(v: RawVerb, form: VerbFormId): ConjugationSpec {
   const answer = verbAnswer(v, form);
+  const distractors = verbDistractors(v, form, answer);
   return {
     itemKey: v.id,
     formId: form,
@@ -621,8 +632,11 @@ function makeVerbSpec(v: RawVerb, form: VerbFormId): ConjugationSpec {
     groupLabel: VERB_GROUP_LABEL[v.group],
     meaningVi: v.meaning.vi,
     sourceLesson: v.lesson,
+    kind: 'verb',
     answer,
-    distractors: verbDistractors(v, form, answer),
+    distractors,
+    whyVi: verbWhy(v, form, answer),
+    otherForms: otherForms(VERB_FORM_LABEL, form, distractors, (f) => verbAnswer(v, f)),
   };
 }
 
@@ -638,15 +652,14 @@ function makeAdjSpec(w: VocabWord, sourceLesson: number, form: AdjFormId): Conju
     groupLabel: isI ? 'Tính từ い' : 'Tính từ な',
     meaningVi: w.meaning.vi,
     sourceLesson,
+    kind: isI ? 'adj-i' : 'adj-na',
     answer,
     distractors,
+    whyVi: adjectiveWhy(isI ? 'adj-i' : 'adj-na', w.kana, answer),
+    otherForms: otherForms(isI ? ADJ_I_FORM_LABEL : ADJ_NA_FORM_LABEL, form, distractors, (f) => adjConjugate(w, f).answer),
   };
 }
 
-/**
- * Bài N4 dạy một thể mới: thể cần luyện, động từ quen thuộc kẹp thêm (đủ ba nhóm và 来ます / します),
- * và những động từ của bài không ai dùng ở thể đó (始まれ, 焼けられる, kính ngữ chồng kính ngữ).
- */
 const N4_DRILLS: Record<number, { forms: VerbFormId[]; priority?: string[]; skip?: string[] }> = {
   29: { forms: ['te'] },
   30: { forms: ['te'] },
@@ -664,7 +677,6 @@ const N4_DRILLS: Record<number, { forms: VerbFormId[]; priority?: string[]; skip
   },
 };
 
-/** お〜します chỉ hợp với việc làm cho người nghe, nên bài 50 dùng danh sách riêng thay vì động từ khiêm nhường của bài. */
 const KENJOU_VERBS = ['もちます', 'おくります', 'てつだいます', 'かします', 'みせます', 'まちます', 'よびます', 'つたえます', 'しらせます', 'とどけます'];
 
 function specsForLesson(
@@ -672,10 +684,8 @@ function specsForLesson(
   vocabByLesson: Map<number, VocabWord[]>,
   rng: () => number,
 ): { specs: ConjugationSpec[]; bothModes: boolean } {
-  // Bài 1–3: chưa học chia động từ / tính từ.
   if (lessonNumber < 4) return { specs: [], bothModes: false };
 
-  // Bài 4–7: Động từ lịch sự ません / ました / ませんでした.
   if (lessonNumber <= 7) {
     const verbs = selectVerbsForLesson(lessonNumber, [], rng);
     const forms: VerbFormId[] = ['masen', 'mashita', 'masendeshita'];
@@ -683,7 +693,6 @@ function specsForLesson(
     return { specs, bothModes: false };
   }
 
-  // Bài 8–11: Tính từ い/な phủ định + động từ ません/ました/ませんでした.
   if (lessonNumber <= 11) {
     const adjs = selectAdjsForLesson(lessonNumber, vocabByLesson, 3, rng);
     const verbs = selectVerbsForLesson(lessonNumber, [], rng);
@@ -695,7 +704,6 @@ function specsForLesson(
     return { specs, bothModes: specs.length < 10 };
   }
 
-  // Bài 12: Tính từ い/な quá khứ & quá khứ phủ định.
   if (lessonNumber === 12) {
     const adjs = selectAdjsForLesson(lessonNumber, vocabByLesson, 6, rng);
     const specs = adjs.flatMap(({ word, lesson }) => [
@@ -705,7 +713,6 @@ function specsForLesson(
     return { specs, bothModes: specs.length < 10 };
   }
 
-  // Bài 13: Thể 〜たい / 〜たくない + ôn quá khứ.
   if (lessonNumber === 13) {
     const verbs = selectVerbsForLesson(lessonNumber, [], rng);
     const adjs = selectAdjsForLesson(lessonNumber, vocabByLesson, 0, rng);
@@ -720,38 +727,32 @@ function specsForLesson(
     return { specs, bothModes: false };
   }
 
-  // Bài 14–16: Thể て (bài 14 luôn kèm ngoại lệ 行きます / 来ます / します).
   if (lessonNumber <= 16) {
     const priority = lessonNumber === 14 ? ['g1-09', 'g3-04', 'g3-11'] : [];
     const verbs = selectVerbsForLesson(lessonNumber, priority, rng);
     return { specs: verbs.map((v) => makeVerbSpec(v, 'te')), bothModes: true };
   }
 
-  // Bài 17: Thể ない (luôn kèm ngoại lệ 来ます / します / あります).
   if (lessonNumber === 17) {
     const verbs = selectVerbsForLesson(lessonNumber, ['g3-04', 'g3-11', 'g1-04'], rng);
     return { specs: verbs.map((v) => makeVerbSpec(v, 'nai')), bothModes: true };
   }
 
-  // Bài 18: Thể từ điển 辞書形 (luôn kèm ngoại lệ 来ます / します).
   if (lessonNumber === 18) {
     const verbs = selectVerbsForLesson(lessonNumber, ['g3-04', 'g3-11'], rng);
     return { specs: verbs.map((v) => makeVerbSpec(v, 'dictionary')), bothModes: true };
   }
 
-  // Bài 19: Thể た (luôn kèm ngoại lệ 行きます / 来ます / します).
   if (lessonNumber === 19) {
     const verbs = selectVerbsForLesson(lessonNumber, ['g1-09', 'g3-04', 'g3-11'], rng);
     return { specs: verbs.map((v) => makeVerbSpec(v, 'ta')), bothModes: true };
   }
 
-  // Bài 27: Thể khả năng, luôn kèm ngoại lệ 来ます / します và vài động từ quen thuộc của mỗi nhóm.
   if (lessonNumber === 27) {
     const verbs = selectVerbsForLesson(lessonNumber, ['g3-04', 'g3-11', 'g1-83', 'g2-27'], rng);
     return { specs: verbs.filter((v) => !NO_POTENTIAL.has(v.masu)).map((v) => makeVerbSpec(v, 'potential')), bothModes: true };
   }
 
-  // Bài 28: ながら nối vào thể ます bỏ ます. Bỏ 売れます vì không ai vừa "bán chạy" vừa làm việc khác.
   if (lessonNumber === 28) {
     const verbs = selectVerbsForLesson(lessonNumber, [], rng).filter((v) => v.masu !== 'うれます');
     return { specs: verbs.map((v) => makeVerbSpec(v, 'nagara')), bothModes: true };
@@ -761,7 +762,6 @@ function specsForLesson(
   if (drill) {
     const verbs = selectVerbsForLesson(lessonNumber, drill.priority ?? [], rng)
       .filter((v) => v.lesson !== lessonNumber || !drill.skip?.includes(v.masu));
-    // Đảo thứ tự thể ở động từ lẻ, vì trắc nghiệm và điền xen kẽ theo vị trí: không đảo thì mỗi thể chỉ gặp một dạng câu hỏi.
     const specs = verbs.flatMap((v, i) => (i % 2 ? [...drill.forms].reverse() : drill.forms).map((f) => makeVerbSpec(v, f)));
     return { specs, bothModes: drill.forms.length === 1 };
   }
@@ -771,7 +771,6 @@ function specsForLesson(
     return { specs: verbs.map((v) => makeVerbSpec(v, 'kenjou')), bothModes: true };
   }
 
-  // Bài 20–26 và các bài N4 không dạy thể mới: Thể thông thường 普通形 (trộn dictionary, nai, ta, nakatta + tính từ trong bài).
   const verbs = selectVerbsForLesson(lessonNumber, [], rng);
   const plainForms: VerbFormId[] = ['dictionary', 'nai', 'ta', 'nakatta'];
   const adjs = selectAdjsForLesson(lessonNumber, vocabByLesson, 0, rng);
@@ -799,14 +798,16 @@ function buildQuestion(
     id: `conj-l${pad2(lessonNumber)}-${spec.itemKey}-${spec.formId}-${mode}`,
     type: mode,
     lesson: lessonNumber,
-    auxiliaryLessons: [spec.sourceLesson],
-    targetId: `grammar-${pad2(lessonNumber)}-01`,
+    auxiliaryLessons: [...new Set([spec.sourceLesson, lessonNumber])].sort((a, b) => a - b),
+    targetId: conjTargetId(spec.formId, spec.kind, lessonNumber),
     prompt: spec.baseDisplay,
     context: spec.groupLabel.startsWith('Tính từ') ? 'Chia tính từ sang thể sau' : 'Chia động từ sang thể sau',
     answer: spec.answer,
     explanationJp: `${spec.baseDisplay} → ${spec.answer}`,
     explanationVi: `${spec.meaningVi} · ${spec.formLabel}`,
     conjugationMeta: meta,
+    whyVi: spec.whyVi,
+    optionNotes: spec.otherForms,
   };
 
   if (mode === 'mc') {

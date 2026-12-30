@@ -1,0 +1,3733 @@
+{
+  "name": "n4-vocab-more",
+  "referenceImages": [
+    "artwork/illustrations/reference/paper-town-style-v1.png"
+  ],
+  "jobs": [
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "outer-space-v1",
+      "subject": "A small astronaut floating among planets and stars inside a rounded patch of dark night-blue outer space.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+        "id": "uchuu"
+      },
+      "alt": {
+        "vi": "Phi hành gia lơ lửng giữa các hành tinh."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "tidied-up-room-v1",
+      "subject": "A neatly tidied small room corner: boxes stacked, books lined up on a shelf, empty clean floor, everything already put in order. No person.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+        "id": "katazukimasu"
+      },
+      "alt": {
+        "vi": "Góc phòng đã được dọn gọn gàng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "calling-voice-v1",
+      "subject": "The woman cupping her hands around her open mouth and calling out loudly, simple curved sound waves coming from her mouth.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+        "id": "koe"
+      },
+      "alt": {
+        "vi": "Cô gái khum tay gọi to, tiếng phát ra từ miệng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "dry-cleaning-shop-v1",
+      "subject": "A dry-cleaning counter with freshly pressed shirts and a suit hanging in clear plastic covers on a rail.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+        "id": "kuriiningu"
+      },
+      "alt": {
+        "vi": "Áo sơ mi và bộ vest đã giặt là, treo trong bao nhựa ở tiệm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "basic-shapes-v1",
+      "subject": "Four plain wooden blocks side by side with clearly different shapes: a circle, a triangle, a square and a star.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+        "id": "katachi"
+      },
+      "alt": {
+        "vi": "Bốn khối gỗ hình tròn, tam giác, vuông và ngôi sao."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "long-ago-village-v1",
+      "subject": "A long-ago Japanese countryside scene: an old thatched-roof farmhouse, a well, and an old man and old woman in simple old-time kimono.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-27.json",
+        "id": "mukashi"
+      },
+      "alt": {
+        "vi": "Ông bà mặc kimono xưa trước ngôi nhà mái tranh."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "diligent-student-v1",
+      "subject": "The male student sitting upright at a desk, seriously taking notes, tidy books beside him, focused earnest face.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "majime"
+      },
+      "alt": {
+        "vi": "Chàng sinh viên ngồi ngay ngắn, chăm chú ghi bài."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "physical-strength-v1",
+      "subject": "A strong man lifting a heavy barbell above his head with both arms, muscles tensed.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "chikara"
+      },
+      "alt": {
+        "vi": "Chàng trai khỏe nâng tạ nặng qua đầu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "paint-colors-v1",
+      "subject": "A painter's palette with many clearly different bright paint colors and one brush.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "iro"
+      },
+      "alt": {
+        "vi": "Bảng màu vẽ có nhiều màu khác nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "tasting-flavor-v1",
+      "subject": "A cook in an apron tasting soup from a small spoon over a steaming pot, thinking about the taste.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "aji"
+      },
+      "alt": {
+        "vi": "Cô gái nếm thử vị món đang nấu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "goods-on-shelf-v1",
+      "subject": "Store shelves neatly filled with assorted goods for sale: bags, cups, boxes and folded cloths, all blank without labels.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "shinamono"
+      },
+      "alt": {
+        "vi": "Kệ cửa hàng bày nhiều món hàng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "blank-price-tag-v1",
+      "subject": "A teapot for sale with a large blank paper price tag tied to its handle, a few coins lying beside it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "nedan"
+      },
+      "alt": {
+        "vi": "Ấm trà để bán có buộc thẻ giá, bên cạnh là vài đồng xu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "salary-payday-v1",
+      "subject": "An office worker happily receiving a brown pay envelope with banknotes peeking out from a manager across a desk.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "kyuuryou"
+      },
+      "alt": {
+        "vi": "Nhân viên vui vẻ nhận phong bì lương."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "watching-tv-drama-v1",
+      "subject": "The woman on a sofa watching a television that shows a man and a woman facing each other in an emotional scene.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "dorama"
+      },
+      "alt": {
+        "vi": "Cô gái xem phim truyền hình trên ti vi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "parents-and-son-v1",
+      "subject": "A father and mother standing behind their young son, hands on his shoulders; the boy in the centre is the clear focus, in brighter color.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "musuko"
+      },
+      "alt": {
+        "vi": "Bố mẹ đứng sau cậu con trai."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "parents-and-daughter-v1",
+      "subject": "A father and mother standing behind their young daughter, hands on her shoulders; the girl in the centre is the clear focus, in brighter color.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "musume"
+      },
+      "alt": {
+        "vi": "Bố mẹ đứng sau cô con gái."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "two-people-conversation-v1",
+      "subject": "The male student and the woman facing each other and chatting, one empty speech bubble above each of them.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "kaiwa"
+      },
+      "alt": {
+        "vi": "Hai người đang trò chuyện với nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "notice-board-v1",
+      "subject": "A wooden community notice board with several blank sheets pinned on it, a passer-by stopping to look.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "oshirase"
+      },
+      "alt": {
+        "vi": "Người đi đường dừng xem bảng thông báo."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "outdoor-event-stage-v1",
+      "subject": "A cheerful small outdoor event: a stage with bunting flags, balloons, a performer with a guitar and a few people clapping.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "ibento"
+      },
+      "alt": {
+        "vi": "Sự kiện ngoài trời có sân khấu và khán giả."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "mismatched-shoes-mistake-v1",
+      "subject": "A man looking down surprised and embarrassed because he is wearing two different shoes, one brown and one red.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+        "id": "machigaeru"
+      },
+      "alt": {
+        "vi": "Chàng trai giật mình vì đi nhầm hai chiếc giày khác nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "writing-reply-letter-v1",
+      "subject": "The woman at a desk writing a reply, an opened letter with blank lines lying next to the new sheet, an envelope ready.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+        "id": "henji"
+      },
+      "alt": {
+        "vi": "Cô gái đọc thư và viết thư trả lời."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "lesson-in-progress-v1",
+      "subject": "A teacher explaining in front of a blank green chalkboard while three seated students listen and take notes.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+        "id": "jugyou"
+      },
+      "alt": {
+        "vi": "Cô giáo giảng bài trước bảng, ba học sinh ngồi nghe."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "blank-schedule-board-v1",
+      "subject": "A wall planner: a grid with empty squares, several squares filled with colored blank sticky notes, a pencil hanging from it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+        "id": "yoteihyou"
+      },
+      "alt": {
+        "vi": "Bảng lịch trình có dán giấy nhớ nhiều màu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "children-around-tree-v1",
+      "subject": "Six children holding hands in a ring all the way around one big tree.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+        "id": "mawari"
+      },
+      "alt": {
+        "vi": "Các em nhỏ nắm tay đứng quanh một cái cây to."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "flower-in-exact-middle-v1",
+      "subject": "A round table seen from slightly above with one red flower in a vase placed exactly in the middle and four white cups evenly around the edge.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+        "id": "mannaka"
+      },
+      "alt": {
+        "vi": "Lọ hoa đỏ đặt chính giữa bàn tròn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "broom-in-room-corner-v1",
+      "subject": "An empty room corner where two walls and the floor meet, with a broom and a small bin tucked right into the corner.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+        "id": "sumi"
+      },
+      "alt": {
+        "vi": "Cây chổi và thùng rác nhỏ đặt ở góc phòng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "round-things-v1",
+      "subject": "Four clearly round objects only, placed close together: a big round red ball, a round orange, a round white plate standing upright and a round hand mirror. Objects only, no people, no plants.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+        "id": "marui"
+      },
+      "alt": {
+        "vi": "Quả bóng, quả cam, cái đĩa và chiếc gương đều tròn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "writing-composition-v1",
+      "subject": "A child writing an essay on Japanese manuscript paper that has only an empty grid of squares, pencil in hand, eraser nearby.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+        "id": "sakubun"
+      },
+      "alt": {
+        "vi": "Em nhỏ cầm bút viết bài văn trên giấy kẻ ô."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "formal-ceremony-v1",
+      "subject": "A formal ceremony in a hall: a person in a dark suit bowing on a stage with a large flower arrangement and a folding screen, rows of seated guests seen from behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+        "id": "shiki"
+      },
+      "alt": {
+        "vi": "Buổi lễ trang trọng, một người cúi chào trên sân khấu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "way-back-home-sunset-v1",
+      "subject": "The male student with his backpack walking home along a street at sunset, long shadow, a lit house ahead.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+        "id": "kaeri"
+      },
+      "alt": {
+        "vi": "Chàng trai đi bộ về nhà lúc hoàng hôn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "last-slice-left-v1",
+      "subject": "A large round cake plate that is empty with crumbs except for one single remaining slice of cake.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+        "id": "nokoru"
+      },
+      "alt": {
+        "vi": "Đĩa bánh chỉ còn lại một miếng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "bali-temple-beach-v1",
+      "subject": "A Balinese split temple gate with palm trees beside a tropical beach and blue sea.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+        "id": "bari"
+      },
+      "alt": {
+        "vi": "Cổng đền và bãi biển ở Bali."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "reaching-summit-success-v1",
+      "subject": "A climber standing on top of a mountain peak raising both arms in triumph beside a plain red flag.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+        "id": "seikousuru"
+      },
+      "alt": {
+        "vi": "Người leo núi giơ hai tay trên đỉnh núi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "healthy-exercise-v1",
+      "subject": "An energetic older man jogging in the morning with rosy cheeks, a towel around his neck.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+        "id": "kenkou"
+      },
+      "alt": {
+        "vi": "Bác trai khỏe mạnh chạy bộ buổi sáng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "couple-holding-hands-v1",
+      "subject": "A young man and a young woman in love walking hand in hand, smiling at each other, one small red heart above them.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+        "id": "koibito"
+      },
+      "alt": {
+        "vi": "Đôi người yêu nắm tay nhau đi dạo."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "european-town-square-v1",
+      "subject": "A classic European town square with a tall clock-less stone church tower, colorful narrow houses and a cobbled street.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+        "id": "yooroppa"
+      },
+      "alt": {
+        "vi": "Quảng trường phố cổ châu Âu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "taurus-constellation-v1",
+      "subject": "A night-sky patch with the Taurus constellation: connected stars forming a bull's head and horns with a faint painted bull behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+        "id": "oushiza"
+      },
+      "alt": {
+        "vi": "Hai người ngắm chòm sao Kim Ngưu trên trời đêm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "giving-up-climbing-v1",
+      "subject": "A tired hiker sitting halfway on a steep path, shaking his head and turning back away from the far summit, giving up.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "akirameru"
+      },
+      "alt": {
+        "vi": "Chàng trai mệt, bỏ cuộc giữa đường lên núi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "obeying-red-light-v1",
+      "subject": "The male student standing still and waiting at a pedestrian crossing with a red light, although no car is coming.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "mamoru"
+      },
+      "alt": {
+        "vi": "Chàng trai đứng chờ đèn đỏ dù đường vắng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "passing-on-message-v1",
+      "subject": "The woman on the phone in an office relaying a message to a seated colleague with her hand, an empty speech bubble passing from phone to colleague.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "tsutaeru"
+      },
+      "alt": {
+        "vi": "Cô gái nhắn lại lời cho đồng nghiệp."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "going-back-for-umbrella-v1",
+      "subject": "A man on a street turning around and hurrying back toward a shop door where his forgotten umbrella stands, a curved arrow on the ground pointing back.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "modoru"
+      },
+      "alt": {
+        "vi": "Chàng trai chạy quay lại cửa hàng lấy chiếc ô bỏ quên."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "identical-twin-cups-v1",
+      "subject": "Two completely identical red teacups on identical saucers side by side.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "onaji"
+      },
+      "alt": {
+        "vi": "Hai chiếc tách đỏ giống hệt nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "out-of-use-machine-v1",
+      "subject": "A washing machine with a big red X of tape across its door and a rope barrier in front, not allowed to be used.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "shiyoukinshi"
+      },
+      "alt": {
+        "vi": "Máy giặt dán chữ X đỏ, không được dùng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "driving-slowly-children-v1",
+      "subject": "A car moving very slowly past small schoolchildren on the roadside, with a snail beside the wheel to show slowness.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "jokou"
+      },
+      "alt": {
+        "vi": "Ô tô đi thật chậm qua chỗ có trẻ em."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "discount-cut-price-v1",
+      "subject": "A blank price tag being cut in two by a pair of red scissors, a shopping bag and fewer coins beside it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "waribiki"
+      },
+      "alt": {
+        "vi": "Chiếc kéo cắt đôi thẻ giá, giá được giảm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "parking-fine-ticket-v1",
+      "subject": "A police officer handing a blank ticket to an embarrassed driver standing next to his car, the driver holding out banknotes.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "bakkin"
+      },
+      "alt": {
+        "vi": "Cảnh sát đưa giấy phạt, tài xế phải nộp tiền."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "assembly-diagram-v1",
+      "subject": "A sheet of paper showing a simple line drawing of how chair parts fit together with dotted lines and arrows, no writing.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "zu"
+      },
+      "alt": {
+        "vi": "Tờ sơ đồ lắp ghế."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "drawing-line-with-ruler-v1",
+      "subject": "A hand drawing one long straight red line on white paper along a plain unmarked ruler.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "sen"
+      },
+      "alt": {
+        "vi": "Chàng trai kẻ một đường thẳng bằng thước."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "weighing-flour-scale-v1",
+      "subject": "A kitchen scale with a blank dial and flour in its bowl, a spoon adding a little more flour.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "guramu"
+      },
+      "alt": {
+        "vi": "Cân nhà bếp đang cân bột."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "quarter-of-cake-v1",
+      "subject": "A round cake cut into four equal parts seen from above, exactly one quarter pulled out and highlighted.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "yonbunno-ichi"
+      },
+      "alt": {
+        "vi": "Chiếc bánh chia bốn phần, một phần được tách ra."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "seasoning-bottles-v1",
+      "subject": "Unlabelled seasonings together: a soy sauce bottle, a salt shaker, a sugar jar, a vinegar bottle and a small dish of miso.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "choumiryou"
+      },
+      "alt": {
+        "vi": "Các lọ gia vị: nước tương, muối, đường, giấm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "cutting-into-pieces-v1",
+      "subject": "Hands cutting a carrot and potato on a board into even medium bite-size pieces.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "tekitouna-ookisani"
+      },
+      "alt": {
+        "vi": "Hai người cắt rau củ thành miếng vừa ăn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "recovered-from-illness-v1",
+      "subject": "A patient happily standing up from bed and stretching, healthy again, medicine and thermometer left on the bedside table.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "naoru-naoru"
+      },
+      "alt": {
+        "vi": "Cô gái đã khỏi bệnh, vui vẻ vươn vai bên giường."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "island-on-far-side-v1",
+      "subject": "A person on the near shore pointing across the water at a small island on the far side.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "mukou"
+      },
+      "alt": {
+        "vi": "Cô gái chỉ sang hòn đảo phía bên kia mặt nước."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "neighbors-greeting-v1",
+      "subject": "Two small houses next to each other with two neighbours greeting each other over the low fence.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "kinjo"
+      },
+      "alt": {
+        "vi": "Hai người hàng xóm chào nhau qua hàng rào."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "overseas-plane-globe-v1",
+      "subject": "An airplane flying around a globe that shows only plain green land and blue sea.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "kaigai"
+      },
+      "alt": {
+        "vi": "Máy bay bay quanh quả địa cầu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "history-castle-scroll-v1",
+      "subject": "An old Japanese castle, a samurai helmet and an unrolled blank scroll arranged together to suggest history.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "rekishi"
+      },
+      "alt": {
+        "vi": "Lâu đài cổ, mũ samurai và cuộn giấy cũ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "hakone-lake-fuji-v1",
+      "subject": "Lake Ashi in Hakone: a red torii gate standing in the lake, a sightseeing boat and Mount Fuji behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "hakone"
+      },
+      "alt": {
+        "vi": "Cổng torii đỏ trên hồ ở Hakone, sau là núi Phú Sĩ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "nikko-red-bridge-v1",
+      "subject": "The red arched sacred bridge of Nikko over a clear river between tall cedar trees and autumn leaves.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "nikkou"
+      },
+      "alt": {
+        "vi": "Cây cầu đỏ ở Nikko giữa rừng cây."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "african-savanna-v1",
+      "subject": "An African savanna with a giraffe, an elephant and a flat-topped acacia tree under a warm sun.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "afurika"
+      },
+      "alt": {
+        "vi": "Hươu cao cổ và voi trên thảo nguyên châu Phi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "kusatsu-hot-spring-v1",
+      "subject": "The steaming hot-spring field of Kusatsu: rows of long wooden channels with hot water flowing and thick steam, stone railings around.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "kusatsu"
+      },
+      "alt": {
+        "vi": "Suối nước nóng bốc hơi ở Kusatsu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "snowy-ski-highland-v1",
+      "subject": "A snowy highland with ski slopes, a chairlift and one skier coming down between snow-covered trees.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "shigakougen"
+      },
+      "alt": {
+        "vi": "Người trượt tuyết ở vùng núi Shiga Kogen."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "good-friends-together-v1",
+      "subject": "Three children of different looks walking arm in arm, laughing together as good friends.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "nakayokusuru"
+      },
+      "alt": {
+        "vi": "Ba bạn nhỏ khoác tay nhau cười vui."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "playing-piano-piece-v1",
+      "subject": "The woman playing a piano, a few simple musical notes floating above it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+        "id": "kyoku"
+      },
+      "alt": {
+        "vi": "Cô gái chơi một bản nhạc trên đàn piano."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "various-vehicles-v1",
+      "subject": "Different means of transport together: a bus, a train carriage, a bicycle, a small airplane and a boat.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+        "id": "norimono"
+      },
+      "alt": {
+        "vi": "Xe buýt, tàu điện, xe đạp, máy bay và thuyền."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "rare-bird-watching-v1",
+      "subject": "Several people looking up in amazement at one unusual, brightly colored long-tailed bird on a branch, one person taking a photo.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+        "id": "mezurashii"
+      },
+      "alt": {
+        "vi": "Mọi người ngạc nhiên ngắm một con chim lạ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "trying-wall-climbing-v1",
+      "subject": "The woman wearing a helmet and harness bravely starting to climb an indoor climbing wall for the first time.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+        "id": "charenjisuru"
+      },
+      "alt": {
+        "vi": "Cô gái thử leo tường lần đầu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "large-crowd-v1",
+      "subject": "A large crowd of many different people packed together, seen from slightly above.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+        "id": "oozeino"
+      },
+      "alt": {
+        "vi": "Rất đông người đứng chen nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "handing-party-invitation-v1",
+      "subject": "The woman handing a blank invitation card with a red ribbon to the male student, a small decorated party table behind her.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "shoutaisuru"
+      },
+      "alt": {
+        "vi": "Cô gái đưa thiệp mời dự tiệc."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "asking-a-favor-v1",
+      "subject": "A man with hands pressed together politely asking a colleague for help with a big stack of papers.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "tanomu"
+      },
+      "alt": {
+        "vi": "Chàng trai chắp tay nhờ cô gái giúp chồng giấy tờ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "translating-book-v1",
+      "subject": "A translator at a desk with two open blank books side by side, a curved arrow going from the red book to the green book.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "hon-yakusuru"
+      },
+      "alt": {
+        "vi": "Người dịch chuyển nội dung từ cuốn sách này sang cuốn sách kia."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "inventor-light-bulb-v1",
+      "subject": "An old-time inventor in a workshop proudly holding up a glowing light bulb among wires and tools.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "hatsumeisuru"
+      },
+      "alt": {
+        "vi": "Nhà phát minh giơ bóng đèn đang sáng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "discovering-dinosaur-bone-v1",
+      "subject": "An explorer kneeling in the sand, brushing earth away and joyfully discovering a large dinosaur skull.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "hakkensuru"
+      },
+      "alt": {
+        "vi": "Hai bạn trẻ phát hiện hộp sọ khủng long."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "wheat-into-bread-v1",
+      "subject": "A bundle of wheat and a sack of flour on the left, an arrow, and a loaf of bread on the right.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "genryou"
+      },
+      "alt": {
+        "vi": "Lúa mì và bột là nguyên liệu làm bánh mì."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "cafe-date-v1",
+      "subject": "A young couple on a date at a small cafe table, sharing a dessert and smiling shyly.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "deeto"
+      },
+      "alt": {
+        "vi": "Đôi bạn trẻ hẹn hò ở quán cà phê."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "people-around-the-globe-v1",
+      "subject": "A globe with people of many countries in different traditional clothes standing all the way around it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "sekaijuu"
+      },
+      "alt": {
+        "vi": "Người nhiều nước đứng quanh quả địa cầu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "athletes-medal-podium-v1",
+      "subject": "Three athletes with gold, silver and bronze medals on a plain podium, a large flaming torch bowl behind, no rings or flags.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "orinpikku"
+      },
+      "alt": {
+        "vi": "Ba vận động viên đeo huy chương trên bục, sau là ngọn đuốc."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "football-gold-trophy-v1",
+      "subject": "Football players lifting a big golden trophy together in a stadium with confetti, plain shirts.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "waarudokappu"
+      },
+      "alt": {
+        "vi": "Đội bóng nâng cúp vàng trên sân."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "edo-period-street-v1",
+      "subject": "A street in Edo-period Japan: wooden shops with plain cloth curtains, a samurai, a merchant carrying goods on a pole and a woman in kimono.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "edojidai"
+      },
+      "alt": {
+        "vi": "Đường phố thời Edo có samurai và người gánh hàng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "onion-dome-cathedral-v1",
+      "subject": "A colorful Russian cathedral with onion domes in the snow and a person in a fur hat.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "roshia"
+      },
+      "alt": {
+        "vi": "Nhà thờ mái vòm củ hành ở Nga trong tuyết."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "gold-colored-paint-v1",
+      "subject": "One thick brush stroke of shiny metallic gold paint with a paintbrush whose tip is gold.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "kin-iro"
+      },
+      "alt": {
+        "vi": "Chàng trai vẽ một nét sơn màu vàng kim."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "beautiful-lake-view-v1",
+      "subject": "A breathtaking view of a calm lake reflecting mountains and cherry blossoms, one person admiring it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "utsukushii"
+      },
+      "alt": {
+        "vi": "Người đứng ngắm hồ nước và núi rất đẹp."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "luxurious-banquet-hall-v1",
+      "subject": "A luxurious hall with a crystal chandelier, red carpet, golden chairs and a table full of splendid dishes.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "gouka"
+      },
+      "alt": {
+        "vi": "Sảnh tiệc sang trọng có đèn chùm pha lê."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "teammates-huddle-v1",
+      "subject": "Four coworkers of one team putting their hands together in the middle, cheerful.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "nakama"
+      },
+      "alt": {
+        "vi": "Bốn người cùng nhóm chồng tay lên nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "studying-very-hard-v1",
+      "subject": "The male student studying with all his might late at night, plain white headband, piles of books, a lamp.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "isshoukenmei"
+      },
+      "alt": {
+        "vi": "Chàng trai học hết sức đến khuya."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "ornate-shrine-gate-v1",
+      "subject": "The richly carved white and gold gate of Toshogu shrine in Nikko with sweeping roof, between tall cedars.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "nikkoutoushouguu"
+      },
+      "alt": {
+        "vi": "Cổng đền Toshogu chạm khắc lộng lẫy."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "wood-carver-sleeping-cat-v1",
+      "subject": "An Edo-period wood carver with a chisel carving a sleeping cat into a wooden panel.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-37.json",
+        "id": "hidarijingorou"
+      },
+      "alt": {
+        "vi": "Người thợ xưa chạm khắc con mèo đang ngủ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "raising-seedling-v1",
+      "subject": "A girl watering three pots that show the same plant growing: a sprout, a small plant and a blooming flower.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "sodateru"
+      },
+      "alt": {
+        "vi": "Cô gái tưới cây, cây lớn dần từ mầm đến lúc ra hoa."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "refreshing-breeze-stretch-v1",
+      "subject": "The woman stretching her arms on a grassy hill with eyes closed, enjoying a pleasant breeze.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "kimochiga-ii"
+      },
+      "alt": {
+        "vi": "Cô gái vươn vai trên đồi cỏ, thấy thật dễ chịu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "feeling-nauseous-v1",
+      "subject": "A pale man with a greenish face holding his stomach and covering his mouth, feeling sick.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "kimochiga-warui"
+      },
+      "alt": {
+        "vi": "Chàng trai mặt tái xanh, ôm bụng buồn nôn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "morning-habit-toothbrush-v1",
+      "subject": "A boy in pajamas brushing his teeth by a window with the morning sun, a row of simple check marks on a chart beside him.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "shuukan"
+      },
+      "alt": {
+        "vi": "Cậu bé đánh răng mỗi sáng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "neighborhood-clipboard-v1",
+      "subject": "A woman at her front door handing a clipboard with blank notices to her neighbour.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "kairan"
+      },
+      "alt": {
+        "vi": "Hai người hàng xóm chuyền tay tập thông báo ở cửa nhà."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "professor-study-room-v1",
+      "subject": "A university professor's study room: walls full of books, a desk with papers, a professor talking with one student.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "kenkyuushitsu"
+      },
+      "alt": {
+        "vi": "Phòng nghiên cứu nhiều sách, thầy giáo nói chuyện với sinh viên."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "stack-of-three-books-v1",
+      "subject": "Exactly three thick books stacked on each other, blank covers.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "satsu"
+      },
+      "alt": {
+        "vi": "Ba quyển sách xếp chồng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "look-alike-father-son-v1",
+      "subject": "A father and his small son who look very alike: the same round face, same thick eyebrows, same messy hair, standing side by side.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "nite-imasu"
+      },
+      "alt": {
+        "vi": "Hai bố con giống nhau như đúc."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "gentle-quiet-child-v1",
+      "subject": "A quiet, gentle girl sitting calmly with a book while other children run around noisily behind her.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "otonashii"
+      },
+      "alt": {
+        "vi": "Cô bé hiền lành ngồi yên đọc sách giữa đám bạn ồn ào."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "strong-willed-girl-v1",
+      "subject": "A strong-willed little girl with hands on her hips standing up firmly to a much bigger boy who steps back.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "kiga-tsuyoi"
+      },
+      "alt": {
+        "vi": "Cô bé cá tính chống nạnh trước cậu bé to hơn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "student-answering-question-v1",
+      "subject": "A student standing up in class and answering the teacher, an empty speech bubble from the student, the teacher nodding.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "kotaeru"
+      },
+      "alt": {
+        "vi": "Học sinh đứng lên trả lời câu hỏi của cô giáo."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "walking-through-street-v1",
+      "subject": "The male student walking along and passing through a narrow shopping street, a dotted path with an arrow showing the way through.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "tooru"
+      },
+      "alt": {
+        "vi": "Chàng trai đi qua con đường nhỏ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "dead-goldfish-grave-v1",
+      "subject": "Two sad children putting flowers on a tiny garden grave for their pet, marked by a small stone.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "shinu"
+      },
+      "alt": {
+        "vi": "Hai em nhỏ buồn bã đặt hoa lên mộ thú cưng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "divorced-couple-v1",
+      "subject": "A man and a woman turning their backs on each other and walking apart with suitcases, two wedding rings lying on the ground between them.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "rikonsuru"
+      },
+      "alt": {
+        "vi": "Hai vợ chồng quay lưng rời nhau, nhẫn cưới để lại."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "gained-weight-tight-trousers-v1",
+      "subject": "A chubby man unable to button his trousers that have become too tight, looking troubled.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "futoru"
+      },
+      "alt": {
+        "vi": "Người đàn ông béo lên, không cài được quần."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "lost-weight-loose-trousers-v1",
+      "subject": "A slim man holding out the waistband of trousers that have become far too loose, looking pleased.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "yaseru"
+      },
+      "alt": {
+        "vi": "Người đàn ông gầy đi, quần rộng thùng thình."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "complicated-maze-v1",
+      "subject": "A person scratching the head in front of a very complicated tangled maze.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "fukuzatsu"
+      },
+      "alt": {
+        "vi": "Người gãi đầu trước mê cung rắc rối."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "boxes-blocking-hallway-v1",
+      "subject": "A big pile of boxes blocking a narrow hallway so that a person cannot get past.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "jama"
+      },
+      "alt": {
+        "vi": "Đống thùng chắn hết lối đi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "hard-cracker-bite-v1",
+      "subject": "A man trying to bite a rock-hard rice cracker, holding his cheek because it is too hard.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "katai"
+      },
+      "alt": {
+        "vi": "Người đàn ông cắn miếng bánh quá cứng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "soft-fluffy-pillow-v1",
+      "subject": "A hand sinking deep into a very soft fluffy white pillow.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "yawarakai"
+      },
+      "alt": {
+        "vi": "Bàn tay ấn lún vào chiếc gối mềm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "dirty-muddy-shirt-v1",
+      "subject": "A white shirt covered with mud stains and dirty smudges on a hanger, two flies around it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "kitanai"
+      },
+      "alt": {
+        "vi": "Chiếc áo trắng bẩn dính đầy bùn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "prime-minister-press-podium-v1",
+      "subject": "A politician in a dark suit speaking at a podium with microphones in front of reporters with cameras, plain curtain behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "shushou"
+      },
+      "alt": {
+        "vi": "Thủ tướng phát biểu trước các phóng viên."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "event-hall-rows-of-chairs-v1",
+      "subject": "A large event hall with rows of empty chairs facing a stage with a microphone.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "kaijou"
+      },
+      "alt": {
+        "vi": "Hội trường với nhiều hàng ghế và sân khấu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "visiting-teacher-home-v1",
+      "subject": "The male student bowing politely at the entrance of a home, holding a small gift, an older teacher welcoming him.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "ukagau"
+      },
+      "alt": {
+        "vi": "Chàng trai mang quà đến thăm nhà người lớn tuổi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "adult-beside-child-v1",
+      "subject": "A tall adult highlighted in full color standing beside a small child painted in pale grey.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "otona"
+      },
+      "alt": {
+        "vi": "Cô gái trưởng thành đứng cạnh một em nhỏ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "traditional-craft-kimono-v1",
+      "subject": "Traditional Japanese things together: a kimono on a stand, a paper umbrella, a folding fan and a lacquer bowl.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "dentouteki"
+      },
+      "alt": {
+        "vi": "Kimono, ô giấy, quạt và bát sơn mài truyền thống."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "double-checking-list-v1",
+      "subject": "The woman carefully checking a packed suitcase against a checklist with blank lines and red check marks.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "tashikameru"
+      },
+      "alt": {
+        "vi": "Cô gái kiểm tra lại hành lý theo danh sách."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "speech-contest-stage-v1",
+      "subject": "A speech contest: a contestant at a microphone on stage and three judges at a table holding blank score cards.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "kontesuto"
+      },
+      "alt": {
+        "vi": "Thí sinh trên sân khấu trước ba giám khảo."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "front-of-tshirt-v1",
+      "subject": "The front of a T-shirt with a big red apple picture and a visible round neckline, a smaller pale grey plain back view behind it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "omote"
+      },
+      "alt": {
+        "vi": "Mặt trước chiếc áo có hình quả táo."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "back-side-of-card-v1",
+      "subject": "A hand flipping a playing-card-like picture card: the patterned back side faces the viewer in full color, the picture side is barely visible.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "ura"
+      },
+      "alt": {
+        "vi": "Bàn tay lật tấm thẻ, thấy mặt sau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "measuring-length-v1",
+      "subject": "Hands stretching an unmarked yellow measuring tape along a long wooden board from end to end, double-headed arrow along the length.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "nagasa"
+      },
+      "alt": {
+        "vi": "Đo chiều dài tấm gỗ bằng thước dây."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "weighing-parcel-v1",
+      "subject": "A parcel on a weighing scale with a blank dial, its needle pushed far over.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "omosa"
+      },
+      "alt": {
+        "vi": "Cân trọng lượng của gói hàng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "boxes-three-sizes-v1",
+      "subject": "Three identical boxes in small, medium and large size lined up from small to large.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "ookisa"
+      },
+      "alt": {
+        "vi": "Ba chiếc hộp giống nhau có ba kích cỡ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "three-long-pencils-v1",
+      "subject": "Exactly three long objects lined up: a pencil, a bottle and an umbrella.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "hon"
+      },
+      "alt": {
+        "vi": "Bút chì, chai và ô, những vật dài."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "three-cups-of-tea-v1",
+      "subject": "Exactly three filled cups of tea in a row on a tray.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "hai"
+      },
+      "alt": {
+        "vi": "Ba cốc trà đầy trên khay."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "nagasaki-harbor-hill-v1",
+      "subject": "Nagasaki: a hillside with a Western-style house and stone steps overlooking a harbour with ships.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "nagasaki"
+      },
+      "alt": {
+        "vi": "Ngôi nhà trên đồi nhìn xuống cảng Nagasaki."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "sendai-tanabata-streamers-v1",
+      "subject": "The Tanabata festival in Sendai: huge colorful paper streamers hanging over a shopping street, people walking below.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "sendai"
+      },
+      "alt": {
+        "vi": "Dải giấy màu lễ Tanabata ở Sendai."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "taking-a-test-v1",
+      "subject": "Students in a classroom silently writing a test on answer sheets with blank lines, a wall clock without numerals.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "tesuto"
+      },
+      "alt": {
+        "vi": "Học sinh làm bài kiểm tra trong lớp."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "detective-at-scene-v1",
+      "subject": "A detective with a magnifying glass examining footprints next to a broken window behind plain yellow tape.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "jiken"
+      },
+      "alt": {
+        "vi": "Thám tử soi dấu chân ở hiện trường."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "boat-leaving-shore-v1",
+      "subject": "A small ferry moving away from the pier, the widening water gap clearly visible, people on the pier waving.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "hanareru"
+      },
+      "alt": {
+        "vi": "Con thuyền rời xa bến, hai người vẫy tay."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "pushing-desk-move-v1",
+      "subject": "The male student and the woman standing side by side on the LEFT side of a heavy desk, both leaning forward and pushing it together toward the RIGHT; nobody stands on the right side; one arrow on the floor pointing right.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "ugokasu"
+      },
+      "alt": {
+        "vi": "Hai người đẩy cái bàn sang chỗ khác."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "cute-kitten-v1",
+      "subject": "A very cute fluffy kitten with big eyes and a small red ribbon.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "kawaii"
+      },
+      "alt": {
+        "vi": "Chú mèo con dễ thương."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "celebration-gift-flowers-v1",
+      "subject": "A celebration gift: a wrapped present with a red ribbon, a bouquet and a decorated envelope with red-and-white cord.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "oiwai"
+      },
+      "alt": {
+        "vi": "Hộp quà, bó hoa và phong bì chúc mừng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "pronunciation-practice-v1",
+      "subject": "A teacher pointing to her open mouth to show mouth shape while a student imitates it, sound waves between them.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "hatsuon"
+      },
+      "alt": {
+        "vi": "Cô giáo chỉ khẩu hình, học viên tập phát âm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "room-thermometer-v1",
+      "subject": "A wall thermometer with a red column and unnumbered marks, a small sun on one side and a snowflake on the other.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "ondo"
+      },
+      "alt": {
+        "vi": "Nhiệt kế treo tường giữa mặt trời và bông tuyết."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "grandfather-portrait-v1",
+      "subject": "A kind grandfather with white hair and glasses sitting on a veranda with a cup of tea.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "sofu"
+      },
+      "alt": {
+        "vi": "Ông ngồi uống trà ở hiên nhà."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "grandmother-portrait-v1",
+      "subject": "A kind grandmother with white hair in a bun knitting in an armchair.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "sobo"
+      },
+      "alt": {
+        "vi": "Bà ngồi ghế đan len."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "grandparents-with-grandchild-v1",
+      "subject": "A smiling grandfather and grandmother with their little grandchild between them, the child in the centre as clear focus.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "mago"
+      },
+      "alt": {
+        "vi": "Ông bà vui vẻ bên đứa cháu nhỏ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "uncle-with-nephew-v1",
+      "subject": "A middle-aged uncle with a moustache playing catch with his young nephew.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "oji"
+      },
+      "alt": {
+        "vi": "Người chú chơi ném bóng với cháu trai."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "aunt-with-niece-v1",
+      "subject": "A middle-aged aunt with permed hair giving a slice of cake to her young niece.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "oba"
+      },
+      "alt": {
+        "vi": "Người cô đưa bánh cho cháu gái."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "newlywed-couple-v1",
+      "subject": "A newly married couple, bride and groom in wedding clothes, standing close together and smiling.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "futari-couple"
+      },
+      "alt": {
+        "vi": "Cô dâu chú rể đứng cạnh nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "telling-folk-tale-v1",
+      "subject": "A grandmother reading an old picture book to two children, and above the book a small dreamy cloud with a peach and an old-time boy.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "mukashibanashi"
+      },
+      "alt": {
+        "vi": "Bà đọc truyện cổ tích cho hai cháu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "children-teasing-turtle-v1",
+      "subject": "Three boys on a beach poking a frightened sea turtle with sticks, the turtle hiding its head.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "ijimeru"
+      },
+      "alt": {
+        "vi": "Mấy cậu bé trêu chọc con rùa trên bãi biển."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "land-seen-from-sea-v1",
+      "subject": "Green land with hills and a beach seen from a small boat on the sea, a turtle swimming towards the shore.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "riku"
+      },
+      "alt": {
+        "vi": "Đất liền nhìn từ ngoài biển."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "pure-white-snowfield-v1",
+      "subject": "A house, trees and field completely covered in pure white snow, a white rabbit in front.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "masshiro"
+      },
+      "alt": {
+        "vi": "Nhà cửa và cánh đồng phủ tuyết trắng xóa."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "opened-box-contents-v1",
+      "subject": "Hands lifting the lid of a box so that the contents inside are clearly seen: cookies and small candies.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "nakami"
+      },
+      "alt": {
+        "vi": "Mở nắp hộp, thấy bánh kẹo bên trong."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "riding-sea-turtle-v1",
+      "subject": "The folk-tale fisherman Urashima Taro with a straw skirt and fishing rod riding on a big sea turtle under the sea toward an undersea palace.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "urashimatarou"
+      },
+      "alt": {
+        "vi": "Urashima Tarou cưỡi rùa xuống biển."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "sturdy-suitcase-v1",
+      "subject": "A sturdy suitcase with thick metal corners, a big man standing on top of it without breaking it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "joubu"
+      },
+      "alt": {
+        "vi": "Chàng trai đứng lên chiếc va li chắc chắn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "teaching-children-education-v1",
+      "subject": "A young teacher helping two primary-school children learn with an open book and counting beads.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "kyouiku"
+      },
+      "alt": {
+        "vi": "Cô giáo dạy hai em nhỏ học bài."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "law-gavel-scales-v1",
+      "subject": "A judge's gavel, a balance scale and a thick blank law book together.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "houritsu"
+      },
+      "alt": {
+        "vi": "Búa tòa án, cán cân và sách luật."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "peace-dove-children-v1",
+      "subject": "A white dove with an olive branch flying above children of different countries holding hands.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "heiwa"
+      },
+      "alt": {
+        "vi": "Chim bồ câu trắng bay trên các em nhỏ nắm tay nhau."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "bound-thesis-writing-v1",
+      "subject": "The male student at a laptop with a blank screen beside a thick bound thesis and stacks of reference books.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "ronbun"
+      },
+      "alt": {
+        "vi": "Chàng trai viết luận văn bên chồng sách tham khảo."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "clinical-thermometer-v1",
+      "subject": "A hand holding a digital clinical thermometer with a blank display, a feverish child in bed behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "taionkei"
+      },
+      "alt": {
+        "vi": "Cô gái cầm nhiệt kế đo cho em nhỏ bị sốt."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "half-of-apple-v1",
+      "subject": "One red apple cut exactly in half, the two halves lying apart, one half highlighted.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "hanbun"
+      },
+      "alt": {
+        "vi": "Quả táo bổ đôi thành hai nửa."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "breaking-plate-v1",
+      "subject": "A surprised woman who has just broken a plate, the pieces scattering on the kitchen floor.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "waru"
+      },
+      "alt": {
+        "vi": "Cô gái làm vỡ chiếc đĩa."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "street-survey-clipboard-v1",
+      "subject": "A surveyor with a clipboard asking a shopper questions on a shopping street, a simple unlabelled bar chart in a thought bubble.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "shijouchousa"
+      },
+      "alt": {
+        "vi": "Nhân viên cầm bảng hỏi khảo sát người đi mua sắm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "increasing-rabbits-v1",
+      "subject": "Three groups from left to right connected by arrows: one rabbit, three rabbits, many rabbits, clearly increasing.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+        "id": "fueru"
+      },
+      "alt": {
+        "vi": "Số thỏ tăng dần từ một con lên rất nhiều con."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "decreasing-fish-v1",
+      "subject": "Three groups from left to right connected by arrows: many fish, three fish, one fish, clearly decreasing.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+        "id": "heru"
+      },
+      "alt": {
+        "vi": "Số cá giảm dần từ nhiều con còn một con."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "price-going-up-v1",
+      "subject": "A cabbage with a growing row of coin stacks from low to high and a big red arrow going up.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+        "id": "agaru-nedan"
+      },
+      "alt": {
+        "vi": "Giá rau tăng, chồng xu cao dần."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "price-going-down-v1",
+      "subject": "A cabbage with a shrinking row of coin stacks from high to low and a big blue arrow going down.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+        "id": "sagaru"
+      },
+      "alt": {
+        "vi": "Giá rau giảm, chồng xu thấp dần."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "relaxed-easy-armchair-v1",
+      "subject": "A man relaxing comfortably in an armchair with his feet up and a cup of tea while a robot vacuum cleans the floor.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+        "id": "raku"
+      },
+      "alt": {
+        "vi": "Chàng trai thảnh thơi ngồi ghế, máy tự hút bụi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "getting-acquainted-party-v1",
+      "subject": "Two young people meeting for the first time at a party and shaking hands, friends around them.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+        "id": "shiriau"
+      },
+      "alt": {
+        "vi": "Hai người mới quen bắt tay nhau ở bữa tiệc."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "child-safe-car-seat-v1",
+      "subject": "A child safely buckled in a car child seat with a wide seat belt, smiling, a green shield shape behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "anzen"
+      },
+      "alt": {
+        "vi": "Em bé thắt dây an toàn trên ghế ô tô."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "strong-dark-tea-v1",
+      "subject": "A glass cup of very dark strong tea highlighted in front, a glass cup of pale weak tea small and faded behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "koi"
+      },
+      "alt": {
+        "vi": "Cốc trà đậm màu."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "weak-pale-tea-v1",
+      "subject": "A glass cup of very pale weak tea highlighted in front, a glass cup of dark tea small and faded behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "usui"
+      },
+      "alt": {
+        "vi": "Cốc trà loãng, màu nhạt."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "very-thick-book-v1",
+      "subject": "One extremely thick book standing next to one very thin booklet, the thick book highlighted with a double-headed arrow across its thickness.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "atsui"
+      },
+      "alt": {
+        "vi": "Cuốn sách rất dày bên cuốn sổ mỏng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "thick-tree-trunk-v1",
+      "subject": "A tree with an extremely thick trunk, two children trying to hug it with their arms not reaching around.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "futoi"
+      },
+      "alt": {
+        "vi": "Hai người ôm không hết thân cây to."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "thin-slender-branch-v1",
+      "subject": "One very thin slender twig held between two fingers, a thick log lying behind it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "hosoi"
+      },
+      "alt": {
+        "vi": "Cành cây nhỏ mảnh kẹp giữa hai ngón tay."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "fresh-air-window-v1",
+      "subject": "Seen from inside a room: the woman stands indoors at a wide open window with eyes closed, taking a deep happy breath of fresh air; light curved wind lines and a few green leaves flow in from outside, the curtains billow.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "kuuki"
+      },
+      "alt": {
+        "vi": "Cô gái trong phòng mở cửa sổ, hít thở không khí trong lành."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "cat-refusing-bath-v1",
+      "subject": "A cat struggling and pushing away with its paws, refusing to be put into a bath tub by its owner.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "iyagaru"
+      },
+      "alt": {
+        "vi": "Con mèo vùng vẫy không chịu tắm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "baby-sleeping-safely-v1",
+      "subject": "A mother with a relieved smile holding a peacefully sleeping baby in her arms.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "anshin"
+      },
+      "alt": {
+        "vi": "Người mẹ yên tâm ôm em bé ngủ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "parting-of-ways-v1",
+      "subject": "Two people waving goodbye and walking away in different directions where a road splits in two.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "wakareru"
+      },
+      "alt": {
+        "vi": "Hai người chia tay ở ngã rẽ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "phoning-the-news-v1",
+      "subject": "The woman phoning and excitedly telling news, the man on the other end listening with a surprised happy face, a wavy line connecting the phones.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "shiraseru"
+      },
+      "alt": {
+        "vi": "Cô gái gọi điện báo tin cho bạn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "warranty-card-camera-v1",
+      "subject": "A blank certificate-like card with an ornamental border and a red seal without characters, lying beside a new camera in its box.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "hoshousho"
+      },
+      "alt": {
+        "vi": "Phiếu bảo hành đặt cạnh chiếc máy ảnh mới."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "festival-cancelled-rain-v1",
+      "subject": "An empty festival stall area in heavy rain, folded chairs, a disappointed child in a raincoat looking at a stage closed with a rope.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "chuushi"
+      },
+      "alt": {
+        "vi": "Lễ hội phải hủy vì mưa to."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "calling-police-car-v1",
+      "subject": "A frightened person making an emergency phone call and a black-and-white police car with a red light arriving.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "hyakutooban"
+      },
+      "alt": {
+        "vi": "Người gọi điện báo cảnh sát, xe cảnh sát chạy đến."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "fire-engine-and-ambulance-v1",
+      "subject": "A red fire engine and a white ambulance with red lights side by side, a person with a phone calling them.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "hyakujuukyuuban"
+      },
+      "alt": {
+        "vi": "Xe cứu hỏa và xe cấp cứu đến khi có người gọi."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "event-staff-armband-v1",
+      "subject": "A staff member with a plain red armband and a lanyard with blank card guiding a visitor with an open hand.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "kakariin"
+      },
+      "alt": {
+        "vi": "Nhân viên đeo băng tay hướng dẫn khách."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "marathon-course-route-v1",
+      "subject": "A winding marathon route seen from above through a small town with a river, small flags along the way, runners following it.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "koosu"
+      },
+      "alt": {
+        "vi": "Đường chạy marathon uốn lượn qua thị trấn."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "race-start-runners-v1",
+      "subject": "Runners dashing off a white starting line as a starter fires the starting pistol into the air.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "sutaato"
+      },
+      "alt": {
+        "vi": "Các vận động viên xuất phát khỏi vạch."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "worried-head-in-hands-v1",
+      "subject": "The male student sitting with his head in his hands, a dark scribble cloud above his head.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "nayami"
+      },
+      "alt": {
+        "vi": "Chàng trai ôm đầu lo nghĩ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "forcing-suitcase-shut-v1",
+      "subject": "A man sitting on an overfull suitcase, straining to force it closed while clothes stick out.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-45.json",
+        "id": "murini"
+      },
+      "alt": {
+        "vi": "Người đàn ông cố ép chiếc va li quá đầy."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "school-entrance-ceremony-v1",
+      "subject": "A new student in a new uniform with parents at a school gate under blooming cherry trees on entrance day.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "nyuugakusuru"
+      },
+      "alt": {
+        "vi": "Học sinh mới nhập học cùng bố mẹ dưới hoa anh đào."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "nobody-home-doorbell-v1",
+      "subject": "A delivery person ringing the bell of a dark house with closed curtains, nobody at home.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "rusu"
+      },
+      "alt": {
+        "vi": "Người giao hàng bấm chuông nhưng không ai ở nhà."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "staff-on-the-way-v1",
+      "subject": "A repairman with a toolbox driving a small van along a road toward a house, an arrow pointing to the house.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "mukau"
+      },
+      "alt": {
+        "vi": "Thợ sửa đang trên đường tới nhà khách."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "wooden-floor-mop-v1",
+      "subject": "A shiny wooden floor in an empty room with a mop and bucket, the floor clearly the focus.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "yuka"
+      },
+      "alt": {
+        "vi": "Sàn nhà bằng gỗ sáng bóng."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "taking-turns-slide-v1",
+      "subject": "Children waiting in a line and going down a playground slide one by one.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "junbanni"
+      },
+      "alt": {
+        "vi": "Các em nhỏ xếp hàng lần lượt chơi cầu trượt."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "lucky-four-leaf-clover-v1",
+      "subject": "A delighted man who has found a coin on the road beside a four-leaf clover, sparkles around him.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "tsuite-imasu"
+      },
+      "alt": {
+        "vi": "Chàng trai gặp may, tìm thấy cỏ bốn lá."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "memorial-flowers-photo-v1",
+      "subject": "A respectful memorial altar with white chrysanthemums, incense and a framed silhouette, a person in black praying with joined hands.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "kunaru"
+      },
+      "alt": {
+        "vi": "Cô gái chắp tay trước bàn thờ người đã mất."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "data-charts-v1",
+      "subject": "A sheet with an unlabelled bar chart, a pie chart and a line graph beside a laptop with a blank screen.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "deeta"
+      },
+      "alt": {
+        "vi": "Các biểu đồ số liệu bên máy tính."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "many-people-in-city-v1",
+      "subject": "Many tiny people standing on a simple town map with houses and buildings to show the population of a city.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "jinkou"
+      },
+      "alt": {
+        "vi": "Rất nhiều người trong một thành phố."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "science-lab-flasks-v1",
+      "subject": "Science experiment items: flasks with colored liquids, a microscope and an atom model.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "kagaku"
+      },
+      "alt": {
+        "vi": "Bình thí nghiệm, kính hiển vi và mô hình nguyên tử."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "medical-study-anatomy-v1",
+      "subject": "A medical student in a white coat studying an anatomical model of the human torso with a stethoscope and thick book.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "igaku"
+      },
+      "alt": {
+        "vi": "Sinh viên y học bài với mô hình cơ thể người."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "classic-literature-books-v1",
+      "subject": "Old novels with blank covers, an inkwell, a fountain pen and manuscript paper with an empty grid.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "bungaku"
+      },
+      "alt": {
+        "vi": "Những cuốn tiểu thuyết, bút máy và giấy viết."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "raising-hands-in-favor-v1",
+      "subject": "People at a meeting table all raising their hands with friendly smiles in agreement.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "sansei"
+      },
+      "alt": {
+        "vi": "Mọi người trong cuộc họp giơ tay đồng ý."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "crossing-arms-against-v1",
+      "subject": "A woman at a meeting firmly crossing her forearms in an X shape and shaking her head in opposition.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "hantai"
+      },
+      "alt": {
+        "vi": "Cô gái bắt chéo tay tỏ ý phản đối."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "president-waving-v1",
+      "subject": "A president in a suit with a plain sash waving from a balcony to a crowd with plain colored flags.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "daitouryou"
+      },
+      "alt": {
+        "vi": "Tổng thống vẫy tay chào đám đông."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "long-lived-elderly-couple-v1",
+      "subject": "A very old smiling couple celebrating a birthday with a cake with many candles, a pine tree and a crane behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "nagaikisuru"
+      },
+      "alt": {
+        "vi": "Cụ ông cụ bà sống lâu mừng sinh nhật."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "shop-open-for-business-v1",
+      "subject": "A shopkeeper in an apron opening the shutter and welcoming the first customers in the morning, a lantern lit.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-48.json",
+        "id": "eigyou"
+      },
+      "alt": {
+        "vi": "Chủ tiệm mở cửa hàng, đón khách."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "enjoying-picnic-v1",
+      "subject": "Friends enjoying a picnic on a blanket under trees, laughing, one playing guitar.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-48.json",
+        "id": "tanoshimu"
+      },
+      "alt": {
+        "vi": "Hai bạn trẻ vui vẻ đi dã ngoại."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "percentage-pie-chart-v1",
+      "subject": "A large plain pie chart with one part in brick red and the rest cream, without numbers.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-48.json",
+        "id": "paasento"
+      },
+      "alt": {
+        "vi": "Biểu đồ tròn với một phần tô đỏ."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "honored-guest-eating-v1",
+      "subject": "An elderly teacher in a suit elegantly eating a Japanese meal, a student respectfully serving tea.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "meshiagaru"
+      },
+      "alt": {
+        "vi": "Thầy giáo lớn tuổi dùng bữa, sinh viên bưng trà mời."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "teacher-viewing-painting-v1",
+      "subject": "An elderly teacher in a suit looking at a landscape painting in a gallery, a student standing respectfully behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "goranni-naru"
+      },
+      "alt": {
+        "vi": "Thầy giáo lớn tuổi xem tranh ở phòng trưng bày."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "cells-in-petri-dish-v1",
+      "subject": "A petri dish with round glowing cells enlarged by a magnifying glass, a microscope behind.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "ips-saibou"
+      },
+      "alt": {
+        "vi": "Tế bào trong đĩa nuôi cấy được phóng to."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "golden-medal-award-v1",
+      "subject": "A round golden medal with a plain laurel wreath relief in an open velvet box, no letters or portrait.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "nooberushou"
+      },
+      "alt": {
+        "vi": "Huy chương vàng trong hộp nhung."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "developing-new-robot-v1",
+      "subject": "Engineers around a table developing a new small robot, tools and a blank blueprint.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "kaihatsusuru"
+      },
+      "alt": {
+        "vi": "Các kỹ sư phát triển một con robot mới."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "preparing-meeting-materials-v1",
+      "subject": "The woman getting a meeting room ready: placing papers, pens and water bottles neatly at each seat.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-50.json",
+        "id": "youisuru"
+      },
+      "alt": {
+        "vi": "Cô gái chuẩn bị sẵn tài liệu cho phòng họp."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "dream-comes-true-pilot-v1",
+      "subject": "On the left a small boy holding a toy plane and dreaming, an arrow, on the right the same person grown up as a pilot in front of an airplane.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-50.json",
+        "id": "kanau"
+      },
+      "alt": {
+        "vi": "Cậu bé mơ làm phi công, lớn lên thành phi công thật."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "thankful-bouquet-to-teacher-v1",
+      "subject": "A student gratefully giving a bouquet to her teacher with a deep bow, the teacher touched.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-50.json",
+        "id": "kanshasuru"
+      },
+      "alt": {
+        "vi": "Học trò cúi chào tặng hoa cảm ơn cô giáo."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "thank-you-present-v1",
+      "subject": "A man handing a small wrapped present with both hands to an older neighbour to thank her.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-50.json",
+        "id": "orei"
+      },
+      "alt": {
+        "vi": "Người đàn ông tặng quà cảm ơn bác hàng xóm."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "disturbing-train-passengers-v1",
+      "subject": "A man talking loudly on his phone in a train while the passengers around him frown and cover their ears.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-50.json",
+        "id": "meiwakuwo-kakeru"
+      },
+      "alt": {
+        "vi": "Người nói điện thoại to trên tàu làm phiền mọi người."
+      }
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/compass-directions-set-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "compass-north-v1",
+          "subject": "One round compass without any letters, seen from above, four-pointed star with only its top point painted brick red and the other three points pale grey.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "kita"
+          },
+          "alt": {
+            "vi": "La bàn, mũi phía bắc tô đỏ."
+          }
+        },
+        {
+          "stem": "compass-east-v1",
+          "subject": "One round compass without any letters, seen from above, four-pointed star with only its right point painted brick red and the other three points pale grey.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "higashi"
+          },
+          "alt": {
+            "vi": "La bàn, mũi phía đông tô đỏ."
+          }
+        },
+        {
+          "stem": "compass-south-v1",
+          "subject": "One round compass without any letters, seen from above, four-pointed star with only its bottom point painted brick red and the other three points pale grey.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+            "id": "minami"
+          },
+          "alt": {
+            "vi": "La bàn, mũi phía nam tô đỏ."
+          }
+        },
+        {
+          "stem": "compass-west-v1",
+          "subject": "One round compass without any letters, seen from above, four-pointed star with only its left point painted brick red and the other three points pale grey.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+            "id": "nishi"
+          },
+          "alt": {
+            "vi": "La bàn, mũi phía tây tô đỏ."
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/color-swatches-a-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "swatch-black-v1",
+          "subject": "One single rounded blob of black paint, pure flat color, compact shape.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "kuro"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu đen."
+          },
+          "skip": "Màu đen chìm vào nền thẻ ở bản tối"
+        },
+        {
+          "stem": "swatch-white-v1",
+          "subject": "One single rounded blob of pure white paint, pure flat color, compact shape with a thin dark pencil outline.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "shiro"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu trắng."
+          }
+        },
+        {
+          "stem": "swatch-red-v1",
+          "subject": "One single rounded blob of bright red paint, pure flat color, compact shape.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "aka"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu đỏ."
+          }
+        },
+        {
+          "stem": "swatch-blue-v1",
+          "subject": "One single rounded blob of clear medium blue paint, pure flat color, compact shape.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "ao"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu xanh."
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "master": "artwork/illustrations/atlases/color-swatches-b-v1.png",
+      "columns": 2,
+      "rows": 2,
+      "cells": [
+        {
+          "stem": "swatch-navy-v1",
+          "subject": "One single rounded blob of very dark navy blue paint, pure flat color, compact shape.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "kon"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu xanh đen."
+          }
+        },
+        {
+          "stem": "swatch-yellow-v1",
+          "subject": "One single rounded blob of bright yellow paint, pure flat color, compact shape.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "kiiro"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu vàng."
+          }
+        },
+        {
+          "stem": "swatch-brown-v1",
+          "subject": "One single rounded blob of brown paint, pure flat color, compact shape.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+            "id": "chairo"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu nâu."
+          }
+        },
+        {
+          "stem": "swatch-vermilion-v1",
+          "subject": "One single rounded blob of orange-tinted vermilion red paint, pure flat color, compact shape.",
+          "target": {
+            "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+            "id": "shu"
+          },
+          "alt": {
+            "vi": "Vệt sơn màu đỏ son."
+          }
+        }
+      ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "black-paint-pale-rim-v1",
+      "subject": "One single rounded blob of solid black paint, compact shape, surrounded by a clearly visible even rim of pale cream-white paint, so the black stands out on both light and dark backgrounds. Nothing else.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "kuro"
+      },
+      "alt": {
+        "vi": "Vệt sơn màu đen."
+      }
+    }
+  ]
+}

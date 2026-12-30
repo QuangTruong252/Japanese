@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SettingRow } from './SettingRow';
 
-/** Ô số dạng [− 20 +]: nút và ô gõ chung một khung; giá trị luôn kẹp trong [min, max]. */
 export function NumberStepper({
   id,
   label,

@@ -11,12 +11,10 @@ test('đọc tuần tự rồi báo xong; dừng giữa chừng thì không đ�
     return u;
   };
 
-  // Chạy hết 3 câu
   playLines(3, speakAt, (i) => active.push(i));
   for (let k = 0; k < 3; k++) utterances[k]!.dispatchEvent(new Event('end'));
   assert.deepEqual(active, [0, 1, 2, null]);
 
-  // Dừng sau câu đầu: câu 'end' muộn của câu 0 không kéo câu 1 lên
   utterances.length = 0;
   active.length = 0;
   const stop = playLines(3, speakAt, (i) => active.push(i));
@@ -25,7 +23,6 @@ test('đọc tuần tự rồi báo xong; dừng giữa chừng thì không đ�
   assert.deepEqual(active, [0, null]);
   assert.equal(utterances.length, 1);
 
-  // Lỗi (bị cancel chen vào) dừng chuỗi
   utterances.length = 0;
   active.length = 0;
   playLines(3, speakAt, (i) => active.push(i));
@@ -49,7 +46,6 @@ test('phát tình huống B thì A dừng hẳn, sự kiện muộn của A khô
 
   playLines(3, make('A'), (i) => activeA.push(i));
   playLines(3, make('B'), (i) => activeB.push(i));
-  // speechSynthesis.cancel() của B làm A báo lỗi, rồi 'end' tới muộn
   utterances.A![0]!.dispatchEvent(new Event('error'));
   utterances.A![0]!.dispatchEvent(new Event('end'));
   assert.deepEqual(spoken, ['A0', 'B0']);

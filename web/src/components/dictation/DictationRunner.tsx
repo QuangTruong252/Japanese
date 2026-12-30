@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowRight, Check, Headphones, Volume2, X } from 'lucide-react';
+import { ArrowRight, Headphones, Volume2 } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
-import { SessionShell } from '@/components/practice/SessionFrame';
+import { AnswerPanel, NextButton } from '@/components/practice/AnswerPanel';
+import { SessionHeader, SessionShell } from '@/components/practice/SessionFrame';
 import { JpInput } from '@/components/practice/JpInput';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { StepProgress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { db } from '@/lib/db';
@@ -21,7 +22,8 @@ import { hasJapaneseVoice } from '@/lib/tts';
 import { loadSettings } from '@/lib/settings';
 import { cn } from '@/lib/utils';
 import { maxFuriganaWordEm } from '@/lib/japanese';
-import type { DictationSentence } from '@/lib/dictation';
+import { useStudyNote } from '@/lib/use-study-note';
+import { dictationGrammarId, type DictationSentence } from '@/lib/dictation';
 
 const DAILY_HREF = '/nghe-moi-ngay';
 const backHref = (session: DictationSession) => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : DAILY_HREF;
@@ -58,6 +60,8 @@ function DictationQuestion({ session }: { session: DictationSession }) {
   const attempt = useRef(0);
   const speechTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const nextButton = useRef<HTMLButtonElement>(null);
+  const router = useRouter();
+  const whyVi = useStudyNote({ kind: 'grammar', lesson: sentence.lesson, grammarId: dictationGrammarId(sentence.id) });
 
   useEffect(() => {
     if (answer) nextButton.current?.focus();
@@ -75,11 +79,9 @@ function DictationQuestion({ session }: { session: DictationSession }) {
     setPlaying(true);
     try {
       const clip = { source: 'dictation', id: sentence.id, fallbackText: sentence.kana } as const;
-      // Có mp3 thì không cần giọng Nhật của trình duyệt; mp3 lỗi mới quay về giọng đó.
       if (!hasClip(clip.source, clip.id) && !await hasJapaneseVoice()) throw new Error('Chưa có giọng Nhật. Hãy cài giọng tiếng Nhật trên thiết bị rồi thử lại.');
       if (attempt.current !== token) return;
       if (loadSettings().soundVolume === 0) throw new Error('Âm lượng trong cài đặt đang bằng 0. Hãy tăng âm lượng rồi thử lại.');
-      // Giọng trình duyệt có thể treo không phát; mp3 không báo "bắt đầu" nên chờ lâu hơn.
       speechTimeout.current = setTimeout(() => {
         if (token !== attempt.current) return;
         attempt.current++;
@@ -106,18 +108,21 @@ function DictationQuestion({ session }: { session: DictationSession }) {
   async function submit(value: string) {
     if (busy || answer) return;
     setBusy(true);
-    try { await save('answer', value); } catch { /* Nội dung nhập vẫn ở trên màn hình. */ }
+    try { await save('answer', value); } catch {  }
     finally { setBusy(false); }
   }
   const hint = answer && !answer.correct ? particleHint(answer.value, [sentence.kana, sentence.jp]) : null;
 
   return (
     <>
-      <header className="flex h-16 shrink-0 items-center gap-4">
-        <Link href={backHref(session)} aria-label="Thoát bài nghe" className={cn(buttonVariants({ variant: 'outline', size: 'icon' }), 'size-11 shrink-0 rounded-full')}><X aria-hidden="true" /></Link>
-        <StepProgress step={session.index + 1} done={session.answers.length} total={session.sentences.length} label="Tiến độ bài nghe" className="flex-1" />
-        <span className="text-sm font-semibold tabular-nums text-muted-foreground">{session.index + 1}/{session.sentences.length}</span>
-      </header>
+      <SessionHeader
+        regionLabel="Phiên nghe chép"
+        exitLabel="Thoát bài nghe"
+        onExit={() => router.push(backHref(session))}
+        index={session.index}
+        total={session.sentences.length}
+        progress={session.answers.length / session.sentences.length}
+      />
       <div className="min-h-0 flex-1 overflow-y-auto pb-6">
         <div className="mx-auto flex w-full max-w-xl flex-col gap-6 py-4 sm:py-8">
           <div className="text-center">
@@ -138,26 +143,7 @@ function DictationQuestion({ session }: { session: DictationSession }) {
             void save('input', value).catch(() => {});
           }} onSubmit={() => { if (input.trim()) void submit(input); }} disabled={!!answer || busy} state={!answer ? 'idle' : answer.correct ? 'correct' : 'incorrect'} />
           {error && <p role="alert" className="text-sm text-destructive">✕ {error}</p>}
-          {answer ? (
-            <>
-              <section aria-label="Đáp án" className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5" aria-live="polite">
-                <p className={answer.correct ? 'flex items-center gap-2 text-success' : 'flex items-center gap-2 text-destructive'}>
-                  {answer.correct ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}<span>{answer.correct ? 'Đúng' : 'Chưa đúng'}</span>
-                </p>
-                <Sentence sentence={sentence} />
-                <p>{sentence.vi}</p>
-                <Link href={`/hoc/${sentence.lesson}#ngu-phap`} className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4">Bài {sentence.lesson}</Link>
-                {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
-              </section>
-              <div className="sticky bottom-0 -mx-1 bg-background px-1 py-3">
-              <Button ref={nextButton} className="w-full" size="quiz" disabled={busy} onClick={async () => {
-                setBusy(true);
-                try { await save('next'); } catch { /* Có thể thử lại mà không đổi điểm. */ }
-                finally { setBusy(false); }
-              }}>{session.index === session.sentences.length - 1 ? 'Xem kết quả' : 'Câu tiếp'}<ArrowRight aria-hidden="true" /></Button>
-              </div>
-            </>
-          ) : (
+          {!answer && (
             <div className="flex flex-col gap-2">
               <Button size="quiz" disabled={!input.trim() || busy} onClick={() => void submit(input)}>Kiểm tra<ArrowRight aria-hidden="true" /></Button>
               <Button variant="ghost" size="quiz" disabled={busy} onClick={() => void submit('')}>Chưa biết</Button>
@@ -166,6 +152,27 @@ function DictationQuestion({ session }: { session: DictationSession }) {
           )}
         </div>
       </div>
+      {answer && (
+        <AnswerPanel
+          status={answer.correct ? 'correct' : 'incorrect'}
+          sentenceJp={sentence.jp}
+          sentenceVi={sentence.vi}
+          whyVi={whyVi}
+          wrongNote={hint ?? undefined}
+          footer={(
+            <NextButton
+              ref={nextButton}
+              last={session.index === session.sentences.length - 1}
+              disabled={busy}
+              onNext={async () => {
+                setBusy(true);
+                try { await save('next'); } catch {  }
+                finally { setBusy(false); }
+              }}
+            />
+          )}
+        />
+      )}
     </>
   );
 }

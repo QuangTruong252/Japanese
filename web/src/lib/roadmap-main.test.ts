@@ -159,7 +159,6 @@ test('work access: only a stale active launchable work with a valid draft may re
   const at = (w: Work, resumable?: boolean) => workAccess({ work: w, enrollment: e, today, latestManual: null, resumable });
   assert.deepEqual(at(old), { ok: true, action: 'none' });
   assert.deepEqual(at(old, true), { ok: true, action: 'resume' });
-  // Việc pending của ngày đã qua học được ngay (học muộn); ngày tương lai vẫn chỉ xem.
   assert.deepEqual(at({ ...old, status: 'pending' }), { ok: true, action: 'start' });
   assert.deepEqual(at({ ...old, status: 'pending', mode: 'manual' }), { ok: true, action: 'none' });
   assert.deepEqual(at({ ...old, status: 'pending', day: '2027-01-06' }), { ok: true, action: 'none' });

@@ -68,7 +68,6 @@ test('mutation survives reload, other scenarios and tabs stay separate', async (
   assert.equal(hasPreviewSession('normal', storage), true);
   assert.equal(hasPreviewSession('busy', storage), false);
   assert.equal(value(await (await open('normal', memory())).store.getEnrollment())?.dailyWordCap, 15);
-  // Replayed requestId stays idempotent after reload.
   const again = value(await b.store.updateSettings(e.id, { dailyWordCap: 10 }, e.version, 'r1'));
   assert.equal(again.version, next.version);
 });
@@ -132,18 +131,15 @@ test('replay that disagrees with the recorded outcome is recovered, not trusted'
     v: 1, scenario: 'normal',
     log: [{ op: 'updateSettings', args: ['wrong', {}, 1, 'req'], ...extra }],
   });
-  // No recorded outcome, or an outcome the replay cannot reproduce.
   for (const bad of [entry({}), entry({ ok: true })]) {
     const storage = memory({ [key]: bad });
     const s = await open('normal', storage);
     assert.equal(s.status.recovered, true, bad);
     assert.equal(hasPreviewSession('normal', storage), false);
   }
-  // A recorded failure that replays as a failure is faithful.
   const storage = memory({ [key]: entry({ ok: false }) });
   const s = await open('normal', storage);
   assert.equal(s.status.recovered, false);
-  // Per-op argument shapes.
   for (const args of [[], ['a'], [{}], [1, {}, 1, 'r']]) {
     const bad = JSON.stringify({ v: 1, scenario: 'normal', log: [{ op: 'updateSettings', args, ok: true }] });
     assert.equal((await open('normal', memory({ [key]: bad }))).status.recovered, true);

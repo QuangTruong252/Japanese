@@ -1,7 +1,5 @@
 import type { SessionDraft } from './roadmap-contract.ts';
 
-// Nháp của phiên Lộ trình, tách khỏi nháp tự do (jp:practice-draft, jp:vocab-draft:*) để
-// hai bên không ghi đè nhau. Khóa theo lần tham gia + resumeKey; localStorage để đọc đồng bộ.
 const PREFIX = 'jp:roadmap-draft:';
 const VERSION = 1;
 
@@ -14,7 +12,7 @@ function defaultStorage(): DraftStorage | null {
   try {
     return globalThis.localStorage ?? null;
   } catch {
-    return null; // Chế độ riêng tư hoặc chạy ngoài trình duyệt.
+    return null;
   }
 }
 
@@ -46,7 +44,6 @@ function parseEntry(raw: string | null): DraftEntry | null {
   }
 }
 
-/** Nháp hợp lệ của một lần tham gia, kèm dữ liệu riêng của runner. Hỏng hoặc lạ thì bỏ qua. */
 export function readRoadmapDraftEntries(
   enrollmentId: string, storage: DraftStorage | null = defaultStorage(),
 ): DraftEntry[] {
@@ -66,12 +63,10 @@ export function readRoadmapDraftEntries(
   return out.sort((a, b) => (a.draft.resumeKey < b.draft.resumeKey ? -1 : a.draft.resumeKey > b.draft.resumeKey ? 1 : 0));
 }
 
-/** Đồng bộ, không ném lỗi: để lập ngày và kiểm tra dời việc biết việc nào đang làm dở. */
 export function readRoadmapDrafts(enrollmentId: string, storage?: DraftStorage | null): SessionDraft[] {
   return readRoadmapDraftEntries(enrollmentId, storage === undefined ? defaultStorage() : storage).map(e => e.draft);
 }
 
-/** false khi không ghi được (hết chỗ, không có storage); phiên vẫn chạy, chỉ mất khả năng tiếp tục. */
 export function writeRoadmapDraft(
   enrollmentId: string, draft: SessionDraft, payload: unknown = null,
   storage: DraftStorage | null = defaultStorage(), now: number = Date.now(),
@@ -92,12 +87,9 @@ export function clearRoadmapDraft(
   try {
     storage?.removeItem(keyOf(enrollmentId, resumeKey));
   } catch {
-    // Không xóa được thì lần mở sau sẽ tự tỉa nháp cũ.
   }
 }
 
-// Dấu vân tay của một lần ghi đang dở (thời điểm và thời gian hoạt động). Store coi cùng requestId
-// khác payload là lỗi, nên thử lại sau reload phải gửi lại đúng các giá trị lần đầu.
 const INTENT_PREFIX = 'jp:roadmap-intent:';
 export type WriteIntent = { at: string; activeMs: number };
 
@@ -137,6 +129,5 @@ export function clearWriteIntent(
   try {
     storage?.removeItem(intentKey(enrollmentId, id));
   } catch {
-    // Lần ghi sau dùng ID khác nên dấu cũ còn lại không gây hại.
   }
 }

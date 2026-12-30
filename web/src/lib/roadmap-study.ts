@@ -10,11 +10,6 @@ const fail = (code: Failure['code'], detail: string): Failure => ({ ok: false, c
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 const unique = (ids: readonly string[]) => [...new Set(ids)];
 
-/**
- * Review items to hand out now: due (dueAt <= now, compared as instants so offsets
- * don't matter), askable, deduplicated, most overdue first, ties by ID. Never adds
- * new items. A target any row marks unaskable is dropped as a whole.
- */
 export function selectDue(inputs: DueInputs): string[] {
   const now = Date.parse(inputs.now);
   const batch = Math.floor(inputs.reviewBatchSize);
@@ -40,7 +35,6 @@ export function selectDue(inputs: DueInputs): string[] {
 
 const detailHref = (work: Work) => '/lo-trinh?work=' + encodeURIComponent(work.id);
 
-// Real in-app lesson routes per kind: [allowed sub-route, allowed hash]. '' means none.
 const KIND_ROUTES: Record<string, { seg: string[]; hash: string[] }> = {
   vocab: { seg: ['tu-vung'], hash: [''] },
   exercise: { seg: ['bai-tap'], hash: [''] },
@@ -50,7 +44,6 @@ const KIND_ROUTES: Record<string, { seg: string[]; hash: string[] }> = {
 };
 const LESSON_PATH = /^\/hoc\/(\d+)(?:\/(tu-vung|ngu-phap|hoi-thoai|bai-tap))?$/;
 
-// Only a real route of the work's own lesson and kind; workId is appended after the check.
 function withWork(link: string, work: Work, lesson: number): string | null {
   if (!link.startsWith('/') || link.startsWith('//') || link.includes('\\')) return null;
   const url = new URL(link, 'http://local.invalid');
@@ -63,14 +56,6 @@ function withWork(link: string, work: Work, lesson: number): string | null {
   return url.pathname + url.search + url.hash;
 }
 
-/**
- * Turns a stored work item into the page that runs it, or says why it can't run.
- * Targets come from the stored work (never from the URL), minus what is already
- * covered, in original order so index-based IDs never shift.
- * Not checkable from the inputs here (I / W7 must): work belongs to the active
- * enrollment and today's snapshot, the due items are still askable now, and the
- * stored draft for resumeKey still matches the remaining targets.
- */
 export function resolveLaunch(work: Work, catalog: Catalog): Result<Launch> {
   if (!MODES.includes(work.mode)) return fail('invalid', 'mode');
   if (work.status === 'blocked') return fail('unavailable', 'blocked');
@@ -92,7 +77,6 @@ export function resolveLaunch(work: Work, catalog: Catalog): Result<Launch> {
   });
 
   if (work.mode === 'due') {
-    // Một lô ôn giao theo nội dung bài lúc đó; nội dung đổi thì câu hỏi theo index không còn là mục đã giao.
     if (work.catalogRevision !== undefined && !sameContent(catalog, work.catalogRevision)) return fail('conflict', 'revision');
     if (remaining.length === 0) return fail('invalid', 'empty');
     return launch('due', '/on-tap/phien?work=' + encodeURIComponent(work.id));
@@ -107,7 +91,6 @@ export function resolveLaunch(work: Work, catalog: Catalog): Result<Launch> {
   if (catalog.unavailableLessons.includes(lesson)) return fail('unavailable', 'catalog');
   const data = catalog.lessons[lesson];
   if (!data) return fail('invalid', 'lesson');
-  // The loader keeps the revision stable across a plain load failure, so any difference is real.
   if (!sameContent(catalog, work.catalogRevision)) return fail('conflict', 'revision');
 
   if (work.mode === 'vocab') {
@@ -123,26 +106,14 @@ export function resolveLaunch(work: Work, catalog: Catalog): Result<Launch> {
 }
 
 export type Reconciliation = {
-  /** Targets with live answer evidence (recall, session, manual, assessment). */
   answered: string[];
-  /** Targets excused with a stated reason, not already answered. */
   exempt: string[];
-  /** Targets with neither. */
   missing: string[];
-  /** Stored completedIds/exemptIds that no live evidence backs. */
   unsupported: string[];
-  /** Every unique target is answered or exempt (or, with no targets, any live result exists). */
   complete: boolean;
-  /** Everything is exempt and nothing was answered: show "no review needed". */
   allExempt: boolean;
 };
 
-/**
- * Pure check of saved evidence against a work item. An undo cancels the evidence
- * it reverses. Evidence for other works, other targets or before `since` (the
- * time the batch was handed out) is ignored. A due date is deliberately not an
- * input: a moved dueAt or a sync never counts as an answer.
- */
 export function reconcileEvidence(
   work: Work, evidence: readonly Evidence[], options: { since?: string } = {},
 ): Reconciliation {
@@ -169,7 +140,6 @@ export function reconcileEvidence(
   const done = targets.filter(id => answered.has(id));
   const exempt = targets.filter(id => !answered.has(id) && excused.has(id));
   const missing = targets.filter(id => !answered.has(id) && !excused.has(id));
-  // Each stored claim is checked against its own kind of proof; the two only merge for completeness.
   const unsupported = unique([
     ...work.completedIds.filter(id => !known.has(id) || !answered.has(id)),
     ...work.exemptIds.filter(id => !known.has(id) || !excused.has(id)),
@@ -181,19 +151,11 @@ export function reconcileEvidence(
   };
 }
 
-/**
- * Missing targets that may be excused: no evidence and no longer due. Still-due
- * ones must be asked. Absence from the due list never counts as an answer.
- */
 export function exemptionCandidates(rec: Reconciliation, stillDue: readonly string[]): string[] {
   const due = new Set(stillDue);
   return rec.missing.filter(id => !due.has(id));
 }
 
-/**
- * The saved draft that may resume this work, or why none can. A draft counts only when it
- * carries the work's own resumeKey and targets still owed; it never widens the target set.
- */
 export function matchDraft(work: Work, drafts: readonly SessionDraft[]): Result<SessionDraft | null> {
   const mine = drafts.filter(d => d.workId === work.id);
   if (mine.length === 0) return { ok: true, value: null };

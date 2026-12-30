@@ -49,17 +49,14 @@ test('dữ liệu cũ có vế trái lạ vẫn hiện như cặp sai, không m�
 });
 
 test('lịch sử cũ bị đảo vế (`vi ↔ jp`) được đảo lại: khối sai đúng từ, "Bạn ghép" là nghĩa', () => {
-  // Chạm nghĩa của 午前 trước rồi chạm 八日: bản cũ ghi theo thứ tự chạm.
   const flipped = 'buổi sáng, sáng (AM) ↔ 八日[ようか]';
   const { wrong } = reviewMatchingPairs(pairs, flipped);
   assert.equal(wrong.length, 1);
   assert.deepEqual(wrong[0]!.pair, pairs[2]);
   assert.deepEqual(wrong[0]!.wrongVi, ['buổi sáng, sáng (AM)']);
-  // Vế phải chứa " · " vẫn đọc đúng khi đảo, và lẫn với chuỗi không đảo.
   const mixed = 'ngày mùng 7 · 7 ngày ↔ 午前[ごぜん] · 八日[ようか] ↔ buổi sáng, sáng (AM)';
   const review = reviewMatchingPairs(pairs, mixed);
   assert.deepEqual(review.wrong.map((r) => [r.pair.targetId, r.wrongVi]), [['a', ['ngày mùng 7 · 7 ngày']], ['c', ['buổi sáng, sáng (AM)']]]);
-  // Điểm yếu chỉ có một cặp: chuỗi đảo không để chữ Việt làm "từ" của khối.
   const [stray] = reviewMatchingPairs([pairs[0]!], 'buổi sáng, sáng (AM) ↔ 八日[ようか]').wrong;
   assert.equal(stray!.pair.jp, '八日[ようか]');
   assert.deepEqual(stray!.wrongVi, ['buổi sáng, sáng (AM)']);
@@ -71,7 +68,6 @@ test('vế phải lạ (không phải từ của câu, không có chữ Nhật) 
     const { wrong } = reviewMatchingPairs(set, 'meo ↔ unknown');
     assert.deepEqual(wrong.map((r) => [r.pair.jp, r.wrongVi]), [['meo', ['unknown']]]);
   }
-  // Nhiều cặp: vế phải có chữ Nhật nhưng không thuộc câu cũng không đảo.
   const { wrong } = reviewMatchingPairs(pairs, 'buổi sáng, sáng (AM) ↔ 私[わたし]');
   assert.deepEqual(wrong.map((r) => [r.pair.jp, r.wrongVi]), [['buổi sáng, sáng (AM)', ['私[わたし]']]]);
 });
@@ -93,7 +89,6 @@ test('kết quả đại diện gộp lần ghép nhầm của mọi cặp sai �
   ])!;
   assert.equal(merged.targetId, 'a');
   assert.equal(reviewMatchingPairs(pairs, merged.userAnswer).wrong.length, 2);
-  // Một cặp sai hoặc đúng hết: giữ nguyên kết quả đầu tiên cần xem.
   assert.equal(representativeResult([result('a', true), result('b', true)])!.targetId, 'a');
   assert.equal(representativeResult([result('a', false, 'x ↔ y'), result('b', true)])!.userAnswer, 'x ↔ y');
   assert.equal(representativeResult([]), undefined);

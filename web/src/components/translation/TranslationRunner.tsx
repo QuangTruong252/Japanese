@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, Check, Lightbulb, X } from 'lucide-react';
+import { CatalogGate } from '@/components/CatalogGate';
 import { Furigana } from '@/components/Furigana';
 import { JpInput } from '@/components/practice/JpInput';
+import { NextButton } from '@/components/practice/AnswerPanel';
 import { PauseLayer, SessionHeader, SessionShell } from '@/components/practice/SessionFrame';
 import { backHref, CONFIG_HREF } from '@/components/translation/TranslationPrompt';
 import { TranslationPrompt } from '@/components/translation/TranslationPrompt';
@@ -14,6 +16,7 @@ import { TranslationResults } from '@/components/translation/TranslationResults'
 import { TranslationReview } from '@/components/translation/TranslationReview';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { loadTranslation, type TranslationData } from '@/lib/catalogs';
 import { db } from '@/lib/db';
 import { canSubmitJapanese } from '@/lib/jp-input';
 import { translationHint, translationSentence } from '@/lib/translation';
@@ -33,12 +36,15 @@ export function TranslationRunner({ id }: { id: string }) {
           <p role="alert">{result.error || 'Không tìm thấy phiên dịch'}</p>
           <Link href={CONFIG_HREF} className={buttonVariants({ size: 'quiz' })}>Về Dịch phản xạ</Link>
         </div>
-      ) : result.session.completedAt ? <TranslationResults session={result.session} /> : <TranslationSessionView key={id} session={result.session} />}
+      ) : (
+        <CatalogGate load={loadTranslation} scope={result.session.scope}>
+          {(data) => result.session!.completedAt ? <TranslationResults session={result.session!} data={data} /> : <TranslationSessionView key={id} session={result.session!} data={data} />}
+        </CatalogGate>
+      )}
     </SessionShell>
   );
 }
 
-/** Đếm lên từng giây; dừng khi tạm dừng, ẩn tab hoặc khi `running` tắt. */
 function useClock(initial: number, running: boolean) {
   const [seconds, setSeconds] = useState(initial);
   const latest = useRef(initial);
@@ -58,7 +64,7 @@ function useClock(initial: number, running: boolean) {
 
 const CHECKPOINT_MS = 15_000;
 
-function TranslationSessionView({ session }: { session: TranslationSession }) {
+function TranslationSessionView({ session, data }: { session: TranslationSession; data: TranslationData }) {
   const router = useRouter();
   const answer = session.answers[session.index];
   const [paused, setPaused] = useState(false);
@@ -66,19 +72,18 @@ function TranslationSessionView({ session }: { session: TranslationSession }) {
   const [failed, setFailed] = useState<TranslationAction | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Đồng hồ chỉ nằm trong bộ nhớ: ghi định kỳ, và khi tạm dừng, ẩn tab, xong câu hay thoát, để reload không mất thời gian đã trôi.
   const timed = !paused && answer?.status !== 'graded';
   useEffect(() => {
     if (!timed) return;
-    const checkpoint = () => { void updateTranslation(session.id, session.index, { type: 'tick' }, clock.latest.current).catch(() => {}); };
+    const checkpoint = () => { void updateTranslation(session.id, session.index, { type: 'tick' }, clock.latest.current, data.items).catch(() => {}); };
     const onHide = () => { if (document.hidden) checkpoint(); };
     const timer = setInterval(checkpoint, CHECKPOINT_MS);
     document.addEventListener('visibilitychange', onHide);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', onHide); checkpoint(); };
-  }, [timed, session.id, session.index, clock.latest]);
+  }, [timed, session.id, session.index, clock.latest, data.items]);
   const saver = useMemo(
-    () => createTranslationSaver((action) => updateTranslation(session.id, session.index, action, clock.latest.current)),
-    [session.id, session.index, clock.latest],
+    () => createTranslationSaver((action) => updateTranslation(session.id, session.index, action, clock.latest.current, data.items)),
+    [session.id, session.index, clock.latest, data.items],
   );
   const save = useCallback(async (action: TranslationAction) => {
     try {
@@ -92,7 +97,7 @@ function TranslationSessionView({ session }: { session: TranslationSession }) {
   const run = useCallback(async (action: TranslationAction) => {
     if (busy) return;
     setBusy(true);
-    try { await save(action); } catch { /* Thông báo lỗi và nút thử lại nằm ở màn hình. */ }
+    try { await save(action); } catch {  }
     finally { setBusy(false); }
   }, [busy, save]);
 
@@ -112,7 +117,7 @@ function TranslationSessionView({ session }: { session: TranslationSession }) {
       />
       <div className="relative flex min-h-0 flex-1 flex-col">
         {paused && <PauseLayer title="Phiên đang tạm dừng" resumeLabel="Tiếp tục làm bài" onResume={() => setPaused(false)} />}
-        <TranslationQuestion key={`${session.id}:${session.index}`} session={session} paused={paused} busy={busy} run={run} save={save} />
+        <TranslationQuestion key={`${session.id}:${session.index}`} session={session} sentences={data.items} paused={paused} busy={busy} run={run} save={save} />
       </div>
       {failed && (
         <div role="alert" className="flex shrink-0 flex-col gap-2 pb-3 text-sm text-destructive">
@@ -124,15 +129,16 @@ function TranslationSessionView({ session }: { session: TranslationSession }) {
   );
 }
 
-function TranslationQuestion({ session, paused, busy, run, save }: {
+function TranslationQuestion({ session, sentences, paused, busy, run, save }: {
   session: TranslationSession;
+  sentences: TranslationData['items'];
   paused: boolean;
   busy: boolean;
   run: (action: TranslationAction) => Promise<void>;
   save: (action: TranslationAction) => Promise<void>;
 }) {
   const item = session.items[session.index]!;
-  const sentence = translationSentence(item.id)!;
+  const sentence = translationSentence(item.id, sentences)!;
   const direction = item.direction;
   const answer = session.answers[session.index];
   const [input, setInput] = useState(session.input);
@@ -159,7 +165,7 @@ function TranslationQuestion({ session, paused, busy, run, save }: {
             <p className="text-sm text-muted-foreground">{direction === 'jp-vi' ? 'Nhật → Việt' : 'Việt → Nhật'}</p>
             <TranslationPrompt sentence={sentence} direction={direction} />
           </div>
-          {answer ? <TranslationReview sentence={sentence} direction={direction} answer={answer} /> : (
+          {!answer && (
             <>
               {direction === 'vi-jp'
                 ? <JpInput label="Câu của bạn" value={input} onChange={change} onSubmit={submit} disabled={busy} />
@@ -189,23 +195,26 @@ function TranslationQuestion({ session, paused, busy, run, save }: {
           )}
         </div>
       </div>
-      <div inert={paused} className="mx-auto flex w-full max-w-xl shrink-0 flex-col gap-2 bg-background pb-3 pt-2">
-        {!answer ? (
-          <>
-            <Button size="quiz" disabled={!input.trim() || busy} onClick={submit}>Kiểm tra<ArrowRight aria-hidden="true" /></Button>
-            <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'unknown' })}>Chưa biết</Button>
-          </>
-        ) : answer.status === 'reviewing' ? (
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: false })}>Cần ôn</Button>
-            <Button size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: true })}>Đúng ý<Check aria-hidden="true" /></Button>
-          </div>
-        ) : (
-          <Button ref={nextButton} size="quiz" disabled={busy} onClick={() => void run({ type: 'next' })}>
-            {last ? 'Xem kết quả' : 'Câu tiếp'}<ArrowRight aria-hidden="true" />
-          </Button>
-        )}
-      </div>
+      {!answer ? (
+        <div inert={paused} className="mx-auto flex w-full max-w-xl shrink-0 flex-col gap-2 bg-background pb-3 pt-2">
+          <Button size="quiz" disabled={!input.trim() || busy} onClick={submit}>Kiểm tra<ArrowRight aria-hidden="true" /></Button>
+          <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'unknown' })}>Chưa biết</Button>
+        </div>
+      ) : (
+        <div inert={paused} className="contents">
+          <TranslationReview
+            sentence={sentence}
+            direction={direction}
+            answer={answer}
+            footer={answer.status === 'reviewing' ? (
+              <div className="grid shrink-0 grid-cols-2 gap-3">
+                <Button variant="outline" size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: false })}>Cần ôn</Button>
+                <Button size="quiz" disabled={busy} onClick={() => void run({ type: 'confirm', correct: true })}>Đúng ý<Check aria-hidden="true" /></Button>
+              </div>
+            ) : <NextButton ref={nextButton} last={last} disabled={busy} onNext={() => void run({ type: 'next' })} />}
+          />
+        </div>
+      )}
     </>
   );
 }

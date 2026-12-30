@@ -43,9 +43,6 @@ test('loadVocab nạp đúng từ vựng và kiểu dữ liệu', async () => {
 });
 
 const IGNORED_IN_READING = /[「」『』\s　]/gu;
-// Mỗi cách viết của từ là một nhóm phần phải cùng có mặt: `こちらは〜さんです` → [こちらは, さんです];
-// `トイレ（お手洗い）`, `おばあさん／おばあちゃん`, `暑い・熱い` là các cách viết thay thế. Từ đích hiện trong
-// câu ở dạng chia (て形, ない形…) nên động từ và tính từ い chỉ so phần gốc ổn định.
 function exampleTargets(word: VocabWord): string[][] {
   const forms = [stripFurigana(word.word), word.kana];
   if (word.verbForms) {
@@ -82,11 +79,9 @@ test('ví dụ từ vựng khớp furigana, kana và chứa từ đích', async 
       assert.ok(example.jp && example.kana && example.translation.vi.trim(), id);
       const reading = toKanaSentence(example.jp).replace(IGNORED_IN_READING, '');
       assert.doesNotMatch(reading, /[一-鿿㐀-䶿々〆〇ヶ]/u, id);
-      // Chữ số nằm ngoài furigana sẽ bị TTS đọc thừa (`６時[ろくじ]` → `６ろくじ`).
       assert.doesNotMatch(example.kana, /[0-9０-９]/u, `${id}: kana còn chữ số`);
       assert.equal(reading, example.kana.replace(IGNORED_IN_READING, ''), id);
       const written = stripFurigana(example.jp).replace(IGNORED_IN_READING, '');
-      // Câu chỉ dùng một cách viết: không chép ngoặc, ／ hay cả cụm `A・B` từ trường word.
       assert.doesNotMatch(written, /[（）()／]/u, `${id}: câu chép cách viết thay thế`);
       const writtenWord = stripFurigana(word.word).replace(/\[[^\]]*\]/gu, '');
       if (writtenWord.includes('・')) assert.ok(!written.includes(writtenWord), `${id}: câu chép cả cụm ・`);
@@ -100,7 +95,6 @@ test('ví dụ từ vựng khớp furigana, kana và chứa từ đích', async 
   }
 });
 
-// JSON chỉ được cast sang VocabWord, TypeScript không bắt được tên loại từ lệch với union.
 const VOCAB_TYPES = new Set<string>([
   'noun', 'pronoun', 'verb-godan', 'verb-ichidan', 'verb-irregular', 'adjective-i', 'adjective-na',
   'adverb', 'particle', 'expression', 'interrogative', 'counter', 'number', 'conjunction',
@@ -195,7 +189,6 @@ test('parseLessonNumber nhận số bài hợp lệ', () => {
 });
 
 test('parseLessonNumber từ chối mọi tham số không phải số bài có trong app', () => {
-  // `so` không phải số thì notFound(), KHÔNG crash
   for (const raw of ['tra-cuu', 'abc', '', ' ', '0', String(LAST_LESSON + 1), '01', '1.5', '1e1', '-1', '+1', '١']) {
     assert.equal(parseLessonNumber(raw), null, `phải từ chối: "${raw}"`);
   }
@@ -290,7 +283,6 @@ test('memoizeUntilFailure: nguồn lỗi lần đầu, lần hai thành công �
   assert.equal(calls, 2);
 });
 
-/** Ngoặc [..] của furigana phải cân bằng tại mọi điểm cắt: không mark nào bắt đầu hay kết thúc giữa cặp 漢字[かな]. */
 function insideFurigana(jp: string, index: number): boolean {
   return jp.lastIndexOf('[', index - 1) > jp.lastIndexOf(']', index - 1);
 }

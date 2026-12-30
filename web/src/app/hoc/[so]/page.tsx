@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Furigana } from '@/components/Furigana';
-import { GrammarIndex } from '@/components/grammar/GrammarIndex';
+import { GrammarAccordion } from '@/components/grammar/GrammarAccordion';
 import { LessonSetRow } from '@/components/lesson-set/LessonSetRow';
 import { BackLink, BookSpread, PaperCloud, SoftScene } from '@/components/PaperKit';
 import { ShadowingPlayer } from '@/components/audio/ShadowingPlayer';
@@ -91,7 +91,7 @@ export default async function LessonDetailPage({
               grammar={
                 <div className="space-y-3">
                   <p className="text-sm text-muted-foreground">{lesson.grammar.length} mẫu câu</p>
-                  <GrammarIndex lessonNum={lessonNum} points={lesson.grammar} />
+                  <GrammarAccordion lesson={lesson} />
                 </div>
               }
               kanji={

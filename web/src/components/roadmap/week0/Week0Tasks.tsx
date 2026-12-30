@@ -15,10 +15,6 @@ import { WEEK0_LESSONS, taskTitle } from './use-week0';
 
 const vocabHref = (t: Week0Task) => `/hoc/${t.lesson}/tu-vung?chon=${t.targetIds.join(',')}`;
 
-/**
- * Danh sách việc ôn theo kết quả. Học từ mở màn từ vựng với đúng các từ cần ôn; ngữ pháp, đọc kanji và kiểm tra lại mở phiên
- * luyện; nghe hiểu mở Bài tập của bài và người học tự xác nhận. Việc đã xong chỉ hiện trạng thái.
- */
 export function Week0Tasks({ tasks, done, today }: { tasks: readonly Week0Task[]; done: ReadonlyMap<string, Day>; today: Day }) {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
@@ -29,7 +25,6 @@ export function Week0Tasks({ tasks, done, today }: { tasks: readonly Week0Task[]
     if (busy) return;
     setError(null);
     const launched = readWeek0().launches[task.id];
-    // Phiên của chính việc này còn dở thì mở tiếp, không dựng lại.
     if (launched && ownDraft(launched)) { router.push(resumeHref()); return; }
     if (!replace && foreignDraft()) { setConflict(task); return; }
     setConflict(null);

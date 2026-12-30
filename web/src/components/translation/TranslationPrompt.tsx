@@ -6,7 +6,6 @@ import type { TranslationSentence } from '@/lib/translation-data';
 
 export const CONFIG_HREF = '/luyen-tap/dich-cau';
 
-/** Phiên của Bài tập bài N quay về màn đó thay vì màn cấu hình Dịch phản xạ. */
 export const backHref = (session: TranslationSession): string => session.lessonSet ? lessonSetHref(session.lessonSet.lesson) : CONFIG_HREF;
 
 export function TranslationPrompt({ sentence, direction }: { sentence: TranslationSentence; direction: TranslationDirection }) {

@@ -4,14 +4,17 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight } from 'lucide-react';
+import { CatalogError } from '@/components/CatalogGate';
 import { Chip, PageTitle, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { loadTranslation } from '@/lib/catalogs';
 import { db } from '@/lib/db';
 import { loadSettings } from '@/lib/settings';
 import { availableTranslationSentences, TRANSLATION_COUNTS, type TranslationMode } from '@/lib/translation';
 import { createTranslationSession, parseTranslationConfig, TRANSLATION_CONFIG_KEY, type TranslationConfig } from '@/lib/translation-session';
 import { startTranslation } from '@/lib/translation-store';
+import { useCatalog } from '@/lib/use-catalog';
 import { cn } from '@/lib/utils';
 import { AVAILABLE_LESSONS } from '@/lib/lesson-range';
 
@@ -33,8 +36,7 @@ export default function TranslationConfigPage() {
     Promise.resolve().then(() => {
       if (!active) return;
       let saved: TranslationConfig | null = null;
-      try { saved = parseTranslationConfig(window.localStorage.getItem(TRANSLATION_CONFIG_KEY)); } catch { /* Dùng mặc định. */ }
-      // Bài mặc định chỉ lấy từ tiến độ học; chọn ở đây không ghi ngược vào cài đặt.
+      try { saved = parseTranslationConfig(window.localStorage.getItem(TRANSLATION_CONFIG_KEY)); } catch {  }
       setConfig(saved ?? { mode: 'jp-vi', scope: loadSettings().learnedThroughLesson || 1, count: 10 });
     });
     return () => { active = false; };
@@ -43,7 +45,6 @@ export default function TranslationConfigPage() {
   const unfinished = useLiveQuery(async () => {
     try {
       const sessions = await db.translationSessions.orderBy('updatedAt').reverse().toArray();
-      // Phiên dở của Bài tập bài N được nối lại từ màn đó, không phải từ đây.
       return { session: sessions.find((s) => !s.completedAt && !s.lessonSet), error: '' };
     } catch { return { session: undefined, error: 'Không đọc được phiên đã lưu. Hãy tải lại trang.' }; }
   }, []);
@@ -56,17 +57,18 @@ export default function TranslationConfigPage() {
     catch { setError('Chưa lưu được lựa chọn. Hãy thử lại.'); }
   }
 
-  const available = config ? availableTranslationSentences(config.scope).length : 0;
+  const catalog = useCatalog(loadTranslation, config?.scope ?? 1);
+  const available = config && catalog.data ? availableTranslationSentences(config.scope, catalog.data.items).length : 0;
   const count = config ? (config.count === 'all' || config.count > available ? available : config.count) : 0;
   const chosenCount = config && (config.count === 'all' || config.count > available) ? 'all' : config?.count;
   const modeLabel = MODES.find((m) => m.value === config?.mode)?.label;
 
   async function begin() {
-    if (!config || !count || busy) return;
+    if (!config || !count || busy || !catalog.data) return;
     setBusy(true);
     setError('');
     try {
-      const session = await startTranslation(createTranslationSession(config.scope, config.mode, config.count));
+      const session = await startTranslation(createTranslationSession(config.scope, config.mode, config.count, catalog.data));
       router.push(`/luyen-tap/dich-cau/phien?id=${encodeURIComponent(session.id)}`);
     } catch { setError('Không lưu được phiên dịch. Hãy kiểm tra dung lượng và thử lại.'); setBusy(false); }
   }
@@ -102,7 +104,7 @@ export default function TranslationConfigPage() {
               <select id="translation-scope" value={config.scope} className="h-12 w-full rounded-xl border border-border bg-card px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring" onChange={(e) => update({ scope: Number(e.target.value) })}>
                 {AVAILABLE_LESSONS.map((n) => <option key={n} value={n}>Bài {n}</option>)}
               </select>
-              <p className="text-sm text-muted-foreground">{available} câu khả dụng</p>
+              {catalog.error ? <CatalogError retry={catalog.retry} /> : <p className="text-sm text-muted-foreground">{catalog.data ? `${available} câu khả dụng` : 'Đang tải câu…'}</p>}
             </section>
             <section aria-labelledby="translation-count" className="flex flex-col gap-3">
               <h2 id="translation-count" className="text-lg font-semibold">Số câu</h2>

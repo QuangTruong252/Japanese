@@ -21,7 +21,6 @@ const LOCKED: Record<NonNullable<ManualItem['locked']>, string> = {
   fixed: 'Giờ thi cố định, ghi kết quả hoặc vắng',
 };
 
-// Same plan, same id: a retry after a storage failure replays instead of writing twice.
 function fingerprint(value: unknown): string {
   const text = JSON.stringify(value);
   let h = 5381;
@@ -38,7 +37,6 @@ type Props = {
 };
 type Sent = { change: ChangeSet; offered: Calendar; undo: boolean };
 
-/** Chọn việc chưa xếp hoặc việc cũ chưa xong, chọn ngày nhận, xem trước rồi mới ghi. Có hoàn tác. */
 export function ManualRecovery({ calendar, history, initialDay, onApply, onClose }: Props) {
   const uid = useId();
   const items = useMemo(() => manualCandidates(history, calendar), [history, calendar]);
@@ -59,7 +57,6 @@ export function ManualRecovery({ calendar, history, initialDay, onApply, onClose
     .filter(d => d.template.day > calendar.today && d.template.day < calendar.exam)
     .map(d => ({ day: d.template.day, rest: d.template.rest })), [calendar]);
   const restDays = useMemo(() => (useRest ? futureDays.filter(d => d.rest).map(d => d.day) : []), [useRest, futureDays]);
-  // A rest day carries no room unless the learner opens it, in the preview as much as in the write.
   const shown = useMemo(() => ({
     ...calendar,
     days: calendar.days.map(d => (d.template.rest && !restDays.includes(d.template.day) ? { ...d, capacity: 0 } : d)),
@@ -76,7 +73,6 @@ export function ManualRecovery({ calendar, history, initialDay, onApply, onClose
     const moves = preview.value.moves.map(m => ({ ...m, title: title(m.workId) }));
     return { moved: moves.filter(m => m.to), unplaced: moves.filter(m => !m.to) };
   }, [preview]);
-  // Work that leaves a past day for the list of things to handle needs its own agreement.
   const needsKeep = !!view && view.unplaced.some(m => items.some(i => !i.backlog && i.work.day === m.from && i.work.originId === rowOrigin(preview, m.workId)));
 
   async function send(next: Sent, after: () => void) {
@@ -96,7 +92,6 @@ export function ManualRecovery({ calendar, history, initialDay, onApply, onClose
 
   function apply() {
     if (!preview.ok || !preview.value.moves.length) return;
-    // Rebuild with a request id that follows the content, so only an identical plan can replay.
     const change = { ...preview.value, requestId: calendar.requestId + ':m:' + fingerprint(preview.value) };
     const offered = manualOffered(calendar, change, restDays);
     void send({ change, offered, undo: false }, () => setDone({ change, offered }));

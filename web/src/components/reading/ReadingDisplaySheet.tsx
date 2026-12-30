@@ -15,10 +15,6 @@ const VOICE_LABEL = { female: 'Nữ', male: 'Nam' } as const;
 const legend = 'mb-2 text-base font-semibold text-foreground';
 const focus = 'has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring';
 
-/**
- * Cài đặt đọc: chỉ áp vào vùng đọc, không đổi theme hay cài đặt chung. Lưu do nơi gọi lo.
- * Không có lớp phủ và không có câu xem trước: bài đọc phía trên đổi ngay theo cài đặt.
- */
 export function ReadingDisplaySheet({ open, onOpenChange, display, onChange }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -27,7 +23,6 @@ export function ReadingDisplaySheet({ open, onOpenChange, display, onChange }: {
 }) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      {/* Thấp hơn mặc định để bài đọc phía trên còn thấy được khi chỉnh. */}
       <SheetContent className="max-h-[75dvh]">
         <SheetHeader title="Cài đặt đọc" />
         <SheetBody>
@@ -44,7 +39,6 @@ export function ReadingDisplaySheet({ open, onOpenChange, display, onChange }: {
               onChange={(e) => onChange({ ...display, fontStep: Number(e.target.value) as ReadingDisplay['fontStep'] })}
               className="h-11 w-full accent-primary"
             />
-            {/* Năm chấm mốc khớp năm nấc; nằm ngoài thanh trượt nên không đổi hành vi hay a11y của input. */}
             <div className="-mt-3 mb-1 flex justify-between px-2" aria-hidden="true">
               {[1, 2, 3, 4, 5].map((n) => <span key={n} className="size-1.5 rounded-full bg-border" />)}
             </div>

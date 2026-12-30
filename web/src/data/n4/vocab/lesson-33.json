@@ -108,6 +108,14 @@
         "translation": {
           "vi": "Vì bị sốt nên tôi đành bỏ chuyến du lịch."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/giving-up-climbing-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai mệt, bỏ cuộc giữa đường lên núi."
+        }
       }
     },
     {
@@ -177,6 +185,14 @@
         "kana": "やくそくの じかんを まもってください。",
         "translation": {
           "vi": "Hãy đến đúng giờ hẹn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/obeying-red-light-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai đứng chờ đèn đỏ dù đường vắng."
         }
       }
     },
@@ -281,6 +297,14 @@
         "kana": "たなかさんに かいぎの じかんを つたえました。",
         "translation": {
           "vi": "Tôi đã báo giờ họp cho anh Tanaka."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/passing-on-message-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái nhắn lại lời cho đồng nghiệp."
         }
       }
     },
@@ -393,6 +417,14 @@
         "kana": "かちょうは さんじに もどります。",
         "translation": {
           "vi": "Trưởng phòng 3 giờ sẽ quay lại."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/going-back-for-umbrella-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai chạy quay lại cửa hàng lấy chiếc ô bỏ quên."
         }
       }
     },
@@ -508,6 +540,14 @@
         "translation": {
           "vi": "Tôi và em gái học cùng trường."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/identical-twin-cups-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai chiếc tách đỏ giống hệt nhau."
+        }
       }
     },
     {
@@ -620,6 +660,14 @@
         "translation": {
           "vi": "Hạn nộp báo cáo là thứ Sáu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/deadline-calendar-arrow-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lịch có mũi tên chỉ hạn chót."
+        }
       }
     },
     {
@@ -656,6 +704,17 @@
         "translation": {
           "vi": "Ở đây nguy hiểm, xin đừng vào."
         }
+      },
+      "notes": {
+        "vi": "危[あぶ]ない (bài 17) dùng trong lời nói thường ngày, cũng để kêu lên khi sắp gặp nạn. 危険[きけん] trang trọng hơn, hay gặp trên biển báo."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dangerous-road-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đoạn đường nguy hiểm."
+        }
       }
     },
     {
@@ -673,6 +732,14 @@
         "kana": "エレベーターに 「しようきんし」と かいて あります。",
         "translation": {
           "vi": "Trên thang máy ghi \"cấm sử dụng\"."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/out-of-use-machine-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Máy giặt dán chữ X đỏ, không được dùng."
         }
       }
     },
@@ -717,6 +784,14 @@
         "kana": "「じょこう」は ゆっくり いけという いみです。",
         "translation": {
           "vi": "\"徐行\" nghĩa là hãy đi chậm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/driving-slowly-children-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ô tô đi thật chậm qua chỗ có trẻ em."
         }
       }
     },
@@ -814,6 +889,14 @@
         "translation": {
           "vi": "Có thẻ này thì được giảm giá."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/discount-cut-price-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chiếc kéo cắt đôi thẻ giá, giá được giảm."
+        }
       }
     },
     {
@@ -899,7 +982,7 @@
     {
       "id": "douiu",
       "word": "どういう 〜",
-      "kana": "どういう ",
+      "kana": "どういう",
       "meaning": {
         "en": "what kind of ~",
         "vi": "~ như thế nào, ~ gì"
@@ -916,7 +999,7 @@
     {
       "id": "ikura",
       "word": "いくら [〜ても]",
-      "kana": "いくら ",
+      "kana": "いくら",
       "meaning": {
         "en": "however ~, no matter how ~",
         "vi": "dù ~ đến mấy"
@@ -953,7 +1036,7 @@
     {
       "id": "ato",
       "word": "あと 〜",
-      "kana": "あと ",
+      "kana": "あと",
       "meaning": {
         "en": "~ left",
         "vi": "còn ~ nữa"
@@ -1025,6 +1108,14 @@
         "kana": "ばっきんは いちまんえんです。",
         "translation": {
           "vi": "Tiền phạt là 10.000 yên."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parking-fine-ticket-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cảnh sát đưa giấy phạt, tài xế phải nộp tiền."
         }
       }
     },
@@ -1147,7 +1238,7 @@
       "kana": "もっと",
       "meaning": {
         "en": "more",
-        "vi": "hơn nữa"
+        "vi": "hơn (nữa), thêm nữa (về mức độ)"
       },
       "type": "adverb",
       "example": {
@@ -1156,6 +1247,9 @@
         "translation": {
           "vi": "Hãy nói to hơn nữa."
         }
+      },
+      "notes": {
+        "vi": "もっと chỉ mức độ cao hơn: もっと 大[おお]きい. Muốn nối ý \"hơn nữa, lại còn\" thì dùng それに (bài 28)."
       }
     },
     {

@@ -46,13 +46,11 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
-  // Đọc danh sách track của bài này từ IndexedDB
   const audioRecords = useLiveQuery(
     () => db.audioFiles.where('lesson').equals(lessonNum).toArray(),
     [lessonNum]
   );
 
-  // Lấy các state từ Zustand store
   const {
     isPlaying,
     playbackRate,
@@ -73,7 +71,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     'vocab' | 'sentence_patterns' | 'examples' | 'conversation' | null
   >(null);
 
-  // Bản đồ các track có sẵn trong bài
   const availableTracksMap = useMemo(() => {
     const map = new Map<string, AudioFileRecord>();
     if (audioRecords) {
@@ -84,7 +81,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     return map;
   }, [audioRecords]);
 
-  // Suy ra activeType trực tiếp trong render (tránh setState trong useEffect)
   const activeType = useMemo(() => {
     if (!audioRecords || audioRecords.length === 0) return null;
     if (userSelectedType && availableTracksMap.has(userSelectedType)) {
@@ -105,7 +101,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
 
   const activeRecord = activeType ? availableTracksMap.get(activeType) : null;
 
-  // Quản lý tạo và revoke Blob URL cho thẻ <audio>
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -129,7 +124,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     };
   }, [activeRecord]);
 
-  // Chọn track khác
   const handleSelectTrack = useCallback(
     (type: 'vocab' | 'sentence_patterns' | 'examples' | 'conversation') => {
       setUserSelectedType(type);
@@ -142,7 +136,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     [setLoopA, setLoopB, setIsPlaying]
   );
 
-  // Âm lượng theo cài đặt; activeRecord trong deps để áp lại khi thẻ audio vừa được dựng
   const { soundVolume } = useSyncExternalStore(
     subscribeSettings,
     getSettingsSnapshot,
@@ -154,14 +147,12 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     }
   }, [soundVolume, activeRecord]);
 
-  // Cập nhật playbackRate cho thẻ audio
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.playbackRate = playbackRate;
     }
   }, [playbackRate]);
 
-  // Xử lý tua ±10s
   const handleSeekOffset = useCallback(
     (offset: number) => {
       if (audioRef.current && duration > 0) {
@@ -173,7 +164,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     [duration]
   );
 
-  // Play / Pause toggle
   const handleTogglePlay = useCallback(() => {
     if (!audioRef.current || !activeRecord) return;
     if (audioRef.current.paused) {
@@ -183,7 +173,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     }
   }, [activeRecord]);
 
-  // Xử lý mốc lặp A và B
   const handleSetLoopA = useCallback(() => {
     if (!audioRef.current) return;
     const t = audioRef.current.currentTime;
@@ -207,12 +196,10 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     }
   }, [loopA, loopB, duration, setLoopA, setLoopB]);
 
-  // Chuẩn hóa mốc lặp A-B
   const loopPoints = useMemo(() => {
     return normalizeLoopPoints(loopA, loopB, duration);
   }, [loopA, loopB, duration]);
 
-  // Sự kiện timeupdate của audio
   const handleTimeUpdate = () => {
     if (!audioRef.current) return;
     const cur = audioRef.current.currentTime;
@@ -230,7 +217,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     setDuration(audioRef.current.duration || 0);
   };
 
-  // Click vào thanh tiến trình để tua
   const handleProgressBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!progressBarRef.current || !audioRef.current || duration <= 0) return;
     const rect = progressBarRef.current.getBoundingClientRect();
@@ -241,7 +227,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     setCurrentTime(targetTime);
   };
 
-  // Đăng ký phím tắt
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!shouldHandleShadowingKey(e, activeRecord != null)) return;
@@ -298,12 +283,10 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     setShowTranscript,
   ]);
 
-  // Khi đang tải dữ liệu audio từ Dexie
   if (audioRecords === undefined) {
     return <Skeleton className="h-[4.5rem] w-full rounded-xl" />;
   }
 
-  // Khi chưa nạp bất kỳ track nào cho bài này
   if (audioRecords.length === 0) {
     return (
       <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-3">
@@ -329,17 +312,14 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
     );
   }
 
-  // Lấy các track có thật để hiển thị tab
   const availableTrackTypes = TRACK_ORDER.filter((t) => availableTracksMap.has(t.type));
 
-  // Tỉ lệ % tiến độ
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
   const loopAPercent = duration > 0 && loopPoints ? (loopPoints.loopA / duration) * 100 : null;
   const loopBPercent = duration > 0 && loopPoints ? (loopPoints.loopB / duration) * 100 : null;
 
   return (
     <div className="space-y-6">
-      {/* Audio element ẩn */}
       <audio
         ref={audioRef}
         onTimeUpdate={handleTimeUpdate}
@@ -362,7 +342,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
         className="hidden"
       />
 
-      {/* 1. Hàng chọn Track */}
       <div className="flex gap-2 overflow-x-auto pb-1">
         {availableTrackTypes.map((tab) => (
           <Chip
@@ -375,9 +354,7 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
         ))}
       </div>
 
-      {/* 2. Thẻ Trình phát Shadowing (Player Card) */}
       <div className="space-y-6 rounded-xl border border-border bg-card p-4 sm:p-5">
-        {/* Scrubber Tiến trình */}
         <div className="space-y-1.5">
           <div
             ref={progressBarRef}
@@ -390,9 +367,7 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
             aria-valuenow={Math.round(currentTime)}
             aria-valuetext={`${formatTime(currentTime)} trên ${formatTime(duration)}`}
           >
-            {/* Rãnh nền */}
             <div className="w-full h-1.5 rounded-full bg-muted overflow-hidden relative">
-              {/* Dải vùng lặp A-B */}
               {isLoopActive && loopAPercent !== null && loopBPercent !== null && (
                 <div
                   className="absolute top-0 bottom-0 bg-primary/25 rounded-full"
@@ -402,14 +377,12 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
                   }}
                 />
               )}
-              {/* Vạch tiến độ đã phát */}
               <div
                 className="h-full w-full origin-left bg-primary transition-transform duration-75"
                 style={{ transform: `scaleX(${progressPercent / 100})` }}
               />
             </div>
 
-            {/* Mốc A (Pin) */}
             {loopAPercent !== null && (
               <div
                 className="absolute top-0 -translate-x-1/2 flex flex-col items-center pointer-events-none"
@@ -422,7 +395,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
               </div>
             )}
 
-            {/* Mốc B (Pin) */}
             {loopBPercent !== null && (
               <div
                 className="absolute top-0 -translate-x-1/2 flex flex-col items-center pointer-events-none"
@@ -435,21 +407,18 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
               </div>
             )}
 
-            {/* Con trỏ vị trí hiện tại */}
             <div
               className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 size-4 rounded-full bg-primary border-2 border-background shadow-xs pointer-events-none transition-transform group-hover:scale-125"
               style={{ left: `${progressPercent}%` }}
             />
           </div>
 
-          {/* Dòng thời gian */}
           <div className="flex justify-between text-xs font-mono text-muted-foreground tabular-nums">
             <span>{formatTime(currentTime)}</span>
             <span>{formatTime(duration)}</span>
           </div>
         </div>
 
-        {/* Cụm Điều khiển Phát & Tua */}
         <div className="flex items-center justify-center gap-6">
           <Button
             type="button"
@@ -491,7 +460,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
           </Button>
         </div>
 
-        {/* Tốc độ phát */}
         <div className="flex flex-wrap items-center justify-center gap-2">
           {SPEEDS.map((s) => (
             <Chip
@@ -505,7 +473,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
           ))}
         </div>
 
-        {/* Lặp A-B */}
         <div className="flex flex-wrap items-center justify-center gap-2 border-t border-border pt-4">
           <Chip pressed={loopA !== null} onClick={handleSetLoopA}>
             Đặt A
@@ -524,7 +491,6 @@ export function ShadowingPlayer({ lessonNum, examples = [] }: ShadowingPlayerPro
         </div>
       </div>
 
-      {/* 3. Khối Câu ví dụ tham khảo */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">

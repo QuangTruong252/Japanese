@@ -768,6 +768,14 @@
         "translation": {
           "vi": "Đồ đạc chuyển nhà đã được dọn gọn rồi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/tidied-up-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Góc phòng đã được dọn gọn gàng."
+        }
       }
     },
     {
@@ -880,6 +888,14 @@
       "hanviet": "HOÀNH",
       "notes": {
         "vi": "横[よこ] là phía bên hông của bất cứ thứ gì. 隣[となり] dùng cho hai thứ cùng loại nằm cạnh nhau, như hai nhà hay hai người."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cat-beside-box-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con mèo ngồi cạnh chiếc hộp."
+        }
       }
     },
     {
@@ -996,7 +1012,15 @@
           "vi": "Tôi muốn ngắm Trái Đất từ vũ trụ."
         }
       },
-      "hanviet": "VŨ TRỤ"
+      "hanviet": "VŨ TRỤ",
+      "illustration": {
+        "src": "/assets/illustrations/vocab/outer-space-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Phi hành gia lơ lửng giữa các hành tinh."
+        }
+      }
     },
     {
       "id": "sama",

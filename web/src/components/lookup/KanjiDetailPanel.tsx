@@ -12,7 +12,6 @@ import { cn } from '@/lib/utils';
 
 const speakClass = 'size-11 w-11 rounded-full border border-border bg-secondary text-primary hover:bg-accent';
 
-/** Chi tiết một chữ ở trang phải của sách mở (PC): xem nét, âm đọc, từ ghép mà không rời danh sách. */
 export function KanjiDetailPanel({ kanji, tu }: { kanji: KanjiData; tu: string }) {
   const lesson = getKanjiLesson(kanji);
   const strokes = getStrokes(kanji.character);

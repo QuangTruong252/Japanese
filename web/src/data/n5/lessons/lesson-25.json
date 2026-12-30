@@ -91,7 +91,14 @@
           "translation": {
             "en": "If it's cheap, I want to buy a computer.",
             "vi": "Nếu rẻ thì tôi muốn mua máy tính."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "パソコン",
+              "predicate": "買[か]いたいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -211,7 +218,23 @@
           "translation": {
             "en": "When I go back to my country, I'll work at my father's company.",
             "vi": "Về nước rồi, tôi sẽ làm việc ở công ty của bố."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "国[くに]",
+              "predicate": "帰[かえ]ったら"
+            },
+            {
+              "role": "no-noun",
+              "noun": "父[ちち]"
+            },
+            {
+              "role": "de-place",
+              "noun": "会社[かいしゃ]",
+              "predicate": "働[はたら]きます"
+            }
+          ]
         },
         {
           "jp": "駅[えき]に 着[つ]いたら、 電話[でんわ]してください。",
@@ -231,7 +254,14 @@
           "translation": {
             "en": "Please call me when you get to the station.",
             "vi": "Đến ga thì gọi điện cho tôi nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-arrive",
+              "noun": "駅[えき]",
+              "predicate": "着[つ]いたら"
+            }
+          ]
         },
         {
           "jp": "昼[ひる]ごはんを 食[た]べたら、 出[で]かけましょう。",
@@ -366,7 +396,14 @@
           "translation": {
             "en": "I'll go out even if it rains.",
             "vi": "Dù trời mưa tôi vẫn ra ngoài."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "雨[あめ]",
+              "predicate": "降[ふ]っても"
+            }
+          ]
         },
         {
           "jp": "高[たか]くても、 この 辞書[じしょ]を 買[か]います。",
@@ -386,7 +423,14 @@
           "translation": {
             "en": "I'll buy this dictionary even if it's expensive.",
             "vi": "Dù đắt tôi vẫn mua quyển từ điển này."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この 辞書[じしょ]",
+              "predicate": "買[か]います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -504,7 +548,14 @@
           "translation": {
             "en": "If I had a hundred million yen, I'd want to travel to lots of countries.",
             "vi": "Nếu có 100 triệu yên, tôi muốn đi du lịch nhiều nước."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-path",
+              "noun": "いろいろな 国[くに]",
+              "predicate": "旅行[りょこう]したいです"
+            }
+          ]
         },
         {
           "jp": "もし あした 雨[あめ]だったら、 うちに います。",
@@ -542,7 +593,14 @@
           "translation": {
             "en": "If you can't find the way, please call me.",
             "vi": "Nếu không biết đường thì gọi điện cho tôi nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "道[みち]",
+              "predicate": "わからなかったら"
+            }
+          ]
         }
       ],
       "guide": {
@@ -617,7 +675,19 @@
           "translation": {
             "en": "When my wife is ill, I take time off work.",
             "vi": "Khi vợ tôi ốm, tôi nghỉ làm."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "妻[つま]",
+              "predicate": "病気[びょうき]"
+            },
+            {
+              "role": "o-object",
+              "noun": "会社[かいしゃ]",
+              "predicate": "休[やす]みます"
+            }
+          ]
         },
         {
           "jp": "友達[ともだち]が 来[く]るとき、 部屋[へや]を 掃除[そうじ]します。",
@@ -644,7 +714,19 @@
           "translation": {
             "en": "When a friend is coming, I clean my room.",
             "vi": "Lúc bạn sắp đến chơi, tôi dọn phòng."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "友達[ともだち]",
+              "predicate": "来[く]る"
+            },
+            {
+              "role": "o-object",
+              "noun": "部屋[へや]",
+              "predicate": "掃除[そうじ]します"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんが 来[こ]なくても、 パーティーを 始[はじ]めます。",
@@ -671,7 +753,19 @@
           "translation": {
             "en": "Even if Mr. Tanaka doesn't come, we'll start the party.",
             "vi": "Dù anh Tanaka không đến, chúng ta vẫn bắt đầu tiệc."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "田中[たなか]さん",
+              "predicate": "来[こ]なくても"
+            },
+            {
+              "role": "o-object",
+              "noun": "パーティー",
+              "predicate": "始[はじ]めます"
+            }
+          ]
         }
       ],
       "guide": {

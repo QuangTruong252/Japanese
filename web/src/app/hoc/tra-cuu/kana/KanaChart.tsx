@@ -24,7 +24,6 @@ const TABS: { type: KanaType; sample: string; label: string }[] = [
   { type: 'katakana', sample: 'ア', label: 'Katakana' },
 ];
 
-/** Chữ cùng vị trí trong bảng của loại kia, để đổi tab mà panel vẫn giữ đúng âm đang xem. */
 function counterpart(from: KanaType, to: KanaType, kana: string) {
   const source = getKanaGroups(from);
   const target = getKanaGroups(to);
@@ -150,7 +149,6 @@ export function KanaChart({ header }: { header: ReactNode }) {
         ))}
       </TabsList>
 
-      {/* Một panel cho cả hai bảng; `key` dựng lại nó theo tab để liên kết tab–panel luôn đúng. */}
       <TabsPanel key={activeTab} value={activeTab} className="space-y-8 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring">
       {groups.map((group) => {
         const isThreeCol = group.columns.length === 3;

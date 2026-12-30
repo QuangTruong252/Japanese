@@ -66,12 +66,11 @@ test('pickTodaySentence: đổi ngày có thể đổi câu khi có nhiều ví 
   const picked = new Set(
     dates.map((d) => pickTodaySentence(SAMPLE_EXAMPLES, d, 1)?.jp)
   );
-  // Qua 7 ngày liên tiếp với 4 ví dụ, phải chọn được hơn 1 câu khác nhau
   assert.ok(picked.size > 1, 'Cần chọn được các câu khác nhau qua nhiều ngày');
 });
 
 test('getLocalDateKey: định dạng YYYY-MM-DD theo giờ địa phương', () => {
-  const d = new Date(2026, 9, 7); // Tháng 10 là index 9
+  const d = new Date(2026, 9, 7);
   assert.equal(getLocalDateKey(d), '2026-10-07');
 });
 

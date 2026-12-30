@@ -10,16 +10,12 @@ import type { QuestionProps } from './types';
 import { checkReorderAnswer, reorderUserAnswer, targetTypeFromId } from '@/lib/practice';
 import { cn } from '@/lib/utils';
 
-// Chạm để chọn/bỏ; khối từ bay giữa kho và thanh trả lời (shared layout).
-// ponytail: chưa kéo để đổi thứ tự — Reorder của framer-motion chỉ hỗ trợ một hàng,
-// thanh trả lời xuống dòng; thêm khi có cách kéo cho hàng wrap.
 export function QuestionReorder({
   question,
   answered,
   onAnswer,
   paused = false,
 }: QuestionProps) {
-  // Gắn id duy nhất cho từng token để xử lý trường hợp có các từ giống nhau trong câu
   const tokens = useMemo(() => {
     const rawOptions =
       question.options && question.options.length > 0
@@ -75,11 +71,9 @@ export function QuestionReorder({
       if (e.defaultPrevented) return;
       if (e.key !== 'Enter') return;
 
-      // Bỏ qua nếu có dialog/modal đang mở
       if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
 
       const target = e.target as HTMLElement | null;
-      // Ưu tiên hành vi control đang focus: bỏ qua mọi control tương tác
       if (
         target?.closest(
           'button, a, input, textarea, select, [contenteditable="true"], [role="button"]',
@@ -108,7 +102,6 @@ export function QuestionReorder({
     <LazyMotion features={domMax} strict>
     <MotionConfig reducedMotion="user">
     <div className="flex flex-col gap-4">
-      {/* Thanh trả lời: vùng chứa các khối từ đã chọn */}
       <div
         className={cn(
           'flex min-h-20 w-full flex-wrap items-center gap-2 rounded-xl border-2 p-3 transition-colors duration-150',
@@ -129,14 +122,12 @@ export function QuestionReorder({
               disabled={answered}
               onClick={() => handleRemove(token.id)}
             >
-              {/* khối từ tách từ example.jp: vẫn là notation furigana */}
               <Furigana text={token.text} zoomable={false} />
             </PhraseToken>
           ))
         )}
       </div>
 
-      {/* Kho khối: các khối từ chưa dùng và đã dùng (giữ nguyên vị trí) */}
       <div className="flex flex-wrap gap-2">
         {tokens.map((token) => {
           const used = chosenIds.includes(token.id);
@@ -148,14 +139,12 @@ export function QuestionReorder({
               disabled={answered}
               onClick={() => handlePick(token.id)}
             >
-              {/* khối từ tách từ example.jp: vẫn là notation furigana */}
               <Furigana text={token.text} zoomable={false} />
             </PhraseToken>
           );
         })}
       </div>
 
-      {/* Nút kiểm tra */}
       {!answered && (
         <Button
           size="quiz"

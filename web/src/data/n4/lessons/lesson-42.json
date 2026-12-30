@@ -44,7 +44,18 @@
           "translation": {
             "en": "I'm working hard in order to have my own shop.",
             "vi": "Tôi làm việc hết sức để mở cửa hàng riêng."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "自分[じぶん]"
+            },
+            {
+              "role": "o-object",
+              "noun": "店[みせ]",
+              "predicate": "持[も]つ"
+            }
+          ]
         },
         {
           "jp": "論文[ろんぶん]を 書[か]く ために、 資料[しりょう]を 集[あつ]めて います。",
@@ -60,7 +71,19 @@
           "translation": {
             "en": "I'm collecting materials in order to write my thesis.",
             "vi": "Tôi đang gom tài liệu để viết luận văn."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "論文[ろんぶん]",
+              "predicate": "書[か]く"
+            },
+            {
+              "role": "o-object",
+              "noun": "資料[しりょう]",
+              "predicate": "集[あつ]めて います"
+            }
+          ]
         },
         {
           "jp": "世界[せかい]の 平和[へいわ]の ために 働[はたら]きたいです。",
@@ -76,7 +99,18 @@
           "translation": {
             "en": "I want to work for world peace.",
             "vi": "Tôi muốn làm việc vì hòa bình thế giới."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "世界[せかい]"
+            },
+            {
+              "role": "no-link",
+              "noun": "平和[へいわ]",
+              "predicate": "ため"
+            }
+          ]
         }
       ],
       "guide": {
@@ -107,10 +141,10 @@
             }
           },
           {
-            "text": "Đi đâu đó để làm gì, việc nhỏ hằng ngày, thì vẫn dùng 〜に 行[い]きます.",
-            "compare": {
-              "right": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]いに 行[い]きます。",
-              "wrong": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]う ために 行[い]きます。"
+            "text": "Đi đâu để làm việc nhỏ hằng ngày thì nói 〜に 行[い]きます cho gọn.",
+            "example": {
+              "jp": "スーパーへ 牛乳[ぎゅうにゅう]を 買[か]いに 行[い]きます。",
+              "vi": "Tôi đi siêu thị mua sữa."
             }
           }
         ],
@@ -181,7 +215,14 @@
           "translation": {
             "en": "This kettle is used for boiling water.",
             "vi": "Cái ấm này dùng để đun nước."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "お湯[ゆ]",
+              "predicate": "沸[わ]かす"
+            }
+          ]
         },
         {
           "jp": "この ふろしきは 物[もの]を 包[つつ]むのに 便利[べんり]です。",
@@ -197,7 +238,14 @@
           "translation": {
             "en": "This wrapping cloth is handy for wrapping things.",
             "vi": "Khăn vải này tiện để gói đồ."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "物[もの]",
+              "predicate": "包[つつ]む"
+            }
+          ]
         },
         {
           "jp": "この 公園[こうえん]は 散歩[さんぽ]に いいです。",
@@ -213,7 +261,18 @@
           "translation": {
             "en": "This park is good for walks.",
             "vi": "Công viên này hợp để đi dạo."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 公園[こうえん]"
+            },
+            {
+              "role": "ni-suit",
+              "noun": "散歩[さんぽ]",
+              "predicate": "いいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -223,10 +282,10 @@
         ],
         "usage": [
           {
-            "text": "Phần sau chỉ là 使[つか]います hoặc lời nhận xét. Nói mục đích của việc mình làm thì dùng ために.",
+            "text": "Sau のに thường là lời nhận xét, 使[つか]います, かかります… Nói mình làm gì để đạt mục đích thì dùng ために.",
             "compare": {
-              "right": "論文[ろんぶん]を 書[か]く ために、 図書館[としょかん]へ 通[かよ]います。",
-              "wrong": "論文[ろんぶん]を 書[か]くのに、 図書館[としょかん]へ 通[かよ]います。"
+              "right": "自分[じぶん]の 店[みせ]を 持[も]つ ために、 一生懸命[いっしょうけんめい] 働[はたら]いて います。",
+              "wrong": "自分[じぶん]の 店[みせ]を 持[も]つのに、 一生懸命[いっしょうけんめい] 働[はたら]いて います。"
             }
           },
           {
@@ -317,7 +376,13 @@
           "translation": {
             "en": "It takes twenty minutes to walk to the station.",
             "vi": "Đi bộ ra ga mất 20 phút."
-          }
+          },
+          "particles": [
+            {
+              "role": "made-end",
+              "noun": "駅[えき]"
+            }
+          ]
         },
         {
           "jp": "車[くるま]を 直[なお]すのに 五万円[ごまんえん] かかりました。",
@@ -336,7 +401,14 @@
           "translation": {
             "en": "It cost 50,000 yen to repair the car.",
             "vi": "Sửa xe hết 50.000 yên."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "車[くるま]",
+              "predicate": "直[なお]す"
+            }
+          ]
         },
         {
           "jp": "この ベッドを 組[く]み立[た]てるのに 三人[さんにん] 必要[ひつよう]です。",
@@ -355,7 +427,14 @@
           "translation": {
             "en": "It takes three people to assemble this bed.",
             "vi": "Cần 3 người để lắp cái giường này."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この ベッド",
+              "predicate": "組[く]み立[た]てる"
+            }
+          ]
         }
       ],
       "guide": {

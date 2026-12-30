@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
 
-// Để cài lên màn hình chính. Service worker (public/sw.js) chỉ cache ảnh, không phục vụ trang offline.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'MaiPace — Tự học tiếng Nhật',
@@ -10,7 +9,6 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: '/',
     display: 'standalone',
     orientation: 'portrait',
-    // Khớp themeColor sáng trong layout.tsx.
     background_color: '#fbf6ec',
     theme_color: '#fbf6ec',
     icons: [

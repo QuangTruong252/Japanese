@@ -1,12 +1,3 @@
-// From repo root: node artwork/illustrations/tools/batch.mjs <command> <batch.json> [stem ...]
-//   prompts  write <batch>.prompts.md for whoever generates the images (agent or ChatGPT web)
-//   collect  copy missing sources from Codex image_gen output, matched by prompt subject
-//   check    dry run: crops, quality gates and encoded size, writes nothing
-//   export   master PNG + sidecar in artwork/, WebP in web/public; never overwrites published bytes
-//   sheet    review sheet (reference + exported WebPs on ivory and dark) in reports/
-//   link     add exported assets to the learning JSON and mark their sidecars
-// One batch file is the source of truth for a set of assets. Optional stems limit the run.
-// The full prompt lives in each sidecar JSON (not embedded in the PNG master).
 import { readFile, writeFile, access, readdir, stat, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
@@ -23,8 +14,6 @@ const exists = rel => access(abs(rel)).then(() => true, () => false);
 const sharp = createRequire(createRequire(new URL('web/package.json', root)).resolve('next/package.json'))('sharp');
 const sha256 = buf => createHash('sha256').update(buf).digest('hex');
 
-// Export profiles per group (see artwork/illustrations/README.md). Cutouts: subject bbox (alpha >= 8) fitted to INNER, centred in SIZE,
-// so every subject has the same visual size whatever the source margin was.
 const GROUPS = {
   vocab: { kind: 'cutout', role: 'vocabulary-cutout' },
   characters: { kind: 'cutout', role: 'character-avatar' },
@@ -41,17 +30,14 @@ const WEBP = { quality: 82, alphaQuality: 100, effort: 6 };
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 const STEM = /^[a-z0-9]+(?:-[a-z0-9]+)*-v[1-9][0-9]*$/;
 
-// ---------- prompts (single source for every generator) ----------
 const STYLE = `STYLE: match the attached reference image exactly ("paper town"): hand-painted watercolor/gouache with fine dark pencil outlines, soft painted shapes, subtle paper grain only inside the painted shapes; palette of warm ivory/sand, sage/olive green, charcoal, restrained brick red (use true colors where the subject requires). Friendly everyday feeling, not photoreal, not 3D, not flat geometric cartoon.
 People, when present: the male student = short slightly messy dark hair, long-sleeve ivory shirt, charcoal trousers, dark backpack; the woman = dark bob haircut, cream cardigan, brick-red top, charcoal skirt, brown bag. Keep faces and proportions like the reference.
 BACKGROUND: fully TRANSPARENT (real PNG alpha channel). No white, no paper rectangle, no fake checkerboard, no soft background wash, no floor shadow spreading outward, no stray paint specks.
 ABSOLUTELY NO text, letters, Japanese characters, numbers, digits, logos, brand marks, signs with writing, route numbers, labels, captions, watermark or UI anywhere. Signs, screens and destination boards stay blank.`;
-// Job `digits: true` (từ chỉ số, ngày, giờ, tiền): nghĩa của từ chính là con số nên cho phép đúng chữ số SUBJECT nêu; chữ cái vẫn cấm.
 const DIGITS_RULE = 'NO text, letters, Japanese characters, logos, brand marks, labels, captions, watermark or UI anywhere. The ONLY writing allowed is the Arabic numerals that the subject names explicitly, painted large, clean and correct; no other numbers anywhere.';
 const styleFor = job => job.digits ? STYLE.replace(/^ABSOLUTELY NO text.*$/m, DIGITS_RULE) : STYLE;
 const ATLAS_LAYOUT = 'LAYOUT RULES: each illustration is a standalone cutout centered in its own cell and fits inside the central 60% of the cell, with wide EMPTY transparent margins on all four sides; nothing touches another cell or the canvas edge. No grid lines, no cell backgrounds, no frames.';
 const SINGLE_LAYOUT = 'LAYOUT: a single standalone cutout vignette centered, occupying about 70% of the canvas, with wide EMPTY transparent margins on all four sides. Show every person and object completely (full figures including feet); nothing is cropped by or touches the canvas edge.';
-// Avatar nhân vật: chỉ lấy phần đầu và vai, mặt ở chính giữa để cắt tròn trên UI mà không bị lệch hay vướng tay/đồ vật.
 const CHARACTER_LAYOUT = 'LAYOUT: a bust portrait (head and shoulders only), facing forward or slightly turned, with the face centered in the frame so it can be cropped into a circle. No hands visible, no held objects, no background objects, wide EMPTY transparent margins on all four sides; nothing touches the canvas edge.';
 const OPAQUE_STYLE = shape => `Editorial watercolor and gouache illustration, hand-painted Japanese book-illustration feel: delicate dark pencil contours, soft organic painted washes, subtle paper texture, warm ivory paper tones. Palette: cream, warm sand, charcoal gray, muted sage green, warm timber wood, muted brick-red accents. ${shape} composition, FULL-BLEED: the painting fills the whole canvas edge to edge, with NO frame, NO border line, NO mat and NO paper margin around it.
 People, when present: young male student = slightly messy short dark hair, cream long-sleeved shirt, charcoal trousers, black backpack; young woman = chin-length dark bob with bangs, cream cardigan over muted brick-red top, charcoal skirt, small brown shoulder bag.`;
@@ -76,9 +62,7 @@ function singlePrompt(job) {
   return [`Create ONE square 1:1 illustration for a Japanese-learning app's ${appRole}.`, styleFor(job), SINGLE_LAYOUT, `SUBJECT: ${job.subject}`].join('\n\n');
 }
 
-// ---------- batch model ----------
 function load(batch) {
-  // Tự suy ra dataFile cho target nếu chưa khai báo: bài học từ tiền tố lNN- của dialogue, hoặc characters.json cho avatar nhân vật.
   const normalizeTarget = (t, grp) => {
     if (!t || t.dataFile) return;
     const dId = t.dialogue ?? t.id;
@@ -88,7 +72,6 @@ function load(batch) {
   };
   const assets = [];
   for (const job of batch.jobs) {
-    // { "reuse": "vocab/laptop-v1", target, alt }: link an existing asset to one more entry.
     if (job.reuse) {
       const parts = job.reuse.split('/');
       const group = parts.slice(0, -1).join('/');
@@ -133,7 +116,6 @@ function alphaBox(data, { width: W, height: H }) {
   return maxX < 0 ? null : { left: minX, top: minY, width: maxX - minX + 1, height: maxY - minY + 1, edge };
 }
 
-// Builds everything in memory; returns problems instead of throwing so `check` can list them all.
 async function prepare(a, crops) {
   const p = paths(a), profile = GROUPS[a.group], problems = [], warnings = [];
   if (await exists(p.output)) {
@@ -153,7 +135,6 @@ async function prepare(a, crops) {
     source = await sharp(abs(p.file)).extract(crop).png().toBuffer();
   } else source = await readFile(abs(p.file));
   const meta = await sharp(source).metadata();
-  // The master PNG is written unless the source already is that file.
   const masterBuf = p.file === p.master ? null : meta.format === 'png' ? source : await sharp(source).png().toBuffer();
   if (masterBuf && await exists(p.master)) problems.push(`${p.master} already exists`);
 
@@ -199,11 +180,9 @@ async function run(batchRel, stems, fn) {
     if (unknown.length) throw new Error(`Not in batch: ${unknown.join(', ')}`);
     assets = assets.filter(a => stems.includes(a.stem));
   }
-  // Reused assets already exist; only `link` acts on them.
   return fn(batch, fn === commands.link ? assets : assets.filter(a => !a.reused));
 }
 
-// ---------- commands ----------
 async function prompts(batchRel, batch, assets) {
   const jobs = batch.jobs.filter(j => j.cells ? assets.some(a => a.atlas === j) : assets.some(a => a.stem === j.stem));
   const out = [`# Prompt — batch \`${batch.name}\``, '', `Sinh từ \`${batchRel}\` bằng \`batch.mjs prompts\`; sửa batch rồi chạy lại, không sửa file này.`,
@@ -218,8 +197,6 @@ async function prompts(batchRel, batch, assets) {
   console.log(`Wrote ${file}`);
 }
 
-// Codex built-in image_gen keeps every image as ~/.codex/generated_images/<thread>/<item id>.png and
-// logs the prompt in the session rollout, so the coordinator copies sources instead of the worker.
 async function collect(batch, assets) {
   const codex = path.join(os.homedir(), '.codex');
   const norm = s => s.replace(/\s+/g, ' ').trim();
@@ -243,7 +220,6 @@ async function collect(batch, assets) {
   for (const job of batch.jobs.filter(j => !j.reuse && (j.cells ? assets.some(a => a.atlas === j) : assets.some(a => a.stem === j.stem)))) {
     const target = job.cells ? job.master : paths(job).file;
     if (await exists(target)) continue;
-    // The subject lines identify a prompt even if the generator reflowed whitespace.
     const subjects = (job.cells ?? [job]).map(c => norm(c.subject));
     const hits = images.filter(i => subjects.every(s => i.prompt.includes(s)));
     let copied = false;
@@ -302,7 +278,6 @@ async function sheet(batch, assets) {
   const tiles = await Promise.all(files.map(f => sharp(abs(f)).resize(tile - 16, tile - 16, { fit: 'contain', background: CLEAR }).png().toBuffer()));
   const panel = background => sharp({ create: { width: cols * tile, height: rows * tile, channels: 4, background } })
     .composite(tiles.map((input, i) => ({ input, left: (i % cols) * tile + 8, top: Math.floor(i / cols) * tile + 8 }))).png().toBuffer();
-  // Review-only artefact: ivory and near-black stand in for the app's light/dark surfaces.
   const [light, dark] = await Promise.all([panel({ r: 245, g: 239, b: 226, alpha: 1 }), panel({ r: 32, g: 30, b: 28, alpha: 1 })]);
   const file = `artwork/illustrations/reports/${batch.name}-sheet.png`;
   await mkdir(path.dirname(abs(file)), { recursive: true });
@@ -325,7 +300,6 @@ async function link(batch, assets) {
     if (!files.has(dataFile)) {
       const text = await readFile(abs(dataFile), 'utf8');
       const crlf = text.includes('\r\n'), data = JSON.parse(text);
-      // Refuse to reformat a file whose layout JSON.stringify would not reproduce.
       if (JSON.stringify(data, null, 2) + '\n' !== text.replace(/\r\n/g, '\n')) throw new Error(`${dataFile} is not 2-space JSON; refusing to rewrite it`);
       files.set(dataFile, { data, crlf, changed: false });
     }
@@ -364,7 +338,6 @@ async function link(batch, assets) {
           throw new Error(`${a.stem}: ${dataFile} already has ${d.illustration.src}; add a new version deliberately`);
         }
         if (!d.illustration) {
-          // Giữ thứ tự khóa: illustration đặt ngay sau lines
           const { id, title, roles, lines, ...rest } = d;
           f.data.dialogues[dIndex] = { id, title, roles, lines, illustration: ref, ...rest };
           f.changed = true;

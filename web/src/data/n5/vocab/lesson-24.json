@@ -49,7 +49,7 @@
       "kana": "なおす",
       "meaning": {
         "en": "to repair, to correct",
-        "vi": "sửa chữa"
+        "vi": "sửa, chữa [đồ hỏng, lỗi sai]"
       },
       "type": "verb-godan",
       "example": {
@@ -83,6 +83,9 @@
         "alt": {
           "vi": "Người bố đang sửa xe đạp bằng cờ lê."
         }
+      },
+      "notes": {
+        "vi": "直[なお]す là từ thường ngày, dùng cho cả đồ hỏng và lỗi sai. 修理[しゅうり]する (bài 20) dùng cho máy móc, xe cộ."
       }
     },
     {
@@ -257,10 +260,10 @@
       },
       "type": "verb-irregular",
       "example": {
-        "jp": "京都[きょうと]を 案内[あんない]して あげます。",
-        "kana": "きょうとを あんないして あげます。",
+        "jp": "友達[ともだち]に 京都[きょうと]を 案内[あんない]して あげました。",
+        "kana": "ともだちに きょうとを あんないして あげました。",
         "translation": {
-          "vi": "Tôi sẽ hướng dẫn tham quan Kyoto cho bạn."
+          "vi": "Tôi đã dẫn bạn đi tham quan Kyoto."
         }
       },
       "verbGroup": 3,
@@ -340,7 +343,7 @@
       "kana": "おじいさん",
       "meaning": {
         "en": "grandfather, elderly man",
-        "vi": "ông, cụ ông (của người khác)"
+        "vi": "ông (của người khác, hoặc khi gọi ông mình), cụ ông"
       },
       "type": "noun",
       "example": {
@@ -368,7 +371,7 @@
       "kana": "おばあさん",
       "meaning": {
         "en": "grandmother, elderly woman",
-        "vi": "bà, cụ bà (của người khác)"
+        "vi": "bà (của người khác, hoặc khi gọi bà mình), cụ bà"
       },
       "type": "noun",
       "example": {

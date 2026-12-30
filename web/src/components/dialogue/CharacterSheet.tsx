@@ -11,7 +11,6 @@ import { stripFurigana } from '@/lib/japanese';
 import { cn } from '@/lib/utils';
 import type { DialogueRole } from '@/types';
 
-/** Hồ sơ nhân vật chính. `id` null thì đóng; giữ nhân vật cuối để nội dung không mất giữa lúc trượt xuống. */
 export function CharacterSheet({ id, onClose }: { id: string | null; onClose: () => void }) {
   const [shown, setShown] = useState(id);
   if (id && id !== shown) setShown(id);
@@ -19,7 +18,6 @@ export function CharacterSheet({ id, onClose }: { id: string | null; onClose: ()
   if (!shown || !character) return null;
 
   return (
-    // Không phủ, không khóa cuộn: trang phía sau vẫn nhìn rõ; chạm ra ngoài thì đóng.
     <Sheet open={id !== null} modal={false} onOpenChange={(open) => { if (!open) onClose(); }}>
       <SheetContent className="max-h-[90dvh] items-center gap-4 overflow-y-auto p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6">
         <span aria-hidden="true" className="-mt-2 h-1.5 w-12 rounded-full bg-muted" />
@@ -41,7 +39,6 @@ export function CharacterSheet({ id, onClose }: { id: string | null; onClose: ()
   );
 }
 
-/** Avatar vai: nhân vật chính bấm được để mở hồ sơ; vai phụ giữ nguyên như RoleAvatar. Sheet là anh em của nút để sự kiện trong sheet không nổi lên nút. */
 export function ProfileAvatar({ role, size, className }: { role: DialogueRole; size?: 32 | 40 | 48; className?: string }) {
   const [open, setOpen] = useState(false);
   if (getCharacter(role.id)?.kind !== 'main') return <RoleAvatar role={role} size={size} className={className} />;
@@ -51,7 +48,6 @@ export function ProfileAvatar({ role, size, className }: { role: DialogueRole; s
         type="button"
         aria-label={`Xem giới thiệu ${stripFurigana(role.name)}`}
         onClick={() => setOpen(true)}
-        // Vùng chạm nới ra quanh avatar nhỏ (32 px trong bong bóng hội thoại) mà không đổi bố cục.
         className={cn('relative shrink-0 self-start rounded-full outline-none before:absolute before:-inset-1.5 focus-visible:ring-3 focus-visible:ring-ring', className)}
       >
         <RoleAvatar role={role} size={size} />

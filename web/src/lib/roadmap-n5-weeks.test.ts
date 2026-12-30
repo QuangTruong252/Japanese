@@ -6,7 +6,7 @@ import { loadRoadmapSources } from './roadmap-plan-data.ts';
 const loaded = await loadRoadmapSources();
 assert.ok(loaded.ok);
 const { plan } = loaded.value;
-const lessonWeeks = plan.weeks.slice(1, 12); // tuần 2–12, bài 15–25
+const lessonWeeks = plan.weeks.slice(1, 12);
 const sum = (tasks: readonly TaskTemplate[], pick: (t: TaskTemplate) => boolean) =>
   tasks.filter(pick).reduce((n, t) => n + t.minutes, 0);
 const weekTasks = (w: (typeof plan.weeks)[number]) => w.days.flatMap(d => d.tasks);

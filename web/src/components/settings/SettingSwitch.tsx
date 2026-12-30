@@ -2,7 +2,6 @@ import { useId } from 'react';
 import { cn } from '@/lib/utils';
 import { SettingRow } from './SettingRow';
 
-/** Dòng công tắc: nhãn bấm được, nút `role="switch"` cao 44 px để dễ chạm. */
 export function SettingSwitch({
   label,
   hint,

@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { ALL, BACKUP_CATALOGS } from './catalogs-all.ts';
 import { test, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { db } from './db.ts';
@@ -6,8 +7,6 @@ import { createExportData, executeImport, executeWipeAllData, parseAndValidateIm
 import { startComprehension, updateComprehension } from './comprehension-store.ts';
 import type { ComprehensionSession } from './comprehension-session.ts';
 
-// IndexedDB thật (fake-indexeddb): kiểm đường ghi của bảng nghe hiểu qua store, xuất/nhập sao lưu và xóa dữ liệu.
-// Fixture mang dataVersion cũ nên hợp lệ độc lập với nội dung comprehension.json (phiên cũ chỉ kiểm hình dạng).
 const session = (id: string, over: Partial<ComprehensionSession> = {}): ComprehensionSession => ({
   id, lessonSet: { lesson: 2, part: 'comprehension' }, dataVersion: 'cũ', items: ['c02-01', 'c02-02', 'c02-03'],
   answers: [{ choice: 'a', correct: true }, { choice: '12000', correct: false }], index: 2,
@@ -30,8 +29,7 @@ test('store: lưu thật, trả lời qua updateComprehension giữ lần đầu
   const started = await startComprehension({ ...inProgress, answers: [], index: 0 });
   assert.deepEqual(await startComprehension({ ...started, updatedAt: 'x' }), started);
   assert.equal(await db.comprehensionSessions.count(), 1);
-  // Phiên cũ (dataVersion lệch) không nhận thêm câu trả lời.
-  await updateComprehension(started.id, 0, { type: 'answer', choice: 'a' });
+  await updateComprehension(started.id, 0, { type: 'answer', choice: 'a' }, ALL.comprehension);
   assert.deepEqual((await db.comprehensionSessions.get(started.id))!.answers, []);
 });
 
@@ -40,7 +38,7 @@ test('export → parse → replace giữ nguyên items, answers, index, lessonSe
   await db.reviewItems.clear();
   const exported = await createExportData();
   assert.equal(exported.comprehensionSessions.length, 2);
-  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.equal(parsed.data.comprehensionSessions?.length, 2);
 
@@ -92,7 +90,7 @@ test('phiên tự do (không lessonSet, có scope) đi qua xuất/nhập sao lư
   const free = session('free', { lessonSet: undefined, scope: 3 });
   await db.comprehensionSessions.bulkPut([free, finished]);
   const exported = await createExportData();
-  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.equal(parsed.data.comprehensionSessions?.length, 2);
   await executeImport(parsed.data, 'replace');
@@ -101,7 +99,24 @@ test('phiên tự do (không lessonSet, có scope) đi qua xuất/nhập sao lư
   assert.equal(copy.scope, 3);
   assert.deepEqual(copy.items, free.items);
 
-  const orphan = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, comprehensionSessions: [{ ...free, scope: undefined }, finished] }));
+  const orphan = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, comprehensionSessions: [{ ...free, scope: undefined }, finished] }), BACKUP_CATALOGS);
   assert.ok(orphan.ok);
   assert.deepEqual(orphan.data.comprehensionSessions?.map((x) => x.id), ['done']);
+});
+
+test('export → parse → replace/merge giữ nguyên optionOrder', async () => {
+  const ordered = session('ordered', { optionOrder: { 'c02-01': ['b', 'a'], 'c02-02': ['c', 'a', 'b'] } });
+  await db.comprehensionSessions.put(ordered);
+  const exported = await createExportData();
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
+  assert.ok(parsed.ok);
+  assert.deepEqual(parsed.data.comprehensionSessions?.[0]?.optionOrder, ordered.optionOrder);
+
+  await db.comprehensionSessions.clear();
+  await executeImport(parsed.data, 'replace');
+  assert.deepEqual((await db.comprehensionSessions.get('ordered'))?.optionOrder, ordered.optionOrder);
+
+  const progressed = { ...ordered, answers: [...ordered.answers, { choice: 'a', correct: true }], index: 3, completedAt: '2026-11-01T10:10:00.000Z' };
+  await executeImport(parsedOf({ comprehensionSessions: [progressed] }), 'merge');
+  assert.deepEqual((await db.comprehensionSessions.get('ordered'))?.optionOrder, ordered.optionOrder);
 });

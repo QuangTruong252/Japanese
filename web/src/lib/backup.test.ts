@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { ALL, BACKUP_CATALOGS } from './catalogs-all.ts';
 import { test } from 'node:test';
 import Dexie from 'dexie';
 import { AppDatabase, db } from './db.ts';
@@ -28,7 +29,7 @@ import { applyReadingAction, createReadingSession } from './reading-session.ts';
 import { makeDialogueFixture } from './reading.test-helpers.ts';
 import { createLessonDictationSession } from './dictation-session.ts';
 import { createLessonTranslationSession } from './translation-session.ts';
-import { readingForLesson } from './lesson-set.ts';
+import { readingsForLesson } from './lesson-set.ts';
 import { DEFAULT_READING_FILTER } from './reading.ts';
 
 const createMockReviewItem = (overrides?: Partial<ReviewItem>): ReviewItem => ({
@@ -69,7 +70,7 @@ const createMockSession = (overrides?: Partial<PracticeSession>): PracticeSessio
 });
 
 test('parseAndValidateImport: từ chối JSON không hợp lệ', () => {
-  const res = parseAndValidateImport('not-a-json', 'corrupt.json');
+  const res = parseAndValidateImport('not-a-json', BACKUP_CATALOGS, 'corrupt.json');
   assert.equal(res.ok, false);
   if (!res.ok) {
     assert.equal(res.code, 'INVALID_JSON');
@@ -78,12 +79,12 @@ test('parseAndValidateImport: từ chối JSON không hợp lệ', () => {
 
 test('parseAndValidateImport: từ chối file không đúng app hoặc schemaVersion mới hơn', () => {
   const notApp = JSON.stringify({ app: 'other-app', schemaVersion: 1 });
-  const res1 = parseAndValidateImport(notApp);
+  const res1 = parseAndValidateImport(notApp, BACKUP_CATALOGS);
   assert.equal(res1.ok, false);
   if (!res1.ok) assert.equal(res1.code, 'NOT_AN_APP_FILE');
 
   const futureVer = JSON.stringify({ app: 'minna-n5', schemaVersion: 99 });
-  const res2 = parseAndValidateImport(futureVer);
+  const res2 = parseAndValidateImport(futureVer, BACKUP_CATALOGS);
   assert.equal(res2.ok, false);
   if (!res2.ok) assert.equal(res2.code, 'UNSUPPORTED_VERSION');
 });
@@ -97,7 +98,7 @@ test('parseAndValidateImport: nạp thành công và chuyển dueAt string thàn
     practiceSessions: [createMockSession()],
   };
 
-  const res = parseAndValidateImport(JSON.stringify(valid), 'tien-do.json');
+  const res = parseAndValidateImport(JSON.stringify(valid), BACKUP_CATALOGS, 'tien-do.json');
   assert.equal(res.ok, true);
   if (res.ok) {
     assert.equal(res.data.reviewItems.length, 1);
@@ -114,17 +115,17 @@ test('parseAndValidateImport: bỏ qua bản ghi hỏng và đếm số bỏ qua
     app: 'minna-n5',
     reviewItems: [
       createMockReviewItem({ targetId: 'valid-1' }),
-      { targetId: '', targetType: 'invalid-type' }, // Hỏng
-      { targetId: 'corrupt-2', dueAt: 'not-a-date' }, // Hỏng
+      { targetId: '', targetType: 'invalid-type' },
+      { targetId: 'corrupt-2', dueAt: 'not-a-date' },
       createMockReviewItem({ targetId: 'valid-2' }),
     ],
     practiceSessions: [
       createMockSession({ id: 'sess-1' }),
-      { id: '' }, // Hỏng
+      { id: '' },
     ],
   };
 
-  const res = parseAndValidateImport(JSON.stringify(mixed));
+  const res = parseAndValidateImport(JSON.stringify(mixed), BACKUP_CATALOGS);
   assert.equal(res.ok, true);
   if (res.ok) {
     assert.equal(res.data.reviewItems.length, 2);
@@ -155,19 +156,16 @@ test('mergeReviewItems: mục trùng targetId thì bản có updatedAt mới hơ
   ];
 
   const incoming: ReviewItem[] = [
-    // vocab-1 mới hơn existing -> lấy incoming
     createMockReviewItem({
       targetId: 'vocab-1',
       correctCount: 3,
       updatedAt: '2026-09-21T10:00:00.000Z',
     }),
-    // vocab-2 cũ hơn existing -> giữ existing
     createMockReviewItem({
       targetId: 'vocab-2',
       correctCount: 2,
       updatedAt: '2026-09-21T10:00:00.000Z',
     }),
-    // vocab-3 mới hoàn toàn -> thêm vào
     createMockReviewItem({
       targetId: 'vocab-3',
       correctCount: 4,
@@ -243,7 +241,7 @@ test('validateWritingCard: rejects invalid characters, counts, dates and FSRS ca
 test('parseAndValidateImport: accepts writing-only data, skips bad cards and restores dates', () => {
   const res = parseAndValidateImport(JSON.stringify({
     schemaVersion: 1, app: 'minna-n5', writingCards: [createMockWritingCard(), { char: '' }],
-  }));
+  }), BACKUP_CATALOGS);
   assert.ok(res.ok);
   assert.equal(res.data.writingCards?.length, 1);
   assert.equal(res.data.skippedWritingCardsCount, 1);
@@ -254,15 +252,15 @@ test('parseAndValidateImport: accepts writing-only data, skips bad cards and res
 
 test('parseAndValidateImport: old backups omit writingCards; explicit empty arrays stay present', () => {
   const old = { schemaVersion: 1, app: 'minna-n5', reviewItems: [createMockReviewItem()] };
-  const res = parseAndValidateImport(JSON.stringify(old));
+  const res = parseAndValidateImport(JSON.stringify(old), BACKUP_CATALOGS);
   assert.ok(res.ok);
   assert.equal(res.data.writingCards, undefined);
   assert.equal(Object.hasOwn(res.data, 'writingCards'), false);
   assert.equal(res.data.skippedWritingCardsCount, 0);
-  const empty = parseAndValidateImport(JSON.stringify({ ...old, writingCards: [] }));
+  const empty = parseAndValidateImport(JSON.stringify({ ...old, writingCards: [] }), BACKUP_CATALOGS);
   assert.ok(empty.ok);
   assert.deepEqual(empty.data.writingCards, []);
-  const invalid = parseAndValidateImport(JSON.stringify({ schemaVersion: 1, app: 'minna-n5', writingCards: [{}] }));
+  const invalid = parseAndValidateImport(JSON.stringify({ schemaVersion: 1, app: 'minna-n5', writingCards: [{}] }), BACKUP_CATALOGS);
   assert.equal(invalid.ok, false);
   if (!invalid.ok) assert.equal(invalid.code, 'NO_VALID_DATA');
 });
@@ -271,7 +269,7 @@ test('parseAndValidateImport: non-array writingCards are omitted', () => {
   for (const writingCards of [null, {}, 'invalid']) {
     const res = parseAndValidateImport(JSON.stringify({
       schemaVersion: 1, app: 'minna-n5', reviewItems: [createMockReviewItem()], writingCards,
-    }));
+    }), BACKUP_CATALOGS);
     assert.ok(res.ok);
     assert.equal(res.data.writingCards, undefined);
     assert.equal(res.data.skippedWritingCardsCount, 0);
@@ -282,7 +280,7 @@ test('parseAndValidateImport: all-invalid writing cards are omitted without losi
   const res = parseAndValidateImport(JSON.stringify({
     schemaVersion: 1, app: 'minna-n5', reviewItems: [createMockReviewItem()],
     writingCards: [{ char: '' }, { char: 'あい' }],
-  }));
+  }), BACKUP_CATALOGS);
   assert.ok(res.ok);
   assert.equal(res.data.writingCards, undefined);
   assert.equal(res.data.skippedWritingCardsCount, 2);
@@ -316,7 +314,7 @@ test('createExportData: includes writing cards and keeps schemaVersion 1', async
   const data = await createExportData();
   assert.equal(data.schemaVersion, 1);
   assert.deepEqual(data.writingCards, writing);
-  const parsed = parseAndValidateImport(JSON.stringify(data));
+  const parsed = parseAndValidateImport(JSON.stringify(data), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.deepEqual(parsed.data.writingCards, writing);
 });
@@ -399,13 +397,13 @@ for (const mode of ['merge', 'replace'] as const) {
 }
 
 test('dictation backup roundtrip rejects corrupt snapshots and does not erase all-invalid data', () => {
-  const session = createDictationSession('2026-10-27', 10);
+  const session = createDictationSession('2026-10-27', 10, ALL.dictation);
   const payload = { app: 'minna-n5', schemaVersion: 1, dictationSessions: [session] };
-  const parsed = parseAndValidateImport(JSON.stringify(payload));
+  const parsed = parseAndValidateImport(JSON.stringify(payload), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.deepEqual(parsed.data.dictationSessions, [session]);
   const corrupted = { ...session, answers: [{ value: '', correct: true }] };
-  const mixed = parseAndValidateImport(JSON.stringify({ ...payload, reviewItems: [createMockReviewItem()], dictationSessions: [corrupted] }));
+  const mixed = parseAndValidateImport(JSON.stringify({ ...payload, reviewItems: [createMockReviewItem()], dictationSessions: [corrupted] }), BACKUP_CATALOGS);
   assert.ok(mixed.ok);
   assert.equal(mixed.data.dictationSessions, undefined);
   assert.equal(mixed.data.skippedDictationSessionsCount, 1);
@@ -413,7 +411,7 @@ test('dictation backup roundtrip rejects corrupt snapshots and does not erase al
 
 for (const mode of ['merge', 'replace'] as const) {
   test(`dictation ${mode} import stays local and old backup preserves sessions`, async (t) => {
-    const base = createDictationSession('2026-10-27', 10);
+    const base = createDictationSession('2026-10-27', 10, ALL.dictation);
     const progressed = answerDictation(base, 0, base.sentences[0].kana);
     t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<unknown>) => run());
     for (const table of [db.reviewItems, db.practiceSessions, db.writingCards, db.lessonSetResults]) {
@@ -439,30 +437,30 @@ for (const mode of ['merge', 'replace'] as const) {
 }
 
 test('translation backup roundtrip keeps self-confirmed answers, rejects forged automatic ones, and old backups stay readable', () => {
-  const base = createTranslationSession(1, 'jp-vi', 5);
-  const reviewing = applyTranslationAction(base, 0, { type: 'answer', value: 'không phải câu mẫu' });
-  const confirmed = applyTranslationAction(reviewing, 0, { type: 'confirm', correct: true });
+  const base = createTranslationSession(1, 'jp-vi', 5, ALL.translation);
+  const reviewing = applyTranslationAction(base, 0, { type: 'answer', value: 'không phải câu mẫu' }, ALL.translation.items);
+  const confirmed = applyTranslationAction(reviewing, 0, { type: 'confirm', correct: true }, ALL.translation.items);
   const payload = { app: 'minna-n5', schemaVersion: 1, translationSessions: [confirmed] };
-  const parsed = parseAndValidateImport(JSON.stringify(payload));
+  const parsed = parseAndValidateImport(JSON.stringify(payload), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.deepEqual(parsed.data.translationSessions, [confirmed]);
   assert.equal(parsed.data.skippedTranslationSessionsCount, 0);
 
   const forged = { ...confirmed, answers: [{ ...confirmed.answers[0], source: 'automatic' }] };
-  const mixed = parseAndValidateImport(JSON.stringify({ ...payload, reviewItems: [createMockReviewItem()], translationSessions: [forged] }));
+  const mixed = parseAndValidateImport(JSON.stringify({ ...payload, reviewItems: [createMockReviewItem()], translationSessions: [forged] }), BACKUP_CATALOGS);
   assert.ok(mixed.ok);
   assert.equal(mixed.data.translationSessions, undefined);
   assert.equal(mixed.data.skippedTranslationSessionsCount, 1);
 
-  const old = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, reviewItems: [createMockReviewItem()] }));
+  const old = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, reviewItems: [createMockReviewItem()] }), BACKUP_CATALOGS);
   assert.ok(old.ok);
   assert.equal(old.data.translationSessions, undefined);
 });
 
 for (const mode of ['merge', 'replace'] as const) {
   test(`translation ${mode} import never erases local sessions when the backup has none`, async (t) => {
-    const base = createTranslationSession(1, 'vi-jp', 5);
-    const progressed = applyTranslationAction(base, 0, { type: 'unknown' });
+    const base = createTranslationSession(1, 'vi-jp', 5, ALL.translation);
+    const progressed = applyTranslationAction(base, 0, { type: 'unknown' }, ALL.translation.items);
     t.mock.method(db, 'transaction', async (_access: unknown, _tables: unknown, run: () => Promise<unknown>) => run());
     for (const table of [db.reviewItems, db.practiceSessions, db.writingCards, db.dictationSessions, db.lessonSetResults]) {
       t.mock.method(table, 'clear', async () => {});
@@ -505,7 +503,7 @@ test('wipe clears translation sessions and the saved translation config', async 
 
 const readingFixture = await makeDialogueFixture();
 const readingScope = { lesson: 10, minCoverage: 90, maxNewGrammar: 1 };
-const startedReading = () => createReadingSession(readingFixture, readingScope);
+const startedReading = () => createReadingSession(readingFixture, readingScope, ALL.reading);
 const progressedReading = () => {
   const s = startedReading();
   const picked = applyReadingAction(s, { type: 'select', optionId: 'a' }, { revision: 0, questionIndex: 0 }).session;
@@ -525,39 +523,38 @@ test('reading backup roundtrip: xuất có readingSessions, backup cũ thiếu t
   t.mock.method(db.bookmarks, 'toArray', async () => []);
   const exported = await createExportData();
   assert.deepEqual(exported.readingSessions, [session]);
-  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.deepEqual(parsed.data.readingSessions, [session]);
   assert.equal(parsed.data.skippedReadingSessionsCount, 0);
 
   const forged = { ...session, answers: [{ questionId: 'q1', selectedOptionId: 'khong-co' }] };
-  const mixed = parseAndValidateImport(JSON.stringify({ ...exported, readingSessions: [session, forged] }));
+  const mixed = parseAndValidateImport(JSON.stringify({ ...exported, readingSessions: [session, forged] }), BACKUP_CATALOGS);
   assert.ok(mixed.ok);
   assert.deepEqual(mixed.data.readingSessions, [session]);
   assert.equal(mixed.data.skippedReadingSessionsCount, 1);
 
   const badGlossary = { ...session, passage: { ...session.passage, glossary: [{ ...session.passage.glossary[0]!, exampleJp: { bad: true } }, ...session.passage.glossary.slice(1)] } };
-  const typed = parseAndValidateImport(JSON.stringify({ ...exported, readingSessions: [session, badGlossary] }));
+  const typed = parseAndValidateImport(JSON.stringify({ ...exported, readingSessions: [session, badGlossary] }), BACKUP_CATALOGS);
   assert.ok(typed.ok);
   assert.deepEqual([typed.data.readingSessions, typed.data.skippedReadingSessionsCount], [[session], 1]);
 
-  const allBad = parseAndValidateImport(JSON.stringify({ ...exported, readingSessions: [forged] }));
+  const allBad = parseAndValidateImport(JSON.stringify({ ...exported, readingSessions: [forged] }), BACKUP_CATALOGS);
   assert.ok(allBad.ok);
   assert.equal(allBad.data.readingSessions, undefined, 'toàn bản ghi lỗi không được hiểu là yêu cầu xóa');
   assert.equal(allBad.data.skippedReadingSessionsCount, 1);
 
-  const old = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, reviewItems: [createMockReviewItem()] }));
+  const old = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, reviewItems: [createMockReviewItem()] }), BACKUP_CATALOGS);
   assert.ok(old.ok);
   assert.equal(old.data.readingSessions, undefined);
-  const empty = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, reviewItems: [createMockReviewItem()], readingSessions: [] }));
+  const empty = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, reviewItems: [createMockReviewItem()], readingSessions: [] }), BACKUP_CATALOGS);
   assert.ok(empty.ok);
   assert.deepEqual(empty.data.readingSessions, []);
 
-  // Mảng đọc rỗng là ý định xóa; thiếu trường, sai kiểu hoặc toàn bản ghi lỗi vẫn là không có dữ liệu.
   const bare = { app: 'minna-n5', schemaVersion: 1, reviewItems: [], practiceSessions: [] };
-  assert.ok(parseAndValidateImport(JSON.stringify({ ...bare, readingSessions: [] })).ok);
+  assert.ok(parseAndValidateImport(JSON.stringify({ ...bare, readingSessions: [] }), BACKUP_CATALOGS).ok);
   for (const readingSessions of [undefined, null, {}, 'x', [forged]]) {
-    const r = parseAndValidateImport(JSON.stringify({ ...bare, readingSessions }));
+    const r = parseAndValidateImport(JSON.stringify({ ...bare, readingSessions }), BACKUP_CATALOGS);
     assert.ok(!r.ok && r.code === 'NO_VALID_DATA');
   }
 });
@@ -583,14 +580,12 @@ for (const mode of ['merge', 'replace'] as const) {
     await executeImport({ ...data, readingSessions: [] }, mode);
     assert.equal(clear.mock.callCount(), mode === 'replace' ? 1 : 0);
 
-    // Backup chỉ còn mảng đọc rỗng (mọi bảng khác rỗng) vẫn phải qua bước parse rồi xóa bảng khi replace.
-    const emptyOnly = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, readingSessions: [], reviewItems: [], practiceSessions: [] }));
+    const emptyOnly = parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, readingSessions: [], reviewItems: [], practiceSessions: [] }), BACKUP_CATALOGS);
     assert.ok(emptyOnly.ok);
     clear.mock.resetCalls();
     await executeImport(emptyOnly.data, mode);
     assert.equal(clear.mock.callCount(), mode === 'replace' ? 1 : 0);
 
-    // Cùng ID với local nhưng bản chụp khác: merge giữ local và báo trùng; replace thay hẳn.
     const sameId = { ...local, passage: { ...local.passage, titleVi: 'khác' } };
     const fresh = { ...startedReading(), id: 'khac-id' };
     put.mock.resetCalls();
@@ -607,18 +602,18 @@ for (const mode of ['merge', 'replace'] as const) {
 
 test('backup roundtrip giữ lessonSet của phiên luyện tập, nghe, dịch và đọc; lessonSet hỏng chỉ bị bỏ khỏi phiên luyện tập', () => {
   const practice = createMockSession({ lessonSet: { lesson: 3, part: 'grammar' } });
-  const dictation = createLessonDictationSession(3);
-  const translation = createLessonTranslationSession(3);
-  const reading = createReadingSession(readingForLesson(3)!, { lesson: 3, ...DEFAULT_READING_FILTER }, new Date(), { lesson: 3, part: 'reading' });
+  const dictation = createLessonDictationSession(3, ALL.dictation);
+  const translation = createLessonTranslationSession(3, ALL.translation);
+  const reading = createReadingSession(readingsForLesson(3, ALL.reading.items)[0]!, { lesson: 3, ...DEFAULT_READING_FILTER }, ALL.reading, new Date(), { lesson: 3, part: 'reading' });
   const payload = { app: 'minna-n5', schemaVersion: 1, practiceSessions: [practice], dictationSessions: [dictation], translationSessions: [translation], readingSessions: [reading] };
-  const parsed = parseAndValidateImport(JSON.stringify(payload));
+  const parsed = parseAndValidateImport(JSON.stringify(payload), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   assert.deepEqual(parsed.data.practiceSessions, [practice]);
   assert.deepEqual(parsed.data.dictationSessions, [dictation]);
   assert.deepEqual(parsed.data.translationSessions, [translation]);
   assert.deepEqual(parsed.data.readingSessions, [reading]);
 
-  const broken = parseAndValidateImport(JSON.stringify({ ...payload, practiceSessions: [{ ...practice, lessonSet: { lesson: 99, part: 'x' } }] }));
+  const broken = parseAndValidateImport(JSON.stringify({ ...payload, practiceSessions: [{ ...practice, lessonSet: { lesson: 99, part: 'x' } }] }), BACKUP_CATALOGS);
   assert.ok(broken.ok);
   assert.equal(broken.data.practiceSessions.length, 1);
   assert.equal(broken.data.practiceSessions[0]!.lessonSet, undefined);
@@ -629,26 +624,24 @@ test('bookmarks backup: giữ bản hợp lệ, đếm bản lỗi, bỏ qua n�
   const invalid = { id: 'bad', kind: 'unknown', targetId: '', lesson: 99, createdAt: 'bad' };
   const base = { app: 'minna-n5', schemaVersion: 1, reviewItems: [], practiceSessions: [] };
 
-  const mixed = parseAndValidateImport(JSON.stringify({ ...base, bookmarks: [valid, invalid] }));
+  const mixed = parseAndValidateImport(JSON.stringify({ ...base, bookmarks: [valid, invalid] }), BACKUP_CATALOGS);
   assert.ok(mixed.ok);
   assert.deepEqual(mixed.data.bookmarks, [valid]);
   assert.equal(mixed.data.skippedBookmarksCount, 1);
 
-  const allBad = parseAndValidateImport(JSON.stringify({ ...base, reviewItems: [createMockReviewItem()], bookmarks: [invalid] }));
+  const allBad = parseAndValidateImport(JSON.stringify({ ...base, reviewItems: [createMockReviewItem()], bookmarks: [invalid] }), BACKUP_CATALOGS);
   assert.ok(allBad.ok);
   assert.equal(allBad.data.bookmarks, undefined);
   assert.equal(allBad.data.skippedBookmarksCount, 1);
 
-  const empty = parseAndValidateImport(JSON.stringify({ ...base, bookmarks: [] }));
+  const empty = parseAndValidateImport(JSON.stringify({ ...base, bookmarks: [] }), BACKUP_CATALOGS);
   assert.ok(empty.ok);
   assert.deepEqual(empty.data.bookmarks, []);
 });
 
-// ---- Lộ trình: sao lưu, khôi phục và xóa dữ liệu qua IndexedDB thật (fake-indexeddb) ----
 
 const wipeTables = () => Promise.all(db.tables.map((table) => table.clear()));
 const seedRoadmap = (histories: History[]) => db.transaction('rw', roadmapTables(db), () => replaceRoadmap(histories, db));
-// JSON bỏ khóa undefined; so sánh trên bản đã đi qua JSON như file thật.
 const viaJson = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 function sampleHistories(): History[] {
   const week = createFixture('week').history!;
@@ -666,7 +659,7 @@ const roadmapListener = () => {
 const roadmapRows = async () => (await Promise.all(roadmapTables(db).map((table) => table.count()))).reduce((a, b) => a + b, 0);
 const exportJson = async () => JSON.stringify(await createExportData());
 const parsedOf2 = (text: string) => {
-  const parsed = parseAndValidateImport(text);
+  const parsed = parseAndValidateImport(text, BACKUP_CATALOGS);
   assert.ok(parsed.ok, JSON.stringify(parsed));
   return parsed.data;
 };
@@ -830,7 +823,6 @@ test('export đọc dòng ôn tập và bằng chứng Lộ trình từ cùng m�
   await wipeTables();
   const f = createFixture('resume');
   await seedRoadmap([f.history!]);
-  // A second connection stands in for another tab writing while the export is running.
   const other = new AppDatabase();
   const store = createRoadmapStore({ database: other, composeDay: () => ({ ok: false, code: 'unavailable' }) });
   try {
@@ -843,13 +835,11 @@ test('export đọc dòng ôn tập và bằng chứng Lộ trình từ cùng m�
     const read = db.reviewItems.toArray.bind(db.reviewItems);
     let write: ReturnType<typeof store.recordEvidenceInTransaction> | undefined;
     t.mock.method(db.reviewItems, 'toArray', () => {
-      // Started outside the export's zone, like a write from another tab.
       write = Dexie.ignoreTransaction(() => store.recordEvidenceInTransaction(event, vocab.version, async (tx) => {
         await tx.table('reviewItems').put(createMockReviewItem({ targetId: target }));
       }));
       return read();
     });
-    // Without one covering transaction the roadmap read is its own, so let the write land before it.
     const open = db.transaction.bind(db) as (...args: unknown[]) => Promise<unknown>;
     t.mock.method(db, 'transaction', async (...args: unknown[]) => {
       if (!Dexie.currentTransaction && !(args[1] as unknown[]).includes(db.reviewItems)) await write;
@@ -860,7 +850,6 @@ test('export đọc dòng ôn tập và bằng chứng Lộ trình từ cùng m�
     const hasEvidence = exported.roadmap!.histories[0].evidence.some((e) => e.id === event.id);
     const hasReview = exported.reviewItems.some((item) => item.targetId === target);
     assert.equal(hasEvidence, hasReview);
-    // The write did commit afterwards, so a second export carries both.
     t.mock.restoreAll();
     const later = await createExportData();
     assert.ok(later.roadmap!.histories[0].evidence.some((e) => e.id === event.id));
@@ -876,7 +865,6 @@ test('restore gặp lỗi giữa chừng với Lộ trình hợp lệ không là
   await seedRoadmap(local);
   await db.reviewItems.put(createMockReviewItem({ targetId: 'local-only' }));
   const incoming = parsedOf2(await exportJson());
-  // Fail on the last roadmap table written, after clear and most inserts already happened.
   t.mock.method(db.roadmapAssessments, 'bulkAdd', async () => { throw new Error('QuotaExceededError'); });
   await assert.rejects(executeImport({ ...incoming, reviewItems: [createMockReviewItem({ targetId: 'incoming' })] }, 'replace'));
   t.mock.restoreAll();

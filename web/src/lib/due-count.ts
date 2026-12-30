@@ -1,15 +1,6 @@
-/**
- * Một định nghĩa duy nhất cho "đến hạn": `dueAt <= now` — đúng điều kiện hàng đợi ôn thật
- * (`useDueQueue`) dùng để nạp thẻ. Thẻ hẹn lát nữa trong hôm nay chưa vào hàng đợi nên
- * không được cộng vào con số "đến hạn"; chúng có ô riêng. Mục MỚI chưa có lịch nên không
- * bao giờ nằm trong các con số này.
- */
 export interface DueSummary {
-  /** `dueAt <= now`, kể cả quá hạn nhiều ngày. */
   dueNow: number;
-  /** Sau `now` nhưng vẫn trong ngày địa phương hôm nay. */
   laterToday: number;
-  /** Trong ngày địa phương ngày mai. */
   tomorrow: number;
 }
 

@@ -51,15 +51,12 @@ test('resolveInitialPracticeConfig: preset chứa bài/dạng/số câu không h
     savedPreset: {
       lessons: [0, 99, 'invalid'],
       types: ['invalid-type', 123],
-      questionCount: 45, // Không nằm trong [10, 15, 20, 30]
+      questionCount: 45,
     },
     activeLessonNum: 6,
   });
-  // lessons không hợp lệ -> fallback về activeLessonNum
   assert.deepEqual(result.lessons, [6]);
-  // types không hợp lệ -> fallback về đủ 5 dạng bài chuẩn
   assert.deepEqual(result.types, ['mc', 'matching', 'cloze', 'reorder', 'listening']);
-  // questionCount không hợp lệ -> fallback về 15
   assert.equal(result.questionCount, 15);
 });
 
@@ -94,7 +91,6 @@ test('resolveInitialPracticeConfig: typeParam ghi đè loại bài tập từ pr
 });
 
 test('hồi quy review: settings chỉ có theme + preset mặc định (mô phỏng saveSettings({theme})) -> resolveInitialPracticeConfig dùng activeLessonNum', () => {
-  // Mô phỏng trường hợp saveSettings({ theme: 'dark' }) ghi toàn bộ AppSettings với preset mặc định vào storage
   const result = resolveInitialPracticeConfig({
     lessonsParam: null,
     savedPreset: {
@@ -104,7 +100,6 @@ test('hồi quy review: settings chỉ có theme + preset mặc định (mô ph�
     },
     activeLessonNum: 6,
   });
-  // Phải dùng bài đang học (Bài 6) thay vì bị preset mặc định Bài 1 che
   assert.deepEqual(result.lessons, [6]);
   assert.deepEqual(result.types, ['mc', 'matching', 'cloze', 'reorder', 'listening']);
   assert.equal(result.questionCount, 15);
@@ -141,13 +136,9 @@ test('hồi quy review: ?lessons=N vẫn thắng tất cả (kể cả preset đ
 });
 
 test('computeActualQuestionCount: tính đúng số câu thực tế và giới hạn', () => {
-  // Kho có nhiều hơn mức chọn
   assert.equal(computeActualQuestionCount(15, 40), 15);
-  // Kho có ít hơn mức chọn -> lấy số thực
   assert.equal(computeActualQuestionCount(15, 8), 8);
-  // Kho có 0 câu
   assert.equal(computeActualQuestionCount(15, 0), 0);
-  // Giá trị âm hoặc không hợp lệ
   assert.equal(computeActualQuestionCount(0, 10), 0);
   assert.equal(computeActualQuestionCount(10, -5), 0);
 });
@@ -155,14 +146,11 @@ test('computeActualQuestionCount: tính đúng số câu thực tế và giới 
 test('getPracticeStartButtonText: sinh nhãn chính xác theo số câu thực', () => {
   assert.equal(getPracticeStartButtonText(15), 'Bắt đầu 15 câu');
   assert.equal(getPracticeStartButtonText(8), 'Bắt đầu 8 câu');
-  // 0 câu -> "Bắt đầu"
   assert.equal(getPracticeStartButtonText(0), 'Bắt đầu');
-  // Có lý do bị chặn -> "Bắt đầu"
   assert.equal(getPracticeStartButtonText(10, 'Chưa chọn bài nào'), 'Bắt đầu');
 });
 
 test('getPracticeBlockedReason: báo lý do đọc được khi 0 câu hoặc thiếu lựa chọn', () => {
-  // Không chọn bài nào
   assert.match(
     getPracticeBlockedReason({
       selectedLessons: [],
@@ -172,7 +160,6 @@ test('getPracticeBlockedReason: báo lý do đọc được khi 0 câu hoặc th
     /Chưa chọn bài nào/,
   );
 
-  // Không chọn dạng bài nào
   assert.match(
     getPracticeBlockedReason({
       selectedLessons: [1],
@@ -182,7 +169,6 @@ test('getPracticeBlockedReason: báo lý do đọc được khi 0 câu hoặc th
     /Chưa chọn dạng bài nào/,
   );
 
-  // 0 câu khi đã tải xong
   assert.match(
     getPracticeBlockedReason({
       selectedLessons: [1],
@@ -193,7 +179,6 @@ test('getPracticeBlockedReason: báo lý do đọc được khi 0 câu hoặc th
     /Không có câu nào hợp lệ/,
   );
 
-  // Đang tải thì chưa chặn lý do 0 câu
   assert.equal(
     getPracticeBlockedReason({
       selectedLessons: [1],
@@ -204,7 +189,6 @@ test('getPracticeBlockedReason: báo lý do đọc được khi 0 câu hoặc th
     null,
   );
 
-  // Hợp lệ có câu
   assert.equal(
     getPracticeBlockedReason({
       selectedLessons: [1],

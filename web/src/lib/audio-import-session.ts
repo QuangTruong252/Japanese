@@ -12,7 +12,6 @@ export interface ImportResult {
 
 export interface ImportDeps {
   readHashes(): Promise<Record<string, string>>;
-  /** Mở worker, trả hàm dừng đúng worker đó. Tin nhắn/lỗi của worker đi qua hai callback */
   startWorker(
     file: File,
     hashes: Record<string, string>,
@@ -26,9 +25,7 @@ export interface ImportDeps {
   };
   onProgress(msg: Extract<WorkerOutMessage, { type: 'PROGRESS' }>): void;
   onSuccess(result: ImportResult): void;
-  /** Chỉ hiện thông báo lỗi, không đụng trạng thái đang nạp (lỗi hoàn tác có thể đến lúc phiên mới đang chạy) */
   onError(message: string): void;
-  /** Phiên hiện tại đã kết thúc (thành công, lỗi hoặc hủy) */
   onEnd(): void;
 }
 
@@ -36,24 +33,16 @@ interface Session {
   previous: Previous;
   lessons: Set<number>;
   stop?: () => void;
-  // Mọi thao tác DB của phiên nối đuôi nhau; không bao giờ reject
   chain: Promise<void>;
 }
 
 const WRITE_ERROR = 'Không ghi được audio vào bộ nhớ trình duyệt (có thể đã hết dung lượng). Dữ liệu cũ được giữ nguyên.';
 const ROLLBACK_ERROR = 'Không hoàn tác được lần nạp audio trước. Hãy nạp lại gói ZIP.';
 
-/**
- * Điều phối một lần nạp gói audio. Phiên hiện hành là `current`: token được đặt trước mọi await,
- * Hủy/lỗi bỏ token ngay, và mỗi bước bất đồng bộ kiểm token sau khi chờ xong. Mọi lỗi (worker, đọc, ghi)
- * đi vào đúng một đường: dừng worker của phiên → hoàn tác → báo lỗi.
- */
 export function createAudioImportRunner(deps: ImportDeps) {
   let current: Session | null = null;
-  // Hoàn tác của các phiên đã bỏ; phiên mới chờ nó xong để không ghi chồng lên dữ liệu đang được trả lại
   let pendingRollback: Promise<void> = Promise.resolve();
 
-  // Trả kết quả hoàn tác (false = hoàn tác lỗi, onError đã báo)
   const abandon = (s: Session): Promise<boolean> => {
     if (current === s) current = null;
     s.stop?.();
@@ -75,8 +64,6 @@ export function createAudioImportRunner(deps: ImportDeps) {
     return done;
   };
 
-  // UI vẫn bận cho tới khi hoàn tác xong, để Gỡ/Nạp không chạy chồng lên dữ liệu đang được trả lại.
-  // Chỉ phiên bỏ sau cùng được kết thúc UI; nếu đã có phiên mới thì UI thuộc về phiên đó.
   const end = async (rolledBack: Promise<boolean>, message?: string) => {
     if ((await rolledBack) && message) deps.onError(message);
     const latest = pendingRollback;
@@ -121,7 +108,6 @@ export function createAudioImportRunner(deps: ImportDeps) {
     } else if (msg.type === 'BATCH') {
       s.chain = s.chain.then(() => writeBatch(s, msg.tracks));
     } else if (msg.type === 'COMPLETE') {
-      // Chờ các lô đã xếp hàng; nếu có lô lỗi thì phiên đã bị bỏ và nhánh này không chạy
       s.chain = s.chain.then(() => {
         if (current !== s) return;
         current = null;

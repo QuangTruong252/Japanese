@@ -102,7 +102,7 @@
         "ta": "乾[かわ]いた[シャツが〜]",
         "taKana": "かわいた"
       },
-      "hanviet": "CÀN",
+      "hanviet": "CAN",
       "example": {
         "jp": "天気[てんき]が いいので、 シャツが すぐ 乾[かわ]きます。",
         "kana": "てんきが いいので、 シャツが すぐ かわきます。",
@@ -251,6 +251,14 @@
         "translation": {
           "vi": "Thị trấn này ban đêm cũng an toàn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/child-safe-car-seat-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em bé thắt dây an toàn trên ghế ô tô."
+        }
       }
     },
     {
@@ -268,6 +276,14 @@
         "kana": "この コーヒーは こいです。",
         "translation": {
           "vi": "Cà phê này đậm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/strong-dark-tea-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cốc trà đậm màu."
         }
       }
     },
@@ -287,6 +303,14 @@
         "translation": {
           "vi": "Vị nhạt nên tôi cho thêm muối."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/weak-pale-tea-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cốc trà loãng, màu nhạt."
+        }
       }
     },
     {
@@ -304,6 +328,14 @@
         "kana": "あつい じしょは おもいです。",
         "translation": {
           "vi": "Từ điển dày thì nặng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/very-thick-book-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cuốn sách rất dày bên cuốn sổ mỏng."
         }
       }
     },
@@ -323,6 +355,14 @@
         "translation": {
           "vi": "Tôi viết tên bằng bút nét to."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thick-tree-trunk-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người ôm không hết thân cây to."
+        }
       }
     },
     {
@@ -341,6 +381,14 @@
         "translation": {
           "vi": "Hãy buộc sợi dây mảnh vào cái hộp này."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thin-slender-branch-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cành cây nhỏ mảnh kẹp giữa hai ngón tay."
+        }
       }
     },
     {
@@ -358,6 +406,14 @@
         "kana": "やまは くうきが きれいです。",
         "translation": {
           "vi": "Trên núi không khí trong lành."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fresh-air-window-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái trong phòng mở cửa sổ, hít thở không khí trong lành."
         }
       }
     },
@@ -490,7 +546,7 @@
         "en": "~ times",
         "vi": "gấp ~ lần"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "BỘI",
       "example": {
         "jp": "値段[ねだん]が 二倍[にばい]に なりました。",
@@ -703,6 +759,14 @@
         "translation": {
           "vi": "Mùa hè nên tôi cắt tóc ngắn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/short-hair-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Kiểu tóc ngắn."
+        }
       }
     },
     {
@@ -774,6 +838,14 @@
         "translation": {
           "vi": "Em trai tôi không chịu uống thuốc."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cat-refusing-bath-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con mèo vùng vẫy không chịu tắm."
+        }
       }
     },
     {
@@ -842,7 +914,15 @@
         "jp": "安心[あんしん]な 野菜[やさい]を 買[か]いたいです。",
         "kana": "あんしんな やさいを かいたいです。",
         "translation": {
-          "vi": "Tôi muốn mua rau yên tâm về chất lượng."
+          "vi": "Tôi muốn mua loại rau ăn vào thấy yên tâm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/baby-sleeping-safely-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người mẹ yên tâm ôm em bé ngủ."
         }
       }
     },
@@ -893,6 +973,14 @@
         "translation": {
           "vi": "Tôi chia tay bạn ở ga."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parting-of-ways-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người chia tay ở ngã rẽ."
+        }
       }
     },
     {
@@ -903,7 +991,7 @@
         "en": "these",
         "vi": "những cái này"
       },
-      "type": "expression",
+      "type": "pronoun",
       "example": {
         "jp": "これらの 漢字[かんじ]は 全部[ぜんぶ] 習[なら]いました。",
         "kana": "これらの かんじは ぜんぶ ならいました。",

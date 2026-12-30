@@ -6,28 +6,27 @@ import { ChevronRight, X } from 'lucide-react';
 import { CorrectAnswerText, TranscriptCard, useComprehensionLines } from '@/components/comprehension/ComprehensionParts';
 import { Skeleton } from '@/components/ui/skeleton';
 import { buttonVariants } from '@/components/ui/button';
+import type { ComprehensionData } from '@/lib/catalogs';
 import { comprehensionItem } from '@/lib/comprehension';
 import { comprehensionBackHref, comprehensionTally, type ComprehensionSession } from '@/lib/comprehension-session';
 import { stopClip } from '@/lib/audio-clip';
 import { cn } from '@/lib/utils';
 import type { ComprehensionItem } from '@/types/drills';
 
-/** Lời thoại của câu sai; chỉ nạp khi người học mở ra. */
 function WrongTranscript({ item }: { item: ComprehensionItem }) {
   const { lines, failed } = useComprehensionLines(item);
   if (lines) return <TranscriptCard lines={lines} />;
   return failed ? <p role="alert" className="text-sm text-destructive">Không nạp được lời thoại.</p> : <Skeleton className="h-32 w-full rounded-xl" />;
 }
 
-export function ComprehensionResults({ session }: { session: ComprehensionSession }) {
+export function ComprehensionResults({ session, data }: { session: ComprehensionSession; data: ComprehensionData }) {
   const [opened, setOpened] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  // Vào màn kết quả: focus tiêu đề; rời màn (về hub, đóng) thì dừng âm đang phát từ thẻ lời thoại.
   useEffect(() => { heading.current?.focus(); return stopClip; }, []);
   const { correct, total } = comprehensionTally(session);
   const backHref = comprehensionBackHref(session);
   const wrong = session.items
-    .map((id, index) => ({ item: comprehensionItem(id), correct: session.answers[index]?.correct }))
+    .map((id, index) => ({ item: comprehensionItem(id, data.items), correct: session.answers[index]?.correct }))
     .filter((row): row is { item: ComprehensionItem; correct: false } => !!row.item && row.correct === false);
 
   return (

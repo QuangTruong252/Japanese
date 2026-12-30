@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { BACKUP_CATALOGS } from './catalogs-all.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -68,7 +69,7 @@ test('invalid history import is rejected safely; valid snapshots and stable draf
   assert.deepEqual(validateAnswerHistoryEntry(JSON.parse(JSON.stringify(detailed))), JSON.parse(JSON.stringify(detailed)));
   for (const invalid of [{ ...entry, day: '2026-99-99' }, { ...entry, day: '2026-02-30' }, { ...entry, id: 'forged' }, { ...entry, answer: {} }, { ...entry, usedHint: 'false' }]) {
     assert.equal(validateAnswerHistoryEntry(invalid), null);
-    assert.equal(parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, answerHistory: [invalid] })).ok, false);
+    assert.equal(parseAndValidateImport(JSON.stringify({ app: 'minna-n5', schemaVersion: 1, answerHistory: [invalid] }), BACKUP_CATALOGS).ok, false);
   }
   const draft = { version: PRACTICE_DRAFT_VERSION, sessionId: 'stable', questions: [question], currentIndex: 0, results: [], elapsedSec: 0, savedAt: date(1).getTime(), config };
   assert.deepEqual(deserializePracticeDraft(serializePracticeDraft(draft)), draft);
@@ -99,7 +100,7 @@ test('real IndexedDB transaction: idempotent save, rollback, history export/impo
   await savePracticeSession({ ...input, sessionId: 'retry' });
   assert.equal(await db.answerHistory.count(), 2);
   const exported = await createExportData();
-  const parsed = parseAndValidateImport(JSON.stringify(exported));
+  const parsed = parseAndValidateImport(JSON.stringify(exported), BACKUP_CATALOGS);
   assert.ok(parsed.ok);
   await executeImport(parsed.data, 'merge');
   assert.equal(await db.answerHistory.count(), 2);

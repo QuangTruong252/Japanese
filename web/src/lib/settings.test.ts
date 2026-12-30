@@ -155,7 +155,6 @@ test('loadSettings loại bỏ bài/type/count không hợp lệ trong practiceP
     },
   };
   try {
-    // Giá trị hoàn toàn sai -> về mặc định
     store.set(
       'jp:settings',
       JSON.stringify({
@@ -171,7 +170,6 @@ test('loadSettings loại bỏ bài/type/count không hợp lệ trong practiceP
     assert.deepEqual(s.practicePreset.types, ['mc', 'matching', 'cloze', 'reorder', 'listening']);
     assert.equal(s.practicePreset.questionCount, 15);
 
-    // Một phần hợp lệ -> lọc phần hợp lệ và giữ count mặc định
     store.set(
       'jp:settings',
       JSON.stringify({
@@ -201,7 +199,6 @@ test('isDefaultPracticePreset nhận diện chính xác preset trùng hoặc kh�
     }),
     true,
   );
-  // Khác bài học
   assert.equal(
     isDefaultPracticePreset({
       lessons: [2],
@@ -210,7 +207,6 @@ test('isDefaultPracticePreset nhận diện chính xác preset trùng hoặc kh�
     }),
     false,
   );
-  // Khác dạng bài
   assert.equal(
     isDefaultPracticePreset({
       lessons: [1],
@@ -219,7 +215,6 @@ test('isDefaultPracticePreset nhận diện chính xác preset trùng hoặc kh�
     }),
     false,
   );
-  // Khác số câu
   assert.equal(
     isDefaultPracticePreset({
       lessons: [1],
@@ -240,14 +235,11 @@ test('loadSavedPracticePreset trả về null khi chưa có hoặc preset không
     },
   };
   try {
-    // Chưa có settings trong localStorage -> null
     assert.equal(loadSavedPracticePreset(), null);
 
-    // Settings có nhưng không có trường practicePreset -> null
     store.set('jp:settings', JSON.stringify({ theme: 'dark' }));
     assert.equal(loadSavedPracticePreset(), null);
 
-    // Settings có practicePreset nhưng trùng với mặc định -> null
     store.set(
       'jp:settings',
       JSON.stringify({
@@ -256,7 +248,6 @@ test('loadSavedPracticePreset trả về null khi chưa có hoặc preset không
     );
     assert.equal(loadSavedPracticePreset(), null);
 
-    // Có practicePreset đã chỉnh -> trả về preset hợp lệ
     store.set(
       'jp:settings',
       JSON.stringify({
@@ -294,7 +285,6 @@ test('hồi quy: saveSettings({theme}) ghi đầy đủ AppSettings nhưng loadS
     assert.equal(parsed.theme, 'dark');
     assert.ok(parsed.practicePreset !== undefined, 'saveSettings đã ghi cả practicePreset mặc định');
 
-    // Mặc dù practicePreset có trong storage, loadSavedPracticePreset phải trả về null
     assert.equal(loadSavedPracticePreset(), null);
   } finally {
     delete g.window;

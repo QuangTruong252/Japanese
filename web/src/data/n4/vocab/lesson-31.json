@@ -257,6 +257,14 @@
         "translation": {
           "vi": "Tôi đã viết bài luận bằng tiếng Nhật."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/writing-composition-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Em nhỏ cầm bút viết bài văn trên giấy kẻ ô."
+        }
       }
     },
     {
@@ -378,6 +386,14 @@
         "kana": "しきは じゅうじからです。",
         "translation": {
           "vi": "Buổi lễ bắt đầu từ 10 giờ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/formal-ceremony-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Buổi lễ trang trọng, một người cúi chào trên sân khấu."
         }
       }
     },
@@ -553,6 +569,14 @@
         "translation": {
           "vi": "Trên đường đi làm về tôi ghé hiệu sách."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/way-back-home-sunset-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai đi bộ về nhà lúc hoàng hôn."
+        }
       }
     },
     {
@@ -573,6 +597,14 @@
         "kana": "おこさんは なんさいですか。",
         "translation": {
           "vi": "Con anh chị mấy tuổi rồi ạ?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parent-with-child-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bố mẹ và con nhỏ."
         }
       }
     },
@@ -628,6 +660,14 @@
         "kana": "バリの うみは とても きれいです。",
         "translation": {
           "vi": "Biển Bali rất đẹp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/bali-temple-beach-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cổng đền và bãi biển ở Bali."
         }
       }
     },
@@ -727,6 +767,14 @@
         "kana": "かいしゃに のこって、 しごとを しました。",
         "translation": {
           "vi": "Tôi ở lại công ty làm việc."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/last-slice-left-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đĩa bánh chỉ còn lại một miếng."
         }
       }
     },

@@ -21,10 +21,6 @@ export interface PracticeInitialConfig {
   questionCount: number;
 }
 
-/**
- * Phân tích chuỗi query param `lessons` (ví dụ: "1,2,5" hoặc "3").
- * Loại bỏ giá trị không phải số bài có trong app, khử trùng lặp và sắp xếp tăng dần.
- */
 export function parseLessonsParam(param?: string | null): number[] {
   if (!param) return [];
   const parsed = param
@@ -34,12 +30,6 @@ export function parseLessonsParam(param?: string | null): number[] {
   return parsed.length > 0 ? [...new Set(parsed)].sort((a, b) => a - b) : [];
 }
 
-/**
- * Xác định cấu hình luyện tập ban đầu:
- * 1. Bài học: `?lessons=N` thắng; rồi `practicePreset` hợp lệ; rồi bài đang học cục bộ; người mới -> Bài 1.
- * 2. Dạng bài: `?type=T` thắng nếu hợp lệ; rồi `practicePreset.types` hợp lệ; fallback 5 dạng bài chuẩn.
- * 3. Số câu: `practicePreset.questionCount` nếu thuộc [10, 15, 20, 30]; fallback 15.
- */
 export function resolveInitialPracticeConfig(
   options: ResolveInitialPracticeConfigOptions,
 ): PracticeInitialConfig {
@@ -50,7 +40,6 @@ export function resolveInitialPracticeConfig(
   const isDefault = rawPreset ? isDefaultPracticePreset(validatePracticePreset(rawPreset)) : false;
   const usefulPreset = rawPreset && !isDefault ? rawPreset : null;
 
-  // 1. Phân giải danh sách bài học
   let lessons: number[] = [1];
   const fromParam = parseLessonsParam(options.lessonsParam);
 
@@ -73,7 +62,6 @@ export function resolveInitialPracticeConfig(
     lessons = [options.activeLessonNum];
   }
 
-  // 2. Phân giải danh sách dạng bài
   let types: ExerciseType[] = [...VALID_PRACTICE_EXERCISE_TYPES];
   if (
     options.typeParam &&
@@ -89,7 +77,6 @@ export function resolveInitialPracticeConfig(
     }
   }
 
-  // 3. Phân giải số lượng câu hỏi
   let questionCount = 15;
   if (
     usefulPreset &&
@@ -104,10 +91,6 @@ export function resolveInitialPracticeConfig(
   return { lessons, types, questionCount };
 }
 
-/**
- * Tính số câu thực tế tạo được từ cấu hình hiện tại.
- * M = min(questionCount, eligibleCount). Nếu eligibleCount <= 0 thì M = 0.
- */
 export function computeActualQuestionCount(
   requestedCount: number,
   eligibleCount: number,
@@ -116,11 +99,6 @@ export function computeActualQuestionCount(
   return Math.min(requestedCount, eligibleCount);
 }
 
-/**
- * Sinh nhãn cho nút CTA bắt đầu luyện tập.
- * Khi bị chặn hoặc 0 câu -> "Bắt đầu".
- * Khi có câu hợp lệ -> "Bắt đầu M câu".
- */
 export function getPracticeStartButtonText(
   actualCount: number,
   blockedReason?: string | null,
@@ -131,10 +109,6 @@ export function getPracticeStartButtonText(
   return `Bắt đầu ${actualCount} câu`;
 }
 
-/**
- * Xác định lý do bị chặn của phiên luyện tập nếu có.
- * Dùng cho `aria-describedby` và thông báo lỗi đọc được.
- */
 export function getPracticeBlockedReason(options: {
   selectedLessons: number[];
   selectedTypes: ExerciseType[];
@@ -153,10 +127,6 @@ export function getPracticeBlockedReason(options: {
   return null;
 }
 
-/**
- * Định dạng tiêu đề tóm tắt cho card bắt đầu nhanh trên màn đầu.
- * Ví dụ: "Sẵn sàng luyện Bài 3 · 15 câu · 5 dạng bài"
- */
 export function formatPracticeSummaryTitle(
   lessons: number[],
   actualCount: number,

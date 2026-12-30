@@ -1,17 +1,10 @@
 import type { PracticeSession, ReviewItem, TargetType } from '@/types';
 
-/**
- * Số liệu học tập — hàm thuần, nhận mảng trả số.
- * Không đọc Dexie, không gọi Date.now() bên trong: `now` luôn là tham số, nếu không thì
- * không test được. Bảng tin và trang Thống kê dùng chung module này.
- */
 
-/** Nửa đêm giờ ĐỊA PHƯƠNG, không phải UTC */
 export function startOfLocalDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-/** Khóa ngày địa phương dạng YYYY-MM-DD, dùng để gom phiên theo ngày */
 export function localDayKey(date: Date): string {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -19,34 +12,26 @@ export function localDayKey(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
-/** Format ngày ngắn dạng DD/MM */
 export function formatDayShort(date: Date): string {
   const d = String(date.getDate()).padStart(2, '0');
   const m = String(date.getMonth() + 1).padStart(2, '0');
   return `${d}/${m}`;
 }
 
-/** Một phiên thuộc về ngày của createdAt — thời điểm ghi xong */
 const sessionDayKey = (session: PracticeSession): string =>
   localDayKey(new Date(session.createdAt));
 
 export interface StreakResult {
   days: number;
-  /** true khi chuỗi có thể còn dài hơn: ngày cũ nhất trong dữ liệu cũng có phiên */
   truncated: boolean;
 }
 
-/**
- * Chuỗi ngày liên tiếp tính lùi từ hôm nay. Hôm nay chưa học thì vẫn tính từ hôm qua trở về
- * trước — chuỗi chưa đứt cho tới khi hết ngày.
- */
 export function currentStreak(sessions: PracticeSession[], now: Date): StreakResult {
   if (sessions.length === 0) return { days: 0, truncated: false };
 
   const days = new Set(sessions.map(sessionDayKey));
   const cursor = startOfLocalDay(now);
 
-  // Hôm nay chưa học: bắt đầu đếm từ hôm qua, không reset về 0.
   if (!days.has(localDayKey(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
   }
@@ -57,15 +42,12 @@ export function currentStreak(sessions: PracticeSession[], now: Date): StreakRes
     cursor.setDate(cursor.getDate() - 1);
   }
 
-  // Dữ liệu cục bộ có thể bị cắt (chỉ kéo về 90 ngày): nếu ngày cũ nhất đang có
-  // cũng nằm trong chuỗi thì chuỗi thật có thể dài hơn — nói "90+" thay vì "90".
   const oldest = [...days].sort()[0]!;
   const truncated = count > 0 && oldest === localDayKey(new Date(cursor.getTime() + 86400000));
 
   return { days: count, truncated };
 }
 
-/** Tổng số giây học trong một ngày */
 export function secondsOnDay(sessions: PracticeSession[], day: Date): number {
   const key = localDayKey(day);
   return sessions
@@ -73,27 +55,19 @@ export function secondsOnDay(sessions: PracticeSession[], day: Date): number {
     .reduce((sum, s) => sum + (s.durationSeconds || 0), 0);
 }
 
-/** Số phiên học trong một ngày */
 export function sessionCountOnDay(sessions: PracticeSession[], day: Date): number {
   const key = localDayKey(day);
   return sessions.filter((s) => sessionDayKey(s) === key).length;
 }
 
-/** Kiểm tra đã học trong ngày chưa (ít nhất 1 phiên) */
 export function hasStudiedOnDay(sessions: PracticeSession[], day: Date): boolean {
   return sessionCountOnDay(sessions, day) > 0;
 }
 
-/** Tổng số phút học trong một ngày (làm tròn) */
 export function minutesOnDay(sessions: PracticeSession[], day: Date): number {
   return Math.round(secondsOnDay(sessions, day) / 60);
 }
 
-/**
- * Định dạng hiển thị thời lượng học hôm nay.
- * 0 < giây < 60: "Dưới 1 phút"
- * giây >= 60 hoặc = 0: "N phút"
- */
 export function formatStudyTimeToday(seconds: number): string {
   if (seconds > 0 && seconds < 60) {
     return 'Dưới 1 phút';
@@ -108,11 +82,6 @@ export interface SyncBadgeResolution {
   label: string;
 }
 
-/**
- * Xác định nhãn và trạng thái cho SyncBadge.
- * Khi CHƯA đăng nhập: luôn dùng "Chỉ lưu trên máy", không dùng "Chờ đồng bộ (n)".
- * Khi ĐÃ đăng nhập: giữ nguyên ngữ nghĩa đồng bộ hai chiều.
- */
 export function resolveSyncBadgeState({
   pendingCount,
   isLoggedIn,
@@ -141,11 +110,6 @@ export function resolveSyncBadgeState({
 }
 
 
-/**
- * Tỷ lệ đúng trong `days` ngày gần nhất, tính theo TỔNG CÂU chứ không phải trung bình cộng
- * accuracyRate của các phiên — một phiên 2 câu không được cùng trọng số với phiên 30 câu.
- * Trả null khi không có phiên nào: "chưa có dữ liệu" khác "làm sai hết".
- */
 export function accuracyOverDays(
   sessions: PracticeSession[],
   days: number,
@@ -162,10 +126,6 @@ export function accuracyOverDays(
   return Math.round((correct / total) * 100);
 }
 
-/**
- * Đếm số mục từ vựng đã VÀO LỊCH ÔN theo bài — "đã học", không phải "đã thuộc".
- * Đầu vào là mảng primary key của `reviewItems`; hàm thuần, không đọc Dexie.
- */
 export function countLearnedByLesson(targetIds: string[]): Map<number, number> {
   const counts = new Map<number, number>();
   for (const id of targetIds) {
@@ -177,11 +137,6 @@ export function countLearnedByLesson(targetIds: string[]): Map<number, number> {
   return counts;
 }
 
-/**
- * Bài đang học — dùng chung cho Bảng tin và `/hoc`. Bài ≤ `learnedThroughLesson`
- * (người học khai báo đã học) không bao giờ là bài đang học. Ưu tiên bài nhỏ nhất đang học dở,
- * rồi tới bài đầu tiên chưa xong; học xong hết thì về bài cuối.
- */
 export function pickActiveLesson(
   summaries: { number: number; vocabCount: number }[],
   learnedByLesson: Map<number, number>,
@@ -195,7 +150,6 @@ export function pickActiveLesson(
   return (inProgress ?? notDone ?? summaries[summaries.length - 1])?.number ?? 1;
 }
 
-/** Giây trung bình mỗi câu của các phiên đã có (gồm cả đọc phản hồi); không có phiên → null. */
 export function secondsPerQuestion(
   sessions: { durationSeconds: number; totalQuestions: number }[],
 ): number | null {
@@ -220,9 +174,6 @@ export interface DayValue {
   sessionCount?: number;
 }
 
-/**
- * Phút học từng ngày trong cửa sổ `days` ngày gần nhất (tính cả hôm nay).
- */
 export function dailyMinutes(sessions: PracticeSession[], days: number, now: Date): DayValue[] {
   const results: DayValue[] = [];
   const startDay = startOfLocalDay(now);
@@ -250,10 +201,6 @@ export function dailyMinutes(sessions: PracticeSession[], days: number, now: Dat
   return results;
 }
 
-/**
- * Tỷ lệ đúng từng ngày trong cửa sổ `days` ngày gần nhất.
- * Ngày không có phiên có hasData = false, value = 0 (tránh nối đường thẳng qua khoảng trống).
- */
 export function dailyAccuracy(sessions: PracticeSession[], days: number, now: Date): DayValue[] {
   const results: DayValue[] = [];
   const startDay = startOfLocalDay(now);
@@ -285,10 +232,6 @@ export function dailyAccuracy(sessions: PracticeSession[], days: number, now: Da
   return results;
 }
 
-/**
- * Gom số lượng mục theo từng loại mục tiêu.
- * Cố định: vocab, grammar, kanji, particle, listening.
- */
 export function targetsByType(items: ReviewItem[]): Record<TargetType, number> {
   const counts: Record<TargetType, number> = {
     vocab: 0,
@@ -320,34 +263,22 @@ export interface HeatmapWeek {
   days: HeatmapDay[];
 }
 
-/**
- * Lưới lịch nhiệt `weeksCount` tuần gần nhất.
- * Tuần bắt đầu từ Thứ Hai (Monday = 1) và kết thúc ở Chủ Nhật (Sunday = 0).
- * Cấp độ 0: Không học
- * Cấp độ 1: 1-10 phút (kể cả 0 phút nếu có ít nhất 1 phiên)
- * Cấp độ 2: 11-20 phút
- * Cấp độ 3: 21-35 phút
- * Cấp độ 4: > 35 phút
- */
 export function activityHeatmap(
   sessions: PracticeSession[],
   weeksCount: number,
   now: Date,
 ): HeatmapWeek[] {
-  // Tìm Chủ Nhật của tuần hiện tại (kết thúc lưới)
   const today = startOfLocalDay(now);
-  const dayOfWeek = today.getDay(); // 0 = CN, 1 = T2, ..., 6 = T7
+  const dayOfWeek = today.getDay();
   const daysUntilSunday = dayOfWeek === 0 ? 0 : 7 - dayOfWeek;
 
   const endSunday = new Date(today);
   endSunday.setDate(today.getDate() + daysUntilSunday);
 
-  // Đi lùi lại đúng weeksCount tuần (mỗi tuần 7 ngày)
   const totalDays = weeksCount * 7;
   const startMonday = new Date(endSunday);
   startMonday.setDate(endSunday.getDate() - totalDays + 1);
 
-  // Map nhanh các session theo localDayKey
   const sessionMap = new Map<string, PracticeSession[]>();
   for (const s of sessions) {
     const key = sessionDayKey(s);
@@ -371,7 +302,7 @@ export function activityHeatmap(
 
       let level: 0 | 1 | 2 | 3 | 4 = 0;
       if (sCount > 0) {
-        if (mins <= 10) level = 1; // Có học là có tô
+        if (mins <= 10) level = 1;
         else if (mins <= 20) level = 2;
         else if (mins <= 35) level = 3;
         else level = 4;
@@ -416,16 +347,6 @@ export interface StatsEmptyStateResult {
   } | null;
 }
 
-/**
- * Phân biệt trạng thái rỗng của màn Thống kê:
- * - sessions > 0: không rỗng (isEmpty = false)
- * - sessions = 0, chưa có reviewItems và chưa khai báo learnedThroughLesson:
- *   CTA "Bắt đầu Bài 1" -> /hoc/1
- * - sessions = 0, nhưng đã có reviewItems hoặc learnedThroughLesson > 0:
- *   copy nêu thống kê tính từ phiên luyện/ôn;
- *   CTA chính "Ôn tập" nếu có mục đến hạn (dueCount > 0),
- *   ngược lại "Luyện bài N" (/luyen-tap/bai-tap?lessons=N).
- */
 export function resolveStatsEmptyState(input: StatsEmptyStateInput): StatsEmptyStateResult {
   if (input.sessionCount > 0) {
     return {

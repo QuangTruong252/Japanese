@@ -8,7 +8,7 @@ Node 24+, **chỉ dùng pnpm** (11.9.0). Chạy trong `web/`:
 |---|---|
 | `pnpm check` | TypeScript + ESLint. Bắt buộc trước khi báo xong. |
 | `pnpm test` | `node:test` cho `src/lib/*.test.ts`. Khi đổi logic. |
-| `pnpm build` | Khi đổi cấu hình, build hoặc phụ thuộc. Không chạy khi `pnpm dev` đang chạy cùng thư mục. |
+| `pnpm build` | Khi đổi cấu hình, build hoặc phụ thuộc. Ghi luôn danh sách file tải sẵn cho offline. Không chạy khi `pnpm dev` đang chạy cùng thư mục. |
 | `pnpm dev` | Chỉ dev hoặc Điều phối quản lý server theo [quy trình UI QA](workflow/ui-qa.md). |
 
 Máy mới: `node scripts/setup.mjs` ở root (test: `node --test scripts/setup.test.mjs`).
@@ -46,5 +46,5 @@ Máy mới: `node scripts/setup.mjs` ở root (test: `node --test scripts/setup.
 
 - Sửa lỗi ở gốc: tìm mọi nơi gọi hàm trước khi sửa, sửa một lần ở chỗ dùng chung.
 - Dùng lại thứ đã có trong repo trước khi viết mới; không thêm dependency khi brief không cho phép.
-- Comment giải thích *vì sao*, tự đủ nghĩa; không trỏ `SPEC-xx` hay đường dẫn trong `docs/`.
+- Không viết comment (luật 6 của `AGENTS.md`). Cần nói *vì sao* thì đặt tên hàm, hằng số hoặc tên test cho rõ, và để test giữ hành vi đó.
 - Không để code chết: component, export, CSS không còn ai dùng thì xóa trong cùng thay đổi.

@@ -48,7 +48,18 @@
           "translation": {
             "en": "There are two foreign students.",
             "vi": "Có hai sinh viên người nước ngoài."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "外国人[がいこくじん]"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "学生[がくせい]",
+              "predicate": "います"
+            }
+          ]
         },
         {
           "jp": "車[くるま]が 2 台[だい] あります。",
@@ -60,7 +71,14 @@
           "translation": {
             "en": "There are two cars.",
             "vi": "Có hai chiếc ô tô."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-exist",
+              "noun": "車[くるま]",
+              "predicate": "あります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -94,7 +112,7 @@
                 ],
                 [
                   "Số lần",
-                  "1 *回[かい]*、 2 *回[かい]*"
+                  "*一回[いっかい]*、 *二回[にかい]*"
                 ]
               ]
             }
@@ -120,6 +138,9 @@
               "jp": "りんごを いくつ 買[か]いましたか。…みっつ 買[か]いました。",
               "vi": "Bạn mua mấy quả táo? — Tôi mua ba quả."
             }
+          },
+          {
+            "text": "Dễ đọc nhầm: bốn người là 四人[よにん], không phải よんにん. Một lần là 一回[いっかい], không phải いちかい."
           }
         ]
       },
@@ -174,7 +195,14 @@
           "translation": {
             "en": "Five stamps, please.",
             "vi": "Cho tôi 5 con tem."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "切手[きって]",
+              "predicate": "ください"
+            }
+          ]
         },
         {
           "jp": "サンドイッチを ふたつ 買[か]いました。",
@@ -198,7 +226,14 @@
           "translation": {
             "en": "I bought two sandwiches.",
             "vi": "Tôi đã mua hai cái bánh kẹp."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "サンドイッチ",
+              "predicate": "買[か]いました"
+            }
+          ]
         },
         {
           "jp": "兄弟[きょうだい]が 3 人[にん] います。",
@@ -222,7 +257,14 @@
           "translation": {
             "en": "I have three brothers and sisters.",
             "vi": "Tôi có ba anh chị em."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-exist",
+              "noun": "兄弟[きょうだい]",
+              "predicate": "います"
+            }
+          ]
         }
       ],
       "guide": {
@@ -305,7 +347,13 @@
           "translation": {
             "en": "I play tennis once a week.",
             "vi": "Mỗi tuần tôi chơi quần vợt một lần."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-frequency",
+              "noun": "1 週間[しゅうかん]"
+            }
+          ]
         },
         {
           "jp": "1 か月[げつ]に 2 回[かい] 母[はは]に 電話[でんわ]を かけます。",
@@ -328,7 +376,23 @@
           "translation": {
             "en": "I call my mother twice a month.",
             "vi": "Mỗi tháng tôi gọi điện cho mẹ hai lần."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-frequency",
+              "noun": "1 か月[げつ]"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "母[はは]",
+              "predicate": "かけます"
+            },
+            {
+              "role": "o-object",
+              "noun": "電話[でんわ]",
+              "predicate": "かけます"
+            }
+          ]
         },
         {
           "jp": "1 年[ねん]に 1 回[かい] 国[くに]へ 帰[かえ]ります。",
@@ -351,7 +415,18 @@
           "translation": {
             "en": "I go back to my country once a year.",
             "vi": "Mỗi năm tôi về nước một lần."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-frequency",
+              "noun": "1 年[ねん]"
+            },
+            {
+              "role": "e-direction",
+              "noun": "国[くに]",
+              "predicate": "帰[かえ]ります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -420,7 +495,13 @@
           "translation": {
             "en": "How long does it take from Osaka to Tokyo? — About two and a half hours.",
             "vi": "Từ Osaka đến Tokyo mất bao lâu? — Mất khoảng 2 tiếng rưỡi."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-start",
+              "noun": "大阪[おおさか]"
+            }
+          ]
         },
         {
           "jp": "休[やす]みは 日曜日[にちようび]だけです。",
@@ -452,7 +533,19 @@
           "translation": {
             "en": "There are about 20 international students in the class.",
             "vi": "Trong lớp có khoảng 20 du học sinh."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-place",
+              "noun": "クラス",
+              "predicate": "います"
+            },
+            {
+              "role": "ga-exist",
+              "noun": "留学生[りゅうがくせい]",
+              "predicate": "います"
+            }
+          ]
         }
       ],
       "guide": {

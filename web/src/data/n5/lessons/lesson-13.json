@@ -45,7 +45,18 @@
           "translation": {
             "en": "I want friends.",
             "vi": "Tôi muốn có bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "友達[ともだち]",
+              "predicate": "欲[ほ]しいです"
+            }
+          ]
         },
         {
           "jp": "新[あたら]しい パソコンが 欲[ほ]しいです。",
@@ -61,7 +72,14 @@
           "translation": {
             "en": "I want a new computer.",
             "vi": "Tôi muốn có máy tính mới."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "新[あたら]しい パソコン",
+              "predicate": "欲[ほ]しいです"
+            }
+          ]
         },
         {
           "jp": "時間[じかん]が 欲[ほ]しいです。",
@@ -77,7 +95,14 @@
           "translation": {
             "en": "I want more time.",
             "vi": "Tôi muốn có thời gian."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-feeling",
+              "noun": "時間[じかん]",
+              "predicate": "欲[ほ]しいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -188,7 +213,13 @@
           "translation": {
             "en": "I don't want to go anywhere today.",
             "vi": "Hôm nay tôi không muốn đi đâu cả."
-          }
+          },
+          "particles": [
+            {
+              "role": "mo-none",
+              "noun": "どこ[へ]"
+            }
+          ]
         },
         {
           "jp": "週末[しゅうまつ] 何[なに]を したいですか。…海[うみ]で 泳[およ]ぎたいです。",
@@ -214,7 +245,19 @@
           "translation": {
             "en": "What do you want to do this weekend? — I want to swim in the sea.",
             "vi": "Cuối tuần bạn muốn làm gì? — Tôi muốn bơi ở biển."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "何[なに]",
+              "predicate": "したいです"
+            },
+            {
+              "role": "de-place",
+              "noun": "海[うみ]",
+              "predicate": "泳[およ]ぎたいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -324,7 +367,19 @@
           "translation": {
             "en": "I'm going to Kobe to eat Indian food.",
             "vi": "Tôi đi Kobe để ăn món ăn Ấn Độ."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "神戸[こうべ]",
+              "predicate": "行[い]きます"
+            },
+            {
+              "role": "o-object",
+              "noun": "インド 料理[りょうり]",
+              "predicate": "食[た]べに"
+            }
+          ]
         },
         {
           "jp": "日本[にほん]へ 美術[びじゅつ]の 勉強[べんきょう]に 来[き]ました。",
@@ -350,7 +405,23 @@
           "translation": {
             "en": "I came to Japan to study fine art.",
             "vi": "Tôi đến Nhật Bản để học mỹ thuật."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "日本[にほん]",
+              "predicate": "来[き]ました"
+            },
+            {
+              "role": "no-noun",
+              "noun": "美術[びじゅつ]"
+            },
+            {
+              "role": "ni-purpose",
+              "noun": "勉強[べんきょう]",
+              "predicate": "来[き]ました"
+            }
+          ]
         },
         {
           "jp": "プールへ 泳[およ]ぎに 行[い]きます。",
@@ -373,7 +444,14 @@
           "translation": {
             "en": "I'm going to the pool to swim.",
             "vi": "Tôi đi hồ bơi để bơi."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "プール",
+              "predicate": "行[い]きます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -411,6 +489,13 @@
             "example": {
               "jp": "デパートへ 買[か]い物[もの]に 行[い]きます。",
               "vi": "Tôi đi cửa hàng bách hóa để mua sắm."
+            }
+          },
+          {
+            "text": "Với 日本語[にほんご]を 勉強[べんきょう]します, bỏ します và đổi を thành の rồi thêm に.",
+            "compare": {
+              "right": "日本語[にほんご]の 勉強[べんきょう]に 来[き]ました。",
+              "wrong": "日本語[にほんご]を 勉強[べんきょう]に 来[き]ました。"
             }
           },
           {
@@ -465,7 +550,14 @@
           "translation": {
             "en": "Did you go anywhere over the winter holidays? — Yes, I went to Hokkaido.",
             "vi": "Kỳ nghỉ đông bạn có đi đâu không? — Có, tôi đi Hokkaido."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "北海道[ほっかいどう]",
+              "predicate": "行[い]きました"
+            }
+          ]
         },
         {
           "jp": "のどが 渇[かわ]きました。 何[なに]か 飲[の]みたいです。",
@@ -593,7 +685,17 @@
           "translation": {
             "en": "What does your husband do? — He's a doctor.",
             "vi": "Chồng chị làm nghề gì ạ? — Anh ấy là bác sĩ."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "ご 主人[しゅじん]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "お 仕事[しごと]"
+            }
+          ]
         },
         {
           "jp": "ご 家族[かぞく]は お 元気[げんき]ですか。…ええ、 元気[げんき]です。",
@@ -609,7 +711,13 @@
           "translation": {
             "en": "Is your family well? — Yes, they are.",
             "vi": "Gia đình bạn có khỏe không? — Vâng, mọi người khỏe."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ご 家族[かぞく]"
+            }
+          ]
         }
       ],
       "guide": {

@@ -1,23 +1,12 @@
-import source from '../data/n5/reading.json' with { type: 'json' };
 import type { ReadingCoverageBucket, ReadingPassage } from '../types/reading.ts';
 import { formatOptionalBrackets, parseFurigana, stripFurigana } from './japanese.ts';
 import { isLessonNumber } from './lesson-range.ts';
-
-export const READING_DATA_VERSION: number = source.version;
-
-// Chỉ tập bài đã duyệt được đóng gói; coverage và glossary đã tính sẵn khi build dữ liệu, không dò chuỗi lúc chạy.
-export const READING_PASSAGES: ReadingPassage[] = source.passages as unknown as ReadingPassage[];
-
-const PASSAGE_BY_ID = new Map(READING_PASSAGES.map((passage) => [passage.id, passage]));
-
-export const readingPassage = (id: string): ReadingPassage | undefined => PASSAGE_BY_ID.get(id);
 
 const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
 const isLesson = isLessonNumber;
 const isTimestamp = (v: unknown) => typeof v === 'string' && Number.isFinite(Date.parse(v));
 
-/** Câu sau chuẩn hóa mà anchor trỏ vào, cùng các khoảng chữ gốc của ruby (không được cắt giữa). */
 function anchorSpace(jp: string): { text: string; rubyRanges: [number, number][] } {
   const rubyRanges: [number, number][] = [];
   let offset = 0;
@@ -40,14 +29,12 @@ function validIllustration(v: unknown): boolean {
     isObject(v.alt) && isText(v.alt.vi);
 }
 
-/** `<bài>:<id>` → bài; `external:*` hoặc dạng lạ → null (luôn tính là mới). */
 export function grammarLesson(id: string): number | null {
   const match = /^(\d{1,2}):.+$/u.exec(id);
   const lesson = match ? Number(match[1]) : null;
   return lesson !== null && isLesson(lesson) ? lesson : null;
 }
 
-/** Tính lại coverage từ các loại đã duyệt: dùng chung cho script build và kiểm tra. */
 export function computeReadingCoverage(passage: Pick<ReadingPassage, 'vocabUsed' | 'grammarUsed'>) {
   const bucket = (lessons: (number | null)[]): ReadingCoverageBucket => {
     const byLesson: Record<string, number> = {};
@@ -73,11 +60,9 @@ const sameBucket = (a: unknown, b: ReadingCoverageBucket) => {
 };
 
 export interface ReadingValidationContext {
-  /** `lesson:wordId` của mọi từ vựng N5; có thì `ref`/`vocabRef` phải nằm trong tập. */
   vocabIds?: ReadonlySet<string>;
 }
 
-/** Trả danh sách lỗi (rỗng = hợp lệ). Không ném lỗi nên dùng được cho test, build và kiểm tra sao lưu. */
 export function validateReadingPassage(raw: unknown, context: ReadingValidationContext = {}): string[] {
   if (!isObject(raw)) return ['bài không phải object'];
   const errors: string[] = [];
@@ -152,7 +137,6 @@ export function validateReadingPassage(raw: unknown, context: ReadingValidationC
     if (g.illustration !== undefined && !validIllustration(g.illustration)) fail(`glossary ${g.id}: illustration không hợp lệ`);
     if (g.vocabRef !== undefined) {
       const ref = g.vocabRef;
-      // Tên riêng và ngữ pháp không vào lịch ôn nên không có vocabRef.
       if (g.kind !== 'word' || !isObject(ref) || !isLesson(ref.lesson) || !isText(ref.wordId)) fail(`glossary ${g.id}: vocabRef không hợp lệ`);
       else if (context.vocabIds && !context.vocabIds.has(`${ref.lesson}:${ref.wordId}`)) fail(`glossary ${g.id}: vocabRef không có trong từ vựng`);
     }
@@ -188,7 +172,6 @@ export function validateReadingPassage(raw: unknown, context: ReadingValidationC
     if (!glossaryIds.has(use.glossaryId)) fail(`grammarUsed ${use.id}: glossaryId không có`);
     else if (nameIds.has(use.glossaryId)) fail(`grammarUsed ${use.id}: glossaryId là tên riêng, không tính coverage`);
   }
-  // Mỗi loại đã duyệt có glossary (kiểm ở trên) và mỗi mục glossary (trừ tên riêng) thuộc một loại đã duyệt.
   const used = new Set([...vocabUsed, ...grammarUsed].map((u) => (isObject(u) ? u.glossaryId : undefined)));
   for (const gid of glossaryIds) if (!nameIds.has(gid) && !used.has(gid)) fail(`glossary ${gid} không thuộc vocabUsed/grammarUsed`);
 
@@ -220,7 +203,6 @@ export function validateReadingPassage(raw: unknown, context: ReadingValidationC
       ![1, 2, 3, 4, 5].every((n) => layerNumbers.filter((x) => x === n).length === 1)) {
     fail('review phải ghi đúng một kết quả cho mỗi lớp 1–5 (passed/not-applicable), models không rỗng, date, nativeReviewed');
   } else {
-    // Hội thoại Minna đã có người biên soạn nên chỉ lớp 2 và 5 được bỏ; mọi bài khác phải qua đủ năm lớp.
     const fromMinna = isObject(src) && src.kind === 'minna-dialogue';
     for (const l of layers as { layer: number; status: string; note?: unknown }[]) {
       if (l.status !== 'not-applicable') continue;
@@ -232,7 +214,6 @@ export function validateReadingPassage(raw: unknown, context: ReadingValidationC
   return errors;
 }
 
-/** Kiểm cả kho: từng bài và ID bài duy nhất. */
 export function validateReadingCatalog(raw: unknown, context: ReadingValidationContext = {}): string[] {
   if (!isObject(raw) || !Number.isInteger(raw.version) || !Array.isArray(raw.passages)) return ['kho phải có dạng { version, passages }'];
   const errors = raw.passages.flatMap((passage) => validateReadingPassage(passage, context));

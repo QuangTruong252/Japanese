@@ -271,6 +271,14 @@
         "translation": {
           "vi": "Anh tôi làm kinh doanh ở công ty."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/shop-open-for-business-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chủ tiệm mở cửa hàng, đón khách."
+        }
       }
     },
     {
@@ -335,6 +343,14 @@
         "kana": "りょこうを たのしんでください。",
         "translation": {
           "vi": "Chúc bạn đi chơi vui vẻ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/enjoying-picnic-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai bạn trẻ vui vẻ đi dã ngoại."
         }
       }
     },
@@ -404,6 +420,14 @@
         "kana": "しょうがくせいの ごじゅっパーセントが じゅくへ いって います。",
         "translation": {
           "vi": "50% học sinh tiểu học đi học thêm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/percentage-pie-chart-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Biểu đồ tròn với một phần tô đỏ."
         }
       }
     },

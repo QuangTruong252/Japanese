@@ -22,15 +22,15 @@
           "headers": [
             {
               "en": "Quantity",
-              "vi": "Hậu tố"
+              "vi": "Số"
             },
             {
               "en": "objects",
-              "vi": "Dùng để đếm"
+              "vi": "Đồ vật (〜つ)"
             },
             {
               "en": "people",
-              "vi": "Ví dụ"
+              "vi": "Người (〜人[にん])"
             },
             {
               "en": "order",
@@ -86,7 +86,7 @@
             },
             {
               "en": "small animals",
-              "vi": "Vật nhỏ"
+              "vi": "Con vật nhỏ (〜匹[ひき])"
             }
           ],
           "rows": [
@@ -308,7 +308,7 @@
       ],
       "note": {
         "en": "Counters change sound with 1, 3, 6, 8 and 10. The \"?\" row is the matching question (なんにん, なんまい…). The ひとつ〜とお series works for generic objects and only goes up to ten.",
-        "vi": "Khi đếm đồ vật từ 1 đến 10 có thể dùng hệ số đếm thuần Nhật ひとつ〜とお mà không cần thêm hậu tố lượng từ."
+        "vi": "Lượng từ đổi âm ở các số 1, 3, 6, 8, 10. Hàng \"?\" là câu hỏi (なんにん, なんまい…). Dãy ひとつ〜とお dùng đếm đồ vật nói chung, chỉ đến mười, không cần thêm lượng từ."
       }
     },
     {
@@ -322,11 +322,11 @@
           "headers": [
             {
               "en": "Counter",
-              "vi": "Số lượng"
+              "vi": "Lượng từ"
             },
             {
               "en": "Used for",
-              "vi": "Đồ vật (ひとつ)"
+              "vi": "Dùng để đếm"
             }
           ],
           "rows": [
@@ -348,7 +348,7 @@
               "〜番[ばん]",
               {
                 "en": "order",
-                "vi": "Thứ tự, số thứ tự (số số)"
+                "vi": "Thứ tự, số hiệu"
               }
             ],
             [
@@ -439,7 +439,7 @@
               "〜匹[ひき]",
               {
                 "en": "small animals",
-                "vi": "Đồ vật nhỏ"
+                "vi": "Con vật nhỏ (chó, mèo, cá…)"
               }
             ]
           ]

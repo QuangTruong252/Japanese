@@ -6,7 +6,6 @@ import {
   ALLOWED, FORM_LESSON, IGNORED_IN_READING, KANJI, assertDialogueSpacing, buildScope, outOfScope, verbForms, wordParts, wordsUpTo,
 } from './scope-check.test-helpers.ts';
 
-/** Câu giao tiếp của bài không có trong hội thoại nào của bài đó, kèm lý do. */
 const UNUSED_EXPRESSIONS: Record<number, Record<string, string>> = {
   26: {
     'kibun-ga-warui': 'Có trong hội thoại ở dạng quá khứ 気分が悪かった nên test không khớp được với cách viết từ điển.',
@@ -47,16 +46,23 @@ test('phạm vi từ: từ ghép bị tách và từ đã chia vẫn khớp từ
   assert.deepEqual(outOfScope('中国人じゃありません。', lesson1), []);
   assert.deepEqual(outOfScope('どうぞよろしくお願いします。', lesson1), []);
   assert.deepEqual(outOfScope('これは本です。', lesson1), ['これ', '本']);
-  // Từ vựng viết はじめまして; viết kiểu khác là lệch cách viết đã học.
   assert.deepEqual(outOfScope('初めまして。', lesson1), ['初め', 'まして']);
   assert.deepEqual(outOfScope('毎晩勉強します。', buildScope(await wordsUpTo(4))), []);
   assert.deepEqual(outOfScope('きのう学校へ行きませんでした。', buildScope(await wordsUpTo(5))), []);
-  // あり trong じゃ/では ありません là phủ định của です; động từ ある (có) đến bài 9 mới học.
   const lesson2 = buildScope(await wordsUpTo(2), ['マイ']);
   assert.deepEqual(outOfScope('マイさんのじゃありません。', lesson2), []);
   assert.deepEqual(outOfScope('私のではありません。', lesson2), []);
   assert.deepEqual(outOfScope('学生ではありません。', lesson1), []);
   assert.deepEqual(outOfScope('本があります。', buildScope(await wordsUpTo(5))), ['あり']);
+});
+
+test('từ học ở bài sau nhưng trùng dạng với từ đã học vẫn bị phát hiện', async () => {
+  const at = async (text: string, lesson: number) => outOfScope(text, buildScope(await wordsUpTo(lesson), [], lesson));
+  assert.deepEqual(await at('雑誌はいりません。', 14), ['はいり']);
+  assert.deepEqual(await at('お金がいります。', 14), ['いり']);
+  assert.deepEqual(await at('お金がいります。', 20), []);
+  assert.deepEqual(await at('ここへ持って来ましょうか。', 14), ['来']);
+  assert.deepEqual(await at('ここへ持って来ましょうか。', 17), []);
 });
 
 test('thể động từ đọc từ token, cụm học thuộc không tính', async () => {
@@ -91,7 +97,6 @@ test('thể động từ đọc từ token, cụm học thuộc không tính', a
   const lesson3 = buildScope(await wordsUpTo(3));
   assert.deepEqual(forms('いらっしゃいませ。', lesson3.phrases), []);
   assert.deepEqual(forms('これを見せてください。', lesson3.phrases), []);
-  // Cách viết của động từ (勉強する) hay danh từ した (下, bài 10) không được che thể của động từ.
   assert.deepEqual(forms('毎日勉強する。', buildScope(await wordsUpTo(4)).phrases), ['dictionary']);
   assert.deepEqual(forms('勉強した。', buildScope(await wordsUpTo(10)).phrases), ['ta']);
 });
@@ -147,7 +152,6 @@ test('hội thoại: cấu trúc, cách đọc, phạm vi từ và thể động
         assert.doesNotMatch(toKanaSentence(role.name), KANJI, `${where}: tên vai ${role.id} có chữ Hán thiếu cách đọc`);
         assert.ok(d.lines.some((l) => l.speaker === role.id), `${where}: vai ${role.id} không nói câu nào`);
       }
-      // Câu thoại được bỏ dấu cách trước khi so nên tên vai cũng bỏ (受付の 人 → 受付の人) mới khớp.
       const names = d.roles.map((r) => stripFurigana(r.name).replace(/[ 　]/gu, ''));
       const scope = buildScope(words, [...names, ...allowed], lesson);
 

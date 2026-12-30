@@ -197,10 +197,10 @@
         "vi": "Khiêm nhường ngữ của 知[し]る. \"Tôi biết\" nói là 存[ぞん]じて おります."
       },
       "example": {
-        "jp": "その 方[かた]は 存[ぞん]じません。",
-        "kana": "その かたは ぞんじません。",
+        "jp": "いいえ、 その ことは 存[ぞん]じません。",
+        "kana": "いいえ、 その ことは ぞんじません。",
         "translation": {
-          "vi": "Tôi không biết vị đó ạ."
+          "vi": "Không ạ, tôi không biết việc đó."
         }
       }
     },
@@ -339,6 +339,14 @@
         "translation": {
           "vi": "Tôi đã chuẩn bị phòng cho khách."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/preparing-meeting-materials-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái chuẩn bị sẵn tài liệu cho phòng họp."
+        }
       }
     },
     {
@@ -349,7 +357,7 @@
         "en": "I (formal, humble)",
         "vi": "tôi (trang trọng)"
       },
-      "type": "noun",
+      "type": "pronoun",
       "hanviet": "TƯ",
       "notes": {
         "vi": "Trang trọng hơn わたし."
@@ -419,6 +427,14 @@
         "translation": {
           "vi": "Tôi xin thông báo lịch tuần sau."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/blank-schedule-board-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bảng lịch trình có dán giấy nhớ nhiều màu."
+        }
       }
     },
     {
@@ -486,10 +502,10 @@
       "type": "adverb",
       "hanviet": "SƠ",
       "example": {
-        "jp": "初[はじ]めに 社長[しゃちょう]が お話[はな]しします。",
-        "kana": "はじめに しゃちょうが おはなしします。",
+        "jp": "初[はじ]めに 私[わたくし]が お話[はな]しします。",
+        "kana": "はじめに わたくしが おはなしします。",
         "translation": {
-          "vi": "Mở đầu, giám đốc sẽ phát biểu."
+          "vi": "Mở đầu, tôi xin được phát biểu."
         }
       }
     },
@@ -654,6 +670,14 @@
         "translation": {
           "vi": "Cuối cùng ước mơ của tôi cũng thành hiện thực."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dream-comes-true-pilot-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cậu bé mơ làm phi công, lớn lên thành phi công thật."
+        }
       }
     },
     {
@@ -742,6 +766,14 @@
         "translation": {
           "vi": "Tôi biết ơn cha mẹ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thankful-bouquet-to-teacher-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Học trò cúi chào tặng hoa cảm ơn cô giáo."
+        }
       }
     },
     {
@@ -759,6 +791,14 @@
         "kana": "おれいの てがみを かきました。",
         "translation": {
           "vi": "Tôi đã viết thư cảm ơn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thank-you-present-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông tặng quà cảm ơn bác hàng xóm."
         }
       }
     },
@@ -808,6 +848,14 @@
         "kana": "ごめいわくを かけて、 もうしわけありません。",
         "translation": {
           "vi": "Tôi vô cùng xin lỗi vì đã làm phiền."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/disturbing-train-passengers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người nói điện thoại to trên tàu làm phiền mọi người."
         }
       }
     },

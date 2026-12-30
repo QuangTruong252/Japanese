@@ -5,7 +5,6 @@ export const SEED = 20261021;
 export const TRIALS = 40;
 type Matcher = (drawn: Point[], expected: Point[], remaining: Point[][]) => MatchResult;
 
-/** Flatten cubic curves before sampling by arc length, as the browser does. */
 export function samplePath(path: string, subdivisions = 100): Point[] {
   const tokens = path.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g) ?? [];
   const points: Point[] = [];
@@ -30,7 +29,6 @@ export function samplePath(path: string, subdivisions = 100): Point[] {
     if (command === 'M' || command === 'm') {
       cursor = point();
       points.push(cursor);
-      // No implicit lineto groups occur in these stroke datasets.
       command = '';
     } else if ('CcSs'.includes(command) && command !== '') {
       const a = command.toLowerCase() === 'c' ? point() :
@@ -91,7 +89,6 @@ export function measure(kind: 'kana' | 'kanji', match: Matcher) {
     }
     const failures = strokes.map(() => 0);
     for (let trial = 0; trial < TRIALS; trial++) {
-      // One translation and scale for the whole character; point jitter is independent.
       const dx = 12 * random() - 6;
       const dy = 12 * random() - 6;
       const scale = 0.9 + 0.2 * random();

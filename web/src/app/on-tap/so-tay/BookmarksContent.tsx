@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { listBookmarks, removeBookmark } from '@/lib/bookmarks';
 import { containsJapanese } from '@/lib/japanese';
-import { clearNewSessionRequest, loadPracticeDraft, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
+import { loadPracticeDraft, PRACTICE_DRAFT_VERSION, savePracticeDraft } from '@/lib/practice-draft';
 import { useQuestionPool } from '@/lib/use-question-pool';
 import type { BookmarkKind, QuestionItem } from '@/types';
 
@@ -125,7 +125,6 @@ export function BookmarksContent({ catalog }: { catalog: Record<string, Bookmark
       setStarting(false);
       return;
     }
-    clearNewSessionRequest();
     router.push(`/luyen-tap/phien?resume=${now}`);
   };
 

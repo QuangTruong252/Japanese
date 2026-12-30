@@ -92,7 +92,6 @@ test('pitch và masuPitch hợp lệ theo mora của kana và độ phủ pitch 
   let pitchCount = 0;
 
   for (const { lesson, words } of lessons) {
-    // Bài N4 tự soạn, chưa có nguồn trọng âm nên không tính vào độ phủ.
     const counted = lesson <= LAST_N5_LESSON ? 1 : 0;
     for (const w of words) {
       totalWords += counted;

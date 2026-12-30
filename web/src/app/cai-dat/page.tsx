@@ -44,13 +44,15 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
-  createExportData,
-  downloadExportFile,
   executeImport,
   wipeAllLocalData,
+  loadBackupCatalogs,
   parseAndValidateImport,
+  saveBackup,
   type ParsedImportData,
 } from '@/lib/backup';
+import { lastBackupText, readLastBackup, subscribeLastBackup } from '@/lib/backup-status';
+import { readWeek0, serverWeek0, subscribeWeek0 } from '@/lib/week0-storage';
 import { db } from '@/lib/db';
 import { audioCredits } from '@/lib/audio-clip';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
@@ -71,7 +73,6 @@ export default function SettingsPage() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // 1. Quản lý cài đặt AppSettings qua useSyncExternalStore
   const settings = useSyncExternalStore(
     subscribeSettings,
     getSettingsSnapshot,
@@ -87,10 +88,8 @@ export default function SettingsPage() {
     applySettingsToDOM(settings);
   }, [settings]);
 
-  // Chữ về tài khoản chỉ đúng khi máy đã liên kết (payload Thay thế và việc đăng xuất đều theo jp:ownerUserId).
   const accountLinked = mounted && isSupabaseConfigured() && getOwnerUserId() !== null;
 
-  // 2. Đọc thống kê dữ liệu hiện có trên máy
   const reviewCount = useLiveQuery(() => db.reviewItems.count(), []) ?? 0;
   const roadmapCount = useLiveQuery(() => db.roadmapEnrollments.count(), []) ?? 0;
   const sessionCount = useLiveQuery(() => db.practiceSessions.count(), []) ?? 0;
@@ -108,27 +107,26 @@ export default function SettingsPage() {
   const writingExtra = writingCount > 0 ? `, ${writingCount} chữ luyện viết` : '';
   const audioCount = useLiveQuery(() => (AUDIO_IMPORT_ENABLED ? db.audioFiles.count() : 0), []) ?? 0;
 
-  // 3. Trạng thái Export / Import / Wipe
+  const lastBackup = useSyncExternalStore(subscribeLastBackup, readLastBackup, () => null);
+  const week0 = useSyncExternalStore(subscribeWeek0, readWeek0, serverWeek0);
+
+  const [isExporting, setIsExporting] = useState(false);
   const [notification, setNotification] = useState<SettingsNotice | null>(null);
 
-  // Hộp thoại xem trước Import
   const [importPreview, setImportPreview] = useState<ParsedImportData | null>(null);
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
   const [isImporting, setIsImporting] = useState(false);
 
-  // Hộp thoại xác nhận thay thế dữ liệu (nếu chọn Replace)
   const [confirmReplaceOpen, setConfirmReplaceOpen] = useState(false);
 
-  // Hộp thoại xác nhận Xóa toàn bộ dữ liệu
   const [wipeConfirmOpen, setWipeConfirmOpen] = useState(false);
   const [wipeInputText, setWipeInputText] = useState('');
   const [isWiping, setIsWiping] = useState(false);
 
-  // 4. Xử lý xuất file JSON
   const handleExport = async () => {
+    setIsExporting(true);
     try {
-      const data = await createExportData();
-      downloadExportFile(data);
+      if ((await saveBackup()) === 'cancelled') return;
       setNotification({
         type: 'success',
         message: 'Đã xuất file tiến độ học tập thành công.',
@@ -138,20 +136,30 @@ export default function SettingsPage() {
         type: 'error',
         message: 'Không thể xuất file. Vui lòng thử lại sau.',
       });
+    } finally {
+      setIsExporting(false);
     }
   };
 
-  // 5. Xử lý chọn file để nhập
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    // Reset value để có thể chọn lại cùng file nếu muốn
     event.target.value = '';
 
     try {
       const text = await file.text();
-      const result = parseAndValidateImport(text, file.name);
+      let catalogs: Awaited<ReturnType<typeof loadBackupCatalogs>>;
+      try {
+        catalogs = await loadBackupCatalogs(text);
+      } catch {
+        setNotification({
+          type: 'error',
+          message: 'Không tải được dữ liệu để kiểm tra bản sao lưu. Hãy kiểm tra kết nối rồi chọn lại file.',
+        });
+        return;
+      }
+      const result = parseAndValidateImport(text, catalogs, file.name);
 
       if (!result.ok) {
         setNotification({
@@ -172,7 +180,6 @@ export default function SettingsPage() {
     }
   };
 
-  // 6. Thực hiện nhập dữ liệu
   const handleProceedImport = async () => {
     if (!importPreview) return;
 
@@ -190,14 +197,13 @@ export default function SettingsPage() {
     try {
       const result = await executeImport(importPreview, mode);
 
-      // Cập nhật cài đặt nếu file có chứa settings
       if (importPreview.settings) {
         saveSettings(importPreview.settings);
       }
 
       setNotification({
         type: 'success',
-        message: `Đã nhập thành công ${result.reviewCount} mục ôn tập${result.writingCount > 0 ? `, ${result.writingCount} chữ luyện viết` : ''}${result.dictationCount > 0 ? `, ${result.dictationCount} bài nghe` : ''}${result.translationCount > 0 ? `, ${result.translationCount} lượt dịch` : ''}${result.readingCount > 0 ? `, ${result.readingCount} phiên đọc` : ''}${result.readingDuplicates > 0 ? ` (bỏ qua ${result.readingDuplicates} phiên đọc trùng)` : ''} và ${result.sessionCount} phiên luyện tập (${mode === 'replace' ? 'chế độ Thay thế' : 'chế độ Gộp'}).`,
+        message: `Đã nhập thành công ${result.reviewCount} mục ôn tập${result.writingCount > 0 ? `, ${result.writingCount} chữ luyện viết` : ''}${result.dictationCount > 0 ? `, ${result.dictationCount} bài nghe` : ''}${result.translationCount > 0 ? `, ${result.translationCount} lượt dịch` : ''}${result.readingCount > 0 ? `, ${result.readingCount} phiên đọc` : ''}${result.readingDuplicates > 0 ? ` (bỏ qua ${result.readingDuplicates} phiên đọc trùng)` : ''} và ${result.sessionCount} phiên luyện tập (${mode === 'replace' ? 'chế độ Thay thế' : 'chế độ Gộp'}).${result.week0Saved ? '' : ' Chưa lưu được kết quả kiểm tra tuần 1.'}`,
       });
       setImportPreview(null);
       setConfirmReplaceOpen(false);
@@ -211,7 +217,6 @@ export default function SettingsPage() {
     }
   };
 
-  // 7. Thực hiện xóa toàn bộ dữ liệu máy
   const handleConfirmWipe = async () => {
     if (wipeInputText !== 'XÓA') return;
     setIsWiping(true);
@@ -240,7 +245,11 @@ export default function SettingsPage() {
     );
   }
 
-  const hasAnyData = roadmapCount > 0 || reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0 || bookmarksCount > 0;
+  const skippedCount = importPreview
+    ? importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0) + (importPreview.skippedWeek0Count ?? 0)
+    : 0;
+  const hasAnyData = roadmapCount > 0 || reviewCount > 0 || sessionCount > 0 || writingCount > 0 || dictationCount > 0 || translationCount > 0 || comprehensionCount > 0 || readingCount > 0 || bookmarksCount > 0
+    || week0.result !== null || week0.test !== null || Object.keys(week0.ratings).length > 0;
 
   return (
     <main className="mx-auto w-full max-w-2xl px-4 py-6 pb-28 md:max-w-3xl md:px-6 md:pb-12 lg:max-w-[1100px] lg:px-8">
@@ -284,7 +293,6 @@ export default function SettingsPage() {
 
       <AccountSection onNotify={setNotification} />
 
-      {/* HIỂN THỊ */}
       <section id="sec-display" aria-labelledby="heading-display" className="scroll-mt-6">
         <SectionHeader id="heading-display" title="Hiển thị" />
         <SettingsGroup>
@@ -324,7 +332,6 @@ export default function SettingsPage() {
             ]}
             onChange={(theme) => saveSettings({ theme })}
           />
-          {/* Ô xem trước: chạy qua đúng class `jp`/`translation` của màn đọc để thấy tác dụng của các tùy chọn trên */}
           <div className="p-4">
             <div className="space-y-1 rounded-lg bg-secondary px-4 py-3">
               <div className="jp jp-vocab text-lg font-medium text-foreground">
@@ -336,7 +343,6 @@ export default function SettingsPage() {
         </SettingsGroup>
       </section>
 
-      {/* HỌC TẬP */}
       <section id="sec-learning" aria-labelledby="heading-learning" className="scroll-mt-6">
         <SectionHeader id="heading-learning" title="Học tập" />
         <SettingsGroup>
@@ -412,15 +418,14 @@ export default function SettingsPage() {
         </SettingsGroup>
       </section>
 
-      {/* DỮ LIỆU */}
       <section id="sec-data" aria-labelledby="heading-data" className="scroll-mt-6">
         <SectionHeader id="heading-data" title="Dữ liệu" />
         <SettingsGroup>
           <ActionRow
             icon={<CloudUpload />}
             title="Sao lưu dữ liệu"
-            detail={`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}${bookmarksExtra}${roadmapCount > 0 ? ' · Lộ trình' : ''}`}
-            disabled={!hasAnyData}
+            detail={<>{`${reviewCount} mục ôn tập · ${sessionCount} phiên luyện tập${writingCount > 0 ? ` · ${writingCount} chữ luyện viết` : ''}${dictationExtra}${translationExtra}${readingExtra}${bookmarksExtra}${roadmapCount > 0 ? ' · Lộ trình' : ''}`}<span className="block">{lastBackupText(lastBackup)}</span></>}
+            disabled={!hasAnyData || isExporting}
             onClick={handleExport}
           />
           <ActionRow
@@ -446,7 +451,6 @@ export default function SettingsPage() {
         />
       </section>
 
-      {/* ỨNG DỤNG (tự ẩn khi đã cài) */}
       <div id="sec-app" className="scroll-mt-6 empty:hidden">
         <InstallAppCard />
       </div>
@@ -465,7 +469,6 @@ export default function SettingsPage() {
         Xóa toàn bộ dữ liệu
       </Button>
 
-      {/* Dưới lg khối cành hoa phía sau bị ẩn nhưng vẫn là con cuối, nên bỏ lề space-y để đáy trang không dư. */}
       <p className="text-sm text-muted-foreground max-lg:mb-0">
         Dữ liệu nét chữ:{' '}
         <a
@@ -503,7 +506,6 @@ export default function SettingsPage() {
         }
       />
 
-      {/* DIALOG XEM TRƯỚC KHI NHẬP FILE */}
       <Dialog
         open={importPreview !== null}
         onOpenChange={(open) => {
@@ -561,11 +563,11 @@ export default function SettingsPage() {
                 </div>
               </div>
 
-              {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0) > 0 && (
+              {skippedCount > 0 && (
                 <div className="flex items-start gap-2 rounded-xl border border-warning/40 bg-card p-3 text-sm text-foreground">
                   <AlertCircle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
                   <span>
-                    {importPreview.skippedReviewItemsCount + importPreview.skippedSessionsCount + importPreview.skippedWritingCardsCount + (importPreview.skippedDictationSessionsCount ?? 0) + (importPreview.skippedTranslationSessionsCount ?? 0) + (importPreview.skippedReadingSessionsCount ?? 0) + (importPreview.skippedBookmarksCount ?? 0)} bản
+                    {skippedCount} bản
                     ghi không đọc được và sẽ bị bỏ qua.
                   </span>
                 </div>
@@ -657,13 +659,11 @@ export default function SettingsPage() {
         </DialogContent>
       </Dialog>
 
-      {/* ALERT DIALOG XÁC NHẬN THAY THẾ (Nếu chọn chế độ Replace) */}
       <AlertDialog open={confirmReplaceOpen} onOpenChange={setConfirmReplaceOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Xác nhận thay thế dữ liệu?</AlertDialogTitle>
             <AlertDialogDescription>
-              {/* File cũ không có writingCards thì import không đụng tới chữ luyện viết, nên không nhắc xóa */}
               Thao tác này sẽ xóa {reviewCount} mục ôn tập
               {importPreview?.writingCards !== undefined ? writingExtra : ''}{importPreview?.dictationSessions !== undefined ? dictationExtra : ''}{importPreview?.translationSessions !== undefined ? translationExtra : ''}{importPreview?.readingSessions !== undefined ? readingExtra : ''} và {sessionCount} phiên hiện có trên
               máy thay bằng {importPreview?.reviewItems.length} mục từ bản sao lưu.
@@ -684,7 +684,6 @@ export default function SettingsPage() {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* ALERT DIALOG XÓA TOÀN BỘ DỮ LIỆU */}
       <AlertDialog open={wipeConfirmOpen} onOpenChange={setWipeConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>

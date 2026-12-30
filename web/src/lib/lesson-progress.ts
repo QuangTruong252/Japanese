@@ -3,14 +3,12 @@ import { LAST_LESSON } from './lesson-range.ts';
 
 export const CHECKPOINT_PASS_RATIO = 0.8;
 
-/** Kiểm tra điểm bài kiểm tra chốt bài có đạt ngưỡng qua bài hay không. */
 export function isCheckpointPassed(score?: PartScore): boolean {
   return Boolean(score && score.total > 0 && score.correct / score.total >= CHECKPOINT_PASS_RATIO);
 }
 
 export type LessonCompletionState = 'completed' | 'awaiting-checkpoint' | 'in-progress' | 'not-started';
 
-/** Phân loại trạng thái hoàn thành của một bài học dựa trên từ vựng, bài tập và chốt bài. */
 export function getLessonCompletionState({
   lesson,
   vocabLearned,
@@ -33,7 +31,6 @@ export function getLessonCompletionState({
   return 'not-started';
 }
 
-/** Xác định bước tiếp theo (nhãn, nút CTA, đường dẫn) cho thẻ chính của màn chi tiết bài học. */
 export function resolveLessonNextStep({
   lessonNum,
   vocabDraft,

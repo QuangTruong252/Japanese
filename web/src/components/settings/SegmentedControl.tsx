@@ -3,7 +3,6 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { SettingRow } from './SettingRow';
 
-/** Dòng chọn một trong vài giá trị, dạng ô liền nhau; ô đang chọn nền `primary` ở mobile, nền `accent` chữ đỏ từ `md`. Không cho bỏ chọn. */
 export function SegmentedControl<T extends string>({
   label,
   labelId,

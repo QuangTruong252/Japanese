@@ -1,15 +1,14 @@
 import type { Lesson, VocabWord, QuestionItem, MatchingPair } from '../types/index.ts';
 import { containsKanji, stripFurigana, toKanaSentence } from './japanese.ts';
 import { pickDistractors, type DistractorCandidate } from './distractors.ts';
+import type { Drill } from '../types/drills.ts';
 import { drillQuestions } from './drills.ts';
-import { conjugationQuestions } from './conjugation.ts';
+import { cleanDisplayWord, conjugationQuestions } from './conjugation.ts';
 import { BLANK } from './prompt-lines.ts';
+import { particleWhy } from './particle-roles.ts';
 import { splitReorderBlocks } from './reorder-blocks.ts';
+import { resolveListening } from './listening-readings.ts';
 
-/**
- * Lựa chọn sai cho từng trợ từ, ưu tiên theo thứ tự. Chỉ để những trợ từ điền vào là sai, hoặc lệch với bản dịch hiện
- * kèm câu hỏi. Vì vậy は không đi với が và を: `これが 辞書です`, `お酒は 飲みません` đều đúng và dịch ra giống nhau.
- */
 export const CONFUSION_PARTICLES: Record<string, string[]> = {
   は: ['も', 'に', 'で', 'と', 'へ', 'から'],
   が: ['を', 'に', 'も', 'で', 'と', 'へ'],
@@ -25,10 +24,6 @@ export const CONFUSION_PARTICLES: Record<string, string[]> = {
   や: ['と', 'も', 'の', 'に', 'で', 'が'],
 };
 
-/**
- * Chỗ trống có hơn một đáp án đúng: [đáp án trong câu, trợ từ cũng đúng, phần đứng ngay sau, phần đứng ngay trước].
- * So trên câu đã bỏ furigana và dấu cách. Trợ từ cũng đúng thì gõ vào được tính đúng và không hiện làm lựa chọn sai.
- */
 const ALSO_CORRECT: [string, string[], RegExp, RegExp?][] = [
   ['は', ['に'], /^(?![^。、がは]*です)/, /(曜日|の日|今晩|今夜|夏)$/],
   ['は', ['で'], /^/, /外$/],
@@ -54,7 +49,6 @@ const ALSO_CORRECT: [string, string[], RegExp, RegExp?][] = [
   ['や', ['と'], /^[^。、]*など/],
 ];
 
-/** Sau từ để hỏi chỉ dùng が, nên ở đó は là lựa chọn sai thật. */
 const AFTER_QUESTION_WORD = /(誰|だれ|何|なに|いつ|どこ|どれ|どちら|(どんな|どの)[^。、はがをにでへとも]*)$/;
 
 export const PARTICLE_ROMAJI: Record<string, string> = {
@@ -80,10 +74,20 @@ export const PARTICLE_PATTERN = new RegExp(
   'g'
 );
 
+const INSIDE_WORD = /いつも$|それに$/;
+
+export const particleBlanks = (jp: string): { match: RegExpExecArray; matchIdx: number }[] =>
+  [...jp.matchAll(PARTICLE_PATTERN)]
+    .map((match, matchIdx) => ({ match, matchIdx }))
+    .filter(({ match }) => !INSIDE_WORD.test(jp.slice(0, match.index + match[1]!.length)));
+
 const PARTICLE_BANK_ORDER = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで', 'の', 'や'] as const;
 
-/** Trợ từ khác cũng đúng ở chỗ trống này, và ô chọn gồm đáp án cùng năm lựa chọn sai. */
-const particleChoices = (particle: string, before: string, after: string): { alsoCorrect: string[]; bank: string[] } => {
+export const particleChoices = (
+  particle: string,
+  before: string,
+  after: string,
+): { alsoCorrect: string[]; wrong: string[]; bank: string[] } => {
   const plain = (text: string) => stripFurigana(text).replace(/[ 　]/g, '');
   const [left, right] = [plain(before), plain(after)];
   const alsoCorrect = ALSO_CORRECT.filter(
@@ -92,11 +96,36 @@ const particleChoices = (particle: string, before: string, after: string): { als
   const wrong = CONFUSION_PARTICLES[particle]!.filter((p) => !alsoCorrect.includes(p));
   if (particle === 'が' && AFTER_QUESTION_WORD.test(left)) wrong.unshift('は');
   const bank = [particle, ...wrong.slice(0, 5)];
-  return { alsoCorrect, bank: PARTICLE_BANK_ORDER.filter((p) => bank.includes(p)) };
+  return { alsoCorrect, wrong, bank: PARTICLE_BANK_ORDER.filter((p) => bank.includes(p)) };
 };
+
+const notesFor = (options: readonly string[], notes: ReadonlyMap<string, string>): Record<string, string> =>
+  Object.fromEntries(options.flatMap((option) => (notes.has(option) ? [[option, notes.get(option)!]] : [])));
 
 const wordTypeGroup = (type: VocabWord['type']): string =>
   type.startsWith('verb-') ? 'verb' : type;
+
+const wordKey = (word: string): string => stripFurigana(cleanDisplayWord(word)).replace(/[\s　]/g, '');
+
+const QUALIFIER = /\([^)]*\)|\[[^\]]*\]/g;
+
+const meaningGlosses = (meaning: string): string[] =>
+  meaning
+    .toLowerCase()
+    .replace(QUALIFIER, '')
+    .split(/[,;/]/)
+    .map((gloss) => gloss.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
+const familySide = (meaning: string): 'other' | 'own' | null =>
+  /của người khác/.test(meaning) ? 'other' : /của (mình|tôi)/.test(meaning) ? 'own' : null;
+
+export const meaningsOverlap = (a: string, b: string): boolean => {
+  const [left, right] = [familySide(a), familySide(b)];
+  if (left && right && left !== right) return false;
+  const glosses = meaningGlosses(b);
+  return meaningGlosses(a).some((gloss) => glosses.includes(gloss));
+};
 
 const pickRandom = <T>(items: readonly T[], count: number): T[] =>
   [...items].sort(() => Math.random() - 0.5).slice(0, count);
@@ -116,7 +145,6 @@ export const buildAuxiliaryIndex = (vocabByLesson: Map<number, VocabWord[]>): Ma
 
 export const extractAuxiliaryLessons = (sentence: string, index: Map<string, number>): number[] => {
   const stripped = stripFurigana(sentence);
-  // Sắp xếp các từ khóa theo độ dài giảm dần (dài trước ngắn)
   const sortedKeys = Array.from(index.keys()).sort((a, b) => b.length - a.length);
   const lessons = new Set<number>();
   let remaining = stripped;
@@ -150,7 +178,8 @@ export const clearQuestionsCache = (): void => {
 
 export const generateQuestions = (
   lessons: Lesson[],
-  vocabByLesson: Map<number, VocabWord[]>
+  vocabByLesson: Map<number, VocabWord[]>,
+  drills: readonly Drill[],
 ): QuestionItem[] => {
   const cacheKey = getQuestionsCacheKey(lessons, vocabByLesson);
   const cached = questionsCache.get(cacheKey);
@@ -161,9 +190,12 @@ export const generateQuestions = (
   const questions: QuestionItem[] = [];
   const auxIndex = buildAuxiliaryIndex(vocabByLesson);
 
-  // Chuẩn bị distractor pool cho từ vựng
-  const allVocabCandidates: DistractorCandidate[] = [];
-  const allWordEntries: { word: string; stripped: string; meaning: string; group: string }[] = [];
+  const allVocabCandidates: (DistractorCandidate & { key: string })[] = [];
+  const entriesByGloss = new Map<string, { key: string; meaning: string }[]>();
+  const allWordEntries: { word: string; key: string; stripped: string; meaning: string; group: string }[] = [];
+  const noteByKana = new Map<string, string>();
+  const noteByMeaning = new Map<string, string>();
+  const noteByWord = new Map<string, string>();
 
   for (const words of vocabByLesson.values()) {
     for (const w of words) {
@@ -172,10 +204,19 @@ export const generateQuestions = (
         kana: w.kana,
         type: w.type,
         stripped,
+        key: wordKey(w.word),
       });
+      for (const gloss of meaningGlosses(w.meaning.vi)) {
+        entriesByGloss.set(gloss, [...(entriesByGloss.get(gloss) ?? []), { key: wordKey(w.word), meaning: w.meaning.vi }]);
+      }
       if (w.meaning.vi) {
+        const shown = cleanDisplayWord(w.word);
+        noteByKana.set(w.kana, `${w.kana} là cách đọc của ${shown}, nghĩa là “${w.meaning.vi}”.`);
+        noteByMeaning.set(w.meaning.vi, `“${w.meaning.vi}” là nghĩa của ${shown}.`);
+        noteByWord.set(w.word, `${shown} nghĩa là “${w.meaning.vi}”.`);
         allWordEntries.push({
           word: w.word,
+          key: wordKey(w.word),
           stripped,
           meaning: w.meaning.vi,
           group: wordTypeGroup(w.type),
@@ -184,18 +225,25 @@ export const generateQuestions = (
     }
   }
 
-  // 1. Dạng MC (Đọc & Nghĩa) từ Vocab
   for (const [lessonNum, words] of vocabByLesson.entries()) {
     words.forEach((word, idx) => {
       const targetId = `vocab-${pad2(lessonNum)}-${pad2(idx + 1)}`;
       const strippedWord = stripFurigana(word.word);
+      const key = wordKey(word.word);
+      const alsoRight = new Set([
+        key,
+        ...meaningGlosses(word.meaning.vi)
+          .flatMap((gloss) => entriesByGloss.get(gloss)!)
+          .filter((entry) => meaningsOverlap(entry.meaning, word.meaning.vi))
+          .map((entry) => entry.key),
+      ]);
+      const otherEntries = allWordEntries.filter((c) => c.meaning !== word.meaning.vi && !alsoRight.has(c.key));
+      const example = word.example ? { example: { jp: word.example.jp, vi: word.example.translation.vi } } : {};
 
-      // 1.1 MC Reading: prompt = stripped kanji, options = kana.
-      // Từ không có kanji thì đề bài chính là đáp án, nên bỏ qua.
-      if (containsKanji(strippedWord)) {
+      if (containsKanji(stripFurigana(cleanDisplayWord(word.word)))) {
         const readingDistractors = pickDistractors(
           { kana: word.kana, type: word.type, stripped: strippedWord },
-          allVocabCandidates,
+          allVocabCandidates.filter((c) => c.key !== key),
           3
         );
         questions.push({
@@ -208,7 +256,8 @@ export const generateQuestions = (
           context: 'Chọn cách đọc đúng của từ',
           options: [word.kana, ...readingDistractors].sort(),
           answer: word.kana,
-          // Sau khi trả lời (kể cả chọn bừa mà đúng) người học thấy lại từ, cách đọc và nghĩa.
+          optionNotes: notesFor(readingDistractors, noteByKana),
+          ...example,
           explanationJp: word.word,
           explanationVi: `${word.kana} · ${word.meaning.vi}`,
         });
@@ -216,12 +265,10 @@ export const generateQuestions = (
 
       const group = wordTypeGroup(word.type);
 
-      // 1.2 MC Meaning: prompt = word with furigana, options = meaning.vi
-      // Ưu tiên từ nhiễu cùng nhóm loại từ để tránh lộ đáp án theo từ loại; chỉ bổ sung nhóm khác khi thiếu.
       const sameGroupMeanings = [
         ...new Set(
-          allWordEntries
-            .filter((c) => c.meaning !== word.meaning.vi && c.group === group)
+          otherEntries
+            .filter((c) => c.group === group)
             .map((c) => c.meaning)
         ),
       ];
@@ -230,8 +277,8 @@ export const generateQuestions = (
         const picked = new Set(meaningDistractors);
         const otherGroupMeanings = [
           ...new Set(
-            allWordEntries
-              .filter((c) => c.meaning !== word.meaning.vi && c.group !== group && !picked.has(c.meaning))
+            otherEntries
+              .filter((c) => c.group !== group && !picked.has(c.meaning))
               .map((c) => c.meaning)
           ),
         ];
@@ -248,13 +295,14 @@ export const generateQuestions = (
         context: 'Chọn nghĩa tiếng Việt chính xác',
         options: [word.meaning.vi, ...meaningDistractors].sort(),
         answer: word.meaning.vi,
+        optionNotes: notesFor(meaningDistractors, noteByMeaning),
+        ...example,
       });
 
-      // 1.3 MC Việt → Nhật: prompt = meaning.vi, options = word (ưu tiên cùng nhóm loại từ)
       if (word.meaning.vi) {
         const sameGroupWords = new Map<string, string>();
-        for (const c of allWordEntries) {
-          if (c.stripped !== strippedWord && c.meaning !== word.meaning.vi && c.group === group && !sameGroupWords.has(c.stripped)) {
+        for (const c of otherEntries) {
+          if (c.group === group && !sameGroupWords.has(c.stripped)) {
             sameGroupWords.set(c.stripped, c.word);
           }
         }
@@ -263,8 +311,8 @@ export const generateQuestions = (
         if (viJpDistractors.length < 3) {
           const seenStripped = new Set<string>([strippedWord, ...pickedSame.map(([s]) => s)]);
           const otherGroupWords = new Map<string, string>();
-          for (const c of allWordEntries) {
-            if (!seenStripped.has(c.stripped) && c.meaning !== word.meaning.vi && c.group !== group && !otherGroupWords.has(c.stripped)) {
+          for (const c of otherEntries) {
+            if (!seenStripped.has(c.stripped) && c.group !== group && !otherGroupWords.has(c.stripped)) {
               otherGroupWords.set(c.stripped, c.word);
             }
           }
@@ -282,6 +330,8 @@ export const generateQuestions = (
             context: 'Chọn từ tiếng Nhật đúng',
             options: [word.word, ...viJpDistractors].sort(),
             answer: word.word,
+            optionNotes: notesFor(viJpDistractors, noteByWord),
+            ...example,
             explanationJp: word.word,
             explanationVi: `${word.kana} · ${word.meaning.vi}`,
           });
@@ -289,9 +339,6 @@ export const generateQuestions = (
       }
     });
 
-    // 2. Dạng Matching từ Vocab (chia từng nhóm 4-5 từ cùng bài)
-    // Mỗi cặp mang targetId riêng: cả nhóm dùng chung một targetId thì 4 từ còn lại
-    // không bao giờ được lên lịch ôn.
     for (let i = 0; i < words.length; i += 5) {
       const chunk = words.slice(i, i + 5);
       if (chunk.length >= 4) {
@@ -315,7 +362,6 @@ export const generateQuestions = (
     }
   }
 
-  // 3. Dạng Cloze, Reorder, Listening từ Lesson Grammar & Examples
   for (const lesson of lessons) {
     const lessonNum = lesson.number;
 
@@ -329,12 +375,9 @@ export const generateQuestions = (
           auxLessons.sort((a, b) => a - b);
         }
 
-        // 3.1 Cloze (Điền trợ từ)
-        const matches = [...example.jp.matchAll(PARTICLE_PATTERN)];
-        matches.forEach((match, matchIdx) => {
+        particleBlanks(example.jp).forEach(({ match, matchIdx }, blankIdx) => {
           const particle = match[1]!;
-          // Không khoét も trong いつも khi nối với kanji phía sau.
-          if (particle === 'も' && example.jp.slice(Math.max(0, match.index! - 2), match.index!) === 'いつ') return;
+          const use = example.particles?.[blankIdx];
           const romaji = PARTICLE_ROMAJI[particle] ?? particle;
           const targetId = `particle-${romaji}`;
           const before = example.jp.slice(0, match.index);
@@ -357,10 +400,10 @@ export const generateQuestions = (
             particleBank: bank,
             explanationVi: example.translation.vi,
             explanationJp: example.jp,
+            ...(use ? { whyVi: particleWhy(use) } : {}),
           });
         });
 
-        // 3.2 Reorder (Sắp xếp câu: chỉ nhận câu có 4-6 khối bunsetsu)
         const blocks = splitReorderBlocks(example.jp);
         if (blocks) {
           questions.push({
@@ -375,36 +418,31 @@ export const generateQuestions = (
             answer: blocks,
             explanationVi: example.translation.vi,
             explanationJp: example.jp,
+            whyVi: point.explanation.vi,
           });
         }
 
-        // 3.3 Listening (Nghe và chép chính tả câu)
-        // Đáp án là KANA: người nghe xong gõ kana, không gõ kanji.
-        // Câu còn sót chữ Hán sau khi chuyển nghĩa là thiếu cách đọc — loại, không đoán.
-        const kanaAnswer = toKanaSentence(example.jp);
-        if (!containsKanji(kanaAnswer)) {
-          questions.push({
-            id: `listening-${pad2(lessonNum)}-${point.id}-${exIdx}`,
-            type: 'listening',
-            lesson: lessonNum,
-            auxiliaryLessons: auxLessons,
-            targetId: grammarTargetId,
-            prompt: example.jp,
-            context: 'Nghe audio/phát âm và nhập lại câu chính xác',
-            answer: kanaAnswer,
-            acceptedVariants: [kanaAnswer, stripFurigana(example.jp)],
-            explanationVi: example.translation.vi,
-            explanationJp: example.jp,
-          });
-        }
+        const listening = resolveListening({
+          id: `listening-${pad2(lessonNum)}-${point.id}-${exIdx}`,
+          type: 'listening',
+          lesson: lessonNum,
+          auxiliaryLessons: auxLessons,
+          targetId: grammarTargetId,
+          prompt: example.jp,
+          context: 'Nghe audio/phát âm và nhập lại câu chính xác',
+          answer: toKanaSentence(example.jp),
+          acceptedVariants: [toKanaSentence(example.jp), stripFurigana(example.jp)],
+          explanationVi: example.translation.vi,
+          explanationJp: example.jp,
+          whyVi: point.explanation.vi,
+        });
+        if (listening) questions.push(listening);
       });
     });
   }
 
-  // 4. Bài tập kiểu sách (nội dung viết tay, không sinh)
-  questions.push(...drillQuestions(lessons));
+  questions.push(...drillQuestions(lessons, drills));
 
-  // 5. Bài tập chia thể động từ & tính từ theo mốc bài học
   questions.push(...conjugationQuestions(lessons, vocabByLesson));
 
   questionsCache.set(cacheKey, questions);

@@ -18,7 +18,7 @@ const mockQuestions: QuestionItem[] = [
     id: 'q2',
     type: 'reorder',
     lesson: 1,
-    auxiliaryLessons: [1, 5], // cần kiến thức bài 5
+    auxiliaryLessons: [1, 5],
     targetId: 'grammar-01-01',
     prompt: 'Câu bài 1 dùng từ bài 5',
     answer: ['A', 'B', 'C', 'D'],
@@ -39,7 +39,7 @@ test('filterExercises lọc theo bài và chặn auxiliaryLessons > maxLearnedLe
   const config: PracticeConfig = {
     mode: 'lesson',
     lessons: [1],
-    maxLearnedLesson: 2, // chỉ học đến bài 2, q2 có aux = 5 phải bị chặn
+    maxLearnedLesson: 2,
     selectedTypes: ['mc', 'reorder'],
     questionCount: 10,
   };
@@ -73,12 +73,10 @@ test('filterExercises loại bỏ câu thiếu audio và tăng excludedAudioCoun
     questionCount: 10,
   };
 
-  // Không có key "audio-01" trong availableAudioKeys
   const res1 = filterExercises(mockQuestions, config, new Set());
   assert.equal(res1.eligibleQuestions.length, 0);
   assert.equal(res1.excludedAudioCount, 1);
 
-  // Có key "audio-01"
   const res2 = filterExercises(mockQuestions, config, new Set(['audio-01']));
   assert.equal(res2.eligibleQuestions.length, 1);
   assert.equal(res2.excludedAudioCount, 0);
@@ -119,7 +117,6 @@ test('mode due: loại dạng matching khỏi bể câu hỏi', () => {
 
   assert.deepEqual(eligibleQuestions, []);
 
-  // Cùng câu đó vẫn dùng được ở chế độ luyện theo bài
   const lessonMode = filterExercises(
     [matchingQuestion],
     { ...config, mode: 'lesson' },
@@ -146,7 +143,6 @@ const ids = (config: PracticeConfig, pool = readingPool) =>
   filterExercises(pool, config, new Set()).eligibleQuestions.map((q) => q.id);
 
 test('câu chọn cách đọc kanji bị loại khi tắt (mặc định), giữ nguyên khi bật', () => {
-  // Không truyền kanjiReading và không có localStorage: theo mặc định tắt.
   const off = ids(lessonConfig());
   assert.ok(!off.includes('mc-read-vocab-01-01') && !off.includes('drill-d01-read-01'));
   assert.ok(off.includes('mc-mean-vocab-01-01') && off.includes('drill-d01-fill-01-0'));
@@ -160,7 +156,6 @@ test('số câu khớp cài đặt; bỏ drill reading thì quy tắc ≥ 6 câu
   const count = (kanjiReading: boolean, part: 'vocab' | 'grammar') =>
     filterExercises(readingPool, { ...lessonConfig(kanjiReading), lessonSet: { lesson: 1, part } }, new Set()).eligibleQuestions.length;
   assert.equal(count(true, 'vocab') - count(false, 'vocab'), 1);
-  // Không có window: cài đặt mặc định (tắt) áp dụng cho selectPracticeQuestions.
   const picked = selectPracticeQuestions(readingPool, 1, 'grammar');
   assert.ok(picked.every((q) => !q.id.includes('-read-')));
   assert.ok(picked.filter((q) => q.id.startsWith('drill-')).length >= 6);

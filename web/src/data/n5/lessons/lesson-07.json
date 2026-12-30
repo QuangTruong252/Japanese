@@ -68,7 +68,19 @@
           "translation": {
             "en": "I write the letter in Japanese.",
             "vi": "Tôi viết thư bằng tiếng Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "日本語[にほんご]",
+              "predicate": "書[か]きます"
+            },
+            {
+              "role": "o-object",
+              "noun": "手紙[てがみ]",
+              "predicate": "書[か]きます"
+            }
+          ]
         },
         {
           "jp": "ナイフで 肉[にく]を 切[き]ります。",
@@ -88,7 +100,19 @@
           "translation": {
             "en": "I cut meat with a knife.",
             "vi": "Tôi cắt thịt bằng dao."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-means",
+              "noun": "ナイフ",
+              "predicate": "切[き]ります"
+            },
+            {
+              "role": "o-object",
+              "noun": "肉[にく]",
+              "predicate": "切[き]ります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -167,7 +191,13 @@
           "translation": {
             "en": "How do you say \"arigatou\" in Spanish? — You say \"Gracias\".",
             "vi": "«Arigatou» trong tiếng Tây Ban Nha là gì? — Là «Gracias»."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-language",
+              "noun": "スペイン語[ご]"
+            }
+          ]
         },
         {
           "jp": "これは 日本[にほん]語[ご]で 何[なん]ですか。…「ホッチキス」です。",
@@ -183,7 +213,17 @@
           "translation": {
             "en": "What is this in Japanese? — It's \"hotchikisu\" (stapler).",
             "vi": "Cái này tiếng Nhật gọi là gì? — Là \"hotchikisu\" (cái dập ghim)."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            },
+            {
+              "role": "de-language",
+              "noun": "日本[にほん]語[ご]"
+            }
+          ]
         },
         {
           "jp": "「花[はな]」は 英語[えいご]で 何[なん]ですか。…「flower」です。",
@@ -206,7 +246,13 @@
           "translation": {
             "en": "What is \"hana\" in English? — It's \"flower\".",
             "vi": "\"Hana\" tiếng Anh là gì? — Là \"flower\"."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-language",
+              "noun": "英語[えいご]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -281,7 +327,19 @@
           "translation": {
             "en": "I give flowers to Ms. Kimura.",
             "vi": "Tôi tặng hoa cho chị Kimura."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-receiver",
+              "noun": "木村[きむら]さん",
+              "predicate": "あげます"
+            },
+            {
+              "role": "o-object",
+              "noun": "花[はな]",
+              "predicate": "あげます"
+            }
+          ]
         },
         {
           "jp": "友達[ともだち]に CDを 貸[か]しました。",
@@ -304,7 +362,14 @@
           "translation": {
             "en": "I lent a CD to a friend.",
             "vi": "Tôi đã cho bạn mượn đĩa CD."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-receiver",
+              "noun": "友達[ともだち]",
+              "predicate": "貸[か]しました"
+            }
+          ]
         },
         {
           "jp": "マイさんは 田中[たなか]さんに ベトナム語[ご]を 教[おし]えます。",
@@ -327,7 +392,23 @@
           "translation": {
             "en": "Mai teaches Mr. Tanaka Vietnamese.",
             "vi": "Mai dạy tiếng Việt cho anh Tanaka."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "田中[たなか]さん",
+              "predicate": "教[おし]えます"
+            },
+            {
+              "role": "o-object",
+              "noun": "ベトナム語[ご]",
+              "predicate": "教[おし]えます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -410,7 +491,19 @@
           "translation": {
             "en": "Mr. Yamada gave me a dictionary (I received it from him).",
             "vi": "Tôi nhận được quyển từ điển từ anh Yamada."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-giver",
+              "noun": "山田[やまだ]さん",
+              "predicate": "もらいました"
+            },
+            {
+              "role": "o-object",
+              "noun": "辞書[じしょ]",
+              "predicate": "もらいました"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんに 傘[かさ]を 借[か]りました。",
@@ -433,7 +526,19 @@
           "translation": {
             "en": "I borrowed an umbrella from Mr. Tanaka.",
             "vi": "Tôi đã mượn ô của anh Tanaka."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-giver",
+              "noun": "田中[たなか]さん",
+              "predicate": "借[か]りました"
+            },
+            {
+              "role": "o-object",
+              "noun": "傘[かさ]",
+              "predicate": "借[か]りました"
+            }
+          ]
         },
         {
           "jp": "森[もり]先生[せんせい]に 日本語[にほんご]を 習[なら]いました。",
@@ -456,7 +561,19 @@
           "translation": {
             "en": "I learned Japanese from Professor Mori.",
             "vi": "Tôi học tiếng Nhật với thầy Mori."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-giver",
+              "noun": "森[もり]先生[せんせい]",
+              "predicate": "習[なら]いました"
+            },
+            {
+              "role": "o-object",
+              "noun": "日本語[にほんご]",
+              "predicate": "習[なら]いました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -554,7 +671,14 @@
           "translation": {
             "en": "Have you sent the parcel yet? — No, not yet.",
             "vi": "Bạn gửi hành lý chưa? — Chưa."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "荷物[にもつ]",
+              "predicate": "送[おく]りました"
+            }
+          ]
         },
         {
           "jp": "もう 昼[ひる]ごはんを 食[た]べましたか。…はい、もう 食[た]べました。",
@@ -592,7 +716,13 @@
           "translation": {
             "en": "Mr. Tanaka has already gone home.",
             "vi": "Anh Tanaka về rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            }
+          ]
         }
       ],
       "guide": {
@@ -622,10 +752,10 @@
         },
         "usage": [
           {
-            "text": "Chưa làm thì trả lời まだです. Không dùng ませんでした, vì câu đó nghĩa là \"đã không làm\".",
-            "compare": {
-              "right": "もう 食[た]べましたか。…いいえ、 まだです。",
-              "wrong": "もう 食[た]べましたか。…いいえ、 食[た]べませんでした。"
+            "text": "Chưa làm nhưng còn định làm thì nói まだです. ませんでした là việc đã qua và mình đã không làm.",
+            "example": {
+              "jp": "もう 食[た]べましたか。…いいえ、 まだです。",
+              "vi": "Bạn ăn chưa? — Chưa."
             }
           },
           {
@@ -781,7 +911,8 @@
           "speaker": "mai",
           "jp": "失礼[しつれい]します。 これ、ベトナムの お 茶[ちゃ]です。 母[はは]に もらいました。 どうぞ。",
           "grammarIds": [
-            "moraimasu"
+            "moraimasu",
+            "omision-particulas"
           ],
           "kana": "しつれいします。 これ、ベトナムの お ちゃです。 ははに もらいました。 どうぞ。",
           "translation": {
@@ -806,6 +937,9 @@
           "speaker": "mai",
           "jp": "ええ、いただきます。 この 花[はな]、すてきですね。",
           "kana": "ええ、いただきます。 この はな、すてきですね。",
+          "grammarIds": [
+            "omision-particulas"
+          ],
           "translation": {
             "vi": "Vâng, em xin ạ. Hoa này đẹp quá anh nhỉ."
           },
@@ -999,7 +1133,8 @@
           "speaker": "mori",
           "jp": "私[わたし]に メールで 送[おく]りましたか。",
           "grammarIds": [
-            "de-instrumento"
+            "de-instrumento",
+            "agemasu"
           ],
           "kana": "わたしに メールで おくりましたか。",
           "translation": {

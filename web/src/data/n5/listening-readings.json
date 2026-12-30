@@ -1,0 +1,360 @@
+{
+  "listening-01-no-0": {
+    "drop": "IMC: dữ liệu dự án không có cách đọc của tên viết tắt"
+  },
+  "listening-02-ka-ka-0": {
+    "drop": "chỉ đọc hai chữ số 9 và 7; cả hai đều có hai cách đọc (きゅう/く, なな/しち) nên đáp án không duy nhất"
+  },
+  "listening-03-wa-lugar-desu-2": {
+    "kana": "うけつけは いっかいです。",
+    "accept": [
+      "うけつけは 1かいです。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ima-nanji-0": {
+    "kana": "いま なんじですか。…しちじじゅっぷんです。",
+    "accept": [
+      "いま なんじですか。…7じ10ぷんです。",
+      "いま なんじですか。…7じじゅっぷんです。",
+      "いま なんじですか。…7じじっぷんです。",
+      "いま なんじですか。…しちじ10ぷんです。",
+      "いま なんじですか。…しちじじっぷんです。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ima-nanji-1": {
+    "kana": "いまくじ はんです。",
+    "accept": [
+      "いま9じ はんです。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ima-nanji-2": {
+    "kana": "いま ごぜん くじです。",
+    "accept": [
+      "いま ごぜん 9じです。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ni-tiempo-0": {
+    "kana": "まいあさろくじに おきます。",
+    "accept": [
+      "まいあさ6じに おきます。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ni-tiempo-1": {
+    "kana": "じゅういちじに ねます。",
+    "accept": [
+      "11じに ねます。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ni-tiempo-2": {
+    "kana": "なんじに おわりますか。…ごじに おわります。",
+    "accept": [
+      "なんじに おわりますか。…5じに おわります。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-kara-made-0": {
+    "kana": "ぎんこうはくじからさんじまでです。",
+    "accept": [
+      "ぎんこうは9じから3じまでです。",
+      "ぎんこうは9じからさんじまでです。",
+      "ぎんこうはくじから3じまでです。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-kara-made-1": {
+    "kana": "ひるやすみはじゅうにじからです。",
+    "accept": [
+      "ひるやすみは12じからです。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-kara-made-2": {
+    "kana": "くじから じゅうにじまで べんきょうします。",
+    "accept": [
+      "9じから 12じまで べんきょうします。",
+      "9じから じゅうにじまで べんきょうします。",
+      "くじから 12じまで べんきょうします。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ne-0": {
+    "kana": "まいにちじゅうじまで べんきょうします。… たいへんですね。",
+    "accept": [
+      "まいにち10じまで べんきょうします。… たいへんですね。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-04-ne-2": {
+    "kana": "かいぎは くじからですね。…はい、 くじからです。",
+    "accept": [
+      "かいぎは 9じからですね。…はい、 9じからです。",
+      "かいぎは 9じからですね。…はい、 くじからです。",
+      "かいぎは くじからですね。…はい、 9じからです。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-05-doko-mo-0": {
+    "kana": "きのうどこへも いきませんでした。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-05-itsu-0": {
+    "kana": "いつ にほんへ きましたか。…さんがつにじゅうごにちに きました。",
+    "accept": [
+      "いつ にほんへ きましたか。…3がつ25にちに きました。",
+      "いつ にほんへ きましたか。…3がつにじゅうごにちに きました。",
+      "いつ にほんへ きましたか。…さんがつ25にちに きました。"
+    ],
+    "source": "reference/calendar.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-05-itsu-1": {
+    "kana": "たんじょうびは いつですか。…ろくがつ じゅうさんにちです。",
+    "accept": [
+      "たんじょうびは いつですか。…6がつ 13にちです。",
+      "たんじょうびは いつですか。…6がつ じゅうさんにちです。",
+      "たんじょうびは いつですか。…ろくがつ 13にちです。"
+    ],
+    "source": "reference/calendar.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-05-yo-1": {
+    "kana": "つぎの バスは くじですよ。",
+    "accept": [
+      "つぎの バスは 9じですよ。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-06-mashou-0": {
+    "kana": "じゅうじに えきで あいましょう。",
+    "accept": [
+      "10じに えきで あいましょう。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-07-wa-nan-desu-ka-0": {
+    "drop": "Gracias: dữ liệu dự án không có cách đọc từ tiếng Tây Ban Nha"
+  },
+  "listening-07-wa-nan-desu-ka-2": {
+    "drop": "flower: dữ liệu dự án không có cách đọc từ tiếng Anh"
+  },
+  "listening-07-agemasu-1": {
+    "kana": "ともだちに シーディーを かしました。",
+    "source": "vocab/lesson-02.json: CD → シーディー"
+  },
+  "listening-07-omision-particulas-0": {
+    "kana": "コーヒーは、いかがですか。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-07-omision-particulas-1": {
+    "kana": "この シャツは、すてきですね。…ありがとうございます。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-07-omision-particulas-2": {
+    "kana": "お ちゃを、 のみませんか。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-10-ya-nado-0": {
+    "kana": "はこの なかに てがみや しゃしんなどがあります。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-11-numerales-1": {
+    "kana": "がいこくじんの がくせいが ふたりいます。",
+    "source": "reference/counters.json: 2 người → ふたり"
+  },
+  "listening-11-numerales-2": {
+    "kana": "くるまが にだい あります。",
+    "accept": [
+      "くるまが 2だい あります。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-11-uso-cuantificador-0": {
+    "kana": "きってをごまいください。",
+    "accept": [
+      "きってを5まいください。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-11-uso-cuantificador-2": {
+    "kana": "きょうだいが さんにん います。",
+    "accept": [
+      "きょうだいが 3にん います。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-11-duracion-kai-0": {
+    "kana": "いっしゅうかんにいっかいテニスをします。",
+    "accept": [
+      "1しゅうかんに1かいテニスをします。",
+      "1しゅうかんにいっかいテニスをします。",
+      "いっしゅうかんに1かいテニスをします。"
+    ],
+    "source": "reference/time.json, reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-11-duracion-kai-1": {
+    "kana": "いっかげつに にかい ははに でんわを かけます。",
+    "accept": [
+      "1かげつに 2かい ははに でんわを かけます。",
+      "1かげつに にかい ははに でんわを かけます。",
+      "いっかげつに 2かい ははに でんわを かけます。"
+    ],
+    "source": "reference/time.json, reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-11-duracion-kai-2": {
+    "kana": "いちねんに いっかい くにへ かえります。",
+    "accept": [
+      "1ねんに 1かい くにへ かえります。",
+      "1ねんに いっかい くにへ かえります。",
+      "いちねんに 1かい くにへ かえります。"
+    ],
+    "source": "reference/time.json, reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-11-gurai-dake-0": {
+    "kana": "おおさかから とうきょうまでどのくらいかかりますか。…にじかんはんぐらいかかります。",
+    "accept": [
+      "おおさかから とうきょうまでどのくらいかかりますか。…2じかんはんぐらいかかります。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-11-gurai-dake-2": {
+    "kana": "クラスに りゅうがくせいが にじゅうにんぐらい います。",
+    "accept": [
+      "クラスに りゅうがくせいが 20にんぐらい います。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-12-ichiban-0": {
+    "kana": "いちねんでいつがいちばん さむいですか。…にがつがいちばん さむいです。",
+    "accept": [
+      "1ねんでいつがいちばん さむいですか。…2がつがいちばん さむいです。",
+      "1ねんでいつがいちばん さむいですか。…にがつがいちばん さむいです。",
+      "いちねんでいつがいちばん さむいですか。…2がつがいちばん さむいです。"
+    ],
+    "source": "reference/time.json, reference/calendar.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-13-tai-desu-1": {
+    "kana": "きょうはどこへも いきたくないです。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-14-grupos-verbos-0": {
+    "drop": "nhãn nhóm động từ (I/II/III), không phải câu nói: loại khỏi nghe"
+  },
+  "listening-14-grupos-verbos-1": {
+    "drop": "nhãn nhóm động từ (I/II/III), không phải câu nói: loại khỏi nghe"
+  },
+  "listening-14-grupos-verbos-2": {
+    "drop": "nhãn nhóm động từ (I/II/III), không phải câu nói: loại khỏi nghe"
+  },
+  "listening-16-o-salir-1": {
+    "kana": "まいあさ しちじに うちを でます。",
+    "accept": [
+      "まいあさ 7じに うちを でます。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-16-douyatte-0": {
+    "kana": "だいがくまでどうやって いきますか。… きょうとえきからじゅうろくばんのバスに のって、 だいがくまえで おります。",
+    "accept": [
+      "だいがくまでどうやって いきますか。… きょうとえきから16ばんのバスに のって、 だいがくまえで おります。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-16-dore-dono-2": {
+    "kana": "どの バスに のりますか。…じゅうろくばんの バスです。",
+    "accept": [
+      "どの バスに のりますか。…16ばんの バスです。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-17-forma-nai-0": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-17-forma-nai-1": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-17-forma-nai-2": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-17-made-ni-0": {
+    "kana": "かいぎはごじまでに おわります。",
+    "accept": [
+      "かいぎは5じまでに おわります。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-17-made-ni-2": {
+    "kana": "はちじまでに かいしゃへ いかなければなりません。",
+    "accept": [
+      "8じまでに かいしゃへ いかなければなりません。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-18-forma-diccionario-0": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-18-forma-diccionario-1": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-18-forma-diccionario-2": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-18-mae-ni-2": {
+    "kana": "にねんまえに けっこんしました。",
+    "accept": [
+      "2ねんまえに けっこんしました。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-19-forma-ta-0": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-19-forma-ta-1": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-19-forma-ta-2": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-20-uso-estilos-0": {
+    "drop": "bảng chuyển dạng, không phải câu nói: giữ ở trang học, loại khỏi nghe"
+  },
+  "listening-20-conversacion-informal-0": {
+    "kana": "ごはんを たべた？…ううん、まだ。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-20-conversacion-informal-2": {
+    "kana": "この カレーは、 からいけど、おいしいね。",
+    "source": "chọn một bản cụ thể của ví dụ nguồn, bỏ ngoặc tùy chọn; trợ từ đã phát thì bắt buộc gõ"
+  },
+  "listening-21-nai-to-2": {
+    "kana": "もう はちじですね。 いそがないと……。",
+    "accept": [
+      "もう 8じですね。 いそがないと……。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-22-mashou-ka-22-1": {
+    "kana": "なんじに でかけましょうか。…くじに でかけましょう。",
+    "accept": [
+      "なんじに でかけましょうか。…9じに でかけましょう。"
+    ],
+    "source": "reference/time.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-23-o-movimiento-0": {
+    "kana": "ふたつ めの かどを みぎへ まがってください。",
+    "accept": [
+      "2つ めの かどを みぎへ まがってください。"
+    ],
+    "source": "reference/counters.json (cách đọc cả cụm số + đơn vị)"
+  },
+  "listening-25-moshi-0": {
+    "kana": "もしいちおくえんあったら、いろいろな くにを りょこうしたいです。",
+    "accept": [
+      "もし1おくえんあったら、いろいろな くにを りょこうしたいです。"
+    ],
+    "source": "reference/numbers.json (cách đọc cả cụm số + đơn vị)"
+  }
+}

@@ -4,7 +4,6 @@ import type { HeatmapDay, HeatmapWeek } from '@/lib/stats';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 
-// Năm mức từ nền kem (secondary) đến đỏ son (primary) bằng độ đậm của primary.
 const LEVEL_CLASS: Record<HeatmapDay['level'], string> = {
   0: 'border border-border bg-secondary',
   1: 'bg-primary/25',
@@ -13,14 +12,11 @@ const LEVEL_CLASS: Record<HeatmapDay['level'], string> = {
   4: 'bg-primary',
 };
 
-// Từ md ô co giãn theo bề rộng cột để lịch lấp đầy ô bento.
 const CELL = 'size-5 shrink-0 rounded-sm md:h-7 md:w-full md:min-w-0 lg:h-8';
 
-/** Lịch nhiệt: mỗi cột một tuần (T2 → CN), ô của ngày chưa tới vẽ nét đứt. */
 export function HeatmapChart({ weeks, now }: { weeks: HeatmapWeek[]; now: Date }) {
   return (
     <div>
-      {/* Cuộn ngang trong vùng này khi màn quá hẹp, không đẩy cả trang */}
       <div className="overflow-x-auto pb-1">
         <div className="flex min-w-max gap-2 md:min-w-0">
           <div className="flex h-[164px] w-6 select-none flex-col justify-between py-0.5 text-xs text-muted-foreground md:hidden" aria-hidden="true">

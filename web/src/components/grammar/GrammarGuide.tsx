@@ -1,26 +1,18 @@
 import type { ReactNode } from 'react';
 import { Check, X } from 'lucide-react';
 import { Furigana } from '@/components/Furigana';
-import { emphasisSegments, splitMixedText } from '@/lib/grammar';
+import { MixedText } from '@/components/MixedText';
 import type { GrammarPoint, GrammarTable } from '@/types';
-
-/** Chữ Việt giữ font giao diện, từng cụm chữ Nhật có furigana; phần trong `*…*` tô đỏ son. */
-function MixedText({ text, className }: { text: string; className?: string }) {
-  return splitMixedText(text).map((part, i) =>
-    part.japanese ? <Furigana key={i} text={part.text} marks={emphasisSegments(part.text)} className={className} /> : part.text,
-  );
-}
 
 function Part({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{title}</h2>
+      <h3 className="mb-2 text-sm font-semibold text-muted-foreground">{title}</h3>
       {children}
     </section>
   );
 }
 
-/** Câu đúng nổi hơn câu sai, để mắt nhớ câu đúng. */
 function RightWrong({ right, wrong }: { right: string; wrong: string }) {
   const label = 'inline-flex w-16 shrink-0 items-center gap-1.5 text-sm font-semibold';
   return (
@@ -79,7 +71,6 @@ function GuideTable({ table, label }: { table: GrammarTable; label: string }) {
               <tr key={r}>
                 {row.map((cell, c) => (
                   <td key={c} className="py-1.5 pr-3 align-middle text-foreground">
-                    {/* Cột hẹp chỉ xuống dòng giữa các cụm, không cắt giữa từ. */}
                     <MixedText text={cell} className="whitespace-nowrap" />
                   </td>
                 ))}
@@ -92,7 +83,6 @@ function GuideTable({ table, label }: { table: GrammarTable; label: string }) {
   );
 }
 
-/** Giải thích chia phần: cách nối, ý nghĩa, bảng, từng ý cách dùng. */
 export function GrammarGuide({ point, guide }: { point: GrammarPoint; guide: NonNullable<GrammarPoint['guide']> }) {
   return (
     <div className="space-y-6">

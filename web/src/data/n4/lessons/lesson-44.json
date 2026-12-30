@@ -44,7 +44,18 @@
           "translation": {
             "en": "I drank too much wine last night and have a headache.",
             "vi": "Đêm qua uống nhiều rượu vang quá nên giờ đau đầu."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "ワイン",
+              "predicate": "飲[の]みすぎて"
+            },
+            {
+              "role": "ga-part",
+              "noun": "頭[あたま]"
+            }
+          ]
         },
         {
           "jp": "この セーターは 私[わたし]には 大[おお]きすぎます。",
@@ -60,7 +71,13 @@
           "translation": {
             "en": "This sweater is too big for me.",
             "vi": "Cái áo len này to quá so với tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この セーター"
+            }
+          ]
         },
         {
           "jp": "この 問題[もんだい]は 難[むずか]しすぎて、 だれも わかりません。",
@@ -76,14 +93,25 @@
           "translation": {
             "en": "This problem is so difficult that nobody understands it.",
             "vi": "Câu hỏi này khó quá, không ai hiểu."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 問題[もんだい]"
+            },
+            {
+              "role": "mo-none",
+              "noun": "だれ"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "V thể ます (bỏ ます) + *すぎます*",
           "A い (bỏ い) + *すぎます*",
-          "A な (bỏ な) + *すぎます*"
+          "A な (bỏ な) + *すぎます*",
+          "いい → *よすぎます*"
         ],
         "usage": [
           {
@@ -108,10 +136,10 @@
             }
           },
           {
-            "text": "すぎます đã có nghĩa là \"quá\", không thêm とても nữa.",
-            "compare": {
-              "right": "この 靴[くつ]は 大[おお]きすぎて、 歩[ある]けません。",
-              "wrong": "この 靴[くつ]は とても 大[おお]きすぎて、 歩[ある]けません。"
+            "text": "すぎます đã có nghĩa là \"quá\", nên thường không cần thêm とても.",
+            "example": {
+              "jp": "この 靴[くつ]は 大[おお]きすぎて、 歩[ある]けません。",
+              "vi": "Đôi giày này to quá, không đi được."
             }
           }
         ],
@@ -185,7 +213,17 @@
           "translation": {
             "en": "This dictionary has big letters and is easy to read.",
             "vi": "Từ điển này chữ to, dễ đọc."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 辞書[じしょ]"
+            },
+            {
+              "role": "ga-part",
+              "noun": "字[じ]"
+            }
+          ]
         },
         {
           "jp": "太[ふと]い ボールペンは 小[ちい]さい 字[じ]が 書[か]きにくいです。",
@@ -201,7 +239,18 @@
           "translation": {
             "en": "It's hard to write small letters with a thick pen.",
             "vi": "Bút nét to khó viết chữ nhỏ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "太[ふと]い ボールペン"
+            },
+            {
+              "role": "ga-easy",
+              "noun": "小[ちい]さい 字[じ]",
+              "predicate": "書[か]きにくいです"
+            }
+          ]
         },
         {
           "jp": "雪[ゆき]の 日[ひ]は 道[みち]が 滑[すべ]りやすいですから、 注意[ちゅうい]してください。",
@@ -217,7 +266,22 @@
           "translation": {
             "en": "On snowy days the roads get slippery easily, so be careful.",
             "vi": "Ngày tuyết đường dễ trơn, hãy chú ý."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "雪[ゆき]"
+            },
+            {
+              "role": "wa-setting",
+              "noun": "雪[ゆき]の 日[ひ]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "道[みち]",
+              "predicate": "滑[すべ]りやすいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -234,7 +298,7 @@
             }
           },
           {
-            "text": "Với chuyện tự xảy ra, やすい là \"hay bị\", にくい là \"khó bị\".",
+            "text": "Với chuyện tự xảy ra, やすい là \"dễ xảy ra\", にくい là \"khó xảy ra\".",
             "example": {
               "jp": "冬[ふゆ]は かぜを ひきやすいです。",
               "vi": "Mùa đông dễ bị cảm."
@@ -245,6 +309,13 @@
             "compare": {
               "right": "この 靴[くつ]は 歩[ある]きやすいです。",
               "wrong": "この 靴[くつ]は 歩[ある]くやすいです。"
+            }
+          },
+          {
+            "text": "Nhận xét một môn học khó thì dùng 難[むずか]しい. にくい gắn với động từ để nói việc gì khó làm.",
+            "example": {
+              "jp": "日本語[にほんご]は 難[むずか]しいです。",
+              "vi": "Tiếng Nhật khó."
             }
           }
         ],
@@ -315,7 +386,14 @@
           "translation": {
             "en": "The letters are faint, so please make them darker.",
             "vi": "Chữ mờ quá, làm đậm hơn giúp tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "字[じ]",
+              "predicate": "薄[うす]い"
+            }
+          ]
         },
         {
           "jp": "ズボンを 五[ご]センチ 短[みじか]く しました。",
@@ -331,7 +409,14 @@
           "translation": {
             "en": "I shortened the trousers by five centimetres.",
             "vi": "Tôi đã cắt ngắn quần 5 cm."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "ズボン",
+              "predicate": "短[みじか]く しました"
+            }
+          ]
         },
         {
           "jp": "砂糖[さとう]の 量[りょう]を 二倍[にばい]に します。",
@@ -347,7 +432,23 @@
           "translation": {
             "en": "I'll double the amount of sugar.",
             "vi": "Tôi sẽ tăng lượng đường lên gấp đôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "砂糖[さとう]"
+            },
+            {
+              "role": "o-object",
+              "noun": "量[りょう]",
+              "predicate": "します"
+            },
+            {
+              "role": "ni-change",
+              "noun": "二倍[にばい]",
+              "predicate": "します"
+            }
+          ]
         }
       ],
       "guide": {
@@ -445,7 +546,18 @@
           "translation": {
             "en": "I'll take a single room.",
             "vi": "Tôi chọn phòng đơn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "部屋[へや]"
+            },
+            {
+              "role": "ni-change",
+              "noun": "シングル",
+              "predicate": "します"
+            }
+          ]
         },
         {
           "jp": "お祝[いわ]いは 花瓶[かびん]に しました。",
@@ -461,7 +573,14 @@
           "translation": {
             "en": "We decided on a vase as the congratulatory gift.",
             "vi": "Chúng tôi chọn lọ hoa làm quà mừng."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-change",
+              "noun": "花瓶[かびん]",
+              "predicate": "しました"
+            }
+          ]
         },
         {
           "jp": "出発[しゅっぱつ]は 七時[しちじ]に しよう。",
@@ -477,7 +596,18 @@
           "translation": {
             "en": "Let's make it seven o'clock for departure.",
             "vi": "Mình chốt 7 giờ xuất phát nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "出発[しゅっぱつ]"
+            },
+            {
+              "role": "ni-change",
+              "noun": "七時[しちじ]",
+              "predicate": "しよう"
+            }
+          ]
         }
       ],
       "guide": {

@@ -1,11 +1,7 @@
-/**
- * Thư viện thuần kiểm tra và xử lý audio zip
- */
-
-export const MAX_ZIP_FILE_SIZE = 2 * 1024 * 1024 * 1024; // 2 GB
+export const MAX_ZIP_FILE_SIZE = 2 * 1024 * 1024 * 1024;
 export const MAX_ZIP_ENTRIES = 200;
-export const MAX_UNCOMPRESSED_TOTAL = 4 * 1024 * 1024 * 1024; // 4 GB
-export const MAX_SINGLE_FILE_SIZE = 100 * 1024 * 1024; // 100 MB
+export const MAX_UNCOMPRESSED_TOTAL = 4 * 1024 * 1024 * 1024;
+export const MAX_SINGLE_FILE_SIZE = 100 * 1024 * 1024;
 export const MAX_COMPRESSION_RATIO = 100;
 
 export type AudioTrackType = 'vocab' | 'sentence_patterns' | 'examples' | 'conversation';
@@ -18,12 +14,7 @@ export interface ParsedTrackPath {
 
 const TRACK_PATH_REGEX = /^L(\d{2})\/(\d{2})_(vocab|sentence_patterns|examples|conversation)\.mp3$/;
 
-/**
- * Kiểm tra và phân tích đường dẫn track audio chuẩn
- * Khớp: L01/01_vocab.mp3 ... L25/04_conversation.mp3
- */
 export function parseAudioTrackPath(path: string): ParsedTrackPath | null {
-  // Chặn path traversal và ký tự lạ
   if (path.includes('..') || path.startsWith('/') || path.startsWith('\\')) {
     return null;
   }
@@ -37,7 +28,6 @@ export function parseAudioTrackPath(path: string): ParsedTrackPath | null {
   const trackNumber = parseInt(match[2]!, 10);
   const type = match[3]! as AudioTrackType;
 
-  // Giới hạn Minna no Nihongo I: Bài 1 đến 25, 4 track mỗi bài
   if (lesson < 1 || lesson > 25) {
     return null;
   }
@@ -56,9 +46,6 @@ export interface ZipLimitsInput {
   maxCompressionRatio?: number;
 }
 
-/**
- * Kiểm tra các giới hạn an toàn trước khi giải nén
- */
 export function validateZipLimits(limits: ZipLimitsInput): { valid: boolean; error?: string } {
   if (limits.fileSize !== undefined && limits.fileSize > MAX_ZIP_FILE_SIZE) {
     return { valid: false, error: 'File ZIP vượt quá dung lượng tối đa cho phép (2 GB).' };
@@ -80,9 +67,6 @@ export function validateZipLimits(limits: ZipLimitsInput): { valid: boolean; err
 
 const SHA256_HEX_REGEX = /^[a-f0-9]{64}$/i;
 
-/**
- * Kiểm tra và parse manifest.json từ gói zip
- */
 export function parseAndValidateManifest(rawJson: string): {
   valid: boolean;
   manifest?: Record<string, string>;
@@ -114,9 +98,6 @@ export function parseAndValidateManifest(rawJson: string): {
   }
 }
 
-/**
- * Định dạng dung lượng byte thành chuỗi người dùng dễ đọc
- */
 export function formatStorageSize(bytes: number): string {
   if (bytes <= 0) return '0 B';
   const units = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -126,9 +107,6 @@ export function formatStorageSize(bytes: number): string {
   return `${formatted} ${units[i]}`;
 }
 
-/**
- * Phát hiện track có mã hash khác so với bản ghi đã có trước đây (Trust-On-First-Use)
- */
 export function detectHashConflicts(
   existingHashes: Record<string, string>,
   newManifest: Record<string, string>

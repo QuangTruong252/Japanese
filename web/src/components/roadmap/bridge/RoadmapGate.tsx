@@ -20,10 +20,6 @@ export type Gate =
   | { status: 'error'; failure: Failure }
   | { status: 'ready'; admission: Admission; bridge: RoadmapBridge };
 
-/**
- * Kiểm việc Lộ trình trước khi runner thường được ghi. Không có workId thì trả `none` và runner
- * giữ nguyên hành vi tự do. Trạng thái gắn với khóa (workId + loại) nên đổi link không để lại kết quả cũ.
- */
 export function useRoadmapGate(workId: string | null, expect: Expect): { gate: Gate; retry: () => void } {
   const lesson = expect.mode === 'vocab' ? expect.lesson : 0;
   const key = workId === null ? null : `${workId}|${expect.mode}|${lesson}`;
@@ -55,7 +51,6 @@ export function RoadmapLoading() {
   return <SessionSkeleton />;
 }
 
-/** Link sai hoặc đã cũ: nói rõ lý do, không mở phiên mặc định, luôn có lối về Hôm nay. */
 export function RoadmapBlocked({ failure, onRetry, onDiscardDraft }: {
   failure: Failure; onRetry: () => void; onDiscardDraft?: () => void;
 }) {
@@ -78,7 +73,6 @@ export function RoadmapBlocked({ failure, onRetry, onDiscardDraft }: {
   );
 }
 
-/** Có nháp tự do đang dở: để người học chọn, không ghi đè nháp nào khi chưa quyết định. */
 export function FreeDraftChoice({ freeHref, onContinue }: { freeHref: string; onContinue: () => void }) {
   return (
     <SessionNotice message="Bạn đang có một phiên tự do làm dở. Làm việc của Lộ trình sẽ không xóa phiên đó.">
@@ -93,7 +87,6 @@ export function FreeDraftChoice({ freeHref, onContinue }: { freeHref: string; on
   );
 }
 
-/** Hiện sau khi kết quả đã ghi; việc kế hay nghỉ do Hôm nay quyết định, không tự chuyển. */
 export function RoadmapReturn({ remaining }: { remaining: number }) {
   return (
     <div role="status" className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 px-4 py-3">

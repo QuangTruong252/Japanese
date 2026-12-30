@@ -48,7 +48,13 @@
           "translation": {
             "en": "This is a dictionary.",
             "vi": "Đây là cuốn từ điển."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            }
+          ]
         },
         {
           "jp": "それはボールペンですか。",
@@ -70,7 +76,13 @@
           "translation": {
             "en": "Is that a pen?",
             "vi": "Đó có phải là bút bi không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "それ"
+            }
+          ]
         },
         {
           "jp": "あれは 私[わたし]のかばんです。",
@@ -92,7 +104,13 @@
           "translation": {
             "en": "That over there is my bag.",
             "vi": "Kia là chiếc cặp của tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あれ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -186,7 +204,13 @@
           "translation": {
             "en": "This book is mine.",
             "vi": "Cuốn sách này là của tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 本[ほん]"
+            }
+          ]
         },
         {
           "jp": "あの 人[ひと]は 誰[だれ]ですか。",
@@ -202,7 +226,13 @@
           "translation": {
             "en": "Who is that person over there?",
             "vi": "Người kia là ai vậy?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あの 人[ひと]"
+            }
+          ]
         },
         {
           "jp": "その かばんは 誰[だれ]のですか。",
@@ -302,7 +332,13 @@
           "translation": {
             "en": "Is that a diary? — Yes, it is.",
             "vi": "Đó có phải là sổ tay không? — Vâng, đúng vậy."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "それ"
+            }
+          ]
         },
         {
           "jp": "それはノートですか。…いいえ、そうじゃありません。",
@@ -314,7 +350,13 @@
           "translation": {
             "en": "Is that a notebook? — No, it isn't.",
             "vi": "Đó có phải là vở không? — Không, không phải."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "それ"
+            }
+          ]
         },
         {
           "jp": "あの 人[ひと]は 学生[がくせい]ですか。…いいえ、 違[ちが]います。 先生[せんせい]です。",
@@ -326,7 +368,13 @@
           "translation": {
             "en": "Is that person a student? — No, a teacher.",
             "vi": "Người kia là sinh viên à? — Không phải. Là giáo viên."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あの 人[ひと]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -403,7 +451,13 @@
           "translation": {
             "en": "Is this a 9 or a 7? — It's a 9.",
             "vi": "Đây là số '9' hay số '7'? — Là số '9'."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            }
+          ]
         },
         {
           "jp": "それは ボールペンですか、 シャープペンシルですか。…ボールペンです。",
@@ -426,7 +480,13 @@
           "translation": {
             "en": "Is that a ballpoint pen or a mechanical pencil? — A ballpoint pen.",
             "vi": "Đó là bút bi hay bút chì kim? — Là bút bi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "それ"
+            }
+          ]
         },
         {
           "jp": "これは 雑誌[ざっし]ですか、 本[ほん]ですか。…雑誌[ざっし]です。",
@@ -449,7 +509,13 @@
           "translation": {
             "en": "Is this a magazine or a book? — A magazine.",
             "vi": "Đây là tạp chí hay sách? — Là tạp chí."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -521,7 +587,17 @@
           "translation": {
             "en": "This is a computer book.",
             "vi": "Đây là cuốn sách về máy tính."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            },
+            {
+              "role": "no-noun",
+              "noun": "コンピューター"
+            }
+          ]
         },
         {
           "jp": "これは 私[わたし]の 傘[かさ]です。",
@@ -541,7 +617,17 @@
           "translation": {
             "en": "This is my umbrella.",
             "vi": "Đây là chiếc ô của tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            },
+            {
+              "role": "no-noun",
+              "noun": "私[わたし]"
+            }
+          ]
         },
         {
           "jp": "それは 車[くるま]の 雑誌[ざっし]です。",
@@ -561,7 +647,17 @@
           "translation": {
             "en": "That is a car magazine.",
             "vi": "Đó là tạp chí về ô tô."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "それ"
+            },
+            {
+              "role": "no-noun",
+              "noun": "車[くるま]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -680,7 +776,13 @@
           "translation": {
             "en": "This notebook is Mai's.",
             "vi": "Quyển sổ tay này là của Mai."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 手帳[てちょう]"
+            }
+          ]
         },
         {
           "jp": "それは 田中[たなか]さんのですか。…いいえ、 違[ちが]います。",
@@ -696,7 +798,13 @@
           "translation": {
             "en": "Is that Mr. Tanaka's? — No, it isn't.",
             "vi": "Cái đó là của anh Tanaka à? — Không, không phải."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "それ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -815,7 +923,17 @@
           "translation": {
             "en": "This is a souvenir from Japan.",
             "vi": "Đây là quà từ Nhật Bản."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -887,7 +1005,13 @@
           "translation": {
             "en": "Is that person a teacher? — No, a student. — I see.",
             "vi": "Người kia là giáo viên à? — Không, là sinh viên. — Vậy à."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "あの 人[ひと]"
+            }
+          ]
         },
         {
           "jp": "これは 日本[にほん]の 車[くるま]です。…そうですか。",
@@ -899,7 +1023,17 @@
           "translation": {
             "en": "This is a Japanese car. — Oh, is it?",
             "vi": "Đây là ô tô của Nhật. — Vậy à."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "これ"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            }
+          ]
         }
       ],
       "guide": {

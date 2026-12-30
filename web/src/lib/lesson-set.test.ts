@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { ALL } from './catalogs-all.ts';
 import type { LessonSetPart, LessonSetResult, PracticeSession, QuestionItem } from '../types/index.ts';
 import { generateQuestions } from './questions.ts';
 import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
@@ -7,11 +8,11 @@ import { advanceDictation, answerDictation, createLessonDictationSession, valida
 import { createLessonTranslationSession, validateTranslationSession } from './translation-session.ts';
 import { createReadingSession, validateReadingSession } from './reading-session.ts';
 import { DEFAULT_READING_FILTER } from './reading.ts';
-import { dictationForLesson, expectedLessonPartCount, latestResults, LESSON_SET_PARTS, newerResult, nextPart, parseLessonSet, partAttempts, partCounts, partPoolSizes, partScore, partScores, readingForLesson, readingsForLesson, selectPracticeQuestions, translationIdsForLesson, visibleParts, weakestPart, type LessonSetRecords } from './lesson-set.ts';
+import { dictationForLesson, expectedLessonPartCount, latestResults, LESSON_SET_PARTS, newerResult, nextPart, parseLessonSet, partAttempts, partCounts, partPoolSizes, partScore, partScores, readingsForLesson, selectPracticeQuestions, translationIdsForLesson, visibleParts, weakestPart, type LessonSetRecords } from './lesson-set.ts';
 import { LAST_LESSON } from './lesson-range.ts';
 
 const lessons = await loadLessons([...AVAILABLE_LESSONS]);
-const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]));
+const pool = generateQuestions(lessons, await loadVocabMap([...AVAILABLE_LESSONS]), ALL.drills.items);
 const noRecords: LessonSetRecords = { practice: [], dictation: [], comprehension: [], translation: [], reading: [] };
 
 const practice = (over: Partial<PracticeSession>): PracticeSession => ({
@@ -24,14 +25,14 @@ test('số câu từng phần của bài 1 và bài 25 khớp dữ liệu', () =
     const counts = partCounts(lesson, pool);
     assert.equal(counts.vocab, 10);
     assert.ok(counts.grammar > 0 && counts.grammar <= 10);
-    assert.equal(counts.dictation, dictationForLesson(lesson).length);
+    assert.equal(counts.dictation, dictationForLesson(lesson, ALL.dictation.items).length);
     assert.equal(counts.translation, 5);
-    assert.equal(counts.reading, readingsForLesson(lesson).length);
-    assert.equal(readingForLesson(lesson)?.source.kind, 'minna-dialogue');
+    assert.equal(counts.reading, readingsForLesson(lesson, ALL.reading.items).length);
+    assert.equal(readingsForLesson(lesson, ALL.reading.items)[0]?.source.kind, 'minna-dialogue');
   }
-  assert.equal(readingsForLesson(1).length, 1);
-  assert.equal(readingsForLesson(13).length, 2);
-  assert.equal(readingsForLesson(25).length, 3);
+  assert.equal(readingsForLesson(1, ALL.reading.items).length, 2);
+  assert.equal(readingsForLesson(13, ALL.reading.items).length, 2);
+  assert.equal(readingsForLesson(25, ALL.reading.items).length, 3);
 });
 
 test('câu luyện tập chỉ thuộc bài N và đúng dạng của phần', () => {
@@ -47,7 +48,6 @@ test('câu luyện tập chỉ thuộc bài N và đúng dạng của phần', (
 test('phần rỗng bị ẩn và không tính vào mẫu số', () => {
   const counts = { vocab: 10, particles: 0, conjugation: 0, grammar: 0, dictation: 8, comprehension: 6, translation: 5, reading: 0 };
   assert.deepEqual(visibleParts(counts), ['vocab', 'dictation', 'comprehension', 'translation']);
-  // Không có câu hỏi nào của bài thì các phần luyện tập rỗng.
   const empty = partCounts(1, []);
   assert.deepEqual([empty.vocab, empty.particles, empty.conjugation, empty.grammar], [0, 0, 0, 0]);
 });
@@ -65,7 +65,7 @@ test('trạng thái lấy phiên hoàn thành gần nhất của đúng bài và
 });
 
 test('phiên nghe chưa xong không có điểm, xong thì có', () => {
-  const dictation = createLessonDictationSession(1);
+  const dictation = createLessonDictationSession(1, ALL.dictation);
   let session = dictation;
   assert.equal(partScore(1, 'dictation', { ...noRecords, dictation: [session] }), undefined);
   for (let i = 0; i < dictation.sentences.length; i++) {
@@ -77,7 +77,7 @@ test('phiên nghe chưa xong không có điểm, xong thì có', () => {
 });
 
 function finishedDictation(completedAt: string, lesson = 1) {
-  let session = createLessonDictationSession(lesson);
+  let session = createLessonDictationSession(lesson, ALL.dictation);
   for (let i = 0; i < session.sentences.length; i++) {
     session = answerDictation(session, i, session.sentences[i]!.kana);
     session = advanceDictation(session, i);
@@ -87,14 +87,14 @@ function finishedDictation(completedAt: string, lesson = 1) {
 
 test('latestResults: mỗi (bài, phần) một hàng mới nhất; bỏ phiên dở, nhãn sai dạng, phần không thuộc loại phiên', () => {
   const done = finishedDictation('2026-11-02T10:00:00.000Z');
-  const draft = createLessonDictationSession(1);
+  const draft = createLessonDictationSession(1, ALL.dictation);
   const results = latestResults({
     ...noRecords,
     practice: [
       practice({ id: 'v-old', createdAt: '2026-11-01T10:00:00.000Z' }),
       practice({ id: 'v-new', correctCount: 9, createdAt: '2026-11-03T10:00:00.000Z' }),
       practice({ id: 'g', lessonSet: { lesson: 2, part: 'grammar' }, createdAt: '2026-11-01T10:00:00.000Z' }),
-      practice({ id: 'wrong-part', lessonSet: { lesson: 1, part: 'dictation' } }), // phiên luyện không chấm phần nghe chép
+      practice({ id: 'wrong-part', lessonSet: { lesson: 1, part: 'dictation' } }),
       practice({ id: 'out-of-range', lessonSet: { lesson: LAST_LESSON + 1, part: 'vocab' } }),
       practice({ id: 'plain', lessonSet: undefined }),
     ],
@@ -116,7 +116,7 @@ test('partScore hợp nhất phiên trên máy với kết quả từ máy chủ
   assert.deepEqual(partScore(1, 'vocab', { ...local, remote: [remote({})] }), { correct: 8, total: 10 });
   assert.deepEqual(partScore(1, 'reading', { ...noRecords, remote: [remote({ part: 'reading', correct: 3, total: 4 })] }), { correct: 3, total: 4 });
   assert.deepEqual(partScores(1, ['vocab', 'reading'], { ...noRecords, remote: [remote({}), remote({ part: 'reading', correct: 3, total: 4 })] }), { vocab: { correct: 2, total: 10 }, reading: { correct: 3, total: 4 } });
-  assert.equal(partScore(1, 'vocab', { ...noRecords, remote: [remote({ lesson: 99 })] }), undefined); // hàng sai dạng bị bỏ
+  assert.equal(partScore(1, 'vocab', { ...noRecords, remote: [remote({ lesson: 99 })] }), undefined);
   assert.equal(newerResult(undefined, undefined), undefined);
 });
 
@@ -190,25 +190,25 @@ test('expectedLessonPartCount: bài 1–3 bớt 1 phần (chưa có Chia thể),
 });
 
 test('phiên theo bài qua được validator của từng loại, và validator từ chối gắn nhầm phần/bài', () => {
-  const dictation = createLessonDictationSession(2);
+  const dictation = createLessonDictationSession(2, ALL.dictation);
   assert.ok(dictation.sentences.length > 5);
-  assert.ok(validateDictationSession(dictation));
-  assert.equal(validateDictationSession({ ...dictation, lessonSet: { lesson: 3, part: 'dictation' } }), null);
-  assert.equal(validateDictationSession({ ...dictation, lessonSet: { lesson: 2, part: 'vocab' } }), null);
+  assert.ok(validateDictationSession(dictation, ALL.dictation));
+  assert.equal(validateDictationSession({ ...dictation, lessonSet: { lesson: 3, part: 'dictation' } }, ALL.dictation), null);
+  assert.equal(validateDictationSession({ ...dictation, lessonSet: { lesson: 2, part: 'vocab' } }, ALL.dictation), null);
 
-  const translation = createLessonTranslationSession(25);
+  const translation = createLessonTranslationSession(25, ALL.translation);
   assert.equal(translation.items.length, 5);
-  assert.ok(validateTranslationSession(translation));
-  assert.equal(validateTranslationSession({ ...translation, lessonSet: { lesson: 24, part: 'translation' } }), null);
+  assert.ok(validateTranslationSession(translation, ALL.translation.items));
+  assert.equal(validateTranslationSession({ ...translation, lessonSet: { lesson: 24, part: 'translation' } }, ALL.translation.items), null);
 
-  const passage = readingForLesson(4)!;
-  const reading = createReadingSession(passage, { lesson: 4, ...DEFAULT_READING_FILTER }, new Date(), { lesson: 4, part: 'reading' });
+  const passage = readingsForLesson(4, ALL.reading.items)[0]!;
+  const reading = createReadingSession(passage, { lesson: 4, ...DEFAULT_READING_FILTER }, ALL.reading, new Date(), { lesson: 4, part: 'reading' });
   assert.ok(validateReadingSession(reading));
   assert.equal(validateReadingSession({ ...reading, lessonSet: { lesson: 5, part: 'reading' } }), null);
 
-  const originalL13 = readingsForLesson(13).find((p) => p.source.kind === 'original')!;
+  const originalL13 = readingsForLesson(13, ALL.reading.items).find((p) => p.source.kind === 'original')!;
   assert.ok(originalL13);
-  const readingOrig = createReadingSession(originalL13, { lesson: 13, ...DEFAULT_READING_FILTER }, new Date(), { lesson: 13, part: 'reading' });
+  const readingOrig = createReadingSession(originalL13, { lesson: 13, ...DEFAULT_READING_FILTER }, ALL.reading, new Date(), { lesson: 13, part: 'reading' });
   assert.ok(validateReadingSession(readingOrig));
   assert.equal(validateReadingSession({ ...readingOrig, lessonSet: { lesson: 12, part: 'reading' } }), null);
 });
@@ -224,7 +224,6 @@ test('tích hợp mọi bài: Chia thể ẩn ở bài 1–3, đủ 10 câu từ
       assert.equal(counts.conjugation, 10, `Bài ${lesson} phải có đủ 10 câu Chia thể`);
       assert.equal(visible.includes('conjugation'), true);
     }
-    // Thẻ bài ngoài danh sách tính tổng phần bằng công thức này, không nạp kho câu hỏi.
     assert.equal(expectedLessonPartCount(lesson), visible.length, `Bài ${lesson}: số phần`);
     assert.ok(counts.particles > 0, `Bài ${lesson} phải có câu Điền trợ từ`);
     assert.ok(counts.grammar > 0, `Bài ${lesson} phải có câu Mẫu câu & hội thoại`);
@@ -243,9 +242,9 @@ test('selectPracticeQuestions và createLessonTranslationSession ưu tiên câu 
   const wrappedRound = selectPracticeQuestions(pool, 13, 'vocab', () => 0.37, allIds);
   assert.equal(wrappedRound.length, 10, 'khi excludeIds phủ hết kho vẫn quay vòng đủ 10 câu');
 
-  const t1 = createLessonTranslationSession(13, new Date(), () => 0.42);
+  const t1 = createLessonTranslationSession(13, ALL.translation, new Date(), () => 0.42);
   const tExclude = new Set(t1.items.map((it) => it.id));
-  const t2 = createLessonTranslationSession(13, new Date(), () => 0.42, tExclude);
+  const t2 = createLessonTranslationSession(13, ALL.translation, new Date(), () => 0.42, tExclude);
   assert.equal(t2.items.length, 5);
   assert.ok(t2.items.every((it) => !tExclude.has(it.id)), 'dịch câu lượt 2 phải ưu tiên câu chưa gặp');
 });
@@ -254,7 +253,7 @@ test('partPoolSizes trả tổng kho > 10 cho vocab/conjugation/translation và 
   const sizes13 = partPoolSizes(13, pool);
   assert.ok(sizes13.vocab > 10);
   assert.ok(sizes13.conjugation > 10);
-  assert.equal(sizes13.translation, translationIdsForLesson(13).length);
+  assert.equal(sizes13.translation, translationIdsForLesson(13, ALL.translation.items).length);
   assert.ok(sizes13.translation > 5);
 
   const records: LessonSetRecords = {

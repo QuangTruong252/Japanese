@@ -8,11 +8,9 @@ import { db } from './db.ts';
 import { loadVocab } from './lessons.ts';
 import type { PendingSyncRecord, ReviewItem } from '../types/index.ts';
 
-// vocab-learning dùng alias `@/` mà node không phân giải; hook này chỉ để test chạy luồng ghi thật của nó.
 const srcRoot = new URL('../', import.meta.url).href;
 register(`data:text/javascript,${encodeURIComponent(`export const resolve = (spec, ctx, next) => next(spec.startsWith('@/') ? ${JSON.stringify(srcRoot)} + spec.slice(2) + '.ts' : spec, ctx);`)}`);
 
-// Định dạng ID cố định ở đây để lệch với getVocabTargetId thì test của vocab-learning/ôn tập lộ ra ở chỗ khác.
 const deps = (existing: Set<string> = new Set()) => {
   const created: [string, number][] = [];
   const value: ReadingReviewDeps = {
@@ -62,7 +60,6 @@ test('từ đã có sẵn trong lịch ôn thì giữ nguyên', async () => {
   assert.deepEqual(created, []);
 });
 
-// Dexie giả trong bộ nhớ: transaction chạy tuần tự, vào lồng thì dùng chung, lỗi thì trả bảng về như cũ.
 function fakeDb(t: TestContext, seed: ReviewItem[] = [], failPendingAdd = false) {
   const reviewItems = new Map(seed.map((item) => [item.targetId, item]));
   const pending: PendingSyncRecord[] = [];

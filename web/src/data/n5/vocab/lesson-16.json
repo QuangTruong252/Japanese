@@ -36,7 +36,7 @@
         0
       ],
       "notes": {
-        "vi": "Lên xe/tàu: 電車[でんしゃ]に〜 / バスに〜 (dùng trợ từ に)."
+        "vi": "Lên xe/tàu: 電車[でんしゃ]に 乗[の]る / バスに 乗[の]る. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/boarding-train-v1.webp",
@@ -81,7 +81,7 @@
         2
       ],
       "notes": {
-        "vi": "Xuống xe/tàu: 電車[でんしゃ]を〜 / バスを〜 (dùng trợ từ を)."
+        "vi": "Xuống xe/tàu: 電車[でんしゃ]を 降[お]りる / バスを 降[お]りる. Dùng trợ từ を."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/getting-off-train-v1.webp",
@@ -169,7 +169,7 @@
         0
       ],
       "notes": {
-        "vi": "Tắm vòi sen: シャワーを〜 (dùng を; khác với おふろに 入[はい]る)."
+        "vi": "Tắm vòi sen: シャワーを 浴[あ]びる. Tắm bồn: おふろに 入[はい]る."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-shower-v1.webp",
@@ -228,7 +228,7 @@
       "kana": "だす",
       "meaning": {
         "en": "to take out, to hand in, to send",
-        "vi": "rút [tiền], lấy ra, nộp"
+        "vi": "lấy ra, rút ra, nộp, gửi [thư]"
       },
       "type": "verb-godan",
       "example": {
@@ -340,7 +340,7 @@
         1
       ],
       "notes": {
-        "vi": "Vào trường đại học: 大学[だいがく]に〜 (dùng trợ từ に)."
+        "vi": "Vào trường đại học: 大学[だいがく]に 入[はい]る. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/entering-university-gate-v1.webp",
@@ -385,7 +385,7 @@
         1
       ],
       "notes": {
-        "vi": "Tốt nghiệp/ra trường: 大学[だいがく]を〜 (dùng trợ từ を)."
+        "vi": "Tốt nghiệp/ra trường: 大学[だいがく]を 出[で]る. Dùng trợ từ を."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/graduation-v1.webp",
@@ -478,6 +478,9 @@
         "alt": {
           "vi": "Hai người bạn cụng ly bia ở quán nhậu."
         }
+      },
+      "notes": {
+        "vi": "Nói 飲[の]む mà không nêu đồ uống thường là uống rượu bia. Ở bài 6, 水[みず]を 飲[の]む là uống nói chung."
       }
     },
     {
@@ -598,7 +601,7 @@
         0
       ],
       "notes": {
-        "vi": "Gọi điện cho ai: 会社[かいしゃ]に〜 / 友達[ともだち]に〜 (dùng trợ từ に)."
+        "vi": "Gọi điện cho ai: 会社[かいしゃ]に 電話[でんわ]する / 友達[ともだち]に 電話[でんわ]する. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/phone-call-v1.webp",
@@ -797,7 +800,7 @@
         "jp": "マリアさんは 頭[あたま]が いいです。",
         "kana": "マリアさんは あたまが いいです。",
         "translation": {
-          "vi": "Chị Maria rất thông minh."
+          "vi": "Chị Maria thông minh."
         }
       },
       "hanviet": "ĐẦU",
@@ -1030,7 +1033,7 @@
         "jp": "おなかが すきました。",
         "kana": "おなかが すきました。",
         "translation": {
-          "vi": "Tôi đã đói bụng rồi."
+          "vi": "Tôi đói bụng rồi."
         }
       },
       "pitch": [

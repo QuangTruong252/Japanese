@@ -7,17 +7,10 @@ export type LessonSource = {
   dialogues: number;
 };
 export type CatalogSources = {
-  /** Lesson numbers the plan needs, supported or not. */
   numbers: readonly number[];
-  /** Lessons the app really ships. Others are never loaded. */
   supported: readonly number[];
   load: (lesson: number) => Promise<LessonSource>;
-  /** Known kanji characters in a vocabulary headword. */
   kanjiOf: (word: string, lesson: number) => string[];
-  /**
-   * Released per-lesson signatures. They stand in for lessons that failed to load, so a
-   * temporary read error does not change the revision and orphan work already issued.
-   */
   signatures?: Readonly<Record<number, string>>;
 };
 
@@ -37,15 +30,10 @@ function entryOf(n: number, data: LessonSource, kanjiOf: CatalogSources['kanjiOf
   return { words, grammarIds: data.grammar.map((_, i) => 'grammar-' + pad(n) + '-' + pad(i + 1)), links };
 }
 
-/**
- * Fingerprint of everything the roadmap derives from one lesson. Source IDs are included, so
- * reordering words changes it even when the generated indexes look the same.
- */
 export function lessonSignature(n: number, data: LessonSource, kanjiOf: CatalogSources['kanjiOf']): string {
   return contentHash({ n, entry: entryOf(n, data, kanjiOf), vocab: data.vocab.map(w => w.id), grammar: data.grammar.map(g => g.id) });
 }
 
-/** Builds the catalog the planner and launcher share. Original word indexes are kept as-is. */
 export async function buildCatalog(src: CatalogSources): Promise<Catalog> {
   const lessons: Catalog['lessons'] = {};
   const unavailableLessons: number[] = [];
@@ -63,7 +51,6 @@ export async function buildCatalog(src: CatalogSources): Promise<Catalog> {
       continue;
     }
     lessons[n] = entryOf(n, data, src.kanjiOf);
-    // A loaded lesson always reports its own content, so a real data change is never hidden by a stale release file.
     identity[n] = lessonSignature(n, data, src.kanjiOf);
     revise();
   }

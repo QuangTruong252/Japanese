@@ -21,7 +21,6 @@ function value<T>(result: Result<T>) {
 }
 const error = (code: string) => ({ ok: false, code });
 
-// The real composer is W2; this one only answers for the fixture's own inputs, like the fake store.
 const composerFor = (f: RoadmapFixture, calls = { n: 0 }): RoadmapEngines['composeDay'] => inputs => {
   calls.n++;
   return isDeepStrictEqual({ ...inputs, enrollment: f.inputs.enrollment }, f.inputs)
@@ -55,7 +54,6 @@ runStoreContract(async f => {
   return createRoadmapStore(options(f));
 });
 
-// Study callback standing in for W7: writes FSRS rows and pendingSync through tx only.
 const studyWrite = (calls: { n: number }, key = 'vocab-13-08') => async (tx: Transaction) => {
   calls.n++;
   await tx.table('reviewItems').put({ targetId: key, dueAt: new Date(0) });
@@ -92,7 +90,6 @@ test('two callers with one requestId run the study callback once and share the r
   assert.equal(value(a).version, work.version + 1);
   assert.deepEqual(await counts(), { review: 1, sync: 1, evidence: f.history!.evidence.length + 1 });
   assert.deepEqual(live.seen, [{ enrollmentId: work.enrollmentId, requestId: 'save-8' }]);
-  // Replay comes before the version check and never calls the callback again.
   assert.deepEqual(await store.recordEvidenceInTransaction(event, work.version, studyWrite(calls)), a);
   assert.equal(calls.n, 1);
   assert.equal(live.seen.length, 1);
@@ -152,7 +149,6 @@ test('a failure while W4 writes its own rows rolls back what the callback alread
   const { store, work, event } = await resumed();
   const clash = async (tx: Transaction) => {
     await studyWrite({ n: 0 })(tx);
-    // The evidence insert that follows the callback now violates the primary key.
     await tx.table('roadmapEvidence').add({ id: event.id, workId: work.id, enrollmentId: work.enrollmentId, seq: 1e6 });
   };
   const before = await counts();
@@ -257,7 +253,6 @@ test('ensureDay rejects a day that is not today in the enrollment zone', async (
     enrollmentId: id, requestId: 'enroll', expectedVersion: 0,
     planId, zone, revision, start, exam, tentative, dailyWordCap, weekdayMinutes, saturdayMinutes,
   }));
-  // 20:00 UTC on Jan 3 is already Jan 4 in Bangkok; Jan 3 UTC would be a wrong local day.
   const late = { ...f.inputs, enrollmentId: id, requestId: 'tz', expectedVersion: 1, now: '2027-01-03T20:00:00Z' };
   assert.ok((await store.ensureDay(late)).ok);
   const wrong = { ...f.inputs, enrollmentId: id, requestId: 'tz2', expectedVersion: 1, now: '2027-01-03T10:00:00Z' };
@@ -306,7 +301,6 @@ test('apply moves work atomically, keeps targets and rejects lost work, stale da
   const old = moveVocab(after, 'old-version');
   old.expectedVersion = 7;
   assert.deepEqual(await store.apply(old), error('conflict'));
-  // lost (engine passed, coverage rejected), rule, move; stale and old-version fail before the engine.
   assert.equal(validate.n, 3);
 });
 
@@ -352,7 +346,6 @@ test('a failing read is a storage error, never an empty day', async t => {
   assert.deepEqual(live.seen, []);
 });
 
-// ---- Regression: review of the first store drop -------------------------------------------
 
 const realCompose = createComposeDay(selectDue);
 const counted = (calls: { n: number }): RoadmapEngines['composeDay'] => inputs => { calls.n++; return realCompose(inputs); };
@@ -367,7 +360,6 @@ const forDay = (f: RoadmapFixture, template: DayTemplate, requestId: string) => 
   ...f.inputs, enrollmentId: f.inputs.enrollment.id, requestId, expectedVersion: 1,
   today: template.day, now: template.day + 'T05:00:00Z', template, budget: 60, due: [], incoming: [],
 });
-// Real previewMove + apply: a busy 04/01 pushes its words and kanji onto the given later day.
 async function reserve(day: DayTemplate, capacity: number, restDays: string[] = []) {
   const calls = { n: 0 };
   const { f, store } = await open('busy', { composeDay: counted(calls), validateMove });
@@ -423,7 +415,6 @@ test('a reserved day is completed by ensureDay: template work added, carried wor
   const h = value(await store.history(id));
   assert.equal(h.snapshots.length, 2);
   assert.equal(await db.roadmapWork.where('[enrollmentId+day]').equals([id, tuesday.day]).count(), day.work.length);
-  // Completed once; asking again changes nothing.
   assert.deepEqual(await store.ensureDay({ ...input, requestId: 'tue-c' }), { ok: true, value: day });
   assert.equal(calls.n, 1);
   assert.equal(live.seen.length, 1);
@@ -471,7 +462,6 @@ test('exempting part of an unstarted batch keeps it pending so it can still be l
   const none = value(await store.record(undo(2, 'ex-1', [t0]), back.version));
   assert.equal(none.status, 'pending');
   launchable(none, due.targetIds.length);
-  // Once a session really starts, the work is active with a resumeKey and stays that way.
   const started = value(await store.startWork({
     enrollmentId: due.enrollmentId, requestId: 'start', expectedVersion: none.version, workId: due.id, resumeKey: 'k',
   }));
@@ -506,7 +496,6 @@ test('when every enrollment is finished the most recently added one is current',
   assert.equal(value(await store.getEnrollment())?.id, 'fixture-mock');
 });
 
-// ---- Regression: recovery and panel reviews --------------------------------------------------
 
 async function moved(withEngine = true) {
   const calls = { n: 0 };
@@ -551,11 +540,9 @@ test('undoOf must name an earlier apply of the same enrollment, once, and touch 
   const verdict = (r: Result<unknown>) => r.ok ? 'ok' : r.code;
   const named = (undoOf: string, requestId: string) => ({ ...structuredClone(undo), undoOf, requestId });
   assert.equal(verdict(await store.apply(named('never-happened', 'u1'))), 'invalid');
-  // An ID that is not an apply, e.g. a settings request, does not qualify.
   const e = value(await store.getEnrollment());
   value(await store.updateSettings(e!.id, { dailyWordCap: 9 }, 1, 'cap'));
   assert.equal(verdict(await store.apply({ ...named('cap', 'u3'), expectedVersion: 2 })), 'invalid');
-  // Changing a work the move did not create is refused.
   const foreign = { ...structuredClone(undo), requestId: 'u4', expectedVersion: 2 };
   const own = foreign.after.find(d => d.daily.day === '2027-01-04')!.work[0];
   own.reason = 'edited';
@@ -598,18 +585,15 @@ test('finishing the prerequisite unlocks the kanji work in the same write, and u
   assert.equal(open.status, 'pending');
   assert.equal(open.reason, undefined);
   assert.equal(open.version, kanji.version + 1);
-  // Start and study write bump the day once each; unlocking the dependent on the same day adds nothing.
   assert.equal(after.daily.version, day.daily.version + 2);
   const launch = resolveLaunch(open, f.inputs.catalog);
   assert.ok(launch.ok, JSON.stringify(launch));
-  // Today no longer asks for attention once the review batch is done as well.
   const due = after.work.find(w => w.mode === 'due')!;
   const dueStarted = await begin(store, due);
   value(await store.recordEvidenceInTransaction(study(dueStarted, 'session', 'd1'), dueStarted.version, noop));
   const view = todayView({ enrollment: value(await store.getEnrollment()), snapshot: value(await store.load(f.inputs.today)), today: f.inputs.today, template: f.inputs.template });
   assert.equal(view.kind, 'next');
   assert.equal(view.kind === 'next' && view.work.id, kanji.id);
-  // Undoing the prerequisite locks the unstarted dependent again.
   const undo: EvidenceRequest = { ...study(started, 'recall', 'v-undo'), source: 'undo', reverses: 'v1' };
   const now = value(await store.load(f.inputs.today))!.work.find(w => w.id === vocab.id)!;
   value(await store.recordEvidenceInTransaction(undo, now.version, noop));
@@ -626,7 +610,6 @@ test('a work blocked for missing material, or one that already started, is never
   value(await store.recordEvidenceInTransaction(study(started, 'recall', 'v1'), started.version, noop));
   const still = value(await store.load(f.inputs.today))!.work.find(w => w.id === kanji.id)!;
   assert.deepEqual([still.status, still.reason], ['blocked', 'Thiếu học liệu bài 13']);
-  // A dependent that has begun keeps its progress when the prerequisite is undone.
   await db.roadmapWork.put({ ...kanji, status: 'pending', reason: undefined, resumeKey: 'k', completedIds: [kanji.targetIds[0] ?? 'x'].slice(0, kanji.targetIds.length) });
   const now = value(await store.load(f.inputs.today))!.work.find(w => w.id === vocab.id)!;
   const undo: EvidenceRequest = { ...study(started, 'recall', 'v-undo'), source: 'undo', reverses: 'v1' };
@@ -634,7 +617,6 @@ test('a work blocked for missing material, or one that already started, is never
   assert.equal(value(await store.load(f.inputs.today))!.work.find(w => w.id === kanji.id)!.status, 'pending');
 });
 
-// ---- Regression: opening a reserved day keeps old origins exact and allows new ones -----------
 
 const tampered = (edit: (day: ComposedDay, carried: Work[]) => void): RoadmapEngines['composeDay'] => inputs => {
   const result = realCompose(inputs);
@@ -660,7 +642,6 @@ test('opening a reserved day adds the day own planned origins, and an old origin
     assert.deepEqual(await bad.ensureDay(forDay(f, tuesday, 'tue-' + name)), error('invalid'), name);
     assert.deepEqual(value(await store.history(f.inputs.enrollment.id)), before, name);
   }
-  // The real composer adds new origins (the Tuesday task) and keeps every old one untouched.
   const { f, store } = await reserve(tuesday, 60);
   const day = value(await store.ensureDay(forDay(f, tuesday, 'tue-ok')));
   assert.ok(day.work.some(w => w.templateId === 'w01-tue-1'));
@@ -679,7 +660,6 @@ test('apply still matches strictly: adding a target to existing work is refused'
   assert.deepEqual(await store.apply(change), error('invalid'));
 });
 
-// ---- Linked work: the learner confirms by hand, no FSRS ---------------------------------------
 
 async function linkedDay() {
   const ctx = await dayWithKanji();
@@ -705,7 +685,6 @@ test('a linked work is confirmed by hand for exactly what is left, never partly,
   const done = value(await store.record(manual('m1'), w.version));
   assert.equal(done.status, 'done');
   assert.deepEqual([...done.completedIds].sort(), [...w.targetIds].sort());
-  // Same request replays; a new request on a finished work or with a stale version is refused.
   assert.deepEqual(await store.record(manual('m1'), w.version), { ok: true, value: done });
   assert.deepEqual(await store.record(manual('m2'), done.version), error('invalid'));
   assert.deepEqual(await store.record(manual('m3'), w.version), error('conflict'));

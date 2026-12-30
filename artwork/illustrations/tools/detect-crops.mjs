@@ -1,15 +1,8 @@
-// From repo root: node artwork/illustrations/tools/detect-crops.mjs <atlas.png> <columns> <rows>
-// Finds one crop per grid cell (used by batch.mjs). Read-only: prints JSON, never edits pixels.
-// Subjects are connected regions of alpha >= 8, assigned to the cell holding their centroid, so a
-// tall subject may cross the nominal grid line. A crop is usable only when its whole border is
-// alpha 0 and it holds no other cell's subject. Faint alpha 1-7 bridging two cells => ok: false;
-// regenerate that subject alone instead of erasing pixels.
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
 const root = new URL('../../../', import.meta.url);
 const sharp = createRequire(createRequire(new URL('web/package.json', root)).resolve('next/package.json'))('sharp');
-// INNER mirrors batch.mjs: the exported subject's longest side inside the 512 frame.
 const MARGIN = 16, REACH = 64, SUBJECT = 8, SPECK = 30, INNER = 416;
 
 export async function detectCrops(file, cols, rows) {
@@ -17,7 +10,6 @@ export async function detectCrops(file, cols, rows) {
   const { width: W, height: H } = info;
   const a = (x, y) => data[(y * W + x) * 4 + 3];
 
-  // Label 4-connected subject regions; owner[label] = cell index, or -1 for specks.
   const label = new Int32Array(W * H).fill(-1);
   const owner = [];
   const stack = [];
@@ -47,8 +39,6 @@ export async function detectCrops(file, cols, rows) {
   const cells = box.map(({ minX, maxX, minY, maxY }, index) => {
     const cell = { row: Math.floor(index / cols), column: index % cols };
     if (maxX < 0) return { ...cell, ok: false, reason: 'empty cell' };
-    // Inclusive edges start at bbox ± MARGIN, then each dirty edge moves to the nearest alpha-0
-    // line between the bbox and bbox ± REACH (cutting only faint alpha or stray specks).
     const e = { l: Math.max(0, minX - MARGIN), r: Math.min(W - 1, maxX + MARGIN), t: Math.max(0, minY - MARGIN), b: Math.min(H - 1, maxY + MARGIN) };
     const range = { l: [Math.max(0, minX - REACH), minX - 1], r: [maxX + 1, Math.min(W - 1, maxX + REACH)],
       t: [Math.max(0, minY - REACH), minY - 1], b: [maxY + 1, Math.min(H - 1, maxY + REACH)] };

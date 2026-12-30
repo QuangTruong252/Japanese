@@ -6,7 +6,6 @@ export type ClipSource = 'dictation' | 'dialogues' | 'reading' | 'reading-male' 
 export interface Clip {
   source: ClipSource;
   id: string;
-  /** Đọc bằng giọng trình duyệt khi câu chưa có file hoặc file lỗi. */
   fallbackText: string;
 }
 
@@ -24,13 +23,11 @@ interface ClipDeps {
   createAudio: (url: string) => ClipAudio;
   speak: (text: string, rate: number, volume: number, pitch: number) => { onend: unknown; onerror: unknown } | null;
   cancelSpeech: () => void;
-  /** Báo cho bên đọc TTS biết mp3 đang phát để nó dừng mp3 trước khi đọc. */
   claim: (stop: () => void) => void;
 }
 
 export const clipUrl = (source: ClipSource, id: string) => `/assets/audio/${source}/${id}.mp3`;
 
-/** Gọi lần mới dừng lần cũ. Promise xong khi phát hết (true), hoặc khi bị dừng/lỗi không còn đường lui (false). */
 export const createClipPlayer = (deps: ClipDeps) => {
   let stopCurrent: (() => void) | null = null;
 
@@ -38,6 +35,33 @@ export const createClipPlayer = (deps: ClipDeps) => {
     stopCurrent?.();
     stopCurrent = null;
     deps.cancelSpeech();
+  };
+
+  const playFile = (url: string, rate: number, volume: number, resolve: (ok: boolean) => void, onFail: () => void) => {
+    const audio = deps.createAudio(url);
+    audio.volume = volume;
+    audio.playbackRate = rate;
+    let settled = false;
+    const finish = (failed: boolean) => {
+      if (settled) return;
+      settled = true;
+      audio.onended = audio.onerror = null;
+      if (stopCurrent === halt) stopCurrent = null;
+      if (failed) onFail();
+      else resolve(true);
+    };
+    const halt = () => {
+      if (settled) return;
+      settled = true;
+      audio.onended = audio.onerror = null;
+      audio.pause();
+      resolve(false);
+    };
+    stopCurrent = halt;
+    deps.claim(halt);
+    audio.onended = () => finish(false);
+    audio.onerror = () => finish(true);
+    audio.play().catch(() => finish(true));
   };
 
   const play = (clip: Clip, rate: number, volume: number, pitch: number): Promise<boolean> => {
@@ -48,41 +72,21 @@ export const createClipPlayer = (deps: ClipDeps) => {
         if (!utterance) return resolve(false);
         utterance.onend = () => resolve(true);
         utterance.onerror = () => resolve(false);
-        // Bị speak() khác thay thế thì kết thúc ngay, không chờ sự kiện hủy (trình duyệt không đảm bảo gửi).
         const halt = () => resolve(false);
         stopCurrent = halt;
         deps.claim(halt);
       };
       if (!deps.has(clip.source, clip.id)) return fallback();
-
-      const audio = deps.createAudio(clipUrl(clip.source, clip.id));
-      audio.volume = volume;
-      audio.playbackRate = rate;
-      let settled = false;
-      const finish = (failed: boolean) => {
-        if (settled) return;
-        settled = true;
-        audio.onended = audio.onerror = null;
-        if (stopCurrent === halt) stopCurrent = null;
-        if (failed) fallback();
-        else resolve(true);
-      };
-      const halt = () => {
-        if (settled) return;
-        settled = true;
-        audio.onended = audio.onerror = null;
-        audio.pause();
-        resolve(false);
-      };
-      stopCurrent = halt;
-      deps.claim(halt);
-      audio.onended = () => finish(false);
-      audio.onerror = () => finish(true);
-      audio.play().catch(() => finish(true));
+      playFile(clipUrl(clip.source, clip.id), rate, volume, resolve, fallback);
     });
   };
 
-  return { play, stop };
+  const playUrl = (url: string, volume: number): Promise<boolean> => {
+    stop();
+    return new Promise<boolean>((resolve) => playFile(url, 1, volume, resolve, () => resolve(false)));
+  };
+
+  return { play, playUrl, stop };
 };
 
 const index = audioIndex as Record<ClipSource, string[]> & { credits: string[] };
@@ -96,9 +100,15 @@ const ids: Record<ClipSource, Set<string>> = {
 
 export const audioCredits: string[] = index.credits;
 
+let element: HTMLAudioElement | undefined;
+
 const player = createClipPlayer({
   has: (source, id) => ids[source].has(id),
-  createAudio: (url) => new Audio(url),
+  createAudio: (url) => {
+    element ??= new Audio();
+    element.src = url;
+    return element;
+  },
   speak: (text, rate, volume, pitch) => speak(text, rate, volume, pitch),
   claim: claimPlayback,
   cancelSpeech: () => {
@@ -106,18 +116,15 @@ const player = createClipPlayer({
   },
 });
 
-/** Tham số như `speak`; `volume` mặc định theo cài đặt, `pitch` chỉ áp cho giọng trình duyệt khi quay về TTS. */
 export const playClip = (clip: Clip, rate = 1, volume: number = loadSettings().soundVolume, pitch = 1) =>
   player.play(clip, rate, volume, pitch);
-/** Dừng cả mp3 lẫn giọng trình duyệt. */
+export const playUrl = (url: string) => player.playUrl(url, loadSettings().soundVolume);
 export const stopClip = player.stop;
 export const hasClip = (source: ClipSource, id: string) => ids[source].has(id);
 
-/** Nút nghe dùng được khi có giọng ja-JP, hoặc mọi câu cần phát đều có mp3. */
 export const listenAvailable = (hasVoice: boolean, clips: { source: ClipSource; id: string }[]) =>
   hasVoice || (clips.length > 0 && clips.every((c) => hasClip(c.source, c.id)));
 
-/** Mỗi lần gọi `begin()` trả hàm cho biết lần đó còn là lần mới nhất không; callback của lần cũ không được ghi đè trạng thái lần mới. */
 export const createLatest = () => {
   let n = 0;
   return () => {
@@ -126,7 +133,6 @@ export const createLatest = () => {
   };
 };
 
-/** Bọc kết quả `playClip` thành đối tượng có `addEventListener('end'|'error')` như utterance, cho `playLines`. */
 export const clipEvents = (done: Promise<boolean>) => ({
   addEventListener(type: string, listener: () => void) {
     void done.then((ok) => {

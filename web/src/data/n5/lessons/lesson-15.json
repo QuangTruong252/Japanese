@@ -61,7 +61,14 @@
           "translation": {
             "en": "May I take this catalog? — Yes, please.",
             "vi": "Tôi lấy quyển catalog này được không? — Vâng, mời bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この カタログ",
+              "predicate": "もらって"
+            }
+          ]
         },
         {
           "jp": "窓[まど]を 開[あ]けてもいいですか。…すみません、ちょっと……。",
@@ -77,7 +84,14 @@
           "translation": {
             "en": "May I open the window? — I'm sorry, but…",
             "vi": "Tôi mở cửa sổ được không? — Xin lỗi, hơi bất tiện ạ…"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "窓[まど]",
+              "predicate": "開[あ]けて"
+            }
+          ]
         }
       ],
       "guide": {
@@ -150,7 +164,19 @@
           "translation": {
             "en": "You mustn't take photos here.",
             "vi": "Không được chụp ảnh ở đây."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "ここ",
+              "predicate": "撮[と]って"
+            },
+            {
+              "role": "o-object",
+              "noun": "写真[しゃしん]",
+              "predicate": "撮[と]って"
+            }
+          ]
         },
         {
           "jp": "ここに 車[くるま]を 止[と]めてはいけません。",
@@ -166,7 +192,19 @@
           "translation": {
             "en": "You must not park here.",
             "vi": "Không được đỗ xe ở đây."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-put",
+              "noun": "ここ",
+              "predicate": "止[と]めて"
+            },
+            {
+              "role": "o-object",
+              "noun": "車[くるま]",
+              "predicate": "止[と]めて"
+            }
+          ]
         },
         {
           "jp": "子[こ]どもは お 酒[さけ]を 飲[の]んではいけません。",
@@ -182,13 +220,40 @@
           "translation": {
             "en": "Children must not drink alcohol.",
             "vi": "Trẻ em không được uống rượu."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "お 酒[さけ]",
+              "predicate": "飲[の]んで"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "V thể て + *は* *いけません*"
         ],
+        "table": {
+          "headers": [
+            "Được làm",
+            "Không được làm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "ここで 写真[しゃしん]を 撮[と]っ*ても* *いいです*。",
+                  "ここで 写真[しゃしん]を 撮[と]っ*ては* *いけません*。"
+                ],
+                [
+                  "ここに 車[くるま]を 止[と]め*ても* *いいです*。",
+                  "ここに 車[くるま]を 止[と]め*ては* *いけません*。"
+                ]
+              ]
+            }
+          ]
+        },
         "usage": [
           {
             "text": "は đọc là \"wa\"."
@@ -246,7 +311,18 @@
           "translation": {
             "en": "Mr. Miller lives in Osaka.",
             "vi": "Anh Miller đang sống ở Osaka."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ミラーさん"
+            },
+            {
+              "role": "ni-place",
+              "noun": "大阪[おおさか]",
+              "predicate": "住[す]んでいます"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんの 電話番号[でんわばんごう]を 知[し]っていますか。…いいえ、 知[し]りません。",
@@ -262,7 +338,18 @@
           "translation": {
             "en": "Do you know Mr. Tanaka's phone number? — No, I don't.",
             "vi": "Bạn có biết số điện thoại của anh Tanaka không? — Không, tôi không biết."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "田中[たなか]さん"
+            },
+            {
+              "role": "o-object",
+              "noun": "電話番号[でんわばんごう]",
+              "predicate": "知[し]っています"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは カメラを 持[も]っています。",
@@ -278,7 +365,18 @@
           "translation": {
             "en": "Mr. Tanaka has a camera.",
             "vi": "Anh Tanaka có máy ảnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            },
+            {
+              "role": "o-object",
+              "noun": "カメラ",
+              "predicate": "持[も]っています"
+            }
+          ]
         }
       ],
       "guide": {
@@ -391,7 +489,23 @@
           "translation": {
             "en": "My older sister teaches English at a high school.",
             "vi": "Chị tôi dạy tiếng Anh ở trường cấp ba."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "姉[あね]"
+            },
+            {
+              "role": "de-place",
+              "noun": "高校[こうこう]",
+              "predicate": "教[おし]えています"
+            },
+            {
+              "role": "o-object",
+              "noun": "英語[えいご]",
+              "predicate": "教[おし]えています"
+            }
+          ]
         },
         {
           "jp": "私[わたし]は 大学[だいがく]で 経済[けいざい]を 研究[けんきゅう]しています。",
@@ -411,7 +525,23 @@
           "translation": {
             "en": "I am researching economics at a university.",
             "vi": "Tôi đang nghiên cứu kinh tế ở trường đại học."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "de-place",
+              "noun": "大学[だいがく]",
+              "predicate": "研究[けんきゅう]しています"
+            },
+            {
+              "role": "o-object",
+              "noun": "経済[けいざい]",
+              "predicate": "研究[けんきゅう]しています"
+            }
+          ]
         },
         {
           "jp": "スーパーで ベトナムの コーヒーを 売[う]っています。",
@@ -427,7 +557,23 @@
           "translation": {
             "en": "They sell Vietnamese coffee at the supermarket.",
             "vi": "Ở siêu thị có bán cà phê Việt Nam."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "スーパー",
+              "predicate": "売[う]っています"
+            },
+            {
+              "role": "no-noun",
+              "noun": "ベトナム"
+            },
+            {
+              "role": "o-object",
+              "noun": "コーヒー",
+              "predicate": "売[う]っています"
+            }
+          ]
         }
       ],
       "guide": {

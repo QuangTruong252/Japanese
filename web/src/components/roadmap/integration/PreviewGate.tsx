@@ -16,10 +16,8 @@ function PreviewEnv({ ctx, plan, children }: { ctx: PreviewContext; plan: Plan; 
   const { session, today, now, inputs, panel } = ctx;
   const env = useMemo<RoadmapEnv>(() => ({
     plan, catalog: inputs.catalog, today, now, preview: true, initialPanel: panel, retrySources: () => {},
-    // Dữ liệu mẫu của tình huống, không đọc dữ liệu học thật.
     readInputs: async enrollment => ({ ok: true, value: { ...inputs, enrollment } }),
     readDrafts: () => [],
-    // Store giả không nhận bộ kiểm theo lần ghi: kiểm trước bằng lịch sử vừa đọc rồi mới ghi.
     applyMove: async (store, change, offered) => {
       const history = await store.history(change.enrollmentId);
       if (!history.ok) return history;
@@ -40,7 +38,6 @@ function PreviewEnv({ ctx, plan, children }: { ctx: PreviewContext; plan: Plan; 
   return <RoadmapEnvProvider value={env}>{children}</RoadmapEnvProvider>;
 }
 
-/** Bọc màn Lộ trình bằng store giả có cách ly. Chỉ nạp qua dynamic import ngoài production. */
 export default function PreviewGate({ params, children }: { params: QueryInput; children: ReactNode }) {
   const { state, retry } = useSources();
   return (

@@ -21,7 +21,6 @@ import { useCalendar, useHistory } from './hooks';
 import { WorkRoute } from './WorkRoute';
 
 const EXPANDED_KEY = 'maipace.roadmap.expanded';
-/** Bản thử giữ chặng mở riêng theo tình huống để không ghi đè trạng thái của bản thật. */
 function expandedKey() {
   const id = new URLSearchParams(window.location.search).get('scenario');
   return previewAllowed() && id && findScenario(id) ? expandedKeyOf(id) : EXPANDED_KEY;
@@ -34,7 +33,7 @@ function readExpanded(): string | null {
 function writeExpanded(phase: PhaseId | null) {
   try {
     window.sessionStorage.setItem(expandedKey(), phase ?? PHASE_COLLAPSED);
-  } catch { /* Chỉ mất việc nhớ chặng đang mở. */ }
+  } catch {  }
 }
 
 function Notice({ text }: { text: string }) {
@@ -47,7 +46,6 @@ function Notice({ text }: { text: string }) {
   );
 }
 
-/** /lo-trinh: bản đồ, hoặc lịch tuần (?tuan, ?ngay), hoặc chi tiết việc (?work). */
 export function MapRoute() {
   const env = useRoadmapEnv();
   const { plan, today } = env;
@@ -56,7 +54,6 @@ export function MapRoute() {
   const enrollment = rm.status === 'ready' || rm.status === 'empty' ? rm.enrollment : null;
   const hist = useHistory(rm.actions, enrollment?.id ?? null);
   const [stored, setStored] = useState(readExpanded);
-  // Ngày mở panel Xếp bù (null: đóng).
   const [recoverDay, setRecoverDay] = useState<Day | null>(null);
   const calendar = useCalendar(enrollment, hist.history);
 
@@ -64,7 +61,6 @@ export function MapRoute() {
   const view = resolveMapQuery(
     { tuan: params.get('tuan'), ngay: params.get('ngay'), work: params.get('work') }, plan, shift,
   );
-  // Chỉ sửa URL khi đã biết lần tham gia (lịch dịch khác lịch mẫu) và khi URL hiện hành thật sự khác.
   const known = rm.status === 'ready' || rm.status === 'empty';
   const canonical = known && view.kind === 'week' && !view.canonical &&
     (params.get('tuan') !== String(view.week) || params.get('ngay') !== view.day)
@@ -114,7 +110,6 @@ export function MapRoute() {
         onRetry={hist.reload}
         onSelectDay={day => { env.go('/lo-trinh?tuan=' + week.week + '&ngay=' + day, 'replace'); }}
         onRecover={enrollment?.state === 'active' && hist.history ? setRecoverDay : undefined}
-        // Tuần trước khi tham gia hoặc chưa đến không có lối vào tổng kết.
         onAssess={enrollment && rm.panels?.progress && weekScope(enrollment, week.week, env.now) === 'ok'
           ? () => { env.go('/lo-trinh/tuan/' + week.week + '/tong-ket'); } : undefined}
         backHref={env.hrefOf('/lo-trinh')}

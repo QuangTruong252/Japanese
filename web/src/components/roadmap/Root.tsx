@@ -26,22 +26,13 @@ export type RoadmapEnv = {
   catalog: Catalog;
   today: Day;
   now: string;
-  /** Đọc dữ liệu học thật (hoặc dữ liệu mẫu của bản thử) và dựng đầu vào lập ngày. */
   readInputs: (enrollment: Enrollment, history: History | null, now: Date) => Promise<Result<Inputs>>;
   readDrafts: (enrollmentId: string) => SessionDraft[];
-  /** Điều hướng trong app; bản thử gắn tình huống và chặn đích chưa cách ly. Trả false khi bị chặn. */
   go: (href: string, how?: 'push' | 'replace') => boolean;
-  /** Link hiển thị cho người dùng (bản thử có thêm tình huống). */
   hrefOf: (href: string) => string;
-  /**
-   * Ghi thay đổi học bù. Thật: store riêng cho lần ghi, kiểm trong transaction bằng lịch dựng lại lúc ghi.
-   * Thử: kiểm bằng lịch sử của store giả rồi ghi vào store giả.
-   */
   applyMove: (store: RoadmapStore, change: ChangeSet, offered: Calendar) => Promise<Result<Snapshot[]>>;
-  /** Nạp lại nguồn lịch và học liệu sau lỗi tải. */
   retrySources: () => void;
   preview: boolean;
-  /** Bản thử mở sẵn panel theo link. */
   initialPanel: string | null;
   failNextWrite?: () => void;
 };
@@ -54,9 +45,7 @@ export function useRoadmapEnv(): RoadmapEnv {
   return env;
 }
 
-// ---- Engines dùng chung cho store thật và bản thử ----
 
-// Không có lịch ở đây: lịch kiểm là của từng lần ghi (applyMove), không dùng chung giữa các lần.
 export const roadmapEngines: Pick<RoadmapEngines, 'composeDay' | 'validateMove'> = {
   composeDay: createComposeDay(selectDue),
   validateMove: (history, change) => validateMove(history, change),
@@ -64,10 +53,8 @@ export const roadmapEngines: Pick<RoadmapEngines, 'composeDay' | 'validateMove'>
 export const roadmapPanels: RoadmapPanels = { budget: BudgetPanel, progress: ProgressPanel };
 
 let store: DexieRoadmapStore | null = null;
-/** Một store cho cả phiên trang để mọi màn nhận cùng tín hiệu thay đổi. */
 export const getRoadmapStore = (): DexieRoadmapStore => (store ??= createRoadmapStore(roadmapEngines));
 
-// ---- Nguồn lịch và học liệu ----
 
 type Sources = { plan: Plan; catalog: Catalog };
 const sourcesCache = createSourcesCache<Sources>(() => import('@/lib/roadmap-plan-data').then(m => m.loadRoadmapSources()));
@@ -87,11 +74,9 @@ export function useSources(): { state: SourcesState; retry: () => void } {
   return { state, retry };
 }
 
-/** Ngày hiện tại theo múi giờ của lịch; đọc lại khi quay lại tab và qua nửa đêm. */
 export function useClock(zone: string): { now: Date; today: Day } {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    // Mọi nơi dùng `now` chỉ cần ngày; đổi object mỗi 20 giây sẽ dựng lại env và lịch 48 tuần vô ích.
     const tick = () => setNow(prev => {
       const next = new Date();
       return dayInZone(next, zone) === dayInZone(prev, zone) ? prev : next;
@@ -118,7 +103,6 @@ export function SourcesGate({ state, retry, children }: {
   return <>{children({ plan: state.plan, catalog: state.catalog })}</>;
 }
 
-/** Ngữ cảnh thật: store Dexie, nguồn lịch, đồng hồ, điều hướng của router. */
 export function RoadmapRoot({ children }: { children: ReactNode }) {
   const { state, retry } = useSources();
   return <SourcesGate state={state} retry={retry}>{sources => <Ready {...sources} retry={retry}>{children}</Ready>}</SourcesGate>;
@@ -132,7 +116,6 @@ function Ready({ plan, catalog, retry, children }: Sources & { retry: () => void
 
   const env = useMemo<RoadmapEnv>(() => ({
     plan, catalog, today, now: nowIso, preview: false, initialPanel: null, retrySources: retry,
-    // Một mốc `now` cho cả lượt đọc và `Inputs.now`, nên hai nửa của lần lập ngày không thể thuộc hai ngày khác nhau.
     readInputs: async (enrollment, history, at) => {
       const settings = loadSettings();
       const reads = await readAppReads({
@@ -146,7 +129,12 @@ function Ready({ plan, catalog, retry, children }: Sources & { retry: () => void
     },
     readDrafts: readRoadmapDrafts,
     applyMove: (_store, change, offered) => applyMove({ change, offered, plan, readDrafts: readRoadmapDrafts }),
-    go: (href, how = 'push') => { (how === 'replace' ? router.replace : router.push)(href); return true; },
+    go: (href, how = 'push') => {
+      if (how === 'replace' && new URL(href, window.location.href).pathname === window.location.pathname) {
+        window.history.replaceState(null, '', href);
+      } else router[how](href);
+      return true;
+    },
     hrefOf: href => href,
   }), [plan, catalog, today, nowIso, router, retry]);
 

@@ -73,6 +73,14 @@
         "translation": {
           "vi": "Ông tôi mất năm ngoái."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/memorial-flowers-photo-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái chắp tay trước bàn thờ người đã mất."
+        }
       }
     },
     {
@@ -231,6 +239,14 @@
         "translation": {
           "vi": "Tôi đã sắp xếp số liệu thí nghiệm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/data-charts-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Các biểu đồ số liệu bên máy tính."
+        }
       }
     },
     {
@@ -248,6 +264,14 @@
         "kana": "この まちの じんこうは ふえて います。",
         "translation": {
           "vi": "Dân số thị trấn này đang tăng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/many-people-in-city-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Rất nhiều người trong một thành phố."
         }
       }
     },
@@ -292,6 +316,14 @@
         "translation": {
           "vi": "Em trai tôi thích khoa học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/science-lab-flasks-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bình thí nghiệm, kính hiển vi và mô hình nguyên tử."
+        }
       }
     },
     {
@@ -310,6 +342,14 @@
         "translation": {
           "vi": "Chị tôi học y ở đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/medical-study-anatomy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Sinh viên y học bài với mô hình cơ thể người."
+        }
       }
     },
     {
@@ -327,6 +367,14 @@
         "kana": "にほんの ぶんがくを けんきゅうして います。",
         "translation": {
           "vi": "Tôi nghiên cứu văn học Nhật Bản."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/classic-literature-books-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Những cuốn tiểu thuyết, bút máy và giấy viết."
         }
       }
     },
@@ -397,6 +445,14 @@
         "translation": {
           "vi": "Tôi tán thành ý kiến đó."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/raising-hands-in-favor-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mọi người trong cuộc họp giơ tay đồng ý."
+        }
       }
     },
     {
@@ -413,7 +469,15 @@
         "jp": "父[ちち]は 結婚[けっこん]に 反対[はんたい]です。",
         "kana": "ちちは けっこんに はんたいです。",
         "translation": {
-          "vi": "Bố tôi phản đối đám cưới."
+          "vi": "Bố tôi phản đối chuyện kết hôn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/crossing-arms-against-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái bắt chéo tay tỏ ý phản đối."
         }
       }
     },
@@ -432,6 +496,14 @@
         "kana": "アメリカの だいとうりょうが にほんへ きます。",
         "translation": {
           "vi": "Tổng thống Mỹ sẽ đến Nhật."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/president-waving-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tổng thống vẫy tay chào đám đông."
         }
       }
     },
@@ -550,6 +622,14 @@
         "translation": {
           "vi": "Quán này được phụ nữ ưa chuộng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/woman-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người phụ nữ."
+        }
       }
     },
     {
@@ -567,6 +647,14 @@
         "kana": "りょうりきょうしつには だんせいも います。",
         "translation": {
           "vi": "Lớp nấu ăn có cả nam giới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/man-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông."
         }
       }
     },
@@ -598,6 +686,14 @@
         "kana": "じょせいは だんせいより ながいきすると いわれて います。",
         "translation": {
           "vi": "Người ta nói phụ nữ sống lâu hơn nam giới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/long-lived-elderly-couple-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cụ ông cụ bà sống lâu mừng sinh nhật."
         }
       }
     }

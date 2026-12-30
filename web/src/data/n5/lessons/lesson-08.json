@@ -35,7 +35,13 @@
           "translation": {
             "en": "Mount Fuji is tall.",
             "vi": "Núi Phú Sĩ cao."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "富士山[ふじさん]"
+            }
+          ]
         },
         {
           "jp": "桜[さくら]はきれいです。",
@@ -59,7 +65,13 @@
           "translation": {
             "en": "Mai is lively and well.",
             "vi": "Mai khỏe mạnh, vui tươi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            }
+          ]
         }
       ],
       "guide": {
@@ -164,7 +176,13 @@
           "translation": {
             "en": "Is it cold in Beijing now? — Yes, it's cold.",
             "vi": "Bắc Kinh bây giờ có lạnh không? — Có, lạnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ペキン"
+            }
+          ]
         },
         {
           "jp": "この 部屋[へや]は 静[しず]かじゃありません。",
@@ -187,7 +205,13 @@
           "translation": {
             "en": "This room is not quiet.",
             "vi": "Căn phòng này không yên tĩnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 部屋[へや]"
+            }
+          ]
         },
         {
           "jp": "この カメラは 新[あたら]しくないです。",
@@ -207,7 +231,13 @@
           "translation": {
             "en": "This camera is not new.",
             "vi": "Máy ảnh này không mới."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この カメラ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -323,7 +353,13 @@
           "translation": {
             "en": "Mr. Watt is a kind teacher.",
             "vi": "Thầy Watt là người thầy tốt bụng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ワット 先生[せんせい]"
+            }
+          ]
         },
         {
           "jp": "富士山[ふじさん]は 高[たか]い 山[やま]です。",
@@ -340,7 +376,13 @@
           "translation": {
             "en": "Mount Fuji is a tall mountain.",
             "vi": "Núi Phú Sĩ là một ngọn núi cao."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "富士山[ふじさん]"
+            }
+          ]
         },
         {
           "jp": "きのう おもしろい 映画[えいが]を 見[み]ました。",
@@ -357,7 +399,14 @@
           "translation": {
             "en": "I saw an interesting movie yesterday.",
             "vi": "Hôm qua tôi đã xem một bộ phim hay."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "おもしろい 映画[えいが]",
+              "predicate": "見[み]ました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -379,8 +428,8 @@
           {
             "text": "Tính từ đuôi な thì phải có な.",
             "compare": {
-              "right": "有名[ゆうめい]な 人[ひと]です。",
-              "wrong": "有名[ゆうめい] 人[ひと]です。"
+              "right": "静[しず]かな 所[ところ]です。",
+              "wrong": "静[しず]か 所[ところ]です。"
             }
           },
           {
@@ -437,7 +486,13 @@
           "translation": {
             "en": "Japanese food is delicious, but expensive.",
             "vi": "Đồ ăn Nhật Bản ngon nhưng đắt."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            }
+          ]
         },
         {
           "jp": "日本語[にほんご]は 難[むずか]しいですが、 おもしろいです。",
@@ -457,7 +512,13 @@
           "translation": {
             "en": "Japanese is difficult but interesting.",
             "vi": "Tiếng Nhật khó nhưng thú vị."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "日本語[にほんご]"
+            }
+          ]
         },
         {
           "jp": "この 車[くるま]は 古[ふる]いですが、 いいです。",
@@ -477,7 +538,13 @@
           "translation": {
             "en": "This car is old but good.",
             "vi": "Chiếc xe này cũ nhưng tốt."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 車[くるま]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -584,7 +651,13 @@
           "translation": {
             "en": "It's very cold today.",
             "vi": "Hôm nay rất lạnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きょう"
+            }
+          ]
         }
       ],
       "guide": {
@@ -691,7 +764,17 @@
           "translation": {
             "en": "How is the university cafeteria? — It's cheap and good.",
             "vi": "Nhà ăn của trường thế nào? — Rẻ và ngon."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "大学[だいがく]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "食堂[しょくどう]"
+            }
+          ]
         },
         {
           "jp": "日本語[にほんご]の 勉強[べんきょう]は どうですか。…難[むずか]しいですが、おもしろいです。",
@@ -707,7 +790,17 @@
           "translation": {
             "en": "How are your Japanese studies? — Difficult but interesting.",
             "vi": "Việc học tiếng Nhật thế nào? — Khó nhưng thú vị."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本語[にほんご]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "勉強[べんきょう]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -805,7 +898,13 @@
           "translation": {
             "en": "What kind of teacher is Professor Mori? — A very kind one.",
             "vi": "Thầy Mori là người thầy như thế nào? — Là người thầy rất tốt bụng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "森[もり]先生[せんせい]"
+            }
+          ]
         },
         {
           "jp": "そこは どんな 所[ところ]ですか。…にぎやかな 所[ところ]です。",
@@ -825,7 +924,13 @@
           "translation": {
             "en": "What kind of place is it? — A lively place.",
             "vi": "Chỗ đó là nơi như thế nào? — Là nơi nhộn nhịp."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "そこ"
+            }
+          ]
         }
       ],
       "guide": {
@@ -854,10 +959,10 @@
         },
         "usage": [
           {
-            "text": "Sau どんな phải có danh từ.",
+            "text": "Ở mẫu này, ngay sau どんな là danh từ, không thêm の.",
             "compare": {
               "right": "どんな 人[ひと]ですか。",
-              "wrong": "どんなですか。"
+              "wrong": "どんなの 人[ひと]ですか。"
             }
           },
           {
@@ -905,7 +1010,13 @@
           "translation": {
             "en": "How is life in Japan? — Well… it's fun.",
             "vi": "Cuộc sống ở Nhật thế nào? — Để xem nào… Vui ạ."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            }
+          ]
         },
         {
           "jp": "日本[にほん]の 食[た]べ物[もの]は どうですか。…そうですね。おいしいですが、 高[たか]いです。",
@@ -917,7 +1028,17 @@
           "translation": {
             "en": "How is Japanese food? — Let me see… Delicious but expensive.",
             "vi": "Đồ ăn Nhật thế nào? — Để xem nào… Ngon nhưng đắt."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "食[た]べ物[もの]"
+            }
+          ]
         },
         {
           "jp": "大学[だいがく]は どうですか。…そうですね。 忙[いそが]しいですが、 楽[たの]しいです。",
@@ -929,7 +1050,13 @@
           "translation": {
             "en": "How is university? — Let me see… Busy but fun.",
             "vi": "Trường đại học thế nào? — Để xem nào… Bận nhưng vui."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "大学[だいがく]"
+            }
+          ]
         }
       ],
       "guide": {

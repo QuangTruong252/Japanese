@@ -44,7 +44,19 @@
           "translation": {
             "en": "I write the kanji just as my teacher taught me.",
             "vi": "Tôi viết chữ Hán đúng như thầy dạy."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-giver",
+              "noun": "先生[せんせい]",
+              "predicate": "習[なら]った"
+            },
+            {
+              "role": "o-object",
+              "noun": "漢字[かんじ]",
+              "predicate": "書[か]きます"
+            }
+          ]
         },
         {
           "jp": "この 矢印[やじるし]の とおりに 歩[ある]いてください。",
@@ -60,7 +72,14 @@
           "translation": {
             "en": "Please walk following these arrows.",
             "vi": "Hãy đi theo các mũi tên này."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-link",
+              "noun": "この 矢印[やじるし]",
+              "predicate": "とおり"
+            }
+          ]
         },
         {
           "jp": "ゆうべ 夢[ゆめ]で 見[み]た とおりに、 絵[え]を かきました。",
@@ -76,13 +95,26 @@
           "translation": {
             "en": "I drew a picture just as I saw it in last night's dream.",
             "vi": "Tôi vẽ y như những gì thấy trong giấc mơ đêm qua."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "夢[ゆめ]",
+              "predicate": "見[み]た"
+            },
+            {
+              "role": "o-object",
+              "noun": "絵[え]",
+              "predicate": "かきました"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "V thể từ điển, V thể た + *とおりに*、 V2",
-          "N の + *とおりに*、 V2"
+          "N の + *とおりに*、 V2",
+          "予定[よてい], 説明書[せつめいしょ]… + *どおりに*、 V2"
         ],
         "usage": [
           {
@@ -100,7 +132,11 @@
             }
           },
           {
-            "text": "Có thể thấy viết 通[とお]り bằng chữ Hán, nhưng nghĩa vẫn vậy."
+            "text": "Danh từ đi liền, không có の, thì đọc là どおり. Nghĩa vẫn là \"đúng như\".",
+            "example": {
+              "jp": "予定[よてい]どおりに 着[つ]きました。",
+              "vi": "Tôi đến đúng như dự định."
+            }
           }
         ],
         "table": {
@@ -174,7 +210,14 @@
           "translation": {
             "en": "After I bought a new one, I found the watch I had lost.",
             "vi": "Mua cái mới rồi tôi lại tìm thấy chiếc đồng hồ đã mất."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "なくした 時計[とけい]",
+              "predicate": "見[み]つかりました"
+            }
+          ]
         },
         {
           "jp": "食事[しょくじ]の あとで、 コーヒーを 飲[の]みませんか。",
@@ -190,7 +233,19 @@
           "translation": {
             "en": "Shall we have coffee after the meal?",
             "vi": "Ăn xong mình uống cà phê nhé?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-link",
+              "noun": "食事[しょくじ]",
+              "predicate": "あとで"
+            },
+            {
+              "role": "o-object",
+              "noun": "コーヒー",
+              "predicate": "飲[の]みませんか"
+            }
+          ]
         },
         {
           "jp": "みんなが 帰[かえ]った あとで、 部屋[へや]を 片[かた]づけました。",
@@ -206,7 +261,19 @@
           "translation": {
             "en": "I tidied the room after everyone had left.",
             "vi": "Mọi người về rồi tôi mới dọn phòng."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "みんな",
+              "predicate": "帰[かえ]った"
+            },
+            {
+              "role": "o-object",
+              "noun": "部屋[へや]",
+              "predicate": "片[かた]づけました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -300,7 +367,14 @@
           "translation": {
             "en": "I started work without eating breakfast.",
             "vi": "Tôi bắt đầu làm việc mà chưa ăn sáng."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "仕事[しごと]",
+              "predicate": "始[はじ]めました"
+            }
+          ]
         },
         {
           "jp": "すしは しょうゆを つけて 食[た]べてください。",
@@ -326,7 +400,14 @@
           "translation": {
             "en": "I put it together without reading the instructions and it went wrong.",
             "vi": "Tôi lắp mà không đọc hướng dẫn nên bị hỏng."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "説明書[せつめいしょ]",
+              "predicate": "読[よ]まないで"
+            }
+          ]
         }
       ],
       "guide": {
@@ -424,7 +505,18 @@
           "translation": {
             "en": "Over the holidays I'll work part-time instead of travelling.",
             "vi": "Kỳ nghỉ dài tôi không đi du lịch mà đi làm thêm."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "連休[れんきゅう]"
+            },
+            {
+              "role": "o-object",
+              "noun": "アルバイト",
+              "predicate": "します"
+            }
+          ]
         },
         {
           "jp": "きょうは 外[そと]で 食[た]べないで、 自分[じぶん]で 作[つく]ろう。",
@@ -441,7 +533,23 @@
           "translation": {
             "en": "Let's cook for ourselves today instead of eating out.",
             "vi": "Hôm nay không ăn ngoài nữa, tự nấu đi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "きょう"
+            },
+            {
+              "role": "de-place",
+              "noun": "外[そと]",
+              "predicate": "食[た]べないで"
+            },
+            {
+              "role": "de-self",
+              "noun": "自分[じぶん]",
+              "predicate": "作[つく]ろう"
+            }
+          ]
         },
         {
           "jp": "一人[ひとり]で 考[かんが]えないで、 先生[せんせい]に 質問[しつもん]してください。",
@@ -458,7 +566,19 @@
           "translation": {
             "en": "Don't think about it on your own; ask your teacher.",
             "vi": "Đừng nghĩ một mình, hãy hỏi thầy cô."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-amount",
+              "noun": "一人[ひとり]",
+              "predicate": "考[かんが]えないで"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "先生[せんせい]",
+              "predicate": "質問[しつもん]して"
+            }
+          ]
         }
       ],
       "guide": {

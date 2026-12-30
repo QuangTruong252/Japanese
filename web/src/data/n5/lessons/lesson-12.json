@@ -43,7 +43,13 @@
           "translation": {
             "en": "It rained yesterday.",
             "vi": "Hôm qua trời mưa."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きのう"
+            }
+          ]
         },
         {
           "jp": "先週[せんしゅう]は 暇[ひま]じゃありませんでした。",
@@ -59,7 +65,13 @@
           "translation": {
             "en": "I wasn't free last week.",
             "vi": "Tuần trước tôi không rảnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "先週[せんしゅう]"
+            }
+          ]
         },
         {
           "jp": "お 祭[まつ]りは にぎやかでした。",
@@ -177,7 +189,13 @@
           "translation": {
             "en": "The trip was fun.",
             "vi": "Chuyến du lịch rất vui."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "旅行[りょこう]"
+            }
+          ]
         },
         {
           "jp": "天気[てんき]はよくなかったです。",
@@ -209,7 +227,13 @@
           "translation": {
             "en": "It wasn't cold yesterday.",
             "vi": "Hôm qua trời không lạnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きのう"
+            }
+          ]
         }
       ],
       "guide": {
@@ -321,7 +345,13 @@
           "translation": {
             "en": "The plane is faster than the ship.",
             "vi": "Máy bay nhanh hơn tàu thủy."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "飛行機[ひこうき]"
+            }
+          ]
         },
         {
           "jp": "きょうは きのうより 寒[さむ]いです。",
@@ -351,7 +381,13 @@
           "translation": {
             "en": "Today is colder than yesterday.",
             "vi": "Hôm nay lạnh hơn hôm qua."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きょう"
+            }
+          ]
         },
         {
           "jp": "この 部屋[へや]は 私[わたし]の 部屋[へや]より 大[おお]きいです。",
@@ -381,7 +417,17 @@
           "translation": {
             "en": "This room is bigger than mine.",
             "vi": "Phòng này to hơn phòng tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 部屋[へや]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "私[わたし]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -479,7 +525,18 @@
           "translation": {
             "en": "Which do you prefer, summer or winter? — I prefer summer.",
             "vi": "Mùa hè và mùa đông, bạn thích mùa nào hơn? — Tôi thích mùa hè hơn."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-compare",
+              "noun": "夏[なつ]"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "どちら",
+              "predicate": "好[す]きです"
+            }
+          ]
         },
         {
           "jp": "電車[でんしゃ]と バスと どちらが 速[はや]いですか。…電車[でんしゃ]の ほうが 速[はや]いです。",
@@ -523,7 +580,26 @@
           "translation": {
             "en": "Which is faster, the train or the bus? — The train is.",
             "vi": "Tàu điện và xe buýt, cái nào nhanh hơn? — Tàu điện nhanh hơn."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-compare",
+              "noun": "電車[でんしゃ]"
+            },
+            {
+              "role": "to-compare",
+              "noun": "バス"
+            },
+            {
+              "role": "ga-question",
+              "noun": "どちら"
+            },
+            {
+              "role": "no-link",
+              "noun": "電車[でんしゃ]",
+              "predicate": "ほう"
+            }
+          ]
         },
         {
           "jp": "コーヒーと 紅茶[こうちゃ]と どちらが いいですか。…紅茶[こうちゃ]の ほうが いいです。",
@@ -567,7 +643,26 @@
           "translation": {
             "en": "Which would you like, coffee or tea? — Tea, please.",
             "vi": "Bạn dùng cà phê hay hồng trà? — Tôi chọn hồng trà."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-compare",
+              "noun": "コーヒー"
+            },
+            {
+              "role": "to-compare",
+              "noun": "紅茶[こうちゃ]"
+            },
+            {
+              "role": "ga-question",
+              "noun": "どちら"
+            },
+            {
+              "role": "no-link",
+              "noun": "紅茶[こうちゃ]",
+              "predicate": "ほう"
+            }
+          ]
         }
       ],
       "guide": {
@@ -575,6 +670,30 @@
           "N1 *と* N2 *と* *どちらが* A ですか",
           "N の *ほうが* A です"
         ],
+        "table": {
+          "headers": [
+            "So sánh",
+            "Câu"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "Nói thứ này hơn thứ kia",
+                  "電車[でんしゃ]は バス*より* 速[はや]いです。"
+                ],
+                [
+                  "Hỏi thứ nào hơn",
+                  "電車[でんしゃ]と バスと *どちらが* 速[はや]いですか。"
+                ],
+                [
+                  "Trả lời",
+                  "電車[でんしゃ]の *ほうが* 速[はや]いです。"
+                ]
+              ]
+            }
+          ]
+        },
         "usage": [
           {
             "text": "Chỉ có hai thứ thì dùng どちら, dù là người, đồ vật, nơi chốn hay thời gian.",
@@ -692,7 +811,22 @@
           "translation": {
             "en": "Which Japanese dish is the most delicious? — Tempura.",
             "vi": "Trong các món Nhật, món nào ngon nhất? — Tempura ngon nhất."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "no-link",
+              "noun": "料理[りょうり]",
+              "predicate": "中[なか]"
+            },
+            {
+              "role": "de-scope",
+              "noun": "料理[りょうり]の 中[なか]"
+            }
+          ]
         },
         {
           "jp": "クラスで 誰[だれ]がいちばん 歌[うた]が 上手[じょうず]ですか。…マイさんがいちばん 上手[じょうず]です。",
@@ -725,7 +859,18 @@
           "translation": {
             "en": "Who is the best singer in the class? — Mai is.",
             "vi": "Trong lớp ai hát hay nhất? — Mai hát hay nhất."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-scope",
+              "noun": "クラス"
+            },
+            {
+              "role": "ga-feeling",
+              "noun": "歌[うた]",
+              "predicate": "上手[じょうず]です"
+            }
+          ]
         }
       ],
       "guide": {
@@ -837,7 +982,13 @@
           "translation": {
             "en": "Which bag would you like? — The small one.",
             "vi": "Bạn thích cái cặp nào hơn? — Tôi thích cái nhỏ."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "どちら"
+            }
+          ]
         },
         {
           "jp": "どんな 傘[かさ]が いいですか。…きれいなのがいいです。",
@@ -853,7 +1004,13 @@
           "translation": {
             "en": "What kind of umbrella would you like? — A pretty one.",
             "vi": "Bạn thích ô như thế nào? — Tôi thích cái đẹp."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-question",
+              "noun": "どんな 傘[かさ]"
+            }
+          ]
         }
       ],
       "guide": {

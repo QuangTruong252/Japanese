@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { loadDrills } from '@/lib/catalogs';
 import { db } from '@/lib/db';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
 import type { Day } from '@/lib/roadmap-contract';
@@ -18,10 +19,6 @@ export const WEEK0_LESSONS = Array.from({ length: WEEK0_LAST_LESSON }, (_, i) =>
 
 export const useWeek0 = (): Week0State => useSyncExternalStore(subscribeWeek0, readWeek0, serverWeek0);
 
-/**
- * Ngày xong của từng việc, đọc từ lịch ôn và phiên đã lưu (đổi là cập nhật ngay).
- * undefined khi đang đọc.
- */
 export function useWeek0Done(state: Week0State, zone: string): Map<string, Day> | undefined {
   const done = useLiveQuery(async () => {
     const { result, tasks, launches, manual, vocabDone } = state;
@@ -39,7 +36,6 @@ export function useWeek0Done(state: Week0State, zone: string): Map<string, Day> 
     const sessionId = state.result?.sessionId;
     if (!sessionId || !done) return;
     if (!recordVocabDone(state.tasks, done, state.vocabDone)) return;
-    // Khóa theo sessionId để không ghi đè trạng thái mới sau khi người học bấm Làm lại.
     updateWeek0(s => {
       if (s.result?.sessionId !== sessionId) return s;
       const merged = recordVocabDone(s.tasks, done, s.vocabDone);
@@ -52,21 +48,18 @@ export function useWeek0Done(state: Week0State, zone: string): Map<string, Day> 
 
 export type Week0Data = {
   vocab: Map<number, VocabWord[]>; lessons: Lesson[]; hasVoice: boolean; counts: TestCounts;
-  /** Trợ từ theo romaji → chữ Nhật, để đặt tên mẫu `particle-xx`. */
   particles: Readonly<Record<string, string>>;
 };
 
-/** Từ, bài 1–14 và số câu khả dụng theo đúng bộ lọc tạo đề: để hiện từ khi quét, số câu trước khi thi và tên mẫu ngữ pháp. */
 export function useWeek0Data(): { data: Week0Data | null; failed: boolean; retry: () => void } {
   const [attempt, setAttempt] = useState(0);
   const [slot, setSlot] = useState<{ attempt: number; data: Week0Data | null; failed: boolean } | null>(null);
   useEffect(() => {
     let live = true;
-    // Bộ sinh câu hỏi kéo theo cả kho bài luyện, nên chỉ nạp khi mở màn Kiểm tra chứ không theo trang chủ.
-    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS), hasJapaneseVoice(), import('@/lib/questions')])
-      .then(([vocab, lessons, hasVoice, { PARTICLE_ROMAJI, generateQuestions }]) => {
+    Promise.all([loadVocabMap(WEEK0_LESSONS), loadLessons(WEEK0_LESSONS), hasJapaneseVoice(), loadDrills(Math.max(...WEEK0_LESSONS)), import('@/lib/questions')])
+      .then(([vocab, lessons, hasVoice, drills, { PARTICLE_ROMAJI, generateQuestions }]) => {
         if (!live) return;
-        const counts = availableTestCounts({ pool: generateQuestions(lessons, vocab), hasVoice });
+        const counts = availableTestCounts({ pool: generateQuestions(lessons, vocab, drills.items), hasVoice });
         const particles = Object.fromEntries(Object.entries(PARTICLE_ROMAJI).map(([jp, ro]) => [ro, jp]));
         setSlot({ attempt, data: { vocab, lessons, hasVoice, counts, particles }, failed: false });
       })
@@ -77,12 +70,10 @@ export function useWeek0Data(): { data: Week0Data | null; failed: boolean; retry
   return { data: current?.data ?? null, failed: !!current?.failed, retry: () => setAttempt(n => n + 1) };
 }
 
-/** Từ theo targetId `vocab-LL-NN` (NN là thứ tự trong file từ vựng của bài). */
 export function wordOf(data: Week0Data, targetId: string): VocabWord | undefined {
   return data.vocab.get(Number(targetId.slice(6, 8)))?.[Number(targetId.slice(9)) - 1];
 }
 
-/** Nhãn mẫu ngữ pháp: `grammar-LL-NN` theo thứ tự mẫu của bài, `particle-xx` là trợ từ. */
 export function grammarLabel(data: Week0Data | null, targetId: string): string {
   if (targetId.startsWith('particle-')) return 'Trợ từ ' + (data?.particles[targetId.slice(9)] ?? targetId.slice(9));
   const lesson = data?.lessons.find(l => l.number === Number(targetId.slice(8, 10)));

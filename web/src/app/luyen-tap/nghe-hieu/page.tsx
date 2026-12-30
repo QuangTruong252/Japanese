@@ -4,17 +4,20 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight } from 'lucide-react';
+import { CatalogError } from '@/components/CatalogGate';
 import { Chip, PageTitle, TornCard } from '@/components/PaperKit';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { loadComprehension } from '@/lib/catalogs';
 import {
-  availableComprehensionIds, COMPREHENSION_CONFIG_KEY, COMPREHENSION_COUNTS, createFreeComprehensionSession, findResumableComprehension, parseComprehensionConfig, type ComprehensionConfig,
+  availableComprehensionIds, comprehensionSessionScope, COMPREHENSION_CONFIG_KEY, COMPREHENSION_COUNTS, createFreeComprehensionSession, findResumableComprehension, parseComprehensionConfig, type ComprehensionConfig,
 } from '@/lib/comprehension-session';
 import { startComprehension } from '@/lib/comprehension-store';
 import { db } from '@/lib/db';
 import { loadSettings } from '@/lib/settings';
+import { useCatalog } from '@/lib/use-catalog';
 import { cn } from '@/lib/utils';
-import { AVAILABLE_LESSONS } from '@/lib/lesson-range';
+import { AVAILABLE_LESSONS, isLessonNumber } from '@/lib/lesson-range';
 
 const chipClass = 'w-full justify-center rounded-xl';
 
@@ -28,20 +31,22 @@ export default function ComprehensionConfigPage() {
     Promise.resolve().then(() => {
       if (!active) return;
       let saved: ComprehensionConfig | null = null;
-      try { saved = parseComprehensionConfig(window.localStorage.getItem(COMPREHENSION_CONFIG_KEY)); } catch { /* Dùng mặc định. */ }
-      // Bài mặc định chỉ lấy từ tiến độ học; chọn ở đây không ghi ngược vào cài đặt.
+      try { saved = parseComprehensionConfig(window.localStorage.getItem(COMPREHENSION_CONFIG_KEY)); } catch {  }
       setConfig(saved ?? { scope: loadSettings().learnedThroughLesson || 1, count: 10 });
     });
     return () => { active = false; };
   }, []);
 
-  const unfinished = useLiveQuery(async () => {
+  const saved = useLiveQuery(async () => {
     try {
       const sessions = await db.comprehensionSessions.orderBy('updatedAt').reverse().toArray();
-      // Phiên dở của Bài tập bài N được nối lại từ màn đó, không phải từ đây.
-      return { session: findResumableComprehension(sessions.filter((s) => !s.lessonSet)), error: '' };
-    } catch { return { session: undefined, error: 'Không đọc được phiên đã lưu. Hãy tải lại trang.' }; }
+      return { sessions: sessions.filter((s) => !s.lessonSet && !s.completedAt), error: '' };
+    } catch { return { sessions: [], error: 'Không đọc được phiên đã lưu. Hãy tải lại trang.' }; }
   }, []);
+  const catalog = useCatalog(loadComprehension, Math.max(config?.scope ?? 1, ...(saved?.sessions.map(comprehensionSessionScope).filter(isLessonNumber) ?? [])));
+  const unfinished = saved && (catalog.data || saved.error)
+    ? { session: catalog.data ? findResumableComprehension(saved.sessions, catalog.data) : undefined, error: saved.error }
+    : undefined;
 
   function update(patch: Partial<ComprehensionConfig>) {
     if (!config) return;
@@ -51,16 +56,16 @@ export default function ComprehensionConfigPage() {
     catch { setError('Chưa lưu được lựa chọn. Hãy thử lại.'); }
   }
 
-  const available = config ? availableComprehensionIds(config.scope).length : 0;
+  const available = config && catalog.data ? availableComprehensionIds(config.scope, catalog.data.items).length : 0;
   const count = config ? (config.count === 'all' || config.count > available ? available : config.count) : 0;
   const chosenCount = config && (config.count === 'all' || config.count > available) ? 'all' : config?.count;
 
   async function begin() {
-    if (!config || !count || busy) return;
+    if (!config || !count || busy || !catalog.data) return;
     setBusy(true);
     setError('');
     try {
-      const session = await startComprehension(createFreeComprehensionSession(config.scope, config.count));
+      const session = await startComprehension(createFreeComprehensionSession(config.scope, config.count, catalog.data));
       router.push(`/luyen-tap/nghe-hieu/phien?id=${encodeURIComponent(session.id)}`);
     } catch { setError('Không lưu được phiên nghe hiểu. Hãy kiểm tra dung lượng và thử lại.'); setBusy(false); }
   }
@@ -88,7 +93,7 @@ export default function ComprehensionConfigPage() {
               <select id="comprehension-scope" value={config.scope} className="h-12 w-full rounded-xl border border-border bg-card px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring" onChange={(e) => update({ scope: Number(e.target.value) })}>
                 {AVAILABLE_LESSONS.map((n) => <option key={n} value={n}>Bài {n}</option>)}
               </select>
-              <p className="text-sm text-muted-foreground">{available} câu khả dụng</p>
+              {catalog.error ? <CatalogError retry={catalog.retry} /> : <p className="text-sm text-muted-foreground">{catalog.data ? `${available} câu khả dụng` : 'Đang tải câu…'}</p>}
             </section>
             <section aria-labelledby="comprehension-count" className="flex flex-col gap-3">
               <h2 id="comprehension-count" className="text-lg font-semibold">Số câu</h2>

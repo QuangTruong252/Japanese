@@ -1,10 +1,6 @@
 import type { ReactNode } from 'react';
 import { CountUp } from '@/components/PaperMotion';
 
-/**
- * Ô số liệu: nhãn nhỏ, số lớn, đơn vị. Không icon, dòng phụ hay link để bố cục không vỡ khi chữ dài.
- * Mobile hiện số cuối; chỉ từ md mới chạy `CountUp`. Hậu tố nằm sát số, tách khỏi đơn vị.
- */
 export function StatTile({ label, value, suffix = '', unit }: { label: string; value: ReactNode; suffix?: string; unit?: string }) {
   const shown = typeof value === 'number' ? value.toLocaleString('vi-VN') : value;
   return (

@@ -36,7 +36,7 @@
         0
       ],
       "notes": {
-        "vi": "Leo núi/cầu thang: 山[やま]に〜 (cũng có thể dùng を khi nhấn mạnh quãng đường)."
+        "vi": "Nhấn mạnh việc lên tới núi: 山[やま]に 登[のぼ]る. Nhấn mạnh đường leo: 山[やま]を 登[のぼ]る."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/climbing-mountain-v1.webp",
@@ -81,7 +81,7 @@
         0
       ],
       "notes": {
-        "vi": "Trọ lại ở đâu: ホテルに〜 (dùng trợ từ に)."
+        "vi": "Trọ lại ở đâu: ホテルに 泊[と]まる. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/hotel-stay-v1.webp",
@@ -418,6 +418,9 @@
         "alt": {
           "vi": "Người phụ nữ mặc kimono đánh trà matcha trong buổi trà đạo."
         }
+      },
+      "notes": {
+        "vi": "Ở đây お茶[ちゃ] là trà đạo, như お茶[ちゃ]を 習[なら]う (học trà đạo). Ở bài 6, お茶[ちゃ] là trà để uống."
       }
     },
     {
@@ -465,7 +468,7 @@
           "vi": "Tình trạng cơ thể rất tốt."
         }
       },
-      "hanviet": "ĐIỀU TỬ",
+      "hanviet": "ĐIỆU TỬ",
       "pitch": [
         0
       ],
@@ -592,7 +595,7 @@
       "kana": "おかげさまで",
       "meaning": {
         "en": "thanks to you",
-        "vi": "nhờ ơn trời tôi vẫn khỏe"
+        "vi": "nhờ trời, nhờ anh chị (đáp khi được hỏi thăm)"
       },
       "type": "expression",
       "example": {
@@ -655,7 +658,7 @@
           "vi": "\"Cạn ly!\""
         }
       },
-      "hanviet": "CÀN BÔI",
+      "hanviet": "CAN BÔI",
       "pitch": [
         0
       ],

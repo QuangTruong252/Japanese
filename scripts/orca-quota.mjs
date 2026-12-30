@@ -1,5 +1,3 @@
-// Tóm tắt quota còn lại từ `orca account list --json` (không in email/PII).
-// node scripts/orca-quota.mjs
 import { execFileSync } from 'node:child_process';
 
 const raw =

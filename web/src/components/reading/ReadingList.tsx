@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, BookOpen, Check, ChevronRight, MessageCircle, Search } from 'lucide-react';
+import { CatalogError } from '@/components/CatalogGate';
 import { Accent, BookSpread, Chip, PageTitle, TornCard } from '@/components/PaperKit';
 import { Illustration } from '@/components/Illustration';
 import { Furigana } from '@/components/Furigana';
@@ -14,8 +15,9 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { stripFurigana } from '@/lib/japanese';
 import { loadSettings } from '@/lib/settings';
-import { READING_PASSAGES } from '@/lib/reading-data';
-import { buildReadingItems, DEFAULT_READING_FILTER, isReadingEligible, listReadingPassages, loadReadingScope, readingStatuses, resolveReadingScope, saveReadingScope, searchReadingPassages, type ReadingListItem, type ReadingScope } from '@/lib/reading';
+import { loadReading } from '@/lib/catalogs';
+import { useCatalog } from '@/lib/use-catalog';
+import { buildReadingItems, DEFAULT_READING_FILTER, effectiveReadingScope, isReadingEligible, listReadingPassages, loadReadingScope, readingStatuses, resolveReadingScope, saveReadingScope, searchReadingPassages, type ReadingListItem, type ReadingScope } from '@/lib/reading';
 import { pickResumableSession, readingScore } from '@/lib/reading-session';
 import { isReadingSessionValid, listReadingSessions, openReadingSession } from '@/lib/reading-store';
 import { cn } from '@/lib/utils';
@@ -27,7 +29,6 @@ const COVERAGE = [80, 85, 90, 95, 100];
 const GRAMMAR = [0, 1, 2];
 const chip = 'w-full justify-center rounded-xl';
 
-/** Số câu đã nộp của phiên dở và điểm của lần xong gần nhất, theo bài. */
 function progressOf(sessions: ReadingSession[], passageId: string) {
   const open = pickResumableSession(sessions, passageId);
   const done = sessions.find((s) => s.completedAt && s.passage.id === passageId);
@@ -84,7 +85,6 @@ function ReadingCard({ item, progress, busy, outOfScope, onOpen }: { item: Readi
 
 export function ReadingList() {
   const router = useRouter();
-  // undefined: chưa đọc cấu hình; null: người học phải chọn mốc.
   const [scope, setScope] = useState<ReadingScope | null | undefined>(undefined);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [error, setError] = useState('');
@@ -111,22 +111,24 @@ export function ReadingList() {
     setError(saveReadingScope(next) ? '' : 'Chưa lưu được lựa chọn. Hãy thử lại.');
   }
 
+  const catalog = useCatalog(loadReading, scope?.lesson ?? 1);
+
   async function open(item: ReadingListItem) {
-    if (opening) return;
+    if (opening || !catalog.data) return;
     setOpening(item.passage.id);
     setError('');
     try {
-      const session = await openReadingSession(item.passage, scope ?? { lesson: LAST_LESSON, ...DEFAULT_READING_FILTER });
+      const session = await openReadingSession(item.passage, effectiveReadingScope(scope ?? null, item.passage), catalog.data);
       router.push(`${PHIEN}?id=${encodeURIComponent(session.id)}`);
     } catch { setError('Không lưu được phiên đọc. Hãy kiểm tra dung lượng và thử lại.'); setOpening(null); }
   }
 
+  const passages = catalog.data?.items ?? [];
   const sessions = data?.sessions ?? [];
   const searching = query.trim() !== '';
   const statuses = readingStatuses(sessions);
-  // Đang tìm thì bỏ phạm vi; chưa có mốc thì đếm từ mới theo bài cuối.
-  const items = searching ? buildReadingItems(searchReadingPassages(READING_PASSAGES, query), scope?.lesson ?? LAST_LESSON, statuses)
-    : scope ? listReadingPassages(READING_PASSAGES, scope, statuses) : [];
+  const items = searching ? buildReadingItems(searchReadingPassages(passages, query), scope?.lesson ?? LAST_LESSON, statuses)
+    : scope ? listReadingPassages(passages, scope, statuses) : [];
   const unfinished = searching ? undefined : sessions.find((s) => !s.completedAt);
 
   const filters = scope === undefined ? null : (
@@ -214,7 +216,7 @@ export function ReadingList() {
           <Button size="quiz" variant="outline" onClick={() => router.push(`${PHIEN}?id=${encodeURIComponent(unfinished.id)}`)}>Tiếp tục<ArrowRight aria-hidden="true" /></Button>
         </TornCard>
       )}
-      {!data || scope === undefined ? <Skeleton className="h-72 w-full rounded-2xl" /> : !scope && !searching ? null : items.length === 0 ? (
+      {catalog.error ? <CatalogError retry={catalog.retry} /> : !data || scope === undefined || !catalog.data ? <Skeleton className="h-72 w-full rounded-2xl" /> : !scope && !searching ? null : items.length === 0 ? (
         <div className="relative flex flex-col gap-2 rounded-2xl border border-border bg-card p-6">
           <Accent kind="petals" className="-right-2 -top-4 block w-24 lg:block" />
           <h2 className="font-serif text-2xl font-semibold">{searching ? 'Không tìm thấy bài đọc' : 'Chưa có bài đọc'}</h2>
@@ -242,7 +244,6 @@ export function ReadingList() {
           stickyTop="4.25rem"
           left={
             <div className="flex flex-col gap-4">
-              {/* Chưa chọn mốc thì bộ lọc luôn mở và nhãn "Đã học đến bài" là tiêu đề duy nhất; nút thu gọn chỉ có nghĩa khi đã có mốc. */}
               {scope && (
                 <Button type="button" variant="outline" size="quiz" className="justify-between lg:hidden" aria-expanded={filtersOpen} aria-controls="reading-filters" onClick={() => setFiltersOpen((v) => !v)}>
                   <span>{`Bộ lọc · Đến bài ${scope.lesson}`}</span>

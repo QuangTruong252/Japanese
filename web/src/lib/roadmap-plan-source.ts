@@ -7,7 +7,6 @@ import type { Bundle, BundleDay, BundleWeek } from './roadmap-plan.ts';
 const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const WEEK_FILE = /^weeks\/week-(\d{2})\.json$/;
 
-/** Minimal JSON-schema subset (the keywords the week schema uses). Returns the first violation. */
 export function checkSchema(
   schema: Record<string, unknown>, value: unknown, at = '$', root: Record<string, unknown> = schema,
 ): string | null {
@@ -68,15 +67,11 @@ type Rec = Record<string, unknown>;
 export type SourceFiles = {
   schema: Record<string, unknown>;
   plan: unknown;
-  /** One entry per manifest row, in manifest order, with the manifest path it was read from. */
   weeks: { file: string; data: unknown }[];
-  /** all-weeks.json, kept only as a cross-check copy. */
   merged: unknown;
-  /** Names found in the weeks directory, to catch files the manifest does not mention. */
   listing?: string[];
 };
 
-/** Validates the authoring files and builds the compact runtime bundle. Pure: no filesystem. */
 export function validateSource(files: SourceFiles): Result<Bundle> {
   try {
     const plan = rec(files.plan, 'plan.json');
@@ -135,7 +130,6 @@ export function validateSource(files: SourceFiles): Result<Bundle> {
           const m = rec(d.milestone, at + ' ' + date + ' milestone');
           milestone = str(m.id, 'milestone.id');
           const own = milestonesRaw.find(x => x.id === milestone) ?? bad(at + ' ' + date + ': milestone ' + milestone + ' không có ở cấp tuần');
-          // Day and week copies describe the same exam, so every shared field must agree.
           for (const key of ['name', 'level', 'scope', 'tentative']) {
             if (m[key] !== own[key]) bad(at + ' ' + date + ' milestone ' + milestone + ': ' + key + ' ở cấp ngày khác cấp tuần');
           }

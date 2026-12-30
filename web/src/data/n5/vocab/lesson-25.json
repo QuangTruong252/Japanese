@@ -80,7 +80,7 @@
         2
       ],
       "notes": {
-        "vi": "Đến nơi nào: 駅[えき]に〜 / 空港[くうこう]に〜 (dùng trợ từ に)."
+        "vi": "Đến nơi nào: 駅[えき]に 着[つ]く / 空港[くうこう]に 着[つ]く. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/arriving-station-v1.webp",
@@ -143,7 +143,7 @@
         "jp": "お金[かね]が 足[た]りなかったら、銀行[ぎんこう]で 借[か]ります。",
         "kana": "おかねが たりなかったら、ぎんこうで かります。",
         "translation": {
-          "vi": "Nếu không đủ tiền thì tôi sẽ mượn ở ngân hàng."
+          "vi": "Nếu không đủ tiền thì tôi sẽ vay ngân hàng."
         }
       },
       "verbGroup": 2,
@@ -271,7 +271,7 @@
         "jp": "もし 暇[ひま]だったら、手伝[てつだ]って ください。",
         "kana": "もし ひまだったら、てつだって ください。",
         "translation": {
-          "vi": "Giả sử nếu rảnh rỗi thì xin hãy giúp tôi."
+          "vi": "Nếu bạn rảnh thì hãy giúp tôi nhé."
         }
       },
       "pitch": [
@@ -407,10 +407,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "暇[ひま]だったら、遊[あそ]びに 来[き]て ください。",
-        "kana": "ひまだったら、あそびに きて ください。",
+        "jp": "暇[ひま]が あったら、遊[あそ]びに 来[き]て ください。",
+        "kana": "ひまが あったら、あそびに きて ください。",
         "translation": {
-          "vi": "Nếu rảnh thì xin hãy đến chơi."
+          "vi": "Nếu có thời gian rảnh thì hãy đến chơi nhé."
         }
       },
       "hanviet": "HẠ",
@@ -458,7 +458,7 @@
       "kana": "がんばる",
       "meaning": {
         "en": "to do one's best",
-        "vi": "tôi sẽ cố gắng hết sức!"
+        "vi": "cố gắng, nỗ lực hết sức"
       },
       "type": "verb-godan",
       "example": {

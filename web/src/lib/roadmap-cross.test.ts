@@ -25,7 +25,6 @@ async function real() {
   return sources;
 }
 
-// Test-side stand-in for the root integration: it only assembles Inputs from stored history and the plan.
 async function harness(opts: { start?: string; learnedThroughLesson?: number; missingLesson?: number } = {}) {
   let { plan, catalog } = await real();
   if (opts.missingLesson) {
@@ -75,7 +74,6 @@ async function harness(opts: { start?: string; learnedThroughLesson?: number; mi
     });
   }
   const lookup = (snap: Snapshot, id: string) => snap.work.find(w => w.templateId === id)!;
-  // The calendar the root would build right before a write: stored days, approved capacity, full backlog.
   async function buildCalendar(today: string, extraCapacity: number, days = 8): Promise<Calendar> {
     const h = await history();
     const cur = value(await store.getEnrollment())!;
@@ -102,13 +100,11 @@ async function harness(opts: { start?: string; learnedThroughLesson?: number; mi
 type H = Awaited<ReturnType<typeof harness>>;
 
 const leaves = (h: History) => [...h.snapshots.flatMap(s => s.work), ...h.unplaced];
-// A target is owned by one place only: live work, backlog, or the finished part of a deferred source.
 function ownership(h: History) {
   const seen = new Map<string, string[]>();
   for (const w of leaves(h)) {
     if (w.mode === 'due') continue;
     const ids = w.status === 'deferred' ? [...w.completedIds, ...w.exemptIds] : w.targetIds;
-    // Kanji characters legitimately recur across words of different days; only words and patterns must be unique.
     for (const id of ids.filter(x => !x.startsWith('kanji-'))) seen.set(id, [...(seen.get(id) ?? []), w.id]);
   }
   return seen;
@@ -147,9 +143,7 @@ test('week 1 on the real plan: two vocab sessions, one word left over, nothing d
   const hist = await h.history();
   assert.deepEqual(hist.unplaced.map(w => w.targetIds), [['vocab-13-31']]);
   assert.deepEqual(duplicates(hist), []);
-  // Wednesday gives no new vocab and the leftover word is not silently re-issued.
   assert.ok(!wed.work.some(w => w.targetIds.includes('vocab-13-31')));
-  // Kanji waits for its vocab, and it is built from words actually delivered.
   assert.equal(h.lookup(mon, 'w01-mon-3').status, 'blocked');
   for (const w of [...mon.work, ...tue.work, ...wed.work]) {
     if (w.status === 'blocked') continue;
@@ -176,7 +170,6 @@ test('resume: partial vocab session survives reload with the same key, kanji ope
   assert.equal(partial.status, 'active');
   assert.equal(h.lookup(value(await h.store.load('2027-01-04'))!, 'w01-mon-3').status, 'blocked');
 
-  // "Reload": brand new store over the same database, everything re-read.
   db.close(); await db.open();
   const again = h.newStore();
   const stored = h.lookup(value(await again.load('2027-01-04'))!, 'w01-mon-2');
@@ -185,7 +178,6 @@ test('resume: partial vocab session survives reload with the same key, kanji ope
   assert.equal(launch.mode, 'vocab');
   assert.deepEqual(launch.targetIds, vocab.targetIds.slice(8));
   assert.equal(launch.resumeKey, partial.resumeKey);
-  // Opening the same day again gives the stored assignment, never a new composition.
   const reopened = value(await h.open('2027-01-04'));
   assert.deepEqual(reopened.work.map(w => [w.id, w.targetIds]), mon.work.map(w => [w.id, w.targetIds]));
 
@@ -232,7 +224,6 @@ test('lesson 16 week (52 words): 15 + 15 delivered, 22 kept as backlog, together
   const lesson = h.catalog.lessons[16]!.words.map(w => w.targetId);
   assert.deepEqual([...vocab(a).targetIds, ...vocab(b).targetIds, ...backlog].sort(), [...lesson].sort());
   assert.deepEqual(duplicates(hist), []);
-  // A later day of the same week must not hand the backlog out again.
   const wed = value(await h.open(week.days[2].day));
   assert.ok(!wed.work.some(w => w.mode === 'vocab' && w.targetIds.some(id => backlog.includes(id))));
   assert.deepEqual(duplicates(await h.history()), []);
@@ -253,7 +244,6 @@ test('busy day: 15 minutes keeps the review batch, moves words and kanji, undo r
   for (const id of originalWords) assert.ok(ownedWords().includes(id), id + ' lost after move');
 
   db.close(); await db.open();
-  // Undo before any progress on the moved part.
   const undo = value(previewUndo(change, { snapshots: hist.snapshots, unplaced: hist.unplaced }, h.rid('undo')));
   value(await h.store.apply(undo));
   hist = await h.history();
@@ -284,7 +274,6 @@ test('busy budget at open time: review kept, vocab and kanji become backlog, nev
   assert.ok(live <= 15, 'live minutes ' + live);
   assert.ok(mon.work.some(w => w.mode === 'due'));
   assert.ok(hist.unplaced.some(w => w.mode === 'vocab'));
-  // Backlog counts as unfinished for the week, not as done and not as a rest day.
   const p = summarize(hist, '2027-01-04');
   assert.ok(p.unplaced.length > 0);
 });
@@ -306,7 +295,6 @@ test('self-confirmed work: manual and checklist need the learner, undo restores,
   assert.ok(['pending', 'active'].includes(back.status));
   assert.equal(await db.reviewItems.count(), 0);
   assert.equal(await db.pendingSync.count(), 0);
-  // Recall cannot be faked through the plain record path.
   const bad = await h.store.record({
     enrollmentId: prod.enrollmentId, workId: prod.id, id: 'x', requestId: h.rid('r'), source: 'recall',
     at: '2027-01-06T08:02:00Z', targetIds: [],
@@ -382,7 +370,6 @@ test('a lesson that failed to load must not pin a broken day for later', async (
     incoming: [], drafts: [], remainingVocabSessions: 2, enrollmentId: cur.id, requestId: 'broken-1', expectedVersion: cur.version,
   });
   if (r.ok) {
-    // If a day was stored, a retry with a healthy catalog must be able to replace it.
     const retry = value(await h.open('2027-01-04'));
     assert.ok(retry.work.some(w => w.mode === 'vocab' && w.targetIds.length > 0), 'day stays blocked after catalog recovers');
   } else {

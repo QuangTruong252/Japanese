@@ -36,7 +36,7 @@
         0
       ],
       "notes": {
-        "vi": "Hỏi ai: 先生[せんせい]に〜 (dùng に cho người được hỏi, khác với 音楽[おんがく]を 聞[き]く)."
+        "vi": "Hỏi ai: 先生[せんせい]に 聞[き]く. Nghe gì thì dùng を: 音楽[おんがく]を 聞[き]く."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/asking-teacher-v1.webp",
@@ -171,6 +171,9 @@
         "alt": {
           "vi": "Bàn tay vặn núm xoay chuyển sang chế độ thiết lập mới."
         }
+      },
+      "notes": {
+        "vi": "変[か]える là làm cho khác đi (đổi giờ hẹn). 換[か]える (bài 18) là đổi lấy cái khác (đổi tiền)."
       }
     },
     {
@@ -178,8 +181,8 @@
       "word": "触[さわ]る[ドアに〜]",
       "kana": "さわる",
       "meaning": {
-        "en": "to knock [on a door]",
-        "vi": "chạm vào, sờ vào [nút bấm]"
+        "en": "to touch [a door]",
+        "vi": "chạm vào, sờ vào [cửa]"
       },
       "type": "verb-godan",
       "example": {
@@ -207,7 +210,7 @@
         0
       ],
       "notes": {
-        "vi": "Chạm/sờ vào gì: ドアに〜 / ボタンに〜 (dùng trợ từ に)."
+        "vi": "Chạm/sờ vào gì: ドアに 触[さわ]る / ボタンに 触[さわ]る. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/touching-door-v1.webp",
@@ -224,14 +227,14 @@
       "kana": "でる",
       "meaning": {
         "en": "for change to come out",
-        "vi": "chảy ra, chạy ra [tiền thừa]"
+        "vi": "ra, rơi ra [tiền thừa]"
       },
       "type": "verb-ichidan",
       "example": {
         "jp": "ボタンを 押[お]すと、お 釣[つ]りが 出[で]ます。",
         "kana": "ボタンを おすと、お つりが でます。",
         "translation": {
-          "vi": "Hễ bấm nút thì tiền thừa sẽ chạy ra."
+          "vi": "Hễ bấm nút thì tiền thừa sẽ ra."
         }
       },
       "verbGroup": 2,
@@ -300,6 +303,9 @@
         "alt": {
           "vi": "Một sinh viên đang đi bộ trên vỉa hè."
         }
+      },
+      "notes": {
+        "vi": "歩[ある]く là động từ \"đi bộ\". Muốn nói đi đâu bằng cách đi bộ: 歩[ある]いて 帰[かえ]ります (bài 5)."
       }
     },
     {
@@ -336,7 +342,7 @@
         0
       ],
       "notes": {
-        "vi": "Băng qua cầu/đường: 橋[はし]を〜 / 道[みち]を〜 (dùng trợ từ を)."
+        "vi": "Băng qua cầu/đường: 橋[はし]を 渡[わた]る / 道[みち]を 渡[わた]る. Dùng trợ từ を."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/crossing-road-v1.webp",
@@ -381,7 +387,7 @@
         0
       ],
       "notes": {
-        "vi": "Rẽ ở ngã tư/góc đường: 右[みぎ]へ〜 / 角[かど]を 右[みぎ]へ〜."
+        "vi": "Rẽ ở ngã tư/góc đường: 右[みぎ]へ 曲[ま]がる / 角[かど]を 右[みぎ]へ 曲[ま]がる."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/turning-right-v1.webp",

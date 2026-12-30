@@ -21,10 +21,8 @@ export interface ReadingBodyProps {
   display: ReadingDisplay;
   showVi: boolean;
   lookup?: boolean;
-  /** Câu bằng chứng (màn kết quả): viền, nền và nhãn chữ, không chỉ màu. */
   evidenceIds?: readonly string[];
   activeEntryId?: string | null;
-  /** Bỏ trống thì chỉ hiển thị, không bấm tra từ. */
   onPick?: (entryIds: string[], element: HTMLElement) => void;
 }
 
@@ -42,7 +40,6 @@ function Sentence({ sentence, passage, display, lookup, activeEntryId, onPick }:
   );
 }
 
-/** Dòng dịch thu/giãn chiều cao (0fr↔1fr) thay vì giữ chỗ; inert khi ẩn để không focus/đọc nhầm. */
 function Collapse({ open, children }: { open: boolean; children: ReactNode }) {
   return (
     <div
@@ -58,7 +55,6 @@ const EvidenceLabel = () => (
   <span className="mb-1 inline-block rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-primary-foreground">Bằng chứng</span>
 );
 
-/** Hội thoại: avatar + tên vai, bong bóng kiểu chat. Vai đầu tô sakura, vai khác nền thẻ. */
 export function DialogueView(props: ReadingBodyProps) {
   const { passage, showVi, evidenceIds = [] } = props;
   const roles = passage.roles ?? [];
@@ -83,7 +79,6 @@ export function DialogueView(props: ReadingBodyProps) {
                 {evidence && <EvidenceLabel />}
                 <div className="flex min-w-0 items-start gap-2">
                   <div className="min-w-0 flex-1"><Sentence sentence={sentence} {...props} /></div>
-                  {/* Câu bài đọc hội thoại trùng id câu thoại bài học nên dùng được mp3 giọng của từng vai. */}
                   <SpeakButton text={readingSpeakText(sentence.jp)} label={readingSpeakText(sentence.jp)} clip={{ source: 'dialogues', id: sentence.id }} rate={props.display.speed} className={SPEAK_CLASS} />
                 </div>
                 <Collapse open={showVi}>
@@ -98,10 +93,6 @@ export function DialogueView(props: ReadingBodyProps) {
   );
 }
 
-/**
- * Đoạn văn: một trang liền, mỗi nhóm câu là một đoạn, câu nối tiếp trong đoạn. Không đánh số, không vạch ngăn,
- * vì hàng đánh số trông như lượt thoại và người học tưởng là hội thoại.
- */
 export function PassageView(props: ReadingBodyProps) {
   const { passage, showVi, evidenceIds = [] } = props;
   return (

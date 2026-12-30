@@ -29,7 +29,6 @@ function buildLessonKanjiMap(): Map<number, LessonKanjiGroup> {
       for (const ch of matches) {
         if (seenHere.has(ch)) continue;
         const kanji = getKanjiByChar(ch);
-        // Chữ N4 cũng nằm rải rác trong từ N5 (運 của 運転する), nhưng chỉ học từ khi vào chương trình N4.
         if (!kanji || !isKanjiTaughtIn(kanji, lesson)) continue;
         seenHere.add(ch);
 
@@ -48,7 +47,6 @@ function buildLessonKanjiMap(): Map<number, LessonKanjiGroup> {
   return map;
 }
 
-/** Trả về danh sách Kanji xuất hiện trong bài học: chữ mới (lần đầu gặp) và chữ gặp lại. */
 export function getKanjiForLesson(lesson: number): LessonKanjiGroup {
   if (!isLessonNumber(lesson)) {
     return { fresh: [], review: [] };

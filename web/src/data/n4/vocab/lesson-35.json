@@ -154,6 +154,14 @@
         "translation": {
           "vi": "Tôi uống thuốc và khỏi cảm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/recovered-from-illness-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái đã khỏi bệnh, vui vẻ vươn vai bên giường."
+        }
       }
     },
     {
@@ -267,6 +275,14 @@
         "translation": {
           "vi": "Bên kia sông có công viên."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/island-on-far-side-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái chỉ sang hòn đảo phía bên kia mặt nước."
+        }
       }
     },
     {
@@ -337,6 +353,14 @@
         "translation": {
           "vi": "Người trong xóm ai cũng tốt bụng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/neighbors-greeting-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người hàng xóm chào nhau qua hàng rào."
+        }
       }
     },
     {
@@ -380,6 +404,17 @@
         "kana": "かいがいで はたらきたいです。",
         "translation": {
           "vi": "Tôi muốn làm việc ở nước ngoài."
+        }
+      },
+      "notes": {
+        "vi": "外国[がいこく] (bài 11) là nước khác nói chung, như trong 外国人[がいこくじん]. 海外[かいがい] là \"ra nước ngoài, ở nước ngoài\", hay dùng khi nói du lịch, làm việc: 海外旅行[かいがいりょこう]."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/overseas-plane-globe-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Máy bay bay quanh quả địa cầu."
         }
       }
     },
@@ -425,6 +460,14 @@
         "translation": {
           "vi": "Tôi đang học lịch sử Nhật Bản."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/history-castle-scroll-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lâu đài cổ, mũ samurai và cuộn giấy cũ."
+        }
       }
     },
     {
@@ -442,6 +485,14 @@
         "kana": "にほんの ひとと はなす きかいが すくないです。",
         "translation": {
           "vi": "Tôi có ít dịp nói chuyện với người Nhật."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/open-door-opportunity-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cánh cửa mở ra cơ hội."
         }
       }
     },
@@ -478,6 +529,14 @@
         "kana": "カレンダーの たんじょうびに まるを つけました。",
         "translation": {
           "vi": "Tôi khoanh tròn ngày sinh nhật trên lịch."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mark-with-circle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Dấu khoanh tròn."
         }
       }
     },
@@ -702,6 +761,14 @@
         "translation": {
           "vi": "Hakone nổi tiếng về suối nước nóng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/hakone-lake-fuji-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cổng torii đỏ trên hồ ở Hakone, sau là núi Phú Sĩ."
+        }
       }
     },
     {
@@ -720,6 +787,14 @@
         "translation": {
           "vi": "Ở Nikko có đền thờ nổi tiếng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/nikko-red-bridge-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cây cầu đỏ ở Nikko giữa rừng cây."
+        }
       }
     },
     {
@@ -736,6 +811,14 @@
         "kana": "アフリカで ぞうを みたいです。",
         "translation": {
           "vi": "Tôi muốn xem voi ở châu Phi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/african-savanna-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hươu cao cổ và voi trên thảo nguyên châu Phi."
         }
       }
     },
@@ -868,6 +951,14 @@
         "translation": {
           "vi": "Suối nước nóng ở Kusatsu rất nóng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kusatsu-hot-spring-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Suối nước nóng bốc hơi ở Kusatsu."
+        }
       }
     },
     {
@@ -886,6 +977,14 @@
         "translation": {
           "vi": "Mùa đông tôi trượt tuyết ở Shiga Kogen."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/snowy-ski-highland-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người trượt tuyết ở vùng núi Shiga Kogen."
+        }
       }
     },
     {
@@ -903,6 +1002,14 @@
         "kana": "この きものの しゅは きれいです。",
         "translation": {
           "vi": "Màu đỏ son của bộ kimono này đẹp."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swatch-vermilion-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu đỏ son."
         }
       }
     },
@@ -1000,6 +1107,14 @@
         "kana": "いもうとと なかよくして います。",
         "translation": {
           "vi": "Tôi hòa thuận với em gái."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/good-friends-together-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ba bạn nhỏ khoác tay nhau cười vui."
         }
       }
     },

@@ -7,19 +7,21 @@ import { AlertCircle, ArrowRight, Check, CheckCircle2, X } from 'lucide-react';
 import { FeatureIcon } from '@/components/FeatureIcon';
 import { MatchingMistakes } from '@/components/practice/MatchingFeedback';
 import { Furigana } from '@/components/Furigana';
+import { MixedText } from '@/components/MixedText';
 import { Accent, ListRow, SectionHeader, SoftScene, TornCard } from '@/components/PaperKit';
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
-  clearNewSessionRequest,
   recordSeenLessonIds,
   savePracticeDraft,
   PRACTICE_DRAFT_VERSION,
 } from '@/lib/practice-draft';
 import { checkpointConfig, isCheckpointPassed, selectCheckpointQuestions, showsPace } from '@/lib/checkpoint';
+import { isCheckpointOnly } from '@/lib/drill-kind';
 import { AUDIO_IMPORT_ENABLED } from '@/lib/features';
 import { WEEK0_HREF } from '@/lib/week0-storage';
 import { CHECKPOINT_PART, lessonSetHref } from '@/lib/lesson-set-core';
 import { practiceConfig, selectPracticeQuestions, type PracticePart } from '@/lib/lesson-set-practice';
+import { loadDrills } from '@/lib/catalogs';
 import { loadLessons, loadVocabMap } from '@/lib/lessons';
 import { containsJapanese } from '@/lib/japanese';
 import { answerText, scoreUnit, userAnswerFor } from '@/lib/practice';
@@ -64,12 +66,7 @@ export function SessionResult({
   isPlanLoading?: boolean;
   blockedReason?: string | null;
   completedQuestionIds?: string[];
-  /**
-   * Kết quả của một việc Lộ trình: trạng thái là của việc đó, không phải của lô ôn tự do, và không có
-   * lối ghi nháp tự do (nó sẽ đè phiên tự do người học đang giữ).
-   */
   roadmap?: { committed: boolean; remaining: number };
-  /** Dải thông báo ở đầu nội dung; phải nằm trong lớp phủ toàn màn thì mới không bị che. */
   notice?: ReactNode;
 }) {
   const router = useRouter();
@@ -86,14 +83,12 @@ export function SessionResult({
     ? isCheckpointPassed({ correct: session.correctCount, total: session.totalQuestions })
     : false;
 
-  // Gom toàn bộ danh sách bài học từ config hoặc session
   const lessons = useMemo(() => {
     const list = config?.lessons ?? session.selectedLessons ?? [];
     return [...new Set(list)].sort((a, b) => a - b);
   }, [config?.lessons, session.selectedLessons]);
 
   const lessonsParam = lessons.length > 0 ? lessons.join(',') : '';
-  // Phiên của Bài tập bài N quay về màn đó thay vì màn cấu hình luyện tập chung.
   const practiceHref = config?.lessonSet
     ? lessonSetHref(config.lessonSet.lesson)
     : lessonsParam ? `/luyen-tap/bai-tap?lessons=${lessonsParam}` : '/luyen-tap/bai-tap';
@@ -110,13 +105,15 @@ export function SessionResult({
     }
   }, [router, lessonHref, primaryLesson, practiceHref]);
 
+  const retryQuestions = incorrectQuestions.filter((q) => !isCheckpointOnly(q));
+
   const handleRetryIncorrect = () => {
-    if (incorrectQuestions.length === 0 || roadmap || loadingMore) return;
+    if (retryQuestions.length === 0 || roadmap || loadingMore) return;
     setMoreError('');
 
     const saved = savePracticeDraft({
       version: PRACTICE_DRAFT_VERSION,
-      questions: incorrectQuestions,
+      questions: retryQuestions,
       currentIndex: 0,
       results: [],
       elapsedSec: 0,
@@ -124,18 +121,16 @@ export function SessionResult({
       config: {
         mode: 'lesson',
         ...(config?.source === 'weak-points' ? { source: 'weak-points' as const } : {}),
-        lessons: [...new Set(incorrectQuestions.map((q) => q.lesson))].sort((a, b) => a - b),
-        maxLearnedLesson: Math.max(0, ...incorrectQuestions.map((q) => q.lesson)),
-        selectedTypes: [...new Set(incorrectQuestions.map((q) => q.type))],
-        questionCount: incorrectQuestions.length,
+        lessons: [...new Set(retryQuestions.map((q) => q.lesson))].sort((a, b) => a - b),
+        maxLearnedLesson: Math.max(0, ...retryQuestions.map((q) => q.lesson)),
+        selectedTypes: [...new Set(retryQuestions.map((q) => q.type))],
+        questionCount: retryQuestions.length,
       },
     });
-    // Nháp chưa ghi được mà vẫn chuyển trang thì màn phiên sẽ mở nháp cũ hoặc trống.
     if (!saved) {
       setMoreError('Không mở được lượt làm lại. Hãy thử lại.');
       return;
     }
-    clearNewSessionRequest();
 
     const href = `/luyen-tap/phien?resume=${Date.now()}`;
     router.push(href);
@@ -148,9 +143,8 @@ export function SessionResult({
     setMoreError('');
     try {
       const targetLesson = config.lessonSet.lesson;
-      const [lessonData, vocabMap, { generateQuestions }] = await Promise.all([loadLessons([targetLesson]), loadVocabMap([targetLesson]), import('@/lib/questions')]);
-      const pool = generateQuestions(lessonData, vocabMap);
-      // partPoolSizes cần kho nghe/đọc/dịch; chỉ nạp khi người học bấm luyện thêm.
+      const [lessonData, vocabMap, drills, { generateQuestions }] = await Promise.all([loadLessons([targetLesson]), loadVocabMap([targetLesson]), loadDrills(targetLesson), import('@/lib/questions')]);
+      const pool = generateQuestions(lessonData, vocabMap, drills.items);
       const { partPoolSizes } = await import('@/lib/lesson-set');
       let nextQuestions: QuestionItem[];
       let nextConfig: PracticeConfig;
@@ -175,7 +169,6 @@ export function SessionResult({
         config: nextConfig,
       });
       if (!saved) throw new Error('draft');
-      clearNewSessionRequest();
       router.push(`/luyen-tap/phien?resume=${Date.now()}`);
     } catch {
       setMoreError('Không mở được lượt mới. Hãy thử lại.');
@@ -183,16 +176,14 @@ export function SessionResult({
     }
   };
 
-  // Câu ghép cặp chấm từng cặp nên số mục được chấm có thể nhiều hơn số câu.
   const questionCount = completedQuestionIds?.length ?? session.totalQuestions;
   const unit = scoreUnit(session.totalQuestions, questionCount);
   const checkpointFailed = isCheckpoint && !passed;
   const opensNewRound = Boolean(roundPart) || checkpointFailed;
-  const retryFirst = !isDue && !roadmap && incorrectQuestions.length > 0;
-  // Hai đường này là việc bắt buộc tiếp theo nên không nhường nút đỏ cho làm lại câu sai.
+  const retryFirst = !isDue && !roadmap && retryQuestions.length > 0;
   const keepsPrimary = checkpointFailed || config?.source === 'tuan-0';
   const demoted = retryFirst && !keepsPrimary;
-  const retryLabel = `Làm lại ${incorrectQuestions.length} câu sai`;
+  const retryLabel = `Làm lại ${retryQuestions.length} câu sai`;
   const primaryLabel = loadingMore
     ? 'Đang mở…'
     : roundPart
@@ -204,16 +195,13 @@ export function SessionResult({
           : config?.lessonSet ? `Về Bài tập bài ${config.lessonSet.lesson}` : 'Luyện tiếp';
 
   const minutes = Math.max(1, Math.round(session.durationSeconds / 60));
-  // Tốc độ chỉ có nghĩa với phiên chốt bài và bài tập tổng hợp; các phần của Bài tập bài N có độ dài khác nhau.
   const paced = showsPace(config, isDue) && session.totalQuestions > 0 && session.durationSeconds > 0;
   const durationText = `${minutes} phút` + (paced ? ` · ${Math.round(session.durationSeconds / questionCount)} giây/câu` : '');
 
   return (
-    // Phủ toàn màn như SessionShell: khung phiên đã ẩn menu, nên kết quả không được chừa lề cho sidebar của layout.
     <main className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-background pb-[env(safe-area-inset-bottom,0px)]">
     <div className="mx-auto w-full max-w-2xl px-4 md:max-w-[760px] pb-12 pt-3 sm:px-6">
       {notice}
-      {/* Thông báo tiếp cận cho Screen Reader */}
       <div role="status" className="sr-only">
         {isDue
           ? `Đã hoàn thành phiên ôn tập. Đã ôn ${session.totalQuestions} mục, ${session.correctCount} ${unit} đúng.`
@@ -228,7 +216,6 @@ export function SessionResult({
         className="-mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full"
       />
 
-      {/* Thẻ giấy lấn lên mép dưới tranh: số liệu và nút son duy nhất */}
       <div className="relative -mt-8">
         <Accent kind="sprig-right" className="-right-10 -top-14 w-28" />
         <TornCard>
@@ -268,7 +255,6 @@ export function SessionResult({
             </>
           )}
 
-          {/* Nút son duy nhất */}
           <div className="mt-5">
             {isDue ? (
               isPlanLoading ? (
@@ -339,7 +325,6 @@ export function SessionResult({
       </div>
 
       <div className="mt-6 space-y-6">
-        {/* Lỗi lưu bộ nhớ máy nếu có */}
         {saveError && (
           <div
             role="alert"
@@ -365,7 +350,6 @@ export function SessionResult({
           </div>
         )}
 
-        {/* Thông báo trạng thái lô ôn tập khi không còn mục tiếp tục */}
         {roadmap && roadmap.committed && (
           <div className="flex items-center gap-2.5 rounded-xl border border-success/30 bg-success/10 p-4 text-sm font-medium text-success">
             <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
@@ -402,7 +386,6 @@ export function SessionResult({
           </>
         )}
 
-        {/* Danh sách câu cần xem lại hoặc trạng thái hoàn hảo */}
         {incorrectQuestions.length === 0 ? (
           <div className="flex items-center gap-2.5 text-sm font-medium text-success">
             <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
@@ -435,7 +418,6 @@ export function SessionResult({
                         <MatchingMistakes pairs={q.pairs} userAnswer={userAnswer} mistakes={matchingMistakes[q.id]} />
                       ) : (
                         <>
-                          {/* Câu trả lời của người học bị gạch ngang kèm icon X */}
                           <div className="flex flex-wrap items-center gap-x-2 text-sm text-destructive">
                             <X className="size-4 shrink-0" aria-hidden="true" />
                             <span className="text-xs text-muted-foreground">Bạn trả lời:</span>
@@ -446,7 +428,6 @@ export function SessionResult({
                             )}
                           </div>
 
-                          {/* Đáp án đúng kèm icon Check */}
                           <div className="flex flex-wrap items-center gap-x-2 text-sm text-success">
                             <Check className="size-4 shrink-0" aria-hidden="true" />
                             <span className="text-xs text-muted-foreground">Đáp án đúng:</span>
@@ -458,6 +439,7 @@ export function SessionResult({
                       )}
 
                       {q.explanationVi && q.explanationVi.trim() !== q.prompt.trim() && <p className="text-sm text-muted-foreground">{q.explanationVi}</p>}
+                      {q.whyVi && <p className="text-base text-foreground"><MixedText text={q.whyVi} /></p>}
                     </div>
                   </li>
                 );
@@ -466,7 +448,6 @@ export function SessionResult({
           </section>
         )}
 
-        {/* Các dòng điều hướng */}
         <div className="space-y-2">
           {config?.source === 'weak-points' && <ListRow href="/on-tap/diem-yeu" icon={<FeatureIcon name="weak-points" />} title="Về Điểm yếu" />}
           {isDue && moreError && <p role="alert" className="text-sm text-destructive">✕ {moreError}</p>}

@@ -1,3 +1,4 @@
+import type { ComprehensionData } from './catalogs.ts';
 import { db } from './db.ts';
 import { applyComprehensionAction, type ComprehensionAction, type ComprehensionSession } from './comprehension-session.ts';
 
@@ -10,12 +11,11 @@ export async function startComprehension(session: ComprehensionSession): Promise
   });
 }
 
-/** Đọc bản mới nhất rồi mới áp dụng, nên hai tab không ghi đè lần trả lời đầu của nhau. */
-export async function updateComprehension(id: string, index: number, action: ComprehensionAction): Promise<void> {
+export async function updateComprehension(id: string, index: number, action: ComprehensionAction, data: ComprehensionData): Promise<void> {
   await db.transaction('rw', db.comprehensionSessions, async () => {
     const current = await db.comprehensionSessions.get(id);
     if (!current) return;
-    const next = applyComprehensionAction(current, index, action);
+    const next = applyComprehensionAction(current, index, action, data);
     if (next !== current) await db.comprehensionSessions.put(next);
   });
 }

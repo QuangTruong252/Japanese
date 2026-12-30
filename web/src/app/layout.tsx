@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { getFOUCScriptContent } from "@/lib/settings";
 import { AppNav } from "@/components/AppNav";
 import { SearchDialog } from "@/components/search/SearchDialog";
+import { OfflineDownload } from "@/components/OfflineDownload";
 import { ContentGate, NavGate } from "@/components/roadmap/integration/NavGate";
 import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
@@ -33,7 +34,6 @@ export default function RootLayout({
     <html lang="vi" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: getFOUCScriptContent() }} />
-        {/* Chỉ bản build: ở dev, ảnh cache-first sẽ che mất ảnh vừa sửa. */}
         {process.env.NODE_ENV === 'production' && (
           <script
             dangerouslySetInnerHTML={{
@@ -53,6 +53,7 @@ export default function RootLayout({
         >
           <ContentGate><PageTransition>{children}</PageTransition></ContentGate>
         </div>
+        {process.env.NODE_ENV === 'production' && <OfflineDownload />}
         <Analytics />
       </body>
     </html>

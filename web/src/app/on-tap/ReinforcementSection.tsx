@@ -13,7 +13,6 @@ import { useQuestionPool } from '@/lib/use-question-pool';
 
 const WEAK_LIMIT = 3;
 
-/** Mục "Cần củng cố": ba mục sai nhiều nhất và lối vào màn Điểm yếu. `wide`: hàng gọn nhiều cột từ md. */
 export function ReinforcementSection({ weakCount, wide }: { weakCount: number; wide?: boolean }) {
   const bookmarkCount = useLiveQuery(() => db.bookmarks.count(), [], 0);
   const rows = useLiveQuery(

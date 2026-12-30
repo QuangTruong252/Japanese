@@ -1,5 +1,3 @@
-// Chụp as-built tablet/PC (màn đầu) vào design/<thư mục>/as-built-{pc,tablet}-{light,dark}.png.
-// node scripts/ui-qa/as-built.mjs [thư mục,...] [base=http://localhost:3000]; dev server phải đang chạy.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';

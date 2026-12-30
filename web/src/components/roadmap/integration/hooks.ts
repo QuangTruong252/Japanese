@@ -10,10 +10,6 @@ export type HistoryState =
   | { status: 'ready'; history: History; error: null; refreshing: boolean }
   | { status: 'error'; history: History | null; error: Failure };
 
-/**
- * Lịch sử của một lần tham gia, đọc lại sau mỗi tín hiệu của store. Kết quả cũ vẫn hiện trong lúc đọc lại để màn
- * không nháy; lần đọc đã bị vượt mặt bị bỏ.
- */
 export function useHistory(store: RoadmapStore, enrollmentId: string | null): HistoryState & { reload: () => void } {
   const [tick, setTick] = useState(0);
   const [data, setData] = useState<{ key: string; history: History } | null>(null);
@@ -40,7 +36,6 @@ export function useHistory(store: RoadmapStore, enrollmentId: string | null): Hi
   return { status: 'ready', history: prior.history, error: null, refreshing: prior.key !== key, reload };
 }
 
-/** Một yêu cầu ghi tại một thời điểm: lần bấm thứ hai trong lúc đang gửi bị bỏ. */
 export function useGuard() {
   const busy = useRef(false);
   return useCallback(async <T,>(run: () => Promise<T>): Promise<T | undefined> => {
@@ -50,14 +45,12 @@ export function useGuard() {
   }, []);
 }
 
-/** Còn gắn với màn hiện tại không: kết quả đến muộn sau khi người học đã rời không được điều hướng hay đổi trạng thái. */
 export function useAlive() {
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   return alive;
 }
 
-/** Lịch học bù dựng từ lịch sử hiện có. requestId đổi theo dấu trạng thái nên sau mỗi lần ghi thành công mã mới. */
 export function useCalendar(enrollment: Enrollment | null, history: History | null): Calendar | null {
   const env = useRoadmapEnv();
   const { plan, today } = env;
@@ -68,7 +61,6 @@ export function useCalendar(enrollment: Enrollment | null, history: History | nu
       enrollment, plan, history, today, requestId: 'move:' + enrollment.id + ':' + today + ':' + stamp,
       drafts: env.readDrafts(enrollment.id),
     });
-    // stamp đã gồm mọi thay đổi của history mà lịch phụ thuộc.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enrollment, plan, stamp, today, env]);
 }

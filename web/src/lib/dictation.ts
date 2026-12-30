@@ -1,4 +1,4 @@
-import source from '../data/n5/dictation.json' with { type: 'json' };
+import type { DictationData } from './catalogs.ts';
 import { containsKanji, normalizeJapaneseInput, parseFurigana, toKanaSentence } from './japanese.ts';
 import { isLessonNumber } from './lesson-range.ts';
 
@@ -11,12 +11,11 @@ export interface DictationSentence {
   vi: string;
 }
 
-export const DICTATION_DATA_VERSION = source.version;
-
-// Chỉ tập câu đã duyệt được đóng gói; không suy phạm vi từ việc dò chuỗi con.
-export const DICTATION_SENTENCES: DictationSentence[] = source.sentences
+export const reviewDictation = (sentences: readonly Omit<DictationSentence, 'kana'>[]): DictationSentence[] => sentences
   .map(({ id, lesson, minimumLesson, jp, vi }) => ({ id, lesson, minimumLesson, jp, vi, kana: toKanaSentence(jp) }))
   .filter((sentence) => !containsKanji(sentence.kana) && !/[\[\]0-9０-９A-Za-z]/u.test(sentence.kana));
+
+export const dictationGrammarId = (sentenceId: string): string => sentenceId.replace(/^l\d+-/, '').replace(/-\d+$/, '');
 
 export function localDay(date = new Date()): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -28,14 +27,14 @@ function hash(text: string): number {
   return value >>> 0;
 }
 
-export function selectDailyDictation(day: string, scope: number): DictationSentence[] {
+export function selectDailyDictation(day: string, scope: number, catalog: DictationData): DictationSentence[] {
   if (!isLessonNumber(scope) || !/^\d{4}-\d{2}-\d{2}$/u.test(day)) return [];
   const date = new Date(`${day}T12:00:00`);
   if (!Number.isFinite(date.getTime()) || localDay(date) !== day) return [];
 
-  const seed = `${day}:${scope}:${DICTATION_DATA_VERSION}`;
+  const seed = `${day}:${scope}:${catalog.versionFor(scope)}`;
   const groups = new Map<number, DictationSentence[]>();
-  for (const sentence of DICTATION_SENTENCES) {
+  for (const sentence of catalog.items) {
     if (sentence.minimumLesson > scope) continue;
     const group = groups.get(sentence.lesson) ?? [];
     group.push(sentence);
@@ -48,7 +47,6 @@ export function selectDailyDictation(day: string, scope: number): DictationSente
   }
 
   const selected: DictationSentence[] = [];
-  // Mỗi lượt lấy một câu mỗi bài trước khi dùng câu thứ hai của cùng bài.
   for (let round = 0; selected.length < 5; round++) {
     let added = false;
     for (const lesson of lessons) {
@@ -67,7 +65,6 @@ export function isDictationAnswer(value: string, sentence: DictationSentence): b
   const answer = normalizeJapaneseInput(value);
   if (!answer) return false;
   let positions = new Set([0]);
-  // IME có thể đổi chỉ vài cụm sang kanji; mỗi cụm chỉ nhận chữ gốc hoặc cách đọc đã có.
   for (const { base, ruby } of parseFurigana(sentence.jp)) {
     const variants = new Set([base, ...(ruby ? [ruby] : [])].map(normalizeJapaneseInput));
     const next = new Set<number>();

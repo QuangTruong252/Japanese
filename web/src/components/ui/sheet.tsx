@@ -5,14 +5,8 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-/**
- * Tờ giấy trượt lên từ đáy, không phủ nền. Hai kiểu dùng:
- * - Nội dung phụ của trang (hồ sơ, tra từ): `modal={false}` để trang phía sau vẫn cuộn và bấm được.
- * - Tùy chọn cần chốt: để mặc định, có `SheetFooter` chứa nút xong.
- */
 export const Sheet = DialogPrimitive.Root;
 
-/** Thân sheet là cột flex; đặt `SheetHeader`, `SheetBody`, `SheetFooter` làm con trực tiếp để chỉ phần giữa cuộn. */
 export function SheetContent({ className, ...props }: Omit<DialogPrimitive.Popup.Props, 'className'> & { className?: string }) {
   return (
     <DialogPrimitive.Portal>
@@ -28,7 +22,6 @@ export function SheetContent({ className, ...props }: Omit<DialogPrimitive.Popup
   );
 }
 
-/** Tiêu đề (đồng thời là tên đọc lên của sheet) và nút đóng, luôn thấy khi thân cuộn. */
 export function SheetHeader({ title }: { title: ReactNode }) {
   return (
     <div className="flex shrink-0 items-center justify-between gap-3 px-5 pt-3 pb-2 sm:px-6">

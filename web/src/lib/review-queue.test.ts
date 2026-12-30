@@ -190,25 +190,21 @@ test('describeSessionLine chỉ nói "x trong y" khi lượt không ôn hết', 
 });
 
 test('planReviewBatch: chia liên tiếp các lô cho tới khi hết mục đến hạn', () => {
-  // Giả lập 45 mục đến hạn, lô 20 mục
   const allDue = Array.from({ length: 45 }, (_, i) => `item-${i + 1}`);
   const pool = ['new-1', 'new-2'];
   const existing = new Set<string>();
 
-  // Lô 1: lấy 20 mục đầu, còn 25
   const batch1 = planReviewBatch(allDue, pool, existing, 20, 20);
   assert.equal(batch1.batchDue.length, 20);
   assert.equal(batch1.remainingDue, 25);
   assert.deepEqual(batch1.newTargetIds, []);
 
-  // Lô 2: sau khi lô 1 hoàn thành, còn 25 mục -> lấy 20 mục tiếp, còn 5
   const remainingAfterBatch1 = allDue.slice(20);
   const batch2 = planReviewBatch(remainingAfterBatch1, pool, existing, 20, 20);
   assert.equal(batch2.batchDue.length, 20);
   assert.equal(batch2.remainingDue, 5);
   assert.deepEqual(batch2.newTargetIds, []);
 
-  // Lô 3: sau khi lô 2 hoàn thành, còn 5 mục -> lấy 5 mục, lấp 15 mục mới (nếu quota cho phép)
   const remainingAfterBatch2 = allDue.slice(40);
   const batch3 = planReviewBatch(remainingAfterBatch2, pool, existing, 20, 20);
   assert.equal(batch3.batchDue.length, 5);
@@ -245,8 +241,6 @@ test('resolveNextBatchPlan: tính chính xác số câu playable cho lô kế ti
     q({ id: 'q3', targetId: 'vocab-01-03', type: 'mc' }),
   ];
 
-  // Batch size 20, dailyNewLimit 20, newLoadedToday 0.
-  // 2 mục due + 1 mục new (vocab-01-03) -> tổng 3 mục playable
   const plan = resolveNextBatchPlan({
     allReviewItems,
     poolQuestions,
@@ -276,7 +270,7 @@ test('resolveNextBatchPlan: chặn nạp mục mới khi dailyNewLimit đã đ�
       correctCount: 1,
       incorrectCount: 0,
       dueAt: past,
-      createdAt: '2026-09-28T01:00:00.000Z', // Tạo hôm nay -> tính vào newLoadedToday
+      createdAt: '2026-09-28T01:00:00.000Z',
     }),
   ];
 
@@ -285,7 +279,6 @@ test('resolveNextBatchPlan: chặn nạp mục mới khi dailyNewLimit đã đ�
     q({ id: 'q2', targetId: 'vocab-01-02', type: 'mc' }),
   ];
 
-  // dailyNewLimit = 1, mà đã nạp 1 hôm nay -> remainingNewQuota = 0 -> không nạp vocab-01-02
   const plan = resolveNextBatchPlan({
     allReviewItems,
     poolQuestions,
@@ -312,11 +305,10 @@ test('resolveNextBatchPlan: trả về hasMore = false khi không còn mục due
       lesson: 1,
       correctCount: 1,
       incorrectCount: 0,
-      dueAt: future, // Chưa đến hạn
+      dueAt: future,
     }),
   ];
 
-  // Bể chỉ có đúng mục vocab-01-01 đã có lịch ôn
   const poolQuestions: QuestionItem[] = [
     q({ id: 'q1', targetId: 'vocab-01-01', type: 'mc' }),
   ];
@@ -355,7 +347,6 @@ test('resolveNextBatchPlan: phát hiện blockedReason = no-audio khi các mục
     q({ id: 'l1', targetId: 'listening-01-01', type: 'listening' }),
   ];
 
-  // availableAudioKeys rỗng (không có tts)
   const plan = resolveNextBatchPlan({
     allReviewItems,
     poolQuestions,
@@ -386,7 +377,6 @@ test('resolveNextBatchPlan: mỗi targetId chỉ sinh 1 câu trong mode due dù 
     }),
   ];
 
-  // 3 câu hỏi khác nhau cho cùng một targetId vocab-01-01
   const poolQuestions: QuestionItem[] = [
     q({ id: 'q1-1', targetId: 'vocab-01-01', type: 'mc' }),
     q({ id: 'q1-2', targetId: 'vocab-01-01', type: 'cloze' }),
@@ -402,7 +392,6 @@ test('resolveNextBatchPlan: mỗi targetId chỉ sinh 1 câu trong mode due dù 
     availableAudioKeys: new Set(['tts']),
   });
 
-  // Hợp đồng mode: 'due' đảm bảo 1 câu cho 1 mục tiêu ôn tập
   assert.equal(plan.playableCount, 1);
 });
 
@@ -445,7 +434,6 @@ test('resolveReviewSyncNotice: đã cấu hình, đã đăng nhập và online t
 });
 
 test('resolveReviewSyncNotice: khi offline hoặc không có bản ghi chờ thì trả về null', () => {
-  // Ca ngoại tuyến (banner offline đã chịu trách nhiệm thông báo)
   assert.equal(
     resolveReviewSyncNotice({
       pendingSyncCount: 4,
@@ -456,7 +444,6 @@ test('resolveReviewSyncNotice: khi offline hoặc không có bản ghi chờ th�
     null,
   );
 
-  // Ca 0 bản ghi chờ
   assert.equal(
     resolveReviewSyncNotice({
       pendingSyncCount: 0,
@@ -467,7 +454,6 @@ test('resolveReviewSyncNotice: khi offline hoặc không có bản ghi chờ th�
     null,
   );
 
-  // Ca số âm hoặc không hợp lệ
   assert.equal(
     resolveReviewSyncNotice({
       pendingSyncCount: -2,
@@ -480,7 +466,6 @@ test('resolveReviewSyncNotice: khi offline hoặc không có bản ghi chờ th�
 });
 
 test('hasActiveReviewDraft: phát hiện chính xác nháp đang dở dang và từ chối nháp không hợp lệ hoặc đã xong', () => {
-  // Ca đúng: nháp dở dang
   assert.equal(
     hasActiveReviewDraft({
       currentIndex: 2,
@@ -489,14 +474,11 @@ test('hasActiveReviewDraft: phát hiện chính xác nháp đang dở dang và t
     true,
   );
 
-  // Ca sai 1: nháp null hoặc undefined
   assert.equal(hasActiveReviewDraft(null), false);
   assert.equal(hasActiveReviewDraft(undefined), false);
 
-  // Ca sai 2: mảng câu hỏi rỗng
   assert.equal(hasActiveReviewDraft({ currentIndex: 0, questions: [] }), false);
 
-  // Ca sai 3: đã làm hết câu hỏi trong phiên
   assert.equal(
     hasActiveReviewDraft({
       currentIndex: 3,
@@ -507,13 +489,11 @@ test('hasActiveReviewDraft: phát hiện chính xác nháp đang dở dang và t
 });
 
 test('resolveReviewStartAction: hạ nút Bắt đầu xuống outline và yêu cầu xác nhận khi có nháp dở', () => {
-  // Khi có nháp: Tiếp tục phiên ôn là primary duy nhất, Bắt đầu ôn là outline
   const withDraft = resolveReviewStartAction(true);
   assert.equal(withDraft.hasActiveDraft, true);
   assert.equal(withDraft.buttonVariant, 'outline');
   assert.equal(withDraft.requiresConfirmation, true);
 
-  // Khi không có nháp: Bắt đầu ôn giữ mức primary (default)
   const noDraft = resolveReviewStartAction(false);
   assert.equal(noDraft.hasActiveDraft, false);
   assert.equal(noDraft.buttonVariant, 'default');

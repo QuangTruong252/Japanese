@@ -1,4 +1,3 @@
-// Nháp lượt học flashcard: giữ đúng thẻ đang học khi tải lại trang (localStorage).
 const VOCAB_DRAFT_VERSION = 1;
 
 export type RatingCounts = Record<'again' | 'hard' | 'good' | 'easy', number>;
@@ -6,7 +5,6 @@ export type RatingCounts = Record<'again' | 'hard' | 'good' | 'easy', number>;
 export interface VocabDraft {
   targetIds: string[];
   currentIndex: number;
-  /** Số thẻ đã chấm theo từng mức, để màn tổng kết đúng cả khi lượt học bị tải lại giữa chừng. */
   counts?: RatingCounts;
 }
 
@@ -22,7 +20,6 @@ export function vocabDraftKey(lesson: number): string {
   return `jp:vocab-draft:${lesson}`;
 }
 
-/** Đọc nháp lượt học; dữ liệu hỏng, lệch phiên bản hoặc chứa từ không còn trong bài thì bỏ. */
 export function parseVocabDraft(raw: string | null, knownIds: ReadonlySet<string>): VocabDraft | null {
   if (!raw) return null;
   try {
@@ -44,7 +41,6 @@ export function serializeVocabDraft(draft: VocabDraft): string {
   return JSON.stringify({ version: VOCAB_DRAFT_VERSION, ...draft });
 }
 
-// Đọc/ghi localStorage cho useSyncExternalStore. Ghi trong cùng tab cũng phải báo cho người nghe.
 const listeners = new Set<() => void>();
 
 export function subscribeVocabDraft(listener: () => void): () => void {
@@ -69,7 +65,6 @@ export function writeVocabDraft(lesson: number, draft: VocabDraft | null): void 
     if (draft) window.localStorage.setItem(vocabDraftKey(lesson), serializeVocabDraft(draft));
     else window.localStorage.removeItem(vocabDraftKey(lesson));
   } catch {
-    // Hết quota hoặc chế độ riêng tư: bỏ qua, chỉ mất khả năng học tiếp.
   }
   listeners.forEach((listener) => listener());
 }

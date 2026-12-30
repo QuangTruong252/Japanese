@@ -42,7 +42,6 @@ export type Snapshot = {
   daily: Daily; work: Work[]; outstandingDue: number;
   warnings?: string[]; unaskableIds?: string[];
 };
-// Only composition carries new backlog. History.unplaced owns persisted work.
 export type ComposedDay = Snapshot & { unplaced?: Work[] };
 export type Launch = {
   workId: string; mode: Mode; href: string; targetIds: string[]; resumeKey: string;
@@ -78,14 +77,13 @@ export type Plan = Readonly<{
 }>;
 export type Catalog = {
   revision: string;
-  /** Revisions of the same content before later lessons were appended; work issued under them is still valid. */
   priorRevisions?: string[];
   lessons: Partial<Record<number, {
     words: { targetId: string; index: number; kanjiIds: string[] }[];
     grammarIds: string[]; links: Record<string, string>;
   }>>;
-  unavailableLessons: number[]; // Supported but temporarily failed to load.
-  unsupportedLessons: number[]; // Intentional external study, never query N5.
+  unavailableLessons: number[];
+  unsupportedLessons: number[];
 };
 export type DueInputs = {
   now: string; due: { targetId: string; dueAt: string; askable: boolean }[];
@@ -110,7 +108,6 @@ export type Calendar = VersionedRequest & {
 };
 export type ChangeSet = VersionedRequest & {
   before: Snapshot[]; after: Snapshot[];
-  // Complete backlog after applying this change, including unrelated work.
   unplaced: Work[]; warnings: string[];
   moves: { workId: string; from: Day; to: Day | null; minutes: number; reason: string }[];
   undoOf?: string;
@@ -165,14 +162,6 @@ export interface RoadmapEngines {
 export type CreateComposeDay = (selectDue: RoadmapEngines['selectDue']) => RoadmapEngines['composeDay'];
 export type StoreResult<T> = Promise<Result<T>>;
 export type ChangeSignal = { enrollmentId: string; requestId: string } | { reset: true };
-/**
- * Store owns the read-write transaction over roadmap enrollments, work, days,
- * evidence, requests, reviewItems, pendingSync and session/history tables.
- * Replay before version checks. Validate IDs, undo and coverage before calling
- * writeStudy once on that transaction, then insert evidence and cache the result.
- * Throw/abort on failure inside the transaction. Map errors only outside it
- * (storage for unexpected failures). Publish only after commit.
- */
 export type RecordEvidenceInTransaction<Tx> = (
   evidence: EvidenceRequest, expectedVersion: number,
   writeStudy: (tx: Tx) => Promise<void>,
@@ -186,7 +175,6 @@ export interface RoadmapStore {
   enroll(config: EnrollConfig): StoreResult<Enrollment>;
   ensureDay(inputs: EnsureInputs): StoreResult<Snapshot>;
   startWork(request: VersionedRequest & { workId: string; resumeKey: string }): StoreResult<Work>;
-  // Reject recall, session and their undo here. They require the atomic study helper.
   record(evidence: EvidenceRequest, expectedVersion: number): StoreResult<Work>;
   apply(changeSet: ChangeSet): StoreResult<Snapshot[]>;
   saveAssessment(assessment: AssessmentRequest): StoreResult<Assessment>;
@@ -194,6 +182,5 @@ export interface RoadmapStore {
   updateSettings(enrollmentId: string, changes: SettingsChanges, expectedVersion: number, requestId: string): StoreResult<Enrollment>;
 }
 
-/** Releasing a new lesson must not orphan issued work; any change to earlier lessons still does. */
 export const sameContent = (catalog: Catalog, revision: string | undefined) =>
   revision === catalog.revision || (revision !== undefined && !!catalog.priorRevisions?.includes(revision));

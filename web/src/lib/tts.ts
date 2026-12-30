@@ -33,7 +33,6 @@ export const hasJapaneseVoice = async (): Promise<boolean> => {
   });
 };
 
-// Âm khác (mp3 của audio-clip) đang phát; speak() dừng nó trước khi đọc để không bao giờ có hai âm chồng nhau.
 let stopOther: (() => void) | null = null;
 export const claimPlayback = (stop: (() => void) | null) => { stopOther = stop; };
 const stopOtherPlayback = () => {
@@ -42,7 +41,6 @@ const stopOtherPlayback = () => {
   stop?.();
 };
 
-/** `volume` chỉ để nghe thử giá trị thanh trượt chưa lưu; mặc định theo cài đặt hiện tại. */
 export const speak = (
   text: string,
   rate = 1.0,

@@ -1,10 +1,8 @@
 import type { Bundle, BundleDay, BundleTask } from './roadmap-plan.ts';
 import { lessonWeekDays } from './roadmap-n5-weeks.ts';
 
-/** Việc kiểm tra bài 1–14 của thứ Hai tuần 1; Hôm nay tự đánh dấu xong khi đã có kết quả thật. */
 export const WEEK1_TEST_ID = 'w01-test';
 
-// Tuần 13: năm buổi theo nhóm bài, thứ Bảy tự kiểm tra, Chủ nhật giữ lịch nghỉ hoặc thi thử.
 const march = ['1–5', '6–10', '11–15', '16–20', '21–25'];
 const timedParts = [
   ['vocab', 'Phần thi từ vựng, bấm giờ', 'Làm phần từ vựng của bài tập tổng hợp và tự bấm giờ. Ghi số phút và câu làm chậm.'],
@@ -14,11 +12,6 @@ const timedParts = [
   ['fix', 'Chữa lỗi các phần thi, bấm giờ', 'Làm lại câu sai của bốn phần thi trong tuần, tự bấm giờ, và ghi ba điểm cần luyện thêm.'],
 ] as const;
 
-/**
- * Tuần 1 (tuần ôn bài 1–14). Chỉ có việc cố định: kiểm tra (T2), ôn thẻ đến hạn (T3–T6) và buổi T7.
- * Phần ôn theo kết quả là hàng đợi riêng trên Hôm nay (week0.ts), không phải việc của lộ trình, nên phút
- * bắt buộc ở đây thấp hơn ngân sách ngày: phần còn lại dành cho hàng đợi đó.
- */
 function firstWeekDays(days: BundleDay[], texts: string[]): BundleDay[] {
   const task = (id: string, kind: BundleTask['kind'], title: string, minutes: number, details: string, optional = false): BundleTask =>
     ({ id: 'w01-' + id, kind, title, minutes, text: texts.push(details) - 1, ...(optional ? { optional: true as const } : {}) });
@@ -68,7 +61,6 @@ function marchDays(week: number, days: BundleDay[], texts: string[]): BundleDay[
       const minutes = (day.minutes - (due?.minutes ?? 0)) / 3;
       add('Từ vựng và kanji ' + group, minutes, 'Nhìn nghĩa tiếng Việt, nói lại từ và đọc kanji trong từ. Đánh dấu từ còn nhầm.');
       add('Ngữ pháp ' + group, minutes, 'Chọn một mẫu khó ở mỗi bài, tự đặt câu và đối chiếu với ví dụ.');
-      // Mỗi ngày một phần thi bấm giờ tay, để quen nhịp làm bài trước buổi thi thử.
       const [part, title, details] = timedParts[i];
       add(title, minutes, details);
       tasks[tasks.length - 1].id = 'w' + String(week).padStart(2, '0') + '-review-' + i + '-timed-' + part;
@@ -77,12 +69,11 @@ function marchDays(week: number, days: BundleDay[], texts: string[]): BundleDay[
   });
 }
 
-/** Giữ lịch thi và ngày nghỉ tại chỗ, chỉ dịch phần học bài mới 15–25. */
 export function januaryPlan(base: Bundle): Bundle {
   const texts = [...base.texts];
   const summary = 'Ôn bài 1–14, học bài 15–25';
   const weeks = base.weeks.map(w => {
-    if (w.phase !== 'n5') return w;
+    if (w.phase !== 'n5') return w.type === 'lesson' ? { ...w, days: lessonWeekDays(w, w, texts) } : w;
     if (w.week === 1) return { ...w, lesson: null, type: 'review' as const, days: firstWeekDays(w.days, texts) };
     if (w.week === 13) return { ...w, lesson: null, type: 'review' as const, days: marchDays(w.week, w.days, texts) };
     const next = base.weeks[w.week];

@@ -92,7 +92,7 @@
       "kana": "しゅうりする",
       "meaning": {
         "en": "to repair",
-        "vi": "sửa chữa, bảo trì"
+        "vi": "sửa chữa [đồ bị hỏng]"
       },
       "type": "verb-irregular",
       "example": {
@@ -508,7 +508,7 @@
       "kana": "どっち",
       "meaning": {
         "en": "which, where (informal of どちら)",
-        "vi": "chỗ nào, phía nào (thân mật của どちら)"
+        "vi": "cái nào, bên nào (trong hai); phía nào (thân mật của どちら)"
       },
       "type": "interrogative",
       "example": {
@@ -639,12 +639,12 @@
       "kana": "いろいろ",
       "meaning": {
         "en": "for various things",
-        "vi": "nhiều điều, nhiều thứ"
+        "vi": "đủ thứ, nhiều thứ"
       },
       "type": "adverb",
       "example": {
-        "jp": "デパートで いろいろな 物[もの]を 買[か]いました。",
-        "kana": "デパートで いろいろな ものを かいました。",
+        "jp": "デパートで いろいろ 買[か]いました。",
+        "kana": "デパートで いろいろ かいました。",
         "translation": {
           "vi": "Tôi đã mua nhiều thứ ở cửa hàng bách hóa."
         }
@@ -659,6 +659,9 @@
         "alt": {
           "vi": "Hàng chai lọ nhiều màu sắc hình dáng khác nhau xếp trên kệ, biểu thị nhiều loại đa dạng."
         }
+      },
+      "notes": {
+        "vi": "いろいろ đứng trước động từ. Đứng trước danh từ thì dùng いろいろな (bài 10)."
       }
     }
   ]

@@ -46,7 +46,19 @@
           "translation": {
             "en": "According to the news, a typhoon is coming.",
             "vi": "Theo thời sự thì sắp có bão."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-fixed",
+              "noun": "ニュース",
+              "predicate": "よると"
+            },
+            {
+              "role": "ga-event",
+              "noun": "台風[たいふう]",
+              "predicate": "来[く]るそうです"
+            }
+          ]
         },
         {
           "jp": "二人[ふたり]は 旅行[りょこう]で 知[し]り合[あ]ったそうです。",
@@ -62,7 +74,18 @@
           "translation": {
             "en": "I hear the two of them met on a trip.",
             "vi": "Nghe nói hai người quen nhau trong chuyến du lịch."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "二人[ふたり]"
+            },
+            {
+              "role": "de-place",
+              "noun": "旅行[りょこう]",
+              "predicate": "知[し]り合[あ]ったそうです"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんの お母[かあ]さんは 若[わか]い とき、 とても 有名[ゆうめい]だったそうです。",
@@ -78,13 +101,23 @@
           "translation": {
             "en": "I hear Ms Okawa's mother was very famous when she was young.",
             "vi": "Nghe nói mẹ chị Ookawa hồi trẻ rất nổi tiếng."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "大川[おおかわ]さん"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "お母[かあ]さん"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "V, A い thể thông thường + *そうです*",
-          "A な, N + *だそうです*",
+          "A な, N thể thông thường + *そうです* (giữ だ, だった, じゃない…)",
           "Nguồn tin + *に* *よると*、 〜*そうです*"
         ],
         "usage": [
@@ -96,7 +129,7 @@
             }
           },
           {
-            "text": "Danh từ và tính từ な phải có だ.",
+            "text": "Danh từ, tính từ な ở hiện tại khẳng định thì giữ だ trước そうです.",
             "compare": {
               "right": "田中[たなか]さんは 病気[びょうき]だそうです。",
               "wrong": "田中[たなか]さんは 病気[びょうき]そうです。"
@@ -187,7 +220,19 @@
           "translation": {
             "en": "A lot of people have gathered. There seems to have been an accident.",
             "vi": "Đông người tụ tập nhỉ. Hình như có tai nạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "人[ひと]",
+              "predicate": "集[あつ]まって います"
+            },
+            {
+              "role": "no-link",
+              "noun": "事故[じこ]",
+              "predicate": "ようです"
+            }
+          ]
         },
         {
           "jp": "ゆうべから 熱[ねつ]が あります。 どうも かぜを ひいた ようです。",
@@ -203,7 +248,14 @@
           "translation": {
             "en": "I've had a fever since last night. I seem to have caught a cold.",
             "vi": "Từ tối qua tôi bị sốt. Hình như bị cảm rồi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-exist",
+              "noun": "熱[ねつ]",
+              "predicate": "あります"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは このごろ 忙[いそが]しい ようです。",
@@ -219,7 +271,13 @@
           "translation": {
             "en": "Mr Tanaka seems to be busy these days.",
             "vi": "Dạo này anh Tanaka có vẻ bận."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            }
+          ]
         }
       ],
       "guide": {

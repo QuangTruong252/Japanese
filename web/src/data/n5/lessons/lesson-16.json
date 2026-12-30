@@ -49,7 +49,18 @@
           "translation": {
             "en": "On Sunday I went shopping and saw a film.",
             "vi": "Chủ nhật tôi đi mua sắm rồi xem phim."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "日曜日[にちようび]"
+            },
+            {
+              "role": "o-object",
+              "noun": "映画[えいが]",
+              "predicate": "見[み]ました"
+            }
+          ]
         },
         {
           "jp": "奈良[なら]は 静[しず]かで、きれいな 町[まち]です。",
@@ -65,7 +76,13 @@
           "translation": {
             "en": "Nara is a quiet, beautiful town.",
             "vi": "Nara là thành phố yên tĩnh và đẹp."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "奈良[なら]"
+            }
+          ]
         },
         {
           "jp": "この 部屋[へや]は 明[あか]るくて、 広[ひろ]いです。",
@@ -81,7 +98,13 @@
           "translation": {
             "en": "This room is bright and spacious.",
             "vi": "Phòng này sáng và rộng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 部屋[へや]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -198,7 +221,19 @@
           "translation": {
             "en": "After putting the money in, press the button.",
             "vi": "Cho tiền vào rồi hãy bấm nút."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "お 金[かね]",
+              "predicate": "入[い]れて"
+            },
+            {
+              "role": "o-object",
+              "noun": "ボタン",
+              "predicate": "押[お]して"
+            }
+          ]
         },
         {
           "jp": "宿題[しゅくだい]を してから、 テレビを 見[み]ます。",
@@ -218,7 +253,19 @@
           "translation": {
             "en": "I watch TV after doing my homework.",
             "vi": "Làm bài tập xong tôi mới xem tivi."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "宿題[しゅくだい]",
+              "predicate": "して"
+            },
+            {
+              "role": "o-object",
+              "noun": "テレビ",
+              "predicate": "見[み]ます"
+            }
+          ]
         },
         {
           "jp": "シャワーを 浴[あ]びてから、 寝[ね]ます。",
@@ -238,7 +285,14 @@
           "translation": {
             "en": "I go to bed after taking a shower.",
             "vi": "Tắm vòi sen xong tôi mới đi ngủ."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "シャワー",
+              "predicate": "浴[あ]びて"
+            }
+          ]
         }
       ],
       "guide": {
@@ -341,7 +395,17 @@
           "translation": {
             "en": "Mr. Miller is tall.",
             "vi": "Anh Miller cao."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "ミラーさん"
+            },
+            {
+              "role": "ga-part",
+              "noun": "背[せ]"
+            }
+          ]
         },
         {
           "jp": "象[ぞう]は 鼻[はな]が 長[なが]いです。",
@@ -371,7 +435,17 @@
           "translation": {
             "en": "Elephants have long trunks.",
             "vi": "Voi có vòi dài."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "象[ぞう]"
+            },
+            {
+              "role": "ga-part",
+              "noun": "鼻[はな]"
+            }
+          ]
         },
         {
           "jp": "日本[にほん]は 山[やま]が 多[おお]いです。",
@@ -401,7 +475,17 @@
           "translation": {
             "en": "Japan has many mountains.",
             "vi": "Nhật Bản có nhiều núi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "日本[にほん]"
+            },
+            {
+              "role": "ga-part",
+              "noun": "山[やま]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -481,7 +565,19 @@
           "translation": {
             "en": "Get off the train at Umeda.",
             "vi": "Hãy xuống tàu điện ở ga Umeda."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "梅田[うめだ]",
+              "predicate": "降[お]りて"
+            },
+            {
+              "role": "o-leave",
+              "noun": "電車[でんしゃ]",
+              "predicate": "降[お]りて"
+            }
+          ]
         },
         {
           "jp": "毎朝[まいあさ] 7 時[じ]に うちを 出[で]ます。",
@@ -501,7 +597,13 @@
           "translation": {
             "en": "I leave home at 7 every morning.",
             "vi": "Mỗi sáng tôi ra khỏi nhà lúc 7 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "7 時[じ]"
+            }
+          ]
         },
         {
           "jp": "バスを 降[お]りて、 歩[ある]いて 行[い]きます。",
@@ -521,7 +623,14 @@
           "translation": {
             "en": "I get off the bus and walk.",
             "vi": "Tôi xuống xe buýt rồi đi bộ."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-leave",
+              "noun": "バス",
+              "predicate": "降[お]りて"
+            }
+          ]
         }
       ],
       "guide": {
@@ -615,7 +724,27 @@
           "translation": {
             "en": "How do you get to the university? — From Kyoto station I take bus 16 and get off at Daigaku-mae.",
             "vi": "Đi đến trường đại học thế nào? — Từ ga Kyoto lên xe buýt số 16 rồi xuống ở Daigaku-mae."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-start",
+              "noun": "京都駅[きょうとえき]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "16 番[ばん]"
+            },
+            {
+              "role": "ni-arrive",
+              "noun": "バス",
+              "predicate": "乗[の]って"
+            },
+            {
+              "role": "de-place",
+              "noun": "大学前[だいがくまえ]",
+              "predicate": "降[お]ります"
+            }
+          ]
         },
         {
           "jp": "この 料理[りょうり]は どうやって 作[つく]りますか。",
@@ -634,7 +763,13 @@
           "translation": {
             "en": "How do you make this dish?",
             "vi": "Món này nấu thế nào?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "この 料理[りょうり]"
+            }
+          ]
         },
         {
           "jp": "お 寺[てら]まで どうやって 行[い]きますか。…駅[えき]の 前[まえ]で バスに 乗[の]ってください。",
@@ -653,7 +788,27 @@
           "translation": {
             "en": "How do I get to the temple? — Take a bus from in front of the station.",
             "vi": "Đi đến chùa thế nào ạ? — Bạn lên xe buýt ở trước nhà ga."
-          }
+          },
+          "particles": [
+            {
+              "role": "made-end",
+              "noun": "お 寺[てら]"
+            },
+            {
+              "role": "no-place",
+              "noun": "駅[えき]"
+            },
+            {
+              "role": "de-place",
+              "noun": "駅[えき]の 前[まえ]",
+              "predicate": "乗[の]って"
+            },
+            {
+              "role": "ni-arrive",
+              "noun": "バス",
+              "predicate": "乗[の]って"
+            }
+          ]
         }
       ],
       "guide": {
@@ -720,7 +875,13 @@
           "translation": {
             "en": "Which one is Mr. Miller? — That tall one.",
             "vi": "Anh Miller là người nào? — Là người cao kia."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-part",
+              "noun": "背[せ]"
+            }
+          ]
         },
         {
           "jp": "マイさんの 傘[かさ]は どれですか。…あの 青[あお]い 傘[かさ]です。",
@@ -732,7 +893,17 @@
           "translation": {
             "en": "Which umbrella is Mai's? — That blue one.",
             "vi": "Ô của Mai là cái nào? — Cái ô màu xanh kia."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "マイさん"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "傘[かさ]"
+            }
+          ]
         },
         {
           "jp": "どの バスに 乗[の]りますか。…16 番[ばん]の バスです。",
@@ -748,7 +919,18 @@
           "translation": {
             "en": "Which bus do you take? — The number 16.",
             "vi": "Bạn lên chuyến xe buýt nào? — Xe số 16."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-arrive",
+              "noun": "どの バス",
+              "predicate": "乗[の]ります"
+            },
+            {
+              "role": "no-noun",
+              "noun": "16 番[ばん]"
+            }
+          ]
         }
       ],
       "guide": {

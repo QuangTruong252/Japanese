@@ -339,7 +339,18 @@
           "translation": {
             "en": "Excuse me, could you tell me how to read this kanji?",
             "vi": "Xin lỗi, hãy chỉ cho tôi cách đọc chữ Hán này."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "この 漢字[かんじ]"
+            },
+            {
+              "role": "o-object",
+              "noun": "読[よ]み方[かた]",
+              "predicate": "教[おし]えて"
+            }
+          ]
         },
         {
           "jp": "信号[しんごう]を 右[みぎ]へ 曲[ま]がってください。",
@@ -355,7 +366,19 @@
           "translation": {
             "en": "Turn right at the traffic light.",
             "vi": "Hãy rẽ phải ở cột đèn giao thông."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-path",
+              "noun": "信号[しんごう]",
+              "predicate": "曲[ま]がって"
+            },
+            {
+              "role": "e-direction",
+              "noun": "右[みぎ]",
+              "predicate": "曲[ま]がって"
+            }
+          ]
         },
         {
           "jp": "ここに 住所[じゅうしょ]を 書[か]いてください。",
@@ -371,7 +394,19 @@
           "translation": {
             "en": "Please write your address here.",
             "vi": "Hãy viết địa chỉ vào đây."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-put",
+              "noun": "ここ",
+              "predicate": "書[か]いて"
+            },
+            {
+              "role": "o-object",
+              "noun": "住所[じゅうしょ]",
+              "predicate": "書[か]いて"
+            }
+          ]
         }
       ],
       "guide": {
@@ -448,7 +483,14 @@
           "translation": {
             "en": "Is it raining now? — No, it isn't.",
             "vi": "Bây giờ trời có đang mưa không? — Không, không mưa."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "雨[あめ]",
+              "predicate": "降[ふ]っています"
+            }
+          ]
         },
         {
           "jp": "マイさんは 今[いま] 友達[ともだち]と テニスを しています。",
@@ -464,7 +506,23 @@
           "translation": {
             "en": "Mai is playing tennis with a friend now.",
             "vi": "Mai đang chơi quần vợt với bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "マイさん"
+            },
+            {
+              "role": "to-with",
+              "noun": "友達[ともだち]",
+              "predicate": "しています"
+            },
+            {
+              "role": "o-object",
+              "noun": "テニス",
+              "predicate": "しています"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは 今[いま] 休[やす]んでいます。",
@@ -480,7 +538,13 @@
           "translation": {
             "en": "Mr. Tanaka is resting now.",
             "vi": "Bây giờ anh Tanaka đang nghỉ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            }
+          ]
         }
       ],
       "guide": {
@@ -573,7 +637,14 @@
           "translation": {
             "en": "Shall I carry your luggage? — Yes, please, thank you.",
             "vi": "Để tôi xách hành lý giúp nhé? — Cảm ơn bạn. Nhờ bạn nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "荷物[にもつ]",
+              "predicate": "持[も]ちましょう"
+            }
+          ]
         },
         {
           "jp": "手伝[てつだ]いましょうか。…ありがとうございます。 お 願[ねが]いします。",
@@ -605,7 +676,14 @@
           "translation": {
             "en": "Shall I draw you a map? — Thank you, please.",
             "vi": "Để tôi vẽ bản đồ nhé? — Làm phiền bạn. Nhờ bạn nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "地図[ちず]",
+              "predicate": "かきましょう"
+            }
+          ]
         }
       ],
       "guide": {
@@ -677,7 +755,14 @@
           "translation": {
             "en": "Oh! It's snowing!",
             "vi": "Ơ? Tuyết đang rơi kìa."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "雪[ゆき]",
+              "predicate": "降[ふ]っています"
+            }
+          ]
         },
         {
           "jp": "雨[あめ]が 降[ふ]っていますから、タクシーで 行[い]きましょう。",
@@ -697,7 +782,19 @@
           "translation": {
             "en": "It's raining, so let's go by taxi.",
             "vi": "Trời đang mưa nên mình đi taxi nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "雨[あめ]",
+              "predicate": "降[ふ]っています"
+            },
+            {
+              "role": "de-means",
+              "noun": "タクシー",
+              "predicate": "行[い]きましょう"
+            }
+          ]
         },
         {
           "jp": "子[こ]どもが 遊[あそ]んでいます。",
@@ -800,7 +897,14 @@
           "translation": {
             "en": "Sorry, could you pass me the salt?",
             "vi": "Xin lỗi, lấy giúp tôi lọ muối."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "塩[しお]",
+              "predicate": "取[と]って"
+            }
+          ]
         },
         {
           "jp": "すみませんが、ちょっと 手伝[てつだ]ってください。",

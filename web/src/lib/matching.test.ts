@@ -5,7 +5,6 @@ import type { AnswerResult } from '../types/index.ts';
 import { representativeResult, reviewMatchingPairs } from './matching-feedback.ts';
 import { summarizeIncorrect } from './practice.ts';
 
-// Hai cặp hỏi–đáp chung một điểm ngữ pháp, cặp thứ ba là từ vựng có nghĩa trùng cặp đầu.
 const pairs = [
   { targetId: 'grammar-01-03', jp: 'マイさんは 学生ですか。', vi: 'はい、学生です。' },
   { targetId: 'grammar-01-03', jp: 'お仕事は？', vi: '会社員です。' },
@@ -16,7 +15,6 @@ const setup = () => {
   const calls: AnswerResult[][] = [];
   let t = 0;
   const base = createMatchingTracker(pairs, () => (t += 100));
-  // Giả lập cách component gọi onAnswer: mỗi lần `done` xuất hiện là một lần gọi.
   const tracker = {
     start: base.start,
     resolve(l: string, r: string) {
@@ -31,7 +29,6 @@ const setup = () => {
 test('khóa theo chỉ số cặp nên targetId trùng vẫn phân biệt được từng cặp', () => {
   assert.deepEqual(keyPairs(pairs).map((p) => p.targetId), ['0', '1', '2']);
   const { tracker } = setup();
-  // Cùng targetId thật nhưng khác chỉ số: ghép chéo là sai.
   assert.equal(tracker.resolve('0', '1'), false);
   assert.equal(tracker.resolve('1', '1'), true);
 });
@@ -51,7 +48,6 @@ test('ghép đúng hết: onAnswer một lần, targetId thật, không có user
 
 test('sai rồi đúng: chỉ cặp sai bị tính sai, userAnswer ghi lần ghép nhầm, cặp cùng nghĩa/cùng đích không bị kéo theo', () => {
   const { calls, tracker } = setup();
-  // Từ của cặp 1 bị ghép với nghĩa của cặp 2 (nghĩa trùng cặp 0): chỉ từ cặp 1 sai.
   assert.equal(tracker.resolve('1', '2'), false);
   tracker.resolve('2', '2');
   tracker.resolve('0', '0');
@@ -80,7 +76,6 @@ test('hai cặp chung targetId cùng sai thì mỗi cặp chỉ mang lần nhầ
 
 test('chạm cột phải trước rồi từ khác: lỗi tính cho TỪ bị gán nhầm nghĩa, phản hồi khớp kết quả đã chấm', () => {
   const { calls, tracker } = setup();
-  // Chạm nghĩa của cặp 1 trước, rồi từ của cặp 0: từ 0 bị gán nghĩa của cặp 1.
   tracker.resolve('0', '1');
   for (const k of ['0', '1', '2']) tracker.resolve(k, k);
   const results = calls[0]!;
@@ -95,8 +90,8 @@ test('chạm cột phải trước rồi từ khác: lỗi tính cho TỪ bị g
 
 test('hai từ cùng bị ghép nhầm: mỗi từ một khối, mỗi khối chỉ có nghĩa cột phải', () => {
   const { calls, tracker } = setup();
-  tracker.resolve('0', '2'); // từ 0 ↔ nghĩa của cặp 2
-  tracker.resolve('1', '0'); // từ 1 ↔ nghĩa của cặp 0 (chạm nghĩa trước hay từ trước đều ra cùng kết quả)
+  tracker.resolve('0', '2');
+  tracker.resolve('1', '0');
   for (const k of ['0', '1', '2']) tracker.resolve(k, k);
   const rep = representativeResult(calls[0]!)!;
   const { wrong } = reviewMatchingPairs(pairs, rep.userAnswer, rep.mistakes);
@@ -114,11 +109,10 @@ test('màn kết quả nhận cặp sai có cấu trúc theo câu', () => {
   assert.deepEqual(matchingMistakes.m, [{ pairIndex: 0, wrongWith: [1] }]);
 });
 
-// Tái hiện ảnh QA: ことし chạm trước rồi ghép với "tháng này"; sau đó chạm "năm sau" trước rồi mới chạm ことし.
 test('"Bạn ghép" luôn là nghĩa cột phải đã ghép với từ đó, kể cả khi chạm cột phải trước', () => {
   const { calls, tracker } = setup();
-  tracker.resolve('0', '2'); // từ 0 ↔ nghĩa của cặp 2 (chạm từ trước)
-  tracker.resolve('0', '1'); // từ 0 ↔ nghĩa của cặp 1 (chạm nghĩa trước)
+  tracker.resolve('0', '2');
+  tracker.resolve('0', '1');
   for (const k of ['0', '1', '2']) tracker.resolve(k, k);
   const rep = representativeResult(calls[0]!)!;
   const { wrong } = reviewMatchingPairs(pairs, rep.userAnswer, rep.mistakes);
@@ -126,7 +120,6 @@ test('"Bạn ghép" luôn là nghĩa cột phải đã ghép với từ đó, k�
   for (const review of wrong) {
     for (const text of review.wrongVi) assert.ok(!japanese.has(text), `"Bạn ghép" hiện chữ vế trái: ${text}`);
   }
-  // Từ bị ghép nhầm là từ 0 (cả hai lần đều gán nghĩa sai cho nó); chuỗi lưu lịch sử cũng nói đúng như vậy.
   assert.deepEqual(wrong.map((r) => r.pair.jp), [pairs[0]!.jp]);
   assert.deepEqual(wrong[0]!.wrongVi, [pairs[2]!.vi, pairs[1]!.vi]);
   assert.deepEqual(reviewMatchingPairs(pairs, rep.userAnswer).wrong.map((r) => r.pair.jp), [pairs[0]!.jp]);

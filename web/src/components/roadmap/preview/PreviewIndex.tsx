@@ -9,10 +9,8 @@ import { PREVIEW_SCENARIOS, previewAllowed, previewHref } from '@/lib/roadmap-pr
 
 const btn = cn(buttonVariants({ variant: 'outline' }), 'min-h-11 px-4');
 
-/** Mục lục tình huống thử. Mọi link là đường dẫn tương đối, sao chép dùng origin của chính trang này. */
 export default function PreviewIndex() {
   const [, redraw] = useState(0);
-  // Đọc sessionStorage trong snapshot: server và lần render đầu luôn là chuỗi rỗng.
   const startedKey = useSyncExternalStore(
     () => () => {},
     () => PREVIEW_SCENARIOS.filter(s => hasPreviewSession(s.id)).map(s => s.id).join(','),

@@ -10,13 +10,8 @@ export interface SessionKeyEvent {
 
 export type CardKeyAction = { type: 'flip' } | { type: 'rate'; grade: 1 | 2 | 3 | 4 };
 
-// Nút/liên kết đã tự kích hoạt bằng Space/Enter; bắt thêm ở đây sẽ lật hai lần.
 const ACTIVATABLE_TAGS = new Set(['BUTTON', 'A', 'SUMMARY']);
 
-/**
- * Phím trên thẻ từ: Space/Enter lật, 1–4 chấm điểm (chỉ khi đã lật). Trả null khi phím thuộc về
- * ô nhập, nút đang focus, tổ hợp có modifier, hoặc dialog khác đang mở.
- */
 export function cardKeyAction(e: SessionKeyEvent, revealed: boolean, dialogOpen: boolean): CardKeyAction | null {
   if (dialogOpen || e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return null;
   if (e.key === ' ' || e.key === 'Enter') {
@@ -29,7 +24,6 @@ export function cardKeyAction(e: SessionKeyEvent, revealed: boolean, dialogOpen:
   return null;
 }
 
-/** Phím 1–n chọn đáp án thứ n; trả chỉ số từ 0 hoặc null. */
 export function optionKeyIndex(e: SessionKeyEvent, count: number): number | null {
   if (e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return null;
   const n = /^[1-9]$/.test(e.key) ? Number(e.key) : 0;

@@ -8,10 +8,6 @@ import {
   type PracticeDraft,
 } from './practice-draft.ts';
 
-/**
- * Hook theo dõi bản nháp phiên ôn tập (mode: 'due').
- * Tự động cập nhật khi nháp được lưu, sửa hoặc xóa.
- */
 export function useReviewDraft(): {
   draft: PracticeDraft | null;
   clearDraft: () => void;

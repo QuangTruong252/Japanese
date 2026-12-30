@@ -71,7 +71,6 @@ export default async function KanjiDetailPage({
       <KanjiBack />
 
       <section className="flex items-center gap-4 sm:gap-6">
-        {/* Chưa có dữ liệu nét thì giữ ô tĩnh, kẻ chữ thập mờ giống ô luyện viết để nhận ra khung chữ */}
         {strokes ? (
           <KanjiStrokeView strokes={strokes.d} numbers={strokes.n} label={`Thứ tự nét chữ Hán ${kanji.hanviet ?? kanji.character}`} />
         ) : (

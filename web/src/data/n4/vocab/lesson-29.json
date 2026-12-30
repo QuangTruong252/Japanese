@@ -442,7 +442,7 @@
       "kana": "とまる",
       "meaning": {
         "en": "to stop",
-        "vi": "dừng, đỗ [xe]"
+        "vi": "(xe) dừng lại, đỗ lại"
       },
       "type": "verb-godan",
       "verbGroup": 1,
@@ -460,7 +460,7 @@
       },
       "hanviet": "CHỈ",
       "notes": {
-        "vi": "Mình dừng xe thì dùng 止[と]める (bài 14)."
+        "vi": "Xe dừng, đỗ thì dùng 止[と]まる, đi với が. Mình cho xe dừng, đỗ thì dùng 止[と]める (bài 14), đi với を."
       },
       "example": {
         "jp": "家[いえ]の 前[まえ]に 車[くるま]が 止[と]まって います。",
@@ -505,6 +505,14 @@
         "kana": "でんわばんごうを まちがえました。",
         "translation": {
           "vi": "Tôi đã gọi nhầm số điện thoại."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/mismatched-shoes-mistake-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai giật mình vì đi nhầm hai chiếc giày khác nhau."
         }
       }
     },
@@ -553,7 +561,7 @@
       "kana": "かかる",
       "meaning": {
         "en": "to be locked",
-        "vi": "khóa [cửa]"
+        "vi": "(cửa) đã khóa, bị khóa"
       },
       "type": "verb-godan",
       "verbGroup": 1,
@@ -584,6 +592,9 @@
         "alt": {
           "vi": "Chàng trai thử mở một cánh cửa đang khóa."
         }
+      },
+      "notes": {
+        "vi": "Nói cửa đang khóa thì dùng 掛[か]かる, đi với が: かぎが 掛[か]かって います. Mình khóa cửa thì nói かぎを 掛[か]ける (bài 38)."
       }
     },
     {
@@ -946,10 +957,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "結婚[けっこん]の パーティーで スピーチを しました。",
-        "kana": "けっこんの パーティーで スピーチを しました。",
+        "jp": "友達[ともだち]の 結婚[けっこん]パーティーで スピーチを しました。",
+        "kana": "ともだちの けっこんパーティーで スピーチを しました。",
         "translation": {
-          "vi": "Tôi đã phát biểu trong tiệc cưới."
+          "vi": "Tôi đã phát biểu ở tiệc cưới của bạn."
         }
       },
       "illustration": {
@@ -976,6 +987,14 @@
         "kana": "きのう ともだちから メールの へんじが きました。",
         "translation": {
           "vi": "Hôm qua bạn tôi đã trả lời thư."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/writing-reply-letter-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái đọc thư và viết thư trả lời."
         }
       }
     },
@@ -1406,6 +1425,14 @@
         "kana": "まちの にしに かわが あります。",
         "translation": {
           "vi": "Phía tây thị trấn có con sông."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/compass-west-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "La bàn, mũi phía tây tô đỏ."
         }
       }
     },

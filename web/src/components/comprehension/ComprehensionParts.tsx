@@ -10,7 +10,7 @@ import { ProfileAvatar } from '@/components/dialogue/CharacterSheet';
 import { AnswerOption } from '@/components/practice/AnswerOption';
 import { Button } from '@/components/ui/button';
 import { clipEvents, listenAvailable, playClip, stopClip } from '@/lib/audio-clip';
-import { normalizeNumberAnswer } from '@/lib/comprehension';
+import { normalizeNumberAnswer, orderedComprehensionOptions } from '@/lib/comprehension';
 import { choiceState, comprehensionLines, correctAnswerLabel, pictureLabel, type ChoiceState, type ComprehensionLine } from '@/lib/comprehension-view';
 import { playLines } from '@/lib/dialogue-player';
 import { loadLesson } from '@/lib/lessons';
@@ -22,7 +22,6 @@ import type { ComprehensionItem } from '@/types/drills';
 
 const SLOW_RATE = 0.8;
 
-/** Lượt thoại của mục; null khi hội thoại nguồn còn đang nạp (hoặc nạp lỗi: `failed`). */
 export function useComprehensionLines(item: ComprehensionItem, enabled = true): { lines: ComprehensionLine[] | null; failed: boolean } {
   const [loaded, setLoaded] = useState<{ lesson: number; dialogue?: Dialogue; failed: boolean } | null>(null);
   const needsDialogue = item.source.kind === 'dialogue';
@@ -42,10 +41,6 @@ export function useComprehensionLines(item: ComprehensionItem, enabled = true): 
   return { lines, failed: !!mine && (mine.failed || !lines) };
 }
 
-/**
- * Nút Nghe lớn, Chậm 0,8× và số lượt thoại. Chỉ phát khi chạm (trình duyệt chặn tự phát), phát lần lượt từng lượt,
- * lượt mới dừng lượt cũ, rời màn thì dừng. Không có giọng ja-JP và thiếu mp3 thì báo thay vì để nút chết.
- */
 export function ListenControls({ lines }: { lines: ComprehensionLine[] }) {
   const [voice, setVoice] = useState(false);
   const [playing, setPlaying] = useState<'normal' | 'slow' | null>(null);
@@ -118,7 +113,6 @@ function StateBadge({ state }: { state: ChoiceState }) {
   );
 }
 
-/** Phím 1–n chọn lựa chọn thứ n khi chưa trả lời. */
 function useOptionKeys(count: number, enabled: boolean, pick: (index: number) => void) {
   useEffect(() => {
     if (!enabled) return;
@@ -131,9 +125,8 @@ function useOptionKeys(count: number, enabled: boolean, pick: (index: number) =>
   }, [count, enabled, pick]);
 }
 
-/** Lựa chọn chữ (một cột) hoặc tranh (lưới 2 cột, chạm cả ô). `chosen` có giá trị nghĩa là đã chấm. */
-export function OptionChoices({ item, chosen, onChoose }: { item: ComprehensionItem; chosen?: string; onChoose: (id: string) => void }) {
-  const options = item.options ?? [];
+export function OptionChoices({ item, optionOrder, chosen, onChoose }: { item: ComprehensionItem; optionOrder?: readonly string[]; chosen?: string; onChoose: (id: string) => void }) {
+  const options = orderedComprehensionOptions(item, optionOrder);
   useOptionKeys(options.length, chosen === undefined, (i) => onChoose(options[i]!.id));
 
   if (item.mode === 'picture') {
@@ -184,7 +177,6 @@ export function OptionChoices({ item, chosen, onChoose }: { item: ComprehensionI
   );
 }
 
-/** Ô nhập số với hậu tố 歳/円. Gửi bằng nút hoặc Enter; sau khi chấm thì khóa và báo đúng/sai bằng icon kèm chữ. */
 export function NumberAnswer({ item, chosen, onChoose }: { item: ComprehensionItem; chosen?: string; onChoose: (value: string) => void }) {
   const [value, setValue] = useState('');
   const unit = item.answerNumber?.unit ?? '';
@@ -214,52 +206,50 @@ export function NumberAnswer({ item, chosen, onChoose }: { item: ComprehensionIt
         />
         <span className="jp text-2xl font-semibold text-foreground">{unit}</span>
       </div>
-      {answered && (
-        <p role="status" className={cn('flex items-center gap-2 text-base font-semibold', correct ? 'text-success' : 'text-destructive')}>
-          {correct ? <Check className="size-5 stroke-[3]" aria-hidden="true" /> : <X className="size-5 stroke-[3]" aria-hidden="true" />}
-          {correct ? 'Đúng' : 'Chưa đúng'}
-        </p>
-      )}
       {!answered && <Button type="submit" size="quiz" disabled={!valid}>Kiểm tra</Button>}
     </form>
   );
 }
 
-/** Đáp án đúng báo khi chọn sai: lựa chọn chữ vẽ qua Furigana (không in thô ngoặc), còn lại là chữ thường. */
 export function CorrectAnswerText({ item }: { item: ComprehensionItem }) {
   const option = item.mode === 'text' ? item.options?.find((o) => o.id === item.answerId) : undefined;
   return option?.kind === 'text' ? <Furigana text={option.jp} zoomable={false} /> : <>{correctAnswerLabel(item)}</>;
 }
 
-/** Thẻ Lời thoại: avatar vai, chữ Nhật có furigana, nghĩa Việt, nút nghe từng lượt. */
-export function TranscriptCard({ lines }: { lines: ComprehensionLine[] }) {
+export function TranscriptLines({ lines }: { lines: ComprehensionLine[] }) {
   useEffect(() => stopClip, []);
+  return (
+    <ul className="divide-y divide-border">
+      {lines.map((line, i) => (
+        <li key={i} className="flex items-start gap-3 py-3">
+          <div className="flex w-14 shrink-0 flex-col items-center gap-1">
+            <ProfileAvatar role={{ id: line.speaker, name: line.name }} size={48} />
+            <Furigana text={line.name} zoomable={false} className="text-sm font-medium text-foreground" />
+          </div>
+          <div className="min-w-0 flex-1 border-l border-border pl-3">
+            <Furigana text={line.jp} className="jp-example font-normal leading-loose text-foreground" />
+            <p className="translation text-sm italic text-muted-foreground">{line.vi}</p>
+          </div>
+          <SpeakButton
+            text={line.clip.fallbackText}
+            label={`lượt thoại ${i + 1}`}
+            clip={{ source: line.clip.source, id: line.clip.id }}
+            className="size-11 min-w-11 shrink-0 rounded-full border border-border bg-secondary text-primary hover:bg-muted"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TranscriptCard({ lines }: { lines: ComprehensionLine[] }) {
   return (
     <TornCard className="flex flex-col gap-1 p-4 sm:p-5">
       <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-foreground">
         <FileText className="size-6" aria-hidden="true" />
         Lời thoại
       </h2>
-      <ul className="divide-y divide-border">
-        {lines.map((line, i) => (
-          <li key={i} className="flex items-start gap-3 py-3">
-            <div className="flex w-14 shrink-0 flex-col items-center gap-1">
-              <ProfileAvatar role={{ id: line.speaker, name: line.name }} size={48} />
-              <Furigana text={line.name} zoomable={false} className="text-sm font-medium text-foreground" />
-            </div>
-            <div className="min-w-0 flex-1 border-l border-border pl-3">
-              <Furigana text={line.jp} className="jp-example font-normal leading-loose text-foreground" />
-              <p className="translation text-sm italic text-muted-foreground">{line.vi}</p>
-            </div>
-            <SpeakButton
-              text={line.clip.fallbackText}
-              label={`lượt thoại ${i + 1}`}
-              clip={{ source: line.clip.source, id: line.clip.id }}
-              className="size-11 min-w-11 shrink-0 rounded-full border border-border bg-secondary text-primary hover:bg-muted"
-            />
-          </li>
-        ))}
-      </ul>
+      <TranscriptLines lines={lines} />
     </TornCard>
   );
 }

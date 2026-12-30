@@ -13,7 +13,6 @@ test('お dính cuối khối trước thì chuyển sang danh từ sau; khối 
 });
 
 test('ご đứng riêng và … đứng riêng đều đi với khối ngay sau (chuỗi thử cấu trúc, không dùng làm câu học)', () => {
-  // Câu thật của bài 13 chỉ ra 3 khối nên bị bỏ; thêm một khối ở cuối chỉ để kiểm cách dính khối.
   assert.equal(splitReorderBlocks('ご 注文[ちゅうもん]は？… 牛[ぎゅう]どんを お 願[ねが]いします。'), null);
   const blocks = splitReorderBlocks('ご 注文[ちゅうもん]は？… 牛[ぎゅう]どんを お 願[ねが]いします。 ね');
   assert.ok(blocks);

@@ -1,8 +1,10 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
-import source from '../data/n5/reading.json' with { type: 'json' };
+import n5 from '../data/n5/reading.json' with { type: 'json' };
+import n4 from '../data/n4/reading.json' with { type: 'json' };
 import type { ReadingPassage } from '../types/reading.ts';
-import { READING_PASSAGES, computeReadingCoverage, readingPassage, validateReadingCatalog, validateReadingPassage } from './reading-data.ts';
+import { computeReadingCoverage, validateReadingCatalog, validateReadingPassage } from './reading-data.ts';
 import { allVocabIds, makeDialogueFixture } from './reading.test-helpers.ts';
 
 const vocabIds = await allVocabIds();
@@ -15,9 +17,21 @@ const errorsOf = (mutate: (p: ReadingPassage) => void) => {
 };
 
 test('kho reading.json thật hợp lệ và nạp đúng', () => {
-  assert.deepEqual(validateReadingCatalog(source, { vocabIds }), []);
-  assert.equal(READING_PASSAGES.length, source.passages.length);
-  assert.equal(readingPassage('khong-co'), undefined);
+  for (const catalog of [n5, n4]) assert.deepEqual(validateReadingCatalog(catalog, { vocabIds }), []);
+  assert.equal(ALL.reading.items.length, n5.passages.length + n4.passages.length);
+});
+
+test('lời giải thích đọc hiểu không gọi câu bằng số thứ tự và trích đúng lời trong bài', () => {
+  const plain = (text: string) => text.replace(/\[[^\]]*\]/g, '').replace(/[\s　]/g, '');
+  for (const passage of [...n5.passages, ...n4.passages]) {
+    const body = plain(passage.sentences.map((s) => s.jp).join(''));
+    for (const question of passage.questions) {
+      assert.doesNotMatch(question.explanationVi, /câu (số |thứ )?\d/i, `${passage.id} ${question.id}`);
+      for (const quote of plain(question.explanationVi).match(/[\u3041-\u30ff\u4e00-\u9fff々]{3,}/g) ?? []) {
+        assert.ok(body.includes(quote), `${passage.id} ${question.id}: ${quote}`);
+      }
+    }
+  }
 });
 
 test('bài hội thoại từ nguyên văn l10-heya hợp lệ, coverage tính lại đúng', () => {
@@ -50,7 +64,6 @@ test('evidence phải không rỗng và trỏ câu có thật', () => {
 
 test('anchor: slice phải khớp text sau stripFurigana, không cắt ruby hay vượt câu', () => {
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.text = '田'; }).join('\n'), /không khớp text/);
-  // 田中[たなか]: cắt ở giữa "田|中" là cắt cụm ruby, dù text "田" khớp slice.
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0] = { sentenceId: 'l10-heya-1', start: 0, end: 1, text: '田' }; }).join('\n'), /cắt giữa cụm ruby/);
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.end = 999; }).join('\n'), /không khớp text/);
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.sentenceId = 'khong-co'; }).join('\n'), /anchor không hợp lệ/);
@@ -59,7 +72,6 @@ test('anchor: slice phải khớp text sau stripFurigana, không cắt ruby hay 
 
 test('anchor không cắt đôi cặp surrogate', () => {
   const p = clone();
-  // 𠮷 (U+20BB7) chiếm 2 đơn vị UTF-16; cắt giữa là sai dù text khớp slice.
   p.sentences[0]!.jp = '𠮷田です。';
   p.glossary[1]!.anchors[0] = { sentenceId: 'l10-heya-1', start: 1, end: 2, text: '\udfb7' };
   assert.match(validateReadingPassage(p, { vocabIds }).join('\n'), /cắt surrogate/);
@@ -107,7 +119,6 @@ test('tên riêng: glossary kind name có anchor, ngoài coverage và vocabUsed/
   assert.match(errorsOf((p) => { p.glossary[1]!.anchors[0]!.text = 'x'; }).join('\n'), /không khớp text/);
   assert.match(errorsOf((p) => { p.glossary[1]!.vocabRef = { lesson: 10, wordId: 'arimasu' }; }).join('\n'), /vocabRef không hợp lệ/);
   assert.match(errorsOf((p) => { p.glossary[1]!.ref = '10:arimasu'; }).join('\n'), /tên riêng không có ref/);
-  // Đưa tên riêng vào vocabUsed là tính nó vào mẫu số coverage.
   assert.match(errorsOf((p) => { p.vocabUsed.push({ id: 'unknown:tanaka', lesson: null, glossaryId: 'g-tanaka' }); }).join('\n'), /tên riêng/);
 });
 

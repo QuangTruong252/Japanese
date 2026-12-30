@@ -1,13 +1,18 @@
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   buildAuxiliaryIndex,
   clearQuestionsCache,
   extractAuxiliaryLessons,
   generateQuestions,
+  meaningsOverlap,
   PARTICLE_PATTERN,
 } from './questions.ts';
 import { checkTextAnswer } from './practice.ts';
+import { cleanDisplayWord } from './conjugation.ts';
+import { stripFurigana } from './japanese.ts';
 import type { Lesson, VocabWord } from '../types/index.ts';
 
 test('buildAuxiliaryIndex & extractAuxiliaryLessons: quét từ dài trước ngắn', () => {
@@ -42,7 +47,6 @@ test('buildAuxiliaryIndex & extractAuxiliaryLessons: quét từ dài trước ng
 
   const index = buildAuxiliaryIndex(vocabMap);
   const lessons = extractAuxiliaryLessons('私[わたし]は 会社員[かいしゃいん]です。', index);
-  // Phải match "会社員" (bài 2), không được match nhầm "会社" (bài 1)
   assert.deepEqual(lessons, [2]);
 });
 
@@ -58,12 +62,10 @@ test('PARTICLE_PATTERN khớp sau ngoặc ], katakana và từ hiragana phổ bi
     assert.deepEqual(matches, expected, `Sai với câu: ${sentence}`);
   }
 
-  // Câu thuần kana không dấu cách không bị khớp nhầm
   const kanaSentence = 'わたしはがくせいです';
   const kanaMatches = [...kanaSentence.matchAll(PARTICLE_PATTERN)];
   assert.equal(kanaMatches.length, 0);
 
-  // Guard いつも trong generateQuestions không khoét も thành trợ từ
   const itsumoLessons: Lesson[] = [
     {
       level: 'n5',
@@ -82,7 +84,7 @@ test('PARTICLE_PATTERN khớp sau ngoặc ], katakana và từ hiragana phổ bi
     },
   ];
   clearQuestionsCache();
-  const itsumoQs = generateQuestions(itsumoLessons, new Map());
+  const itsumoQs = generateQuestions(itsumoLessons, new Map(), ALL.drills.items);
   assert.equal(itsumoQs.some((q) => q.type === 'cloze' && q.targetId === 'particle-mo'), false);
 });
 
@@ -101,12 +103,10 @@ test('generateQuestions sinh đủ 5 dạng bài và tuân thủ các điều ki
           pattern: { vi: 'N1 は N2 です' },
           explanation: { vi: 'Giải thích' },
           examples: [
-            // 4 khối bunsetsu => hợp lệ cho reorder
             {
               jp: '私[わたし]は 明日[あした] 京都[きょうと]へ 行[い]きます。',
               translation: { vi: 'Tôi ngày mai đi Kyoto.' },
             },
-            // 2 khối bunsetsu => không hợp lệ cho reorder
             { jp: '学生[がくせい] です。', translation: { vi: 'Là học sinh.' } },
           ],
         },
@@ -127,7 +127,7 @@ test('generateQuestions sinh đủ 5 dạng bài và tuân thủ các điều ki
     ],
   ]);
 
-  const questions = generateQuestions(mockLessons, mockVocab);
+  const questions = generateQuestions(mockLessons, mockVocab, ALL.drills.items);
   const types = new Set(questions.map((q) => q.type));
 
   assert.ok(types.has('mc'), 'Phải có câu hỏi mc');
@@ -136,7 +136,6 @@ test('generateQuestions sinh đủ 5 dạng bài và tuân thủ các điều ki
   assert.ok(types.has('reorder'), 'Phải có câu hỏi reorder');
   assert.ok(types.has('listening'), 'Phải có câu hỏi listening');
 
-  // Kiểm tra targetId convention
   const mc = questions.find((q) => q.type === 'mc');
   assert.match(mc!.targetId, /^vocab-01-\d{2}$/);
 
@@ -163,14 +162,12 @@ test('generateQuestions memo hóa kết quả theo tập bài học', () => {
     [1, [{ id: '01-01', lesson: 1, word: '私[わたし]', kana: 'わたし', meaning: { vi: 'tôi' }, type: 'pronoun' }]],
   ]);
 
-  const q1 = generateQuestions(mockLessons, mockVocab);
-  const q2 = generateQuestions(mockLessons, mockVocab);
-  // Phải trả về cùng một instance do đã được cache
+  const q1 = generateQuestions(mockLessons, mockVocab, ALL.drills.items);
+  const q2 = generateQuestions(mockLessons, mockVocab, ALL.drills.items);
   assert.equal(q1, q2);
 
-  // Sau khi xóa cache, gọi lại sẽ sinh instance mới
   clearQuestionsCache();
-  const q3 = generateQuestions(mockLessons, mockVocab);
+  const q3 = generateQuestions(mockLessons, mockVocab, ALL.drills.items);
   assert.notEqual(q1, q3);
   assert.equal(q3.length, q1.length);
 });
@@ -190,11 +187,10 @@ test('không sinh câu hỏi cách đọc cho từ không có kanji (đề bài 
       ],
     ],
   ]);
-  const questions = generateQuestions(mockLessons, mockVocab);
+  const questions = generateQuestions(mockLessons, mockVocab, ALL.drills.items);
 
   assert.equal(questions.find((q) => q.id === 'mc-read-vocab-02-01'), undefined);
   assert.equal(questions.find((q) => q.id === 'mc-read-vocab-02-02'), undefined);
-  // Từ có kanji vẫn có câu cách đọc; từ kana vẫn còn câu nghĩa.
   assert.ok(questions.find((q) => q.id === 'mc-read-vocab-02-03'));
   assert.ok(questions.find((q) => q.id === 'mc-mean-vocab-02-01'));
   for (const q of questions.filter((q) => q.id.startsWith('mc-read-'))) {
@@ -234,7 +230,7 @@ test('sinh câu hỏi MC Đọc và Nghĩa từ động từ sử dụng thể t
       ],
     ],
   ]);
-  const questions = generateQuestions(mockLessons, mockVocab);
+  const questions = generateQuestions(mockLessons, mockVocab, ALL.drills.items);
   const readQ = questions.find((q) => q.id === 'mc-read-vocab-07-01');
   assert.ok(readQ);
   assert.equal(readQ.prompt, '切る');
@@ -249,12 +245,11 @@ test('sinh câu hỏi MC Đọc và Nghĩa từ động từ sử dụng thể t
 
 test('câu chọn cách đọc kèm từ + cách đọc + nghĩa để hiện sau khi trả lời; câu từ→nghĩa không thêm (đã lộ cả hai)', () => {
   const word = { id: 'tokoro', lesson: 1, word: '所[ところ]', kana: 'ところ', meaning: { vi: 'nơi, chỗ' }, type: 'noun' } as unknown as VocabWord;
-  const questions = generateQuestions([], new Map([[1, [word]]]));
+  const questions = generateQuestions([], new Map([[1, [word]]]), ALL.drills.items);
   const read = questions.find((q) => q.id === 'mc-read-vocab-01-01')!;
   assert.equal(read.explanationJp, '所[ところ]');
   assert.equal(read.explanationVi, 'ところ · nơi, chỗ');
   assert.equal(questions.find((q) => q.id === 'mc-mean-vocab-01-01')!.explanationVi, undefined);
-  // Chỉ có 1 từ nên không có distractor => không sinh mc-vi-jp
   assert.equal(questions.find((q) => q.id === 'mc-vi-jp-vocab-01-01'), undefined);
 });
 
@@ -274,13 +269,12 @@ test('mc-mean ưu tiên distractor cùng nhóm loại từ (gom các loại đ�
     ],
   ]);
 
-  const questions = generateQuestions([], mockVocab);
+  const questions = generateQuestions([], mockVocab, ALL.drills.items);
   const verbQ = questions.find((q) => q.id === 'mc-mean-vocab-04-01')!;
   assert.equal(verbQ.answer, 'đi');
   assert.equal(verbQ.explanationVi, undefined);
   assert.deepEqual(verbQ.options, ['uống', 'ăn', 'đi', 'đến'].sort());
 
-  // Nhóm noun chỉ có 1 ứng viên khác ('từ điển') nên bổ sung thêm 2 từ nhóm verb
   const nounQ = questions.find((q) => q.id === 'mc-mean-vocab-04-05')!;
   assert.equal(nounQ.options!.length, 4);
   assert.ok(nounQ.options!.includes('sách'));
@@ -302,7 +296,7 @@ test('mc-vi-jp sinh câu Việt → Nhật với prompt, options cùng loại t�
     ],
   ]);
 
-  const questions = generateQuestions([], mockVocab);
+  const questions = generateQuestions([], mockVocab, ALL.drills.items);
   const viJp = questions.find((q) => q.id === 'mc-vi-jp-vocab-05-01')!;
   assert.ok(viJp);
   assert.equal(viJp.type, 'mc');
@@ -339,7 +333,7 @@ test('câu cloze trợ từ tự sinh gắn particleBank gồm 6 trợ từ duy 
     },
   ];
 
-  const questions = generateQuestions(mockLessons, new Map());
+  const questions = generateQuestions(mockLessons, new Map(), ALL.drills.items);
   const cloze = questions.find((q) => q.type === 'cloze');
   assert.ok(cloze);
   assert.equal(cloze.answer, 'の');
@@ -357,7 +351,7 @@ test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn
       level: 'n5', number: 5, title: { vi: 'Bài' }, description: { vi: 'Mô tả' },
       grammar: [{ id: 'x', title: { vi: 'x' }, pattern: { vi: 'x' }, explanation: { vi: 'x' }, examples: [{ jp, translation: { vi: 'x' } }] }],
     };
-    const found = generateQuestions([lesson], new Map()).find((q) => q.type === 'cloze' && q.answer === answer);
+    const found = generateQuestions([lesson], new Map(), ALL.drills.items).find((q) => q.type === 'cloze' && q.answer === answer);
     assert.ok(found, jp);
     return found;
   };
@@ -375,7 +369,6 @@ test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn
     assert.equal(q.particleBank!.includes(other), false, `${jp} ${other}`);
     assert.equal(q.particleBank!.length, 6, jp);
   }
-  // Vẫn là lỗi thật thì phải bị chấm sai.
   for (const [jp, answer, wrong] of [
     ['6時[じ]に 起[お]きます。', 'に', 'で'],
     ['駅[えき]で 新聞[しんぶん]を 買[か]います。', 'で', 'に'],
@@ -384,7 +377,48 @@ test('chỗ trống trợ từ có hai đáp án đúng: gõ đáp án kia vẫn
     const q = cloze(jp, answer);
     assert.equal(checkTextAnswer(wrong, q), false, `${jp} ${wrong}`);
   }
-  // は và が cùng đúng trong câu kể nên không đối chọi nhau; sau từ để hỏi thì は sai.
   assert.equal(cloze('この 本[ほん]は 私[わたし]のです。', 'は').particleBank!.includes('が'), false);
   assert.equal(cloze('誰[だれ]が 来[き]ましたか。', 'が').particleBank!.includes('は'), true);
+});
+
+test('meanings overlap when a gloss repeats, unless one is my family and the other is someone else\'s', () => {
+  assert.equal(meaningsOverlap('tôi', 'tôi (trang trọng)'), true);
+  assert.equal(meaningsOverlap('ấn, bấm [nút]', 'bấm'), true);
+  assert.equal(meaningsOverlap('bố (của mình)', 'bố, bác trai (của người khác)'), false);
+  assert.equal(meaningsOverlap('trà, trà xanh', 'trà đạo'), false);
+  assert.equal(meaningsOverlap('chỗ này, ở đây (gần người nói)', 'phía này, chỗ này (lịch sự)'), true);
+  assert.equal(meaningsOverlap('làm, chơi [thể thao, trò chơi]', 'làm (thân mật hơn する)'), true);
+  assert.equal(meaningsOverlap('chú, bác, cậu (của tôi)', 'chú (của mình)'), true);
+});
+
+test('vocabulary choices never offer a second right answer when all 50 lessons are in play', () => {
+  const vocab = new Map(Array.from({ length: 50 }, (_, i) => {
+    const number = i + 1;
+    const file = `../data/${number <= 25 ? 'n5' : 'n4'}/vocab/lesson-${String(number).padStart(2, '0')}.json`;
+    return [number, (JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')) as { words: VocabWord[] }).words] as const;
+  }));
+  clearQuestionsCache();
+  const questions = generateQuestions([], vocab, []);
+  clearQuestionsCache();
+  const surface = (word: string) => stripFurigana(cleanDisplayWord(word)).replace(/\s/g, '');
+  const words = [...vocab.values()].flat();
+  const bySurface = Map.groupBy(words, (w) => surface(w.word));
+  let checked = 0;
+  for (const q of questions) {
+    const wrong = (q.options ?? []).filter((option) => option !== q.answer);
+    if (q.id.startsWith('mc-read-')) {
+      const readings = bySurface.get(surface(q.explanationJp!))!.map((w) => w.kana);
+      assert.deepEqual(wrong.filter((option) => readings.includes(option)), [], q.id);
+    } else if (q.id.startsWith('mc-mean-')) {
+      const meanings = [q.answer as string, ...bySurface.get(surface(q.prompt))!.map((w) => w.meaning.vi)];
+      const conflicts = wrong.filter((option) => meanings.includes(option) || meaningsOverlap(option, q.answer as string));
+      assert.deepEqual(conflicts, [], q.id);
+    } else if (q.id.startsWith('mc-vi-jp-')) {
+      const conflicts = wrong.filter((option) => bySurface.get(surface(option))!.some((w) => w.word === option && meaningsOverlap(w.meaning.vi, q.prompt)));
+      assert.deepEqual(conflicts, [], q.id);
+    } else continue;
+    assert.equal(wrong.length, 3, q.id);
+    checked += 1;
+  }
+  assert.ok(checked > 5000);
 });

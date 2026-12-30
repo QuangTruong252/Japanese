@@ -6,7 +6,6 @@ export async function GET(request: Request) {
   const code = requestUrl.searchParams.get('code');
   const next = requestUrl.searchParams.get('next') ?? '/cai-dat';
 
-  // Hỗ trợ reverse proxy / load balancer (như Vercel)
   const forwardedHost = request.headers.get('x-forwarded-host');
   const forwardedProto = request.headers.get('x-forwarded-proto') ?? 'https';
   const isLocalEnv = process.env.NODE_ENV === 'development';
@@ -27,7 +26,6 @@ export async function GET(request: Request) {
         return NextResponse.redirect(`${origin}${targetPath}`);
       }
     } catch {
-      // Supabase unconfigured or exchange error
     }
   }
 

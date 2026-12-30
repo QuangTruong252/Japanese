@@ -4,9 +4,6 @@ export interface TodaySentenceItem {
   kana?: string;
 }
 
-/**
- * Định dạng chuỗi YYYY-MM-DD theo giờ địa phương ("cố định trong ngày").
- */
 export function getLocalDateKey(date: Date = new Date()): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -14,9 +11,6 @@ export function getLocalDateKey(date: Date = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
-/**
- * Hàm băm chuỗi DJB2 tất định, trả về số nguyên không âm.
- */
 export function hashString(str: string): number {
   let hash = 5381;
   for (let i = 0; i < str.length; i++) {
@@ -25,12 +19,6 @@ export function hashString(str: string): number {
   return Math.abs(hash >>> 0);
 }
 
-/**
- * Chọn câu ví dụ ngữ pháp cố định trong ngày cho bài học đang học.
- * - Cùng ngày + cùng bài -> luôn ra cùng một câu (idempotent / deterministic).
- * - Danh sách rỗng, null hoặc undefined -> trả về null để ẩn bong bóng thoại.
- * - 1 câu -> luôn trả về câu duy nhất đó.
- */
 export function pickTodaySentence(
   examples?: TodaySentenceItem[] | null,
   dateOrKey?: Date | string,

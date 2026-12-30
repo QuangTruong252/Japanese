@@ -33,12 +33,10 @@ function WorkRow({ row, linked }: { row: DayRow; linked: boolean }) {
   );
 }
 
-/** Danh sách việc của một ngày. Mẫu chưa giao chỉ để xem, không mở được. */
 export function DayList({
   template, snapshot, tense, waiting = 0, onRecover,
 }: {
   template: DayTemplate; snapshot: Snapshot | null; tense: DayTense;
-  /** Việc bắt buộc của ngày này đang chờ xếp (theo ngày gốc). */
   waiting?: number;
   onRecover?: (day: Day) => void;
 }) {
@@ -82,17 +80,13 @@ export type WeekScreenProps = {
   week: PlanWeek;
   weeks: number;
   day: Day;
-  /** Hôm nay theo múi giờ của lần tham gia; null khi chưa đăng ký (chỉ xem trước). */
   today: Day | null;
-  /** Ngày đã giao; ngày vắng chỉ hiện mẫu xem trước. Không tạo ngày khi duyệt. */
   snapshots: Readonly<Record<Day, Snapshot | null | undefined>>;
-  /** Số việc bắt buộc đang chờ xếp theo ngày gốc, để không nhầm với ngày nghỉ. */
   waiting?: Readonly<Record<Day, number>>;
   loading?: boolean;
   error?: Failure | null;
   onRetry?: () => void;
   onSelectDay: (day: Day) => void;
-  /** Có panel tiến độ thì mới hiện nút. */
   onAssess?: () => void;
   onRecover?: (day: Day) => void;
   backHref?: string;

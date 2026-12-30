@@ -9,7 +9,6 @@ const SOURCES_DIR = path.join(ROOT_DIR, '.work', 'sources');
 const VOCAB_DIR = path.join(ROOT_DIR, 'web', 'src', 'data', 'n5', 'vocab');
 const KANJI_DIR = path.join(ROOT_DIR, 'web', 'src', 'data', 'n5', 'kanji');
 
-// Cache nguồn tham chiếu trong .work/sources/ (tải lần đầu ngày 2026-12-09).
 const ACCENTS_URL =
   'https://raw.githubusercontent.com/mifunetoshiro/kanjium/master/data/source_files/raw/accents.txt';
 const UNIHAN_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip';
@@ -56,18 +55,11 @@ function defaultMasuPitch(masuKana) {
   return morae.length - 1;
 }
 
-/**
- * Curated Sino-Vietnamese readings for:
- * 1) N5 compounds & polyphones where character-by-character lookup is ambiguous or wrong.
- * 2) Single-kanji polyphones/Shinjitai missing from kanji/*.json & Unihan kVietnamese.
- */
 const COMPOUND_OVERRIDES = new Map([
-  // Music / Enjoyment (楽 = NHẠC vs LẠC)
   ['音楽', 'ÂM NHẠC'],
   ['楽しい', 'LẠC'],
   ['楽しむ', 'LẠC'],
 
-  // 大 (ĐẠI), 切 (THIẾT), 重 (TRỌNG), 長 (TRƯỜNG vs TRƯỞNG), 行 (HÀNH vs HÀNG)
   ['大変', 'ĐẠI BIẾN'],
   ['大学', 'ĐẠI HỌC'],
   ['大学院', 'ĐẠI HỌC VIỆN'],
@@ -100,7 +92,6 @@ const COMPOUND_OVERRIDES = new Map([
   ['連れて行く', 'LIÊN HÀNH'],
   ['持って行く', 'TRÌ HÀNH'],
 
-  // Convenience, kindness, energy, weather, electricity, illness, study
   ['便利', 'TIỆN LỢI'],
   ['不便', 'BẤT TIỆN'],
   ['親切', 'THÂN THIẾT'],
@@ -111,14 +102,12 @@ const COMPOUND_OVERRIDES = new Map([
   ['勉強', 'MIỄN CƯỠNG'],
   ['勉強する', 'MIỄN CƯỠNG'],
 
-  // 上手 / 下手 / 切手 / 切符
   ['上手', 'THƯỢNG THỦ'],
   ['下手', 'HẠ THỦ'],
   ['切手', 'THIẾT THỦ'],
   ['切符', 'THIẾT PHÙ'],
   ['切る', 'THIẾT'],
 
-  // 分 (PHÂN / PHẦN), 間 (GIAN), 番 (PHIÊN), 眼 (NHÃN), 案 (ÁN)
   ['半分', 'BÁN PHÂN'],
   ['自分', 'TỰ PHÂN'],
   ['十分', 'THẬP PHÂN'],
@@ -134,7 +123,6 @@ const COMPOUND_OVERRIDES = new Map([
   ['案内', 'ÁN NỘI'],
   ['案内する', 'ÁN NỘI'],
 
-  // Common N5 nouns & places
   ['部屋', 'BỘ ỐC'],
   ['仕事', 'SĨ SỰ'],
   ['家族', 'GIA TỘC'],
@@ -198,7 +186,6 @@ const COMPOUND_OVERRIDES = new Map([
   ['景色', 'CẢNH SẮC'],
   ['季節', 'QUÝ TIẾT'],
 
-  // Seasons, times of day, calendar
   ['春', 'XUÂN'],
   ['夏', 'HẠ'],
   ['秋', 'THU'],
@@ -226,7 +213,6 @@ const COMPOUND_OVERRIDES = new Map([
   ['昼ご飯', 'TRÚ PHẠN'],
   ['晩ご飯', 'VÃN PHẠN'],
 
-  // Other N5 compounds with specific readings
   ['時計', 'THỜI KẾ'],
   ['牛乳', 'NGƯU NHŨ'],
   ['冷蔵庫', 'LÃNH TÀNG KHỐ'],
@@ -281,7 +267,6 @@ const COMPOUND_OVERRIDES = new Map([
 ]);
 
 const SINGLE_KANJI_OVERRIDES = new Map([
-  // 95 Kanji missing from kanji/*.json and Unihan kVietnamese
   ['医', 'Y'],
   ['誰', 'THÙY'],
   ['韓', 'HÀN'],
@@ -378,7 +363,6 @@ const SINGLE_KANJI_OVERRIDES = new Map([
   ['菓', 'QUẢ'],
   ['舎', 'XÁ'],
 
-  // Standard Sino-Vietnamese overrides where Unihan's first kVietnamese is Nôm/colloquial
   ['計', 'KẾ'],
   ['傘', 'TẢN'],
   ['吸', 'HẤP'],
@@ -417,7 +401,6 @@ const SINGLE_KANJI_OVERRIDES = new Map([
   ['束', 'THÚC'],
 ]);
 
-/** Curated collocation & particle notes for key N5 words (keyed by `${lesson}:${id}`). */
 const NOTES_BY_KEY = new Map([
   ['4:yasumimasu', { vi: 'Nghỉ làm/nghỉ học: 会社[かいしゃ]を〜 / 学校[がっこう]を〜 (dùng trợ từ を).' }],
   ['5:ikimasu', { vi: 'Đi đâu: 日本[にほん]へ〜 / 東京[とうきょう]に〜 (cả に và へ đều dùng với địa điểm đến, へ nhấn hướng đi).' }],
@@ -469,18 +452,14 @@ const NOTES_BY_KEY = new Map([
   ['25:tsukimasu', { vi: 'Đến nơi nào: 駅[えき]に〜 / 空港[くうこう]に〜 (dùng trợ từ に).' }],
 ]);
 
-/** Curated pitch overrides keyed by `${lesson}:${id}` (null explicitly clears homophone false positives). */
 const PITCH_OVERRIDES = new Map([
-  // Clear homophone false positives
   ['3:ja', null],
   ['11:kagetsu', null],
   ['14:are-sorpresa', null],
 
-  // Disambiguate POS in Kanjium
   ['3:ikura', [1]],
   ['22:tsugou', [0]],
 
-  // Restore core N5 words verified against Kanjium
   ['2:kono', [0]],
   ['2:sono', [0]],
   ['2:kagi', [2]],
@@ -505,7 +484,6 @@ const PITCH_OVERRIDES = new Map([
   ['22:shimasu-corbata', [0]],
 ]);
 
-/** OJAD-verified polite ます-form pitch overrides when different from defaultMasuPitch. */
 const MASU_PITCH_OVERRIDES = new Map([
   ['14:kopii-shimasu', [1]],
   ['20:shuuri-shimasu', [1]],
@@ -626,7 +604,6 @@ function lookupSingleKanji(ch, kanjiJsonMap, unihanMap, missingSet) {
 }
 
 function resolveHanviet(wordText, kanjiJsonMap, unihanMap, missingSet) {
-  // Chỉ lấy âm Hán Việt từ đầu mục (bỏ phần kết hợp trong ngoặc như `[子どもが〜]`), không lấy từ ví dụ.
   const head = extractHeadword(wordText);
   if (!KANJI_CHAR_RE.test(head)) return null;
 
@@ -635,7 +612,6 @@ function resolveHanviet(wordText, kanjiJsonMap, unihanMap, missingSet) {
     return COMPOUND_OVERRIDES.get(compact);
   }
 
-  // Try matching longest compound substrings in Kanji runs, otherwise read char-by-char (handling `々`).
   const tokens = [];
   let prevReading = null;
   let i = 0;
@@ -651,7 +627,6 @@ function resolveHanviet(wordText, kanjiJsonMap, unihanMap, missingSet) {
       continue;
     }
 
-    // Check longest compound match starting at i (up to 6 chars)
     let matchedCompound = null;
     for (let len = Math.min(6, compact.length - i); len >= 2; len -= 1) {
       const sub = compact.slice(i, i + len);
@@ -704,7 +679,6 @@ function resolvePitch(wordText, kanaText, accents, overrideKey) {
     if (found.length > 0) return found;
   }
 
-  // Không fallback theo kana cho hậu tố/thán từ mang dấu `〜`/`？` để tránh khớp nhầm từ đồng âm.
   if (!/[〜～？?]/.test(plain)) {
     const kanaSet = byKana.get(cleanKana);
     if (kanaSet && kanaSet.size === 1) {
@@ -802,7 +776,6 @@ async function main() {
     staged.push({ lesson, filePath, updatedData, content: `${JSON.stringify(updatedData, null, 2)}\n` });
   }
 
-  // Validate toàn bộ 25 bài trước khi ghi ra đĩa để tránh ghi dở khi có lỗi.
   if (missingKanji.size > 0) {
     throw new Error(`Missing Kanji characters (${missingKanji.size}): ${[...missingKanji].join(', ')}`);
   }

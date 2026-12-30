@@ -241,6 +241,14 @@
         "translation": {
           "vi": "Con chó của em gái tôi rất dễ thương."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cute-kitten-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chú mèo con dễ thương."
+        }
       }
     },
     {
@@ -258,6 +266,14 @@
         "kana": "けっこんの おいわいに なにを あげましょうか。",
         "translation": {
           "vi": "Mình tặng gì mừng cưới nhỉ?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/celebration-gift-flowers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hộp quà, bó hoa và phong bì chúc mừng."
         }
       }
     },
@@ -382,6 +398,14 @@
         "kana": "せんせいに はつおんを なおして いただきました。",
         "translation": {
           "vi": "Tôi được thầy sửa phát âm cho."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pronunciation-practice-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô giáo chỉ khẩu hình, học viên tập phát âm."
         }
       }
     },
@@ -709,6 +733,14 @@
         "translation": {
           "vi": "Nhiệt độ trong phòng thấp nên lạnh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/room-thermometer-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhiệt kế treo tường giữa mặt trời và bông tuyết."
+        }
       }
     },
     {
@@ -730,6 +762,14 @@
         "translation": {
           "vi": "Ông tôi 80 tuổi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/grandfather-portrait-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ông ngồi uống trà ở hiên nhà."
+        }
       }
     },
     {
@@ -747,6 +787,14 @@
         "kana": "そぼに りょうりを ならいました。",
         "translation": {
           "vi": "Tôi học nấu ăn từ bà."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/grandmother-portrait-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bà ngồi ghế đan len."
         }
       }
     },
@@ -766,6 +814,14 @@
         "translation": {
           "vi": "Tôi mua đồ chơi cho cháu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/grandparents-with-grandchild-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ông bà vui vẻ bên đứa cháu nhỏ."
+        }
       }
     },
     {
@@ -784,6 +840,14 @@
         "translation": {
           "vi": "Cháu của bác mấy tuổi rồi ạ?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/grandparents-with-grandchild-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ông bà vui vẻ bên đứa cháu nhỏ."
+        }
       }
     },
     {
@@ -801,6 +865,14 @@
         "translation": {
           "vi": "Chú tôi sống ở Osaka."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/uncle-with-nephew-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người chú chơi ném bóng với cháu trai."
+        }
       }
     },
     {
@@ -809,7 +881,7 @@
       "kana": "おじさん",
       "meaning": {
         "en": "uncle; middle-aged man",
-        "vi": "chú, bác (của người khác); ông chú"
+        "vi": "chú, bác, cậu (của người khác); ông chú (đàn ông trung niên)"
       },
       "type": "noun",
       "example": {
@@ -817,6 +889,14 @@
         "kana": "となりの おじさんは しんせつです。",
         "translation": {
           "vi": "Bác hàng xóm tốt bụng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/uncle-with-nephew-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người chú chơi ném bóng với cháu trai."
         }
       }
     },
@@ -835,6 +915,14 @@
         "translation": {
           "vi": "Cô tôi là giáo viên cấp hai."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/aunt-with-niece-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người cô đưa bánh cho cháu gái."
+        }
       }
     },
     {
@@ -843,7 +931,7 @@
       "kana": "おばさん",
       "meaning": {
         "en": "aunt; middle-aged woman",
-        "vi": "cô, dì (của người khác); bà cô"
+        "vi": "cô, dì, bác gái (của người khác); cô, bác (phụ nữ trung niên)"
       },
       "type": "noun",
       "example": {
@@ -851,6 +939,14 @@
         "kana": "となりの おばさんに えほんを もらいました。",
         "translation": {
           "vi": "Tôi được cô hàng xóm cho sách tranh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/aunt-with-niece-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người cô đưa bánh cho cháu gái."
         }
       }
     },
@@ -938,7 +1034,7 @@
       "kana": "ふたり",
       "meaning": {
         "en": "the two of them, couple",
-        "vi": "hai người (cặp vợ chồng)"
+        "vi": "hai người (một đôi, cặp vợ chồng)"
       },
       "type": "noun",
       "hanviet": "NHỊ NHÂN",
@@ -947,6 +1043,14 @@
         "kana": "ふたりは らいげつ けっこんします。",
         "translation": {
           "vi": "Hai người ấy tháng sau cưới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/newlywed-couple-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô dâu chú rể đứng cạnh nhau."
         }
       }
     },
@@ -1002,6 +1106,14 @@
         "translation": {
           "vi": "Bà tôi biết nhiều truyện cổ tích."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/telling-folk-tale-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bà đọc truyện cổ tích cho hai cháu."
+        }
       }
     },
     {
@@ -1031,6 +1143,14 @@
         "kana": "どうぶつを いじめないでください。",
         "translation": {
           "vi": "Xin đừng hành hạ động vật."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/children-teasing-turtle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mấy cậu bé trêu chọc con rùa trên bãi biển."
         }
       }
     },
@@ -1171,6 +1291,14 @@
         "translation": {
           "vi": "Từ trên tàu nhìn thấy đất liền."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/land-seen-from-sea-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đất liền nhìn từ ngoài biển."
+        }
       }
     },
     {
@@ -1215,6 +1343,14 @@
         "translation": {
           "vi": "Núi trắng xóa vì tuyết."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pure-white-snowfield-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhà cửa và cánh đồng phủ tuyết trắng xóa."
+        }
       }
     },
     {
@@ -1233,6 +1369,14 @@
         "translation": {
           "vi": "Bên trong hộp là gì vậy?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/opened-box-contents-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mở nắp hộp, thấy bánh kẹo bên trong."
+        }
       }
     },
     {
@@ -1250,6 +1394,14 @@
         "kana": "「うらしまたろう」は ゆうめいな むかしばなしです。",
         "translation": {
           "vi": "\"Urashima Tarou\" là truyện cổ tích nổi tiếng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/riding-sea-turtle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Urashima Tarou cưỡi rùa xuống biển."
         }
       }
     }

@@ -40,7 +40,6 @@ interface AuthUser {
   avatarUrl?: string;
 }
 
-/** Mục Tài khoản & Đồng bộ: trạng thái đăng nhập Supabase, đồng bộ thủ công, đăng xuất. */
 export function AccountSection({ onNotify }: { onNotify: (notice: SettingsNotice) => void }) {
   const headingId = useId();
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
@@ -63,7 +62,6 @@ export function AccountSection({ onNotify }: { onNotify: (notice: SettingsNotice
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
-    // Chỉ đọc session cục bộ: onAuthStateChange phát INITIAL_SESSION ngay khi đăng ký.
     const supabase = createClient();
     const {
       data: { subscription },

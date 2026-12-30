@@ -4,22 +4,17 @@ export type ReadingKind = 'dialogue' | 'passage';
 
 export interface ReadingRole {
   id: string;
-  /** Cú pháp furigana, copy từ vai của hội thoại nguồn. */
   name: string;
 }
 
 export interface ReadingSentence {
-  /** Hội thoại: `<dialogueId>-<n>`, n từ 1. */
   id: string;
   jp: string;
   vi: string;
-  /** Chỉ hội thoại: `ReadingRole.id`. */
   speaker?: string;
-  /** Chỉ đoạn văn: số nhóm đoạn để vẽ vạch ngăn. */
   group?: number;
 }
 
-/** Khoảng nửa mở [start, end) tính theo UTF-16 trên câu đã `stripFurigana` + `formatOptionalBrackets`. */
 export interface ReadingAnchor {
   sentenceId: string;
   start: number;
@@ -29,7 +24,6 @@ export interface ReadingAnchor {
 
 export interface ReadingGlossaryEntry {
   id: string;
-  /** `name` = tên riêng: có anchor nhưng không thuộc `vocabUsed/grammarUsed`, không tính coverage, không có `vocabRef`. */
   kind: 'word' | 'grammar' | 'name';
   ref?: string;
   labelJp: string;
@@ -37,30 +31,25 @@ export interface ReadingGlossaryEntry {
   meaningsVi: string[];
   exampleJp?: string;
   exampleVi?: string;
-  /** Từ trong `vocab/lesson-LL.json`; chỉ mục có trường này mới thêm được vào ôn tập. */
   vocabRef?: { lesson: number; wordId: string };
   illustration?: IllustrationAsset;
   anchors: ReadingAnchor[];
 }
 
 export interface ReadingVocabUse {
-  /** `unknown:<slug>` khi chưa ánh xạ tới từ vựng N5. */
   id: string;
   ref?: string;
-  /** Số bài hoặc null khi chưa ánh xạ. */
   lesson: number | null;
   glossaryId: string;
 }
 
 export interface ReadingGrammarUse {
-  /** `<lesson>:<grammarId>` hoặc `external:<slug>`. */
   id: string;
   glossaryId: string;
 }
 
 export interface ReadingCoverageBucket {
   totalTypes: number;
-  /** Bài (khóa chuỗi) → số loại riêng biệt. */
   byLesson: Record<string, number>;
   unknownTypes: number;
 }
@@ -133,14 +122,11 @@ export interface ReadingAnswer {
 export interface ReadingSession {
   id: string;
   lessonSet?: LessonSetRef;
-  /** Mốc N lúc bắt đầu. */
   scope: number;
   filter: ReadingFilter;
   dataVersion: number;
-  /** Bản chụp bài lúc bắt đầu, gồm nguồn và đáp án. */
   passage: ReadingPassage;
   questionIndex: number;
-  /** Lựa chọn chưa nộp của câu hiện tại. */
   selectedOptionId: string | null;
   answers: ReadingAnswer[];
   startedAt: string;

@@ -49,7 +49,14 @@
           "translation": {
             "en": "Why were you late? — The bus didn't come.",
             "vi": "Sao bạn đến muộn? — Là vì xe buýt không đến."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "バス",
+              "predicate": "来[こ]なかったんです"
+            }
+          ]
         },
         {
           "jp": "きょうは 気分[きぶん]が 悪[わる]いんです。",
@@ -65,7 +72,17 @@
           "translation": {
             "en": "I'm not feeling well today, that's why.",
             "vi": "Là vì hôm nay tôi thấy khó chịu trong người."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "きょう"
+            },
+            {
+              "role": "ga-part",
+              "noun": "気分[きぶん]"
+            }
+          ]
         },
         {
           "jp": "いい 場所[ばしょ]ですね。…ええ、 いつも 静[しず]かなんです。",
@@ -146,6 +163,10 @@
                 [
                   "悪[わる]かった",
                   "悪[わる]かった*んです*"
+                ],
+                [
+                  "悪[わる]くなかった",
+                  "悪[わる]くなかった*んです*"
                 ]
               ]
             },
@@ -163,6 +184,10 @@
                 [
                   "元気[げんき]だった",
                   "元気[げんき]だった*んです*"
+                ],
+                [
+                  "元気[げんき]じゃなかった",
+                  "元気[げんき]じゃなかった*んです*"
                 ]
               ]
             },
@@ -180,6 +205,10 @@
                 [
                   "病気[びょうき]だった",
                   "病気[びょうき]だった*んです*"
+                ],
+                [
+                  "病気[びょうき]じゃなかった",
+                  "病気[びょうき]じゃなかった*んです*"
                 ]
               ]
             }
@@ -260,7 +289,14 @@
           "translation": {
             "en": "Why were you late for the meeting?",
             "vi": "Sao anh lại đến họp muộn vậy?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-fixed",
+              "noun": "会議[かいぎ]",
+              "predicate": "遅[おく]れたんです"
+            }
+          ]
         },
         {
           "jp": "すてきな 財布[さいふ]ですね。 どこで 買[か]ったんですか。",
@@ -276,7 +312,14 @@
           "translation": {
             "en": "That's a lovely wallet. Where did you buy it?",
             "vi": "Ví đẹp quá. Chị mua ở đâu vậy?"
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "どこ",
+              "predicate": "買[か]ったんです"
+            }
+          ]
         },
         {
           "jp": "どう したんですか。 気分[きぶん]が 悪[わる]いんですか。",
@@ -291,7 +334,13 @@
           "translation": {
             "en": "What's the matter? Are you feeling unwell?",
             "vi": "Bạn sao vậy? Bạn thấy khó chịu trong người à?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-part",
+              "noun": "気分[きぶん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -347,7 +396,7 @@
             }
           },
           {
-            "text": "Được hỏi ở đâu, khi nào, cái gì thì trả lời bằng ます／です như bình thường.",
+            "text": "Chỉ cần đáp nơi nào, lúc nào, món gì thì ます／です là đủ.",
             "example": {
               "jp": "どこで 買[か]ったんですか。…デパートで 買[か]いました。",
               "vi": "Bạn mua ở đâu vậy? — Tôi mua ở cửa hàng bách hóa."
@@ -411,7 +460,19 @@
           "translation": {
             "en": "I've lost my wallet. Was it here by any chance?",
             "vi": "Tôi bị mất ví, không biết có ở đây không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "財布[さいふ]",
+              "predicate": "なくしたんです"
+            },
+            {
+              "role": "ni-place",
+              "noun": "ここ",
+              "predicate": "ありませんでした"
+            }
+          ]
         },
         {
           "jp": "フリーマーケットへ 行[い]くんですが、 いっしょに どうですか。",
@@ -431,7 +492,14 @@
           "translation": {
             "en": "I'm going to the flea market. Would you like to come along?",
             "vi": "Tôi định đi chợ đồ cũ, bạn đi cùng không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "フリーマーケット",
+              "predicate": "行[い]くんです"
+            }
+          ]
         },
         {
           "jp": "先生[せんせい]、 レポートを 書[か]いたんですが、 見[み]て いただけませんか。",
@@ -451,12 +519,20 @@
           "translation": {
             "en": "I've written my report. Could you take a look at it?",
             "vi": "Em viết xong bài báo cáo rồi, thầy xem giúp em được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "レポート",
+              "predicate": "書[か]いたんです"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
-          "Hoàn cảnh (thể thông thường) + *んですが*、 câu nhờ ／ rủ ／ hỏi"
+          "Hoàn cảnh (thể thông thường) + *んですが*、 câu nhờ ／ rủ ／ hỏi",
+          "A-な ／ N + *なんですが*、 câu nhờ ／ rủ ／ hỏi"
         ],
         "table": {
           "headers": [
@@ -553,7 +629,14 @@
           "translation": {
             "en": "Could you correct this letter for me, please?",
             "vi": "Thưa thầy, thầy sửa giúp em lá thư này được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "この 手紙[てがみ]",
+              "predicate": "直[なお]して"
+            }
+          ]
         },
         {
           "jp": "よく わからないんですが、 もう 少[すこ]し ゆっくり 話[はな]して いただけませんか。",
@@ -591,7 +674,14 @@
           "translation": {
             "en": "Excuse me, could you take a photo for us?",
             "vi": "Xin lỗi, anh chụp giúp chúng tôi tấm ảnh được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "写真[しゃしん]",
+              "predicate": "撮[と]って"
+            }
+          ]
         }
       ],
       "guide": {
@@ -631,10 +721,10 @@
             }
           },
           {
-            "text": "Để ý chữ け: rất dễ nói nhầm thành き.",
-            "compare": {
-              "right": "見[み]て いただけませんか。",
-              "wrong": "見[み]て いただきませんか。"
+            "text": "Để ý chữ け: nhờ người nghe làm thì nói いただけませんか, không nói いただきませんか.",
+            "example": {
+              "jp": "ちょっと 見[み]て いただけませんか。",
+              "vi": "Anh xem giúp tôi một chút được không ạ?"
             }
           },
           {
@@ -693,7 +783,19 @@
           "translation": {
             "en": "Where should I buy a ticket?",
             "vi": "Tôi nên mua vé ở đâu ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "どこ",
+              "predicate": "買[か]ったら"
+            },
+            {
+              "role": "o-object",
+              "noun": "切符[きっぷ]",
+              "predicate": "買[か]ったら"
+            }
+          ]
         },
         {
           "jp": "パスポートを なくしたんですが、 どう したら いいですか。",
@@ -712,7 +814,14 @@
           "translation": {
             "en": "I've lost my passport. What should I do?",
             "vi": "Tôi bị mất hộ chiếu, tôi nên làm thế nào ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "パスポート",
+              "predicate": "なくしたんです"
+            }
+          ]
         },
         {
           "jp": "先生[せんせい]に 聞[き]きたい ことが あるんですが、 いつ 来[き]たら いいですか。",
@@ -731,7 +840,14 @@
           "translation": {
             "en": "I have something to ask the teacher. When should I come?",
             "vi": "Em có chuyện muốn hỏi thầy, em nên đến lúc nào ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-receiver",
+              "noun": "先生[せんせい]",
+              "predicate": "聞[き]きたい"
+            }
+          ]
         }
       ],
       "guide": {

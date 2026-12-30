@@ -1,11 +1,8 @@
-// Ghép ảnh cạnh nhau (cùng chiều rộng hiển thị) để so mockup với ảnh chụp app.
-// node scripts/ui-qa/compare.mjs <ảnh-1> <ảnh-2> [...] [--out .ui-qa/compare.png] [--width 390]
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 const root = path.resolve(import.meta.dirname, '../..');
-// sharp đi kèm Next; lấy từ dependency của web để không thêm package.
 const sharp = createRequire(createRequire(path.join(root, 'web/package.json')).resolve('next/package.json'))('sharp');
 
 const { values: o, positionals: inputs } = parseArgs({

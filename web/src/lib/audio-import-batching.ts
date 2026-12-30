@@ -1,6 +1,5 @@
 export interface BatchEntry {
   relativePath: string;
-  /** Tên gốc trong ZIP; manifest có thể khai theo tên này thay vì đường dẫn chuẩn hóa */
   entryName: string;
   read(): Promise<ArrayBuffer>;
 }
@@ -27,10 +26,6 @@ export interface BatchLoopDeps {
   isCancelled(): boolean;
 }
 
-/**
- * Giải nén, kiểm hash và gom lô. Trả null nếu bị Hủy (không gửi lô dư). Lô dư được gửi sau vòng lặp,
- * nên file cuối hỏng không làm mất các track tốt đứng trước nó.
- */
 export async function runBatchLoop(deps: BatchLoopDeps) {
   const { entries, manifest, existingHashes } = deps;
   const corruptedFiles: string[] = [];
@@ -62,7 +57,6 @@ export async function runBatchLoop(deps: BatchLoopDeps) {
       continue;
     }
 
-    // Kiểm tra TOFU
     const oldHash = existingHashes[item.relativePath];
     if (oldHash && oldHash.toLowerCase() !== hashHex.toLowerCase()) conflicts.push(item.relativePath);
 

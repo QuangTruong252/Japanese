@@ -100,17 +100,14 @@ test('Bảng âm ghép (Yōon) chứa đủ 33 âm và không trùng lặp', () 
 });
 
 test('Cấu trúc các hàng bảo đảm đúng số cột cho lưới hiển thị', () => {
-  // Lưới cơ bản 5 cột (a, i, u, e, o)
   for (const row of [...HIRAGANA_BASIC_ROWS, ...KATAKANA_BASIC_ROWS]) {
     assert.equal(row.cells.length, 5, `Hàng ${row.label} phải có đúng 5 ô (kể cả ô trống)`);
   }
 
-  // Lưới âm đục 5 cột (a, i, u, e, o)
   for (const row of [...HIRAGANA_DAKUON_ROWS, ...KATAKANA_DAKUON_ROWS]) {
     assert.equal(row.cells.length, 5, `Hàng ${row.label} phải có đúng 5 ô`);
   }
 
-  // Lưới âm ghép 3 cột (ya, yu, yo)
   for (const row of [...HIRAGANA_YOON_ROWS, ...KATAKANA_YOON_ROWS]) {
     assert.equal(row.cells.length, 3, `Hàng ${row.label} phải có đúng 3 ô`);
   }

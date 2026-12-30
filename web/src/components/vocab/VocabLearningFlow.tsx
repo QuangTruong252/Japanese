@@ -12,8 +12,9 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { StepProgress } from '@/components/ui/progress';
 import { db } from '@/lib/db';
 import { applyReview, Rating, type Grade } from '@/lib/fsrs';
+import type { HanvietGuess } from '@/lib/hanviet-guess';
 import { getVocabLearningTime, getVocabTargetId, saveVocabRecall, undoVocabRecall, type VocabRecallRecord } from '@/lib/vocab-learning';
-import { orderForPicking } from '@/lib/vocab-pick';
+import { isNewWord, orderForPicking } from '@/lib/vocab-pick';
 import { type RatingCounts, parseVocabDraft, readVocabDraftRaw, subscribeVocabDraft, writeVocabDraft } from '@/lib/vocab-draft';
 import { cardKeyAction } from '@/lib/session-keys';
 import type { Admission, RoadmapBridge } from '@/lib/roadmap-bridge';
@@ -32,13 +33,11 @@ export interface VocabLearningFlowProps {
   lessonTitle: string;
   words: VocabWord[];
   examples: ExampleSentence[];
-  /** Việc Lộ trình: chỉ học đúng các từ còn lại, mỗi lần chấm ghi nguyên tử cùng bằng chứng. */
+  guesses: Record<string, HanvietGuess>;
   roadmap?: { admission: Admission; bridge: RoadmapBridge };
-  /** Chọn sẵn các từ này ở bước chọn (việc ôn từ của Tuần 0); người học vẫn đổi được. */
   initialPicked?: readonly string[];
 }
 
-// Vuốt thẻ đã lật: phải = Nhớ được, trái = Quên mất. Là lối tắt, bốn nút vẫn giữ nguyên.
 const SWIPE_DISTANCE = 100;
 const SWIPE_VELOCITY = 500;
 
@@ -47,7 +46,6 @@ const QUICK_PICK_SIZES = [5, 10] as const;
 const DEFAULT_PICK_SIZE = 10;
 
 interface LastRecall {
-  /** Null khi lần chấm này được phát lại từ bằng chứng đã có: thẻ trước đó không còn để hoàn tác. */
   record: VocabRecallRecord | null;
   evidenceId?: string;
   index: number;
@@ -59,6 +57,7 @@ export function VocabLearningFlow({
   lessonTitle,
   words,
   examples,
+  guesses,
   roadmap,
   initialPicked,
 }: VocabLearningFlowProps) {
@@ -90,19 +89,16 @@ export function VocabLearningFlow({
     () => entriesWithProgress.filter(({ word }) => Boolean(word.meaning.vi.trim())),
     [entriesWithProgress],
   );
-  // null = chưa tự chọn: mặc định một lượt ngắn, ưu tiên từ chưa vào lịch ôn.
   const [pickedIds, setPickedIds] = useState<Set<string> | null>(() => (initialPicked?.length ? new Set(initialPicked) : null));
   const pickFirst = (size: number) => new Set(availableEntries.slice(0, size).map(({ targetId }) => targetId));
   const selectedIds = pickedIds ?? pickFirst(DEFAULT_PICK_SIZE);
   const [stage, setStage] = useState<'select' | 'study' | 'complete'>(roadmap ? 'study' : 'select');
-  // Việc Lộ trình học thẳng các từ còn lại theo index gốc, không qua bước chọn từ.
   const [sessionWords, setSessionWords] = useState<VocabEntry[]>(() => {
     if (!roadmap) return [];
     const owed = new Set(roadmap.admission.launch.targetIds);
     return entries.filter(({ targetId, word }) => owed.has(targetId) && Boolean(word.meaning.vi.trim()));
   });
   const [currentIndex, setCurrentIndex] = useState(0);
-  // true = đang xem mặt sau (đáp án); chạm thẻ lật qua lại, chấm điểm chỉ ở mặt sau.
   const [revealed, setRevealed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -127,7 +123,6 @@ export function VocabLearningFlow({
     if (roadmap) cardStartedAt.current = getVocabLearningTime();
   }, [roadmap]);
 
-  // Nháp theo từ còn lại: Lộ trình giữ riêng theo resumeKey, phiên tự do giữ nháp theo bài.
   const persistDraft = (from: number | null, counts: RatingCounts) => {
     if (!roadmap) return;
     if (from === null) roadmap.bridge.discardDraft(roadmap.admission.enrollment.id, roadmap.admission.launch.resumeKey);
@@ -154,6 +149,8 @@ export function VocabLearningFlow({
   const selectedCount = availableEntries.filter(({ targetId }) => selectedIds.has(targetId)).length;
   const activeWord = sessionWords[currentIndex];
   const activeReviewItem = activeWord ? reviewByTargetId.get(activeWord.targetId) : undefined;
+  const activeGuess = activeWord && guesses[activeWord.word.id];
+  const canGuess = storedReviewItems !== undefined && isNewWord(activeReviewItem);
   const ratingIntervals = useMemo(() => {
     const intervals = new Map<Grade, string>();
     if (!activeWord || !revealed) return intervals;
@@ -205,15 +202,12 @@ export function VocabLearningFlow({
     beginStudy(draft.targetIds.map((id) => byId.get(id)!), draft.currentIndex, draft.counts);
   };
 
-  // Lối "Tiếp tục" từ Bảng tin (?tiep-tuc=1) vào thẳng thẻ đang dở, không dừng ở màn chọn từ.
-  // Đọc URL ở client thay vì useSearchParams để trang vẫn prerender tĩnh.
   const autoResumeDone = useRef(false);
   useEffect(() => {
     if (autoResumeDone.current || stage !== 'select' || !draft || storedReviewItems === undefined) return;
     if (new URLSearchParams(window.location.search).get('tiep-tuc') !== '1') return;
     autoResumeDone.current = true;
     window.history.replaceState(null, '', window.location.pathname);
-    // Đồng bộ một lần với URL sau khi Dexie tải xong (ref chặn lặp): chỉ thêm đúng một lần render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     resumeDraft();
   });
@@ -325,17 +319,15 @@ export function VocabLearningFlow({
   const handleSwipeEnd = async (_: unknown, info: PanInfo) => {
     const dir = info.offset.x > SWIPE_DISTANCE || info.velocity.x > SWIPE_VELOCITY ? 1
       : info.offset.x < -SWIPE_DISTANCE || info.velocity.x < -SWIPE_VELOCITY ? -1 : 0;
-    if (dir === 0 || saving) return; // dragSnapToOrigin đưa thẻ về chỗ
+    if (dir === 0 || saving) return;
     await animate(dragX, dir * window.innerWidth, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
-    if (!(await rateCurrentWord(dir > 0 ? Rating.Good : Rating.Again))) dragX.set(0); // lưu lỗi: thẻ cũ quay lại
+    if (!(await rateCurrentWord(dir > 0 ? Rating.Good : Rating.Again))) dragX.set(0);
   };
 
-  // Thẻ mới về giữa trước khi vẽ, để thẻ cũ không nháy lại giữa màn hình.
   useLayoutEffect(() => {
     dragX.set(0);
   }, [currentIndex, dragX]);
 
-  // Phím tắt học thẻ: trình xử lý đọc state mới nhất qua ref, nên listener chỉ gắn một lần theo stage.
   const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
   useEffect(() => {
     keyHandlerRef.current = (e) => {
@@ -364,7 +356,6 @@ export function VocabLearningFlow({
 
   return (
     <main className="fixed inset-0 z-40 flex flex-col bg-background">
-      {/* Chân trang (chấm điểm/nút học) nằm trong luồng, dưới vùng cuộn: không bao giờ đè chữ trên thẻ. */}
       <div className="scroll-fade min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
         <div
           className={cn(
@@ -372,7 +363,6 @@ export function VocabLearningFlow({
             stage === 'select' ? 'md:max-w-4xl lg:max-w-6xl xl:max-w-7xl' : 'md:max-w-[760px]',
           )}
         >
-          {/* Danh sách chọn từ dài hơn một màn: đầu màn dính để quay về bài hay thoát lượt mà không phải cuộn ngược. */}
           <header className="sticky top-[env(safe-area-inset-top)] z-10 -mx-4 flex min-h-12 items-center justify-between gap-3 bg-paper px-4 sm:-mx-6 sm:px-6">
             {stage === 'study' ? (
               <Button
@@ -416,6 +406,7 @@ export function VocabLearningFlow({
               lessonNumber={lessonNumber}
               lessonTitle={lessonTitle}
               entries={entriesWithProgress}
+              guesses={guesses}
               availableCount={availableEntries.length}
               selectedIds={selectedIds}
               suggestedIds={initialPicked}
@@ -481,6 +472,8 @@ export function VocabLearningFlow({
                     <VocabCard
                       key={activeWord.targetId}
                       entry={activeWord}
+                      clues={canGuess ? activeGuess?.clues : undefined}
+                      trap={activeGuess?.trap}
                       revealed={revealed}
                       canSwipe={revealed && !saving}
                       dragX={dragX}

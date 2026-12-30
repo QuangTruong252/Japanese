@@ -26,6 +26,7 @@ import {
   CloudUpload,
 } from 'lucide-react';
 import { formatNavBadgeCount, isNavActive, shouldHideAppChrome, trackPath } from '@/lib/nav';
+import { requestPersistentStorage } from '@/lib/backup-status';
 import { applySettingsToDOM, loadSettings } from '@/lib/settings';
 import { AccountButton } from '@/components/profile/AccountButton';
 import { SearchTrigger } from '@/components/search/SearchTrigger';
@@ -53,8 +54,6 @@ const featureIcon = (name: FeatureIconName) =>
     return <FeatureIcon name={name} className={className} />;
   };
 
-// 5 đích điều hướng chính:
-// Hôm nay · Học bài · Luyện tập · Ôn tập · Tra cứu
 const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Hôm nay', icon: featureIcon('nav-home') },
   { href: '/hoc', label: 'Học bài', icon: featureIcon('nav-lesson') },
@@ -69,7 +68,6 @@ const PRACTICE_SHORTCUTS: NavItem[] = [
   { href: '/luyen-viet', label: 'Luyện viết', icon: featureIcon('kana') },
 ];
 
-// Nút icon trên thanh đầu mobile: vùng chạm 44px, không viền để nhóm bốn nút không nặng
 const HEADER_ICON = 'h-[44px] w-[44px] shrink-0 border-transparent bg-transparent shadow-none';
 const HEADER_ICON_BASE =
   'rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 transition outline-none focus-visible:ring-3 focus-visible:ring-ring';
@@ -109,27 +107,23 @@ export function AppNav() {
   const pathname = usePathname();
   const openSearch = useUIStore((s) => s.openSearch);
 
-  // Đếm số mục đến hạn (FSRS) theo thời gian thực
   const now = useDueClock();
   const dueCount = useDueSummary(now).dueNow;
 
-  // Trạng thái tài khoản & sync cho sidebar và header mobile
   const dexiePendingCount = useLiveQuery(() => db.pendingSync.count(), []) ?? 0;
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
 
-  // AppNav có mặt trên mọi trang nên đây là nơi duy nhất gắn bộ tự đồng bộ: hàng đợi pendingSync được đẩy dù người học không mở trang nào có nút đồng bộ.
   useEffect(() => initSyncEngine(), []);
+  useEffect(() => { void requestPersistentStorage(); }, []);
   useEffect(() => trackPath(pathname), [pathname]);
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
-    // Nạp động để thư viện Supabase không nằm trong bundle chung; unsubscribe phải chờ nạp xong nên giữ cờ cancelled.
     let cancelled = false;
     let unsubscribe: (() => void) | undefined;
     import('@/lib/supabase/client')
       .then(({ createClient }) => {
         if (cancelled) return;
-        // Chỉ đọc session cục bộ: onAuthStateChange phát INITIAL_SESSION ngay khi đăng ký, không gọi mạng getUser()
         const {
           data: { subscription },
         } = createClient().auth.onAuthStateChange((_event, session) => {
@@ -151,7 +145,6 @@ export function AppNav() {
         unsubscribe = () => subscription.unsubscribe();
       })
       .catch(() => {
-        // Supabase unconfigured / unavailable
       });
     return () => {
       cancelled = true;
@@ -159,8 +152,6 @@ export function AppNav() {
     };
   }, []);
 
-  // Theme "Theo hệ thống" phải đổi ngay khi hệ điều hành đổi sáng/tối. Đặt ở đây vì AppNav luôn mount,
-  // kể cả ở màn làm bài (chỉ ẩn phần hiển thị).
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => {
@@ -185,7 +176,6 @@ export function AppNav() {
     engineState: engineStatus.state,
   });
 
-  // Luồng làm bài và học từ vựng chiếm trọn màn hình, có điều hướng riêng.
   if (shouldHideAppChrome(pathname)) {
     return null;
   }
@@ -195,10 +185,6 @@ export function AppNav() {
 
   return (
     <>
-      {/* ========================================================
-          0. Mobile Top Bar (< 768px): Header với Nút Tài khoản
-          Mở Profile/Thống kê từ cả năm màn chính ở 390px trong một chạm
-          ======================================================== */}
       <header
         className="md:hidden shrink-0 z-30 flex items-center justify-between gap-1 px-4 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] pb-2 bg-background"
         aria-label="Thanh đầu trang"
@@ -230,10 +216,6 @@ export function AppNav() {
         </div>
       </header>
 
-      {/* ========================================================
-          1. Mobile Shell (< 768px): thanh dưới 5 mục
-          Hôm nay · Học bài · Luyện tập · Ôn tập · Tra cứu
-          ======================================================== */}
       <nav
         aria-label="Điều hướng chính"
         className={cn(
@@ -287,10 +269,6 @@ export function AppNav() {
         })}
       </nav>
 
-      {/* ========================================================
-          2. Tablet Shell (768–1023px): rail trái 80px
-          Logo · 5 đích · Tìm · Giao diện · Cài đặt · Hồ sơ
-          ======================================================== */}
       <aside
         aria-label="Điều hướng ứng dụng"
         className="hidden md:flex lg:hidden fixed inset-y-0 left-0 w-20 z-40 flex-col items-center justify-between border-r border-border bg-background py-4 select-none"
@@ -373,10 +351,6 @@ export function AppNav() {
         </div>
       </aside>
 
-      {/* ========================================================
-          3. Desktop Shell (>= 1024px): sidebar cố định w-60
-          Logo · Tìm + Giao diện · 5 đích · hàng hồ sơ + Cài đặt
-          ======================================================== */}
       <aside
         aria-label="Điều hướng ứng dụng"
         className="hidden lg:flex fixed inset-y-0 left-0 w-60 z-40 flex-col justify-between gap-6 border-r border-border bg-background px-4 py-6 select-none"

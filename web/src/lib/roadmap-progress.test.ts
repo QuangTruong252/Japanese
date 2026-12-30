@@ -42,7 +42,6 @@ test('ngày: xong 3/3 nhưng còn phần của tuần trước, không báo 100%
   const p = summarize(h, day);
   assert.deepEqual(p.daily, { done: 3, required: 3, deferred: 0, skipped: 0, full: true });
   assert.equal(p.unplaced.length, 1);
-  // tuần 1 vẫn thiếu phần cũ
   const w1 = summarize(h, '2027-01-08');
   assert.equal(w1.weekly.required, 1);
   assert.equal(w1.weekly.done, 0);
@@ -83,7 +82,6 @@ test('việc dời nhiều lần chỉ tính một gốc, tách ba con không đ
   assert.equal(p.weekly.done, 1);
   assert.equal(p.weekly.late, 1);
   assert.equal(p.weekly.onTime, 0);
-  // ngày nhận tính ở ngày nhận, ngày nguồn thấy "đã chuyển"
   assert.equal(p.daily.required, 1);
   assert.equal(summarize(h, '2027-01-04').daily.deferred, 1);
   assert.equal(summarize(h, '2027-01-04').daily.required, 0);
@@ -109,10 +107,8 @@ test('đúng hạn tách khỏi xong muộn, planned gồm cả ngày đã giao 
     evidence: [ev('1', 'd1', '2027-01-04T10:00:00Z'), ev('2', 'd2', '2027-01-07T10:00:00Z')],
   });
   const p = summarize(h, '2027-01-05');
-  // d2 xong ngày 07/01, sau asOf 05/01: chưa được tính
   assert.deepEqual(p.weekly, { done: 1, required: 2, onTime: 1, late: 0, planned: 3 });
   assert.deepEqual(summarize(h, '2027-01-08').weekly, { done: 2, required: 3, onTime: 1, late: 1, planned: 3 });
-  // tổng kết tuần cũ ở hiện tại giữ phần xong muộn
   assert.equal(summarize(h, '2027-01-12', 1).weekly.late, 1);
   assert.equal(summarize(h, '2027-01-12', 1).week, 1);
   assert.ok(p.weekly.done <= p.weekly.required && p.weekly.required <= p.weekly.planned);
@@ -123,7 +119,6 @@ test('chờ xếp nằm trong mẫu số tuần gốc nhưng không đếm là x
   const done = work('x', { status: 'done' });
   const h = history({ snapshots: [snap('2027-01-04', [done])], unplaced: [lost, work('s', { status: 'skipped' })] });
   const p = summarize(h, '2027-01-08');
-  // bỏ qua vẫn nằm trong mẫu số gốc
   assert.equal(p.weekly.required, 3);
   assert.equal(p.weekly.done, 1);
   assert.deepEqual(p.unplaced.map(w => w.id), ['lost']);
@@ -146,11 +141,11 @@ test('thời gian hoạt động: hợp các khoảng chồng nhau, chưa đo th
   assert.equal(summarize(h, '2027-01-04').activeMs, null);
   h.evidence.push(
     ev('1', 'w', '2027-01-04T05:10:00Z', { activeMs: 600_000 }),
-    ev('2', 'w', '2027-01-04T05:15:00Z', { activeMs: 600_000 }), // chồng 5 phút
+    ev('2', 'w', '2027-01-04T05:15:00Z', { activeMs: 600_000 }),
     ev('3', 'w', '2027-01-04T07:00:00Z', { activeMs: 60_000 }),
     ev('4', 'w', '2027-01-04T08:00:00Z', { source: 'undo', reverses: '3', activeMs: 999_999 }),
-    ev('5', 'w', '2027-01-04T18:30:00Z', { activeMs: 60_000 }), // 01:30 ngày 05 ở Bangkok
-    ev('6', 'w', '2027-01-04T09:00:00Z'), // không đo
+    ev('5', 'w', '2027-01-04T18:30:00Z', { activeMs: 60_000 }),
+    ev('6', 'w', '2027-01-04T09:00:00Z'),
   );
   assert.equal(summarize(h, '2027-01-04').activeMs, 15 * 60_000 + 60_000);
   assert.equal(summarize(h, '2027-01-05').activeMs, 60_000);
@@ -207,7 +202,7 @@ test('bằng chứng 00:05 ngày sau (giờ địa phương) chưa tính ở m�
   const w = work('w', { status: 'done' });
   const h = history({
     snapshots: [snap('2027-01-04', [w])],
-    evidence: [ev('m', 'w', '2027-01-04T17:05:00Z')], // 00:05 ngày 05 ở Bangkok
+    evidence: [ev('m', 'w', '2027-01-04T17:05:00Z')],
   });
   const before = summarize(h, '2027-01-04');
   assert.equal(before.weekly.done, 0);
@@ -218,7 +213,6 @@ test('bằng chứng 00:05 ngày sau (giờ địa phương) chưa tính ở m�
 });
 
 test('thời gian học qua nửa đêm được cắt theo ngày địa phương', () => {
-  // 23:55 → 00:05 giờ Bangkok: 5 phút mỗi ngày
   const h = history({
     snapshots: [snap('2027-01-04', [work('w')])],
     evidence: [ev('1', 'w', '2027-01-04T17:05:00Z', { activeMs: 600_000 })],
@@ -233,6 +227,5 @@ test('snapshot rỗng còn việc bắt buộc chờ xếp không bị coi là n
   const h = history({ snapshots: [snap('2027-01-04', [])], unplaced: lost });
   assert.equal(dayKind(h, '2027-01-04'), 'waiting');
   assert.equal(dayKind(history({ snapshots: [snap('2027-01-04', [])] }), '2027-01-04'), 'rest');
-  // việc của ngày khác không đổi nhãn ngày nghỉ
   assert.equal(dayKind(history({ snapshots: [snap('2027-01-05', [])], unplaced: lost }), '2027-01-05'), 'rest');
 });

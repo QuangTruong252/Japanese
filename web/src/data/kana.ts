@@ -15,9 +15,6 @@ export interface KanaRow {
 export const BASIC_COLUMN_HEADERS = ['a', 'i', 'u', 'e', 'o'] as const;
 export const YOON_COLUMN_HEADERS = ['ya', 'yu', 'yo'] as const;
 
-// ============================================================================
-// 1. 46 ÂM CƠ BẢN (GOJŪON)
-// ============================================================================
 
 export const HIRAGANA_BASIC_ROWS: KanaRow[] = [
   {
@@ -267,9 +264,6 @@ export const KATAKANA_BASIC_ROWS: KanaRow[] = [
   },
 ];
 
-// ============================================================================
-// 2. ÂM ĐỤC & BÁN ĐỤC (DAKUON & HANDAKUON - 25 CHỮ)
-// ============================================================================
 
 export const HIRAGANA_DAKUON_ROWS: KanaRow[] = [
   {
@@ -387,9 +381,6 @@ export const KATAKANA_DAKUON_ROWS: KanaRow[] = [
   },
 ];
 
-// ============================================================================
-// 3. ÂM GHÉP (YŌON - 33 CHỮ)
-// ============================================================================
 
 export const HIRAGANA_YOON_ROWS: KanaRow[] = [
   {
@@ -595,13 +586,7 @@ export const KATAKANA_YOON_ROWS: KanaRow[] = [
   },
 ];
 
-// ============================================================================
-// CÁC HÀM TIỆN ÍCH & TRÍCH XUẤT THUẦN
-// ============================================================================
 
-/**
- * Lấy cấu trúc bảng hoàn chỉnh gồm 3 nhóm (Cơ bản, Âm đục, Âm ghép) theo loại Kana.
- */
 export function getKanaGroups(type: KanaType) {
   const isHira = type === 'hiragana';
   return [

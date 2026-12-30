@@ -1,12 +1,7 @@
 import type { ReadingDisplay } from '@/lib/reading-display';
 
-/** Cỡ chữ Nhật theo 5 nấc; mặc định (nấc 3) bằng cỡ câu hiển thị lớn của DESIGN. */
 const FONT_SIZE = ['text-sm', 'text-base', 'text-lg', 'text-xl', 'text-2xl'] as const;
 
-/**
- * Nền vùng đọc: Theo giao diện dùng token của app; Giấy ngà/Trắng luôn dùng token sáng (lớp `theme-light` đặt lại token),
- * Tối đặt lớp `.dark` để token tối áp cho cả vùng.
- */
 const SURFACE = {
   auto: 'bg-background text-foreground',
   paper: 'theme-light bg-background text-foreground',
@@ -14,7 +9,6 @@ const SURFACE = {
   dark: 'dark bg-background text-foreground',
 } as const;
 
-/** Nền của ô xem trước trong sheet: cùng bộ token với vùng đọc. */
 export const SWATCH = {
   auto: 'bg-background',
   paper: 'theme-light bg-background',
@@ -24,6 +18,5 @@ export const SWATCH = {
 
 export const surfaceClass = (display: ReadingDisplay) => SURFACE[display.background];
 
-/** Truyền vào prop `className` của `Furigana` (không đặt ở thẻ cha). */
 export const jpTextClass = (display: ReadingDisplay) =>
   `${display.font === 'mincho' ? 'jp-display ' : ''}${FONT_SIZE[display.fontStep - 1]} font-medium leading-loose`;

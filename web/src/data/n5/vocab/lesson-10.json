@@ -26,7 +26,8 @@
         "masuKana": "あります",
         "te": "あって",
         "teKana": "あって",
-        "naiKana": "",
+        "nai": "ない",
+        "naiKana": "ない",
         "ta": "あった",
         "taKana": "あった"
       },
@@ -168,7 +169,7 @@
       "word": "男[おとこ]の 子[こ]",
       "kana": "おとこのこ",
       "meaning": {
-        "en": "child",
+        "en": "boy",
         "vi": "bé trai, cậu bé"
       },
       "type": "noun",
@@ -517,14 +518,14 @@
       "kana": "テーブル",
       "meaning": {
         "en": "table",
-        "vi": "bàn ăn, bàn tròn"
+        "vi": "bàn (bàn ăn, bàn tiếp khách)"
       },
       "type": "noun",
       "example": {
         "jp": "テーブルの 上[うえ]に 本[ほん]が あります。",
         "kana": "テーブルの うえに ほんが あります。",
         "translation": {
-          "vi": "Trên bàn ăn có cuốn sách."
+          "vi": "Trên bàn có cuốn sách."
         }
       },
       "pitch": [
@@ -580,7 +581,7 @@
         "jp": "棚[たな]の 上[うえ]に 写真[しゃしん]が あります。",
         "kana": "たなの うえに しゃしんが あります。",
         "translation": {
-          "vi": "Trên giá sách có bức ảnh."
+          "vi": "Trên kệ có bức ảnh."
         }
       },
       "hanviet": "BẰNG",
@@ -659,14 +660,14 @@
       "kana": "ポスト",
       "meaning": {
         "en": "postbox",
-        "vi": "hộp thư bưu điện"
+        "vi": "thùng thư, hòm thư (nơi bỏ thư để gửi)"
       },
       "type": "noun",
       "example": {
         "jp": "駅[えき]の 前[まえ]に ポストが あります。",
         "kana": "えきの まえに ポストが あります。",
         "translation": {
-          "vi": "Trước nhà ga có hộp thư bưu điện."
+          "vi": "Trước nhà ga có thùng thư."
         }
       },
       "pitch": [

@@ -31,14 +31,12 @@ export type SettingsProps = PanelState & {
   onChange: (draft: SettingsDraft) => void;
   onCancel: () => void;
 } & (
-  // Before enrollment, saving only edits the parent draft, including start.
   | { enrollment: null; onSave: (draft: SettingsDraft) => void }
   | { enrollment: Enrollment; onSave: RoadmapStore['updateSettings'] }
 );
 export type PanelProps = PanelState & { day: Day; onClose: () => void };
 export type BudgetPanelProps = PanelProps & {
   snapshot: Snapshot; calendar: Calendar; remainingMinutes: number;
-  /** `restDays`: ngày nghỉ người học đã đồng ý mở cho lần xác nhận này; ngày nghỉ khác luôn đóng. */
   onApply: (change: ChangeSet, restDays?: readonly Day[]) => StoreResult<Snapshot[]>;
 };
 export type ProgressPanelProps = PanelProps & {

@@ -1,14 +1,12 @@
 import 'fake-indexeddb/auto';
+import { ALL } from './catalogs-all.ts';
 import { test, before, beforeEach, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { register } from 'node:module';
 import { makeDialogueFixture } from './reading.test-helpers.ts';
 import type { ReadingPassage } from '../types/reading.ts';
-import { READING_PASSAGES } from './reading-data.ts';
 import type { ReadingAction } from './reading-session.ts';
 
-// IndexedDB thật (fake-indexeddb) và hai "tab": mỗi tab nạp riêng một bản reading-store/reading-review/db.ts (hậu tố ?tab=N lan theo import tương đối),
-// nên có hai kết nối Dexie độc lập cùng một database, giống hai tab trình duyệt. `@/` là alias của app mà node không phân giải.
 const srcRoot = new URL('../', import.meta.url).href;
 register(`data:text/javascript,${encodeURIComponent(`
 export const resolve = async (spec, ctx, next) => {
@@ -37,26 +35,25 @@ const correctOf = (s: { passage: ReadingPassage; questionIndex: number }) => s.p
 const wrongOf = (s: { passage: ReadingPassage; questionIndex: number }) => { const q = correctOf(s); return q.options.find((o) => o.id !== q.correctOptionId)!.id; };
 
 test('mở phiên: lưu thật, mở lại (cả từ tab khác) tiếp tục đúng phiên dở, không tạo thêm', async () => {
-  const first = await a.store.openReadingSession(passage, scope);
+  const first = await a.store.openReadingSession(passage, scope, ALL.reading);
   assert.deepEqual(await a.store.getReadingSession(first.id), first);
-  const again = await b.store.openReadingSession(passage, scope);
+  const again = await b.store.openReadingSession(passage, scope, ALL.reading);
   assert.equal(again.id, first.id);
   assert.equal(await a.db.readingSessions.count(), 1);
   assert.equal((await b.store.findLatestUnfinishedSession())?.id, first.id);
 });
 
 test('hai tab mở cùng bài cùng lúc: kết nối nào cũng chỉ thấy phiên đã lưu, không mất phiên nào', async () => {
-  const opened = await Promise.all([a.store.openReadingSession(passage, scope), b.store.openReadingSession(passage, scope)]);
+  const opened = await Promise.all([a.store.openReadingSession(passage, scope, ALL.reading), b.store.openReadingSession(passage, scope, ALL.reading)]);
   const stored = await a.db.readingSessions.toArray();
   assert.ok(stored.length >= 1 && stored.length <= 2);
   for (const s of opened) assert.ok(stored.some((x) => x.id === s.id), 'phiên trả về phải đã nằm trong DB');
-  // Nếu hai phiên cùng được tạo thì "tiếp tục" vẫn chọn một bản xác định, bản kia được giữ.
   const resumed = await a.store.findResumableSession(passage.id);
   assert.equal(resumed?.id, (await b.store.findResumableSession(passage.id))?.id);
 });
 
 test('làm trọn phiên qua updateReading, tab khác đọc lại đúng kết quả và điểm', async () => {
-  let s = await a.store.openReadingSession(passage, scope);
+  let s = await a.store.openReadingSession(passage, scope, ALL.reading);
   for (let i = 0; i < passage.questions.length; i++) {
     const ref = () => ({ revision: s.revision, questionIndex: s.questionIndex });
     const pick = i === 0 ? wrongOf(s) : correctOf(s).correctOptionId;
@@ -76,7 +73,7 @@ test('làm trọn phiên qua updateReading, tab khác đọc lại đúng kết 
 });
 
 test('hai tab chọn đáp án khác nhau từ cùng revision: một bên applied, bên kia stale, bản ghi giữ đúng lựa chọn của bên thắng', async () => {
-  const s = await a.store.openReadingSession(passage, scope);
+  const s = await a.store.openReadingSession(passage, scope, ALL.reading);
   const q = correctOf(s);
   const [x, y] = q.options.map((o) => o.id);
   const ref = { revision: s.revision, questionIndex: s.questionIndex };
@@ -89,13 +86,12 @@ test('hai tab chọn đáp án khác nhau từ cùng revision: một bên applie
   assert.equal(stored.revision, 1);
   const winner = results.findIndex((r) => r.status === 'applied');
   assert.equal(stored.selectedOptionId, winner === 0 ? x : y);
-  // Tab thua nạp lại `session` từ kết quả stale và phát lại được từ revision mới.
   const loser = results[1 - winner] as { session: typeof stored };
   assert.deepEqual(loser.session, stored);
 });
 
 test('hai tab cùng nộp một câu: đáp án đầu giữ nguyên, lần nộp thứ hai là noop, không ghi đè', async () => {
-  const s0 = await a.store.openReadingSession(passage, scope);
+  const s0 = await a.store.openReadingSession(passage, scope, ALL.reading);
   const picked = wrongOf(s0);
   const sel = await a.store.updateReading(s0.id, { type: 'select', optionId: picked }, { revision: 0, questionIndex: 0 });
   assert.equal(sel.status, 'applied');
@@ -111,7 +107,7 @@ test('hai tab cùng nộp một câu: đáp án đầu giữ nguyên, lần nộ
 });
 
 test('action từ màn hình cũ sau khi tab khác đã đi tiếp bị stale, không ghi', async () => {
-  const s0 = await a.store.openReadingSession(passage, scope);
+  const s0 = await a.store.openReadingSession(passage, scope, ALL.reading);
   const pick = correctOf(s0).correctOptionId;
   await a.store.updateReading(s0.id, { type: 'select', optionId: pick }, { revision: 0, questionIndex: 0 });
   await a.store.updateReading(s0.id, { type: 'submit' }, { revision: 1, questionIndex: 0 });
@@ -123,7 +119,7 @@ test('action từ màn hình cũ sau khi tab khác đã đi tiếp bị stale, k
 
 test('updateReading: ID không có → missing; bản ghi hỏng → invalid và giữ nguyên', async () => {
   assert.deepEqual(await a.store.updateReading('khong-co', { type: 'submit' }, { revision: 0, questionIndex: 0 }), { status: 'missing' });
-  const s = await a.store.openReadingSession(passage, scope);
+  const s = await a.store.openReadingSession(passage, scope, ALL.reading);
   const broken = { ...s, questionIndex: 99 };
   await a.db.readingSessions.put(broken);
   assert.deepEqual(await b.store.updateReading(s.id, { type: 'submit' }, { revision: 0, questionIndex: 99 }), { status: 'invalid' });
@@ -131,16 +127,16 @@ test('updateReading: ID không có → missing; bản ghi hỏng → invalid và
 });
 
 test('làm lại: bài còn trong catalog tạo phiên mới và giữ nguyên phiên cũ; bài không còn thì null, không ghi gì', async () => {
-  const real = READING_PASSAGES[0]!;
-  let s = await a.store.openReadingSession(real, scope);
+  const real = ALL.reading.items[0]!;
+  let s = await a.store.openReadingSession(real, scope, ALL.reading);
   s = (await a.store.updateReading(s.id, { type: 'select', optionId: correctOf(s).options[0]!.id }, { revision: 0, questionIndex: 0 }) as { session: typeof s }).session;
-  const next = await b.store.restartReading(s.id);
+  const next = await b.store.restartReading(s.id, ALL.reading);
   assert.ok(next && next.id !== s.id && next.revision === 0 && next.passage.id === real.id);
   assert.deepEqual(await a.db.readingSessions.get(s.id), s);
   assert.equal(await a.db.readingSessions.count(), 2);
 
-  const orphan = await a.store.openReadingSession(passage, scope);
-  assert.equal(await b.store.restartReading(orphan.id), null);
+  const orphan = await a.store.openReadingSession(passage, scope, ALL.reading);
+  assert.equal(await b.store.restartReading(orphan.id, ALL.reading), null);
   assert.equal(await a.db.readingSessions.count(), 3);
 });
 
@@ -176,15 +172,13 @@ test('nút "+" thật: từ đã có trong lịch ôn giữ nguyên lịch, khô
 });
 
 test('phiên của Bài tập bài N và phiên thường cùng bài: danh sách, Tiếp tục và mở thẻ chỉ thấy phiên thường', async () => {
-  const plain = await a.store.openReadingSession(passage, scope);
+  const plain = await a.store.openReadingSession(passage, scope, ALL.reading);
   const set = { lesson: 10, part: 'reading' as const };
   await a.db.readingSessions.put({ ...plain, id: 'hub-set', lessonSet: set, updatedAt: new Date(Date.parse(plain.updatedAt) + 60_000).toISOString() });
-  // Phiên bài tập mới hơn nhưng không được nhặt vào danh sách thường.
   assert.deepEqual((await a.store.listReadingSessions()).map((x) => x.id), [plain.id]);
   assert.equal((await a.store.findLatestUnfinishedSession())?.id, plain.id);
   assert.equal((await a.store.findResumableSession(passage.id))?.id, plain.id);
-  assert.equal((await a.store.openReadingSession(passage, scope)).id, plain.id);
-  // Mở từ hub thì nối đúng phiên của hub.
-  assert.equal((await a.store.openReadingSession(passage, scope, set)).id, 'hub-set');
+  assert.equal((await a.store.openReadingSession(passage, scope, ALL.reading)).id, plain.id);
+  assert.equal((await a.store.openReadingSession(passage, scope, ALL.reading, set)).id, 'hub-set');
   assert.equal(await a.db.readingSessions.count(), 2);
 });

@@ -194,7 +194,8 @@
         "masuKana": "あります",
         "te": "あって[お 祭[まつ]りが〜]",
         "teKana": "あって",
-        "naiKana": "",
+        "nai": "ない[お 祭[まつ]りが〜]",
+        "naiKana": "ない",
         "ta": "あった[お 祭[まつ]りが〜]",
         "taKana": "あった"
       },
@@ -576,6 +577,9 @@
         "alt": {
           "vi": "Một chiếc ô tô nhỏ màu đỏ gạch với bốn bánh."
         }
+      },
+      "notes": {
+        "vi": "自動車[じどうしゃ] là từ trang trọng, hay dùng cho tên ngành, công ty. Nói chuyện hằng ngày dùng 車[くるま]."
       }
     },
     {
@@ -904,7 +908,7 @@
         "jp": "部長[ぶちょう]の 話[はなし]は 長[なが]いと 思[おも]います。",
         "kana": "ぶちょうの はなしは ながいと おもいます。",
         "translation": {
-          "vi": "Tôi nghĩ bài nói của trưởng phòng thì dài."
+          "vi": "Tôi nghĩ bài nói của trưởng ban thì dài."
         }
       },
       "hanviet": "THOẠI",
@@ -930,10 +934,10 @@
       },
       "type": "noun",
       "example": {
-        "jp": "地球[ちきゅう]は 青[あお]いと 思[おも]います。",
-        "kana": "ちきゅうは あおいと おもいます。",
+        "jp": "地球[ちきゅう]は 青[あお]いです。",
+        "kana": "ちきゅうは あおいです。",
         "translation": {
-          "vi": "Tôi nghĩ Trái Đất có màu xanh."
+          "vi": "Trái Đất có màu xanh."
         }
       },
       "hanviet": "ĐỊA CẦU",
@@ -1041,7 +1045,7 @@
       "kana": "きっと",
       "meaning": {
         "en": "without fail, surely",
-        "vi": "chắc chắn, nhất định"
+        "vi": "chắc chắn (khi đoán hoặc hứa)"
       },
       "type": "adverb",
       "example": {
@@ -1062,6 +1066,9 @@
         "alt": {
           "vi": "Búp bê cầu nắng treo bên cửa sổ dưới nắng rực rỡ tin chắc thời tiết sẽ đẹp."
         }
+      },
+      "notes": {
+        "vi": "きっと dùng khi đoán chắc. Khi rất muốn làm, mời hoặc nhờ tha thiết thì dùng ぜひ (bài 18)."
       }
     },
     {

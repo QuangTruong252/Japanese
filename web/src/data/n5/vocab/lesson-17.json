@@ -8,14 +8,14 @@
       "kana": "おぼえる",
       "meaning": {
         "en": "to memorise",
-        "vi": "nhớ, ghi nhớ"
+        "vi": "ghi nhớ, học thuộc"
       },
       "type": "verb-ichidan",
       "example": {
         "jp": "漢字[かんじ]を 覚[おぼ]えなければ なりません。",
         "kana": "かんじを おぼえなければ なりません。",
         "translation": {
-          "vi": "Tôi phải nhớ chữ Hán."
+          "vi": "Tôi phải học thuộc chữ Hán."
         }
       },
       "verbGroup": 2,
@@ -36,7 +36,7 @@
         3
       ],
       "notes": {
-        "vi": "Ghi nhớ: 漢字[かんじ]を〜 / 言葉[ことば]を〜."
+        "vi": "Ghi nhớ: 漢字[かんじ]を 覚[おぼ]える / 言葉[ことば]を 覚[おぼ]える."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/memorizing-v1.webp",
@@ -81,7 +81,7 @@
         0
       ],
       "notes": {
-        "vi": "Quên gì: 傘[かさ]を〜 / 宿題[しゅくだい]を〜."
+        "vi": "Quên gì: 傘[かさ]を 忘[わす]れる / 宿題[しゅくだい]を 忘[わす]れる."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/forgotten-umbrella-v1.webp",
@@ -209,7 +209,7 @@
         1
       ],
       "notes": {
-        "vi": "Trả lại cho ai: 友達[ともだち]に 本[ほん]を〜."
+        "vi": "Trả lại cho ai: 友達[ともだち]に 本[ほん]を 返[かえ]す."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/returning-book-v1.webp",
@@ -296,7 +296,7 @@
         1
       ],
       "notes": {
-        "vi": "Cởi áo/giày, bỏ mũ: 靴[くつ]を〜 / コートを〜 (dùng với quần áo, giày và mũ)."
+        "vi": "Cởi áo/giày, bỏ mũ: 靴[くつ]を 脱[ぬ]ぐ / コートを 脱[ぬ]ぐ. Dùng với quần áo, giày và mũ."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-off-shoes-v1.webp",
@@ -590,7 +590,7 @@
         1
       ],
       "notes": {
-        "vi": "Tắm bồn: おふろに〜 (dùng に, khác với シャワーを 浴[あ]びる)."
+        "vi": "Tắm bồn: おふろに 入[はい]る. Tắm vòi sen: シャワーを 浴[あ]びる."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-bath-v1.webp",
@@ -1134,14 +1134,14 @@
       "kana": "それから",
       "meaning": {
         "en": "and, besides",
-        "vi": "sau đó, hơn nữa"
+        "vi": "còn nữa, ngoài ra"
       },
       "type": "conjunction",
       "example": {
         "jp": "「それから、今日[きょう]は おふろに 入[はい]らないで ください。」",
         "kana": "「それから、きょうは おふろに はいらないで ください。」",
         "translation": {
-          "vi": "\"Hơn nữa, hôm nay bạn đừng tắm bồn nhé.\""
+          "vi": "\"Còn nữa, hôm nay bạn đừng tắm bồn nhé.\""
         }
       },
       "illustration": {

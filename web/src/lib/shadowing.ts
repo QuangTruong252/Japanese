@@ -1,10 +1,3 @@
-/**
- * Các hàm thuần túy hỗ trợ trình phát Shadowing
- */
-
-/**
- * Định dạng số giây thành chuỗi mm:ss (ví dụ: 42 -> 00:42, 195 -> 03:15)
- */
 export function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) {
     return '00:00';
@@ -25,12 +18,6 @@ export interface LoopPoints {
   loopB: number;
 }
 
-/**
- * Chuẩn hóa các mốc lặp A-B:
- * - Tự động hoán đổi nếu B < A
- * - Ràng buộc B > A + 0.5s
- * - Giới hạn trong khoảng [0, duration]
- */
 export function normalizeLoopPoints(
   a: number | null,
   b: number | null,
@@ -48,14 +35,12 @@ export function normalizeLoopPoints(
   let start = Math.max(0, Math.min(a, maxDuration));
   let end = Math.max(0, Math.min(b, maxDuration));
 
-  // Hoán đổi nếu đặt B trước A
   if (end < start) {
     const temp = start;
     start = end;
     end = temp;
   }
 
-  // Ràng buộc khoảng cách tối thiểu 0.5s
   if (end < start + 0.5) {
     end = Math.min(maxDuration, start + 0.5);
   }
@@ -66,10 +51,6 @@ export function normalizeLoopPoints(
   };
 }
 
-/**
- * Kiểm tra xem sự kiện bàn phím có bắt nguồn từ ô nhập liệu hay không
- * để tránh cướp phím của người dùng
- */
 export function isTypingTarget(target: EventTarget | null): boolean {
   if (!target || typeof target !== 'object') {
     return false;

@@ -193,7 +193,7 @@ test('December finishes lesson 13 without new vocabulary and links to shipped co
   }
 });
 
-test('January review replaces new lessons, keeps the N5 mock and the entire N4 calendar', async () => {
+test('January review replaces new lessons, keeps the N5 mock, N4 week dates, Sundays and exam weeks', async () => {
   const original = await loadRoadmapSources('original');
   const current = await loadRoadmapSources();
   assert.ok(current.ok && original.ok);
@@ -201,7 +201,6 @@ test('January review replaces new lessons, keeps the N5 mock and the entire N4 c
   const { weeks } = plan;
   assert.notEqual(plan.revision, original.value.plan.revision);
   assert.deepEqual(weeks.slice(0, 13).map(w => w.lesson), [null, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, null]);
-  // Tuần 1: kiểm tra thứ Hai, ôn thẻ đến hạn thứ Ba đến thứ Sáu (thứ Hai không xếp thẻ để không gợi nhớ trước khi đo).
   assert.deepEqual(weeks[0].days.slice(0, 5).map(d => d.tasks[0].title),
     ['Kiểm tra bài 1–14', 'Ôn thẻ đến hạn', 'Ôn thẻ đến hạn', 'Ôn thẻ đến hạn', 'Ôn thẻ đến hạn']);
   assert.deepEqual(weeks[0].days.slice(0, 5).map(d => d.tasks.map(t => t.mode)),
@@ -211,9 +210,14 @@ test('January review replaces new lessons, keeps the N5 mock and the entire N4 c
   assert.equal(weeks[1].start, '2027-01-11');
   assert.equal(find(plan, 'w02-fri-prev-listening').reviewLesson, 14);
   const mock = original.value.plan.weeks[12].days[6];
-  // Chữa đề thuộc tuần tổng ôn, không còn gắn riêng với bài 25.
   assert.deepEqual(weeks[12].days[6], { ...mock, tasks: mock.tasks.map(t => ({ ...t, lesson: null })) });
-  assert.deepEqual(weeks.slice(13), original.value.plan.weeks.slice(13));
+  const sourceN4 = original.value.plan.weeks.slice(13);
+  const outline = (list: typeof weeks) => list.map(w => [w.lesson, w.start, w.days.length, w.days[6]]);
+  assert.deepEqual(outline(weeks.slice(13)), outline(sourceN4));
+  assert.deepEqual(weeks.slice(38), sourceN4.slice(25));
+  assert.equal(find(plan, 'w14-fri-prev-listening').reviewLesson, 25);
+  assert.equal(find(plan, 'w14-fri-checkpoint').lesson, 26);
+  assert.ok(weeks.slice(13, 38).every(w => w.days.every(d => d.tasks.every(t => !t.external))));
   assert.deepEqual(plan.milestones, original.value.plan.milestones);
 });
 
@@ -316,10 +320,8 @@ test('review of the previous lesson carries that lesson, not the current one', (
   assert.deepEqual([wk1.lesson, wk1.reviewLesson, wk1.mode, wk1.external], [12, 12, 'manual', undefined]);
   const wk14 = find(r.value, 'w14-fri-2');
   assert.deepEqual([wk14.lesson, wk14.reviewLesson, wk14.mode, wk14.external], [25, 25, 'manual', undefined]);
-  // Same-day work for the current lesson keeps the current lesson.
   assert.equal(find(r.value, 'w14-fri-3').lesson, 26);
   assert.equal(find(r.value, 'w14-fri-3').external, true);
-  // A reviewed lesson the catalog does not classify is reported, not silently manual.
   const c = stub(n5.filter(n => n !== 12), { unsupportedLessons: n4 });
   const missing = normalizePlan(bundleOf(), c);
   assert.equal(!missing.ok && missing.code, 'unavailable');
@@ -334,7 +336,6 @@ test('work the app opens carries app text, off-app work keeps the source text', 
   assert.equal(find(r.value, 'w01-mon-anki').title, 'Ôn thẻ đến hạn');
   assert.equal(find(r.value, 'w01-tue-2').mode, 'vocab');
   assert.doesNotMatch(find(r.value, 'w01-tue-2').details, /Anki|nửa đầu/);
-  // Lesson 26 is studied outside the app, so the source guidance stays accurate there.
   assert.equal(find(r.value, 'w14-mon-2').mode, 'manual');
   assert.match(find(r.value, 'w14-mon-2').details, /Anki/);
   assert.match(find(r.value, 'w39-mon-2').details, /Anki/);
@@ -373,13 +374,11 @@ test('catalog revision survives a temporary load failure but follows real data c
   assert.equal(without5.revision, full.revision);
   assert.equal((await loadCatalog(undefined, failing([13]))).revision, full.revision);
   assert.equal((await loadCatalog(undefined, failing([5, 13, 25]))).revision, full.revision);
-  // Lesson 13 data really changed: reordered words get the same IDs for different words.
   const reordered = await loadCatalog(undefined, async n => {
     const s = await lessonSource(n);
     return n === 13 ? { ...s, vocab: [...s.vocab].reverse() } : s;
   });
   assert.notEqual(reordered.revision, full.revision);
-  // Added word at the end, and removed grammar point.
   const extra = await loadCatalog(undefined, async n => {
     const s = await lessonSource(n);
     return n === 20 ? { ...s, vocab: [...s.vocab, { id: 'extra', word: 'extra' }] } : s;

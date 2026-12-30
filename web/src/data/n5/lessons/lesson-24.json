@@ -56,7 +56,18 @@
           "translation": {
             "en": "Mr. Yamada gave me flowers.",
             "vi": "Anh Yamada đã tặng hoa cho tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "山田[やまだ]さん"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "私[わたし]",
+              "predicate": "くれました"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは 妹[いもうと]に お 菓子[かし]をくれました。",
@@ -79,7 +90,18 @@
           "translation": {
             "en": "Mr. Tanaka gave my little sister some sweets.",
             "vi": "Anh Tanaka cho em gái tôi bánh kẹo."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "妹[いもうと]",
+              "predicate": "くれました"
+            }
+          ]
         },
         {
           "jp": "すてきな シャツですね。…ありがとうございます。 姉[あね]が くれました。",
@@ -95,7 +117,14 @@
           "translation": {
             "en": "Nice shirt. — Thank you. My sister gave it to me.",
             "vi": "Áo đẹp quá. — Cảm ơn bạn. Chị tôi cho đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "姉[あね]",
+              "predicate": "くれました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -190,7 +219,23 @@
           "translation": {
             "en": "I helped my little sister with her homework.",
             "vi": "Tôi giảng bài tập cho em gái."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "妹[いもうと]",
+              "predicate": "教[おし]えてあげました"
+            },
+            {
+              "role": "o-object",
+              "noun": "宿題[しゅくだい]",
+              "predicate": "教[おし]えてあげました"
+            }
+          ]
         },
         {
           "jp": "友達[ともだち]に 私[わたし]の 町[まち]を 案内[あんない]してあげました。",
@@ -206,7 +251,23 @@
           "translation": {
             "en": "I showed a friend around my town.",
             "vi": "Tôi đã dẫn bạn đi thăm thị trấn của tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-receiver",
+              "noun": "友達[ともだち]",
+              "predicate": "案内[あんない]してあげました"
+            },
+            {
+              "role": "no-noun",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "o-object",
+              "noun": "町[まち]",
+              "predicate": "案内[あんない]してあげました"
+            }
+          ]
         },
         {
           "jp": "弟[おとうと]の 自転車[じてんしゃ]を 直[なお]してあげました。",
@@ -222,7 +283,18 @@
           "translation": {
             "en": "I fixed my little brother's bicycle.",
             "vi": "Tôi đã sửa xe đạp cho em trai."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "弟[おとうと]"
+            },
+            {
+              "role": "o-object",
+              "noun": "自転車[じてんしゃ]",
+              "predicate": "直[なお]してあげました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -230,6 +302,30 @@
           "(Mình は) + người được giúp + *に* ／ *を* + V thể て + *あげます*",
           "(Mình は) + người được giúp + *の* N を + V thể て + *あげます*"
         ],
+        "table": {
+          "headers": [
+            "Câu thường",
+            "Làm giúp người đó"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "友達[ともだち]*を* 駅[えき]まで 送[おく]ります。",
+                  "友達[ともだち]*を* 駅[えき]まで 送[おく]って *あげます*。"
+                ],
+                [
+                  "妹[いもうと]*に* 宿題[しゅくだい]を 教[おし]えます。",
+                  "妹[いもうと]*に* 宿題[しゅくだい]を 教[おし]えて *あげます*。"
+                ],
+                [
+                  "弟[おとうと]*の* 自転車[じてんしゃ]を 直[なお]します。",
+                  "弟[おとうと]*の* 自転車[じてんしゃ]を 直[なお]して *あげます*。"
+                ]
+              ]
+            }
+          ]
+        },
         "usage": [
           {
             "text": "Dùng khi kể chuyện mình giúp bạn bè, người nhà.",
@@ -303,7 +399,14 @@
           "translation": {
             "en": "A friend helped me with the move.",
             "vi": "Tôi được bạn giúp chuyển nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-giver",
+              "noun": "友達[ともだち]",
+              "predicate": "手伝[てつだ]ってもらいました"
+            }
+          ]
         },
         {
           "jp": "私[わたし]は 田中[たなか]さんに 荷物[にもつ]を 持[も]ってもらいました。",
@@ -330,7 +433,23 @@
           "translation": {
             "en": "I had Mr. Tanaka carry my luggage.",
             "vi": "Tôi được anh Tanaka xách hành lý giúp."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ni-giver",
+              "noun": "田中[たなか]さん",
+              "predicate": "持[も]ってもらいました"
+            },
+            {
+              "role": "o-object",
+              "noun": "荷物[にもつ]",
+              "predicate": "持[も]ってもらいました"
+            }
+          ]
         },
         {
           "jp": "先生[せんせい]に レポートを 直[なお]してもらいました。",
@@ -353,7 +472,19 @@
           "translation": {
             "en": "I had my teacher correct my report.",
             "vi": "Tôi được thầy sửa báo cáo cho."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-giver",
+              "noun": "先生[せんせい]",
+              "predicate": "直[なお]してもらいました"
+            },
+            {
+              "role": "o-object",
+              "noun": "レポート",
+              "predicate": "直[なお]してもらいました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -428,7 +559,13 @@
           "translation": {
             "en": "Ms. Sato drew me a map.",
             "vi": "Chị Sato vẽ bản đồ cho tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "佐藤[さとう]さん"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんは 私[わたし]に ゴルフを 教[おし]えてくれました。",
@@ -451,7 +588,23 @@
           "translation": {
             "en": "Mr. Tanaka taught me golf.",
             "vi": "Anh Tanaka đã dạy tôi chơi golf."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "田中[たなか]さん"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "私[わたし]",
+              "predicate": "教[おし]えてくれました"
+            },
+            {
+              "role": "o-object",
+              "noun": "ゴルフ",
+              "predicate": "教[おし]えてくれました"
+            }
+          ]
         },
         {
           "jp": "友達[ともだち]が 引[ひ]っ越[こ]しを 手伝[てつだ]ってくれました。",
@@ -471,12 +624,19 @@
           "translation": {
             "en": "A friend helped me move.",
             "vi": "Bạn tôi đã giúp tôi chuyển nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "友達[ともだち]",
+              "predicate": "手伝[てつだ]ってくれました"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
-          "Người giúp *は* ／ *が* (私[わたし]*に*) V thể て + *くれます*"
+          "Người giúp *は* ／ *が* (私[わたし]*に* ／ 私[わたし]*を* ／ 私[わたし]*の* N *を*) V thể て + *くれます*"
         ],
         "table": {
           "headers": [
@@ -510,6 +670,13 @@
             "example": {
               "jp": "誰[だれ]が 手伝[てつだ]って くれましたか。…友達[ともだち]が 手伝[てつだ]って くれました。",
               "vi": "Ai đã giúp bạn? — Bạn tôi đã giúp."
+            }
+          },
+          {
+            "text": "Trợ từ sau 私[わたし] theo động từ: に 教[おし]える, を 手伝[てつだ]う, の 自転車[じてんしゃ]を 直[なお]す.",
+            "example": {
+              "jp": "友達[ともだち]が 私[わたし]を 手伝[てつだ]って くれました。",
+              "vi": "Bạn tôi đã giúp tôi."
             }
           }
         ]
@@ -570,7 +737,18 @@
           "translation": {
             "en": "My wife made the bento for me.",
             "vi": "Cơm hộp là vợ tôi làm cho."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "お 弁当[べんとう]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "妻[つま]",
+              "predicate": "作[つく]ってくれました"
+            }
+          ]
         },
         {
           "jp": "この 写真[しゃしん]は 田中[たなか]さんが 撮[と]ってくれました。",
@@ -600,7 +778,18 @@
           "translation": {
             "en": "Mr. Tanaka took this photo for me.",
             "vi": "Bức ảnh này là anh Tanaka chụp cho tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "この 写真[しゃしん]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "田中[たなか]さん",
+              "predicate": "撮[と]ってくれました"
+            }
+          ]
         },
         {
           "jp": "パーティーの 準備[じゅんび]は 母[はは]が 手伝[てつだ]ってくれました。",
@@ -630,7 +819,22 @@
           "translation": {
             "en": "My mother helped me prepare for the party.",
             "vi": "Việc chuẩn bị tiệc thì mẹ đã giúp tôi."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "パーティー"
+            },
+            {
+              "role": "wa-object",
+              "noun": "準備[じゅんび]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "母[はは]",
+              "predicate": "手伝[てつだ]ってくれました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -640,9 +844,9 @@
         "usage": [
           {
             "text": "Món đồ lên đầu câu đi với は. Người giúp đi với が vì đó là điều người nghe chưa biết.",
-            "compare": {
-              "right": "この 料理[りょうり]は 母[はは]が 作[つく]って くれました。",
-              "wrong": "この 料理[りょうり]は 母[はは]は 作[つく]って くれました。"
+            "example": {
+              "jp": "この 料理[りょうり]は 母[はは]が 作[つく]って くれました。",
+              "vi": "Món này là mẹ tôi làm cho."
             }
           },
           {

@@ -53,7 +53,14 @@
           "translation": {
             "en": "Danger! Don't touch that stone!",
             "vi": "Nguy hiểm! Đừng chạm vào hòn đá đó!"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-fixed",
+              "noun": "その 石[いし]",
+              "predicate": "触[さわ]るな"
+            }
+          ]
         },
         {
           "jp": "あと 五分[ごふん]だ。 あきらめるな！",
@@ -100,7 +107,7 @@
             }
           },
           {
-            "text": "Bạn bè thân, chủ yếu là nam, hay thêm よ cho đỡ gắt.",
+            "text": "Ngoài những lúc đó, chủ yếu nam giới dùng với bạn thân hoặc người dưới, hay thêm よ cho đỡ gắt.",
             "example": {
               "jp": "あしたは 早[はや]く 来[こ]いよ。",
               "vi": "Mai đến sớm nhé."
@@ -215,7 +222,13 @@
           "translation": {
             "en": "This kanji is read \"mamoru\".",
             "vi": "Chữ Hán này đọc là \"mamoru\"."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 漢字[かんじ]"
+            }
+          ]
         },
         {
           "jp": "ドアに 「使用中[しようちゅう]」と 書[か]いて あります。",
@@ -231,7 +244,14 @@
           "translation": {
             "en": "It says \"In use\" on the door.",
             "vi": "Trên cửa có ghi \"đang có người dùng\"."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-put",
+              "noun": "ドア",
+              "predicate": "書[か]いて あります"
+            }
+          ]
         },
         {
           "jp": "この マークの 下[した]に 何[なん]と 書[か]いて ありますか。",
@@ -247,7 +267,23 @@
           "translation": {
             "en": "What does it say under this mark?",
             "vi": "Dưới ký hiệu này ghi gì vậy?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-place",
+              "noun": "この マーク"
+            },
+            {
+              "role": "ni-put",
+              "noun": "この マークの 下[した]",
+              "predicate": "書[か]いて あります"
+            },
+            {
+              "role": "to-quote",
+              "noun": "何[なん]",
+              "predicate": "書[か]いて あります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -264,10 +300,10 @@
             }
           },
           {
-            "text": "Phần được đọc, được ghi đứng ngay trước と, không thêm を.",
-            "compare": {
-              "right": "「出口[でぐち]」と 書[か]いて あります。",
-              "wrong": "「出口[でぐち]」を 書[か]いて あります。"
+            "text": "Đọc lại chữ trên biển, trên giấy thì phần chữ đó đi với と.",
+            "example": {
+              "jp": "あそこに 「出口[でぐち]」と 書[か]いて あります。",
+              "vi": "Đằng kia có ghi \"lối ra\"."
             }
           },
           {
@@ -332,7 +368,7 @@
       },
       "examples": [
         {
-          "jp": "「非常口[ひじょうぐち]」は危[あぶ]ない とき、 ここから 逃[に]げろという 意味[いみ]です。",
+          "jp": "「非常口[ひじょうぐち]」は 危[あぶ]ない とき、 外[そと]へ 逃[に]げる 出口[でぐち]という 意味[いみ]です。",
           "marks": [
             {
               "text": "「非常口[ひじょうぐち]」",
@@ -342,7 +378,7 @@
               "text": "は"
             },
             {
-              "text": "危[あぶ]ない とき、 ここから 逃[に]げろ",
+              "text": "危[あぶ]ない とき、 外[そと]へ 逃[に]げる 出口[でぐち]",
               "slot": "Y"
             },
             {
@@ -350,9 +386,16 @@
             }
           ],
           "translation": {
-            "en": "\"Emergency exit\" means \"escape from here when in danger\".",
-            "vi": "\"非常口\" nghĩa là lúc nguy hiểm thì thoát ra từ đây."
-          }
+            "en": "\"Emergency exit\" means an exit for escaping outside in danger.",
+            "vi": "\"非常口\" nghĩa là lối ra để thoát ra ngoài khi nguy hiểm."
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "外[そと]",
+              "predicate": "逃[に]げる"
+            }
+          ]
         },
         {
           "jp": "この マークはリサイクルできるという 意味[いみ]です。",
@@ -375,7 +418,13 @@
           "translation": {
             "en": "This mark means it can be recycled.",
             "vi": "Ký hiệu này nghĩa là tái chế được."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この マーク"
+            }
+          ]
         },
         {
           "jp": "「締[し]め切[き]り」はどういう 意味[いみ]ですか。",
@@ -467,7 +516,7 @@
       "id": "to-itte-imashita",
       "title": {
         "en": "〜と 言って いました — he/she said (passing on)",
-        "vi": "〜と 言[い]って いました — Nhắn lại lời người khác"
+        "vi": "〜と 言[い]って いました — Kể lại lời người khác"
       },
       "pattern": {
         "en": "N は 〜と 言[い]って いました",
@@ -478,7 +527,7 @@
       ],
       "explanation": {
         "en": "Passes on what a third person said. To ask someone to pass on a message, use 〜と 伝えて いただけませんか.",
-        "vi": "Kể lại lời người thứ ba nhắn cho người nghe. Muốn nhờ nhắn hộ thì dùng 〜と 伝[つた]えて いただけませんか."
+        "vi": "Kể lại cho người nghe điều một người khác đã nói. Nhờ nhắn hộ thì dùng 〜と 伝[つた]えて いただけませんか."
       },
       "examples": [
         {
@@ -501,7 +550,17 @@
           "translation": {
             "en": "The section chief said he'd be back at three.",
             "vi": "Trưởng phòng nói 3 giờ sẽ quay lại."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "課長[かちょう]"
+            },
+            {
+              "role": "ni-time",
+              "noun": "三時[さんじ]"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんは 旅行[りょこう]は とても 楽[たの]しかったと 言[い]って いました。",
@@ -523,7 +582,17 @@
           "translation": {
             "en": "Ms Okawa said the trip was great fun.",
             "vi": "Chị Ookawa nói chuyến đi rất vui."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "大川[おおかわ]さん"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "旅行[りょこう]"
+            }
+          ]
         },
         {
           "jp": "田中[たなか]さんに 会議[かいぎ]は あしたに なったと 伝[つた]えて いただけませんか。",
@@ -542,7 +611,23 @@
           "translation": {
             "en": "Could you tell Mr Tanaka that the meeting is now tomorrow?",
             "vi": "Anh nhắn giúp anh Tanaka là cuộc họp chuyển sang ngày mai được không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-receiver",
+              "noun": "田中[たなか]さん",
+              "predicate": "伝[つた]えて"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "会議[かいぎ]"
+            },
+            {
+              "role": "ni-change",
+              "noun": "あした",
+              "predicate": "なった"
+            }
+          ]
         }
       ],
       "guide": {
@@ -559,7 +644,7 @@
             }
           },
           {
-            "text": "Chỉ kể ai đã nói gì, không phải nhắn hộ, thì dùng と 言[い]いました (bài 21).",
+            "text": "と 言[い]いました (bài 21) cũng kể lời đã nói. Chuyển lời mình nghe được cho người khác thì hay dùng と 言[い]って いました.",
             "example": {
               "jp": "先生[せんせい]は 「座[すわ]って ください」と 言[い]いました。",
               "vi": "Thầy nói \"Mời em ngồi\"."
@@ -576,7 +661,7 @@
         "table": {
           "headers": [
             "Lời gốc",
-            "Nhắn lại"
+            "Kể lại"
           ],
           "groups": [
             {
@@ -681,14 +766,13 @@
         },
         {
           "speaker": "ookawa",
-          "jp": "ここに 車[くるま]を 止[と]めるなという 意味[いみ]です。 罰金[ばっきん]を 払[はら]わなければ なりません。",
-          "kana": "ここに くるまを とめるなという いみです。 ばっきんを はらわなければ なりません。",
+          "jp": "止[と]めては いけない 所[ところ]に 車[くるま]を 止[と]めたという 意味[いみ]です。 罰金[ばっきん]を 払[はら]わなければ なりません。",
+          "kana": "とめては いけない ところに くるまを とめたという いみです。 ばっきんを はらわなければ なりません。",
           "grammarIds": [
-            "to-iu-imi",
-            "meirei-kinshi"
+            "to-iu-imi"
           ],
           "translation": {
-            "vi": "Nghĩa là cấm đỗ xe ở đây. Chị phải nộp tiền phạt."
+            "vi": "Nghĩa là đã đỗ xe ở chỗ cấm đỗ. Chị phải nộp tiền phạt."
           },
           "vocabIds": [
             "bakkin"
@@ -707,8 +791,8 @@
         },
         {
           "speaker": "ookawa",
-          "jp": "一万円[いちまんえん]ほどです。 これから 警察[けいさつ]へ 行[い]って きます。",
-          "kana": "いちまんえんほどです。 これから けいさつへ いって きます。",
+          "jp": "一万円[いちまんえん]ほどです。 これから 警察[けいさつ]へ 行[い]きます。",
+          "kana": "いちまんえんほどです。 これから けいさつへ いきます。",
           "translation": {
             "vi": "Khoảng 10.000 yên. Giờ chị ra chỗ cảnh sát đây."
           },

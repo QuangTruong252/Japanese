@@ -52,7 +52,6 @@ test('January schedule: week 1 is test, due cards, closing session; new vocabula
     targetId: 'vocab-01-01', targetType: 'vocab', lesson: 1, incorrectCount: 0, correctCount: 1,
     dueAt: new Date('2027-01-03T00:00:00Z'), fsrsCard: {} as never, updatedAt: createdAt, createdAt, recentElapsedMs: [],
   });
-  // Thứ Hai là bài kiểm tra, chưa xếp thẻ đến hạn để không gợi nhớ trước khi đo.
   const test = await s.open('2027-01-04');
   assert.deepEqual(test.work.map(w => [w.kind, w.minutes]), [['exercise', 35]]);
   assert.equal(test.outstandingDue, 1);
@@ -64,7 +63,6 @@ test('January schedule: week 1 is test, due cards, closing session; new vocabula
   assert.deepEqual(saturday.work.filter(w => w.required).map(w => [w.kind, w.minutes]), [['exercise', 20], ['review', 25]]);
   assert.deepEqual(saturday.work.filter(w => !w.required).map(w => w.kind).sort(), ['listening', 'speaking']);
   const monday = await s.open('2027-01-11');
-  // Thẻ đến hạn đã được giao từ thứ Sáu 08/01 nên thứ Hai chỉ còn từ mới bài 15.
   assert.equal(monday.work.find(w => w.mode === 'vocab')?.lesson, 15);
 });
 
@@ -134,7 +132,6 @@ test('R1 flow: enroll, open today, start with resumeKey, replay, manual confirm,
   const vocab = snapshot.work.find(w => w.mode === 'vocab' && w.status === 'pending');
   assert.ok(vocab, 'a vocab task is handed out on day one');
 
-  // Stale day: the same work seen on another day cannot be launched.
   const e = value(await s.store.getEnrollment())!;
   const stale = checkLaunch({ work: vocab, enrollment: e, today: '2027-01-05', catalog: s.catalog, drafts: [] });
   assert.equal(stale.ok ? null : stale.detail, 'day');
@@ -152,7 +149,6 @@ test('R1 flow: enroll, open today, start with resumeKey, replay, manual confirm,
   assert.equal(after.status, 'active');
   assert.equal(after.resumeKey, launched.resumeKey, 'the resumeKey given to the runner is the one stored');
 
-  // A second click is a resume: it must reuse the stored key and not write again.
   const again = value(await startWork({
     store: s.store, work: after, today: s.plan.start, catalog: s.catalog, readDrafts: () => [],
     go: launch => { went.push(launch.href); return { ok: true, value: undefined }; },
@@ -161,7 +157,6 @@ test('R1 flow: enroll, open today, start with resumeKey, replay, manual confirm,
   assert.equal(findWork(value(await s.store.history(e.id)), vocab.id)!.version, after.version);
   assert.equal(went.length, 2);
 
-  // A runner that cannot open still leaves the work active, never half-started without a key.
   const blocked = await startWork({
     store: s.store, work: after, today: s.plan.start, catalog: s.catalog, readDrafts: () => [],
     go: () => ({ ok: false, code: 'unavailable', detail: 'preview-runner-blocked' }),
@@ -169,14 +164,12 @@ test('R1 flow: enroll, open today, start with resumeKey, replay, manual confirm,
   assert.equal(blocked.ok, false);
   assert.match(launchReason(blocked.ok ? { ok: false, code: 'invalid' } : blocked), /Bản thử/);
 
-  // Draft that does not match the stored resumeKey blocks opening before the runner writes anything.
   const mismatched = checkLaunch({
     work: after, enrollment: e, today: s.plan.start, catalog: s.catalog,
     drafts: [{ resumeKey: 'other-key', workId: after.id, targetIds: after.targetIds, position: 1, answers: [] }],
   });
   assert.equal(mismatched.ok ? null : mismatched.detail, 'draft');
 
-  // Move: the calendar used to validate is the one built now, rest days closed unless the change uses them.
   const history = value(await s.store.history(e.id));
   const day = history.snapshots.find(x => x.daily.day === s.plan.start)!;
   const calendar = buildCalendar({ enrollment: e, plan: s.plan, history, today: s.plan.start, requestId: 'move:' + stateStamp(history), drafts: [] });
@@ -252,11 +245,9 @@ test('applyMove: writes with a calendar rebuilt at write time, retry replays, st
   const m = await movable();
   const args = { change: m.change, offered: m.offered, plan: m.s.plan, readDrafts: () => [], now: m.now };
 
-  // Crossing midnight since the panel was opened: no guess, report conflict and write nothing.
   const late = await applyMove({ ...args, now: () => new Date(Date.parse(m.s.plan.start + 'T00:00:00Z') + 2 * 86400000) });
   assert.deepEqual([late.ok, late.ok ? '' : late.code, late.ok ? '' : late.detail], [false, 'conflict', 'day']);
 
-  // A draft created after the preview protects the work it belongs to.
   const moved = m.change.before[0]?.work.find(w => w.status === 'pending');
   if (moved) {
     const draft: SessionDraft = { resumeKey: 'k', workId: moved.id, targetIds: [], position: 1, answers: [] };
@@ -267,7 +258,6 @@ test('applyMove: writes with a calendar rebuilt at write time, retry replays, st
 
   assert.ok((await applyMove(args)).ok);
   const after = stateStamp(value(await m.s.store.history(m.e.id)));
-  // Same request again (retry after a lost reply) replays instead of moving twice.
   assert.ok((await applyMove(args)).ok);
   assert.equal(stateStamp(value(await m.s.store.history(m.e.id))), after);
 });
@@ -360,7 +350,6 @@ test('practice-phase days keep the source minutes while study days use the perso
   assert.equal(dayBudget(e, d.day, { template: d, phase: week.phase }), d.totalMinutes);
   const study = plan.weeks[0];
   assert.equal(dayBudget(e, study.days[0].day, { template: study.days[0], phase: study.phase }), 60);
-  // Ngày thi thử nằm ở phase n5 nhưng đề có thời lượng cố định, nên không bị cắt về 60 phút.
   const mock = plan.weeks.flatMap(w => w.days.map(x => ({ x, phase: w.phase }))).find(({ x }) => x.day === '2027-04-04')!;
   assert.ok(mock.x.tasks.some(t => t.mode === 'mock') && mock.phase !== 'practice');
   assert.equal(dayBudget(e, mock.x.day, { template: mock.x, phase: mock.phase }), mock.x.totalMinutes);
@@ -422,7 +411,6 @@ test('rest days open only for the set the learner chose, independent of the chan
   assert.deepEqual(openRestDays(none), []);
   const one = keepRestOpen(m.offered, [rests[0]]);
   assert.deepEqual(openRestDays(one), [rests[0]]);
-  // The write calendar follows the chosen set even when the change itself moves nothing into a rest day.
   const written = calendarForWrite({ offered: none, history: m.history, plan: m.s.plan, change: m.change, now: m.now(), drafts: [] });
   assert.deepEqual(openRestDays(value(written)), []);
 });

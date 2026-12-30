@@ -1,18 +1,16 @@
-/**
- * Kiểm tra tích hợp trên DỮ LIỆU THẬT trong src/data/n5.
- * Đây là loại lỗi chỉ lộ ra khi gặp câu thật, không lộ ra với dữ liệu giả.
- */
 import { test } from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
 import { generateQuestions } from './questions.ts';
 import { containsKanji, normalizeJapaneseInput, toKanaSentence } from './japanese.ts';
 import { AVAILABLE_LESSONS, loadLessons, loadVocabMap } from './lessons.ts';
 import type { VocabWord } from '../types/index.ts';
 import { isDrill } from './drills.ts';
+import readings from '../data/n5/listening-readings.json' with { type: 'json' };
 
 const lessons = await loadLessons([...AVAILABLE_LESSONS]);
 const vocabByLesson = await loadVocabMap([...AVAILABLE_LESSONS]);
-const questions = generateQuestions(lessons, vocabByLesson);
+const questions = generateQuestions(lessons, vocabByLesson, ALL.drills.items);
 
 test('dữ liệu thật: nạp được mọi bài và toàn bộ từ vựng qua lessons.ts', () => {
   assert.equal(lessons.length, AVAILABLE_LESSONS.length);
@@ -36,7 +34,7 @@ test('dữ liệu thật: mọi bài đều có verification: unverified và kh�
 });
 
 test('sinh câu hỏi cho bài 1-5 ra đủ các dạng (phần đo thời gian ở `pnpm bench`)', async () => {
-  const subsetQuestions = generateQuestions(await loadLessons([1, 2, 3, 4, 5]), await loadVocabMap([1, 2, 3, 4, 5]));
+  const subsetQuestions = generateQuestions(await loadLessons([1, 2, 3, 4, 5]), await loadVocabMap([1, 2, 3, 4, 5]), ALL.drills.items);
   assert.ok(subsetQuestions.length > 0);
   for (const type of ['mc', 'matching', 'cloze', 'reorder', 'listening'] as const) {
     assert.ok(subsetQuestions.some((q) => q.type === type), `thiếu dạng ${type}`);
@@ -48,8 +46,8 @@ test('listening: đáp án là kana và khớp đúng chuỗi người học gõ
   assert.ok(listening.length > 0, 'không sinh được câu nghe nào');
 
   for (const q of listening) {
+    if (q.id in readings) continue;
     const answer = q.answer as string;
-    // Người học nghe xong gõ kana của câu — phải khớp sau chuẩn hóa.
     const typed = normalizeJapaneseInput(toKanaSentence(q.explanationJp ?? q.prompt));
     assert.equal(
       normalizeJapaneseInput(answer),

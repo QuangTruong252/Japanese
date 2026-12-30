@@ -51,7 +51,14 @@
           "translation": {
             "en": "There's a festival poster on the wall.",
             "vi": "Trên tường có dán áp phích lễ hội."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-put",
+              "noun": "壁[かべ]",
+              "predicate": "はって あります"
+            }
+          ]
         },
         {
           "jp": "玄関[げんかん]に 人形[にんぎょう]が飾[かざ]って あります。",
@@ -74,7 +81,19 @@
           "translation": {
             "en": "There's a doll displayed in the entrance hall.",
             "vi": "Ở cửa ra vào có bày một con búp bê."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-put",
+              "noun": "玄関[げんかん]",
+              "predicate": "飾[かざ]って あります"
+            },
+            {
+              "role": "ga-event",
+              "noun": "人形[にんぎょう]",
+              "predicate": "飾[かざ]って あります"
+            }
+          ]
         },
         {
           "jp": "会議[かいぎ]の 時間[じかん]はメールに 書[か]いて あります。",
@@ -97,13 +116,29 @@
           "translation": {
             "en": "The meeting time is written in the e-mail.",
             "vi": "Giờ họp có ghi trong email."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "会議[かいぎ]"
+            },
+            {
+              "role": "wa-topic",
+              "noun": "時間[じかん]"
+            },
+            {
+              "role": "ni-put",
+              "noun": "メール",
+              "predicate": "書[か]いて あります"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
-          "(Nơi chốn に) + N *が* + V thể て + *あります*",
-          "N *は* + (nơi chốn に) + V thể て + *あります*"
+          "N *が* + V thể て + *あります*",
+          "Nơi chốn *に* + N *が* + 置[お]いて ／ はって ／ 書[か]いて… + *あります*",
+          "N *は* + (nơi đặt, cất, dán, viết… *に*) + V thể て + *あります*"
         ],
         "usage": [
           {
@@ -111,6 +146,13 @@
             "compare": {
               "right": "窓[まど]が 開[あ]けて あります。",
               "wrong": "窓[まど]が 開[あ]いて あります。"
+            }
+          },
+          {
+            "text": "〜て います (bài 29) chỉ tả tình trạng, không nhắc tới người làm. 〜て あります cho biết có người đã làm sẵn.",
+            "example": {
+              "jp": "あ、 窓[まど]が 開[あ]いて いますよ。",
+              "vi": "A, cửa sổ đang mở kìa."
             }
           },
           {
@@ -194,7 +236,19 @@
           "translation": {
             "en": "I'll clean my room before my friends come.",
             "vi": "Trước khi bạn đến, tôi dọn phòng sẵn."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-clause",
+              "noun": "友達[ともだち]",
+              "predicate": "来[く]る"
+            },
+            {
+              "role": "o-object",
+              "noun": "部屋[へや]",
+              "predicate": "掃除[そうじ]して おきます"
+            }
+          ]
         },
         {
           "jp": "はさみを 使[つか]ったら、 元[もと]の 所[ところ]に 戻[もど]して おいて ください。",
@@ -210,7 +264,18 @@
           "translation": {
             "en": "When you've used the scissors, please put them back.",
             "vi": "Dùng kéo xong thì trả về chỗ cũ nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "元[もと]"
+            },
+            {
+              "role": "ni-put",
+              "noun": "元[もと]の 所[ところ]",
+              "predicate": "戻[もど]して おいて"
+            }
+          ]
         },
         {
           "jp": "暑[あつ]いですから、 窓[まど]を 開[あ]けて おいて ください。",
@@ -226,7 +291,14 @@
           "translation": {
             "en": "It's hot, so please leave the window open.",
             "vi": "Nóng nên cứ để cửa sổ mở nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "窓[まど]",
+              "predicate": "開[あ]けて おいて"
+            }
+          ]
         }
       ],
       "guide": {
@@ -328,7 +400,18 @@
           "translation": {
             "en": "It's still snowing outside.",
             "vi": "Bên ngoài tuyết vẫn đang rơi."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-setting",
+              "noun": "外[そと]"
+            },
+            {
+              "role": "ga-event",
+              "noun": "雪[ゆき]",
+              "predicate": "降[ふ]って います"
+            }
+          ]
         },
         {
           "jp": "昔[むかし]の 友達[ともだち]の 名前[なまえ]を まだ覚[おぼ]えて います。",
@@ -347,7 +430,22 @@
           "translation": {
             "en": "I still remember the names of my old friends.",
             "vi": "Tôi vẫn còn nhớ tên những người bạn cũ."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "昔[むかし]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "友達[ともだち]"
+            },
+            {
+              "role": "o-object",
+              "noun": "名前[なまえ]",
+              "predicate": "覚[おぼ]えて います"
+            }
+          ]
         },
         {
           "jp": "この 時計[とけい]は 古[ふる]いですが、 まだ動[うご]いて います。",
@@ -366,7 +464,13 @@
           "translation": {
             "en": "This clock is old but it's still going.",
             "vi": "Cái đồng hồ này cũ nhưng vẫn chạy."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "この 時計[とけい]"
+            }
+          ]
         }
       ],
       "guide": {

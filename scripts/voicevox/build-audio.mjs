@@ -1,28 +1,22 @@
-// Tạo audio VOICEVOX cho câu thoại và câu nghe, kèm kiểm cách đọc so với furigana.
-//   node scripts/voicevox/build-audio.mjs <dialogues|dictation|reading|reading-male|listening> [--lessons 1-3] [--out <thư mục>]
-//     reading (giọng nữ) và reading-male (giọng nam) chỉ lấy bài đọc kind 'passage' (không có số bài nên --lessons không lọc được).
-//   node scripts/voicevox/build-audio.mjs export [--from <thư mục audio>] [--to web/public/assets/audio] [--merge]
-//     đổi WAV (trừ câu needs-review) sang mp3 cho app và ghi web/src/data/n5/audio-index.json; không cần engine.
-// Cần engine đang chạy: D:\Tools\voicevox-engine\windows-cpu\run.exe --host 127.0.0.1 --port 50021
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ENCODE_ARGS, fingerprint, upToDate } from './export-cache.mjs';
-import { passageItems } from './passage-items.mjs';
+import { passageItems, passageLesson } from './passage-items.mjs';
 import { cacheHit, kanaSpeechText, readingMatches, recheckReading, speechText } from './reading-check.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const data = path.join(root, 'web/src/data/n5');
+const LEVELS = ['n5', 'n4'];
+const readLevels = (file, field) => LEVELS.flatMap((level) => readJson(path.join(root, 'web/src/data', level, file))[field]);
 const API = 'http://127.0.0.1:50021';
 
-// Đoạn văn có hai bản, người học chọn: nữ là giọng Mai, nam là giọng thầy Mori (cùng giọng trong characters.json).
 const PASSAGE_VOICES = {
   reading: { speaker: '冥鳴ひまり', style: 'ノーマル' },
   'reading-male': { speaker: '青山龍星', style: 'しっとり' },
 };
 
-// Câu nghe không thuộc nhân vật nào nên dùng một người dẫn cố định.
 const NARRATOR = { speaker: 'No.7', style: 'ノーマル' };
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -31,7 +25,6 @@ const fail = (msg) => {
   process.exit(1);
 };
 
-/** Đổi WAV đã duyệt sang mp3 mono 24 kHz 32 kbps; chỉ xuất lại khi nội dung WAV hoặc tham số mã hóa đổi (dấu vân tay lưu cạnh WAV). */
 function exportMp3(argv) {
   const opts = { from: path.join(root, '.work/20261105-after-lesson/audio'), to: path.join(root, 'web/public/assets/audio') };
   for (let i = 1; i < argv.length; i++) {
@@ -64,7 +57,6 @@ function exportMp3(argv) {
     converted++;
   }
   writeFileSync(stateFile, JSON.stringify(state, null, 2) + '\n');
-  // Một đợt thu bổ sung chỉ có WAV của các câu mới. Giữ cả các bản thu và ghi nguồn đã phát hành.
   if (opts.merge) {
     const previous = readJson(path.join(data, 'audio-index.json'));
     for (const key of Object.keys(index)) index[key] = [...new Set([...previous[key], ...index[key]])].sort();
@@ -110,14 +102,16 @@ async function loadStyles() {
 
 function collectItems({ source, lessons }) {
   if (source === 'dictation') {
-    return readJson(path.join(data, 'dictation.json'))
-      .sentences.filter((s) => !lessons || lessons(s.lesson))
+    return readLevels('dictation.json', 'sentences')
+      .filter((s) => !lessons || lessons(s.lesson))
       .map((s) => ({ id: s.id, jp: s.jp, voice: NARRATOR }));
   }
-  if (source in PASSAGE_VOICES) return passageItems(readJson(path.join(data, 'reading.json')).passages, PASSAGE_VOICES[source]);
+  if (source in PASSAGE_VOICES) {
+    const passages = readLevels('reading.json', 'passages').filter((p) => !lessons || lessons(passageLesson(p)));
+    return passageItems(passages, PASSAGE_VOICES[source]);
+  }
   const characters = readJson(path.join(data, 'characters.json'));
   const items = [];
-  // Mỗi dòng thoại một clip theo giọng nhân vật, id `<idNguồn>-<số dòng>`.
   const addLines = (id, lines) =>
     lines.forEach((line, i) => {
       const voice = characters[line.speaker]?.voice;
@@ -125,7 +119,7 @@ function collectItems({ source, lessons }) {
       items.push({ id: `${id}-${i + 1}`, jp: line.jp, voice });
     });
   if (source === 'listening') {
-    for (const item of readJson(path.join(data, 'comprehension.json')).items) {
+    for (const item of readLevels('comprehension.json', 'items')) {
       if (item.source.kind === 'lines' && (!lessons || lessons(item.lesson))) addLines(item.id, item.source.lines);
     }
     return items;
@@ -146,7 +140,6 @@ async function speak(text, styleId) {
   return { wav, engine };
 }
 
-/** Đọc lệch thì thử lại với chữ Hán thay bằng furigana; vẫn lệch thì giữ bản đầu và đánh dấu cần duyệt. */
 async function synthesize(jp, styleId) {
   const first = await speak(speechText(jp), styleId);
   if (readingMatches(jp, first.engine)) return { ...first, reading: 'ok' };

@@ -10,6 +10,7 @@ import { TranslationReview } from '@/components/translation/TranslationReview';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { TRANSLATION_PART_QUESTIONS, translationIdsForLesson } from '@/lib/lesson-set';
 import { recordSeenLessonIds } from '@/lib/practice-draft';
+import type { TranslationData } from '@/lib/catalogs';
 import { translationSentence } from '@/lib/translation';
 import { createLessonTranslationSession, createRetrySession, translationTally, type TranslationSession } from '@/lib/translation-session';
 import { startTranslation } from '@/lib/translation-store';
@@ -17,7 +18,7 @@ import { cn } from '@/lib/utils';
 
 const PREVIEW_ROWS = 3;
 
-export function TranslationResults({ session }: { session: TranslationSession }) {
+export function TranslationResults({ session, data }: { session: TranslationSession; data: TranslationData }) {
   const router = useRouter();
   const [opened, setOpened] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -29,14 +30,14 @@ export function TranslationResults({ session }: { session: TranslationSession })
   const weak = session.items.map((item, index) => ({ item, index })).filter(({ index }) => !session.answers[index]!.correct);
   const rows = showAll ? weak : weak.slice(0, PREVIEW_ROWS);
   const lessonSetLesson = session.lessonSet?.part === 'translation' ? session.lessonSet.lesson : null;
-  const canPracticeMore = lessonSetLesson !== null && translationIdsForLesson(lessonSetLesson).length > total;
+  const canPracticeMore = lessonSetLesson !== null && translationIdsForLesson(lessonSetLesson, data.items).length > total;
 
   async function retry() {
     if (busy) return;
     setBusy(true);
     setError('');
     try {
-      const next = await startTranslation(createRetrySession(session));
+      const next = await startTranslation(createRetrySession(session, data));
       router.push(`${CONFIG_HREF}/phien?id=${encodeURIComponent(next.id)}`);
     } catch {
       setError('Không lưu được phiên mới. Hãy kiểm tra dung lượng và thử lại.');
@@ -49,9 +50,9 @@ export function TranslationResults({ session }: { session: TranslationSession })
     setBusy(true);
     setError('');
     try {
-      const poolSize = translationIdsForLesson(lessonSetLesson).length;
+      const poolSize = translationIdsForLesson(lessonSetLesson, data.items).length;
       const seen = recordSeenLessonIds(lessonSetLesson, 'translation', session.items.map((it) => it.id), poolSize);
-      const next = await startTranslation(createLessonTranslationSession(lessonSetLesson, new Date(), Math.random, seen));
+      const next = await startTranslation(createLessonTranslationSession(lessonSetLesson, data, new Date(), Math.random, seen));
       router.push(`${CONFIG_HREF}/phien?id=${encodeURIComponent(next.id)}`);
     } catch {
       setError('Không lưu được phiên mới. Hãy kiểm tra dung lượng và thử lại.');
@@ -84,7 +85,7 @@ export function TranslationResults({ session }: { session: TranslationSession })
             <h2 id="translation-weak" className="font-serif text-2xl font-semibold">Câu cần ôn</h2>
             <ul className="flex flex-col gap-3">
               {rows.map(({ item, index }) => {
-                const sentence = translationSentence(item.id)!;
+                const sentence = translationSentence(item.id, data.items)!;
                 const open = opened === index;
                 return (
                   <li key={item.id} className="rounded-xl border border-border bg-card p-4">

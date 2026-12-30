@@ -43,7 +43,18 @@
           "translation": {
             "en": "I received a congratulatory gift from the department manager.",
             "vi": "Tôi được trưởng ban tặng quà mừng."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ni-giver",
+              "noun": "部長[ぶちょう]",
+              "predicate": "いただきました"
+            }
+          ]
         },
         {
           "jp": "森[もり]先生[せんせい]が 絵[え]はがきを くださいました。",
@@ -59,7 +70,14 @@
           "translation": {
             "en": "Mr Mori gave me a picture postcard.",
             "vi": "Thầy Mori đã cho tôi tấm bưu thiếp."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "森[もり]先生[せんせい]",
+              "predicate": "くださいました"
+            }
+          ]
         },
         {
           "jp": "毎朝[まいあさ] 庭[にわ]の 花[はな]に 水[みず]を やります。",
@@ -75,7 +93,23 @@
           "translation": {
             "en": "I water the flowers in the garden every morning.",
             "vi": "Sáng nào tôi cũng tưới hoa ngoài vườn."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "庭[にわ]"
+            },
+            {
+              "role": "ni-receiver",
+              "noun": "花[はな]",
+              "predicate": "やります"
+            },
+            {
+              "role": "o-object",
+              "noun": "水[みず]",
+              "predicate": "やります"
+            }
+          ]
         }
       ],
       "guide": {
@@ -180,7 +214,23 @@
           "translation": {
             "en": "I had my teacher correct my composition.",
             "vi": "Tôi được thầy sửa bài văn cho."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "ni-giver",
+              "noun": "先生[せんせい]",
+              "predicate": "直[なお]して いただきました"
+            },
+            {
+              "role": "o-object",
+              "noun": "作文[さくぶん]",
+              "predicate": "直[なお]して いただきました"
+            }
+          ]
         },
         {
           "jp": "大川[おおかわ]さんの お母[かあ]さんが 日本[にほん]の お祝[いわ]いについて 教[おし]えて くださいました。",
@@ -196,10 +246,25 @@
           "translation": {
             "en": "Ms Okawa's mother taught me about Japanese celebrations.",
             "vi": "Mẹ chị Ookawa đã giảng cho tôi về các dịp mừng của Nhật."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "大川[おおかわ]さん"
+            },
+            {
+              "role": "ga-event",
+              "noun": "お母[かあ]さん",
+              "predicate": "教[おし]えて くださいました"
+            },
+            {
+              "role": "no-noun",
+              "noun": "日本[にほん]"
+            }
+          ]
         },
         {
-          "jp": "私[わたし]は 息子[むすこ]に おもちゃを 直[なお]して やりました。",
+          "jp": "私[わたし]は 息子[むすこ]の おもちゃを 直[なお]して やりました。",
           "marks": [
             {
               "text": "おもちゃを 直[なお]して",
@@ -212,7 +277,17 @@
           "translation": {
             "en": "I mended my son's toy for him.",
             "vi": "Tôi sửa đồ chơi cho con trai."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "私[わたし]"
+            },
+            {
+              "role": "no-noun",
+              "noun": "息子[むすこ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -231,9 +306,9 @@
           },
           {
             "text": "Đừng nói thẳng với người trên là mình làm giúp họ bằng て あげます hay て やります.",
-            "compare": {
-              "right": "荷物[にもつ]を 持[も]ちましょうか。",
-              "wrong": "荷物[にもつ]を 持[も]って あげましょうか。"
+            "example": {
+              "jp": "荷物[にもつ]を 持[も]ちましょうか。",
+              "vi": "Để em xách đồ giúp thầy nhé?"
             }
           },
           {
@@ -241,6 +316,20 @@
             "example": {
               "jp": "先生[せんせい]の 荷物[にもつ]を 持[も]ちました。",
               "vi": "Tôi đã xách đồ cho thầy."
+            }
+          },
+          {
+            "text": "Trợ từ giữ như câu thường: 私[わたし]を 送[おく]る, 私[わたし]の レポートを 直[なお]す, 私[わたし]に 教[おし]える.",
+            "example": {
+              "jp": "先生[せんせい]は 私[わたし]の レポートを 直[なお]して くださいました。",
+              "vi": "Thầy đã sửa bài báo cáo cho tôi."
+            }
+          },
+          {
+            "text": "て やります nghe kiểu bề trên. Chỉ nên dùng khi nói về em nhỏ, con cháu trong nhà hay thú nuôi.",
+            "example": {
+              "jp": "娘[むすめ]に 絵本[えほん]を 読[よ]んで やりました。",
+              "vi": "Tôi đọc sách tranh cho con gái."
             }
           }
         ],
@@ -326,7 +415,18 @@
           "translation": {
             "en": "Excuse me, but would you turn up the air-conditioning temperature?",
             "vi": "Xin lỗi, anh tăng nhiệt độ điều hòa lên giúp tôi được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "冷房[れいぼう]"
+            },
+            {
+              "role": "o-object",
+              "noun": "温度[おんど]",
+              "predicate": "上[あ]げて"
+            }
+          ]
         },
         {
           "jp": "コピー機[き]の 使[つか]い方[かた]を 説明[せつめい]して くださいませんか。",
@@ -342,7 +442,18 @@
           "translation": {
             "en": "Would you explain how to use the copier?",
             "vi": "Anh chỉ giúp tôi cách dùng máy phô tô được không ạ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "コピー機[き]"
+            },
+            {
+              "role": "o-object",
+              "noun": "使[つか]い方[かた]",
+              "predicate": "説明[せつめい]して"
+            }
+          ]
         }
       ],
       "guide": {

@@ -142,8 +142,8 @@
       },
       "hanviet": "TỊNH",
       "example": {
-        "jp": "いすを 十[じゅう] 並[なら]べてください。",
-        "kana": "いすを じゅう ならべてください。",
+        "jp": "いすを 十[とお] 並[なら]べてください。",
+        "kana": "いすを とお ならべてください。",
         "translation": {
           "vi": "Hãy xếp 10 cái ghế."
         }
@@ -466,6 +466,14 @@
         "translation": {
           "vi": "Giờ học hôm nay kết thúc lúc 3 giờ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/lesson-in-progress-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô giáo giảng bài trước bảng, ba học sinh ngồi nghe."
+        }
       }
     },
     {
@@ -627,6 +635,14 @@
         "kana": "りょこうの よていひょうを つくりました。",
         "translation": {
           "vi": "Tôi đã làm bảng lịch trình chuyến đi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/blank-schedule-board-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bảng lịch trình có dán giấy nhớ nhiều màu."
         }
       }
     },
@@ -872,6 +888,14 @@
         "translation": {
           "vi": "Quanh ao có nhiều cây."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/children-around-tree-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Các em nhỏ nắm tay đứng quanh một cái cây to."
+        }
       }
     },
     {
@@ -890,6 +914,14 @@
         "translation": {
           "vi": "Tôi đã đặt cái bàn ở chính giữa phòng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/flower-in-exact-middle-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lọ hoa đỏ đặt chính giữa bàn tròn."
+        }
       }
     },
     {
@@ -907,6 +939,14 @@
         "kana": "ごみばこは へやの すみに あります。",
         "translation": {
           "vi": "Thùng rác ở góc phòng."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/broom-in-room-corner-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cây chổi và thùng rác nhỏ đặt ở góc phòng."
         }
       }
     },
@@ -1028,6 +1068,14 @@
         "translation": {
           "vi": "Chị tôi đang sống ở nước ngoài."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/daily-life-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Căn phòng sinh hoạt hằng ngày."
+        }
       }
     },
     {
@@ -1088,6 +1136,14 @@
         "kana": "まるい テーブルを かいました。",
         "translation": {
           "vi": "Tôi đã mua cái bàn tròn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/round-things-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Quả bóng, quả cam, cái đĩa và chiếc gương đều tròn."
         }
       }
     },

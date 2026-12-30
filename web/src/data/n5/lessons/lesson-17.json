@@ -225,7 +225,14 @@
           "translation": {
             "en": "Please don't lose your ticket.",
             "vi": "Xin đừng làm mất vé."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "切符[きっぷ]",
+              "predicate": "なくさないで"
+            }
+          ]
         },
         {
           "jp": "ここに 荷物[にもつ]を 置[お]かないでください。",
@@ -241,13 +248,45 @@
           "translation": {
             "en": "Please don't leave your luggage here.",
             "vi": "Xin đừng để đồ ở đây."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-put",
+              "noun": "ここ",
+              "predicate": "置[お]かないで"
+            },
+            {
+              "role": "o-object",
+              "noun": "荷物[にもつ]",
+              "predicate": "置[お]かないで"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "V thể ない + *で* *ください*"
         ],
+        "table": {
+          "headers": [
+            "Nhờ làm",
+            "Nhờ đừng làm"
+          ],
+          "groups": [
+            {
+              "rows": [
+                [
+                  "ここに 荷物[にもつ]を 置[お]*いて* ください。",
+                  "ここに 荷物[にもつ]を 置[お]*かないで* ください。"
+                ],
+                [
+                  "ここに 入[はい]*って* ください。",
+                  "ここに 入[はい]*らないで* ください。"
+                ]
+              ]
+            }
+          ]
+        },
         "usage": [
           {
             "text": "Cũng dùng để động viên, an ủi.",
@@ -309,7 +348,14 @@
           "translation": {
             "en": "I have to study kanji every day.",
             "vi": "Ngày nào tôi cũng phải học chữ Hán."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "漢字[かんじ]",
+              "predicate": "勉強[べんきょう]しなければなりません"
+            }
+          ]
         },
         {
           "jp": "あした 早[はや]く 起[お]きなければなりません。",
@@ -341,7 +387,19 @@
           "translation": {
             "en": "You have to take off your shoes here.",
             "vi": "Ở đây phải cởi giày."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "ここ",
+              "predicate": "脱[ぬ]がなければなりません"
+            },
+            {
+              "role": "o-object",
+              "noun": "靴[くつ]",
+              "predicate": "脱[ぬ]がなければなりません"
+            }
+          ]
         }
       ],
       "guide": {
@@ -436,7 +494,13 @@
           "translation": {
             "en": "You don't have to hand in the report.",
             "vi": "Không cần nộp báo cáo cũng được."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "レポート"
+            }
+          ]
         },
         {
           "jp": "靴[くつ]を 脱[ぬ]がなくてもいいです。",
@@ -452,7 +516,14 @@
           "translation": {
             "en": "You don't have to take off your shoes.",
             "vi": "Không cần cởi giày cũng được."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "靴[くつ]",
+              "predicate": "脱[ぬ]がなくてもいいです"
+            }
+          ]
         },
         {
           "jp": "熱[ねつ]が ありませんから、 薬[くすり]を 飲[の]まなくてもいいです。",
@@ -468,7 +539,19 @@
           "translation": {
             "en": "You have no fever, so you don't need to take medicine.",
             "vi": "Vì không sốt nên không uống thuốc cũng được."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-exist",
+              "noun": "熱[ねつ]",
+              "predicate": "ありません"
+            },
+            {
+              "role": "o-object",
+              "noun": "薬[くすり]",
+              "predicate": "飲[の]まなくてもいいです"
+            }
+          ]
         }
       ],
       "guide": {
@@ -564,7 +647,13 @@
           "translation": {
             "en": "Did you bring your insurance card?",
             "vi": "Bạn có mang theo thẻ bảo hiểm không?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "保険証[ほけんしょう]"
+            }
+          ]
         },
         {
           "jp": "薬[くすり]は 食[た]べてから、飲[の]んでください。",
@@ -580,7 +669,13 @@
           "translation": {
             "en": "As for the medicine, please take it after eating.",
             "vi": "Thuốc thì hãy uống sau khi ăn."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "薬[くすり]"
+            }
+          ]
         },
         {
           "jp": "本[ほん]は あした 返[かえ]さなければなりません。",
@@ -596,7 +691,13 @@
           "translation": {
             "en": "As for the book, I have to return it tomorrow.",
             "vi": "Sách thì ngày mai tôi phải trả."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-object",
+              "noun": "本[ほん]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -689,7 +790,13 @@
           "translation": {
             "en": "The meeting will be over by five.",
             "vi": "Cuộc họp sẽ xong trước 5 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "会議[かいぎ]"
+            }
+          ]
         },
         {
           "jp": "土曜日[どようび]までに 本[ほん]を 返[かえ]してください。",
@@ -709,7 +816,14 @@
           "translation": {
             "en": "Please return the book by Saturday.",
             "vi": "Hãy trả sách chậm nhất là thứ Bảy."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "本[ほん]",
+              "predicate": "返[かえ]して"
+            }
+          ]
         },
         {
           "jp": "8 時[じ]までに 会社[かいしゃ]へ 行[い]かなければなりません。",
@@ -729,7 +843,14 @@
           "translation": {
             "en": "I have to be at the office by 8.",
             "vi": "Tôi phải đến công ty trước 8 giờ."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "会社[かいしゃ]",
+              "predicate": "行[い]かなければなりません"
+            }
+          ]
         }
       ],
       "guide": {

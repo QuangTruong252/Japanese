@@ -7,11 +7,6 @@ import { readVocabDraftRaw, subscribeVocabDraft } from '@/lib/vocab-draft';
 import { roadmapBridge } from '@/lib/roadmap-bridge';
 import { FreeDraftChoice, RoadmapBlocked, RoadmapLoading, useRoadmapGate, workQuery } from './RoadmapGate';
 
-/**
- * Cổng của trang từ vựng. Query đọc qua useSearchParams (đổi theo điều hướng trong cùng trang) và
- * Suspense giữ trang prerender tĩnh. Không có ?work thì luồng tự do như cũ; `?work=` rỗng hoặc lặp
- * và link sai không bao giờ mở luồng tự do.
- */
 export function VocabWorkEntry(props: Omit<VocabLearningFlowProps, 'roadmap'>) {
   return (
     <Suspense fallback={<RoadmapLoading />}>
@@ -32,7 +27,6 @@ function VocabWorkGate(props: Omit<VocabLearningFlowProps, 'roadmap'>) {
 
   if (gate.status === 'none') {
     const prefix = `vocab-${String(props.lessonNumber).padStart(2, '0')}-`;
-    // Chỉ nhận từ của đúng bài này; link sai thì bỏ qua và về bước chọn mặc định.
     const picked = (params.get('chon') ?? '').split(',').filter(id => id.startsWith(prefix));
     return <VocabLearningFlow {...props} initialPicked={picked} />;
   }

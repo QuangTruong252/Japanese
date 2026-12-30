@@ -50,7 +50,6 @@ function Rows({ rows }: { rows: [string, string][] }) {
   );
 }
 
-/** /lo-trinh/tuan-0: quét từ cốt lõi → bài kiểm tra → kết quả và việc ôn theo kết quả. Chỉ dùng dữ liệu thật. */
 export function Week0Route() {
   const env = useRoadmapEnv();
   const { plan, today } = env;
@@ -65,13 +64,11 @@ export function Week0Route() {
   const testId = state.test?.sessionId ?? null;
   const testSaved = useLiveQuery(() => (testId ? db.practiceSessions.get(testId) : undefined), [testId]);
 
-  // Phiên kiểm tra đã lưu thì chấm theo từng câu trong lịch sử trả lời của đúng phiên đó, một lần.
   useEffect(() => {
     const test = state.test;
     if (!test || state.result || !testSaved) return;
     void db.answerHistory.where('sessionId').equals(test.sessionId).toArray().then(rows => {
       const answers = rows.map(r => ({ questionId: r.questionId, targetId: r.targetId, lesson: r.lesson, isCorrect: r.isCorrect }));
-      // Phiên đã tạo chỉ chấm trên các từ đã quét, kể cả khi danh sách cốt lõi thay đổi.
       const core = Object.keys(state.ratings).sort().map(targetId => ({ targetId }));
       const result = scoreTest({
         core, ratings: state.ratings, groups: test.groups, answers, sessionId: test.sessionId, completedAt: testSaved.createdAt,

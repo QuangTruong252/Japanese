@@ -7,10 +7,6 @@ import { createLatest, hasClip, playClip, type ClipSource } from '@/lib/audio-cl
 import { hasJapaneseVoice, speak } from '@/lib/tts';
 import { cn } from '@/lib/utils';
 
-/**
- * Nút phát âm. `text` là chuỗi ĐỌC ĐƯỢC (kana hoặc đã stripFurigana), không phải notation thô.
- * Không có giọng ja-JP và không có mp3 thì ẩn hẳn nút — nút chết tệ hơn không có nút.
- */
 export function SpeakButton({
   text,
   label,
@@ -26,11 +22,8 @@ export function SpeakButton({
   visibleLabel?: string;
   iconClassName?: string;
   className?: string;
-  /** Cao độ của vai; bỏ trống thì giọng chuẩn. */
   pitch?: number;
-  /** Câu có mp3 tạo sẵn: phát mp3, thiếu hoặc lỗi thì đọc `text` bằng giọng trình duyệt. */
   clip?: { source: ClipSource; id: string };
-  /** Tốc độ đọc; bỏ trống thì tốc độ chuẩn. */
   rate?: number;
 }) {
   const [hasVoice, setHasVoice] = useState(false);

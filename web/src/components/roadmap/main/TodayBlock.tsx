@@ -18,43 +18,28 @@ import { BlockSkeleton, ErrorNotice, StatusMark, rowBox } from './shared';
 export type TodayBlockProps = {
   state: RoadmapState;
   today: Day;
-  /** Mẫu của hôm nay, để nhận ra ngày nghỉ. */
   template: DayTemplate | null;
-  /** Tuần chứa hôm nay, cho dải 7 ngày. */
   week: PlanWeek | null;
   onRetry: () => void;
-  /** Cha tự gọi resolveLaunch và launch, kèm nháp theo resumeKey. Khối này không biết route học. */
   onStart: (work: Work) => void;
   startingId?: string | null;
   startError?: Failure | null;
-  /** Việc đã dời: số lượng và ngày nhận (nếu biết). */
   moved?: { day: Day | null };
-  /** Tổng tồn chờ xếp (mọi ngày). */
   unplaced?: number;
-  /** Phần tồn là việc bắt buộc của chính hôm nay; chặn báo "xong" và ưu tiên lối học bù. */
   unplacedToday?: number;
   onRecover?: () => void;
   onBudget?: () => void;
-  /** Link ôn thêm khi còn thẻ đến hạn sau khi xong phần ôn của ngày. */
   extraReviewHref?: string;
-  /** Lối học tự do (Cách luyện, nháp khác, phần bài, ôn tự do) do trang chủ cung cấp. */
   freeStudy?: ReactNode;
-  /** Thêm dưới thẻ "Bắt đầu sau N ngày" (ôn theo kết quả). */
   beforeStart?: ReactNode;
-  /** Dưới "Việc hôm nay": hàng đợi ôn theo kết quả của tuần 1, không tính vào tiến độ. */
   afterWork?: ReactNode;
-  /** Việc tự xác nhận mà trang riêng làm được ngay: nút chính đi thẳng tới đó thay vì trang chi tiết việc. */
   directLink?: (work: Work) => { href: string; label: string } | null;
-  /** Khung thẻ chính do trang chủ cung cấp; không có thì dùng thẻ giấy thường. */
   frame?: (body: FrameBody) => ReactNode;
-  /** Việc chính trước ngày bắt đầu; chỉ hiện khi có khung. */
   beforeAction?: (lesson: FrameLesson) => BeforeAction;
-  /** Ngay dưới thẻ chính: phiên dở và việc khác của hôm nay. */
   afterMain?: ReactNode;
 };
 
 export type FrameLesson = { number: number; title: string };
-/** Dạng hàm khi nội dung cần biết bài đang học, thứ chỉ khung mới đọc. */
 export type FrameBody = ReactNode | ((lesson: FrameLesson) => ReactNode);
 
 const ctaCls = cn(buttonVariants({ size: 'quiz' }), 'w-full max-w-160');
@@ -182,10 +167,7 @@ export function TodayBlock(props: TodayBlockProps) {
   const rows = visibleWork(works, main?.id ?? null, 3, more);
   const { done, total } = dayProgress(works);
   const hidden = works.length - rows.length;
-  // Tồn của hôm nay đã nằm trong thẻ chính; hàng phụ chỉ đếm tồn các ngày khác.
   const otherUnplaced = Math.max(0, (props.unplaced ?? 0) - (props.unplacedToday ?? 0));
-  // Số thẻ đến hạn vượt lô đã giao luôn hiện riêng, không cộng vào mẫu số. Chỉ thành lối vào ôn tự do khi lô
-  // đã giao xong, vì mở sớm sẽ chọn lại chính các thẻ còn dở trong lô.
   const { count: extra, href: extraHref } = extraReview(works, snapshot?.outstandingDue ?? 0, props.extraReviewHref);
 
   return (
@@ -198,7 +180,6 @@ export function TodayBlock(props: TodayBlockProps) {
 
       {view.kind === 'before' && (
         <div>
-          {/* Chỉ một dòng phụ: việc của hôm nay đứng trước, không bị thẻ lớn chen giữa. */}
           <p className="text-sm text-muted-foreground">
             {noBreak('Lộ trình bắt đầu sau ' + view.days + ' ngày')}
             {' · '}

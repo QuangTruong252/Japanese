@@ -15,7 +15,7 @@
         "jp": "この テストは 簡単[かんたん]でした。",
         "kana": "この テストは かんたんでした。",
         "translation": {
-          "vi": "Bài kiểm tra này dễ."
+          "vi": "Bài kiểm tra vừa rồi dễ."
         }
       },
       "hanviet": "GIẢN ĐƠN",
@@ -95,7 +95,7 @@
       "kana": "はやい",
       "meaning": {
         "en": "fast, early",
-        "vi": "sớm, nhanh"
+        "vi": "nhanh, sớm"
       },
       "type": "adjective-i",
       "example": {
@@ -116,6 +116,9 @@
         "alt": {
           "vi": "Chú thỏ đang chạy rất nhanh."
         }
+      },
+      "notes": {
+        "vi": "速[はや]い là nhanh (xe, tàu). 早[はや]い là sớm (giờ giấc)."
       }
     },
     {
@@ -241,7 +244,7 @@
       "word": "涼[すず]しい",
       "kana": "すずしい",
       "meaning": {
-        "en": "fresh",
+        "en": "cool (weather), refreshing",
         "vi": "mát mẻ (thời tiết)"
       },
       "type": "adjective-i",
@@ -1102,7 +1105,7 @@
       "kana": "もみじ",
       "meaning": {
         "en": "maple, autumn leaves",
-        "vi": "lá đỏ phong mùa thu"
+        "vi": "lá phong đỏ mùa thu"
       },
       "type": "noun",
       "example": {

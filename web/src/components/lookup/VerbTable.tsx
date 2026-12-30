@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, useEffect, useRef, type ReactNode } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Search, X, FilterX, ChevronDown, ChevronRight } from 'lucide-react';
 import type { VerbItem } from '@/types/lookup';
 import { filterVerbs } from '@/lib/lookup';
@@ -23,7 +23,6 @@ function verbForms(v: VerbItem) {
   ];
 }
 
-/** Chi tiết một động từ ở trang phải của sách mở (PC): 5 thể, mỗi thể có nút đọc. */
 function VerbPanel({ verb }: { verb: VerbItem }) {
   const { mainVerb, collocation } = splitCollocation(verb.verb);
   return (
@@ -63,7 +62,6 @@ function VerbPanel({ verb }: { verb: VerbItem }) {
   );
 }
 
-/** Tách cụm đi kèm ở cuối chuỗi, ví dụ `会[あ]います[ともだちに〜]`. */
 function splitCollocation(verb: string) {
   const match = verb.match(/\[([^\]]*〜)\]$/);
   return {
@@ -74,12 +72,10 @@ function splitCollocation(verb: string) {
 
 interface VerbTableProps {
   verbs: VerbItem[];
-  /** Đầu trang (tiêu đề) nằm trong trang trái của sách mở. */
   header: ReactNode;
 }
 
 export function VerbTable({ verbs, header }: VerbTableProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   const paramQuery = searchParams.get('q') ?? '';
@@ -94,12 +90,10 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
     paramLesson ? Number(paramLesson) : null
   );
 
-  // Hàng được chọn: tablet mở rộng tại chỗ, PC hiện ở trang phải (chưa chọn thì PC lấy hàng đầu)
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const firstMatchDesktopRef = useRef<HTMLLIElement | null>(null);
   const firstMatchMobileRef = useRef<HTMLElement | null>(null);
 
-  // Cập nhật URL Search Params
   const updateUrl = (newQuery: string, newGroup: number | null, newLesson: number | null) => {
     const params = new URLSearchParams();
     if (newQuery.trim()) params.set('q', newQuery.trim());
@@ -107,7 +101,7 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
     if (newLesson !== null) params.set('bai', String(newLesson));
 
     const str = params.toString();
-    router.replace(str ? `?${str}` : window.location.pathname, { scroll: false });
+    window.history.replaceState(null, '', str ? `?${str}` : window.location.pathname);
   };
 
   const handleQueryChange = (val: string) => {
@@ -133,7 +127,6 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
     updateUrl('', null, null);
   };
 
-  // Lọc danh sách động từ
   const filteredVerbs = useMemo(() => {
     return filterVerbs(verbs, {
       group: selectedGroup,
@@ -142,7 +135,6 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
     });
   }, [verbs, selectedGroup, selectedLesson, query]);
 
-  // Cuộn tới kết quả khớp đầu tiên nếu có paramQuery
   useEffect(() => {
     if (query.trim()) {
       if (typeof window !== 'undefined' && window.innerWidth < 768 && firstMatchMobileRef.current) {
@@ -242,7 +234,6 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
         </div>
       ) : (
         <>
-          {/* Mobile (<md): thẻ giấy, nghĩa thấy ngay, không cuộn ngang */}
           <div className="space-y-3 md:hidden" aria-label="Danh sách động từ">
             {filteredVerbs.map((v, idx) => {
               const isFirstMatch = query.trim() !== '' && idx === 0;
@@ -291,7 +282,6 @@ export function VerbTable({ verbs, header }: VerbTableProps) {
             })}
           </div>
 
-          {/* Từ md: danh sách dày; tablet mở rộng hàng tại chỗ, PC chọn hàng để xem ở trang phải */}
           <ul aria-label="Danh sách động từ" className="hidden divide-y divide-border border-y border-border md:block">
             {filteredVerbs.map((v, idx) => {
               const isFirstMatch = query.trim() !== '' && idx === 0;

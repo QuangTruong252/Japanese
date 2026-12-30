@@ -32,6 +32,16 @@ test('parseFurigana tách kanji + ruby và giữ nguyên phần thuần', () => 
   assert.deepEqual(parseFurigana(''), []);
 });
 
+test('số có cách đọc riêng nhận furigana cho cả số, số thường thì không', () => {
+  assert.deepEqual(parseFurigana('2人[ふたり]'), [{ base: '2人', ruby: 'ふたり' }]);
+  assert.deepEqual(parseFurigana('2 人[ふたり]'), [{ base: '2人', ruby: 'ふたり' }]);
+  assert.deepEqual(parseFurigana('14日[じゅうよっか]'), [{ base: '14日', ruby: 'じゅうよっか' }]);
+  assert.deepEqual(parseFurigana('3人[にん]'), [{ base: '3' }, { base: '人', ruby: 'にん' }]);
+  assert.deepEqual(parseFurigana('15日[にち]'), [{ base: '15' }, { base: '日', ruby: 'にち' }]);
+  assert.equal(toKanaSentence('学生[がくせい]が 2人[ふたり] います。'), 'がくせいが ふたり います。');
+  assert.equal(stripFurigana('1日[ついたち]'), '1日');
+});
+
 test('parseFurigana đổi ngoặc tùy chọn ở phần thuần, giữ furigana', () => {
   assert.deepEqual(parseFurigana('どこ[へ]も'), [{ base: 'どこ(へ)も' }]);
   assert.deepEqual(parseFurigana('[どうも]ありがとう[ございます]'), [{ base: '(どうも)ありがとう(ございます)' }]);
@@ -55,7 +65,6 @@ test('toKanaSentence: chuyển notation furigana thành kana thuần', () => {
     toKanaSentence('私[わたし]は 会社員[かいしゃいん]です。'),
     'わたしは かいしゃいんです。'
   );
-  // Câu không có kanji giữ nguyên
   assert.equal(toKanaSentence('これは ほんです。'), 'これは ほんです。');
 });
 
@@ -64,7 +73,6 @@ test('listening: chuỗi người học gõ khớp đáp án kana, KHÔNG khớp
   const typed = normalizeJapaneseInput('わたしはかいしゃいんです');
 
   assert.equal(normalizeJapaneseInput(toKanaSentence(jp)), typed);
-  // Hồi quy: đáp án dạng kanji (bản cài cũ) luôn chấm sai câu trả lời đúng
   assert.notEqual(normalizeJapaneseInput(stripFurigana(jp)), typed);
 });
 
@@ -76,13 +84,10 @@ test('containsKanji: phát hiện câu còn thiếu cách đọc', () => {
 test('normalizeJapaneseInput: bỏ dấu câu ở cả hai vế', () => {
   assert.equal(normalizeJapaneseInput('わたしは、がくせいです。'), 'わたしはがくせいです');
   assert.equal(normalizeJapaneseInput('「はい」'), 'はい');
-  // Không nới lỏng sai kana
   assert.notEqual(normalizeJapaneseInput('がくせい'), normalizeJapaneseInput('がくせえ'));
 });
 
 test('toTypedKana chuyển romaji khi gõ, giữ phụ âm chưa đủ cặp', () => {
-  // Ca hồi quy: ô nhập controlled từng dùng wanakana.bind() nên state đọng ở "h"
-  // trong khi DOM hiện "は" — bài gõ đúng vẫn bị chấm sai.
   assert.equal(toTypedKana('h'), 'h');
   assert.equal(toTypedKana('ha'), 'は');
   assert.equal(toTypedKana('wo'), 'を');
@@ -118,7 +123,6 @@ test('groupFuriganaWords gom segment theo dấu cách của dữ liệu (luật 
     [{ base: '会社', ruby: 'かいしゃ' }, { base: 'へ' }],
     [{ base: '行', ruby: 'い' }, { base: 'きます。' }],
   ]);
-  // Sai trước đây: "行き / ます。" bị tách; nay 行[い]きます。 luôn là một cụm.
   assert.equal(groupFuriganaWords('行[い]きます。').length, 1);
   assert.deepEqual(groupFuriganaWords('食[た]べます'), [[{ base: '食', ruby: 'た' }, { base: 'べます' }]]);
   assert.deepEqual(groupFuriganaWords('  はい  そうです '), [[{ base: 'はい' }], [{ base: 'そうです' }]]);
@@ -130,7 +134,6 @@ test('maxFuriganaWordEm: cụm dài nhất, furigana rộng hơn chữ gốc th�
   const close = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
   close(maxFuriganaWordEm('あなた'), 3);
   close(maxFuriganaWordEm('私[わたし]'), 3 * 0.93);
-  // Dấu cách tách cụm: "どうぞよろしくお" (8) dài hơn "願[ねが]いします" (2×0.93 + 4)
   close(maxFuriganaWordEm('どうぞよろしくお 願[ねが]いします'), 8);
   close(maxFuriganaWordEm(''), 0);
 });
@@ -142,9 +145,14 @@ test('splitAfterPunctuation: cụm tách sau dấu câu, giữ chữ gốc với
     [[{ base: 'ありません。' }]],
     [[{ base: 'ベトナム' }, { base: '人', ruby: 'じん' }, { base: 'です。' }]],
   ]);
-  // Dấu câu cuối một mảnh nhưng cụm còn chữ sau (mảnh có furigana liền sau) vẫn ngắt; ngoặc đóng đi theo dấu câu.
   assert.deepEqual(splitAfterPunctuation([{ base: 'はい。」' }, { base: '東京', ruby: 'とうきょう' }]), [[{ base: 'はい。」' }], [{ base: '東京', ruby: 'とうきょう' }]]);
   assert.deepEqual(splitAfterPunctuation([{ base: 'あ、い。う' }]), [[{ base: 'あ、' }], [{ base: 'い。' }], [{ base: 'う' }]]);
   assert.deepEqual(splitAfterPunctuation([{ base: 'です。' }]), [[{ base: 'です。' }]]);
   assert.deepEqual(splitAfterPunctuation([]), []);
+});
+
+test('normalizeJapaneseInput: dấu ba chấm gõ hay không, kiểu nào cũng được; dấu chấm đơn giữ nguyên', () => {
+  const plain = normalizeJapaneseInput('いいえまだ');
+  for (const input of ['いいえ…まだ', 'いいえ‥まだ', 'いいえ...まだ', 'いいえ。。。まだ', 'いいえまだ']) assert.equal(normalizeJapaneseInput(input), plain);
+  assert.notEqual(normalizeJapaneseInput('3.5'), normalizeJapaneseInput('35'));
 });

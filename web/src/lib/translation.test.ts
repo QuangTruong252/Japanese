@@ -1,36 +1,36 @@
 import test from 'node:test';
+import { ALL } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
-import { TRANSLATION_SENTENCES } from './translation-data.ts';
 import { availableTranslationSentences, isTranslationMatch, keywordChecks, normalizeVietnamese, selectTranslationItems, translationHint, translationSentence } from './translation.ts';
 import { LAST_LESSON } from './lesson-range.ts';
 
-const bread = translationSentence('g-l06-o-transitivo-0')!; // パンを 食[た]べます。 / Tôi ăn bánh mì.
-const santos = translationSentence('g-l01-ja-arimasen-0')!; // サントスさんは 学生[がくせい]じゃありません。 / Anh Santos không phải là sinh viên.
+const bread = translationSentence('g-l06-o-transitivo-0', ALL.translation.items)!;
+const santos = translationSentence('g-l01-ja-arimasen-0', ALL.translation.items)!;
 const lcg = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 
 test('selection stays inside the learned range, never repeats, and clamps to the pool', () => {
   for (const scope of [1, 6, 25]) {
-    const pool = availableTranslationSentences(scope);
+    const pool = availableTranslationSentences(scope, ALL.translation.items);
     assert.ok(pool.every((s) => s.minimumLesson <= scope));
-    const items = selectTranslationItems(scope, 'jp-vi', 'all', lcg(scope));
+    const items = selectTranslationItems(scope, 'jp-vi', 'all', ALL.translation.items, lcg(scope));
     assert.equal(items.length, pool.length);
     assert.equal(new Set(items.map((i) => i.id)).size, items.length);
   }
-  assert.equal(selectTranslationItems(6, 'jp-vi', 10, lcg(1)).length, 10);
-  assert.equal(selectTranslationItems(1, 'vi-jp', 20, lcg(1)).length, 20);
-  assert.equal(selectTranslationItems(1, 'jp-vi', 20_000, lcg(1)).length, availableTranslationSentences(1).length);
-  assert.deepEqual(selectTranslationItems(0, 'jp-vi', 5), []);
-  assert.deepEqual(selectTranslationItems(LAST_LESSON + 1, 'jp-vi', 5), []);
-  assert.ok(selectTranslationItems(1, 'jp-vi', 10, lcg(1)).every((i) => translationSentence(i.id)!.minimumLesson === 1));
+  assert.equal(selectTranslationItems(6, 'jp-vi', 10, ALL.translation.items, lcg(1)).length, 10);
+  assert.equal(selectTranslationItems(1, 'vi-jp', 20, ALL.translation.items, lcg(1)).length, 20);
+  assert.equal(selectTranslationItems(1, 'jp-vi', 20_000, ALL.translation.items, lcg(1)).length, availableTranslationSentences(1, ALL.translation.items).length);
+  assert.deepEqual(selectTranslationItems(0, 'jp-vi', 5, ALL.translation.items), []);
+  assert.deepEqual(selectTranslationItems(LAST_LESSON + 1, 'jp-vi', 5, ALL.translation.items), []);
+  assert.ok(selectTranslationItems(1, 'jp-vi', 10, ALL.translation.items, lcg(1)).every((i) => translationSentence(i.id, ALL.translation.items)!.minimumLesson === 1));
 });
 
 test('single direction keeps one direction; mixed splits about half and uses each source once', () => {
-  assert.ok(selectTranslationItems(10, 'vi-jp', 10, lcg(3)).every((i) => i.direction === 'vi-jp'));
-  const mixed = selectTranslationItems(10, 'mixed', 11, lcg(3));
+  assert.ok(selectTranslationItems(10, 'vi-jp', 10, ALL.translation.items, lcg(3)).every((i) => i.direction === 'vi-jp'));
+  const mixed = selectTranslationItems(10, 'mixed', 11, ALL.translation.items, lcg(3));
   assert.equal(new Set(mixed.map((i) => i.id)).size, 11);
   const viJp = mixed.filter((i) => i.direction === 'vi-jp').length;
   assert.ok(viJp === 5 || viJp === 6);
-  assert.notDeepEqual(selectTranslationItems(10, 'mixed', 10, lcg(3)).map((i) => i.id), selectTranslationItems(10, 'mixed', 10, lcg(4)).map((i) => i.id));
+  assert.notDeepEqual(selectTranslationItems(10, 'mixed', 10, ALL.translation.items, lcg(3)).map((i) => i.id), selectTranslationItems(10, 'mixed', 10, ALL.translation.items, lcg(4)).map((i) => i.id));
 });
 
 test('jp→vi grading ignores NFC form, case, edge punctuation and spacing but keeps tone marks', () => {
@@ -67,8 +67,7 @@ test('key ideas: jp→vi matches case-insensitively on whole words, vi→jp acce
   assert.deepEqual(keywordChecks('パンを たべます', bread, 'vi-jp').map((k) => k.hit), [true, true]);
   assert.deepEqual(keywordChecks('パンを食べます', bread, 'vi-jp').map((k) => k.hit), [true, true]);
   assert.deepEqual(keywordChecks('', bread, 'vi-jp').map((k) => k.hit), [false, false]);
-  // て chỉ là đuôi của あるいて, không phải "tay"; viết chữ Hán 手 thì vẫn ✓.
-  const hand = translationSentence('v-l07-te')!;
+  const hand = translationSentence('v-l07-te', ALL.translation.items)!;
   assert.deepEqual(keywordChecks('えきから あるいて かえります。', hand, 'vi-jp').map((k) => k.hit), hand.keywords.map(() => false));
   assert.equal(keywordChecks('手を あらいます。', hand, 'vi-jp')[0]!.hit, true);
 });
@@ -81,7 +80,7 @@ test('key ideas skip keywords that lack the direction field; sentences without k
   assert.deepEqual(translationHint(noVi, 'vi-jp'), { jp: 'パン' });
   assert.deepEqual(translationHint(bread, 'vi-jp'), { jp: 'パン', vi: 'bánh mì' });
   assert.deepEqual(translationHint(bread, 'jp-vi'), { vi: 'bánh mì' });
-  const none = TRANSLATION_SENTENCES.find((s) => !s.keywords.length)!;
+  const none = ALL.translation.items.find((s) => !s.keywords.length)!;
   assert.equal(translationHint(none, 'jp-vi'), null);
   assert.equal(translationHint(none, 'vi-jp'), null);
   assert.deepEqual(keywordChecks('x', none, 'jp-vi'), []);

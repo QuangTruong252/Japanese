@@ -39,7 +39,14 @@
           "translation": {
             "en": "Are you going to Tokyo tomorrow? — Yes, I am.",
             "vi": "Mai cậu đi Tokyo à? — Ừ, đi."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "東京[とうきょう]",
+              "predicate": "行[い]く"
+            }
+          ]
         },
         {
           "jp": "きのう 何[なに] した？…うちで 本[ほん]を 読[よ]んだ。",
@@ -54,7 +61,14 @@
           "translation": {
             "en": "What did you do yesterday? — I read at home.",
             "vi": "Hôm qua cậu làm gì? — Tớ đọc sách ở nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "本[ほん]",
+              "predicate": "読[よ]んだ"
+            }
+          ]
         },
         {
           "jp": "きょうは 忙[いそが]しい？…ううん、 忙[いそが]しくない。",
@@ -69,7 +83,13 @@
           "translation": {
             "en": "Are you busy today? — No, I'm not.",
             "vi": "Hôm nay cậu bận không? — Không, không bận."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "きょう"
+            }
+          ]
         }
       ],
       "guide": {
@@ -389,7 +409,7 @@
         },
         "usage": [
           {
-            "text": "Không bỏ に, で, から, まで, と, vì bỏ đi thì khó hiểu."
+            "text": "Giữ で, から, まで, と và に chỉ giờ, vì bỏ đi thì khó hiểu. に chỉ nơi đến thì bỏ được như へ."
           },
           {
             "text": "Hỏi với danh từ và tính từ đuôi な thì bỏ luôn だ.",

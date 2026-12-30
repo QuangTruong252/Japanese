@@ -48,7 +48,14 @@
           "translation": {
             "en": "I eat bread.",
             "vi": "Tôi ăn bánh mì."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "パン",
+              "predicate": "食[た]べます"
+            }
+          ]
         },
         {
           "jp": "写真[しゃしん]を 撮[と]ります。",
@@ -68,7 +75,14 @@
           "translation": {
             "en": "I take photos.",
             "vi": "Tôi chụp ảnh."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "写真[しゃしん]",
+              "predicate": "撮[と]ります"
+            }
+          ]
         },
         {
           "jp": "毎朝[まいあさ] 新聞[しんぶん]を 読[よ]みます。",
@@ -88,7 +102,14 @@
           "translation": {
             "en": "I read the newspaper every morning.",
             "vi": "Mỗi sáng tôi đọc báo."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "新聞[しんぶん]",
+              "predicate": "読[よ]みます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -118,6 +139,13 @@
             "example": {
               "jp": "けさ 何[なに]も 食[た]べませんでした。",
               "vi": "Sáng nay tôi không ăn gì cả."
+            }
+          },
+          {
+            "text": "会[あ]います là \"gặp ai\", nhưng người mình gặp đi với に, không đi với を.",
+            "compare": {
+              "right": "友達[ともだち]に 会[あ]います。",
+              "wrong": "友達[ともだち]を 会[あ]います。"
             }
           }
         ]
@@ -165,7 +193,14 @@
           "translation": {
             "en": "I play tennis.",
             "vi": "Tôi chơi quần vợt."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "テニス",
+              "predicate": "します"
+            }
+          ]
         },
         {
           "jp": "宿題[しゅくだい]を します。",
@@ -184,7 +219,14 @@
           "translation": {
             "en": "I do my homework.",
             "vi": "Tôi làm bài tập về nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "宿題[しゅくだい]",
+              "predicate": "します"
+            }
+          ]
         },
         {
           "jp": "日曜日[にちようび] 友達[ともだち]と サッカーを します。",
@@ -200,7 +242,19 @@
           "translation": {
             "en": "I play soccer with my friends on Sunday.",
             "vi": "Chủ nhật tôi đá bóng với bạn."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-with",
+              "noun": "友達[ともだち]",
+              "predicate": "します"
+            },
+            {
+              "role": "o-object",
+              "noun": "サッカー",
+              "predicate": "します"
+            }
+          ]
         }
       ],
       "guide": {
@@ -287,7 +341,19 @@
           "translation": {
             "en": "What are you doing on Monday? — I'm going to Tokyo.",
             "vi": "Thứ Hai bạn làm gì? — Tôi đi Tokyo."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "何[なに]",
+              "predicate": "します"
+            },
+            {
+              "role": "e-direction",
+              "noun": "東京[とうきょう]",
+              "predicate": "行[い]きます"
+            }
+          ]
         },
         {
           "jp": "きのう 何[なに]を しましたか。…うちで ビデオを 見[み]ました。",
@@ -299,7 +365,19 @@
           "translation": {
             "en": "What did you do yesterday? — I watched a video at home.",
             "vi": "Hôm qua bạn làm gì? — Tôi xem video ở nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "何[なに]",
+              "predicate": "しました"
+            },
+            {
+              "role": "o-object",
+              "noun": "ビデオ",
+              "predicate": "見[み]ました"
+            }
+          ]
         },
         {
           "jp": "あしたの 晩[ばん] 何[なに]を しますか。…レポートを 書[か]きます。",
@@ -311,7 +389,23 @@
           "translation": {
             "en": "What will you do tomorrow night? — I'll write a report.",
             "vi": "Tối mai bạn làm gì? — Tôi viết báo cáo."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "あした"
+            },
+            {
+              "role": "o-object",
+              "noun": "何[なに]",
+              "predicate": "します"
+            },
+            {
+              "role": "o-object",
+              "noun": "レポート",
+              "predicate": "書[か]きます"
+            }
+          ]
         }
       ],
       "guide": {
@@ -338,6 +432,13 @@
             "example": {
               "jp": "あしたは 何[なに]を しますか。",
               "vi": "Còn ngày mai thì bạn làm gì?"
+            }
+          },
+          {
+            "text": "Trả lời là đi đâu, về đâu thì nơi đến vẫn đi với へ, dù câu hỏi dùng を.",
+            "compare": {
+              "right": "来月[らいげつ] 何[なに]を しますか。…国[くに]へ 帰[かえ]ります。",
+              "wrong": "来月[らいげつ] 何[なに]を しますか。…国[くに]を 帰[かえ]ります。"
             }
           }
         ]
@@ -375,7 +476,13 @@
           "translation": {
             "en": "What is that?",
             "vi": "Đó là cái gì vậy?"
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "それ"
+            }
+          ]
         },
         {
           "jp": "何[なに]を 買[か]いますか。",
@@ -387,7 +494,14 @@
           "translation": {
             "en": "What are you going to buy?",
             "vi": "Bạn mua gì?"
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "何[なに]",
+              "predicate": "買[か]います"
+            }
+          ]
         },
         {
           "jp": "何[なん]時[じ]に 起[お]きますか。",
@@ -399,7 +513,13 @@
           "translation": {
             "en": "What time do you get up?",
             "vi": "Bạn dậy lúc mấy giờ?"
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "何[なん]時[じ]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -497,7 +617,19 @@
           "translation": {
             "en": "I buy the newspaper at the station.",
             "vi": "Tôi mua báo ở nhà ga."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "駅[えき]",
+              "predicate": "買[か]います"
+            },
+            {
+              "role": "o-object",
+              "noun": "新聞[しんぶん]",
+              "predicate": "買[か]います"
+            }
+          ]
         },
         {
           "jp": "図書館[としょかん]で 本[ほん]を 読[よ]みます。",
@@ -517,7 +649,19 @@
           "translation": {
             "en": "I read books at the library.",
             "vi": "Tôi đọc sách ở thư viện."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "図書館[としょかん]",
+              "predicate": "読[よ]みます"
+            },
+            {
+              "role": "o-object",
+              "noun": "本[ほん]",
+              "predicate": "読[よ]みます"
+            }
+          ]
         },
         {
           "jp": "食堂[しょくどう]で 昼[ひる]ごはんを 食[た]べました。",
@@ -537,7 +681,14 @@
           "translation": {
             "en": "I had lunch at the cafeteria.",
             "vi": "Tôi đã ăn trưa ở nhà ăn."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "食堂[しょくどう]",
+              "predicate": "食[た]べました"
+            }
+          ]
         }
       ],
       "guide": {
@@ -566,7 +717,7 @@
         },
         "usage": [
           {
-            "text": "Với 行[い]きます, 来[き]ます, 帰[かえ]ります thì dùng へ, không dùng で.",
+            "text": "Nơi mình đi tới thì dùng へ, không dùng で.",
             "compare": {
               "right": "学校[がっこう]へ 行[い]きます。",
               "wrong": "学校[がっこう]で 行[い]きます。"
@@ -581,6 +732,13 @@
           },
           {
             "text": "で ở bài 5 đi với tên xe, nghĩa là \"bằng\". Nhìn từ đứng trước là phân biệt được."
+          },
+          {
+            "text": "Thư viện là nơi đọc nên đi với で. Sách là thứ được đọc nên đi với を.",
+            "compare": {
+              "right": "図書館[としょかん]で 本[ほん]を 読[よ]みます。",
+              "wrong": "図書館[としょかん]を 本[ほん]を 読[よ]みます。"
+            }
           }
         ]
       },
@@ -624,7 +782,14 @@
           "translation": {
             "en": "Shall we have a beer together? — Yes, good idea.",
             "vi": "Bạn uống bia cùng tôi không? — Vâng, hay đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "ビール",
+              "predicate": "飲[の]みませんか"
+            }
+          ]
         },
         {
           "jp": "いっしょに 京都[きょうと]へ 行[い]きませんか。…ええ、いいですね。",
@@ -640,7 +805,14 @@
           "translation": {
             "en": "Would you like to go to Kyoto together? — Yes, that sounds good.",
             "vi": "Bạn đi Kyoto cùng tôi không? — Ừ, hay đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "e-direction",
+              "noun": "京都[きょうと]",
+              "predicate": "行[い]きませんか"
+            }
+          ]
         },
         {
           "jp": "土曜日[どようび] 映画[えいが]を 見[み]ませんか。…すみません、 土曜日[どようび]は 働[はたら]きます。",
@@ -656,7 +828,18 @@
           "translation": {
             "en": "Shall we see a movie on Saturday? — Sorry, I work on Saturday.",
             "vi": "Thứ Bảy đi xem phim không? — Xin lỗi, thứ Bảy tôi đi làm."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "映画[えいが]",
+              "predicate": "見[み]ませんか"
+            },
+            {
+              "role": "wa-setting",
+              "noun": "土曜日[どようび]"
+            }
+          ]
         }
       ],
       "guide": {
@@ -723,7 +906,18 @@
           "translation": {
             "en": "Let's meet at ten at the station.",
             "vi": "10 giờ mình gặp nhau ở ga nhé."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "10 時[じ]"
+            },
+            {
+              "role": "de-place",
+              "noun": "駅[えき]",
+              "predicate": "会[あ]いましょう"
+            }
+          ]
         },
         {
           "jp": "いっしょに 昼[ひる]ごはんを 食[た]べましょう。",
@@ -838,7 +1032,14 @@
           "translation": {
             "en": "Shall we go and see the cherry blossom? — Cherry blossom? What a good idea!",
             "vi": "Mình đi ngắm hoa anh đào không? — Ngắm hoa à? Hay đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "お 花見[はなみ]",
+              "predicate": "しませんか"
+            }
+          ]
         },
         {
           "jp": "土曜日[どようび] テニスを しませんか。…土曜日[どようび]ですか。 いいですね。",
@@ -854,7 +1055,14 @@
           "translation": {
             "en": "How about tennis on Saturday? — Saturday? Sounds good.",
             "vi": "Thứ Bảy chơi quần vợt không? — Thứ Bảy à? Được đấy."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "テニス",
+              "predicate": "しませんか"
+            }
+          ]
         },
         {
           "jp": "すみません、 銀行[ぎんこう]は どこですか。…銀行[ぎんこう]ですか。 あそこです。",
@@ -870,7 +1078,13 @@
           "translation": {
             "en": "Excuse me, where is the bank? — The bank? It's over there.",
             "vi": "Xin lỗi, ngân hàng ở đâu ạ? — Ngân hàng à? Ở đằng kia."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "銀行[ぎんこう]"
+            }
+          ]
         }
       ],
       "guide": {

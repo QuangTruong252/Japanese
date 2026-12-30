@@ -1,0 +1,335 @@
+{
+  "name": "n4-vocab-more-reuse",
+  "jobs": [
+    {
+      "reuse": "vocab/cat-beside-box-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-26.json",
+        "id": "yoko"
+      },
+      "alt": {
+        "vi": "Con mèo ngồi cạnh chiếc hộp."
+      }
+    },
+    {
+      "reuse": "vocab/daily-life-room-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-30.json",
+        "id": "seikatsusuru"
+      },
+      "alt": {
+        "vi": "Căn phòng sinh hoạt hằng ngày."
+      }
+    },
+    {
+      "reuse": "vocab/parent-with-child-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-31.json",
+        "id": "okosan"
+      },
+      "alt": {
+        "vi": "Bố mẹ và con nhỏ."
+      }
+    },
+    {
+      "reuse": "vocab/night-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-32.json",
+        "id": "kon-ya"
+      },
+      "alt": {
+        "vi": "Trời đêm."
+      }
+    },
+    {
+      "reuse": "vocab/dangerous-road-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "kiken"
+      },
+      "alt": {
+        "vi": "Đoạn đường nguy hiểm."
+      }
+    },
+    {
+      "reuse": "vocab/deadline-calendar-arrow-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-33.json",
+        "id": "shimekiri"
+      },
+      "alt": {
+        "vi": "Lịch có mũi tên chỉ hạn chót."
+      }
+    },
+    {
+      "reuse": "vocab/mark-with-circle-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "maru"
+      },
+      "alt": {
+        "vi": "Dấu khoanh tròn."
+      }
+    },
+    {
+      "reuse": "vocab/open-door-opportunity-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-35.json",
+        "id": "kikai"
+      },
+      "alt": {
+        "vi": "Cánh cửa mở ra cơ hội."
+      }
+    },
+    {
+      "reuse": "vocab/shop-clerk-assisting-customer-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+        "id": "okyakusama"
+      },
+      "alt": {
+        "vi": "Nhân viên tiếp khách ở cửa hàng."
+      }
+    },
+    {
+      "reuse": "vocab/distance-far-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-36.json",
+        "id": "tooku"
+      },
+      "alt": {
+        "vi": "Nơi ở đằng xa."
+      }
+    },
+    {
+      "reuse": "vocab/age-candles-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "nenrei"
+      },
+      "alt": {
+        "vi": "Nến sinh nhật chỉ tuổi."
+      }
+    },
+    {
+      "reuse": "vocab/large-bag-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "ookina"
+      },
+      "alt": {
+        "vi": "Chiếc túi to."
+      }
+    },
+    {
+      "reuse": "vocab/small-bag-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "chiisana"
+      },
+      "alt": {
+        "vi": "Chiếc túi nhỏ."
+      }
+    },
+    {
+      "reuse": "vocab/kind-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-38.json",
+        "id": "yasashii"
+      },
+      "alt": {
+        "vi": "Người tốt bụng giúp người khác."
+      }
+    },
+    {
+      "reuse": "vocab/measuring-height-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "takasa"
+      },
+      "alt": {
+        "vi": "Đo chiều cao."
+      }
+    },
+    {
+      "reuse": "vocab/man-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-40.json",
+        "id": "otoko"
+      },
+      "alt": {
+        "vi": "Người đàn ông."
+      }
+    },
+    {
+      "reuse": "vocab/apartment-flat-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "apaato"
+      },
+      "alt": {
+        "vi": "Khu căn hộ."
+      }
+    },
+    {
+      "reuse": "vocab/asking-why-rainbow-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-42.json",
+        "id": "naze"
+      },
+      "alt": {
+        "vi": "Hỏi tại sao."
+      }
+    },
+    {
+      "reuse": "vocab/reason-cause-arrow-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-43.json",
+        "id": "riyuu"
+      },
+      "alt": {
+        "vi": "Lý do dẫn tới kết quả."
+      }
+    },
+    {
+      "reuse": "vocab/short-hair-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-44.json",
+        "id": "shooto"
+      },
+      "alt": {
+        "vi": "Kiểu tóc ngắn."
+      }
+    },
+    {
+      "reuse": "vocab/arriving-home-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "kaette-kuru"
+      },
+      "alt": {
+        "vi": "Về đến nhà."
+      }
+    },
+    {
+      "reuse": "vocab/cause-and-effect-fever-clinic-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-46.json",
+        "id": "gen-in"
+      },
+      "alt": {
+        "vi": "Nguyên nhân và kết quả."
+      }
+    },
+    {
+      "reuse": "vocab/woman-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "josei"
+      },
+      "alt": {
+        "vi": "Người phụ nữ."
+      }
+    },
+    {
+      "reuse": "vocab/man-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-47.json",
+        "id": "dansei"
+      },
+      "alt": {
+        "vi": "Người đàn ông."
+      }
+    },
+    {
+      "reuse": "vocab/wife-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "okusama"
+      },
+      "alt": {
+        "vi": "Người vợ."
+      }
+    },
+    {
+      "reuse": "vocab/large-crowd-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-39.json",
+        "id": "oozei-people"
+      },
+      "alt": {
+        "vi": "Rất đông người đứng chen nhau."
+      }
+    },
+    {
+      "reuse": "vocab/grandparents-with-grandchild-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "omagosan"
+      },
+      "alt": {
+        "vi": "Ông bà vui vẻ bên đứa cháu nhỏ."
+      }
+    },
+    {
+      "reuse": "vocab/parents-and-son-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "musuko-san"
+      },
+      "alt": {
+        "vi": "Bố mẹ đứng sau cậu con trai."
+      }
+    },
+    {
+      "reuse": "vocab/parents-and-daughter-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-28.json",
+        "id": "musume-san"
+      },
+      "alt": {
+        "vi": "Bố mẹ đứng sau cô con gái."
+      }
+    },
+    {
+      "reuse": "vocab/uncle-with-nephew-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "ojisan"
+      },
+      "alt": {
+        "vi": "Người chú chơi ném bóng với cháu trai."
+      }
+    },
+    {
+      "reuse": "vocab/aunt-with-niece-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-41.json",
+        "id": "obasan"
+      },
+      "alt": {
+        "vi": "Người cô đưa bánh cho cháu gái."
+      }
+    },
+    {
+      "reuse": "vocab/blank-schedule-board-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-50.json",
+        "id": "sukejuuru"
+      },
+      "alt": {
+        "vi": "Bảng lịch trình có dán giấy nhớ nhiều màu."
+      }
+    },
+    {
+      "reuse": "vocab/medical-study-anatomy-v1",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-49.json",
+        "id": "igakubu"
+      },
+      "alt": {
+        "vi": "Sinh viên y học bài với mô hình cơ thể người."
+      }
+    }
+  ]
+}

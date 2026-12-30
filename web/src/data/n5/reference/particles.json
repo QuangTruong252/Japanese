@@ -38,7 +38,7 @@
               "は",
               {
                 "en": "Marks the topic of the sentence (read \"wa\")",
-                "vi": "Đánh dấu chủ đề của câu"
+                "vi": "Đánh dấu chủ đề của câu (đọc là «wa»)"
               },
               "私[わたし]は 学生[がくせい]です。"
             ],
@@ -78,7 +78,7 @@
               "と",
               {
                 "en": "\"and\" (a complete list); also \"with\" someone",
-                "vi": "«và» (liệt kê toàn bộ); ngoài ra còn chỉ «cùng với» ai đó"
+                "vi": "«và» (liệt kê toàn bộ); «cùng với» ai đó; đánh dấu nội dung nghĩ hoặc nói (〜と 思[おも]います, 〜と 言[い]います)"
               },
               "家族[かぞく]と 行[い]きます。"
             ],
@@ -89,6 +89,14 @@
                 "vi": "«và» nối các ví dụ không đầy đủ (thường đi với など)"
               },
               "手紙[てがみ]や 写真[しゃしん]があります。"
+            ],
+            [
+              "より",
+              {
+                "en": "\"than\", after the thing you compare with",
+                "vi": "«hơn», đứng sau mốc so sánh"
+              },
+              "この かばんは あの かばんより 安[やす]いです。"
             ]
           ]
         }
@@ -121,7 +129,7 @@
               "へ",
               {
                 "en": "Direction of movement (read \"e\")",
-                "vi": "Phương hướng của chuyển động (đi kèm với 行きます, 来ます, 帰ります)"
+                "vi": "Phương hướng của chuyển động, đọc là «e» (đi kèm với 行[い]きます, 来[き]ます, 帰[かえ]ります)"
               },
               "京都[きょうと]へ 行[い]きます。"
             ],
@@ -161,7 +169,7 @@
               "までに",
               {
                 "en": "\"by\", a deadline",
-                "vi": "«trước khi», chỉ thời hạn (hạn chót)"
+                "vi": "«muộn nhất là», «trước» một thời hạn (hạn chót)"
               },
               "土曜日[どようび]までに 返[かえ]します。"
             ]
@@ -214,7 +222,7 @@
                 "en": "Introduces information the listener does not know",
                 "vi": "Cung cấp thông tin mới mà người nghe chưa biết ('đấy, nhé')"
               },
-              "この 電車[でんしゃ]は 行[い]きませんよ。"
+              "この 電車[でんしゃ]は 京都[きょうと]へ 行[い]きませんよ。"
             ],
             [
               "が",
@@ -230,7 +238,7 @@
                 "en": "\"but\", the informal version of が",
                 "vi": "«nhưng», thể thân mật của が trong văn nói"
               },
-              "いいけど、 高[たか]かった？"
+              "この 靴[くつ]は いいけど、 高[たか]いです。"
             ],
             [
               "だけ",

@@ -3,7 +3,6 @@ import type { Day } from './roadmap-contract.ts';
 
 type Activity = [title: string, href: string, detail?: string];
 
-/** Gợi ý học tự do trước tuần 1, không tạo thẻ hay xác nhận thay người học. */
 const calendar: Record<Day, Activity[]> = {
   '2026-12-21': [
     ['Bài 13 · Nghe “Hẹn đi bơi cuối tuần”', '/hoc/13#dialogue-l13-puuru-0',
@@ -54,16 +53,11 @@ export function decemberActivities(day: Day): Activity[] {
 
 export type BeforeAction = { title: string; detail?: string; href: string; label: string };
 
-/**
- * Việc chính và các việc còn lại trước ngày bắt đầu: thẻ đến hạn, rồi việc của lịch.
- * `primary` null khi không còn gì, lúc đó việc chính là bài đang học.
- */
 export function pickBeforeStart({ day, dueCount, hasPracticeDraft }: {
   day: Day; dueCount: number; hasPracticeDraft: boolean;
 }): { primary: BeforeAction | null; rest: Activity[] } {
   const activities = decemberActivities(day);
   if (dueCount > 0) {
-    // Vào thẳng phiên khi đang có nháp sẽ ghi đè nháp, nên dùng chung luật với trang chủ cũ.
     const { reviewHref } = resolveDashboardCta({ isNewUser: false, activeLessonNum: 1, hasPracticeDraft });
     return { primary: { title: 'Ôn tập đến hạn', detail: dueCount + ' mục', href: reviewHref, label: 'Bắt đầu' }, rest: activities };
   }

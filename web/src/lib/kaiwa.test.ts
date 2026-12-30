@@ -30,7 +30,6 @@ test('vocabDialogueAnchors trỏ đúng câu thoại đầu tiên và lấy lầ
     title: { vi: 'Tình huống 2' },
     roles: [{ id: 'satou', name: '佐藤' }, { id: 'suzuki', name: '鈴木' }],
     lines: [
-      // 'douzo' xuất hiện lần 2 ở tình huống 2, phải giữ neo ở tình huống 1 dòng 1
       { speaker: 'satou', jp: 'どうぞ', translation: { vi: 'Xin mời' }, vocabIds: ['douzo', 'arigatou'] },
       { speaker: 'suzuki', jp: 'ありがとう', translation: { vi: 'Cảm ơn' }, vocabIds: ['arigatou'] },
     ],
@@ -75,7 +74,6 @@ test('rolePitch tính đúng cao độ theo vị trí vai và trả về 1 cho v
   assert.equal(rolePitch(roles, 'r4'), 1.15);
   assert.equal(rolePitch(roles, 'r5'), 1);
 
-  // Vai lạ không có trong roles
   assert.equal(rolePitch(roles, 'vai-la'), 1);
   assert.equal(rolePitch([], 'r0'), 1);
 });

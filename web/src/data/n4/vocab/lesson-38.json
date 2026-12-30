@@ -31,6 +31,14 @@
         "translation": {
           "vi": "Mẹ tôi trồng rau trong vườn."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/raising-seedling-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái tưới cây, cây lớn dần từ mầm đến lúc ra hoa."
+        }
       }
     },
     {
@@ -226,6 +234,9 @@
         "alt": {
           "vi": "Khi ra ngoài tôi khóa cửa."
         }
+      },
+      "notes": {
+        "vi": "Mình khóa thì dùng かぎを 掛[か]けます. Cửa đang ở trạng thái khóa thì dùng かぎが 掛[か]かって います (bài 29)."
       }
     },
     {
@@ -274,6 +285,14 @@
         "translation": {
           "vi": "Sáng sớm đi dạo thật dễ chịu."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/refreshing-breeze-stretch-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái vươn vai trên đồi cỏ, thấy thật dễ chịu."
+        }
       }
     },
     {
@@ -291,6 +310,14 @@
         "kana": "くつに みずが はいりました。 きもちが わるいです。",
         "translation": {
           "vi": "Nước vào giày, khó chịu quá."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/feeling-nauseous-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai mặt tái xanh, ôm bụng buồn nôn."
         }
       }
     },
@@ -313,6 +340,14 @@
         "translation": {
           "vi": "Xin đừng nói to."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/large-bag-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chiếc túi to."
+        }
       }
     },
     {
@@ -330,6 +365,14 @@
         "kana": "こうえんに ちいさな いけが あります。",
         "translation": {
           "vi": "Trong công viên có cái ao nhỏ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/small-bag-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chiếc túi nhỏ."
         }
       }
     },
@@ -548,6 +591,14 @@
         "translation": {
           "vi": "Đi bộ mỗi sáng là thói quen của tôi."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/morning-habit-toothbrush-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cậu bé đánh răng mỗi sáng."
+        }
       }
     },
     {
@@ -662,6 +713,14 @@
         "translation": {
           "vi": "Đọc thông báo xong tôi mang sang nhà bên cạnh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/neighborhood-clipboard-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người hàng xóm chuyền tay tập thông báo ở cửa nhà."
+        }
       }
     },
     {
@@ -679,6 +738,14 @@
         "kana": "もりせんせいの けんきゅうしつは にかいに あります。",
         "translation": {
           "vi": "Phòng nghiên cứu của thầy Mori ở tầng 2."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/professor-study-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Phòng nghiên cứu nhiều sách, thầy giáo nói chuyện với sinh viên."
         }
       }
     },
@@ -781,13 +848,21 @@
         "en": "(counter for books)",
         "vi": "~ quyển, ~ cuốn"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "SÁCH",
       "example": {
         "jp": "本[ほん]を 五冊[ごさつ] 借[か]りました。",
         "kana": "ほんを ごさつ かりました。",
         "translation": {
           "vi": "Tôi đã mượn 5 cuốn sách."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/stack-of-three-books-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ba quyển sách xếp chồng."
         }
       }
     },
@@ -804,7 +879,7 @@
         "jp": "書類[しょるい]に はんこが 要[い]ります。",
         "kana": "しょるいに はんこが いります。",
         "translation": {
-          "vi": "Giấy tờ này cần đóng dấu."
+          "vi": "Giấy tờ thì cần phải có con dấu."
         }
       },
       "illustration": {
@@ -869,7 +944,7 @@
         "jp": "あの 二人[ふたり]は 双子[ふたご]です。",
         "kana": "あの ふたりは ふたごです。",
         "translation": {
-          "vi": "Hai người kia là chị em sinh đôi."
+          "vi": "Hai người kia là một cặp sinh đôi."
         }
       },
       "illustration": {
@@ -941,6 +1016,14 @@
         "translation": {
           "vi": "Tôi giống mẹ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/look-alike-father-son-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai bố con giống nhau như đúc."
+        }
       }
     },
     {
@@ -976,6 +1059,14 @@
         "translation": {
           "vi": "Con chó này rất hiền."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gentle-quiet-child-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô bé hiền lành ngồi yên đọc sách giữa đám bạn ồn ào."
+        }
       }
     },
     {
@@ -993,6 +1084,14 @@
         "kana": "もりせんせいは やさしい せんせいです。",
         "translation": {
           "vi": "Thầy Mori là người thầy hiền."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/kind-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người tốt bụng giúp người khác."
         }
       }
     },
@@ -1043,7 +1142,7 @@
         "en": "~ points",
         "vi": "~ điểm"
       },
-      "type": "noun",
+      "type": "counter",
       "hanviet": "ĐIỂM",
       "example": {
         "jp": "試験[しけん]は 八十点[はちじゅってん]でした。",
@@ -1068,6 +1167,14 @@
         "kana": "いもうとは きが つよいです。",
         "translation": {
           "vi": "Em gái tôi cá tính mạnh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/strong-willed-girl-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô bé cá tính chống nạnh trước cậu bé to hơn."
         }
       }
     },
@@ -1124,6 +1231,14 @@
         "kana": "ここに ねんれいを かいてください。",
         "translation": {
           "vi": "Hãy ghi tuổi vào đây."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/age-candles-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nến sinh nhật chỉ tuổi."
         }
       }
     },

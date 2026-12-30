@@ -1,8 +1,13 @@
+import { loadComprehension, loadDictation, loadTranslation, type ComprehensionData, type DictationData, type TranslationData } from './catalogs.ts';
 import { db } from './db.ts';
+import { isLessonNumber } from './lesson-range.ts';
 import { mergeBookmarks, validateBookmarkItem } from './bookmarks.ts';
 import { validateAnswerHistoryEntry, type AnswerHistoryEntry } from './weak-points.ts';
+import { writeLastBackup } from './backup-status.ts';
 import { loadSettings, type AppSettings } from './settings.ts';
+import { localDayKey } from './stats.ts';
 import { clearAccountLink, getOwnerUserId, signOut } from './sync.ts';
+import { isUntrackedTarget } from './practice.ts';
 import type { BookmarkItem, PracticeSession, ReviewItem, TargetType, WritingCard } from '../types/index.ts';
 import { mergeTranslationSessions, TRANSLATION_CONFIG_KEY, validateTranslationSession, type TranslationSession } from './translation-session.ts';
 import { mergeComprehensionSessions, validateComprehensionSession, type ComprehensionSession } from './comprehension-session.ts';
@@ -17,10 +22,11 @@ import {
   announceRoadmapReset, clearRoadmap, mergeRoadmap, readRoadmapHistories, replaceRoadmap, roadmapTables,
   validateRoadmapBackup, type RoadmapBackup,
 } from './roadmap-store.ts';
+import { clearWeek0, readWeek0, restoreWeek0, validateWeek0, type Week0State } from './week0-storage.ts';
 
 export interface ExportFile {
   schemaVersion: 1;
-  exportedAt: string; // ISO 8601
+  exportedAt: string;
   app: 'minna-n5';
   settings: AppSettings;
   reviewItems: ReviewItem[];
@@ -32,8 +38,8 @@ export interface ExportFile {
   readingSessions: ReadingSession[];
   answerHistory: AnswerHistoryEntry[];
   bookmarks?: BookmarkItem[];
-  // Absent in backups made before the roadmap existed; an empty list means "no roadmap at export".
   roadmap?: RoadmapBackup;
+  week0?: Week0State;
 }
 
 export interface ParsedImportData {
@@ -55,9 +61,10 @@ export interface ParsedImportData {
   answerHistory?: AnswerHistoryEntry[];
   bookmarks?: BookmarkItem[];
   skippedBookmarksCount?: number;
-  // Valid roadmap histories. When missing, see roadmapIssue: the local roadmap is left untouched.
   roadmap?: History[];
   roadmapIssue?: { kind: 'absent' | 'invalid'; detail?: string };
+  week0?: Week0State;
+  skippedWeek0Count?: number;
   skippedReadingSessionsCount?: number;
   skippedWritingCardsCount: number;
   skippedReviewItemsCount: number;
@@ -100,7 +107,7 @@ export function validateReviewItem(raw: unknown): ReviewItem | null {
   if (!raw || typeof raw !== 'object') return null;
   const item = raw as Record<string, unknown>;
 
-  if (typeof item.targetId !== 'string' || item.targetId.trim().length === 0) return null;
+  if (typeof item.targetId !== 'string' || item.targetId.trim().length === 0 || isUntrackedTarget(item.targetId)) return null;
   if (!VALID_TARGET_TYPES.has(item.targetType as TargetType)) return null;
   if (typeof item.lesson !== 'number' || item.lesson < 0) return null;
   if (typeof item.incorrectCount !== 'number' || item.incorrectCount < 0) return null;
@@ -179,7 +186,6 @@ export function validatePracticeSession(raw: unknown): PracticeSession | null {
   if (typeof s.accuracyRate !== 'number' || s.accuracyRate < 0) return null;
   if (typeof s.durationSeconds !== 'number' || s.durationSeconds < 0) return null;
   if (typeof s.createdAt !== 'string' || !isValidIsoDate(s.createdAt)) return null;
-  // Trường tùy chọn: sai hình dạng thì bỏ riêng trường đó, không loại cả phiên.
   const lessonSet = parseLessonSet(s.lessonSet);
 
   return {
@@ -195,8 +201,58 @@ export function validatePracticeSession(raw: unknown): PracticeSession | null {
   };
 }
 
+export interface BackupCatalogs {
+  dictation?: DictationData;
+  translation?: TranslationData;
+  comprehension?: ComprehensionData;
+}
+
+export interface BackupCatalogLoaders {
+  dictation: (scope: number) => Promise<DictationData>;
+  translation: (scope: number) => Promise<TranslationData>;
+  comprehension: (scope: number) => Promise<ComprehensionData>;
+}
+
+const REAL_LOADERS: BackupCatalogLoaders = { dictation: loadDictation, translation: loadTranslation, comprehension: loadComprehension };
+
+export async function loadBackupCatalogs(jsonText: string, loaders: BackupCatalogLoaders = REAL_LOADERS): Promise<BackupCatalogs> {
+  let parsed: Record<string, unknown> | null = null;
+  try {
+    const value: unknown = JSON.parse(jsonText);
+    parsed = value && typeof value === 'object' ? (value as Record<string, unknown>) : null;
+  } catch {
+    parsed = null;
+  }
+  const scopeOf = (key: string): number | null => {
+    const sessions = Array.isArray(parsed?.[key]) ? (parsed[key] as { scope?: unknown; lessonSet?: { lesson?: unknown } }[]) : [];
+    if (sessions.length === 0) return null;
+    const scopes = sessions.flatMap((s) => [s?.lessonSet?.lesson, s?.scope]).filter(isLessonNumber);
+    return Math.max(1, ...scopes);
+  };
+  const load = async <C>(key: string, loader: (scope: number) => Promise<C>): Promise<C | undefined> => {
+    const scope = scopeOf(key);
+    return scope === null ? undefined : loader(scope);
+  };
+  const [dictation, translation, comprehension] = await Promise.all([
+    load('dictationSessions', loaders.dictation),
+    load('translationSessions', loaders.translation),
+    load('comprehensionSessions', loaders.comprehension),
+  ]);
+  return {
+    ...(dictation ? { dictation } : {}),
+    ...(translation ? { translation } : {}),
+    ...(comprehension ? { comprehension } : {}),
+  };
+}
+
+const loaded = <C>(catalog: C | undefined): C => {
+  if (!catalog) throw new Error('Thiếu kho để kiểm tra phiên trong bản sao lưu.');
+  return catalog;
+};
+
 export function parseAndValidateImport(
   jsonText: string,
+  catalogs: BackupCatalogs,
   fileName = 'import.json',
 ): ParseImportResult {
   let parsed: unknown;
@@ -276,27 +332,24 @@ export function parseAndValidateImport(
     if (validated) validWritingCards.push(validated);
     else skippedWritingCardsCount++;
   }
-  // Corrupt backup data must not erase writing progress already on this device.
   const keepWritingCards = hasWritingCards && (rawWritingCards.length === 0 || validWritingCards.length > 0);
 
   const rawDictation = Array.isArray(obj.dictationSessions) ? obj.dictationSessions : [];
-  const dictation = rawDictation.map(validateDictationSession).filter((s): s is DictationSession => s !== null);
+  const dictation = rawDictation.map((s) => validateDictationSession(s, loaded(catalogs.dictation))).filter((s): s is DictationSession => s !== null);
   const keepDictation = Array.isArray(obj.dictationSessions) && (rawDictation.length === 0 || dictation.length > 0);
 
   const rawTranslation = Array.isArray(obj.translationSessions) ? obj.translationSessions : [];
-  const translation = rawTranslation.map(validateTranslationSession).filter((s): s is TranslationSession => s !== null);
+  const translation = rawTranslation.map((s) => validateTranslationSession(s, loaded(catalogs.translation).items)).filter((s): s is TranslationSession => s !== null);
   const keepTranslation = Array.isArray(obj.translationSessions) && (rawTranslation.length === 0 || translation.length > 0);
 
   const rawComprehension = Array.isArray(obj.comprehensionSessions) ? obj.comprehensionSessions : [];
-  const comprehension = rawComprehension.map((s) => validateComprehensionSession(s)).filter((s): s is ComprehensionSession => s !== null);
+  const comprehension = rawComprehension.map((s) => validateComprehensionSession(s, loaded(catalogs.comprehension))).filter((s): s is ComprehensionSession => s !== null);
   const keepComprehension = Array.isArray(obj.comprehensionSessions) && (rawComprehension.length === 0 || comprehension.length > 0);
 
   const rawReading = Array.isArray(obj.readingSessions) ? obj.readingSessions : [];
   const reading = rawReading.map(validateReadingSession).filter((s): s is ReadingSession => s !== null);
-  // Mảng rỗng có chủ ý = xóa bảng đọc khi thay thế; mảng toàn bản ghi lỗi thì không động vào dữ liệu đọc trên máy.
   const keepReading = Array.isArray(obj.readingSessions) && (rawReading.length === 0 || reading.length > 0);
 
-  // Mảng đọc rỗng tường minh là yêu cầu xóa bảng đọc nên không phải "không có dữ liệu".
   const emptyReadingOnly = Array.isArray(obj.readingSessions) && rawReading.length === 0;
   const rawBookmarks = Array.isArray(obj.bookmarks) ? obj.bookmarks : [];
   const validBookmarks = rawBookmarks.map(validateBookmarkItem).filter((b): b is BookmarkItem => b !== null);
@@ -312,7 +365,9 @@ export function parseAndValidateImport(
     else roadmapIssue = { kind: 'invalid', detail: checked.detail };
   }
 
-  if (validReviewItems.length === 0 && !roadmap?.length && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && validBookmarks.length === 0 && !emptyReadingOnly && !emptyBookmarksOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
+  const week0 = validateWeek0(obj.week0);
+
+  if (validReviewItems.length === 0 && !week0 && !roadmap?.length && validSessions.length === 0 && validWritingCards.length === 0 && dictation.length === 0 && translation.length === 0 && comprehension.length === 0 && reading.length === 0 && validBookmarks.length === 0 && !emptyReadingOnly && !emptyBookmarksOnly && answerHistory.length === 0 && !(Array.isArray(rawHistory) && rawHistory.length === 0)) {
     return {
       ok: false,
       code: 'NO_VALID_DATA',
@@ -342,6 +397,8 @@ export function parseAndValidateImport(
       ...(keepBookmarks ? { bookmarks: validBookmarks } : {}),
       ...(roadmap ? { roadmap } : {}),
       ...(roadmapIssue ? { roadmapIssue } : {}),
+      ...(week0 ? { week0 } : {}),
+      skippedWeek0Count: obj.week0 !== undefined && !week0 ? 1 : 0,
       skippedBookmarksCount: rawBookmarks.length - validBookmarks.length,
       skippedReadingSessionsCount: rawReading.length - reading.length,
       skippedWritingCardsCount,
@@ -362,7 +419,6 @@ export function mergeReviewItems(existing: ReviewItem[], incoming: ReviewItem[])
     if (!prev) {
       map.set(item.targetId, item);
     } else {
-      // Last-write-wins by updatedAt
       const prevTime = new Date(prev.updatedAt).getTime();
       const nextTime = new Date(item.updatedAt).getTime();
       if (nextTime >= prevTime) {
@@ -400,8 +456,6 @@ export function mergePracticeSessions(
 }
 
 export async function createExportData(): Promise<ExportFile> {
-  // One read transaction over everything exported, so a study write (FSRS row plus roadmap evidence)
-  // is either in the file completely or not at all.
   const [reviewItems, practiceSessions, writingCards, dictationSessions, translationSessions, comprehensionSessions, readingSessions, answerHistory, bookmarks, roadmapHistories] = await db.transaction(
     'r',
     [db.reviewItems, db.practiceSessions, db.writingCards, db.dictationSessions, db.translationSessions, db.comprehensionSessions, db.readingSessions, db.answerHistory, db.bookmarks, ...roadmapTables(db)],
@@ -436,29 +490,40 @@ export async function createExportData(): Promise<ExportFile> {
     answerHistory,
     bookmarks,
     roadmap: { version: 1, histories: roadmapHistories },
+    week0: readWeek0(),
   };
 }
 
-export function downloadExportFile(data: ExportFile): void {
-  const nowStr = new Date().toISOString().slice(0, 10);
-  const fileName = `minna-tien-do-${nowStr}.json`;
-  const jsonBlob = new Blob([JSON.stringify(data, null, 2)], {
+export async function saveBackup(): Promise<'saved' | 'cancelled'> {
+  const data = await createExportData();
+  const file = new File([JSON.stringify(data, null, 2)], `minna-tien-do-${localDayKey(new Date())}.json`, {
     type: 'application/json',
   });
-  const url = URL.createObjectURL(jsonBlob);
+  if (!window.matchMedia('(pointer: coarse)').matches || !navigator.canShare?.({ files: [file] })) {
+    downloadFile(file);
+  } else {
+    try {
+      await navigator.share({ files: [file] });
+    } catch (error) {
+      if ((error as Error).name === 'AbortError') return 'cancelled';
+      downloadFile(file);
+    }
+  }
+  writeLastBackup(new Date());
+  return 'saved';
+}
+
+function downloadFile(file: File): void {
+  const url = URL.createObjectURL(file);
   const a = document.createElement('a');
   a.href = url;
-  a.download = fileName;
+  a.download = file.name;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-/**
- * Máy chưa liên kết tài khoản mà gửi `replaced: true` thì lần đăng nhập đầu tiên sẽ khiến server
- * xóa dữ liệu của tài khoản ngoài ý muốn; chỉ máy đã liên kết mới được thay cả dữ liệu trên tài khoản.
- */
 export function isReplacePayload(mode: 'merge' | 'replace', ownerUserId: string | null): boolean {
   return mode === 'replace' && ownerUserId !== null;
 }
@@ -466,7 +531,7 @@ export function isReplacePayload(mode: 'merge' | 'replace', ownerUserId: string 
 export async function executeImport(
   importData: ParsedImportData,
   mode: 'merge' | 'replace',
-): Promise<{ reviewCount: number; sessionCount: number; writingCount: number; dictationCount: number; translationCount: number; readingCount: number; readingDuplicates: number; roadmapCount: number; roadmapSkipped: number }> {
+): Promise<{ reviewCount: number; sessionCount: number; writingCount: number; dictationCount: number; translationCount: number; readingCount: number; readingDuplicates: number; roadmapCount: number; roadmapSkipped: number; week0Saved: boolean }> {
   let finalReviews: ReviewItem[] = [];
   let finalSessions: PracticeSession[] = [];
   let writingCount = 0;
@@ -481,7 +546,6 @@ export async function executeImport(
     if (mode === 'replace') {
       await db.reviewItems.clear();
       await db.practiceSessions.clear();
-      // Bản chụp điểm từ máy chủ; máy chủ cũng bị xóa theo gói replace nên kéo lại sẽ khớp với dữ liệu mới.
       await db.lessonSetResults.clear();
       finalReviews = importData.reviewItems;
       finalSessions = importData.practiceSessions;
@@ -507,7 +571,6 @@ export async function executeImport(
     await db.reviewItems.bulkPut(finalReviews);
     await db.practiceSessions.bulkPut(finalSessions);
 
-    // File cũ hoặc dữ liệu hỏng không được xóa nháp/kết quả nghe đang có trên máy.
     if (importData.dictationSessions !== undefined) {
       const sessions = mode === 'replace' ? importData.dictationSessions
         : mergeDictationSessions(await db.dictationSessions.toArray(), importData.dictationSessions);
@@ -537,7 +600,6 @@ export async function executeImport(
         await db.readingSessions.bulkPut(importData.readingSessions);
         readingCount = importData.readingSessions.length;
       } else {
-        // Cùng ID giữ nguyên bản local (kể cả bản chụp khác), chỉ thêm ID mới.
         const { added, duplicates } = mergeReadingSessions(await db.readingSessions.toArray(), importData.readingSessions);
         await db.readingSessions.bulkPut(added);
         readingCount = added.length;
@@ -547,7 +609,6 @@ export async function executeImport(
 
     if (importData.answerHistory !== undefined) {
       if (mode === 'replace') await db.answerHistory.clear();
-      // ID bất biến: nhập lại cùng snapshot không đổi bằng chứng đã có trên máy.
       const existingIds = new Set(await db.answerHistory.toCollection().primaryKeys());
       const unique = new Map(importData.answerHistory.map((entry) => [entry.id, entry]));
       await db.answerHistory.bulkAdd([...unique.values()].filter((entry) => !existingIds.has(entry.id)));
@@ -561,7 +622,6 @@ export async function executeImport(
       await db.bookmarks.bulkPut(nextBookmarks);
     }
 
-    // Roadmap data is local-only and never enters pendingSync. A backup without it keeps the local roadmap.
     if (importData.roadmap !== undefined) {
       if (mode === 'replace') {
         await replaceRoadmap(importData.roadmap, db);
@@ -591,6 +651,8 @@ export async function executeImport(
     });
   });
 
+  const week0Saved = importData.week0 === undefined || restoreWeek0(importData.week0, mode);
+
   if (importData.roadmap !== undefined && (mode === 'replace' || roadmapCount > 0)) announceRoadmapReset();
 
   return {
@@ -603,13 +665,10 @@ export async function executeImport(
     readingDuplicates,
     roadmapCount,
     roadmapSkipped,
+    week0Saved,
   };
 }
 
-/**
- * Gỡ liên kết trước để vô hiệu hóa lượt sync đang chạy, đăng xuất cục bộ rồi mới xóa.
- * Còn phiên trên máy (đăng xuất lỗi) thì không xóa: sync sau sẽ kéo dữ liệu về lại.
- */
 export async function wipeAllLocalData(): Promise<void> {
   clearAccountLink();
   const { error } = await signOut({ local: true });
@@ -639,6 +698,8 @@ export async function executeWipeAllData(): Promise<void> {
     window.localStorage.removeItem(TRANSLATION_CONFIG_KEY);
     window.localStorage.removeItem(READING_SCOPE_KEY);
     window.localStorage.removeItem(READING_DISPLAY_KEY);
+    clearWeek0();
+    writeLastBackup(null);
   }
   clearAccountLink();
 }

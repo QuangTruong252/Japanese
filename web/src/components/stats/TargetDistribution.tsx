@@ -9,7 +9,6 @@ const TARGETS: { key: TargetType; label: string; bgClass: string }[] = [
   { key: 'listening', label: 'Luyện nghe', bgClass: 'bg-chart-5' },
 ];
 
-/** Thanh xếp chồng theo loại mục tiêu, kèm năm ô nhỏ: nhãn, số lượng, phần trăm. */
 export function TargetDistribution({
   counts,
   total,

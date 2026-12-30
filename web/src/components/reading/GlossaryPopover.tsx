@@ -17,10 +17,8 @@ import { cn } from '@/lib/utils';
 import type { ReadingGlossaryEntry } from '@/types/reading';
 import { scrollBehavior } from './scroll';
 
-/** Chỗ neo tính sẵn lúc bấm: tọa độ trong khung `relative` của vùng đọc, nên cuộn không làm lệch. */
 export interface PopoverAnchor {
   trigger: HTMLElement;
-  /** Popover nằm dưới hay trên chữ; đặt theo `top` (dưới) hoặc `bottom` (trên, tính từ đáy khung). */
   side: 'below' | 'above';
   offset: number;
   left: number;
@@ -35,17 +33,12 @@ const GAP = 10;
 const PREFERRED_HEIGHT = 320;
 const MIN_HEIGHT = 200;
 
-/**
- * Đo chỗ neo từ chữ được bấm; `container` là khung `relative` chứa popover. Mặc định đặt dưới chữ; chỗ dưới chật
- * mà phía trên (trong khung, nơi popover không bị cắt) rộng hơn thì lật lên. Chiều cao giới hạn theo phía đã chọn.
- */
 export function measureAnchor(trigger: HTMLElement, container: HTMLElement, wanted: number): PopoverAnchor {
   const box = trigger.getBoundingClientRect();
   const frame = container.getBoundingClientRect();
   const width = Math.min(container.clientWidth - EDGE * 2, wanted);
   const center = box.left - frame.left + box.width / 2;
   const left = Math.min(Math.max(center - width / 2, EDGE), container.clientWidth - width - EDGE);
-  // Vùng nhìn thấy là vùng cuộn của phiên đọc (giữa header và đáy), không phải cả cửa sổ.
   const view = container.closest('[data-reading-scroll]')?.getBoundingClientRect();
   const below = (view?.bottom ?? window.innerHeight) - box.bottom - GAP - EDGE;
   const above = Math.min(box.top - (view?.top ?? 0), box.top - frame.top) - GAP - EDGE;
@@ -68,7 +61,6 @@ function detailHref(entry: ReadingGlossaryEntry): string | null {
   return grammar ? `/hoc/${grammar[1]}/ngu-phap/${grammar[2]}` : null;
 }
 
-/** Lấy focus khi mở, cuộn vào tầm nhìn, đóng bằng Escape (trả focus về chữ) hoặc chạm ra ngoài. */
 export function usePopoverDismiss(box: RefObject<HTMLElement | null>, trigger: HTMLElement, onClose: () => void) {
   useEffect(() => {
     const element = box.current;
@@ -86,14 +78,12 @@ export function usePopoverDismiss(box: RefObject<HTMLElement | null>, trigger: H
   }, [box, trigger, onClose]);
 }
 
-/** Nội dung chi tiết một mục; popover (tablet/PC) và bottom sheet (mobile) cùng dùng. */
 function GlossaryEntryBody({ entry, style, rate }: { entry: ReadingGlossaryEntry; style?: CSSProperties; rate?: number }) {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const href = detailHref(entry);
 
-  // null: không thêm được vào ôn tập (không có ref N5); undefined: đang đọc.
   const added = useLiveQuery(async () => {
     const id = await readingReviewTargetId(entry);
     return id ? !!(await db.reviewItems.get(id)) : null;
@@ -110,7 +100,7 @@ function GlossaryEntryBody({ entry, style, rate }: { entry: ReadingGlossaryEntry
   const label = glossaryLabel(entry);
 
   async function copy() {
-    try { await navigator.clipboard.writeText(label); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* Không có quyền clipboard: bỏ qua. */ }
+    try { await navigator.clipboard.writeText(label); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {  }
   }
 
   const speakText = entry.kind === 'grammar' && entry.exampleJp ? glossaryLabel({ labelJp: entry.exampleJp }) : entry.reading ?? label;
@@ -119,7 +109,6 @@ function GlossaryEntryBody({ entry, style, rate }: { entry: ReadingGlossaryEntry
       <div style={style} className="flex flex-col gap-3 overflow-y-auto rounded-2xl p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          {/* Nhãn mẫu ngữ pháp dài (N があります／わかります／…) ở cỡ chữ của từ đơn sẽ tràn năm sáu dòng. */}
           <p className={cn('jp jp-display break-words font-semibold leading-snug', label.length > 8 ? 'text-xl' : 'text-3xl')}>{label}</p>
           {entry.reading && entry.reading !== label && (
             <p className="jp mt-1 inline-block rounded-full bg-accent px-3 text-base font-medium text-primary">{entry.reading}</p>
@@ -150,7 +139,6 @@ function GlossaryEntryBody({ entry, style, rate }: { entry: ReadingGlossaryEntry
         {entry.meaningsVi.map((meaning, i) => (
           <li key={i} className="flex gap-2">
             {entry.meaningsVi.length > 1 && <span className="w-5 shrink-0 text-muted-foreground">{i + 1}.</span>}
-            {/* Nghĩa mẫu ngữ pháp có chép lại mẫu kèm furigana (行[い]きます); chỉ bỏ ngoặc sau chữ Hán, giữ "[món đồ]". */}
             <span>{stripFurigana(meaning)}</span>
           </li>
         ))}
@@ -180,7 +168,6 @@ function GlossaryEntryBody({ entry, style, rate }: { entry: ReadingGlossaryEntry
   );
 }
 
-/** Tên accessible của hộp thoại một mục. */
 export const entryDialogLabel = (entry: ReadingGlossaryEntry) => `Nghĩa của ${glossaryLabel(entry)}`;
 
 export { GlossaryEntryBody };

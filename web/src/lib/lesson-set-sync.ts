@@ -6,10 +6,8 @@ import type { createClient } from './supabase/client.ts';
 
 type Supabase = ReturnType<typeof createClient>;
 
-/** `unsupported`: máy chủ chưa chạy migration; `error`: lỗi khác. Cả hai đều thử lại ở lượt sync sau. */
 export type LessonSetSyncResult = 'ok' | 'unsupported' | 'error';
 
-// Bảng hoặc hàm chưa có: PostgREST (PGRST205/202) hoặc Postgres (42P01/42883).
 const MISSING_CODES = new Set(['PGRST205', 'PGRST202', '42P01', '42883']);
 const isMissing = (error: { code?: string }) => !!error.code && MISSING_CODES.has(error.code);
 const CHECK_VIOLATION_CODE = '23514';
@@ -27,7 +25,6 @@ interface ResultRow {
 const timeOf = (r: { completedAt: string }) => Date.parse(r.completedAt);
 const key = (r: { lesson: number; part: string }) => `${r.lesson}:${r.part}`;
 
-/** Hàng máy chủ sai dạng bị bỏ thay vì tin. */
 function fromRow(raw: ResultRow): LessonSetResult | null {
   const ref = parseLessonSet(raw);
   const ok = Number.isInteger(raw.correct) && Number.isInteger(raw.total) && raw.correct >= 0 && raw.total > 0 && raw.correct <= raw.total;
@@ -35,7 +32,6 @@ function fromRow(raw: ResultRow): LessonSetResult | null {
   return { ...ref, sessionId: raw.session_id, correct: raw.correct, total: raw.total, completedAt: raw.completed_at };
 }
 
-/** Hàng chưa hợp lệ với ràng buộc của máy chủ (vd. phiên 0 câu) không đẩy, kẻo một hàng hỏng chặn cả lô. */
 const pushable = (r: LessonSetResult) => r.total > 0 && r.correct >= 0 && r.correct <= r.total;
 
 async function readLocalResults(): Promise<LessonSetResult[]> {
@@ -50,12 +46,6 @@ async function readLocalResults(): Promise<LessonSetResult[]> {
   return latestResults({ practice, dictation, comprehension, translation, reading });
 }
 
-/**
- * Điểm Bài tập bài N không đi qua hàng đợi: máy chủ giữ một hàng cho mỗi (bài, phần), mỗi lượt kéo cả bảng vào
- * `lessonSetResults`, rồi đẩy các kết quả suy từ phiên trên máy này mà máy chủ chưa có hoặc cũ hơn. Nhờ vậy máy chủ
- * chưa migrate chỉ làm lượt này bị bỏ qua (không ACK giả), và phiên làm từ trước tự được đẩy lên khi máy chủ sẵn sàng.
- * Không ném lỗi: lỗi ở đây không được làm hỏng đồng bộ ôn tập.
- */
 export async function syncLessonSetResults(supabase: Supabase, isCurrent: () => boolean): Promise<LessonSetSyncResult> {
   try {
     const { data, error } = await supabase.from('lesson_set_results').select('*');
@@ -78,8 +68,6 @@ export async function syncLessonSetResults(supabase: Supabase, isCurrent: () => 
       });
     if (rows.length === 0 || !isCurrent()) return 'ok';
 
-    // Máy chủ chưa chạy migration mới từ chối cả lô bằng check violation (23514) khi có một hàng lạ: bài N4, rồi
-    // phần ngoài LEGACY_PARTS. Bỏ dần các hàng đó để không chặn phần còn lại; chúng tự backfill khi server nâng cấp.
     const isN5 = (r: LessonSetResult) => r.lesson <= LAST_N5_LESSON;
     const batches = [rows, rows.filter(isN5), rows.filter((r) => isN5(r) && LEGACY_PARTS.has(r.part))];
     let sent = -1;

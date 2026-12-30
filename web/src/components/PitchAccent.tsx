@@ -1,7 +1,6 @@
 import { pitchPattern } from '@/lib/pitch';
 import { cn } from '@/lib/utils';
 
-/** Hiển thị chuỗi kana kèm đường ngữ điệu (mora cao gạch trên, điểm hạ giọng gạch đứng). */
 export function PitchAccent({
   kana,
   accent,

@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import { Info } from 'lucide-react';
 import { m, type MotionValue, type PanInfo } from 'framer-motion';
 import { BookmarkButton } from '@/components/BookmarkButton';
@@ -11,19 +12,18 @@ import { Illustration } from '@/components/Illustration';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitleBar, DialogTrigger } from '@/components/ui/dialog';
+import type { HanvietClue } from '@/lib/hanviet-guess';
 import { formatOptionalBrackets, parseFurigana, stripFurigana, toKanaSentence } from '@/lib/japanese';
 import { defaultMasuPitch } from '@/lib/pitch';
 import { cn } from '@/lib/utils';
+import { VocabNote } from './VocabNote';
 import type { VocabEntry } from './vocab-shared';
 
 const FACE =
   'relative col-start-1 row-start-1 flex min-h-[26rem] min-w-0 flex-col rounded-xl border border-border bg-card [backface-visibility:hidden] [-webkit-backface-visibility:hidden]';
-// Lớp phủ bắt chạm/Enter/Space để lật; nội dung bên dưới không bắt chuột, nút con nổi lên trên (z-20).
 const FLIP_OVERLAY =
   'absolute inset-0 z-10 cursor-pointer rounded-xl border-0 bg-transparent p-0 outline-none focus-visible:ring-3 focus-visible:ring-ring';
 
-// Cụm dài nhất (giữa hai dấu cách) không được ngắt, nên cỡ chữ phải co theo nó để vừa mặt thẻ ở 360 px
-// (còn ~294 px mặt trước, ~286 px mặt sau; chữ Nhật toàn chiều rộng = 1em/ký tự).
 function wordSizeClass(surface: string, tiers: readonly (readonly [number, string])[], fallback: string) {
   const longest = Math.max(...surface.split(/\s+/).map((part) => [...part].length));
   return tiers.find(([max]) => longest <= max)?.[1] ?? fallback;
@@ -113,8 +113,26 @@ function VerbFormsDialog({
   );
 }
 
+function ClueRows({ clues }: { clues: HanvietClue[] }) {
+  return (
+    <dl className="mt-4 grid max-w-full grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 text-left">
+      {clues.map(({ part, hanviet, word, meaning }) => (
+        <Fragment key={part}>
+          <dt className="jp text-lg font-semibold">{part}</dt>
+          <dd className="text-sm text-muted-foreground">
+            <span className="block text-xs font-semibold uppercase tracking-wider">{hanviet}</span>
+            <Furigana text={word} zoomable={false} className="text-base text-foreground" /> · {meaning}
+          </dd>
+        </Fragment>
+      ))}
+    </dl>
+  );
+}
+
 export function VocabCard({
   entry,
+  clues,
+  trap,
   revealed,
   canSwipe,
   dragX,
@@ -125,6 +143,8 @@ export function VocabCard({
   onSwipeEnd,
 }: {
   entry: VocabEntry;
+  clues?: HanvietClue[];
+  trap?: string;
   revealed: boolean;
   canSwipe: boolean;
   dragX: MotionValue<number>;
@@ -158,15 +178,16 @@ export function VocabCard({
           <div className="absolute right-3 top-3 z-20">
             <SpeakButton text={word.kana} label={surface} className="bg-secondary text-primary" />
           </div>
-          <div className="pointer-events-none flex flex-1 flex-col items-center justify-center gap-1 px-4 py-16 text-center sm:px-8">
+          <div className={cn('pointer-events-none flex flex-1 flex-col items-center justify-center gap-1 px-4 pt-16 text-center sm:px-8', clues ? 'pb-6' : 'pb-16')}>
             {word.verbGroup && <VerbGroupBadge group={Number(word.verbGroup)} />}
             {word.type === 'adjective-na' && <AdjectiveNaBadge />}
             <div className={cn('max-w-full font-bold', wordSizeClass(surface, FRONT_TIERS, 'text-xl'))}>
               <Furigana text={surface} zoomable={false} className="jp-display justify-center leading-tight!" />
             </div>
             <Furigana text={word.kana} zoomable={false} className="jp-example justify-center text-sm text-muted-foreground" />
+            {clues && <ClueRows clues={clues} />}
           </div>
-          <p className="pointer-events-none flex items-center justify-center gap-2 pb-5 text-center text-sm text-muted-foreground">Chạm thẻ để xem đáp án. <Kbd className="max-md:hidden">Space</Kbd></p>
+          <p className="pointer-events-none flex items-center justify-center gap-2 pb-5 text-center text-sm text-muted-foreground">{clues ? 'Đoán nghĩa rồi chạm thẻ.' : 'Chạm thẻ để xem đáp án.'} <Kbd className="max-md:hidden">Space</Kbd></p>
         </div>
 
         <div
@@ -230,11 +251,8 @@ export function VocabCard({
               <p className="mt-1 text-2xl font-semibold leading-relaxed text-foreground">
                 {word.meaning.vi}
               </p>
-              {word.notes?.vi && (
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  <InlineRuby text={word.notes.vi} />
-                </p>
-              )}
+              {trap && <p className="text-sm font-medium leading-relaxed text-foreground">{`Bẫy: không phải "${trap}".`}</p>}
+              {word.notes?.vi && <VocabNote note={word.notes.vi} className="my-2" />}
               <span aria-hidden="true" className="h-0.5 w-12 rounded-full bg-primary" />
             </div>
 

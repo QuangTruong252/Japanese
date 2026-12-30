@@ -245,7 +245,7 @@
         1
       ],
       "notes": {
-        "vi": "Chờ ai/cái gì: 友達[ともだち]を〜 / バスを〜."
+        "vi": "Chờ ai/cái gì: 友達[ともだち]を 待[ま]つ / バスを 待[ま]つ."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/waiting-v1.webp",
@@ -332,7 +332,7 @@
         1
       ],
       "notes": {
-        "vi": "Lấy vật gì: 塩[しお]を〜 (khác với 撮[と]る = chụp ảnh)."
+        "vi": "Lấy vật gì: 塩[しお]を 取[と]る. Đọc giống 撮[と]る (chụp ảnh)."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/taking-salt-v1.webp",
@@ -601,7 +601,7 @@
       "kana": "おしえる",
       "meaning": {
         "en": "to give [an address]",
-        "vi": "cho biết, chỉ bảo [địa chỉ]"
+        "vi": "cho biết [địa chỉ, số điện thoại]"
       },
       "type": "verb-ichidan",
       "example": {
@@ -629,7 +629,7 @@
         0
       ],
       "notes": {
-        "vi": "Cho biết địa chỉ/số điện thoại: 住所[じゅうしょ]を〜."
+        "vi": "Cho biết địa chỉ/số điện thoại: 住所[じゅうしょ]を 教[おし]える."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/showing-address-v1.webp",
@@ -674,7 +674,7 @@
         0
       ],
       "notes": {
-        "vi": "Ngồi vào đâu: いすに〜 (dùng trợ từ に)."
+        "vi": "Ngồi vào đâu: いすに 座[すわ]る. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/sitting-down-v1.webp",
@@ -761,7 +761,7 @@
         1
       ],
       "notes": {
-        "vi": "Vào đâu: 喫茶店[きっさてん]に〜 (dùng trợ từ に)."
+        "vi": "Vào đâu: 喫茶店[きっさてん]に 入[はい]る. Dùng trợ từ に."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/entering-cafe-v1.webp",
@@ -806,7 +806,7 @@
         1
       ],
       "notes": {
-        "vi": "Ra khỏi đâu: 喫茶店[きっさてん]を〜 (dùng trợ từ を)."
+        "vi": "Ra khỏi đâu: 喫茶店[きっさてん]を 出[で]る. Dùng trợ từ を."
       },
       "illustration": {
         "src": "/assets/illustrations/vocab/leaving-cafe-v1.webp",
@@ -1440,6 +1440,9 @@
         "alt": {
           "vi": "Bàn tay đặt thêm một quả táo vào cạnh đĩa hoa quả có sẵn."
         }
+      },
+      "notes": {
+        "vi": "Khác もう của bài 7 (đã, rồi): もう đứng trước số lượng nghĩa là \"thêm ... nữa\", ví dụ もう 一[ひと]つ."
       }
     },
     {

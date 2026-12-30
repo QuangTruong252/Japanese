@@ -1,6 +1,3 @@
-// Rebuilds web/src/data/roadmap/week0-core.json (core words of lessons 1–14 for Week 0) from the N5 data.
-// Run from web/:  node scripts/roadmap/build-week0-core.mjs [--check]
-// --check fails if the committed file is stale, without writing. pnpm test runs the same comparison.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

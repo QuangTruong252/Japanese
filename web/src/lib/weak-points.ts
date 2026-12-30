@@ -22,9 +22,9 @@ export interface AnswerHistoryEntry {
   userAnswer?: string;
   explanationVi?: string;
   explanationJp?: string;
+  whyVi?: string;
 }
 
-/** Snapshot đúng câu đã làm; nháp cũ thiếu questionId không được đoán câu trả lời. */
 export function buildAnswerHistory(sessionId: string, questions: QuestionItem[], results: AnswerResult[], now: Date): AnswerHistoryEntry[] {
   const byId = new Map(questions.map((q) => [q.id, q]));
   return results.flatMap((result, position) => {
@@ -40,6 +40,7 @@ export function buildAnswerHistory(sessionId: string, questions: QuestionItem[],
       questionId: question.id, prompt: pair?.jp ?? question.prompt,
       context: question.context, answer: pair ? `${pair.jp} ↔ ${pair.vi}` : answerText(question.answer),
       userAnswer: result.userAnswer, explanationVi: question.explanationVi, explanationJp: question.explanationJp,
+      ...(question.whyVi ? { whyVi: question.whyVi } : {}),
     }];
   });
 }
@@ -67,7 +68,6 @@ export function summarizeWeakPoints(items: ReviewItem[], history: AnswerHistoryE
     const latestMistake = mistakes.at(-1);
     const lastFailedAt = [item.lastFailedAt, latestMistake?.occurredAt].filter((s): s is string => !!s).sort().at(-1);
     const days = new Set<string>();
-    // Một lỗi mới từ thiết bị khác vô hiệu hóa bằng chứng cải thiện cũ trên máy này.
     if (latestMistake && latestMistake.occurredAt === lastFailedAt) {
       for (const entry of entries.slice(entries.indexOf(latestMistake) + 1)) {
         if (entry.isCorrect && !entry.usedHint && entry.occurredAt >= lastFailedAt) days.add(entry.day);
@@ -88,7 +88,6 @@ export function summarizeWeakPoints(items: ReviewItem[], history: AnswerHistoryE
     || a.item.targetId.localeCompare(b.item.targetId));
 }
 
-/** Giữ thứ tự ưu tiên, một câu mỗi mục, không kéo thêm các cặp ngoài phạm vi. */
 export function selectWeakQuestions(questions: QuestionItem[], targetIds: string[], maxLearnedLesson: number, audioKeys: Set<string>): QuestionItem[] {
   const config: PracticeConfig = {
     mode: 'due', lessons: [], maxLearnedLesson,
@@ -112,7 +111,7 @@ export function validateAnswerHistoryEntry(raw: unknown): AnswerHistoryEntry | n
   if (typeof e.isCorrect !== 'boolean' || typeof e.usedHint !== 'boolean') return null;
   if (!Number.isFinite(Date.parse(e.occurredAt as string)) || !Number.isFinite(Date.parse(`${e.day}T12:00:00Z`)) || !/^\d{4}-\d{2}-\d{2}$/.test(e.day as string)
     || new Date(`${e.day}T12:00:00Z`).toISOString().slice(0, 10) !== e.day) return null;
-  const optional = ['context', 'userAnswer', 'explanationVi', 'explanationJp'] as const;
+  const optional = ['context', 'userAnswer', 'explanationVi', 'explanationJp', 'whyVi'] as const;
   if (optional.some((key) => e[key] !== undefined && typeof e[key] !== 'string')) return null;
   return {
     id: e.id as string, sessionId: e.sessionId as string, position: e.position as number,

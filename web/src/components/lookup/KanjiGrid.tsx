@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type MouseEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { Check, FilterX, Search, X } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/lib/db';
@@ -33,15 +33,12 @@ function filterParams(query: string, lesson: string, strokes: string, learned: b
 interface KanjiGridProps {
   kanjiList: KanjiData[];
   kanjiTargetIds: Record<string, string[]>;
-  /** Đầu trang (tiêu đề, lối vào luyện viết) nằm trong trang trái của sách mở. */
   header: ReactNode;
 }
 
 export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps) {
-  const router = useRouter();
   const searchParams = useSearchParams();
 
-  // Đọc params từ URL
   const paramQuery = searchParams.get('q') ?? '';
   const paramLesson = searchParams.get('bai');
   const paramStrokes = searchParams.get('net');
@@ -52,7 +49,6 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
   const [selectedStrokes, setSelectedStrokes] = useState<string>(paramStrokes ?? 'all');
   const [onlyLearned, setOnlyLearned] = useState<boolean>(paramOnlyLearned);
 
-  // Truy vấn reviewItems từ IndexedDB để xác định chữ đã học
   const reviewItems = useLiveQuery(() => db.reviewItems.toArray());
 
   const learnedTargetIdSet = useMemo(() => {
@@ -70,7 +66,6 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
     return set;
   }, [kanjiTargetIds, learnedTargetIdSet]);
 
-  // Cập nhật URL khi đổi bộ lọc
   const updateParams = (
     newQuery: string,
     newLesson: string,
@@ -78,7 +73,7 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
     newLearned: boolean
   ) => {
     const str = filterParams(newQuery, newLesson, newStrokes, newLearned).toString();
-    router.replace(str ? `?${str}` : window.location.pathname, { scroll: false });
+    window.history.replaceState(null, '', str ? `?${str}` : window.location.pathname);
   };
 
   const handleQueryChange = (val: string) => {
@@ -110,7 +105,6 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
     updateParams('', 'all', 'all', false);
   };
 
-  // Lọc danh sách
   const filteredList = useMemo(() => {
     return filterKanjiWithQuery(
       kanjiList,
@@ -124,13 +118,11 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
     );
   }, [kanjiList, selectedLesson, selectedStrokes, onlyLearned, query, learnedKanjiSet]);
 
-  // Danh sách các số nét có thật trong dữ liệu
   const availableStrokes = useMemo(() => {
     const set = new Set(kanjiList.map((k) => k.strokes));
     return Array.from(set).sort((a, b) => a - b);
   }, [kanjiList]);
 
-  // Từ `lg` bấm chữ là chọn để xem chi tiết ở trang phải; dưới `lg` link đi thẳng sang trang chữ
   const [selectedChar, setSelectedChar] = useState<string | null>(searchParams.get('chu'));
   const selectedKanji = filteredList.find((k) => k.character === selectedChar) ?? filteredList[0];
   const selectOnWide = (ch: string) => (e: MouseEvent<HTMLAnchorElement>) => {
@@ -142,10 +134,8 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
   const hasActiveFilter =
     query.trim() !== '' || selectedLesson !== 'all' || selectedStrokes !== 'all' || onlyLearned;
 
-  // Mang bộ lọc sang trang chữ để nút quay lại trả đúng danh sách đang xem.
   const filters = filterParams(query, selectedLesson, selectedStrokes, onlyLearned);
   const listTu = filters.size ? `loc.${filters}` : null;
-  // Ở PC còn phải giữ chữ đang chọn ở trang phải.
   const panelParams = new URLSearchParams(filters);
   if (selectedKanji) panelParams.set('chu', selectedKanji.character);
 
@@ -212,7 +202,6 @@ export function KanjiGrid({ kanjiList, kanjiTargetIds, header }: KanjiGridProps)
           </label>
 
           <div className="flex min-h-11 items-center">
-            {/* Nút cao 44 px làm vùng chạm; thanh trượt nhìn thấy nằm bên trong */}
             <button
               type="button"
               id="filter-learned-toggle"

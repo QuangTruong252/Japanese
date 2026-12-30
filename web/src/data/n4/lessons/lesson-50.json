@@ -27,7 +27,7 @@
       ],
       "explanation": {
         "en": "Humbly expresses something the speaker does for the listener or for a person of higher status.",
-        "vi": "Mình làm việc gì cho người nghe, người trên, và nói khiêm nhường."
+        "vi": "Nói lịch sự về việc mình làm cho khách, thầy cô, cấp trên, như mang đồ hay giải thích cho họ."
       },
       "examples": [
         {
@@ -54,7 +54,23 @@
           "translation": {
             "en": "I will tell you this month's schedule.",
             "vi": "Tôi xin thông báo lịch tháng này."
-          }
+          },
+          "particles": [
+            {
+              "role": "ga-event",
+              "noun": "私[わたくし]",
+              "predicate": "お知[し]らせします"
+            },
+            {
+              "role": "no-noun",
+              "noun": "今月[こんげつ]"
+            },
+            {
+              "role": "o-object",
+              "noun": "スケジュール",
+              "predicate": "お知[し]らせします"
+            }
+          ]
         },
         {
           "jp": "江戸東京博物館[えどとうきょうはくぶつかん]を ご案内[あんない]します。",
@@ -70,7 +86,14 @@
           "translation": {
             "en": "I will show you around the Edo-Tokyo Museum.",
             "vi": "Tôi xin đưa quý khách đi thăm Bảo tàng Edo-Tokyo."
-          }
+          },
+          "particles": [
+            {
+              "role": "o-object",
+              "noun": "江戸東京博物館[えどとうきょうはくぶつかん]",
+              "predicate": "ご案内[あんない]します"
+            }
+          ]
         }
       ],
       "guide": {
@@ -163,7 +186,7 @@
       "slots": [],
       "explanation": {
         "en": "Special humble verbs for actions that directly concern a person of higher status.",
-        "vi": "Những từ riêng để nói khiêm nhường khi việc mình làm có dính tới người trên."
+        "vi": "Những từ riêng để nói lịch sự về việc mình làm: đến thăm thầy, xem sách của thầy, gặp giám đốc."
       },
       "examples": [
         {
@@ -176,7 +199,13 @@
           "translation": {
             "en": "I will come to see you at three tomorrow, sir.",
             "vi": "Thưa thầy, 3 giờ chiều mai em sẽ đến ạ."
-          }
+          },
+          "particles": [
+            {
+              "role": "ni-time",
+              "noun": "三時[さんじ]"
+            }
+          ]
         },
         {
           "jp": "先生[せんせい]の お手紙[てがみ]を 拝見[はいけん]しました。",
@@ -188,7 +217,18 @@
           "translation": {
             "en": "I have read your letter, sir.",
             "vi": "Em đã đọc thư của thầy ạ."
-          }
+          },
+          "particles": [
+            {
+              "role": "no-noun",
+              "noun": "先生[せんせい]"
+            },
+            {
+              "role": "o-object",
+              "noun": "お手紙[てがみ]",
+              "predicate": "拝見[はいけん]しました"
+            }
+          ]
         },
         {
           "jp": "パーティーで 社長[しゃちょう]に お目[め]にかかりました。",
@@ -200,12 +240,24 @@
           "translation": {
             "en": "I met the president at the party.",
             "vi": "Tôi đã được gặp giám đốc ở buổi tiệc."
-          }
+          },
+          "particles": [
+            {
+              "role": "de-place",
+              "noun": "パーティー",
+              "predicate": "お目[め]にかかりました"
+            },
+            {
+              "role": "ni-fixed",
+              "noun": "社長[しゃちょう]",
+              "predicate": "お目[め]にかかりました"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
-          "Tôi *は* + động từ khiêm nhường"
+          "Tôi (người phía mình) *は* + động từ khiêm nhường"
         ],
         "usage": [
           {
@@ -298,7 +350,14 @@
           "translation": {
             "en": "How do you do? My name is Mai.",
             "vi": "Rất vui được gặp quý vị. Tôi tên là Mai."
-          }
+          },
+          "particles": [
+            {
+              "role": "to-quote",
+              "noun": "マイ",
+              "predicate": "申[もう]します"
+            }
+          ]
         },
         {
           "jp": "ベトナムから 参[まい]りました。",
@@ -310,7 +369,13 @@
           "translation": {
             "en": "I come from Vietnam.",
             "vi": "Tôi đến từ Việt Nam."
-          }
+          },
+          "particles": [
+            {
+              "role": "kara-start",
+              "noun": "ベトナム"
+            }
+          ]
         },
         {
           "jp": "家族[かぞく]は 国[くに]に おります。",
@@ -322,13 +387,25 @@
           "translation": {
             "en": "My family are back in my country.",
             "vi": "Gia đình tôi ở quê nhà."
-          }
+          },
+          "particles": [
+            {
+              "role": "wa-topic",
+              "noun": "家族[かぞく]"
+            },
+            {
+              "role": "ni-place",
+              "noun": "国[くに]",
+              "predicate": "おります"
+            }
+          ]
         }
       ],
       "guide": {
         "formulas": [
           "Tôi *は* tên + *と* *申[もう]します*",
-          "Tôi *は* nơi chốn + *から* *参[まい]りました* / *に* *おります*"
+          "Tôi *は* nơi chốn + *から* *参[まい]りました*",
+          "Tôi *は* nơi chốn + *に* *おります*"
         ],
         "usage": [
           {

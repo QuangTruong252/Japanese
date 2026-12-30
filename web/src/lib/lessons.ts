@@ -12,11 +12,8 @@ export interface LessonSummary {
   vocabCount: number;
   grammarCount: number;
   dialogueCount: number;
-  /** Cảnh của bài, dùng cho sân khấu Bảng tin và lộ trình /hoc. */
   cover?: IllustrationAsset;
-  /** Ảnh nhỏ cho hàng "Từ vựng" ở Bảng tin v3: minh họa của từ đầu tiên có ảnh (xem VOCAB_THUMB). */
   vocabThumb?: IllustrationAsset;
-  /** Ảnh nhỏ cho hàng "Ngữ pháp": minh họa của mẫu đầu tiên có ảnh. */
   grammarThumb?: IllustrationAsset;
 }
 
@@ -134,10 +131,6 @@ const VOCAB_LOADERS: Record<number, () => Promise<{ default: unknown }>> = {
   50: () => import('../data/n4/vocab/lesson-50.json', { with: { type: 'json' } }),
 };
 
-/**
- * Cache theo khóa, nhưng Promise lỗi bị gỡ khỏi cache: nếu giữ lại thì "Thử lại" nhận
- * đúng Promise đã reject và không bao giờ gọi lại nguồn tải.
- */
 export function memoizeUntilFailure<K, V>(cache: Map<K, Promise<V>>, key: K, load: () => Promise<V>): Promise<V> {
   let cached = cache.get(key);
   if (!cached) {
@@ -154,10 +147,6 @@ export function memoizeUntilFailure<K, V>(cache: Map<K, Promise<V>>, key: K, loa
 const lessonCache = new Map<number, Promise<Lesson>>();
 const vocabCache = new Map<number, Promise<VocabWord[]>>();
 
-/**
- * Nạp động dữ liệu ngữ pháp và câu ví dụ của một bài học.
- * Được cache trong bộ nhớ (memoize) để không parse lại.
- */
 export function loadLesson(lessonNum: number): Promise<Lesson> {
   const loader = LESSON_LOADERS[lessonNum];
   if (!loader) {
@@ -184,9 +173,6 @@ export function loadLesson(lessonNum: number): Promise<Lesson> {
   );
 }
 
-/**
- * Nạp động dữ liệu từ vựng của một bài học.
- */
 export function loadVocab(lessonNum: number): Promise<VocabWord[]> {
   const loader = VOCAB_LOADERS[lessonNum];
   if (!loader) {
@@ -206,9 +192,6 @@ export function loadVocab(lessonNum: number): Promise<VocabWord[]> {
   );
 }
 
-/**
- * Nạp đồng thời bài học và từ vựng của một bài.
- */
 export async function loadLessonData(
   lessonNum: number
 ): Promise<{ lesson: Lesson; vocab: VocabWord[] }> {
@@ -219,16 +202,10 @@ export async function loadLessonData(
   return { lesson, vocab };
 }
 
-/**
- * Nạp danh sách các bài học đã chọn (phục vụ luyện tập theo bài).
- */
 export async function loadLessons(lessonNums: number[]): Promise<Lesson[]> {
   return Promise.all(lessonNums.map((n) => loadLesson(n)));
 }
 
-/**
- * Nạp từ vựng của nhiều bài học dưới dạng Map<lessonNumber, VocabWord[]>.
- */
 export async function loadVocabMap(
   lessonNums: number[]
 ): Promise<Map<number, VocabWord[]>> {
@@ -238,11 +215,6 @@ export async function loadVocabMap(
   return new Map(entries);
 }
 
-/**
- * Ảnh nhỏ Từ vựng khi ảnh đầu tiên của bài là hình đứng hẹp (người), trông lọt thỏm trong ô vuông.
- * `null` = bài chỉ có tranh người: không trả ảnh, Bảng tin dùng ảnh chung `ui/sections/vocabulary`.
- * ponytail: chọn tay theo đo khung nội dung ảnh 08/10/2026; bài mới có ảnh hẹp thì thêm vào đây.
- */
 const VOCAB_THUMB: Record<number, string | null> = {
   1: null,
   10: 'panda-v1.webp',
@@ -261,9 +233,6 @@ function pickVocabThumb(lesson: Lesson, vocab: VocabWord[]): IllustrationAsset |
   );
 }
 
-/**
- * Nạp thông tin tóm tắt của một bài học (cho danh sách /hoc).
- */
 export async function loadLessonSummary(lessonNum: number): Promise<LessonSummary> {
   const { lesson, vocab } = await loadLessonData(lessonNum);
   return {
@@ -282,25 +251,15 @@ export async function loadLessonSummary(lessonNum: number): Promise<LessonSummar
   };
 }
 
-/**
- * Nạp danh sách tóm tắt toàn bộ bài học phục vụ màn /hoc.
- */
 export async function loadLessonSummaries(): Promise<LessonSummary[]> {
   return Promise.all(AVAILABLE_LESSONS.map((n) => loadLessonSummary(n)));
 }
 
-/**
- * Xóa bộ nhớ cache (dùng trong test hoặc khi nạp lại dữ liệu).
- */
 export function clearLessonCache(): void {
   lessonCache.clear();
   vocabCache.clear();
 }
 
-/**
- * Đổi tham số route `/hoc/[so]` thành số bài, hoặc null nếu không hợp lệ.
- * Regex chặn cả '01', '1.5', '1e1', ' 1 ' — Number() một mình nhận hết những thứ đó.
- */
 export function parseLessonNumber(raw: string): number | null {
   const n = /^[1-9][0-9]*$/.test(raw) ? Number(raw) : NaN;
   return AVAILABLE_LESSONS.includes(n) ? n : null;

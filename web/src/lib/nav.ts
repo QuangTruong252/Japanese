@@ -1,5 +1,4 @@
 export function legacyPracticeConfigHref(params: Record<string, string | string[] | undefined>): string | null {
-  // Link cấu hình cũ vẫn đi thẳng vào bài tập, giữ cả tham số lặp và giá trị rỗng để bộ kiểm tra hiện có xử lý.
   if (params.lessons === undefined && params.type === undefined) return null;
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
@@ -9,15 +8,6 @@ export function legacyPracticeConfigHref(params: Record<string, string | string[
   return `/luyen-tap/bai-tap?${query}`;
 }
 
-/**
- * Logic xác định trạng thái active của mục điều hướng chính.
- *
- * Quy tắc:
- * - '/' chỉ active khi pathname chính xác là '/'.
- * - '/hoc/tra-cuu' active khi ở hub tra cứu và mọi route con (/hoc/tra-cuu/*).
- * - '/hoc' active khi ở /hoc hoặc chi tiết bài học (/hoc/*) NGOẠI TRỪ các route thuộc /hoc/tra-cuu.
- * - Các mục khác active khi khớp chính xác hoặc là tiền tố đường dẫn.
- */
 export function isNavActive(itemHref: string, pathname: string): boolean {
   if (itemHref === '/') {
     return pathname === '/';
@@ -30,22 +20,11 @@ export function isNavActive(itemHref: string, pathname: string): boolean {
     return !isTraCuu && (pathname === '/hoc' || pathname.startsWith('/hoc/'));
   }
   const matches = (base: string) => pathname === base || pathname.startsWith(`${base}/`);
-  // Luyện viết là một nhánh của Luyện tập
   if (itemHref === '/luyen-tap' && (matches('/luyen-viet') || matches('/nghe-moi-ngay'))) return true;
   return matches(itemHref);
 }
 
-/**
- * Kiểm tra xem một route có phải là phiên toàn màn hình (fullscreen session)
- * cần ẩn toàn bộ chrome điều hướng (header mobile, dock, sidebar desktop) hay không.
- *
- * Áp dụng cho:
- * - mọi route có segment `phien` (luyện tập, ôn tập FSRS, viết chữ, nghe mỗi ngày, đọc hiểu, dịch câu, nghe hiểu…)
- * - /hoc/[so]/tu-vung (phiên flashcard từ vựng theo bài)
- * - /hoc/[so]/hoi-thoai/[id] (phiên nhập vai)
- */
 export function shouldHideAppChrome(pathname: string): boolean {
-  // Mọi route phiên đều có segment `phien` ở cuối đường dẫn; thêm phiên mới không cần sửa ở đây.
   if (/\/phien(\/|$)/.test(pathname)) return true;
   if (/^\/hoc\/[^/]+\/tu-vung(\/.*)?$/.test(pathname)) {
     return true;
@@ -56,11 +35,6 @@ export function shouldHideAppChrome(pathname: string): boolean {
   return false;
 }
 
-/**
- * Định dạng số hiển thị trên badge điều hướng.
- * Trả về null nếu count <= 0 hoặc không hợp lệ (không hiển thị badge).
- * Cắt '99+' nếu count > 99.
- */
 export function formatNavBadgeCount(count: number): string | null {
   if (!Number.isFinite(count) || count <= 0) {
     return null;
@@ -71,8 +45,6 @@ export function formatNavBadgeCount(count: number): string | null {
   return String(Math.floor(count));
 }
 
-// Luyện viết có nhiều lối vào (Bảng tin, trang Kana, tìm kiếm) nên nút quay lại trở về trang đã mở nó,
-// bỏ qua các bước trong /luyen-viet/*. Biến module sống suốt phiên SPA; tải lại trang thì về Bảng tin.
 let currentPath: string | null = null;
 let writingOrigin: string | null = null;
 

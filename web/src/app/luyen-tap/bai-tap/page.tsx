@@ -38,10 +38,9 @@ import { useUIStore } from '@/lib/store';
 import { useJapaneseVoice, useQuestionPool } from '@/lib/use-question-pool';
 import { cn } from '@/lib/utils';
 import {
-  clearNewSessionRequest,
   clearPracticeDraft,
   getPracticeDraftSnapshot,
-  markNewSessionRequested,
+  saveNewSession,
   subscribePracticeDraft,
 } from '@/lib/practice-draft';
 import { describePracticeDraft, getActivePracticeDraftInfo } from '@/lib/active-drafts';
@@ -63,7 +62,7 @@ const EXERCISE_TYPES: { type: ExerciseType; label: string }[] = [
   { type: 'cloze', label: 'Điền từ' },
   { type: 'matching', label: 'Ghép cặp' },
   { type: 'reorder', label: 'Sắp xếp' },
-  { type: 'listening', label: 'Nghe chọn đáp án' },
+  { type: 'listening', label: 'Nghe và chép câu' },
 ];
 
 const QUESTION_COUNTS = [10, 15, 20, 30];
@@ -73,7 +72,6 @@ const PILL_BUTTON =
 
 function PracticeConfigContent() {
   const router = useRouter();
-  // Prefetch sẵn để vào phiên được cả khi mất mạng sau khi trang đã tải.
   useEffect(() => {
     router.prefetch('/luyen-tap/phien');
   }, [router]);
@@ -92,12 +90,12 @@ function PracticeConfigContent() {
   const [lessonTitles, setLessonTitles] = useState<Record<number, string>>({});
   const [confirmNewSessionOpen, setConfirmNewSessionOpen] = useState(false);
   const [confirmDiscardDraftOpen, setConfirmDiscardDraftOpen] = useState(false);
+  const [startError, setStartError] = useState(false);
 
   const initializedRef = useRef(false);
   const userInteractedRef = useRef(false);
   const lastSavedJsonRef = useRef<string>('');
 
-  // Lắng nghe bản nháp hiện tại để ưu tiên tiếp tục và cảnh báo khi bắt đầu phiên mới
   const draft = useSyncExternalStore(
     subscribePracticeDraft,
     getPracticeDraftSnapshot,
@@ -127,7 +125,6 @@ function PracticeConfigContent() {
     return lessonPart || typeLabel || 'Luyện tập';
   }, [draft, draftInfo]);
 
-  // Tiến độ từ vựng theo bài học để tính bài đang học cục bộ
   const vocabTargetIds = useLiveQuery(
     () => db.reviewItems.where('targetType').equals('vocab').primaryKeys(),
     [],
@@ -138,7 +135,6 @@ function PracticeConfigContent() {
     [vocabTargetIds],
   );
 
-  // 1. Tải danh sách tóm tắt bài để hiển thị tiêu đề và tính activeLessonNum
   useEffect(() => {
     let active = true;
     loadLessonSummaries()
@@ -157,8 +153,6 @@ function PracticeConfigContent() {
     };
   }, []);
 
-  // 2. Khởi tạo store ban đầu theo thứ tự ưu tiên:
-  // ?lessons=N thắng -> preset hợp lệ -> bài đang học cục bộ -> Bài 1
   useEffect(() => {
     if (initializedRef.current) return;
     initializedRef.current = true;
@@ -194,7 +188,6 @@ function PracticeConfigContent() {
     setQuestionCount,
   ]);
 
-  // Cập nhật bài đang học cho người dùng mới khi Dexie/summaries tải xong (nếu chưa từng tùy chỉnh)
   useEffect(() => {
     if (userInteractedRef.current) return;
     const lessonsParam = searchParams.get('lessons');
@@ -241,14 +234,13 @@ function PracticeConfigContent() {
 
   const sessionPreview = useMemo(() => {
     if (selectedLessons.length === 0 || selectedTypes.length === 0) {
-      return { eligibleCount: 0, excludedAudioCount: 0 };
+      return { questions: [], eligibleCount: 0, excludedAudioCount: 0 };
     }
     return buildSession(questions, config, audioKeys);
   }, [questions, config, audioKeys, selectedLessons.length, selectedTypes.length]);
 
   const loading = poolLoading || hasVoice === null;
 
-  // 3. Tính số câu sẵn có cho từng dạng bài và xác định dạng bị vô hiệu hóa
   const typeAvailability = useMemo(() => {
     const result: Record<
       ExerciseType,
@@ -291,7 +283,6 @@ function PracticeConfigContent() {
     return result;
   }, [questions, selectedLessons, maxLearnedLesson, audioKeys]);
 
-  // 4. Lưu preset vào settings khi người dùng chủ động thay đổi cấu hình
   useEffect(() => {
     if (!userInteractedRef.current) return;
 
@@ -346,7 +337,6 @@ function PracticeConfigContent() {
     sessionPreview.eligibleCount,
   );
 
-  // Thời gian thật mỗi câu từ các phiên gần đây; chưa có dữ liệu thì bỏ dòng ước lượng.
   const recentSessions = useLiveQuery(
     () => db.practiceSessions.orderBy('createdAt').reverse().limit(20).toArray(),
     [],
@@ -397,26 +387,28 @@ function PracticeConfigContent() {
       .join(', ');
   }, [selectedTypes]);
 
+  const startSession = () => {
+    const saved = saveNewSession(sessionPreview.questions, config);
+    setStartError(!saved);
+    if (saved) router.push(`/luyen-tap/phien?resume=${Date.now()}`);
+  };
+
   const handleStartClick = () => {
     if (blockedReason || actualQuestionCount === 0) return;
     if (hasActiveDraft) {
       setConfirmNewSessionOpen(true);
       return;
     }
-    markNewSessionRequested();
-    router.push('/luyen-tap/phien');
+    startSession();
   };
 
   const handleConfirmNewSession = () => {
     setConfirmNewSessionOpen(false);
-    clearPracticeDraft();
-    markNewSessionRequested();
-    router.push('/luyen-tap/phien');
+    startSession();
   };
 
   const handleResumeDraft = () => {
     if (!draftInfo) return;
-    clearNewSessionRequest();
     router.push(draftInfo.resumeHref);
   };
 
@@ -429,7 +421,6 @@ function PracticeConfigContent() {
     clearPracticeDraft();
   };
 
-  // Bản mobile và bản md+ cùng nằm trong DOM (một bản bị ẩn bằng CSS) nên id phải khác nhau.
   const blockedAlertFor = (idSuffix: string) =>
     blockedReason && (
       <div
@@ -451,7 +442,6 @@ function PracticeConfigContent() {
       </div>
     );
 
-  // Có nháp thì "Tiếp tục" giữ nút đỏ duy nhất của màn; bắt đầu phiên mới hạ xuống outline.
   const startButtonFor = (idSuffix: string) => (
     <Button
       size="quiz"
@@ -466,7 +456,6 @@ function PracticeConfigContent() {
     </Button>
   );
 
-  // Mobile đặt tóm tắt sau tùy chọn để người học cấu hình trước khi bắt đầu.
   const newSessionSummaryFor = (idSuffix: string) => (
     <div>
       <div className="min-w-0">
@@ -491,10 +480,10 @@ function PracticeConfigContent() {
         {blockedAlertFor(idSuffix)}
       </div>
       {startButtonFor(idSuffix)}
+      {startError && <p role="alert" className="mt-3 text-sm text-destructive">Không lưu được phiên. Hãy thử lại.</p>}
     </div>
   );
 
-  // Vé dính bên phải ở desktop; dưới lg giữ đúng thứ tự cấu hình rồi tới hành động.
   const SIDE_CLASS =
     'hidden lg:block lg:col-span-4 lg:col-start-9 lg:row-span-4 lg:row-start-1 lg:sticky lg:top-16 lg:self-start';
   const LEFT_CLASS = 'lg:col-span-8 lg:col-start-1';
@@ -673,7 +662,6 @@ function PracticeConfigContent() {
         <section aria-label="Phiên mới" className="lg:hidden">{newSessionSummaryFor('m')}</section>
       </div>
 
-      {/* Bỏ nháp luôn cần xác nhận vì không thể phục hồi bài làm đã xóa. */}
       <AlertDialog
         open={confirmDiscardDraftOpen}
         onOpenChange={setConfirmDiscardDraftOpen}
@@ -701,7 +689,6 @@ function PracticeConfigContent() {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* 5. Hộp thoại xác nhận ghi đè phiên nháp đang dở */}
       <AlertDialog
         open={confirmNewSessionOpen}
         onOpenChange={setConfirmNewSessionOpen}

@@ -1,15 +1,18 @@
 import { test, type TestContext } from 'node:test';
+import { assembleCatalog, joinNumbers } from './catalogs.ts';
+import { ALL, LEVELS } from './catalogs-all.ts';
 import assert from 'node:assert/strict';
-import { READING_PASSAGES } from './reading-data.ts';
 import type { ReadingPassage } from '../types/reading.ts';
 import {
   DEFAULT_READING_FILTER,
+  effectiveReadingScope,
   isReadingEligible,
   knownTypes,
   listReadingPassages,
   loadReadingScope,
   parseReadingScope,
   readingNewCounts,
+  readingPassageLesson,
   readingStatuses,
   searchReadingPassages,
   resolveReadingScope,
@@ -17,7 +20,8 @@ import {
   READING_SCOPE_KEY,
   type ReadingScope,
 } from './reading.ts';
-import { LAST_LESSON } from './lesson-range.ts';
+import { LAST_LESSON, LAST_N5_LESSON } from './lesson-range.ts';
+import { createReadingSession } from './reading-session.ts';
 
 const bucket = (byLesson: Record<string, number>, unknownTypes = 0) => ({ totalTypes: Object.values(byLesson).reduce((a, b) => a + b, 0) + unknownTypes, byLesson, unknownTypes });
 const passage = (id: string, vocab: ReturnType<typeof bucket>, grammar: ReturnType<typeof bucket> = bucket({})): ReadingPassage =>
@@ -34,7 +38,6 @@ test('knownTypes cộng byLesson[1..N], newCounts đếm loại chưa biết k�
 });
 
 test('lọc coverage ở biên: so sánh số nguyên, không làm tròn', () => {
-  // 9/10 = 90% đúng ngưỡng; 8/9 = 88,9% không đạt 89% dù làm tròn sẽ thành 89.
   const nine = passage('a', bucket({ 1: 9 }, 1));
   assert.equal(isReadingEligible(nine, scope(1, 90)), true);
   assert.equal(isReadingEligible(nine, scope(1, 91)), false);
@@ -112,7 +115,6 @@ test('resolveReadingScope: đã lưu thắng; chưa có thì lấy learnedThroug
   assert.equal(resolveReadingScope(null, 99), null);
 });
 
-/** Thay `window` toàn cục trong một test rồi trả lại như cũ. */
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 function stubWindow(t: TestContext, value: unknown) {
   Object.defineProperty(globalThis, 'window', { value, configurable: true });
@@ -139,7 +141,7 @@ test('load/save scope qua localStorage; lỗi localStorage không ném', (t) => 
   assert.equal(saveReadingScope(scope(6)), false);
 });
 
-const found = (q: string) => searchReadingPassages(READING_PASSAGES, q).map((p) => p.id);
+const found = (q: string) => searchReadingPassages(ALL.reading.items, q).map((p) => p.id);
 
 test('tìm bài đọc: tiêu đề không dấu, câu kanji/kana, nghĩa, glossary', () => {
   assert.ok(found('hoa anh dao').includes('reading-l06-ohanami'));
@@ -159,13 +161,42 @@ test('tìm bài đọc: tên nhân vật romaji, romaji ra kana, katakana, AND n
   const both = found('hoa anh dao hanami');
   assert.ok(both.includes('reading-l06-ohanami'));
   assert.deepEqual(found('hoa anh dao xyzxyz'), []);
-  assert.equal(found('  ').length, READING_PASSAGES.length);
+  assert.equal(found('  ').length, ALL.reading.items.length);
 });
 
 test('tìm bài đọc: tên nhân vật chỉ khớp bài có nhân vật; từ Việt ngắn không đổi sang kana', () => {
   const tanaka = found('tanaka');
-  assert.ok(tanaka.length > 0 && tanaka.length < READING_PASSAGES.length);
+  assert.ok(tanaka.length > 0 && tanaka.length < ALL.reading.items.length);
   assert.ok(!tanaka.includes('reading-p-directions-home'));
-  // "ca" → か và "na" → な có trong gần như mọi bài; chỉ được khớp theo chữ Việt/Latin.
-  for (const q of ['ca', 'na', 'to']) assert.ok(found(q).length < READING_PASSAGES.length, q);
+  for (const q of ['ca', 'na', 'to']) assert.ok(found(q).length < ALL.reading.items.length, q);
+});
+
+test('chưa chọn phạm vi: tìm được bài N5 từ kho N5 và tạo phiên với phạm vi suy từ bài, không đòi kho N4', () => {
+  const n5Only = assembleCatalog(LEVELS.reading.n5, undefined, joinNumbers);
+  assert.throws(() => n5Only.versionFor(LAST_LESSON), /N4/u);
+  for (const item of n5Only.items) {
+    assert.ok(searchReadingPassages(n5Only.items, item.titleVi).some((found) => found.id === item.id), item.id);
+    const effective = effectiveReadingScope(null, item);
+    assert.equal(effective.lesson, readingPassageLesson(item));
+    assert.ok(effective.lesson <= LAST_N5_LESSON, item.id);
+    const session = createReadingSession(item, effective, n5Only);
+    assert.equal(session.scope, effective.lesson);
+    assert.equal(session.dataVersion, LEVELS.reading.n5.version);
+  }
+});
+
+test('chưa chọn phạm vi: bài N4 tìm được từ kho đủ thì phiên mang phạm vi của bài và phiên bản nối', () => {
+  for (const item of LEVELS.reading.n4.items) {
+    assert.ok(searchReadingPassages(ALL.reading.items, item.titleVi).some((found) => found.id === item.id), item.id);
+    const effective = effectiveReadingScope(null, item);
+    assert.ok(effective.lesson > LAST_N5_LESSON, item.id);
+    const session = createReadingSession(item, effective, ALL.reading);
+    assert.equal(session.scope, effective.lesson);
+    assert.equal(session.dataVersion, ALL.reading.versionFor(effective.lesson));
+  }
+});
+
+test('đã chọn phạm vi thì giữ nguyên phạm vi đã chọn', () => {
+  const chosen = scope(30, 85, 2);
+  assert.equal(effectiveReadingScope(chosen, ALL.reading.items[0]!), chosen);
 });

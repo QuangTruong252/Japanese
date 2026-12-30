@@ -237,29 +237,29 @@
       ],
       "note": {
         "en": "Don't confuse 4 時[じ] (four o'clock) with 4 時間[じかん] (four hours).",
-        "vi": "Thời lượng thêm 時間[じかん] sau số giờ (ví dụ: 1 tiếng = 1 時間)."
+        "vi": "Nói bao nhiêu tiếng thì thêm 時間[じかん] sau số giờ (ví dụ: 1 tiếng = 一時間[いちじかん])."
       }
     },
     {
       "id": "period",
       "title": {
-        "en": "Periods",
-        "vi": "Các khoảng thời gian trong ngày"
+        "en": "Counting days, weeks, months and years",
+        "vi": "Đếm ngày, tuần, tháng, năm"
       },
       "tables": [
         {
           "headers": [
             {
-              "en": "Quantity",
+              "en": "Number",
               "vi": "Số"
             },
             {
               "en": "Days",
-              "vi": "Tiếng Nhật"
+              "vi": "Ngày"
             },
             {
               "en": "Weeks",
-              "vi": "Ghi chú"
+              "vi": "Tuần"
             },
             {
               "en": "Months",

@@ -2,15 +2,8 @@ import type { BundleDay, BundleTask, BundleWeek } from './roadmap-plan.ts';
 
 const DAY = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
-/** Ngày 27/03 (thứ Bảy tuần 12): thi thử rút gọn thay cho phần đọc và nghe tự do. */
 export const MINI_MOCK_WEEK = 12;
 
-/**
- * Khung ngày học của tuần 2–12 (bài 15–25): đọc hiểu, nghe, nói và tốc độ làm bài có chỗ riêng trong 60/90 phút.
- * Ôn thẻ, từ vựng và kanji (thứ Hai, thứ Ba) giữ như lịch gốc; các ngày còn lại viết lại.
- * Việc nằm trong trung tâm Bài tập dùng kind `exercise` để vào được link có sẵn của catalog. Nghe mỗi ngày và
- * Luyện đọc là trang tự do, không có link theo bài, nên đi kind `review` / `reading` (tự xác nhận).
- */
 export function lessonWeekDays(week: BundleWeek, src: BundleWeek, texts: string[]): BundleDay[] {
   const ww = String(week.week).padStart(2, '0');
   const prev = week.lesson ? week.lesson.review : 0;
@@ -20,7 +13,6 @@ export function lessonWeekDays(week: BundleWeek, src: BundleWeek, texts: string[
     ({ id: idOf(i, name), kind, title, minutes, text: texts.push(details) - 1, ...extra });
   const optional = (i: number, name: string, kind: BundleTask['kind'], title: string, minutes: number, details: string) =>
     make(i, name, kind, title, minutes, details, { optional: true });
-  // Việc gốc giữ nguyên nội dung, chỉ đổi id theo tuần này (và phút khi cần).
   const keep = (i: number, kind: BundleTask['kind'], minutes?: number): BundleTask => {
     const t = src.days[i].tasks.find(x => x.kind === kind)!;
     return { ...t, id: t.id.replace(/^w\d+/, 'w' + ww), ...(minutes ? { minutes } : {}) };
@@ -88,7 +80,7 @@ export function lessonWeekDays(week: BundleWeek, src: BundleWeek, texts: string[
       tasks = [
         ...review,
         make(5, 'roleplay', 'speaking', 'Đóng vai lại hai hội thoại khó nhất', mini ? 10 : 20,
-          'Đóng vai lại hai hội thoại khó nhất trong tuần, ghi âm bằng điện thoại và nghe lại một lần.'),
+          'Đóng vai lại hai hội thoại khó nhất trong tuần. Bấm Thu ở lượt của bạn nếu muốn nghe lại cạnh giọng mẫu.'),
         { ...selfcheck, id: selfcheck.id.replace(/^w\d+/, 'w' + ww), minutes: 30 },
         { ...plan, id: plan.id.replace(/^w\d+/, 'w' + ww), minutes: 10 },
       ];
