@@ -34646,7 +34646,7 @@
         {
           "id": "p-swimming-year-7",
           "jp": "夜[よる] 遅[おそ]く お菓子[かし]を 食[た]べないように して います。",
-          "vi": "Tôi cũng cố không ăn bánh kẹo vào ban đêm muộn."
+          "vi": "Tôi cũng cố không ăn bánh kẹo lúc tối muộn."
         },
         {
           "id": "p-swimming-year-8",
@@ -44775,8 +44775,8 @@
         },
         {
           "id": "p-trip-plan-5",
-          "jp": "秋[あき]に なれば、 日光[にっこう]の 山[やま]の 葉[は]は 赤[あか]く 変[か]わります。",
-          "vi": "Hễ sang thu là lá trên núi ở Nikko chuyển sang màu đỏ."
+          "jp": "秋[あき]に なれば、 日光[にっこう]の 山[やま]の 木[き]は 葉[は]が 赤[あか]く 変[か]わります。",
+          "vi": "Hễ sang thu là lá cây trên núi ở Nikko chuyển sang màu đỏ."
         },
         {
           "id": "p-trip-plan-6",
@@ -45028,6 +45028,12 @@
           "ref": "4:ashita",
           "lesson": 4,
           "glossaryId": "gw-4-ashita"
+        },
+        {
+          "id": "10:ki",
+          "ref": "10:ki",
+          "lesson": 10,
+          "glossaryId": "gw-10-ki"
         }
       ],
       "grammarUsed": [
@@ -45135,7 +45141,7 @@
       "coverage": {
         "version": 2,
         "vocab": {
-          "totalTypes": 39,
+          "totalTypes": 40,
           "byLesson": {
             "4": 2,
             "5": 6,
@@ -45143,7 +45149,7 @@
             "7": 2,
             "8": 6,
             "9": 2,
-            "10": 1,
+            "10": 2,
             "12": 2,
             "14": 1,
             "16": 2,
@@ -45318,7 +45324,8 @@
           "1:no",
           "10:posiciones",
           "14:forma-te",
-          "22:oracion-modificadora"
+          "22:oracion-modificadora",
+          "10:ki"
         ]
       },
       "glossary": [
@@ -46125,6 +46132,37 @@
           ]
         },
         {
+          "id": "gw-10-ki",
+          "kind": "word",
+          "labelJp": "木[き]",
+          "reading": "き",
+          "meaningsVi": [
+            "cây, gỗ"
+          ],
+          "exampleJp": "庭[にわ]に 木[き]が あります。",
+          "exampleVi": "Trong vườn có cái cây.",
+          "vocabRef": {
+            "lesson": 10,
+            "wordId": "ki"
+          },
+          "illustration": {
+            "src": "/assets/illustrations/vocab/tree-v1.webp",
+            "width": 512,
+            "height": 512,
+            "alt": {
+              "vi": "Một cái cây."
+            }
+          },
+          "anchors": [
+            {
+              "sentenceId": "p-trip-plan-5",
+              "start": 15,
+              "end": 16,
+              "text": "木"
+            }
+          ]
+        },
+        {
           "id": "gw-35-ha",
           "kind": "word",
           "labelJp": "葉[は]",
@@ -46149,8 +46187,8 @@
           "anchors": [
             {
               "sentenceId": "p-trip-plan-5",
-              "start": 15,
-              "end": 16,
+              "start": 18,
+              "end": 19,
               "text": "葉"
             }
           ]
@@ -46180,8 +46218,8 @@
           "anchors": [
             {
               "sentenceId": "p-trip-plan-5",
-              "start": 18,
-              "end": 20,
+              "start": 21,
+              "end": 23,
               "text": "赤く"
             }
           ]
@@ -46211,8 +46249,8 @@
           "anchors": [
             {
               "sentenceId": "p-trip-plan-5",
-              "start": 21,
-              "end": 26,
+              "start": 24,
+              "end": 29,
               "text": "変わります"
             }
           ]
@@ -46795,8 +46833,8 @@
             },
             {
               "sentenceId": "p-trip-plan-5",
-              "start": 21,
-              "end": 26,
+              "start": 24,
+              "end": 29,
               "text": "変わります"
             },
             {
@@ -47025,7 +47063,7 @@
               "sentenceId": "p-trip-plan-5",
               "start": 8,
               "end": 16,
-              "text": "日光の 山の 葉"
+              "text": "日光の 山の 木"
             }
           ]
         },

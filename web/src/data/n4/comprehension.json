@@ -10,12 +10,12 @@
       ],
       "vocabIds": [],
       "origin": "reuse",
-      "from": "dialogue:l26-gomi#4-6",
+      "from": "dialogue:l26-gomi#1-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l26-gomi",
-        "from": 4,
+        "from": 1,
         "to": 6
       },
       "questionVi": "Chị Ookawa nói chai và lon đổ vào lúc nào?",
@@ -97,12 +97,12 @@
       ],
       "vocabIds": [],
       "origin": "reuse",
-      "from": "dialogue:l26-oosaka#4-7",
+      "from": "dialogue:l26-oosaka#3-7",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l26-oosaka",
-        "from": 4,
+        "from": 3,
         "to": 7
       },
       "questionVi": "Mai khuyên anh Tanaka làm gì để tìm ví?",
@@ -390,12 +390,12 @@
         "go-suffix"
       ],
       "origin": "reuse",
-      "from": "dialogue:l27-hanabi#5-9",
+      "from": "dialogue:l27-hanabi#3-9",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l27-hanabi",
-        "from": 5,
+        "from": 3,
         "to": 9
       },
       "questionVi": "Theo lời chị Ookawa, hai người xem pháo hoa được bao lâu?",
@@ -436,12 +436,12 @@
         "hokano"
       ],
       "origin": "reuse",
-      "from": "dialogue:l27-kyoushitsu#6-9",
+      "from": "dialogue:l27-kyoushitsu#1-9",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l27-kyoushitsu",
-        "from": 6,
+        "from": 1,
         "to": 9
       },
       "questionVi": "Mai đăng ký học lớp nấu ăn vào buổi nào?",
@@ -488,12 +488,12 @@
         "petto"
       ],
       "origin": "reuse",
-      "from": "dialogue:l27-manshon#2-6",
+      "from": "dialogue:l27-manshon#1-6",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l27-manshon",
-        "from": 2,
+        "from": 1,
         "to": 6
       },
       "questionVi": "Buổi sáng ở căn hộ của anh Tanaka nghe thấy tiếng gì?",
@@ -830,20 +830,19 @@
       "lesson": 33,
       "grammarIds": [
         "to-yomimasu",
-        "to-iu-imi",
-        "meirei-kinshi"
+        "to-iu-imi"
       ],
       "vocabIds": [
         "chuushaihan",
         "bakkin"
       ],
       "origin": "reuse",
-      "from": "dialogue:l33-chuusha#3-5",
+      "from": "dialogue:l33-chuusha#1-5",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l33-chuusha",
-        "from": 3,
+        "from": 1,
         "to": 5
       },
       "questionVi": "Tờ giấy dán trên xe chị Ookawa có nghĩa là gì?",
@@ -851,17 +850,17 @@
         {
           "id": "a",
           "kind": "text",
-          "jp": "ここに 車[くるま]を 止[と]めるな"
+          "jp": "止[と]めては いけない 所[ところ]に 車[くるま]を 止[と]めた"
         },
         {
           "id": "b",
           "kind": "text",
-          "jp": "この 車[くるま]を 使[つか]うな"
+          "jp": "使[つか]っては いけない 車[くるま]を 使[つか]った"
         },
         {
           "id": "c",
           "kind": "text",
-          "jp": "ここで 車[くるま]を 洗[あら]うな"
+          "jp": "洗[あら]っては いけない 所[ところ]で 車[くるま]を 洗[あら]った"
         }
       ],
       "answerId": "a",
@@ -870,7 +869,7 @@
         "at": "2026-12-28",
         "verdict": "pass"
       },
-      "explanationVi": "Chị Ookawa giải thích 「駐車違反[ちゅうしゃいはん]」 nghĩa là ここに 車[くるま]を 止[と]めるな (cấm đỗ xe ở đây)."
+      "explanationVi": "Chị Ookawa giải thích 「駐車違反[ちゅうしゃいはん]」 nghĩa là 止[と]めては いけない 所[ところ]に 車[くるま]を 止[と]めた (đã đỗ xe ở chỗ cấm đỗ)."
     },
     {
       "id": "c33-02",
@@ -1741,12 +1740,12 @@
       ],
       "vocabIds": [],
       "origin": "reuse",
-      "from": "dialogue:l44-koi-aji#4",
+      "from": "dialogue:l44-koi-aji#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l44-koi-aji",
-        "from": 4,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Anh Tanaka nói miếng thịt thế nào?",
@@ -1784,12 +1783,12 @@
       ],
       "vocabIds": [],
       "origin": "reuse",
-      "from": "dialogue:l44-biyouin#7",
+      "from": "dialogue:l44-biyouin#6-7",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l44-biyouin",
-        "from": 7,
+        "from": 6,
         "to": 7
       },
       "questionVi": "Nhân viên nói tóc ngắn thế nào?",
@@ -2087,12 +2086,12 @@
         "omeni-kakaru"
       ],
       "origin": "reuse",
-      "from": "dialogue:l50-orei#3-5",
+      "from": "dialogue:l50-orei#1-5",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l50-orei",
-        "from": 3,
+        "from": 1,
         "to": 5
       },
       "questionVi": "Thứ Sáu tuần sau nữa, Mai sẽ mang gì đến nhà thầy Mori?",
@@ -2140,12 +2139,12 @@
         "koro"
       ],
       "origin": "reuse",
-      "from": "dialogue:l50-annai#3-5",
+      "from": "dialogue:l50-annai#2-5",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l50-annai",
-        "from": 3,
+        "from": 2,
         "to": 5
       },
       "questionVi": "Chị Ookawa sẽ dùng gì để giải thích chi tiết về bức tranh?",
@@ -2933,12 +2932,12 @@
         "kuwashii"
       ],
       "origin": "reuse",
-      "from": "dialogue:l35-onsen#4-6",
+      "from": "dialogue:l35-onsen#3-6",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l35-onsen",
-        "from": 4,
+        "from": 3,
         "to": 6
       },
       "questionVi": "Vì sao chị Ookawa khuyên Mai đặt vé sớm?",
@@ -3037,7 +3036,7 @@
         {
           "id": "a",
           "kind": "text",
-          "jp": "いい 人[ひと]と 仲[なか]よくすれば 自分[じぶん]も よく なる"
+          "jp": "いい 人[ひと]と いれば よく なるし、 悪[わる]い 人[ひと]と いれば 悪[わる]く なる"
         },
         {
           "id": "b",
@@ -3051,7 +3050,7 @@
         }
       ],
       "answerId": "a",
-      "explanationVi": "Thầy Mori giải thích いい 人[ひと]と 仲[なか]よくすれば、 自分[じぶん]も よく なる (chơi thân với người tốt thì mình cũng tốt lên). 赤[あか]い 物[もの] chỉ là hình ảnh trong câu; thầy không nói về số lượng bạn.",
+      "explanationVi": "Thầy Mori giải thích chơi với người tốt thì mình tốt lên, còn 悪[わる]い 人[ひと]と 仲[なか]よくすれば 悪[わる]く なる (chơi với người xấu thì mình xấu đi). 赤[あか]い 物[もの] chỉ là hình ảnh trong câu; thầy không nói về số lượng bạn.",
       "review": {
         "by": "gpt-6.1-sol",
         "at": "2026-12-29",
@@ -3255,7 +3254,7 @@
           }
         ]
       },
-      "questionVi": "Theo lời Mai, tiêu chí nào quan trọng nhất khi chọn máy ảnh?",
+      "questionVi": "Mai nghĩ máy ảnh như thế nào thì tốt?",
       "options": [
         {
           "id": "a",
@@ -3420,12 +3419,12 @@
         "konogoro"
       ],
       "origin": "reuse",
-      "from": "dialogue:l36-asa-no-rasshu#2-6",
+      "from": "dialogue:l36-asa-no-rasshu#1-6",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l36-asa-no-rasshu",
-        "from": 2,
+        "from": 1,
         "to": 6
       },
       "questionVi": "Vì sao dạo này anh Tanaka đã có thể dậy sớm vào lúc 6 giờ?",
@@ -3805,12 +3804,12 @@
         "odoru"
       ],
       "origin": "reuse",
-      "from": "dialogue:l28-ibento#5-8",
+      "from": "dialogue:l28-ibento#3-8",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l28-ibento",
-        "from": 5,
+        "from": 3,
         "to": 8
       },
       "questionVi": "Tại sự kiện ngày mồng 8, mọi người sẽ làm gì?",
@@ -3849,12 +3848,12 @@
       ],
       "vocabIds": [],
       "origin": "reuse",
-      "from": "dialogue:l28-biyouin#4-7",
+      "from": "dialogue:l28-biyouin#1-7",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l28-biyouin",
-        "from": 4,
+        "from": 1,
         "to": 7
       },
       "questionVi": "Nếu đến tiệm làm tóc vào Chủ nhật, trong lúc đợi có thể làm gì?",
@@ -4264,12 +4263,12 @@
       ],
       "vocabIds": [],
       "origin": "reuse",
-      "from": "dialogue:l29-wasuremono#3-6",
+      "from": "dialogue:l29-wasuremono#1-7",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l29-wasuremono",
-        "from": 3,
+        "from": 1,
         "to": 7
       },
       "questionVi": "Chiếc ô Mai để quên ở thư viện có đặc điểm nào?",
@@ -4310,12 +4309,12 @@
         "shorui"
       ],
       "origin": "reuse",
-      "from": "dialogue:l29-repooto#2-5",
+      "from": "dialogue:l29-repooto#1-5",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l29-repooto",
-        "from": 2,
+        "from": 1,
         "to": 5
       },
       "questionVi": "Anh Tanaka đã làm xong việc gì rồi?",
@@ -4472,8 +4471,8 @@
           },
           {
             "speaker": "mai",
-            "jp": "日本語[にほんご]の 本[ほん]を 少[すこ]し 読[よ]んだよ。 小説[しょうせつ]は おもしろかったから、 全部[ぜんぶ] 読[よ]んで しまった。",
-            "vi": "Em đọc một ít sách tiếng Nhật. Tiểu thuyết thì hay quá nên em đọc hết luôn."
+            "jp": "漢字[かんじ]の 本[ほん]を 少[すこ]し 読[よ]んだよ。 小説[しょうせつ]は おもしろかったから、 全部[ぜんぶ] 読[よ]んで しまった。",
+            "vi": "Em đọc một ít sách chữ Hán. Tiểu thuyết thì hay quá nên em đọc hết luôn."
           },
           {
             "speaker": "tanaka",
@@ -4497,11 +4496,11 @@
         {
           "id": "c",
           "kind": "text",
-          "jp": "日本語[にほんご]の 本[ほん]"
+          "jp": "漢字[かんじ]の 本[ほん]"
         }
       ],
       "answerId": "b",
-      "explanationVi": "Mai nói 小説[しょうせつ]は…全部[ぜんぶ] 読[よ]んで しまった: đã đọc hết tiểu thuyết. Sách tiếng Nhật em đọc một ít; tài liệu công ty là Tanaka đọc.",
+      "explanationVi": "Mai nói 小説[しょうせつ]は…全部[ぜんぶ] 読[よ]んで しまった: đã đọc hết tiểu thuyết. Sách chữ Hán em đọc một ít; tài liệu công ty là Tanaka đọc.",
       "review": {
         "by": "gemini-4-carbon",
         "at": "2026-12-29",
@@ -4674,12 +4673,12 @@
         "hikidashi"
       ],
       "origin": "reuse",
-      "from": "dialogue:l30-kaigishitsu#4-8",
+      "from": "dialogue:l30-kaigishitsu#1-8",
       "author": "gemini-4-neon",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l30-kaigishitsu",
-        "from": 4,
+        "from": 1,
         "to": 8
       },
       "questionVi": "Trưởng phòng bảo anh Tanaka làm gì với bảng lịch trình cũ?",

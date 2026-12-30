@@ -72,7 +72,7 @@
             "試験[しけん]だんです。"
           ],
           "answer": "試験[しけん]なんです。",
-          "cueVi": "Danh từ + なんです (試験[しけん]+な+んです). Bỏ な (試験[しけん]んです) hoặc thêm だ (試験[しけん]だんです) đều sai: trước んです, danh từ và tính từ な phải đi với な."
+          "cueVi": "Danh từ + なんです (試験[しけん]+な+んです). Bỏ な (試験[しけん]んです) hoặc thêm だ (試験[しけん]だんです) đều sai: khi nói khẳng định ở hiện tại, だ của danh từ và tính từ な đổi thành な trước んです."
         }
       ],
       "review": {
@@ -377,7 +377,7 @@
             "ひらがなに わかりますが、 漢字[かんじ]に まだ あまり わかりません。"
           ],
           "answer": "ひらがなは わかりますが、 漢字[かんじ]は まだ あまり わかりません。",
-          "cueVi": "Hiragana thì hiểu, còn chữ Hán thì chưa hiểu lắm: dùng は để nói riêng từng thứ. も là \"cũng\", không hợp với hai điều trái nhau; に không đi với thứ mình hiểu trong câu này."
+          "cueVi": "Hiragana thì hiểu, còn chữ Hán thì chưa hiểu lắm: dùng は để nói riêng từng thứ. も là \"cũng\", mà ở đây chưa nhắc tới thứ nào khác em cũng hiểu hay cũng chưa hiểu; に không đi với thứ mình hiểu trong câu này."
         }
       ],
       "review": {
@@ -458,7 +458,7 @@
             "すしを 好[す]きです。 でも、 牛[ぎゅう]どんを あまり 好[す]きじゃ ないんです。"
           ],
           "answer": "すしが 好[す]きです。 でも、 牛[ぎゅう]どんは あまり 好[す]きじゃ ないんです。",
-          "cueVi": "すしが 好[す]きです trả lời mình thích món nào. Cơm bò thì ngược lại, không thích, nên nói riêng bằng は: 牛[ぎゅう]どんは. も là \"cũng\", không hợp khi hai món trái nhau. Bản còn lại sai vì trong câu này món mình thích không đi với を."
+          "cueVi": "すしが 好[す]きです trả lời mình thích món nào. Cơm bò thì ngược lại, không thích, nên nói riêng bằng は: 牛[ぎゅう]どんは. も là \"cũng\", mà trước đó chưa có món nào Mai không thích. Bản còn lại sai vì trong câu này món mình thích không đi với を."
         }
       ],
       "review": {
@@ -4492,11 +4492,11 @@
         {
           "choices": [
             "バリへ 行[い]こうと 思[おも]って います。",
-            "バリへ 行[い]く 予定[よてい]です。",
+            "バリへ 行[い]った ことが あります。",
             "バリへ 行[い]く つもりでした。"
           ],
           "answer": "バリへ 行[い]こうと 思[おも]って います。",
-          "cueVi": "行[い]こうと 思[おも]って います nói ý định đã nghĩ từ trước và vẫn giữ. 行[い]く 予定[よてい]です dùng khi đã chốt lịch cụ thể; 行[い]く つもりでした nói ý định trước đây nhưng không còn giữ nữa."
+          "cueVi": "行[い]こうと 思[おも]って います nói ý định đã nghĩ từ trước và đến giờ vẫn giữ. 行[い]った ことが あります là đã từng đi, không nói về kỳ nghỉ sắp tới; 行[い]く つもりでした nói ý định trước đây nhưng không còn giữ nữa."
         }
       ],
       "review": {
@@ -5100,7 +5100,7 @@
       "origin": "new",
       "author": "gemini-4-neon",
       "kind": "fill",
-      "situationVi": "Mai vừa bị nước nóng làm bỏng tay. Chị Ookawa muốn khuyên Mai chườm lạnh ngay bằng nước, và nếu chỗ bỏng không đỡ thì đi khám ở bệnh viện.",
+      "situationVi": "Mai vừa bị nước nóng làm bỏng tay. Chị Ookawa muốn khuyên Mai làm mát chỗ bỏng ngay bằng nước, và nếu chỗ bỏng không đỡ thì đi khám ở bệnh viện.",
       "lines": [
         {
           "speaker": "mai",
@@ -5110,7 +5110,7 @@
         {
           "speaker": "ookawa",
           "jp": "それは いけませんね。 {0}",
-          "vi": "Thế thì gay quá. Em nên chườm lạnh ngay bằng nước. Nếu không đỡ thì nên đi bệnh viện."
+          "vi": "Thế thì gay quá. Em nên làm mát ngay bằng nước. Nếu không đỡ thì nên đi bệnh viện."
         }
       ],
       "blanks": [

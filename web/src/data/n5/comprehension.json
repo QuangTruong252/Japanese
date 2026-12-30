@@ -1508,12 +1508,12 @@
       ],
       "pattern": "聴解タスク25 第9課",
       "origin": "reuse",
-      "from": "dialogue:l09-konsaato#6-8",
+      "from": "dialogue:l09-konsaato#5-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l09-konsaato",
-        "from": 6,
+        "from": 5,
         "to": 8
       },
       "questionVi": "Cuối cùng Mai nói gì với anh Tanaka?",
@@ -1602,12 +1602,12 @@
       ],
       "pattern": "聴解タスク25 第9課",
       "origin": "reuse",
-      "from": "dialogue:l09-kanji#3-6",
+      "from": "dialogue:l09-kanji#2-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l09-kanji",
-        "from": 3,
+        "from": 2,
         "to": 6
       },
       "questionVi": "Từ điển của thầy Mori thế nào?",
@@ -1693,12 +1693,12 @@
       ],
       "pattern": "聴解タスク25 第9課",
       "origin": "reuse",
-      "from": "dialogue:l09-doushite#4-8",
+      "from": "dialogue:l09-doushite#3-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l09-doushite",
-        "from": 4,
+        "from": 3,
         "to": 8
       },
       "questionVi": "Anh Tanaka thích môn thể thao nào?",
@@ -1956,12 +1956,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-michi#2-4",
+      "from": "dialogue:l10-michi#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-michi",
-        "from": 2,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Hòm thư nằm ở đâu so với cửa hàng tiện lợi?",
@@ -2004,12 +2004,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-michi#4-5",
+      "from": "dialogue:l10-michi#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-michi",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Hòm thư nằm ở phía sau ai?",
@@ -2126,12 +2126,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-reizouko#2",
+      "from": "dialogue:l10-reizouko#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-reizouko",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Rau được để ở đâu trong tủ lạnh?",
@@ -2169,12 +2169,12 @@
       ],
       "pattern": "聴解タスク25 第10課",
       "origin": "reuse",
-      "from": "dialogue:l10-reizouko#4-5",
+      "from": "dialogue:l10-reizouko#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l10-reizouko",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Tiệm bánh mì nằm cạnh nơi nào?",
@@ -3701,12 +3701,12 @@
       ],
       "pattern": "聴解タスク25 第13課",
       "origin": "reuse",
-      "from": "dialogue:l13-chuumon#4-5",
+      "from": "dialogue:l13-chuumon#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l13-chuumon",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Suất cơm tempura giá bao nhiêu yên?",
@@ -3729,12 +3729,12 @@
       ],
       "pattern": "聴解タスク25 第13課",
       "origin": "reuse",
-      "from": "dialogue:l13-chuumon#4-6",
+      "from": "dialogue:l13-chuumon#3-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l13-chuumon",
-        "from": 4,
+        "from": 3,
         "to": 6
       },
       "questionVi": "Cuối cùng Mai gọi món gì?",
@@ -4173,12 +4173,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第4課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l04-mainichi#9-10",
+      "from": "dialogue:l04-mainichi#8-10",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l04-mainichi",
-        "from": 9,
+        "from": 8,
         "to": 10
       },
       "questionVi": "Tối qua Mai làm gì?",
@@ -4790,12 +4790,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-hirugohan#6-6",
+      "from": "dialogue:l06-hirugohan#4-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-hirugohan",
-        "from": 6,
+        "from": 4,
         "to": 6
       },
       "questionVi": "Sau bữa trưa, Mai định uống gì?",
@@ -4877,12 +4877,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-hirugohan#3-7",
+      "from": "dialogue:l06-hirugohan#1-7",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-hirugohan",
-        "from": 3,
+        "from": 1,
         "to": 7
       },
       "questionVi": "Hai người hẹn gặp nhau ở đâu?",
@@ -4981,12 +4981,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-ohanami#2-2",
+      "from": "dialogue:l06-ohanami#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-ohanami",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai và bạn đi ngắm hoa anh đào ở đâu?",
@@ -5106,12 +5106,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-ohanami#7-8",
+      "from": "dialogue:l06-ohanami#5-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-ohanami",
-        "from": 7,
+        "from": 5,
         "to": 8
       },
       "questionVi": "Mai và thầy Mori hẹn gặp nhau lúc mấy giờ?",
@@ -5158,12 +5158,12 @@
       ],
       "pattern": "聴解タスク25 第6課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l06-tenisu#3-4",
+      "from": "dialogue:l06-tenisu#2-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l06-tenisu",
-        "from": 3,
+        "from": 2,
         "to": 4
       },
       "questionVi": "Ngày mai anh Tanaka rủ Mai chơi môn gì?",
@@ -5357,12 +5357,12 @@
       ],
       "pattern": "聴解タスク25 第7課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l07-otaku#5-6",
+      "from": "dialogue:l07-otaku#4-6",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l07-otaku",
-        "from": 5,
+        "from": 4,
         "to": 6
       },
       "questionVi": "Anh Tanaka nhận được hoa từ ai?",
@@ -5496,12 +5496,12 @@
       ],
       "pattern": "聴解タスク25 第7課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l07-bangohan#4-5",
+      "from": "dialogue:l07-bangohan#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l07-bangohan",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Anh Tanaka ăn thịt bằng gì?",
@@ -5718,12 +5718,12 @@
       ],
       "pattern": "聴解タスク25 第8課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l08-ogenki#3-4",
+      "from": "dialogue:l08-ogenki#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l08-ogenki",
-        "from": 3,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Mai thấy cuộc sống ở Nhật thế nào?",
@@ -5818,12 +5818,12 @@
       ],
       "pattern": "聴解タスク25 第8課 (dạng nghe hiểu)",
       "origin": "reuse",
-      "from": "dialogue:l08-ryou#2-4",
+      "from": "dialogue:l08-ryou#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l08-ryou",
-        "from": 2,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Ký túc xá của Mai là ký túc xá như thế nào?",
@@ -6181,12 +6181,12 @@
       ],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-tomodachi#3-4",
+      "from": "dialogue:l20-tomodachi#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-tomodachi",
-        "from": 3,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Mai chọn ăn món gì?",
@@ -6256,12 +6256,12 @@
       ],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-tomodachi#6-8",
+      "from": "dialogue:l20-tomodachi#5-8",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-tomodachi",
-        "from": 6,
+        "from": 5,
         "to": 8
       },
       "questionVi": "Quán sushi mà Mai muốn đến có màu gì?",
@@ -6295,12 +6295,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-tomodachi#4",
+      "from": "dialogue:l20-tomodachi#3-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-tomodachi",
-        "from": 4,
+        "from": 3,
         "to": 4
       },
       "questionVi": "Mai đã ăn cà ri khi nào?",
@@ -6506,12 +6506,12 @@
       ],
       "pattern": "聴解タスク25 第20課",
       "origin": "reuse",
-      "from": "dialogue:l20-matsuri#6-7",
+      "from": "dialogue:l20-matsuri#5-7",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l20-matsuri",
-        "from": 6,
+        "from": 5,
         "to": 7
       },
       "questionVi": "Tanaka nhận xét thế nào về giá hàng ở đó?",
@@ -6678,12 +6678,12 @@
       ],
       "pattern": "聴解タスク25 第21課",
       "origin": "reuse",
-      "from": "dialogue:l21-iken#2",
+      "from": "dialogue:l21-iken#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l21-iken",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai thấy việc học tiếng Nhật thế nào?",
@@ -6887,12 +6887,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第21課",
       "origin": "reuse",
-      "from": "dialogue:l21-shiai#2",
+      "from": "dialogue:l21-shiai#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l21-shiai",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Ngày mai Tanaka có rảnh không?",
@@ -6974,12 +6974,12 @@
       ],
       "pattern": "聴解タスク25 第21課",
       "origin": "reuse",
-      "from": "dialogue:l21-kissa#3",
+      "from": "dialogue:l21-kissa#2-3",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l21-kissa",
-        "from": 3,
+        "from": 2,
         "to": 3
       },
       "questionVi": "Mai rủ chị Ookawa uống gì?",
@@ -7094,12 +7094,12 @@
       ],
       "pattern": "聴解タスク25 第22課",
       "origin": "reuse",
-      "from": "dialogue:l22-shashin#3",
+      "from": "dialogue:l22-shashin#1-3",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l22-shashin",
-        "from": 3,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Mai hỏi về người đang mặc loại áo nào?",
@@ -7168,12 +7168,12 @@
       ],
       "pattern": "聴解タスク25 第22課",
       "origin": "reuse",
-      "from": "dialogue:l22-shashin#3-4",
+      "from": "dialogue:l22-shashin#1-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l22-shashin",
-        "from": 3,
+        "from": 1,
         "to": 4
       },
       "questionVi": "Người mặc áo len đỏ là ai?",
@@ -7692,12 +7692,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第23課",
       "origin": "reuse",
-      "from": "dialogue:l23-michi#2",
+      "from": "dialogue:l23-michi#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l23-michi",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai xuống tàu ở ga nào?",
@@ -7807,12 +7807,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第23課",
       "origin": "reuse",
-      "from": "dialogue:l23-michi#4-5",
+      "from": "dialogue:l23-michi#3-5",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l23-michi",
-        "from": 4,
+        "from": 3,
         "to": 5
       },
       "questionVi": "Qua cầu xong, Mai phải rẽ về phía nào?",
@@ -8047,12 +8047,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第24課",
       "origin": "reuse",
-      "from": "dialogue:l24-junbi#2",
+      "from": "dialogue:l24-junbi#1-2",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l24-junbi",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Ai làm đồ ăn cho bữa tiệc?",
@@ -8135,12 +8135,12 @@
       "vocabIds": [],
       "pattern": "聴解タスク25 第24課",
       "origin": "reuse",
-      "from": "dialogue:l24-junbi#4",
+      "from": "dialogue:l24-junbi#3-4",
       "author": "claude-sonnet-5-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l24-junbi",
-        "from": 4,
+        "from": 3,
         "to": 4
       },
       "questionVi": "Mai tự mình làm việc gì cho bữa tiệc?",
@@ -9140,11 +9140,11 @@
       "pattern": "聴解タスク25 第15課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l15-toshokan#6",
+      "from": "dialogue:l15-toshokan#5-6",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l15-toshokan",
-        "from": 6,
+        "from": 5,
         "to": 6
       },
       "questionVi": "Nhân viên thư viện bảo uống đồ uống ở đâu?",
@@ -9286,11 +9286,11 @@
       "pattern": "聴解タスク25 第15課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l15-shigoto#2-3",
+      "from": "dialogue:l15-shigoto#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l15-shigoto",
-        "from": 2,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Mai có biết siêu thị mà anh Tanaka nói không?",
@@ -9447,11 +9447,11 @@
       "pattern": "聴解タスク25 第16課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l16-atm#2-3",
+      "from": "dialogue:l16-atm#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l16-atm",
-        "from": 2,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Bước đầu tiên khi rút tiền là gì?",
@@ -9609,11 +9609,11 @@
       "pattern": "聴解タスク25 第16課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l16-asa#2",
+      "from": "dialogue:l16-asa#1-2",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l16-asa",
-        "from": 2,
+        "from": 1,
         "to": 2
       },
       "questionVi": "Mai thức dậy lúc mấy giờ?",
@@ -10365,11 +10365,11 @@
       "pattern": "聴解タスク25 第18課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l18-shumi#3",
+      "from": "dialogue:l18-shumi#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l18-shumi",
-        "from": 3,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Sở thích của anh Tanaka là gì?",
@@ -10477,11 +10477,11 @@
       "pattern": "聴解タスク25 第18課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l18-yoyaku#3-4",
+      "from": "dialogue:l18-yoyaku#2-4",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l18-yoyaku",
-        "from": 3,
+        "from": 2,
         "to": 4
       },
       "questionVi": "Mai đặt bàn cho mấy người?",
@@ -10521,11 +10521,11 @@
       "pattern": "聴解タスク25 第18課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l18-yoyaku#4",
+      "from": "dialogue:l18-yoyaku#2-4",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l18-yoyaku",
-        "from": 4,
+        "from": 2,
         "to": 4
       },
       "questionVi": "Mai muốn đến nhà hàng khoảng mấy giờ?",
@@ -10825,11 +10825,11 @@
       "pattern": "聴解タスク25 第19課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l19-yama#3",
+      "from": "dialogue:l19-yama#1-3",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l19-yama",
-        "from": 3,
+        "from": 1,
         "to": 3
       },
       "questionVi": "Thầy Mori đã leo núi mấy lần?",
@@ -10871,11 +10871,11 @@
       "pattern": "聴解タスク25 第19課",
       "origin": "reuse",
       "author": "claude-sonnet-5-5",
-      "from": "dialogue:l19-yama#5",
+      "from": "dialogue:l19-yama#4-5",
       "source": {
         "kind": "dialogue",
         "dialogueId": "l19-yama",
-        "from": 5,
+        "from": 4,
         "to": 5
       },
       "questionVi": "Trên núi thầy Mori đã uống gì?",
