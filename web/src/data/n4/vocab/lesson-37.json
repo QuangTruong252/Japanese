@@ -108,6 +108,14 @@
         "translation": {
           "vi": "Tôi đã mời bạn đến dự tiệc."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/handing-party-invitation-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái đưa thiệp mời dự tiệc."
+        }
       }
     },
     {
@@ -138,6 +146,14 @@
         "kana": "あにに しごとを たのみました。",
         "translation": {
           "vi": "Tôi đã nhờ anh trai làm việc."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/asking-a-favor-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai chắp tay nhờ cô gái giúp chồng giấy tờ."
         }
       }
     },
@@ -437,6 +453,14 @@
         "translation": {
           "vi": "Tôi đã dịch tiểu thuyết Nhật sang tiếng Việt."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/translating-book-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người dịch chuyển nội dung từ cuốn sách này sang cuốn sách kia."
+        }
       }
     },
     {
@@ -467,6 +491,14 @@
         "kana": "だれが でんわを はつめいしましたか。",
         "translation": {
           "vi": "Ai phát minh ra điện thoại?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/inventor-light-bulb-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhà phát minh giơ bóng đèn đang sáng."
         }
       }
     },

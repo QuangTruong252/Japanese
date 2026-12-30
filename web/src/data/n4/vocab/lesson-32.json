@@ -70,6 +70,14 @@
         "translation": {
           "vi": "Chúng tôi đã nghiên cứu thành công loại rô-bốt mới."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/reaching-summit-success-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người leo núi giơ hai tay trên đỉnh núi."
+        }
       }
     },
     {
@@ -794,6 +802,14 @@
         "translation": {
           "vi": "Mặt trời mọc từ phía đông."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/compass-east-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "La bàn, mũi phía đông tô đỏ."
+        }
       }
     },
     {
@@ -812,6 +828,14 @@
         "translation": {
           "vi": "Mùa đông chim bay về phương nam."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/compass-south-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "La bàn, mũi phía nam tô đỏ."
+        }
       }
     },
     {
@@ -829,6 +853,14 @@
         "kana": "えきの きたに おおきい びょういんが あります。",
         "translation": {
           "vi": "Phía bắc nhà ga có bệnh viện lớn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/compass-north-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "La bàn, mũi phía bắc tô đỏ."
         }
       }
     },
@@ -1047,6 +1079,14 @@
         "kana": "あには ヨーロッパを りょこうして います。",
         "translation": {
           "vi": "Anh tôi đang du lịch châu Âu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/european-town-square-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Quảng trường phố cổ châu Âu."
         }
       }
     },
@@ -1308,6 +1348,14 @@
         "translation": {
           "vi": "Sức khỏe quan trọng hơn tiền."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/healthy-exercise-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bác trai khỏe mạnh chạy bộ buổi sáng."
+        }
       }
     },
     {
@@ -1343,6 +1391,14 @@
         "kana": "あには こいびとと すんで います。",
         "translation": {
           "vi": "Anh tôi sống cùng người yêu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/couple-holding-hands-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đôi người yêu nắm tay nhau đi dạo."
         }
       }
     },

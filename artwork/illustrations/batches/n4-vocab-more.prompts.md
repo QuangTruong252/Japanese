@@ -459,7 +459,7 @@ ABSOLUTELY NO text, letters, Japanese characters, numbers, digits, logos, brand 
 
 LAYOUT: a single standalone cutout vignette centered, occupying about 70% of the canvas, with wide EMPTY transparent margins on all four sides. Show every person and object completely (full figures including feet); nothing is cropped by or touches the canvas edge.
 
-SUBJECT: A group of clearly round things: a round ball, a round orange, a round plate and a round hand mirror.
+SUBJECT: Four clearly round objects only, placed close together: a big round red ball, a round orange, a round white plate standing upright and a round hand mirror. Objects only, no people, no plants.
 ```
 
 ## `artwork/illustrations/vocab/writing-composition-v1.png`
@@ -2176,7 +2176,7 @@ ABSOLUTELY NO text, letters, Japanese characters, numbers, digits, logos, brand 
 
 LAYOUT: a single standalone cutout vignette centered, occupying about 70% of the canvas, with wide EMPTY transparent margins on all four sides. Show every person and object completely (full figures including feet); nothing is cropped by or touches the canvas edge.
 
-SUBJECT: Two people pushing a heavy desk across the room, an arrow on the floor showing the movement.
+SUBJECT: The male student and the woman standing side by side on the LEFT side of a heavy desk, both leaning forward and pushing it together toward the RIGHT; nobody stands on the right side; one arrow on the floor pointing right.
 ```
 
 ## `artwork/illustrations/vocab/cute-kitten-v1.png`
@@ -2822,7 +2822,7 @@ ABSOLUTELY NO text, letters, Japanese characters, numbers, digits, logos, brand 
 
 LAYOUT: a single standalone cutout vignette centered, occupying about 70% of the canvas, with wide EMPTY transparent margins on all four sides. Show every person and object completely (full figures including feet); nothing is cropped by or touches the canvas edge.
 
-SUBJECT: A person opening a window and breathing in the fresh air, light curved wind lines and a few leaves flowing in.
+SUBJECT: Seen from inside a room: the woman stands indoors at a wide open window with eyes closed, taking a deep happy breath of fresh air; light curved wind lines and a few green leaves flow in from outside, the curtains billow.
 ```
 
 ## `artwork/illustrations/vocab/cat-refusing-bath-v1.png`
@@ -3600,4 +3600,21 @@ CELLS (row-major):
 4. (row 2, column 2) One single rounded blob of orange-tinted vermilion red paint, pure flat color, compact shape.
 
 LAYOUT RULES: each illustration is a standalone cutout centered in its own cell and fits inside the central 60% of the cell, with wide EMPTY transparent margins on all four sides; nothing touches another cell or the canvas edge. No grid lines, no cell backgrounds, no frames.
+```
+
+## `artwork/illustrations/vocab/black-paint-pale-rim-v1.png`
+
+Tham chiếu: `artwork/illustrations/reference/paper-town-style-v1.png`
+
+```text
+Create ONE square 1:1 illustration for a Japanese-learning app's vocabulary card.
+
+STYLE: match the attached reference image exactly ("paper town"): hand-painted watercolor/gouache with fine dark pencil outlines, soft painted shapes, subtle paper grain only inside the painted shapes; palette of warm ivory/sand, sage/olive green, charcoal, restrained brick red (use true colors where the subject requires). Friendly everyday feeling, not photoreal, not 3D, not flat geometric cartoon.
+People, when present: the male student = short slightly messy dark hair, long-sleeve ivory shirt, charcoal trousers, dark backpack; the woman = dark bob haircut, cream cardigan, brick-red top, charcoal skirt, brown bag. Keep faces and proportions like the reference.
+BACKGROUND: fully TRANSPARENT (real PNG alpha channel). No white, no paper rectangle, no fake checkerboard, no soft background wash, no floor shadow spreading outward, no stray paint specks.
+ABSOLUTELY NO text, letters, Japanese characters, numbers, digits, logos, brand marks, signs with writing, route numbers, labels, captions, watermark or UI anywhere. Signs, screens and destination boards stay blank.
+
+LAYOUT: a single standalone cutout vignette centered, occupying about 70% of the canvas, with wide EMPTY transparent margins on all four sides. Show every person and object completely (full figures including feet); nothing is cropped by or touches the canvas edge.
+
+SUBJECT: One single rounded blob of solid black paint, compact shape, surrounded by a clearly visible even rim of pale cream-white paint, so the black stands out on both light and dark backgrounds. Nothing else.
 ```

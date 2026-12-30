@@ -1376,6 +1376,14 @@
         "translation": {
           "vi": "Mọi người cùng khiêng bàn đi chỗ khác."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/pushing-desk-move-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người đẩy cái bàn sang chỗ khác."
+        }
       }
     },
     {

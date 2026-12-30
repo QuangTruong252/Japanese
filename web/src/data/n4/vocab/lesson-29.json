@@ -1426,6 +1426,14 @@
         "translation": {
           "vi": "Phía tây thị trấn có con sông."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/compass-west-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "La bàn, mũi phía tây tô đỏ."
+        }
       }
     },
     {

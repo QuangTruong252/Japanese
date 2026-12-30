@@ -375,7 +375,7 @@
         "id": "jugyou"
       },
       "alt": {
-        "vi": "Thầy giáo giảng bài, ba học sinh nghe và ghi chép."
+        "vi": "Cô giáo giảng bài trước bảng, ba học sinh ngồi nghe."
       }
     },
     {
@@ -454,7 +454,7 @@
         "orchestrator": "gpt-6-luna (effort low)"
       },
       "stem": "round-things-v1",
-      "subject": "A group of clearly round things: a round ball, a round orange, a round plate and a round hand mirror.",
+      "subject": "Four clearly round objects only, placed close together: a big round red ball, a round orange, a round white plate standing upright and a round hand mirror. Objects only, no people, no plants.",
       "target": {
         "dataFile": "web/src/data/n4/vocab/lesson-30.json",
         "id": "marui"
@@ -1072,7 +1072,7 @@
         "id": "nakayokusuru"
       },
       "alt": {
-        "vi": "Ba bạn nhỏ khoác vai nhau cười vui."
+        "vi": "Ba bạn nhỏ khoác tay nhau cười vui."
       }
     },
     {
@@ -1191,7 +1191,7 @@
         "id": "tanomu"
       },
       "alt": {
-        "vi": "Người đàn ông chắp tay nhờ đồng nghiệp giúp việc."
+        "vi": "Chàng trai chắp tay nhờ cô gái giúp chồng giấy tờ."
       }
     },
     {
@@ -1565,7 +1565,7 @@
         "id": "kairan"
       },
       "alt": {
-        "vi": "Cô hàng xóm chuyền tập thông báo cho nhà bên cạnh."
+        "vi": "Hai người hàng xóm chuyền tay tập thông báo ở cửa nhà."
       }
     },
     {
@@ -2171,7 +2171,7 @@
         "orchestrator": "gpt-6-luna (effort low)"
       },
       "stem": "pushing-desk-move-v1",
-      "subject": "Two people pushing a heavy desk across the room, an arrow on the floor showing the movement.",
+      "subject": "The male student and the woman standing side by side on the LEFT side of a heavy desk, both leaning forward and pushing it together toward the RIGHT; nobody stands on the right side; one arrow on the floor pointing right.",
       "target": {
         "dataFile": "web/src/data/n4/vocab/lesson-40.json",
         "id": "ugokasu"
@@ -2817,13 +2817,13 @@
         "orchestrator": "gpt-6-luna (effort low)"
       },
       "stem": "fresh-air-window-v1",
-      "subject": "A person opening a window and breathing in the fresh air, light curved wind lines and a few leaves flowing in.",
+      "subject": "Seen from inside a room: the woman stands indoors at a wide open window with eyes closed, taking a deep happy breath of fresh air; light curved wind lines and a few green leaves flow in from outside, the curtains billow.",
       "target": {
         "dataFile": "web/src/data/n4/vocab/lesson-44.json",
         "id": "kuuki"
       },
       "alt": {
-        "vi": "Cô gái mở cửa sổ hít thở không khí trong lành."
+        "vi": "Cô gái trong phòng mở cửa sổ, hít thở không khí trong lành."
       }
     },
     {
@@ -3384,7 +3384,7 @@
         "id": "meshiagaru"
       },
       "alt": {
-        "vi": "Thầy giáo lớn tuổi dùng bữa, sinh viên rót trà."
+        "vi": "Thầy giáo lớn tuổi dùng bữa, sinh viên bưng trà mời."
       }
     },
     {
@@ -3617,7 +3617,8 @@
           },
           "alt": {
             "vi": "Vệt sơn màu đen."
-          }
+          },
+          "skip": "Màu đen chìm vào nền thẻ ở bản tối"
         },
         {
           "stem": "swatch-white-v1",
@@ -3710,6 +3711,23 @@
           }
         }
       ]
+    },
+    {
+      "group": "vocab",
+      "source": "image_gen",
+      "generation": {
+        "tool": "Codex built-in image_gen",
+        "orchestrator": "gpt-6-luna (effort low)"
+      },
+      "stem": "black-paint-pale-rim-v1",
+      "subject": "One single rounded blob of solid black paint, compact shape, surrounded by a clearly visible even rim of pale cream-white paint, so the black stands out on both light and dark backgrounds. Nothing else.",
+      "target": {
+        "dataFile": "web/src/data/n4/vocab/lesson-34.json",
+        "id": "kuro"
+      },
+      "alt": {
+        "vi": "Vệt sơn màu đen."
+      }
     }
   ]
 }

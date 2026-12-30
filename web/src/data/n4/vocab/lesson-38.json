@@ -713,6 +713,14 @@
         "translation": {
           "vi": "Đọc thông báo xong tôi mang sang nhà bên cạnh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/neighborhood-clipboard-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người hàng xóm chuyền tay tập thông báo ở cửa nhà."
+        }
       }
     },
     {
@@ -730,6 +738,14 @@
         "kana": "もりせんせいの けんきゅうしつは にかいに あります。",
         "translation": {
           "vi": "Phòng nghiên cứu của thầy Mori ở tầng 2."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/professor-study-room-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Phòng nghiên cứu nhiều sách, thầy giáo nói chuyện với sinh viên."
         }
       }
     },
@@ -839,6 +855,14 @@
         "kana": "ほんを ごさつ かりました。",
         "translation": {
           "vi": "Tôi đã mượn 5 cuốn sách."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/stack-of-three-books-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Ba quyển sách xếp chồng."
         }
       }
     },
@@ -992,6 +1016,14 @@
         "translation": {
           "vi": "Tôi giống mẹ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/look-alike-father-son-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai bố con giống nhau như đúc."
+        }
       }
     },
     {
@@ -1026,6 +1058,14 @@
         "kana": "この いぬは とても おとなしいです。",
         "translation": {
           "vi": "Con chó này rất hiền."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/gentle-quiet-child-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô bé hiền lành ngồi yên đọc sách giữa đám bạn ồn ào."
         }
       }
     },
@@ -1127,6 +1167,14 @@
         "kana": "いもうとは きが つよいです。",
         "translation": {
           "vi": "Em gái tôi cá tính mạnh."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/strong-willed-girl-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô bé cá tính chống nạnh trước cậu bé to hơn."
         }
       }
     },

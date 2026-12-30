@@ -179,6 +179,14 @@
         "translation": {
           "vi": "Mời anh chị dùng bánh."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/honored-guest-eating-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thầy giáo lớn tuổi dùng bữa, sinh viên bưng trà mời."
+        }
       }
     },
     {
@@ -278,6 +286,14 @@
         "kana": "この えを ごらんに なりましたか。",
         "translation": {
           "vi": "Anh chị đã xem bức tranh này chưa ạ?"
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/teacher-viewing-painting-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Thầy giáo lớn tuổi xem tranh ở phòng trưng bày."
         }
       }
     },
@@ -652,6 +668,14 @@
         "translation": {
           "vi": "Nghiên cứu về tế bào iPS rất nổi tiếng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cells-in-petri-dish-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Tế bào trong đĩa nuôi cấy được phóng to."
+        }
       }
     },
     {
@@ -682,6 +706,14 @@
         "kana": "あたらしい くすりを かいはつしました。",
         "translation": {
           "vi": "Họ đã phát triển loại thuốc mới."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/developing-new-robot-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Các kỹ sư phát triển một con robot mới."
         }
       }
     },
@@ -808,6 +840,14 @@
         "kana": "ノーベルしょうは せかいじゅうの ひとが しって います。",
         "translation": {
           "vi": "Người khắp thế giới đều biết giải Nobel."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/golden-medal-award-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Huy chương vàng trong hộp nhung."
         }
       }
     }

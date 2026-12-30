@@ -339,6 +339,14 @@
         "translation": {
           "vi": "Tôi đã chuẩn bị phòng cho khách."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/preparing-meeting-materials-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái chuẩn bị sẵn tài liệu cho phòng họp."
+        }
       }
     },
     {
@@ -418,6 +426,14 @@
         "kana": "らいしゅうの スケジュールを おしらせします。",
         "translation": {
           "vi": "Tôi xin thông báo lịch tuần sau."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/blank-schedule-board-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Bảng lịch trình có dán giấy nhớ nhiều màu."
         }
       }
     },
@@ -654,6 +670,14 @@
         "translation": {
           "vi": "Cuối cùng ước mơ của tôi cũng thành hiện thực."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/dream-comes-true-pilot-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cậu bé mơ làm phi công, lớn lên thành phi công thật."
+        }
       }
     },
     {
@@ -742,6 +766,14 @@
         "translation": {
           "vi": "Tôi biết ơn cha mẹ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thankful-bouquet-to-teacher-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Học trò cúi chào tặng hoa cảm ơn cô giáo."
+        }
       }
     },
     {
@@ -759,6 +791,14 @@
         "kana": "おれいの てがみを かきました。",
         "translation": {
           "vi": "Tôi đã viết thư cảm ơn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/thank-you-present-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông tặng quà cảm ơn bác hàng xóm."
         }
       }
     },
@@ -808,6 +848,14 @@
         "kana": "ごめいわくを かけて、 もうしわけありません。",
         "translation": {
           "vi": "Tôi vô cùng xin lỗi vì đã làm phiền."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/disturbing-train-passengers-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người nói điện thoại to trên tàu làm phiền mọi người."
         }
       }
     },

@@ -187,6 +187,14 @@
         "translation": {
           "vi": "Sang năm em trai tôi vào đại học."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/school-entrance-ceremony-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Học sinh mới nhập học cùng bố mẹ dưới hoa anh đào."
+        }
       }
     },
     {

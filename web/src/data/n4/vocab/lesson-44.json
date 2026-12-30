@@ -407,6 +407,14 @@
         "translation": {
           "vi": "Trên núi không khí trong lành."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fresh-air-window-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái trong phòng mở cửa sổ, hít thở không khí trong lành."
+        }
       }
     },
     {
@@ -830,6 +838,14 @@
         "translation": {
           "vi": "Em trai tôi không chịu uống thuốc."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/cat-refusing-bath-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Con mèo vùng vẫy không chịu tắm."
+        }
       }
     },
     {
@@ -900,6 +916,14 @@
         "translation": {
           "vi": "Tôi muốn mua loại rau ăn vào thấy yên tâm."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/baby-sleeping-safely-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người mẹ yên tâm ôm em bé ngủ."
+        }
       }
     },
     {
@@ -948,6 +972,14 @@
         "kana": "えきで ともだちと わかれました。",
         "translation": {
           "vi": "Tôi chia tay bạn ở ga."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/parting-of-ways-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Hai người chia tay ở ngã rẽ."
         }
       }
     },

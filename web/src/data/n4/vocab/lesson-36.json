@@ -300,6 +300,14 @@
         "translation": {
           "vi": "Bản nhạc này do ai sáng tác?"
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/playing-piano-piece-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái chơi một bản nhạc trên đàn piano."
+        }
       }
     },
     {
@@ -633,6 +641,14 @@
         "translation": {
           "vi": "Sang năm tôi sẽ thử sức với kỳ thi tiếng Nhật."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/trying-wall-climbing-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái thử leo tường lần đầu."
+        }
       }
     },
     {
@@ -650,6 +666,14 @@
         "kana": "じてんしゃは べんりな のりものです。",
         "translation": {
           "vi": "Xe đạp là phương tiện tiện lợi."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/various-vehicles-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Xe buýt, tàu điện, xe đạp, máy bay và thuyền."
         }
       }
     },
@@ -712,6 +736,14 @@
         "kana": "どうぶつえんに めずらしい とりが います。",
         "translation": {
           "vi": "Trong sở thú có loài chim hiếm."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/rare-bird-watching-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Mọi người ngạc nhiên ngắm một con chim lạ."
         }
       }
     },
@@ -782,6 +814,14 @@
         "kana": "おおぜいの ひとが はなびを みに きました。",
         "translation": {
           "vi": "Rất nhiều người đến xem pháo hoa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/large-crowd-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Rất đông người đứng chen nhau."
         }
       }
     },

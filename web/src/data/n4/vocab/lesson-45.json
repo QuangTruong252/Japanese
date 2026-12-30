@@ -92,6 +92,14 @@
         "translation": {
           "vi": "Nếu giờ họp thay đổi thì báo cho tôi biết."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/phoning-the-news-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Cô gái gọi điện báo tin cho bạn."
+        }
       }
     },
     {
@@ -109,6 +117,14 @@
         "kana": "とけいの ほしょうしょを しまって おきます。",
         "translation": {
           "vi": "Tôi cất kỹ phiếu bảo hành đồng hồ."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/warranty-card-camera-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Phiếu bảo hành đặt cạnh chiếc máy ảnh mới."
         }
       }
     },
@@ -179,6 +195,14 @@
         "translation": {
           "vi": "Trận đấu bị hủy vì mưa."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/festival-cancelled-rain-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Lễ hội phải hủy vì mưa to."
+        }
       }
     },
     {
@@ -196,6 +220,14 @@
         "kana": "どろぼうを みたら、 ひゃくとおばんに でんわしてください。",
         "translation": {
           "vi": "Nếu thấy trộm hãy gọi 110."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/calling-police-car-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người gọi điện báo cảnh sát, xe cảnh sát chạy đến."
         }
       }
     },
@@ -215,6 +247,14 @@
         "translation": {
           "vi": "Khi có cháy thì gọi 119."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/fire-engine-and-ambulance-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Xe cứu hỏa và xe cấp cứu đến khi có người gọi."
+        }
       }
     },
     {
@@ -232,6 +272,14 @@
         "kana": "ドアを むりに あけないでください。",
         "translation": {
           "vi": "Xin đừng cố mở cửa."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/forcing-suitcase-shut-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Người đàn ông cố ép chiếc va li quá đầy."
         }
       }
     },
@@ -287,6 +335,14 @@
         "translation": {
           "vi": "Nếu không rõ hãy hỏi nhân viên phụ trách."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/event-staff-armband-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Nhân viên đeo băng tay hướng dẫn khách."
+        }
       }
     },
     {
@@ -303,6 +359,14 @@
         "kana": "マラソンの コースを あるいて みました。",
         "translation": {
           "vi": "Tôi đã đi thử đường chạy ma-ra-tông."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/marathon-course-route-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Đường chạy marathon uốn lượn qua thị trấn."
         }
       }
     },
@@ -324,6 +388,14 @@
       },
       "notes": {
         "vi": "Dùng cho cuộc đua, sự kiện. Người, xe rời đi thì dùng 出発[しゅっぱつ]します (bài 40)."
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/race-start-runners-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Các vận động viên xuất phát khỏi vạch."
+        }
       }
     },
     {
@@ -398,6 +470,14 @@
         "kana": "ともだちに なやみを はなしました。",
         "translation": {
           "vi": "Tôi tâm sự nỗi lo với bạn."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/worried-head-in-hands-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Chàng trai ôm đầu lo nghĩ."
         }
       }
     },

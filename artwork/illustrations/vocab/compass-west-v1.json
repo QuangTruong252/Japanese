@@ -1,0 +1,68 @@
+{
+  "createdAt": "2026-12-30T01:08:50.278Z",
+  "source": "image_gen",
+  "generation": {
+    "tool": "Codex built-in image_gen",
+    "orchestrator": "gpt-6-luna (effort low)"
+  },
+  "batch": "artwork/illustrations/batches/n4-vocab-more.json",
+  "prompt": "Create ONE square 1:1 image that is a sprite atlas of 4 separate illustrations arranged in a precise grid of 2 columns x 2 rows, for a Japanese-learning app's vocabulary cards.\n\nSTYLE: match the attached reference image exactly (\"paper town\"): hand-painted watercolor/gouache with fine dark pencil outlines, soft painted shapes, subtle paper grain only inside the painted shapes; palette of warm ivory/sand, sage/olive green, charcoal, restrained brick red (use true colors where the subject requires). Friendly everyday feeling, not photoreal, not 3D, not flat geometric cartoon.\nPeople, when present: the male student = short slightly messy dark hair, long-sleeve ivory shirt, charcoal trousers, dark backpack; the woman = dark bob haircut, cream cardigan, brick-red top, charcoal skirt, brown bag. Keep faces and proportions like the reference.\nBACKGROUND: fully TRANSPARENT (real PNG alpha channel). No white, no paper rectangle, no fake checkerboard, no soft background wash, no floor shadow spreading outward, no stray paint specks.\nABSOLUTELY NO text, letters, Japanese characters, numbers, digits, logos, brand marks, signs with writing, route numbers, labels, captions, watermark or UI anywhere. Signs, screens and destination boards stay blank.\n\nCELLS (row-major):\n1. (row 1, column 1) One round compass without any letters, seen from above, four-pointed star with only its top point painted brick red and the other three points pale grey.\n2. (row 1, column 2) One round compass without any letters, seen from above, four-pointed star with only its right point painted brick red and the other three points pale grey.\n3. (row 2, column 1) One round compass without any letters, seen from above, four-pointed star with only its bottom point painted brick red and the other three points pale grey.\n4. (row 2, column 2) One round compass without any letters, seen from above, four-pointed star with only its left point painted brick red and the other three points pale grey.\n\nLAYOUT RULES: each illustration is a standalone cutout centered in its own cell and fits inside the central 60% of the cell, with wide EMPTY transparent margins on all four sides; nothing touches another cell or the canvas edge. No grid lines, no cell backgrounds, no frames.",
+  "referenceImages": [
+    "artwork/illustrations/reference/paper-town-style-v1.png"
+  ],
+  "output": "web/public/assets/illustrations/vocab/compass-west-v1.webp",
+  "width": 512,
+  "height": 512,
+  "role": "vocabulary-cutout",
+  "suggestedAlt": {
+    "vi": "La bàn, mũi phía tây tô đỏ."
+  },
+  "intendedContent": {
+    "dataFile": "web/src/data/n4/vocab/lesson-29.json",
+    "id": "nishi",
+    "referenceStatus": "added-to-learning-data"
+  },
+  "master": {
+    "path": "artwork/illustrations/vocab/compass-west-v1.png",
+    "width": 390,
+    "height": 470,
+    "format": "png",
+    "hasAlpha": true,
+    "sourceImage": "artwork/illustrations/atlases/compass-directions-set-v1.png",
+    "crop": {
+      "left": 726,
+      "top": 686,
+      "width": 390,
+      "height": 470
+    }
+  },
+  "export": {
+    "converter": "sharp",
+    "version": "0.35.4",
+    "subjectBox": {
+      "left": 12,
+      "top": 16,
+      "width": 362,
+      "height": 438
+    },
+    "subjectThreshold": 8,
+    "inner": 416,
+    "padding": 48,
+    "scale": 0.95,
+    "quality": 82,
+    "alphaQuality": 100,
+    "effort": 6
+  },
+  "outputVerification": {
+    "format": "webp",
+    "bytes": 32668,
+    "sha256": "4952725785b37d64f0ea3ba521928d0da3d85ee861c26167e4c10fda612c8315",
+    "hasAlpha": true,
+    "decoded": true,
+    "alphaPixels": {
+      "transparent": 162054,
+      "partial": 99743,
+      "opaque": 347
+    }
+  }
+}

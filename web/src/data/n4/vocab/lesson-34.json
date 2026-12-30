@@ -489,6 +489,14 @@
         "translation": {
           "vi": "Tôi đã mua áo khoác màu đen."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/black-paint-pale-rim-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu đen."
+        }
       }
     },
     {
@@ -506,6 +514,14 @@
         "kana": "この シャツは しろが いちばん うれます。",
         "translation": {
           "vi": "Áo này màu trắng bán chạy nhất."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swatch-white-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu trắng."
         }
       }
     },
@@ -525,6 +541,14 @@
         "translation": {
           "vi": "Đèn giao thông chuyển sang đỏ."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swatch-red-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu đỏ."
+        }
       }
     },
     {
@@ -542,6 +566,14 @@
         "kana": "あおは 「わたっても いい」という いみです。",
         "translation": {
           "vi": "Đèn xanh nghĩa là được qua đường."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swatch-blue-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu xanh."
         }
       }
     },
@@ -561,6 +593,14 @@
         "translation": {
           "vi": "Anh tôi mặc bộ vest xanh đen."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swatch-navy-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu xanh đen."
+        }
       }
     },
     {
@@ -579,6 +619,14 @@
         "translation": {
           "vi": "Trong vườn có hoa vàng."
         }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swatch-yellow-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu vàng."
+        }
       }
     },
     {
@@ -596,6 +644,14 @@
         "kana": "ちゃいろの かばんを さがして います。",
         "translation": {
           "vi": "Tôi đang tìm cái cặp màu nâu."
+        }
+      },
+      "illustration": {
+        "src": "/assets/illustrations/vocab/swatch-brown-v1.webp",
+        "width": 512,
+        "height": 512,
+        "alt": {
+          "vi": "Vệt sơn màu nâu."
         }
       }
     },
